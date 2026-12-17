@@ -4591,3 +4591,8 @@ Done/told (344, 10:16 UTC): FIRST-PROMPT and the handoff now give ASTRA FULL per
 IDK HOW TO DO ANY OF THIS"
 Reading (mine): the setup lines were too technical; he needs plain click-by-click steps.
 Told him in chat (345, 10:17 UTC): plain steps: ChatGPT desktop app from the Microsoft Store (Codex inside), Git for Windows, sign in, open Codex, pick an empty folder, permission switch to the most access (may be called Full access; send a screenshot if not found), model GPT-6.3 Astra + Extra high, paste the prompt; approve the GitHub login if asked. FIRST-PROMPT.md rewritten the same way.
+
+## 346 (2026-12-17 10:18 UTC)
+(He pasted the text of the ChatGPT app's Personalization settings page, starting "This? Personalization / Choose what the assistant remembers and how it responds", with ChatGPT memory, Codex memory (Enable Codex memories; Allow memories from tool-assisted chats), custom instructions for ChatGPT and Codex, AGENTS.md per computer, and other settings.)
+Reading (mine): he thinks this is the permissions screen; it is not (it is Personalization). Tell him what helps here and where the permission switch really is.
+Told him in chat (346): wrong page; useful here: Enable Codex memories ON + tool-assisted ON; the permission switch is below the message box inside a Codex chat (Local), set to the most access; send a screenshot of the Codex chat screen if not found.
