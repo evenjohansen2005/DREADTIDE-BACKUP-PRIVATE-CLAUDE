@@ -4601,3 +4601,8 @@ Told him in chat (346): wrong page; useful here: Enable Codex memories ON + tool
 (A screenshot of the Codex app on his PC: project DREADTIDE, "This computer", folder DREADTIDE, the model already set to "6.3 Astra Extra High", and below the message box a "+" and a button "Custom".)
 Reading (mine): the setup is almost done; "Custom" is most likely the permission switch.
 Told him in chat (347): click "Custom" (bottom left under the box) and pick the option with the most access (Full access); model is right; then paste the prompt and send.
+
+## 348 (2026-12-17 10:22 UTC)
+"You have another final handover coming in?"
+Reading (mine): is there one more handover message to wait for.
+Told him in chat (348): yes, one last message when the leave test run 2 and the polish round finish (estimate 11:00-11:30 UTC); it will say READY; the prompt stays the same.
