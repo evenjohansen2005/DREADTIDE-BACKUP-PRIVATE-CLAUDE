@@ -1,7 +1,7 @@
 # Brief 310-C: his approved items on the pages (an honest first day for a NEW player) + 307-B's open faults
 GOAL (what he will SEE): a new player's pages tell the truth: the SKILLS weapon slot is the weapon in his hand, the daily pays an amount that fits a first day, the leaderboard and guild do not pretend he is rank 141 in a guild, the armory shows the weapons still to find as dark shapes, the fishing captain is not cut off, and fruit from any source lands in the one fruit slot.
 
-Written 2026-12-17 07:24 UTC by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything.
+Written 2026-12-17 ~07:00 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything.
 
 ## His words (verbatim, OWNER-LOG entry numbers)
 - "Sure do ur 7 items, ur gonna be rhe smartest one yet, I told u to pick responsibly. And dont yes man me." (309)

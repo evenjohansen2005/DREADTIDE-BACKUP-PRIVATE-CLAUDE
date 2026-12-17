@@ -1,7 +1,7 @@
 # Brief 310-A: the 13 crew/fruit moves must look right IN THE REAL FIGHT (and the 3 weak ones redone)
 GOAL (what he will SEE): he puts KUROSHIO in front, taps the CREW card, and Kuroshio, standing where he stands on our deck, cuts the row of enemies THAT ARE THERE in one stroke; no extra enemy appears, no mate is drawn twice, the cut is clearly visible. Same for all 13 moves, against waves and against the boss.
 
-Written 2026-12-17 07:20 UTC by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123 (an old doc's "/home/user/Ny mappe/X" = the repo root + X). Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything.
+Written 2026-12-17 ~07:00 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123 (an old doc's "/home/user/Ny mappe/X" = the repo root + X). Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything.
 
 ## His words (verbatim, OWNER-LOG entry numbers)
 - "THE MOST IMPORTANT IS GOOD LOOKING, chest needs to be good looking, animations need to be good looking, cinematic needs to be good looking" (171)

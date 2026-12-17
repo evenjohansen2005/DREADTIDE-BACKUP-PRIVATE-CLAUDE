@@ -1,7 +1,7 @@
 # Brief 310-B: THE LEAVE LOG: a robot plays a new game for 30 minutes, and judges mark EVERY moment a real player would leave
 GOAL (what he will READ in the morning): a timeline of a new player's first 30 minutes with every moment someone would quit marked, why (core loop, hook, ugly model, stiff animation, confusion, waiting, economy), how bad, and the picture; plus hard numbers (gaps between new things, the longest dead stretch). It becomes a repeatable gate: after every change to the first session it runs again.
 
-Written 2026-12-17 07:22 UTC by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Do NOT run git. Do NOT publish anything. Do NOT edit any game file: you only PLAY and REPORT.
+Written 2026-12-17 ~07:00 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Do NOT run git. Do NOT publish anything. Do NOT edit any game file: you only PLAY and REPORT.
 
 ## His words (verbatim, OWNER-LOG entry numbers)
 - "make sure your tester(s) playing the game really logs everything properly, whether the core game mechanic is bad (crucial, perhsps i got the wrong word and irs mot core gsme mechanic maybe its core game loop), because if thats bad we'll never get players really, and u have to love the game or want to continue instantly, it mihht be bad models or amimations that make u wanna leave instantly, or hook, or game loop, i want ur tester(s) to log everything, every moment itd leave genuinely" (309)
