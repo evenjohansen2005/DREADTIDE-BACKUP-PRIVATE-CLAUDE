@@ -40,3 +40,10 @@ Stills looked at one by one at full size: shots/main.png, join.png, created.png,
 ## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
 Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
 - In the game a new player sees NO GUILD YET + 4 guilds to join; JOIN/CREATE write PLAYER.guild {seed|null,name,flag,n,rank,solo}, LEAVE sets null; your damage starts at 0.
+
+## Brief 316-P (2026-12-17 ~08:30 UTC, helper P1, Opus 5.5): the page gate's top 3
+Backups *.bak-316 (guild.js, check.js). Stills before/after: docs/reviews/2026-12-17-pagegate-run1/fixes-p1/guild-{new,mid,rich}-{before,after}.jpg.
+- NO GUILD is a PLACE: the Harbour Warden stands on the quay (left), three pirates hit him, a gold chest beside them, "THIS WEEK: THE HARBOUR WARDEN"; the guilds are a PICK A GUILD panel on the right.
+- ONE gold JOIN: the best-ranked open guild (gold edge, "BEST RANK", bigger gold JOIN); the other three JOIN are blue. MAKE YOUR OWN is a blue button that opens the maker (mode 'make', with BACK).
+- In a guild: HIT THE WARDEN is the one gold button (in the game it opens the FIGHT; the fight's damage reaching this bar is still ROADMAP, not wired; with ?dev=1 or outside the shell it is the old test hit). INVITE A FRIEND is blue. YOUR row is pinned under 7 scrolling member rows.
+- check.js: + MAKE opens the maker, BACK returns. Run 08:2x UTC: fails [], errors []. Gate (measure.py): 0 mixels, 1 gold primary by eye in each state, eye hits MAIN.

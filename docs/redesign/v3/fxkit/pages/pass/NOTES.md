@@ -87,3 +87,11 @@ No fresh stranger. No frame rate. No 30 fps dump of the claim. The seat notebook
 ## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
 Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
 - AFK pays PLAYER.afkPerHour, else 2,900 (not 50,000); hoard lines show the amount. Hot reward title: the '!' goes on the second line ('AFK GAIN!'), title kept clear of the FREE badge. NOT DONE: LIGHTHOUSE (beacon) still goes to skills.own: it is not one of the contract's 5 fruits; the fight (CREWDECK.FRUIT) and ROLLS (FR, art) cannot show it.
+
+## Brief 316-P (2026-12-17 ~08:30 UTC, helper P1, Opus 5.5): the page gate's top 3
+Backups *.bak-316 (pass.js, kit.js and check.js unchanged). Stills: docs/reviews/2026-12-17-pagegate-run1/fixes-p1/pass-*.jpg.
+- ONE gold NEXT: one ready = the card's CLAIM; 2+ ready = CLAIM ALL is gold and the cards' CLAIM turn navy. While a claim waits, PREMIUM 449 steps down (224x42, no bob, lime kept); its line is "1 MORE PRIZE WITH PREMIUM" (grey while a claim waits).
+- SHE is seen: the "29 TIERS UNTIL SHE RISES" line moved into the sky (y 290) with "THE GHOST FLEET (MYTHICAL SKILL) UNDER THE SEA"; the ship under the water is lit at 0.62 (was 0.3); WATCH HER FIRE / CLAIM ALL moved to y 528.
+- The rising ship and the far ships are drawn as ghostShip(2) / (0.68) at 2 px (were (1) / (0.34) at 4 px: a mixel once she is visible). measure.py: 0 mixels.
+- Prize lines in capitals ("2 H OF AFK GAIN: 5,800 DOUBLOONS"). The TIER chip and the TIER strip are labels now (navy, not gold/bright green): the eye went there first.
+- check.js: CHECK PASSED. Still open: the card prizes are 4 px beside the 2 px ship (weak point 4 above).

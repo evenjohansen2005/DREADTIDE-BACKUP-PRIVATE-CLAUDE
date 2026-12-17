@@ -63,7 +63,7 @@
 .sk-scr .vback{left:0;top:-140px;width:640px;height:1138px;filter:brightness(.28) saturate(.6)}
 .sk-scr .v916{left:219px;top:0;width:202px;height:360px;image-rendering:auto;outline:3px solid #05070F}
 .sk-tag{position:absolute;left:9px;top:9px;padding:0 9px;font-size:21px;line-height:24px;border:3px solid #05070F;z-index:3}
-.sk-tag.real{background:#6FD62A;color:#12300A}.sk-tag.peek{background:#FF3C6E;color:#fff}.sk-tag.pic{background:#8A94C8;color:#0A1226}
+.sk-tag.real{background:#6FD62A;color:#12300A}.sk-tag.peek{background:#C8184A;color:#fff}/* 316: was #FF3C6E (white 3.4:1), now >= 4.5:1 */.sk-tag.pic{background:#8A94C8;color:#0A1226}
 .sk-pv .r{position:absolute;right:18px;top:18px;z-index:6;font-size:24px;line-height:24px;white-space:nowrap;padding:0 9px 3px;border:3px solid #05070F}
 .sk-awk{position:absolute;right:18px;bottom:18px;z-index:6;padding:3px 12px;font-size:22px;line-height:24px;background:#0B1026;color:#19D3C5;border:3px solid #19D3C5}
 .sk-wipe{position:absolute;left:0;width:640px;height:0;background:#05070F;z-index:4}
@@ -179,6 +179,8 @@
 .sk-hint{position:absolute;left:0;top:138px;width:423px;padding:9px 6px}
 .sk-hint .h{font-size:24px;line-height:27px;color:#FFE27A}.sk-hint .t{font-size:21px;line-height:24px;color:#DCE6FF;margin-top:6px}
 .sk-goroll{position:relative;margin-top:15px;width:210px;height:51px;border-image-source:var(--sk-screen);text-align:center;font-size:30px;line-height:42px;color:#fff}
+/* 316: GO TO ROLLS is the page's one gold NEXT (the shell's gold plate, white word, ink edge) */
+#sk .sk-goroll{width:282px;height:63px;border-image-source:var(--sk-cast);font-size:33px;line-height:54px;color:#FFFFFF}
 #sk.alt .sk-cap{display:none !important}
 #sk.alt .sk-hint{top:138px;width:600px}
 .sk-stat em.base{color:#9FB0DA}

@@ -1,0 +1,637 @@
+{
+ "guild-mid": {
+  "load": 825,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 14,
+   "onGrid": 0.93,
+   "mixels": [],
+   "mainShare": 0.72
+  },
+  "eye": {
+   "hot": [
+    [
+     680,
+     280
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     1160,
+     400
+    ]
+   ],
+   "where": [
+    "main",
+    "other",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 20,
+   "words": 93,
+   "small": [
+    {
+     "t": "23 / 30 MEMBERS",
+     "px": 20,
+     "cr": 6.43,
+     "y": 386
+    },
+    {
+     "t": "10 / 30 MEMBERS",
+     "px": 20,
+     "cr": 7.7,
+     "y": 178
+    },
+    {
+     "t": "18 / 30 MEMBERS",
+     "px": 20,
+     "cr": 7.7,
+     "y": 282
+    },
+    {
+     "t": "28 / 30 MEMBERS",
+     "px": 20,
+     "cr": 7.7,
+     "y": 490
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     1096,
+     380,
+     132,
+     32
+    ]
+   }
+  ]
+ },
+ "guild-new": {
+  "load": 1220,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 14,
+   "onGrid": 0.93,
+   "mixels": [],
+   "mainShare": 0.72
+  },
+  "eye": {
+   "hot": [
+    [
+     680,
+     280
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     1160,
+     400
+    ]
+   ],
+   "where": [
+    "main",
+    "other",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 20,
+   "words": 92,
+   "small": [
+    {
+     "t": "23 / 30 MEMBERS",
+     "px": 20,
+     "cr": 6.43,
+     "y": 386
+    },
+    {
+     "t": "10 / 30 MEMBERS",
+     "px": 20,
+     "cr": 7.7,
+     "y": 178
+    },
+    {
+     "t": "18 / 30 MEMBERS",
+     "px": 20,
+     "cr": 7.7,
+     "y": 282
+    },
+    {
+     "t": "28 / 30 MEMBERS",
+     "px": 20,
+     "cr": 7.7,
+     "y": 490
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     1096,
+     380,
+     132,
+     32
+    ]
+   }
+  ]
+ },
+ "guild-rich": {
+  "load": 950,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 10,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.65
+  },
+  "eye": {
+   "hot": [
+    [
+     200,
+     160
+    ],
+    [
+     400,
+     600
+    ],
+    [
+     1120,
+     680
+    ]
+   ],
+   "where": [
+    "main",
+    "main",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 133,
+   "small": [
+    {
+     "t": "THE GUILD HAS DEALT",
+     "px": 20,
+     "cr": 5.84,
+     "y": 158
+    },
+    {
+     "t": "MEMBER",
+     "px": 18,
+     "cr": 6.06,
+     "y": 588
+    },
+    {
+     "t": "MATE",
+     "px": 18,
+     "cr": 6.1,
+     "y": 268
+    },
+    {
+     "t": "MATE",
+     "px": 18,
+     "cr": 6.1,
+     "y": 396
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": []
+ },
+ "pass-mid": {
+  "load": 478,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 40,
+   "onGrid": 0.68,
+   "mixels": [],
+   "mainShare": 0.8
+  },
+  "eye": {
+   "hot": [
+    [
+     1120,
+     680
+    ],
+    [
+     280,
+     640
+    ],
+    [
+     240,
+     320
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 24.1,
+   "words": 17,
+   "small": [
+    {
+     "t": "1",
+     "px": 26,
+     "cr": 3.43,
+     "y": 643
+    },
+    {
+     "t": "1",
+     "px": 26,
+     "cr": 3.43,
+     "y": 643
+    },
+    {
+     "t": "LV 9",
+     "px": 24.1,
+     "cr": 9.95,
+     "y": 13
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": []
+ },
+ "pass-new": {
+  "load": 535,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 40,
+   "onGrid": 0.68,
+   "mixels": [],
+   "mainShare": 0.8
+  },
+  "eye": {
+   "hot": [
+    [
+     1120,
+     680
+    ],
+    [
+     280,
+     640
+    ],
+    [
+     240,
+     320
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 24.1,
+   "words": 16,
+   "small": [
+    {
+     "t": "2",
+     "px": 25.7,
+     "cr": 3.43,
+     "y": 643
+    },
+    {
+     "t": "1",
+     "px": 26,
+     "cr": 3.43,
+     "y": 643
+    },
+    {
+     "t": "LV 1",
+     "px": 24.1,
+     "cr": 9.95,
+     "y": 13
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": []
+ },
+ "pass-rich": {
+  "load": 432,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 40,
+   "onGrid": 0.7,
+   "mixels": [],
+   "mainShare": 0.81
+  },
+  "eye": {
+   "hot": [
+    [
+     200,
+     600
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     1120,
+     80
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "other"
+   ],
+   "pass": false
+  },
+  "text": {
+   "minPx": 24.1,
+   "words": 18,
+   "small": [
+    {
+     "t": "2",
+     "px": 25.7,
+     "cr": 3.43,
+     "y": 643
+    },
+    {
+     "t": "1",
+     "px": 26,
+     "cr": 3.43,
+     "y": 643
+    },
+    {
+     "t": "LV 64",
+     "px": 24.1,
+     "cr": 9.95,
+     "y": 13
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": []
+ },
+ "skills-mid": {
+  "load": 212,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 7,
+   "onGrid": 0.29,
+   "mixels": [],
+   "mainShare": 0.25
+  },
+  "eye": {
+   "hot": [
+    [
+     120,
+     400
+    ],
+    [
+     840,
+     640
+    ],
+    [
+     1040,
+     80
+    ]
+   ],
+   "where": [
+    "next",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 15.9,
+   "words": 93,
+   "small": [
+    {
+     "t": "FRUIT",
+     "px": 16,
+     "cr": 9.95,
+     "y": 513
+    },
+    {
+     "t": "WEAPON",
+     "px": 16,
+     "cr": 12.03,
+     "y": 513
+    },
+    {
+     "t": "CREW",
+     "px": 16,
+     "cr": 12.03,
+     "y": 513
+    },
+    {
+     "t": "ULTIMATE",
+     "px": 15.9,
+     "cr": 12.03,
+     "y": 513
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     32,
+     400,
+     268,
+     36
+    ]
+   }
+  ]
+ },
+ "skills-new": {
+  "load": 456,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 10,
+   "onGrid": 0.5,
+   "mixels": [],
+   "mainShare": 0.55
+  },
+  "eye": {
+   "hot": [
+    [
+     80,
+     400
+    ],
+    [
+     480,
+     680
+    ],
+    [
+     720,
+     200
+    ]
+   ],
+   "where": [
+    "next",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 15.9,
+   "words": 98,
+   "small": [
+    {
+     "t": "WEAPON",
+     "px": 16,
+     "cr": 9.95,
+     "y": 513
+    },
+    {
+     "t": "FRUIT",
+     "px": 16,
+     "cr": 12.03,
+     "y": 513
+    },
+    {
+     "t": "CREW",
+     "px": 16,
+     "cr": 12.03,
+     "y": 513
+    },
+    {
+     "t": "ULTIMATE",
+     "px": 15.9,
+     "cr": 12.03,
+     "y": 513
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     32,
+     400,
+     268,
+     36
+    ]
+   }
+  ]
+ },
+ "skills-rich": {
+  "load": 331,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 3,
+   "onGrid": 0.33,
+   "mixels": [],
+   "mainShare": 0.66
+  },
+  "eye": {
+   "hot": [
+    [
+     520,
+     160
+    ],
+    [
+     880,
+     160
+    ],
+    [
+     720,
+     160
+    ]
+   ],
+   "where": [
+    "main",
+    "main",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 15.9,
+   "words": 103,
+   "small": [
+    {
+     "t": "FRUIT",
+     "px": 16,
+     "cr": 9.95,
+     "y": 513
+    },
+    {
+     "t": "WEAPON",
+     "px": 16,
+     "cr": 12.03,
+     "y": 513
+    },
+    {
+     "t": "CREW",
+     "px": 16,
+     "cr": 12.03,
+     "y": 513
+    },
+    {
+     "t": "ULTIMATE",
+     "px": 15.9,
+     "cr": 12.03,
+     "y": 513
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     32,
+     400,
+     268,
+     36
+    ]
+   }
+  ]
+ }
+}

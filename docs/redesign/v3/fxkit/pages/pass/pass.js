@@ -42,10 +42,10 @@
     g.fillStyle = '#F6D6B0'; for (var m = 0; m < 9; m++) g.fillRect(852 + m * 8 + (m % 2) * 4, WL + 6 + m * 6, 96 - m * 8, 2);   /* the moon on the water */ }
   function foam(t, x0, x1) { g.fillStyle = '#2E86A0'; g.fillRect(0, WL, 1280, 4); g.fillStyle = '#E8FFF9'; for (var x = 0; x < 1280; x += 24) g.fillRect(x + K.snap(Math.sin(t / 700 + x) * 4), WL - 2 + (x / 24 % 2) * 2, 14, 2);
     if (x1 > x0) for (var f = x0; f < x1; f += 16) g.fillRect(K.snap(f + Math.sin(t / 300 + f) * 4), WL - 4 - ((f / 16) % 2) * 2, 10, 4); }
-  function riseShip(t, cx, frac, id) { var sp = K.ghostShip(1), w = sp.width * 4, h = sp.height * 4, draft = 44, x0 = K.snap(cx - w / 2), top = WL + draft - h + Math.round((1 - frac) * (h - draft + 8) / 4) * 4 + (frac > 0.02 ? K.bobY(0, 1) : 0);
+  function riseShip(t, cx, frac, id) { var sp = K.ghostShip(2), w = sp.width * 2, h = sp.height * 2,   /* 316: drawn with 2x the art pixels at the page's 2 px (was 1x at 4 px: a mixel once she is seen) */ draft = 44, x0 = K.snap(cx - w / 2), top = WL + draft - h + Math.round((1 - frac) * (h - draft + 8) / 4) * 4 + (frac > 0.02 ? K.bobY(0, 1) : 0);
     var sil = SILS.a || (SILS.a = tint(sp, '#0B2C3A')), out = WL - top;
     if (out > 0) { K.glow(cx, WL - Math.min(out, 240) / 2, 150 + out * 0.5, K.GHOST, 0.05); }
-    g.save(); g.beginPath(); g.rect(0, WL, 1280, 300); g.clip(); g.drawImage(sil, x0, top, w, h); g.globalAlpha = 0.3; g.drawImage(sp, x0, top, w, h); g.restore();
+    g.save(); g.beginPath(); g.rect(0, WL, 1280, 300); g.clip(); g.drawImage(sil, x0, top, w, h); g.globalAlpha = 0.62; g.drawImage(sp, x0, top, w, h); g.globalAlpha = 1; g.restore();   /* 316: 0.3 -> 0.62, she reads under the water */
     g.save(); g.beginPath(); g.rect(0, 0, 1280, WL); g.clip(); g.drawImage(sp, x0, top, w, h); g.restore();
     foam(t, out > 8 ? x0 + 60 : 0, out > 8 ? x0 + w - 60 : 0);
     if (out > 8) for (var i = 0; i < 6; i++) { var ph = ((t / 1100 + K.hash(i, 6)) % 1); K.spark(x0 + 80 + K.hash(i, 5) * (w - 160), WL - 10 - ph * Math.min(out, 120), ph < 0.5 ? 2 : 1, K.GHOST); }
@@ -55,7 +55,7 @@
   /* ================= the top strip: three tabs, the tier, the XP ================= */
   function bar(t) { var dt = K.tier(), L = K.readyList().length, qn = questsReady();
     [['rewards', 'REWARDS', 16, 172, L], ['quests', 'QUESTS', 194, 158, qn], ['map', 'SEASON MAP', 358, 206, 0]].forEach(function (q) { var on = tab === q[0]; K.btn('tab_' + q[0], q[2], on ? 6 : 8, q[3], 46, on ? 'gold' : 'navy', q[1], { fn: function () { tab = q[0]; }, px: 26, shine: false }); if (q[4] && !on) K.sticker('' + q[4], q[2] + q[3] - 12, 12, '#F0364A', 0, 22); });
-    K.rr(588, 8, 124, 44, '#0A1226'); K.rr(590, 10, 120, 40, '#FFC02A'); g.fillStyle = '#FFE268'; g.fillRect(594, 12, 112, 8); K.txt('TIER ' + dt, 650, 40, 24, '#FFFFFF', 'center', { ink: '#8A4A06' }); K.xpBar(720, 10, 224, 40);
+    K.rr(588, 8, 124, 44, '#0A1226'); K.rr(590, 10, 120, 40, '#24346A'); g.fillStyle = '#3A4C9A'; g.fillRect(594, 12, 112, 4); K.txt('TIER ' + dt, 650, 40, 24, '#FFE268', 'center', {});   /* 316: a label, not a gold button (the eye went to it first) */ K.xpBar(720, 10, 224, 40);
     K.sticker('SEASON 1 ' + K.SEASON_TXT, 1108, 30, '#F0364A');
     if (t - tierUpT < 1300 && !K.fast) K.title('TIER UP!', tab === 'quests' ? 980 : 678, tab === 'map' ? 130 : 250, 48, K.GHOST, 'center'); }
 
@@ -65,15 +65,18 @@
     var ih = K.itemH(rw, 'M'), hx = x + 88, hy = y + 112 + (hot ? K.bobY(P ? 2 : 0) : 0); if (st === 'claimed') g.globalAlpha = 0.6; K.orbit(hx, hy - ih / 2, 84, 22, hot ? 5 : 0, '#FFFFFF', false); K.item(rw, hx, hy + (rw.k === 'chest' ? 6 : 0), 'M', t); K.orbit(hx, hy - ih / 2, 84, 22, hot ? 5 : 0, '#FFFFFF', true); g.globalAlpha = 1;
     K.sticker(P ? 'PREMIUM' : 'FREE', x + w - (P ? 64 : 46), y + 2, P ? '#7A3AB8' : '#1E8AD8', 5, 22);
     K.title(rw.name[0] + (hot && !rw.name[1] ? '!' : ''), x + 176, y + 46, 36, '#FFFFFF', 'left', w - 236); K.txt(rw.name[1] + (hot && rw.name[1] ? '!' : ''), x + 178, y + 72, 26, K.mix(col, '#FFFFFF', 0.55), 'left', { ow: 5, maxW: w - 190 });
-    if (rw.oddsNote) K.txt('ODDS SHOWN WHEN USED', x + 16, y + h - 12, 22, '#FFE878', 'left', { ow: 5, maxW: w - 30 }); else K.txt(K.what(rw), x + 16, y + h - 12, 22, '#FFFFFF', 'left', { ow: 5, maxW: w - 30 });   /* 289: a BOUGHT luck or reroll cell */
+    if (rw.oddsNote) K.txt('ODDS SHOWN WHEN USED', x + 16, y + h - 12, 22, '#FFE878', 'left', { ow: 5, maxW: w - 30 }); else K.txt(K.what(rw).toUpperCase(), x + 16, y + h - 12, 22, '#FFFFFF', 'left', { ow: 5, maxW: w - 30 });   /* 289: a BOUGHT luck or reroll cell */
     var bx = x + 176, by = y + 82;
-    if (st === 'ready') K.btn(id + '_claim', bx, by, 190, 54, 'gold', 'CLAIM', { fn: function () { K.claim(track, n, { x: hx, y: hy - ih / 2 }); }, bob: true, px: 34, phase: P ? 2 : 0 });
+    if (st === 'ready') { var many = K.readyList().length > 1;   /* 316: one gold NEXT: with 2+ ready, CLAIM ALL is gold and this CLAIM is navy */
+      K.btn(id + '_claim', bx, by, 190, 54, many ? 'navy' : 'gold', 'CLAIM', { fn: function () { K.claim(track, n, { x: hx, y: hy - ih / 2 }); }, bob: !many, px: 34, phase: P ? 2 : 0 }); }
     else if (st === 'claimed') { K.tickMark(bx + 16, by + 26); K.txt('CLAIMED', bx + 40, by + 36, 28, '#C8FFD8', 'left', { ow: 5 }); }
     else if (st === 'locked') { K.btn(id + '_unlock', bx, by, 190, 54, 'plum', 'PREMIUM', { fn: K.openOffer, px: 28, shine: false }); K.lockMark(bx + 190, by + 8); }
     else { K.rr(bx, by + 4, 190, 44, '#0A1226'); K.rr(bx + 2, by + 6, 186, 40, '#16203E'); K.txt((n - dt) + (n - dt === 1 ? ' TIER AWAY' : ' TIERS AWAY'), bx + 95, by + 35, 24, '#C8D0DC', 'center', { ow: 0, maxW: 170 }); if (P && !K.S.premium) K.lockMark(bx + 190, by + 8); }
     if (rw.k === 'skill' || rw.k === 'fleet') K.hit(x, y, 170, h, id + '_film', function () { K.film(rw.k === 'fleet' ? 'fleet' : rw.id); }); }
   function premiumPill(x, y, w, h) { var L = K.readyList();
-    if (!K.S.premium) { K.btn('premium', x, y, w, h, 'lime', 'PREMIUM ' + K.PRICE, { robux: true, fn: K.openOffer, px: 36, bob: true, phase: 3 }); if (!alt) K.txt(K.premReady() + ' REWARDS READY IF YOU UNLOCK', x + w / 2, y - 6, 24, '#FFE878', 'center', {}); }
+    if (!K.S.premium) { var pr = K.premReady(), wait = L.length > 0, sx = wait ? 88 : 0, sy = wait ? 8 : 0;   /* 316: while a CLAIM waits, PREMIUM steps down (smaller, still)  */
+      K.btn('premium', x + sx, y + sy, w - sx * 2, h - sy * 2, 'lime', 'PREMIUM ' + K.PRICE, { robux: true, fn: K.openOffer, px: wait ? 28 : 36, bob: !wait, phase: 3 });
+      if (!alt && pr > 0) K.txt(pr === 1 ? '1 MORE PRIZE WITH PREMIUM' : pr + ' MORE PRIZES WITH PREMIUM', x + w / 2, y - 6 + sy, 24, wait ? '#C8D0DC' : '#FFE878', 'center', {}); }
     else if (L.length) { KIT.V.allFrom = { x: x + w / 2, y: y - 20 }; K.btn('claimall', x, y, w, h, 'gold', 'CLAIM ALL (' + L.length + ')', { fn: K.claimAll, px: 34, bob: true }); }
     else { K.rr(x, y + 8, w, h - 16, '#0A1226'); K.rr(x + 2, y + 10, w - 4, h - 20, '#16203E'); K.txt('ALL CLAIMED. KEEP SAILING.', x + w / 2, y + h / 2 + 8, 24, '#C8FFD8', 'center', { ow: 0 }); } }
 
@@ -96,14 +99,15 @@
     /* where you are: a gold bubble on the LEFT of the rail (it never covers a tile) */
     K.rr(gx - 56, yb - 20, 44, 40, '#0A1226'); K.rr(gx - 54, yb - 18, 40, 36, '#FFC02A'); g.fillStyle = '#FFE268'; g.fillRect(gx - 50, yb - 16, 32, 6); g.fillStyle = '#0A1226'; g.fillRect(gx - 12, yb - 4, 8, 8); K.txt('' + dt, gx - 34, yb + 10, 24, '#FFFFFF', 'center', { ink: '#8A4A06' }); }
   function browse(t, x, y, w) { var dt = K.tier(); K.btn('prev', x, y, 50, 46, 'navy', '<', { fn: function () { setSel(sel - 1); }, px: 30 }); K.btn('next', x + w - 50, y, 50, 46, 'navy', '>', { fn: function () { setSel(sel + 1); }, px: 30 });
-    K.rr(x + 58, y + 2, w - 116, 42, '#0A1226'); K.rr(x + 60, y + 4, w - 120, 38, sel <= dt ? '#2FB84A' : '#24346A'); g.fillStyle = 'rgba(255,255,255,0.3)'; g.fillRect(x + 64, y + 6, w - 128, 4);
+    K.rr(x + 58, y + 2, w - 116, 42, '#0A1226'); K.rr(x + 60, y + 4, w - 120, 38, sel <= dt ? '#1E5A3A' : '#24346A'); g.fillStyle = 'rgba(255,255,255,0.14)';   /* 316: the tier strip was bright green, the eye's first stop; it is a label, not the NEXT */ g.fillRect(x + 64, y + 6, w - 128, 4);
     K.txt('TIER ' + sel + (sel === dt ? '  ·  YOU ARE HERE' : sel < dt ? '  ·  REACHED' : ''), x + w / 2, y + 33, 26, '#FFFFFF', 'center', { ow: 5, maxW: w - 130 }); }
   function rewards(t) { var dt = K.tier(), leftN = 30 - dt, frac = rf(shownP), L = K.readyList();
-    dusk(t); var far = K.ghostShip(0.34), fs = SILS.b || (SILS.b = tint(far, '#0A2634')); g.drawImage(fs, 444, 470, far.width * 4, far.height * 4); g.drawImage(fs, 790, 492, far.width * 4, far.height * 4);
+    dusk(t); var far = K.ghostShip(0.68), fs = SILS.b || (SILS.b = tint(far, '#0A2634')); g.drawImage(fs, 444, 470, far.width * 2, far.height * 2); g.drawImage(fs, 790, 492, far.width * 2, far.height * 2);
     riseShip(t, 678, frac); ladder(t);
-    K.title(leftN > 0 ? leftN + ' TIERS UNTIL SHE RISES' : 'SHE HAS RISEN, CAPTAIN', 678, 442, 48, '#FFFFFF', 'center'); K.txt('GHOST FLEET, MYTHICAL SKILL', 678, 474, 24, '#FF8AA8', 'center', {});
-    var two = L.length > 1 && !K.S.premium; K.btn('film', two ? 450 : 568, 488, 220, 46, 'navy', 'WATCH HER FIRE', { fn: function () { K.film('fleet'); }, px: 24 });
-    if (two) { KIT.V.allFrom = { x: 104, y: 220 }; K.btn('claimall', 686, 488, 220, 46, 'gold', 'CLAIM ALL (' + L.length + ')', { fn: K.claimAll, px: 24, phase: 1500 }); }
+    /* 316: the line sits in the sky above the waterline and points at her: the ghost ship under the water is the WOW, not covered by words */
+    K.title(leftN > 0 ? leftN + ' TIERS UNTIL SHE RISES' : 'SHE HAS RISEN, CAPTAIN', 678, 290, 48, '#FFFFFF', 'center'); K.txt(leftN > 0 ? 'THE GHOST FLEET (MYTHICAL SKILL) UNDER THE SEA' : 'GHOST FLEET, MYTHICAL SKILL', 678, 324, 24, '#FF8AA8', 'center', {});
+    var two = L.length > 1 && !K.S.premium; K.btn('film', two ? 450 : 568, 528, 220, 46, 'navy', 'WATCH HER FIRE', { fn: function () { K.film('fleet'); }, px: 24 });
+    if (two) { KIT.V.allFrom = { x: 104, y: 220 }; K.btn('claimall', 686, 528, 220, 46, 'gold', 'CLAIM ALL (' + L.length + ')', { fn: K.claimAll, px: 24, phase: 1500, bob: true }); }
     if (K.dev) K.btn('addtier', 568, 540, 220, 38, 'navy', '+1 TIER (TEST)', { fn: K.addTier, px: 22 });
     browse(t, 16, 62, 404); prizeCard('f', sel, 16, 130, 404, 164, t); prizeCard('p', sel, 16, 322, 404, 164, t); premiumPill(16, 518, 404, 58); }
 

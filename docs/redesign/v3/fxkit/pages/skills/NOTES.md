@@ -140,3 +140,11 @@ Re-make the films: `cd lab/rec && NODE_PATH=$(npm root -g) node record.js` (figh
 ## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
 Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
 - In the game the WEAPON card is the weapon in hand (PLAYER.equipped.weapon, armory art via M4/M4ART loaded in index.html), tap = ARMORY; the page opens on FRUIT. The WEAPON tab's moves still write PLAYER.loadout.weapon (p3-pages-walk needs it). Crew-card tiles/cards say the move's full card name (FULL BROADSIDE, LAST BOTTLE, CHECK-/MATE, STING/OPERA-/TION). snd() asks only for sfx that exist (ui_tap, ding): no slam/ring_lock/reveal 404s.
+
+## Brief 316-P (2026-12-17 ~08:30 UTC, helper P1, Opus 5.5): the page gate's top 3
+Backups *.bak-316 (skills.js, skills.css, check.js unchanged). Stills: docs/reviews/2026-12-17-pagegate-run1/fixes-p1/skills-*.jpg.
+- Opens on something OWNED: with a fruit on FRUIT (as before), with no fruit on the WEAPON move (its fight clip), not on the padlock.
+- The big preview picture (fruit or lock) is now Scale3x of its art (3x the art pixels, no new colours) drawn at the page's 3 px (was the 32-px art at 9 px). pixelgrid on the SALT crop: 84% on grid 3, PASS.
+- ONE gold NEXT: GO TO ROLLS is gold (the cast plate, white word). With no fruit the block reads NEXT: GET YOUR FIRST FRUIT / FREE FRUIT ROLL (when PLAYER.rollsFree.fruit > 0) and shows on every tab with one row of tiles.
+- The SNEAK PEEK FILM tag: #FF3C6E -> #C8184A (white 3.4:1 -> 5.7:1).
+- check.js 0 fails, 0 errors. Not done: the 82-103 words (the YOUR LOADOUT and hint panels stay text).

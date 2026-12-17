@@ -201,8 +201,8 @@
     var dragY = null; el.gwrap.addEventListener('pointerdown', function (e) { dragY = e.clientY; }); addEventListener('pointerup', function () { dragY = null; });
     addEventListener('pointermove', function (e) { if (dragY === null) return; var k = (SHELL.scale || 1), d = (e.clientY - dragY) / k; if (Math.abs(d) > 60) { scroll(d < 0 ? 1 : -1); dragY = e.clientY; } });
     /* MORE TO FIND: the locked ones, grouped by where they come from (covers the grid) */
-    el.hint = mk('div', 'sk-hint', el.gwrap); mk('div', 'h ink2', el.hint, 'YOU HOLD ONE FRUIT, PLUS ONE IN STORAGE.'); el.hintT = mk('div', 't', el.hint, 'A NEW FRUIT REPLACES YOURS. EAT IT HERE TO SWAP WITH THE ONE IN STORAGE.');
-    var gr = mk('div', 'sk-pl sk-goroll sk-btn ink2', el.hint, 'GO TO ROLLS'); gr.setAttribute('data-k', 'go-rolls'); press(gr, function () { snd('ui_tap', .3); if (window.SHELL && SHELL.go) SHELL.go('rerolls'); });
+    el.hint = mk('div', 'sk-hint', el.gwrap); el.hintH = mk('div', 'h ink2', el.hint, 'YOU HOLD ONE FRUIT, PLUS ONE IN STORAGE.'); el.hintT = mk('div', 't', el.hint, 'A NEW FRUIT REPLACES YOURS. EAT IT HERE TO SWAP WITH THE ONE IN STORAGE.');
+    var gr = el.goroll = mk('div', 'sk-pl sk-goroll sk-btn ink2', el.hint, 'GO TO ROLLS'); gr.setAttribute('data-k', 'go-rolls'); press(gr, function () { snd('ui_tap', .3); if (window.SHELL && SHELL.go) SHELL.go('rerolls'); });
     el.find = mk('div', 'sk-find', col); el.findH = mk('div', 'h ink2', el.find, ''); var fx = mk('div', 'x sk-btn ink2', el.find, 'X'); fx.setAttribute('data-k', 'find-close'); press(fx, function () { el.find.classList.remove('on'); });
     el.findL = mk('div', 'l', el.find);
     /* the screen */
@@ -274,8 +274,9 @@
     el.rows = Math.ceil(i / COLS); var max = Math.max(0, el.rows - 3); if (scrollRow > max) scrollRow = max; place();
     SLOTS.forEach(function (s) { var t = el.tabs[s], o = list(s); t.classList.toggle('on', s === cur.slot); t.firstChild.textContent = s; });
     var L0 = list(cur.slot); el.fOwn.textContent = 'OWNED ' + L0.all.filter(owned).length + '/' + L0.all.length;
-    el.hint.style.display = cur.slot === 'FRUIT' && !F.fav && F.rar < 0 ? '' : 'none';
-    if (GM) { el.hintT.textContent = 'A NEW FRUIT REPLACES YOURS. THE ONE IN STORAGE SWAPS ON THE ROLLS PAGE.'; el.loS.textContent = cur.slot === 'CREW' ? 'CREW CARD = THE MATE IN FRONT ON THE CREW PAGE.' : cur.slot === 'WEAPON' ? 'WEAPON CARD = THE WEAPON IN YOUR HAND. TAP IT: ARMORY.' : 'YOUR FOUR FIGHT CARDS. TAP ONE TO CHANGE IT.'; }
+    var noF = GM && !P.fruit, free = noF && P.rollsFree && P.rollsFree.fruit > 0;   /* 316: with no fruit, the NEXT (get one) shows on every tab that has room under its tiles */
+    el.hint.style.display = (cur.slot === 'FRUIT' || (noF && el.rows <= 1)) && !F.fav && F.rar < 0 ? '' : 'none';
+    if (GM) { el.hintH.textContent = noF ? 'NEXT: GET YOUR FIRST FRUIT' : 'YOU HOLD ONE FRUIT, PLUS ONE IN STORAGE.'; el.hintT.textContent = noF ? 'A FRUIT IS A BIG MOVE FOR YOUR FRUIT CARD.' + (free ? ' YOUR FIRST FRUIT ROLL IS FREE.' : ' ROLL ONE ON THE ROLLS PAGE.') : 'A NEW FRUIT REPLACES YOURS. THE ONE IN STORAGE SWAPS ON THE ROLLS PAGE.'; el.goroll.textContent = free ? 'FREE FRUIT ROLL' : 'GO TO ROLLS'; el.loS.textContent = cur.slot === 'CREW' ? 'CREW CARD = THE MATE IN FRONT ON THE CREW PAGE.' : cur.slot === 'WEAPON' ? 'WEAPON CARD = THE WEAPON IN YOUR HAND. TAP IT: ARMORY.' : 'YOUR FOUR FIGHT CARDS. TAP ONE TO CHANGE IT.'; }
     el.fOwn.classList.toggle('on', F.owned); el.fFav.classList.toggle('on', F.fav); el.fRar.textContent = F.rar < 0 ? 'ALL RARITIES' : RN[F.rar]; el.fRar.style.color = F.rar < 0 ? '' : RC[F.rar]; el.fSort.textContent = SORTS[F.sort];
   }
   function openFind() {
@@ -341,14 +342,24 @@
     for (i = 0; i < 6; i++) { x.fillStyle = mixc('#0A1226', RD[s.r], i / 5 * .8); x.fillRect(0, i * 60, 640, 60); }
     for (i = 0; i < 40; i++) { x.fillStyle = i % 4 ? 'rgba(255,255,255,.25)' : RC[s.r]; x.fillRect((i * 97 + 31) % 640 - (i * 97 + 31) % 3, (i * 53 + 7) % 330 - (i * 53 + 7) % 3, 3, 3); }
     if (s.k === 'bust') img('pics/bust-' + s.mate + '.png', function (im) { x.drawImage(im, 0, 0, 80, 84, 36, 54, 240, 252); });
-    else if (s.id === 'nofruit') { var lk = SHELL.test.icon('lock'); x.drawImage(lk, 120 - Math.round(lk.width * 9 / 6) * 3, 180 - Math.round(lk.height * 9 / 6) * 3, lk.width * 9, lk.height * 9); }
-    else img(s.pic, function (im) { x.drawImage(im, 0, 0, 32, 32, 48, 36, 288, 288); });
+    else if (s.id === 'nofruit') { var lk = x3(SHELL.test.icon('lock')); x.drawImage(lk, 120 - Math.round(lk.width * 3 / 6) * 3, 180 - Math.round(lk.height * 3 / 6) * 3, lk.width * 3, lk.height * 3); }
+    else img(s.pic, function (im) { var c32 = cv(32, 32); c32.getContext('2d').drawImage(im, 0, 0, 32, 32, 0, 0, 32, 32); x.drawImage(x3(c32), 0, 0, 96, 96, 48, 36, 288, 288); });
     x.fillStyle = '#05070F'; x.fillRect(306, 96, 312, 3);
     var w = s.k === 'bust' && window.C276 ? C276.BY[s.mate] : null;
     txtc(x, s.name, 318, 84, 40, '#FFFFFF'); txtc(x, w ? '"' + w.shout + '"' : '', 318, 136, 26, RC[s.r]);
     wrapc(x, s.line, 318, w ? 180 : 140, 24, 300, '#E8EEFF');
     if (s.id !== 'nofruit') txtc(x, 'NO CLIP YET: THIS IS ITS PICTURE', 318, 336, 20, '#9FB0DA');
   }
+  /* 316 (page gate, ART-DIRECTION R8): Scale3x. A small picture shown big gets 3x the art pixels (edges re-drawn from the neighbours, no new colours) and is then drawn
+     at the page's 3 screen px per art px, instead of fat 9-px pixels beside the 3-px tiles. */
+  var X3 = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+  function x3(src) { if (X3 && X3.has(src)) return X3.get(src); var w = src.width, h = src.height, d = src.getContext('2d').getImageData(0, 0, w, h), a = new Uint32Array(d.data.buffer), o = cv(w * 3, h * 3), od = o.getContext('2d').createImageData(w * 3, h * 3), b = new Uint32Array(od.data.buffer), W3 = w * 3, X, Y;
+    function P(xx, yy) { xx = xx < 0 ? 0 : xx >= w ? w - 1 : xx; yy = yy < 0 ? 0 : yy >= h ? h - 1 : yy; return a[yy * w + xx]; }
+    for (Y = 0; Y < h; Y++) for (X = 0; X < w; X++) { var A = P(X - 1, Y - 1), B = P(X, Y - 1), C = P(X + 1, Y - 1), D = P(X - 1, Y), E = P(X, Y), F = P(X + 1, Y), G = P(X - 1, Y + 1), H = P(X, Y + 1), I = P(X + 1, Y + 1), e = [E, E, E, E, E, E, E, E, E];
+      if (B !== H && D !== F) { e[0] = D === B ? D : E; e[1] = (D === B && E !== C) || (B === F && E !== A) ? B : E; e[2] = B === F ? F : E; e[3] = (D === B && E !== G) || (D === H && E !== A) ? D : E;
+        e[5] = (B === F && E !== I) || (H === F && E !== C) ? F : E; e[6] = D === H ? D : E; e[7] = (D === H && E !== I) || (H === F && E !== G) ? H : E; e[8] = H === F ? F : E; }
+      for (var k = 0; k < 9; k++) b[(Y * 3 + ((k / 3) | 0)) * W3 + X * 3 + k % 3] = e[k]; }
+    o.getContext('2d').putImageData(od, 0, 0); if (X3) X3.set(src, o); return o; }
   function txtc(x, t, X, Y, px, col) { x.font = px + 'px "Jersey 25", monospace'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; x.strokeStyle = '#05070F'; x.lineWidth = px >= 30 ? 6 : 4; x.strokeText(t, X, Y); x.fillStyle = col; x.fillText(t, X, Y); }
   function wrapc(x, t, X, Y, px, w, col) { x.font = px + 'px "Jersey 25", monospace'; var ws = t.split(' '), line = '', y = Y; ws.forEach(function (wd) { var n = line ? line + ' ' + wd : wd; if (x.measureText(n).width > w && line) { txtc(x, line, X, y, px, col); line = wd; y += px + 4; } else line = n; }); if (line) txtc(x, line, X, y, px, col); }
   /* THE SCREEN: the film is ART PIXELS x2 (films/px-*.webm, lossless); a window of 213 x 120 art px is drawn at exactly 3 screen px per art px.
@@ -442,7 +453,7 @@
     if ((bad || opt.fresh) && P.isNewGame) { P.skills.own = {}; SLOTS.forEach(function (sl) { P.skills.own[LO0[sl]] = 0; }); P.skills.isNew = {}; P.skills.fav = {}; }   /* 289: a NEW GAME (state.js) owns only the four starting cards, no mock shelf */
     prep(); fromContract(bad && !opt.fresh ? old : null, !opt.fresh); if (GM) { gameLoadout(); toContract(); if (P.changed) P.changed('skills'); } if (opt.many) many();
     build(stage);
-    var s0 = opt.sel && BY[opt.sel] ? BY[opt.sel] : BY[P.skills.loadout[GM ? 'FRUIT' : 'WEAPON']] || BY[P.skills.loadout.WEAPON];   /* 310-C: in the game the WEAPON card is the armory's, so the page opens on FRUIT */ cur.slot = s0.slot; renderCards(); select(s0.id, false);
+    var s0 = opt.sel && BY[opt.sel] ? BY[opt.sel] : BY[P.skills.loadout[GM && P.fruit ? 'FRUIT' : 'WEAPON']] || BY[P.skills.loadout.WEAPON];   /* 316: no fruit = open on the WEAPON move (owned), not the padlock */   /* 310-C: in the game the WEAPON card is the armory's, so the page opens on FRUIT */ cur.slot = s0.slot; renderCards(); select(s0.id, false);
     API.ready = true;
   }
   function BY_ok(lo) { prep(); return SLOTS.every(function (s) { return BY[lo[s]] && BY[lo[s]].slot === s; }); }
