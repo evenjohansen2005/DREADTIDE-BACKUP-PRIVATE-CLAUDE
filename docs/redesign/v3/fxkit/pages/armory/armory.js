@@ -21,7 +21,9 @@
   function nameOf(id) { if (NAMES[id]) return NAMES[id]; var e = entry(id); return (e && e.name) || WN[C2K.indexOf(String(id).slice(3))] || String(id); }
   function plusOf(id) { var e = entry(id); return e ? Math.max(0, Math.min(10, +e.plus || 0)) : 0; }
   /* POWER with the forge's + level (forge-data.js: DMG x GMUL x (1 + 0.06 x plus)); plus 0 = the old number */
-  function power(id, g) { return window.FORGE_DATA ? FORGE_DATA.power(rarOf(id), g, plusOf(id)) : R(DMG[rarOf(id)] * GMUL[g]); }
+  function starsOf(id) { var e = entry(id); return e ? Math.max(0, Math.min(5, +e.stars || 0)) : 0; }
+  var STAR_BONUS = 0.10;   /* +10% POWER per star (max 5), the same knob the chest's +1 STAR uses (brief 312-A; not yet in DECISIONS) */
+  function power(id, g) { var p = window.FORGE_DATA ? FORGE_DATA.power(rarOf(id), g, plusOf(id)) : R(DMG[rarOf(id)] * GMUL[g]); return R(p * (1 + STAR_BONUS * starsOf(id))); }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function pct(p) { var x = p * 100; return (x === R(x) ? x : x.toFixed(1)) + '%'; }
   function el(tag, cls, par, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; if (par) par.appendChild(e); return e; }
