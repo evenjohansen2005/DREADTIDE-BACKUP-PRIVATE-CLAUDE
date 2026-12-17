@@ -1,22 +1,22 @@
-# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 07:04 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
+# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 08:19 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
 
-READ FIRST: docs/HANDOFF-2026-12-17.md (the entry point), docs/LEARNING-2026-12-17.md (what this session learned), docs/research/2026-12-17-answer-309.md (the night's order and my own roadmap), docs/NIGHT-LOG.md (what happened tonight, newest at the bottom), docs/helpers/LEDGER.md (every helper, what its brief missed).
+READ FIRST: docs/HANDOFF-2026-12-17.md, docs/LEARNING-2026-12-17.md, docs/NIGHT-LOG.md (tonight, newest at the bottom), docs/research/2026-12-17-coreloop-fix.md (MY VERSION plan), docs/helpers/LEDGER.md (every helper + what its brief missed).
 
-## THE NIGHT (owner 308 + 309): autonomous work until he stops it. He may answer ONE more message, then sleeps.
-- His 309 rulings: NO count cap on helpers (launch on value: a checkable deliverable + a gate + a reason; max 3 at once); DREADTIDE may be updated WHENEVER after my gates; YES to all 7 items (fishing: only the captain crop + BELI); a LEAVE LOG tester is crucial; NO hourly videos: research 40-60 real Roblox videos first, then genuinely good content to his private feed; I decide when a new chat starts; customization v1 asked.
-- Open questions to him (06:58 UTC; my defaults if no answer): Higgsfield credits = none spent; morning report = a page + a short chat note; customization v1 on the fight rig behind a switch.
+## THE NIGHT (his 308-320; he may still send messages, then sleeps)
+- MY VERSION (his 318): main = my own version of the game, built in full (no switches), one commit per feature. The OLD game is saved: live DREADTIDE untouched (v 1797485131-8b3e) + git branch saved/dreadtide-1797485131 (39b504a). My version is shown as a SEPARATE artifact in the morning; DREADTIDE changes only on his word.
+- PAGE GATE (his 319): every page must pass measurements + 3 stranger judges + me (brief 313-G). NO colour-blindness work anywhere (his 168 + 320).
+- Music: STOPPED (his 318). Videos: after the game work, built on the earlier research + HIS-VOTES (his 314).
+- Helpers: no count cap (his 309), launch on value; Opus 5.5 medium; every helper gets a LEDGER row.
 
-## STATE
-- DONE + committed tonight: the save of level/wave between pages; 307-A (deck crew from PLAYER.crew, CREW + FRUIT cards) f4aa471; 307-B (one crew/fruit/loadout on CREW/ROLLS/SKILLS) 8ca316b; 307-C (13 crew/fruit clips in lab crewfruit/) ac72001. Robots: p3-robot 0 fails (checks moved to card keys), p3-weapon 0, onecrew 17 ok, crew-robot 12 cases 0 errors, save check ok.
-- NOT LIVE YET: DREADTIDE is still v 1797485131-8b3e (rollback point). Reason: in the real fight a crew move draws the clip's own foes (an extra fishman) and the cast bunches; fixed by 310-A first.
-- RUNNING (launched 07:02 UTC, Opus 5.5 medium):
-  - 310-A MOVES IN THE REAL FIGHT (fight/lab/slice2/* + crewfruit/*): the fight's own enemies, mate from its deck spot drawn once, SALT/SNACK TIME redone, EPIC moves bigger, numbers readable, PLAYER.afkPerHour = 15% of the measured active rate.
-  - 310-B LEAVE LOG (tools/playtest/, docs/playtest/2026-12-17-leave/): 30 real minutes of a new player on a frozen copy (port 8781), metrics + 3 persona judges, every leave moment; answers his chest question with data.
-  - 310-C HIS ITEMS ON THE PAGES (skills, armory, ranks, guild, daily, pass, rolls, shop, upgrades SND, state.js afk default, sea/out captain+BELI only) + 307-B's 4 faults.
-- Servers: 8765 = background task bh9mulpwy (started 07:03 UTC, stops ~09:03); reminder trig_01CkcxbqfTWcuykKkgaw3GFP at 08:55 to restart it.
-- Git rule while helpers write: commit ONLY my own files by name; push only if origin has not moved (fetch, compare); never `git add -A`, never pull --rebase/autostash over their files.
+## STATE (all committed and pushed unless marked)
+- Done tonight: save between pages; one crew/fruit/loadout everywhere (307-A/B); 13 crew/fruit clips (307-C, lab); his 7 items on the pages (310-C); chest choice + duplicates as stars + dock badges (312-A); armory power keeps stars (me); LEAVE LOG run 1 (310-B: held ~2 min; tap meaningless with AUTO; no doubloon sink; same boss 10 seas); GitHub scout (311-G); handoff design; music analysis (stopped).
+- RUNNING: 310-A (the 13 moves in the REAL fight: own foes, mate drawn once, SALT/SNACK TIME redone, numbers, afkPerHour); 311-V (video study, building on the earlier research); 313-G (page gate + run 1); 314-T (tools upgrade: portable paths, tools/README index, vdiff, pixel snap, shot list, selftest.sh).
+- Servers: 8765 = background task bh9mulpwy (started 07:03, stops ~09:03); reminder trig_01CkcxbqfTWcuykKkgaw3GFP at 08:55 restarts it.
 
-## NEXT (in order; docs/research/2026-12-17-answer-309.md section 9)
-1. Check each 310 report (pictures enlarged, re-measure two claims, robots), ledger row, commit by name. After 310-A passes: ship.py prepare + robots, then UPDATE DREADTIDE (note the new version id here, the old one is the rollback).
-2. Next helpers when slots free: weapon art at one pixel size (item 6: the 7 reveal weapons + the rusted cutlass); the hook switches built from the leave log; OLD LANCE as the sea-2 boss; customization v1 model sheet; video research (40-60 real Roblox videos, yt-dlp from PyPI; TikTok and YouTube answer from here); the past-helper pass for BRIEF-CRAFT.md; the brief-a-helper project skill.
-3. Hand off to a fresh session near my 2nd compaction (pack: HANDOFF, LEARNING, NIGHT-LOG, LEDGER/BRIEF-CRAFT, answer-309, NOW).
+## NEXT (my version; docs/research/2026-12-17-coreloop-fix.md)
+1. When 310-A reports: check in the real fight (strips enlarged), commit, then ONE fight helper for F3 goal ladder, F4 crew HP scaling, F5 LUCK panel only on rare+ / CLAIM by the chest / the duplicate card shows YOUR new total, B2 AUTO off until the first boss + BREAK "TAP NOW", B5 cold open.
+2. B1 THE LEVER: the forge's +1 (forge-data.js: +1 LEGENDARY = 2,400 doubloons + 16 iron, +6% power each) reachable from the fight HUD and the defeat panel; the fight pays IRON as REWARDS-286 plans (today it pays none, so the armory badge cannot fire); 1-2 s in-fight pops carry iron (the leave log: small chests only as pops that feed something you can spend). Make the +1 FELT (power count-up, the blade glows).
+3. B3 chests unlock systems (a crew roll TICKET -> ROLLS page, a fruit ticket -> the FRUIT card), B4 OLD LANCE as the sea-2 boss.
+4. Page gate fixes on the worst pages; leave robot run 2 on my version (+ rules: KEEP the better weapon, try the dock every 3 min).
+5. Morning: my version as a separate artifact + a report page; then videos.
+6. Hand off only when I am really near full (he: ~70% left at 07:49), with the skills + short handoff + exam (docs/research/2026-12-17-handoff-design.md).
