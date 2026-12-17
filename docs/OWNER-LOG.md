@@ -4511,3 +4511,8 @@ Told him in chat (328-329, ~08:48 UTC): docs/CREATIVE-CHARTER.md written: the fr
 "We should perhaps have a 2nd video that runs no ads since my last ads got me 10 profile viewsx maybe more from for u page but I cant see that"
 Reading (mine): his earlier ad brought only ~10 profile views; he wants a SECOND video posted organically (no ads), and he cannot see how many views came from the For You page.
 Told him in chat (330, ~08:55 UTC): agree: a profile with one video converts few visitors; organic posts are free and test the format; where to see For You views: TikTok Studio -> the video -> Analytics -> traffic source (For You %) and the Promote results page for the paid part (organic = total - promoted). Helper 318-V launched: two organic clips from the REAL game (13 moves rarest last; the chest that climbs), judged, the passing ones to his private Discord feed.
+
+## 331 (2026-12-17 08:54 UTC)
+"Try differenr concepts too perhaps? Didnt u do a whole research on this IN THIS CHAT"
+Reading (mine): the two clip ideas I named (13 moves rarest last, the chest that climbs) are my own older ideas; he points out that the video study done in this chat found what works (a stake, pulls/chests, frame 0 power, its 5 ideas) and wants different concepts tried from it.
+Told him in chat (331, ~08:56 UTC): he is right; the helper now writes four scripts from the video study (10 CHESTS ONE IS CALAMITY = the pull format; LEVEL 1 vs MAX = wordless music montage for the PH/BR/ID ad; DEVLOG Day 1 = honest series; + 13 moves rarest last), ranks them by the measured evidence, finishes the best three, playbook lengths, library music, and a no-music export for a trending in-app sound.
