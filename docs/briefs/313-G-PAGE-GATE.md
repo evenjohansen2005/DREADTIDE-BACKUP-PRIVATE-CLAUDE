@@ -10,7 +10,7 @@ Written 2026-12-17 ~08:04 UTC (machine time) by the orchestrator (Opus 5.5). Hel
 ## Read first (only these; BUILD ON what exists, do not reinvent)
 1. docs/PLAYBOOK.md rules 46-52 (the eleven UNDERSTANDING TESTS U1-U11 and the SAFETY VALVE 49: a rule that would delete something he liked loses).
 2. docs/briefs/ART-DIRECTION.md and docs/briefs/HIS-TASTE.md IN FULL, docs/DISLIKES.md, docs/NORTH-STAR.md (the bar: extravagant, a movie, amaze instantly).
-3. The existing tools: tools/salience.py (where the eye goes first), tools/pixelgrid.py and tools/pixlint.py (pixel grid), tools/cvd_check.py (colour blindness), tools/motionlint.py, tools/judge/ (earlier judge packs). Read their headers and USE them.
+3. The existing tools: tools/salience.py (where the eye goes first), tools/pixelgrid.py and tools/pixlint.py (pixel grid), tools/motionlint.py, tools/judge/ (earlier judge packs). Read their headers and USE them.
 4. The pages: the shell routes in docs/redesign/v3/fxkit/pages/shared/shell.js (SHELL.routes); open each with ?game=1 (a new player).
 
 ## Files you own (and ONLY these)
@@ -22,7 +22,6 @@ A. MEASURED (by tools):
 - PIXEL: art on ONE pixel grid per scene (pixelgrid/pixlint on the main art: >= 80% on its grid; flag any object drawn at a different pixel size beside it).
 - EYE: tools/salience.py: the top-3 salient regions; PASS if the page's main thing or its one NEXT is among them.
 - TEXT: smallest text height in px and its contrast ratio (WCAG: >= 4.5:1 for small text); count of words on screen; count of buttons that look primary (gold/green big): exactly ONE primary NEXT.
-- COLOUR: rarity / state colours pass cvd_check (no pair under ~10 CIEDE2000 for common colour blindness).
 - HONEST: no fake data shown as the player's own (rank, guild, names) in the NEW state.
 B. JUDGED (from STILLS ONLY, before reading any code or notes about the page): judge each still as 3 strangers: J1 an 11-year-old Roblox player, J2 an idle-game fan, J3 an art director who knows HIS-TASTE. Each answers the 5-second questions (what is this page for? what do you tap next? what does <main item> do?) and scores APPEAL 1-10 with the one thing that pulls it down and the one thing worth a screenshot. UNDERSTOOD = answers match ANSWERS.md (write ANSWERS.md from the code BEFORE judging, then judge the stills as if you had not).
 C. EXTRA criteria (the orchestrator's): ONE WOW (each page has one thing a player would screenshot), CONSISTENCY (the same button language, currency icons and pixel size as the other pages), STATES (new / mid / rich look right; no empty page without a promise of what will fill it).
@@ -33,3 +32,5 @@ All 11 pages (fight, armory, skills, rolls, fishing, crew, daily, pass, store, r
 
 ## Report (under 200 words, worst first)
 The 3 worst pages and why (measured + judged); how many pass; the most common failure across pages; what you did NOT check.
+
+## CHANGED 08:07 UTC (owner 320 + 168): the colour-blindness check is DROPPED from this gate and tools/cvd_check.py is deleted. No colour-blindness work anywhere (HIS-TASTE hard rule, entry 168).
