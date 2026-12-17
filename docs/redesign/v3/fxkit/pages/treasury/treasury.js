@@ -212,7 +212,31 @@
       RFRUIT = { tab: l.canvas() }; for (var k in FRUIT) RFRUIT[k] = FRUIT[k].canvas(); } catch (e) { ERR.push('fruits ' + e.message); RFRUIT = null; } return RFRUIT; }
   function fruitArt(id) { var F = rollsFruits(); return (F && F[id]) || null; }
   /* a rolls fruit, centred on cx, its top at y, m screen px per art px; false when the art is missing (then the caller draws its stand-in) */
-  function fruitAt(id, cx, y, m) { var f = fruitArt(id); if (!f) return false; g.drawImage(f, R((cx - f.width * m / 2) / 2) * 2, R(y / 2) * 2, f.width * m, f.height * m); return true; }
+  /* 316-P2: THE LANTERN RE-BAKED at 96 x 96 art px for the FEATURED banner, drawn at 2 screen px like the captain beside it (it was the 32-px fruit blown up to 6-px pixels = a mixel).
+     Same design as the rolls page's fruit (red faceted paper lantern, gold light inside, dark ribs, lure stem, tassel), with the detail the bigger size allows. */
+  var BIGF = {};
+  function bigLantern() { if (BIGF.lantern !== undefined) return BIGF.lantern; BIGF.lantern = null; if (!window.PIX) return null;
+    try { var X = window.PIX, b = X.L(96, 96), c = X.L(96, 96), o = X.L(96, 96);
+      /* stem and lure hook (behind) */
+      c.curve([48, 16], [50, 1], [71, 5], '#6A4A2A', 4); c.rect(70, 4, 5, 10, '#6A4A2A'); c.rect(67, 12, 8, 3, '#6A4A2A'); c.atop(function () { c.curve([47, 15], [49, 2], [70, 5], '#9A7046', 1); c.rect(71, 5, 1, 7, '#9A7046'); });
+      /* the faceted body: light, mid, shadow */
+      b.poly([[48, 20], [73, 32], [82, 57], [67, 85], [29, 85], [14, 57], [23, 32]], '#FF2E63');
+      b.atop(function () { b.poly([[60, 25], [73, 32], [82, 57], [67, 85], [56, 85], [68, 57]], '#D81E4E'); b.poly([[66, 28], [73, 32], [82, 57], [67, 85], [61, 85], [73, 57]], '#B8163F');
+        b.poly([[23, 32], [33, 27], [22, 57], [31, 85], [29, 85], [14, 57]], '#FF5A85');
+        /* the light inside, cut to flat rings */
+        b.ell(46, 56, 23, 28, '#FF7A3A'); b.ell(46, 56, 19, 24, '#FFB02A'); b.ell(46, 56, 15, 19, '#FFD23C'); b.ell(46, 56, 10, 14, '#FFF6C8'); b.ell(46, 55, 5, 8, '#FFFFFF');
+        /* ribs over the light (2 art px), the paper seams */
+        b.curve([32, 29], [20, 57], [32, 85], '#8A1038', 2); b.curve([62, 27], [74, 57], [62, 85], '#8A1038', 2); b.rect(46, 22, 2, 63, '#8A1038');
+        b.curve([16, 57], [48, 62], [80, 57], '#8A1038', 2); b.curve([22, 40], [48, 44], [76, 40], '#8A1038', 1); b.curve([22, 73], [48, 77], [74, 73], '#8A1038', 1);
+        /* glints on the paper */ b.rect(25, 36, 4, 8, '#FFC0D0'); b.rect(26, 37, 2, 3, '#FFFFFF'); b.rect(21, 52, 2, 5, '#FFC0D0'); b.rect(39, 47, 3, 4, '#FFFFFF'); });
+      /* caps and tassel */
+      c.rect(34, 15, 28, 8, '#8A1038'); c.rect(36, 13, 24, 2, '#8A1038'); c.rect(34, 15, 28, 2, '#FF7A9A'); c.rect(34, 21, 28, 2, '#5A0A24'); c.rect(38, 17, 2, 3, '#FFD23C'); c.rect(56, 17, 2, 3, '#FFD23C');
+      c.rect(40, 84, 16, 6, '#8A1038'); c.rect(40, 84, 16, 2, '#FF7A9A'); c.rect(44, 90, 8, 3, '#B8901E'); c.rect(45, 93, 6, 2, '#FFD23C'); c.rect(46, 90, 2, 5, '#FFF6C8');
+      c.onto(o); b.onto(o); /* the caps again, over the body edge */ var cap = X.L(96, 96); cap.rect(34, 15, 28, 8, '#8A1038'); cap.rect(36, 13, 24, 2, '#8A1038'); cap.rect(34, 15, 28, 2, '#FF7A9A'); cap.rect(34, 21, 28, 2, '#5A0A24'); cap.rect(38, 17, 2, 3, '#FFD23C'); cap.rect(56, 17, 2, 3, '#FFD23C');
+      cap.rect(40, 84, 16, 6, '#8A1038'); cap.rect(40, 84, 16, 2, '#FF7A9A'); cap.onto(o); o.outline(INK); BIGF.lantern = o.canvas(); } catch (e) { ERR.push('lantern ' + e.message); }
+    return BIGF.lantern; }
+  function fruitAt(id, cx, y, m) { if (id === 'lantern' && m === 6) { var bl = bigLantern(); if (bl) { g.drawImage(bl, R((cx - bl.width) / 2) * 2, R(y / 2) * 2, bl.width * 2, bl.height * 2); return true; } }
+    var f = fruitArt(id); if (!f) return false; g.drawImage(f, R((cx - f.width * m / 2) / 2) * 2, R(y / 2) * 2, f.width * m, f.height * m); return true; }
   function fruitSpr(shape, rar, s) { var key = shape + '.' + rar + '.' + s; if (FRU[key]) return FRU[key]; var col = RC[rar], dk = mix(col, '#101020', 0.45), lt = mix(col, '#FFFFFF', 0.55), cx = 13 * s, cy = 18 * s, top;
     function body(q, ox, oy, c, sh) { q.fillStyle = c; var d = sh ? s : 0; if (shape === 0) disc(q, cx + ox, cy + oy, 10 * s - d); else if (shape === 1) { disc(q, cx + ox, cy + 2 * s + oy, 9 * s - d); disc(q, cx + ox, cy - 5 * s + oy, 6 * s - d); } else if (shape === 2) { disc(q, cx - 4 * s + ox, cy + oy, 7.6 * s - d); disc(q, cx + 4 * s + ox, cy + oy, 7.6 * s - d); } else { disc(q, cx + ox, cy + 3 * s + oy, 8.4 * s - d); r(q, cx - 4 * s + ox + d, cy - 8 * s + oy + d, 8 * s - 2 * d, 10 * s); } }
     top = cy - [10, 11, 7.6, 8][shape] * s;
@@ -243,7 +267,7 @@
     starter: function (x, y, k, t) { win(A.sea, x, y, k); img(gal('coral', 0.6), x + 12 * k, y + (5 + bob(t)) * k, k); idle(me({ coat: 'peacoat' }), x + 96 * k, y + 62 * k, k, t); img(A.gem, x + 114 * k, y + 8 * k, k); txt('300', x + 130 * k, y + 18 * k, 11 * k, '#FFB0D8'); if (!fruitAt('gulls', x + 134 * k, y + 26 * k, k)) img(fruitSpr(0, 2, 1), x + 118 * k, y + 26 * k, k); },
     hoard: function (x, y, k, t) { win(A.hold, x, y, k); var c = chestSpr('kraken', 0, 5), p = pile(15); img(c, x + (58 - R(c.width / 2)) * k, y + (73 - c.height) * k, k); img(p, x + 92 * k, y + (72 - p.height) * k, k); img(keySpr('kraken'), x + 108 * k, y + (14 + bob(t, 400)) * k, k); },
     vip: function (x, y, k, t) { win(A.win, x, y, k); idle(me(), x + 50 * k, y + 62 * k, k, t); img(A.vip, x + 82 * k, y + 6 * k, k); txt('K0RSAIR', x + 116 * k, y + 17 * k, 9 * k, GOLD); var u = (t % 1800) / 1800;
-      img(A.coin, x + 96 * k, y + (40 - R(u * 22)) * k, k); g.globalAlpha = 1 - u; txt('+10%', x + 108 * k, y + (48 - R(u * 22)) * k, 11 * k, GOLD); g.globalAlpha = 1; img(A.gem, x + 94 * k, y + 49 * k, k); txt('25 A DAY', x + 110 * k, y + 58 * k, 9 * k, '#FFB0D8'); },
+      img(A.coin, x + 96 * k, y + (34 + (u < 0.5 ? 0 : 1)) * k, k);   /* 316-P2: the +10% stands still on its plate (a moving, fading label was unreadable) */ var py10 = y + 44 * k; g.fillStyle = 'rgba(10,18,38,0.88)'; g.fillRect(x + 106 * k, py10 - 11 * k, 30 * k, 14 * k); txt('+10%', x + 108 * k, py10, 11 * k, '#FFE070');   /* 316-P2: on a dark plate (was gold on gold art) */ img(A.gem, x + 94 * k, y + 49 * k, k); txt('25 A DAY', x + 110 * k, y + 58 * k, 9 * k, '#FFB0D8'); },
     crew4: function (x, y, k, t) { win(A.win, x, y, k); idle(me(), x + 30 * k, y + 62 * k, k, t); for (var j = 1; j < 4; j++) idle(fig('mate' + j, window.RIG.randomLook(70 + j * 9), OUTSEL[j - 1]), x + (30 + j * 32) * k, y + 62 * k, k, t + j * 300); var p = (t % 1200) < 600 ? 0 : 1; txt('4TH', x + 126 * k, y + (14 - p) * k, 11 * k, GOLD, 'center'); g.fillStyle = GOLD; g.fillRect(x + 124 * k, y + (17 - p) * k, 4 * k, 2 * k); g.fillRect(x + 125 * k, y + (19 - p) * k, 2 * k, k); },
     flag: function (x, y, k, t) { win(A.sea, x, y, k); g.fillStyle = '#2A1A0E'; g.fillRect(x + 92 * k, y + 4 * k, 2 * k, 60 * k); img(A.lflag, x + 94 * k, y + (6 + ((t % 800) < 400 ? 0 : 1)) * k, k); idle(me(), x + 46 * k, y + 62 * k, k, t); txt('LUCK x1.2', x + 116 * k, y + 56 * k, 10 * k, GREEN, 'center'); },
     quick: function (x, y, k, t) { win(A.win, x, y, k); var u = (t % 2400) / 2400, open = u > 0.3, c = chestSpr('gold', open ? 1 : 0, 3); img(c, x + 14 * k, y + (72 - c.height) * k, k); if (open) { var up = clamp((u - 0.3) / 0.12, 0, 1), w = weapon('sunfang'); img(w, x + (55 - R(w.width / 2)) * k, y + (30 - R(up * 26)) * k, k); }
@@ -292,20 +316,21 @@
   function items() { return S.cat === 'featured' ? FEATC.map(byId) : S.cat === 'gems' ? PACKS.map(byId) : S.cat === 'fruits' ? SHOP.map(byId) : ITEMS.filter(function (i) { return i.cat === S.cat && !i.hide; }); }
   function openPanel(it, odds) { V.panel = { it: it, t0: V.t, opt: 0, odds: !!odds && !!it.random }; }
   /* the price pill: lime = buy, green = owned, grey plate = not sold in this region */
-  function pricePill(it, x, y, w, h, id, px) { if (blocked(it)) { plate(x, y, w, h, '#2A3050', '#6A7498'); fit('NOT IN YOUR REGION', x + w / 2, y + h / 2 + 7, 20, w - 12, '#C8D0DC', 'center', { ow: 0 }); return; }
-    var own = isOwned(it), hv = V.hover === id, yy = pill(x, y, w, h, own ? OWN : LIME, hv), s = own ? 'OWNED' : priceText(it), ic = own ? A.tick : it.label ? null : curOf(it) === 'G' ? A.gem : A.robux, iw = ic ? ic.width * 2 + 8 : 0, wT = tw(s, px), x0 = x + (w - wT - iw) / 2;
-    if (ic) img(ic, x0, yy + (h - ic.height * 2) / 2 - 1, 2); txt(s, x0 + iw, yy + h / 2 + px * 0.32, px, WHITE, 'left'); }
+  var QUIET = ['#24347A', '#3044A0', '#6078D8', '#101838'];   /* 316-P2: a secondary buy pill (navy candy, lime price): the FEATURED banner's lime pill is the one primary on that tab */
+  function pricePill(it, x, y, w, h, id, px, quiet) { if (blocked(it)) { plate(x, y, w, h, '#2A3050', '#6A7498'); fit('NOT IN YOUR REGION', x + w / 2, y + h / 2 + 7, 20, w - 12, '#C8D0DC', 'center', { ow: 0 }); return; }
+    var own = isOwned(it), hv = V.hover === id, yy = pill(x, y, w, h, own ? OWN : quiet ? QUIET : LIME, hv), s = own ? 'OWNED' : priceText(it), ic = own ? A.tick : it.label ? null : curOf(it) === 'G' ? A.gem : A.robux, iw = ic ? ic.width * 2 + 8 : 0, wT = tw(s, px), x0 = x + (w - wT - iw) / 2;
+    if (ic) img(ic, x0, yy + (h - ic.height * 2) / 2 - 1, 2); txt(s, x0 + iw, yy + h / 2 + px * 0.32, px, quiet && !own ? '#B4FF62' : WHITE, 'left'); }
 
   var CH = 256, CX = 12, CY = 58;
   function tabs(t) { g.fillStyle = '#12183A'; g.fillRect(0, 0, W, 54); g.fillStyle = INK; g.fillRect(0, 52, W, 2);
-    CATS.forEach(function (c, i) { var on = c[0] === S.cat, x = 12 + i * 148, hv = V.hover === 'cat_' + c[0]; if (on) { var yy = pill(x, 6, 140, 40, LIME, false); txt(c[1], x + 70, yy + 29, 26, WHITE, 'center'); } else { plate(x, 8, 140, 38, hv ? '#2A3A78' : NAVY2, '#4A5A9A'); txt(c[1], x + 70, 35, 24, CREAM, 'center'); }
+    CATS.forEach(function (c, i) { var on = c[0] === S.cat, x = 12 + i * 148, hv = V.hover === 'cat_' + c[0]; if (on) { plate(x, 6, 140, 40, '#2A3A78', GOLD); txt(c[1], x + 70, 35, 26, GOLD, 'center'); }   /* 316-P2: the open tab is lit, not a lime buy pill */ else { plate(x, 8, 140, 38, hv ? '#2A3A78' : NAVY2, '#4A5A9A'); txt(c[1], x + 70, 35, 24, CREAM, 'center'); }
       hit('cat_' + c[0], x, 0, 144, 54, function () { if (S.cat !== c[0]) { S.cat = c[0]; V.catT = V.t; } }); });
     if (window.SHELL && SHELL.dev) txt('DEMO: NOTHING HERE IS BOUGHT', W - 16, 34, 22, '#7CFFB2', 'right', { ow: 0 }); }   /* 289: the demo banner only with ?dev=1 */
   function pop(i, t) { return fast ? 1 : clamp((t - V.catT - i * 60) / 240, 0, 1); }
   /* a card: the game's own navy plate (calm), a window into the game, the lime pill as the one bright thing. cols 3 = wide card, 4 = narrow card. */
   function card(it, i, row, t, cols) { var wide = cols !== 4, cw = wide ? 412 : 306, x = CX + i * (cw + 10), y = CY + row * (CH + 10), age = pop(i + row * cols, t), id = 'tile_' + it.id, hv = V.hover === id, own = isOwned(it); if (age <= 0) return;
     g.globalAlpha = clamp(age * 2, 0, 1); y += R((1 - back(age)) * 10) * 2; var wx = wide ? x + 44 : x + 9, wy = y + (wide ? 14 : 12), ww = wide ? 324 : 288; plate(x, y, cw, CH, hv ? '#22306A' : NAVY, own ? GREEN : hv ? GOLD : it.kind === 'fruit' ? RC[it.rar] : BRASS, { hi: '#3A4C8A' }); prev(it, wx, wy, 2, t, wide ? 0 : 9);
-    if (wide) { fit(it.name, x + 18, y + 194, 30, cw - 36, CREAM); wrap(it.line, x + 18, y + 218, 20, cw - 204, MUTE, 2, true); pricePill(it, x + cw - 174, y + 202, 158, 42, id, 30); }
+    if (wide) { fit(it.name, x + 18, y + 194, 30, cw - 36, CREAM); wrap(it.line, x + 18, y + 218, 20, cw - 204, MUTE, 2, true); pricePill(it, x + cw - 174, y + 202, 158, 42, id, 30, S.cat === 'featured'); }
     else { fit(it.name, x + 12, y + 187, 26, cw - 24, CREAM); fit(it.line, x + 12, y + 207, 20, cw - 24, it.kind === 'fruit' ? '#FFE08A' : MUTE, 'left', { ow: 0 }); pricePill(it, x + 10, y + 214, cw - 20, 34, id, 26); }
     var tx = wx, n; if (it.kind === 'fruit') tx += tag(RN[it.rar], tx, wy, RC[it.rar]) - 2; if (it.st) tx += tag(it.st, tx, wy, '#FFE08A') - 2; if (it.kind === 'shelf' && (n = shelfCount(it))) tag('YOURS: ' + n, tx, wy, GREEN); else if (it.kind === 'product' && S.count[it.id]) tag('YOURS: ' + S.count[it.id], tx, wy, GREEN);
     g.globalAlpha = 1; hit(id, x, y, cw, CH, function () { openPanel(it); }); if (it.random) details(it, wx + ww, wy, 'det_' + it.id); }

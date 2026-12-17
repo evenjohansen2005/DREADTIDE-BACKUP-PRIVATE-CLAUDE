@@ -58,3 +58,9 @@ Not checked: every weapon inside THE TIDE, a real person's eye on the film at sp
 ## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
 Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
 - MY WEAPONS: empty slots show the weapons still to find (low rarity first) as dark silhouettes with a rarity rim, ? and SEA 1 BOSS; tap = select + where it drops. check.js updated (find_<id> replaces empty12). Silhouette canvases 100% on the 2-px grid.
+
+## Brief 316-P2 (2026-12-17 08:45 UTC, Opus 5.5 helper): page-gate fixes
+Backups *.bak-316. Stills before/after: docs/reviews/2026-12-17-pagegate-run1/fixes-p2/<page>-<state>-before|after.jpg; measured-after.json there. check.js fails [] after.
+- A GIANT weapon (M4ART[id].big: anchor, mainmast, whale) is no longer drawn in the captain's hand on the scene: at his size it covered him; the big copy beside him is the one copy.
+- Weapons to find say how often they drop, from the live chest tables (MODEL4.TYPES x finalDist, no luck): '1 IN 10 CHESTS' (common/uncommon) up to '1 IN 1.9K CHESTS' (calamity); the tap names the chest type where it is likeliest. Was 26x 'SEA 1 BOSS'. check.js regex updated.
+- HAT/COAT/CHARM 'LATER' colour #6E7CA8 -> #8E9CCA (was 4.46:1).

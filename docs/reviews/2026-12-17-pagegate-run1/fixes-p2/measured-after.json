@@ -1,0 +1,1175 @@
+{
+ "armory-mid": {
+  "load": 431,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 12,
+   "onGrid": 0.92,
+   "mixels": [],
+   "mainShare": 0.99
+  },
+  "eye": {
+   "hot": [
+    [
+     280,
+     680
+    ],
+    [
+     600,
+     80
+    ],
+    [
+     40,
+     600
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "next"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 19,
+   "words": 96,
+   "small": [
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 5.21,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 5.21,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 5.21,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 6.78,
+     "y": 433
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     564,
+     76,
+     180,
+     28
+    ]
+   }
+  ]
+ },
+ "armory-new": {
+  "load": 449,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 10,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.97
+  },
+  "eye": {
+   "hot": [
+    [
+     280,
+     680
+    ],
+    [
+     600,
+     120
+    ],
+    [
+     40,
+     600
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "next"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 19,
+   "words": 103,
+   "small": [
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 5.21,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 5.21,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 5.21,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 5.21,
+     "y": 605
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     564,
+     76,
+     176,
+     28
+    ]
+   }
+  ]
+ },
+ "armory-rich": {
+  "load": 666,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 9,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.97
+  },
+  "eye": {
+   "hot": [
+    [
+     280,
+     680
+    ],
+    [
+     600,
+     120
+    ],
+    [
+     440,
+     160
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 19,
+   "words": 104,
+   "small": [
+    {
+     "t": "1 IN 10 CHESTS",
+     "px": 19,
+     "cr": 10.72,
+     "y": 605
+    },
+    {
+     "t": "1 IN 10 CHESTS",
+     "px": 19,
+     "cr": 10.72,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 11.8,
+     "y": 605
+    },
+    {
+     "t": "?",
+     "px": 19,
+     "cr": 11.8,
+     "y": 605
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     564,
+     76,
+     188,
+     28
+    ]
+   }
+  ]
+ },
+ "crew-mid": {
+  "load": 238,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 15,
+   "onGrid": 0.93,
+   "mixels": [],
+   "mainShare": 0.78
+  },
+  "eye": {
+   "hot": [
+    [
+     960,
+     240
+    ],
+    [
+     1080,
+     600
+    ],
+    [
+     560,
+     440
+    ]
+   ],
+   "where": [
+    "other",
+    "next",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 22,
+   "words": 73,
+   "small": [
+    {
+     "t": "KNOX",
+     "px": 22,
+     "cr": 6.18,
+     "y": 427
+    },
+    {
+     "t": "CREW CARD",
+     "px": 22,
+     "cr": 6.18,
+     "y": 487
+    },
+    {
+     "t": "SLOT 4",
+     "px": 22,
+     "cr": 6.51,
+     "y": 427
+    },
+    {
+     "t": "SLOT 3",
+     "px": 22,
+     "cr": 6.51,
+     "y": 427
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     1044,
+     588,
+     152,
+     40
+    ]
+   }
+  ]
+ },
+ "crew-new": {
+  "load": 266,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 14,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.77
+  },
+  "eye": {
+   "hot": [
+    [
+     1080,
+     600
+    ],
+    [
+     720,
+     320
+    ],
+    [
+     1240,
+     680
+    ]
+   ],
+   "where": [
+    "next",
+    "main",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 22,
+   "words": 74,
+   "small": [
+    {
+     "t": "SLOT 4",
+     "px": 22,
+     "cr": 6.51,
+     "y": 427
+    },
+    {
+     "t": "SLOT 3",
+     "px": 22,
+     "cr": 6.51,
+     "y": 427
+    },
+    {
+     "t": "BOND",
+     "px": 22,
+     "cr": 6.51,
+     "y": 75
+    },
+    {
+     "t": "DAMAGE",
+     "px": 22,
+     "cr": 6.51,
+     "y": 155
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     1044,
+     588,
+     152,
+     40
+    ]
+   }
+  ]
+ },
+ "crew-rich": {
+  "load": 274,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 16,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.76
+  },
+  "eye": {
+   "hot": [
+    [
+     480,
+     560
+    ],
+    [
+     240,
+     560
+    ],
+    [
+     1080,
+     600
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "next"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 22,
+   "words": 65,
+   "small": [
+    {
+     "t": "KNOX",
+     "px": 22,
+     "cr": 6.18,
+     "y": 427
+    },
+    {
+     "t": "SLOT 4",
+     "px": 22,
+     "cr": 6.51,
+     "y": 427
+    },
+    {
+     "t": "SLOT 3",
+     "px": 22,
+     "cr": 6.51,
+     "y": 427
+    },
+    {
+     "t": "BOND",
+     "px": 22,
+     "cr": 6.51,
+     "y": 75
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     1044,
+     588,
+     152,
+     40
+    ]
+   }
+  ]
+ },
+ "ranks-mid": {
+  "load": 76,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 5,
+   "onGrid": 0.6,
+   "mixels": [],
+   "mainShare": 0.59
+  },
+  "eye": {
+   "hot": [
+    [
+     40,
+     80
+    ],
+    [
+     240,
+     400
+    ],
+    [
+     1120,
+     680
+    ]
+   ],
+   "where": [
+    "other",
+    "main",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 124,
+   "small": [
+    {
+     "t": "3",
+     "px": 18,
+     "cr": 4.32,
+     "y": 595
+    },
+    {
+     "t": "KRAKEN SLAYER",
+     "px": 20,
+     "cr": 4.71,
+     "y": 334
+    },
+    {
+     "t": "LANTERN KEEPER",
+     "px": 20,
+     "cr": 4.86,
+     "y": 598
+    },
+    {
+     "t": "TIDECALLER",
+     "px": 18,
+     "cr": 5.06,
+     "y": 470
+    }
+   ],
+   "lowContrastSmall": 1,
+   "lowEx": [
+    [
+     "3",
+     18,
+     4.32
+    ]
+   ]
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     12,
+     72,
+     168,
+     36
+    ]
+   }
+  ]
+ },
+ "ranks-new": {
+  "load": 138,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 5,
+   "onGrid": 0.6,
+   "mixels": [],
+   "mainShare": 0.58
+  },
+  "eye": {
+   "hot": [
+    [
+     40,
+     80
+    ],
+    [
+     240,
+     400
+    ],
+    [
+     1120,
+     680
+    ]
+   ],
+   "where": [
+    "other",
+    "main",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 123,
+   "small": [
+    {
+     "t": "3",
+     "px": 18,
+     "cr": 4.32,
+     "y": 595
+    },
+    {
+     "t": "KRAKEN SLAYER",
+     "px": 20,
+     "cr": 4.71,
+     "y": 334
+    },
+    {
+     "t": "LANTERN KEEPER",
+     "px": 20,
+     "cr": 4.86,
+     "y": 598
+    },
+    {
+     "t": "TIDECALLER",
+     "px": 18,
+     "cr": 5.06,
+     "y": 470
+    }
+   ],
+   "lowContrastSmall": 1,
+   "lowEx": [
+    [
+     "3",
+     18,
+     4.32
+    ]
+   ]
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     12,
+     72,
+     168,
+     36
+    ]
+   }
+  ]
+ },
+ "ranks-rich": {
+  "load": 71,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 5,
+   "onGrid": 0.6,
+   "mixels": [],
+   "mainShare": 0.59
+  },
+  "eye": {
+   "hot": [
+    [
+     40,
+     80
+    ],
+    [
+     240,
+     400
+    ],
+    [
+     1120,
+     680
+    ]
+   ],
+   "where": [
+    "other",
+    "main",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 125,
+   "small": [
+    {
+     "t": "3",
+     "px": 18,
+     "cr": 4.32,
+     "y": 595
+    },
+    {
+     "t": "KRAKEN SLAYER",
+     "px": 20,
+     "cr": 4.71,
+     "y": 334
+    },
+    {
+     "t": "LANTERN KEEPER",
+     "px": 20,
+     "cr": 4.86,
+     "y": 598
+    },
+    {
+     "t": "TIDECALLER",
+     "px": 18,
+     "cr": 5.06,
+     "y": 470
+    }
+   ],
+   "lowContrastSmall": 1,
+   "lowEx": [
+    [
+     "3",
+     18,
+     4.32
+    ]
+   ]
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     12,
+     72,
+     168,
+     36
+    ]
+   }
+  ]
+ },
+ "rolls-mid": {
+  "load": 218,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 12,
+   "onGrid": 0.5,
+   "mixels": [],
+   "mainShare": 0.98
+  },
+  "eye": {
+   "hot": [
+    [
+     720,
+     680
+    ],
+    [
+     560,
+     560
+    ],
+    [
+     400,
+     560
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "other"
+   ],
+   "pass": false
+  },
+  "text": {
+   "minPx": 18,
+   "words": 83,
+   "small": [
+    {
+     "t": "REPLACES",
+     "px": 20,
+     "cr": 8.17,
+     "y": 340
+    },
+    {
+     "t": "YOURS",
+     "px": 20,
+     "cr": 8.18,
+     "y": 362
+    },
+    {
+     "t": "A NEW",
+     "px": 20,
+     "cr": 8.46,
+     "y": 296
+    },
+    {
+     "t": "FRUIT",
+     "px": 20,
+     "cr": 8.48,
+     "y": 318
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     844,
+     412,
+     252,
+     92
+    ]
+   }
+  ]
+ },
+ "rolls-new": {
+  "load": 215,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 13,
+   "onGrid": 0.46,
+   "mixels": [],
+   "mainShare": 0.98
+  },
+  "eye": {
+   "hot": [
+    [
+     560,
+     360
+    ],
+    [
+     720,
+     680
+    ],
+    [
+     560,
+     560
+    ]
+   ],
+   "where": [
+    "main",
+    "other",
+    "other"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 82,
+   "small": [
+    {
+     "t": "REPLACES",
+     "px": 20,
+     "cr": 8.17,
+     "y": 340
+    },
+    {
+     "t": "YOURS",
+     "px": 20,
+     "cr": 8.18,
+     "y": 362
+    },
+    {
+     "t": "A NEW",
+     "px": 20,
+     "cr": 8.46,
+     "y": 296
+    },
+    {
+     "t": "FRUIT",
+     "px": 20,
+     "cr": 8.48,
+     "y": 318
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     844,
+     412,
+     252,
+     92
+    ]
+   }
+  ]
+ },
+ "rolls-rich": {
+  "load": 211,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 3,
+   "tiles": 13,
+   "onGrid": 0.54,
+   "mixels": [],
+   "mainShare": 0.98
+  },
+  "eye": {
+   "hot": [
+    [
+     720,
+     680
+    ],
+    [
+     560,
+     560
+    ],
+    [
+     400,
+     560
+    ]
+   ],
+   "where": [
+    "other",
+    "other",
+    "other"
+   ],
+   "pass": false
+  },
+  "text": {
+   "minPx": 18,
+   "words": 79,
+   "small": [
+    {
+     "t": "TAP TO",
+     "px": 20,
+     "cr": 8.46,
+     "y": 296
+    },
+    {
+     "t": "SWAP",
+     "px": 20,
+     "cr": 8.46,
+     "y": 318
+    },
+    {
+     "t": "1 IN 4",
+     "px": 18,
+     "cr": 16.45,
+     "y": 565
+    },
+    {
+     "t": "1 IN 10",
+     "px": 18,
+     "cr": 16.45,
+     "y": 565
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "gold",
+    "box": [
+     844,
+     412,
+     252,
+     92
+    ]
+   }
+  ]
+ },
+ "store-mid": {
+  "load": 83,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 19,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.71
+  },
+  "eye": {
+   "hot": [
+    [
+     160,
+     320
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     960,
+     280
+    ]
+   ],
+   "where": [
+    "main",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 84,
+   "small": [
+    {
+     "t": "300 GEMS + SAILS + A",
+     "px": 20,
+     "cr": 7.7,
+     "y": 586
+    },
+    {
+     "t": "RARE FRUIT + A LOCK",
+     "px": 20,
+     "cr": 7.7,
+     "y": 608
+    },
+    {
+     "t": "GOLD TAG + 16 H AFK + 25",
+     "px": 20,
+     "cr": 7.7,
+     "y": 586
+    },
+    {
+     "t": "GEMS A DAY",
+     "px": 20,
+     "cr": 7.7,
+     "y": 608
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "green",
+    "box": [
+     56,
+     284,
+     232,
+     56
+    ]
+   }
+  ]
+ },
+ "store-new": {
+  "load": 76,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 18,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.7
+  },
+  "eye": {
+   "hot": [
+    [
+     160,
+     320
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     960,
+     280
+    ]
+   ],
+   "where": [
+    "main",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 83,
+   "small": [
+    {
+     "t": "300 GEMS + SAILS + A",
+     "px": 20,
+     "cr": 7.7,
+     "y": 586
+    },
+    {
+     "t": "RARE FRUIT + A LOCK",
+     "px": 20,
+     "cr": 7.7,
+     "y": 608
+    },
+    {
+     "t": "GOLD TAG + 16 H AFK + 25",
+     "px": 20,
+     "cr": 7.7,
+     "y": 586
+    },
+    {
+     "t": "GEMS A DAY",
+     "px": 20,
+     "cr": 7.7,
+     "y": 608
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "green",
+    "box": [
+     56,
+     284,
+     232,
+     56
+    ]
+   }
+  ]
+ },
+ "store-rich": {
+  "load": 85,
+  "errors": 0,
+  "failed": 0,
+  "pixel": {
+   "grid": 2,
+   "tiles": 19,
+   "onGrid": 1.0,
+   "mixels": [],
+   "mainShare": 0.72
+  },
+  "eye": {
+   "hot": [
+    [
+     160,
+     320
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     960,
+     240
+    ]
+   ],
+   "where": [
+    "main",
+    "other",
+    "main"
+   ],
+   "pass": true
+  },
+  "text": {
+   "minPx": 18,
+   "words": 85,
+   "small": [
+    {
+     "t": "300 GEMS + SAILS + A",
+     "px": 20,
+     "cr": 7.7,
+     "y": 586
+    },
+    {
+     "t": "RARE FRUIT + A LOCK",
+     "px": 20,
+     "cr": 7.7,
+     "y": 608
+    },
+    {
+     "t": "GOLD TAG + 16 H AFK + 25",
+     "px": 20,
+     "cr": 7.7,
+     "y": 586
+    },
+    {
+     "t": "GEMS A DAY",
+     "px": 20,
+     "cr": 7.7,
+     "y": 608
+    }
+   ],
+   "lowContrastSmall": 0,
+   "lowEx": []
+  },
+  "buttons": [
+   {
+    "kind": "green",
+    "box": [
+     56,
+     284,
+     232,
+     56
+    ]
+   }
+  ]
+ }
+}

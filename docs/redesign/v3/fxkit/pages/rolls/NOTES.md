@@ -69,3 +69,9 @@ The stills of the show use a TEST hook that forces the result (test.roll(tab, n,
 ## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
 Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
 - A fruit roll with a fruit in hand saves PLAYER.rollsPending {tab,ids,old}; leaving mid-show (another page, reload) reopens the same result at EAT IT / STORE / KEEP; cleared when the choice is made. test.state() has pending/resumed.
+
+## Brief 316-P2 (2026-12-17 08:45 UTC, Opus 5.5 helper): page-gate fixes
+Backups *.bak-316. Stills before/after: docs/reviews/2026-12-17-pagegate-run1/fixes-p2/<page>-<state>-before|after.jpg; measured-after.json there. check.js fails [] after.
+- One NEXT: while ROLL 1 is gold (free roll or rerolls), it is wider (258) and ROLL 10 steps down to a smaller navy pill (USES 10 / gem price). With neither, the old big lime ROLL 10 stays. The open tab (FRUITS/CREW) is a navy plate with gold words, not a gold button. ROLL 1's second line is white with a dark outline.
+- YOUR FRUIT: the fruit is drawn inside its plate (y + 12), no longer over the YOUR FRUIT label.
+- Gate after: 1 primary; NEW eye passes; MID/RICH salience top 3 = the dock tab and two odds tiles (the NEXT is 4th): still a gate FAIL on those two states.

@@ -22,7 +22,7 @@ const path = require('path'), OUT = path.join(__dirname, 'shots'), U = 'http://1
   await shot('in_hand'); await click('equip'); s = await st(); ok(s.eq === 'tideglass' && /ALREADY/.test(s.said), 'EQUIP on the weapon in hand only says so');
   await click('w_lighthouse'); await click('equip'); s = await st(); ok(s.eq === 'lighthouse' && s.anim === 'victory', 'EQUIP: the lance is in hand, the captain cheers'); await p.waitForTimeout(500); await shot('equipped');
   await click('scene'); { const rq = await p.evaluate(() => PAGE_ARMORY.test.rects()), fk = Object.keys(rq).filter(k => /^find_/.test(k)); ok(fk.length === 4, '310-C: the 4 empty pegs of MY WEAPONS show weapons still to find (' + fk.join(',') + ')');
-    if (fk[0]) await click(fk[0]); s = await st(); ok(!s.has && /DROPS FROM THE SEA 1 BOSS/.test(s.said), 'a weapon to find answers with where it drops (' + s.said + ')'); await click('w_lighthouse'); }
+    if (fk[0]) await click(fk[0]); s = await st(); ok(!s.has && /1 IN [0-9.K]+ CHESTS FROM BOSSES/.test(s.said), 'a weapon to find answers with where it drops (' + s.said + ')'); await click('w_lighthouse'); }
   for (const n of ['hat', 'coat', 'charm']) { await click('slot_' + n); s = await st(); ok(/LATER/.test(s.said), n + ' slot: ' + s.said); }
   /* 3. reroll (fast: no film): better, worse, kept by the charm, same */
   await click('w_fanfold'); await click('forge'); await click('ftab_gr'); s = await st(); const g0 = s.gems; ok(s.forgeOn && s.forge.tab === 'gr', '293: REROLL GRADE now sits in the FORGE, GRADE tab'); ok(s.grade === 'D' && s.power === 420, 'FANFOLD CUTLASS D 420');

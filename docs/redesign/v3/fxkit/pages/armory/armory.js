@@ -92,6 +92,11 @@
   /* 310-C: where a weapon not yet found drops. Weapons come only from fight chests, the boss's chest above all (DATA-CONTRACT 'from: boss'), and anything can drop from the
      start (his rule), so every one of them can come from the first boss you meet. */
   var DROP = 'SEA 1 BOSS';
+  /* 316-P2: the plate under a weapon still to find says HOW OFTEN it drops, from the live chest tables (MODEL4.TYPES: each chest type's share and its climb):
+     P(rarity) = sum over chest types of share x finalDist(climb)[rarity]; one named weapon = P / weapons of that rarity. No luck counted. And the chest where it is likeliest. */
+  var DROPN = [], DROPBEST = []; (function () { try { for (var r = 0; r < 7; r++) { var p = 0, best = 0, bn = ''; M.TYPES.forEach(function (T) { var d = M.finalDist(T.haz)[r]; p += T.p * d; if (d > best + 1e-9) { best = d; bn = T.n; } });
+      DROPN.push(Math.max(1, Math.round(POOL[r].length / p))); DROPBEST.push(bn); } } catch (e) { DROPN = []; } })();
+  function dropText(id) { var n = DROPN[rarOf(id)]; if (!n) return DROP; return '1 IN ' + (n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : n) + ' CHESTS'; }
   function list() { return Object.keys(A.own).sort(function (a, b) { return power(b, A.own[b]) - power(a, A.own[a]) || rarOf(b) - rarOf(a); }); }
   function found(r) { return POOL[r].filter(owned).length; }
   function total() { var n = 0; POOL.forEach(function (row) { n += row.length; }); return n; }
@@ -114,7 +119,7 @@
     var gx = 226, gy = 74; if (has) { var gi = A.own[id]; ptc(g, 'GRADE', 16, '#F4F8FF', null, gx, 14); ptc(g, GL[gi], 150, GCOL[gi], GDK[gi], gx, gy + 4); } else { ptc(g, 'GRADE', 16, '#9FB0DC', null, gx, 14); ptc(g, '?', 150, '#3A4A86', '#2A3870', gx, gy + 4); }
     /* the captain holds it (the weapon in his hand is the same drawing at the figure's own size) */
     var hx = 46, hy = 150, hid = has ? id : A.eq; g.fillStyle = '#3A2414'; g.fillRect(hx - 13, hy - 1, 26, 2); g.fillRect(hx - 9, hy + 1, 18, 1);
-    try { PEOPLE.draw(g, me, hx, hy, { size: 'stage', anim: an, tick: tk, noWeapon: true, trail: '#FFE27A' }); var gr = grip(an, tk) || grip('idle', 0); if (gr && window.M4ART[hid]) window.M4.drawW(g, window.M4ART[hid], hx + gr.dx, hy + gr.dy, gr.ang, 0, 0, false); else if (gr && isC2(hid)) { var hs = wspr(hid, 'rack'); g.drawImage(wcan(hid, 'rack'), R(hx + gr.dx - 6), R(hy + gr.dy - hs.h / 2)); }   /* the c2 picture turned 90 degrees: grip in the hand, blade forward */ } catch (e) { if (ERR.length < 6) ERR.push('hero ' + e.message); }
+    try { PEOPLE.draw(g, me, hx, hy, { size: 'stage', anim: an, tick: tk, noWeapon: true, trail: '#FFE27A' }); var gr = grip(an, tk) || grip('idle', 0); if (gr && window.M4ART[hid] && window.M4ART[hid].big) { /* 316-P2: a GIANT weapon (anchor, mainmast, whale) is not drawn in his hand: at his size it covered him; the big one beside him is the one copy */ } else if (gr && window.M4ART[hid]) window.M4.drawW(g, window.M4ART[hid], hx + gr.dx, hy + gr.dy, gr.ang, 0, 0, false); else if (gr && isC2(hid)) { var hs = wspr(hid, 'rack'); g.drawImage(wcan(hid, 'rack'), R(hx + gr.dx - 6), R(hy + gr.dy - hs.h / 2)); }   /* the c2 picture turned 90 degrees: grip in the hand, blade forward */ } catch (e) { if (ERR.length < 6) ERR.push('hero ' + e.message); }
     if (has && ench && FXF) g.drawImage(F.toCanvas(FXF, FXFC).canvas, 0, 0);
   }
   function loop(now) { if (!host || !host.isConnected) return; if (window.__FT !== undefined) now = window.__FT; try { if (!V.film) scene(now); if (FORGE_ON && window.AR_FORGE) AR_FORGE.draw(); } catch (e) { if (ERR.length < 6) ERR.push('scene ' + e.message); } requestAnimationFrame(loop); }
@@ -164,7 +169,7 @@
       for (var ri = 0; ri < nrows; ri++) { var row = el('div', 'ar-row', D.rows); el('div', 'ar-shelf', row);
         for (var ci = 0; ci < 5; ci++) { (function (wid, i) { var c = el('div', 'ar-cell b', row); c.style.left = (4 + ci * 140) + 'px'; c.style.width = '140px';
           if (!wid) { var tw = todo[i - ls.length];   /* 310-C: an empty slot shows the next weapon still to find, as its own dark shape with "?" and where it drops (low rarity first) */
-            if (tw) { c.className += ' ar-q ar-find'; board(c, tw, 66, 54, 2.0, false); el('div', 'ar-qm', c, '?'); el('div', 'ar-plate', c, '<b style="color:' + RAR[rarOf(tw)].c + '">?</b>' + DROP); c.dataset.id = 'find_' + tw; c.onclick = function () { pick(tw); say(RAR[rarOf(tw)].n + ': DROPS FROM THE ' + DROP + '\'S CHEST'); }; return; }
+            if (tw) { c.className += ' ar-q ar-find'; board(c, tw, 66, 54, 2.0, false); el('div', 'ar-qm', c, '?'); el('div', 'ar-plate', c, '<b style="color:' + RAR[rarOf(tw)].c + '">?</b>' + dropText(tw)); c.dataset.id = 'find_' + tw; c.onclick = function () { pick(tw); say(RAR[rarOf(tw)].n + ': ABOUT ' + dropText(tw) + ' FROM BOSSES' + (DROPBEST[rarOf(tw)] && rarOf(tw) >= 2 ? '. LIKELIEST IN A ' + DROPBEST[rarOf(tw)] : '')); }; return; }
             c.className += ' ar-empty'; el('div', 'ar-board', c); el('div', 'ar-plate', c, 'EMPTY'); c.dataset.id = 'empty' + i; c.onclick = function () { say('NEW WEAPONS COME FROM CHESTS'); }; return; }
           board(c, wid, 66, 54, 2.0, true); var g2 = A.own[wid]; el('div', 'ar-plate', c, '<b style="color:' + GCOL[g2] + '">' + GL[g2] + '</b>' + fmt(power(wid, g2))); if (wid === A.eq) el('div', 'ar-tag', c, 'IN HAND'); if (plusOf(wid)) el('div', 'ar-plus', c, '+' + plusOf(wid));
           if (wid === V.sel) c.className += ' sel'; c.dataset.id = 'w_' + wid; c.onclick = function () { pick(wid); }; })(ls[ri * 5 + ci], ri * 5 + ci); } } }

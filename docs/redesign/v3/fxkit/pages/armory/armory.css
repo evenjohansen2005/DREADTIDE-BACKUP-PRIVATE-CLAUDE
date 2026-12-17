@@ -37,7 +37,7 @@
 .ar-tab.on{background:#FFC440;color:#3A1A02;border-color:#3A1A02;box-shadow:inset 0 -4px #E07A10,inset 0 4px #FFF0A8}
 .ar-tab u{text-decoration:none;margin-left:8px;opacity:.8}
 .ar-slots{margin-left:auto;display:flex;gap:4px}
-.ar-slot{width:86px;height:44px;background:#0C1230;border:2px solid #0A1226;color:#6E7CA8;font-size:22px;line-height:18px;padding:3px 0 0 26px;position:relative;white-space:nowrap}
+.ar-slot{width:86px;height:44px;background:#0C1230;border:2px solid #0A1226;color:#8E9CCA;font-size:22px;line-height:18px;padding:3px 0 0 26px;position:relative;white-space:nowrap}
 .ar-slot canvas{position:absolute;left:4px;top:10px}.ar-slot b{font-weight:400;display:block;color:#9FB0DC}
 .ar-wall{position:absolute;left:0;top:52px;width:712px;height:516px;overflow:hidden;border:2px solid #0A1226;
   background:repeating-linear-gradient(180deg,#3E2616 0,#3E2616 40px,#2A180E 40px,#2A180E 42px,#46301C 42px,#46301C 84px,#2A180E 84px,#2A180E 86px)}
@@ -85,5 +85,5 @@
 .up{color:#7CF08A}.dn{color:#FF6A7E}
 
 /* 310-C: a weapon still to find in an empty slot of MY WEAPONS: its dark shape, a big ?, where it drops */
-.ar-find .ar-plate{color:#C9D6F0;text-align:center;padding:0 0 0 30px;font-size:20px;letter-spacing:-1px;overflow:hidden}
+.ar-find .ar-plate{color:#C9D6F0;text-align:center;padding:0 0 0 28px;font-size:19px;letter-spacing:-1px;overflow:hidden}
 .ar-qm{position:absolute;right:12px;top:4px;font-size:44px;line-height:44px;color:#C9D6F0;text-shadow:2px 0 #0A1226,-2px 0 #0A1226,0 2px #0A1226,0 -2px #0A1226;pointer-events:none}

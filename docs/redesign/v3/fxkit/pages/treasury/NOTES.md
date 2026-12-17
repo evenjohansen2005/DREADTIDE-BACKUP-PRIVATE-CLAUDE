@@ -57,3 +57,9 @@ Backup of the candy-card version: none in the project (it was replaced in place)
 ## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
 Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
 - In the game a shop fruit is PLAYER.fruit (none -> yours, same -> +1 star, other -> replaces), texts say YOUR FIRST FRUIT when you have none. Outside the game the old skills.own path stays.
+
+## Brief 316-P2 (2026-12-17 08:45 UTC, Opus 5.5 helper): page-gate fixes
+Backups *.bak-316. Stills before/after: docs/reviews/2026-12-17-pagegate-run1/fixes-p2/<page>-<state>-before|after.jpg; measured-after.json there. check.js fails [] after.
+- THE LANTERN re-baked at 96 x 96 art px (bigLantern in treasury.js) and drawn at 2 px on the FEATURED banner (was the 32-px fruit at 6-px pixels): pixelgrid 100% on grid 2. Other fruits on the FRUITS tab cards are still 32-px art at 4 px (not changed).
+- VIP card: +10% stands still on a dark plate (was gold on gold art, floating and fading: 1.1-2.4:1).
+- One primary on FEATURED: the three card pills are navy candy with a lime price (QUIET), the banner's lime pill is the only lime; the open tab is a navy plate with gold words, not a lime pill.

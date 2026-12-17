@@ -51,3 +51,9 @@ Stills (1280x720) in shots/: main, sel_knox, sel_biscuit, sel_not_found, deck_kn
 - Text is canvas text (smooth) over pixel art, like the ranks page.
 - ROLL FOR IT and the dock do not lead anywhere; nothing is saved between visits.
 - Not checked: judges, any other window size, the page next to the real fight.
+
+## Brief 316-P2 (2026-12-17 08:45 UTC, Opus 5.5 helper): page-gate fixes
+Backups *.bak-316. Stills before/after: docs/reviews/2026-12-17-pagegate-run1/fixes-p2/<page>-<state>-before|after.jpg; measured-after.json there. check.js fails [] after.
+- Stars: each deck mate's 5 stars now sit UNDER him (small 7-art-px stars on a plate under the slot plate; the deck row moved up 30 px, FY 384 -> 354). The old row over the heads read as one bar of 10.
+- One NEXT: a mate already IN FRONT now gets a gold MORE CREW (mates still missing) or MORE STARS (fewer than 5 stars) that goes to the ROLLS crew tab; otherwise the old IN FRONT (off).
+- Gate after: 1 primary in NEW/MID/RICH, eye top 3 holds the NEXT, 0 low-contrast text. RICH bench faces are still small (not changed).

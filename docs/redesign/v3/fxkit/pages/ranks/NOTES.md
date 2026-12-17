@@ -36,3 +36,8 @@ Stills (1280x720): shots/main.png, open_1_slide.png, open_2_land.png, board_<id>
 ## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
 Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
 - In the game YOUR row is real: DEEPEST = PLAYER.fight.best in WAVES (sea = 5 waves), BOSS HUNTER = bosses beaten; otherwise NOT RANKED YET + what puts you on it; '--' not '#100+'; no invented guild/weapon/arrow; your card shows only real stats. check.js 'wheel to the end (6005 of 6006)' failed 2 of 3 runs after 310-C and passed the 1 run of the pre-310 file; lab mode code is unchanged, so likely a timing flake (the scroll eases to its target), not proven.
+
+## Brief 316-P2 (2026-12-17 08:45 UTC, Opus 5.5 helper): page-gate fixes
+Backups *.bak-316. Stills before/after: docs/reviews/2026-12-17-pagegate-run1/fixes-p2/<page>-<state>-before|after.jpg; measured-after.json there. check.js fails [] after.
+- LOVED page (his 280): only the #1 captain changed: drawn at 2 px like #2/#3 (POD[0].k 3 -> 2; was a mixel); his crown re-baked at 30 x 20 art px and drawn at 2 (was 15 x 10 at 4). Nothing removed.
+- Still failing the gate by the letter: the red rank-change number (e.g. '3', #FF5A4A on navy) is 4.32:1, and there is no single primary (valve 49: a board you tap people on). Not changed: outside this brief.

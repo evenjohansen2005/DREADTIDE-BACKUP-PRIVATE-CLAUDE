@@ -80,9 +80,15 @@
     ICON.boss = ic(function (q) { poly(q, [[0, 0], [3, 2], [5, 6], [2, 6]], '#FFF4D0'); poly(q, [[16, 0], [13, 2], [11, 6], [14, 6]], '#FFF4D0'); disc(q, 8, 8, 5, '#FF5A4A'); r(q, 5, 11, 7, 4, '#FF5A4A'); r(q, 5, 7, 2, 3, INK); r(q, 9, 7, 2, 3, INK); r(q, 6, 8, 1, 1, '#FFD23C'); r(q, 10, 8, 1, 1, '#FFD23C'); r(q, 6, 13, 1, 2, INK); r(q, 8, 13, 1, 2, INK); r(q, 10, 13, 1, 2, INK); r(q, 5, 4, 3, 1, '#FF9A8A'); });
     ICON.catch = ic(function (q) { poly(q, [[0, 8], [4, 4], [10, 4], [13, 8], [10, 12], [4, 12]], '#4AA0FF'); poly(q, [[12, 8], [16, 3], [16, 13]], '#2A6ACC'); poly(q, [[5, 4], [8, 1], [10, 4]], '#2A6ACC'); r(q, 3, 10, 7, 2, '#BFE4FF'); r(q, 3, 6, 2, 2, '#FFFFFF'); r(q, 3, 7, 1, 1, INK); r(q, 5, 5, 4, 1, '#8ACBFF'); });
     ICON.crew = ic(function (q) { r(q, 2, 1, 2, 15, '#B07A3A'); poly(q, [[4, 2], [15, 3], [13, 6], [15, 10], [4, 10]], '#7CFFB2'); r(q, 4, 2, 10, 2, '#C8FFE0'); disc(q, 8, 6, 2, INK); r(q, 7, 5, 1, 1, '#7CFFB2'); r(q, 9, 5, 1, 1, '#7CFFB2'); disc(q, 3, 1, 1.4, '#FFD23C'); });
+    /* 316-P2: the #1 crown is baked at 30 x 20 art px (more art pixels, drawn at 2), not the 15 x 10 crown at 4 px */
+    (function () { var c = mk(30, 20), q = c.getContext('2d'), M = MEDAL[0];
+      poly(q, [[0, 4], [6, 10], [14, 0], [16, 0], [24, 10], [30, 4], [28, 20], [2, 20]], M[0]); r(q, 2, 16, 26, 4, M[2]); r(q, 3, 14, 24, 2, M[1]); r(q, 14, 2, 2, 7, M[1]); r(q, 2, 6, 2, 4, M[1]); r(q, 26, 6, 2, 3, M[2]);
+      r(q, 4, 17, 2, 2, M[1]); r(q, 9, 17, 2, 2, M[1]); r(q, 19, 17, 2, 2, M[1]); r(q, 24, 17, 2, 2, M[1]);
+      r(q, 13, 9, 4, 4, '#FF2E63'); r(q, 13, 9, 2, 1, '#FF9AB0'); r(q, 6, 11, 3, 3, '#19D3C5'); r(q, 6, 11, 1, 1, '#B0FFF4'); r(q, 21, 11, 3, 3, '#19D3C5'); r(q, 21, 11, 1, 1, '#B0FFF4');
+      disc(q, 1.5, 3.5, 1.5, M[1]); disc(q, 15, 1, 1.4, M[1]); disc(q, 28.5, 3.5, 1.5, M[1]); CROWN[0] = outline(c); })();
     for (var m = 0; m < 3; m++) { var c = mk(15, 10), q = c.getContext('2d'), M = MEDAL[m];
       poly(q, [[0, 2], [3, 5], [7, 0], [8, 0], [12, 5], [15, 2], [14, 10], [1, 10]], M[0]); r(q, 1, 8, 13, 2, M[2]); r(q, 2, 7, 11, 1, M[1]); r(q, 7, 1, 1, 3, M[1]); r(q, 1, 3, 1, 2, M[1]);
-      if (m === 0) { r(q, 7, 5, 2, 2, '#FF2E63'); r(q, 3, 6, 1, 1, '#19D3C5'); r(q, 11, 6, 1, 1, '#19D3C5'); } CROWN.push(outline(c)); }
+      if (m === 0) continue; CROWN[m] = outline(c); }
     /* brass porthole ring, 32 x 32 art px, with a hole of radius 12.5 */
     var p = mk(32, 32), pq = p.getContext('2d'); disc(pq, 16, 16, 15, BRASS_D); disc(pq, 16, 16, 14, BRASS); disc(pq, 16, 15, 13.4, '#FFD98A'); disc(pq, 16, 16, 13, BRASS); disc(pq, 16, 16, 12, '#2A4E8A');
     [[16, 2], [16, 30], [2, 16], [30, 16]].forEach(function (b) { r(pq, b[0] - 1, b[1] - 1, 2, 2, BRASS_D); }); ART.port = p;
@@ -167,7 +173,8 @@
   function meanOf(b) { if (b.id === 'boss') return S.period === 'week' ? 'BOSSES BEATEN THIS WEEK' : 'BOSSES BEATEN, EVER'; if (b.id === 'bounty' && S.period === 'week') return 'POWER GAINED THIS WEEK'; return b.mean; }
 
   /* ---------------- the place: a dusk sea behind everything, the cargo podium on the left ---------------- */
-  var BG, POD = [{ x: 87, w: 76, top: 140, k: 3 }, { x: 7, w: 76, top: 168, k: 2 }, { x: 167, w: 76, top: 182, k: 2 }], BASE = 236, SUN = { x: 125, y: 96 };
+  var BG, POD = [{ x: 87, w: 76, top: 140, k: 2 },   /* 316-P2: #1 on the page's 2-px grid like #2/#3 (was 3 = a mixel); he stands highest on the tallest stack, with the big crown and the rays */
+      { x: 7, w: 76, top: 168, k: 2 }, { x: 167, w: 76, top: 182, k: 2 }], BASE = 236, SUN = { x: 125, y: 96 };
   function bakeBg() { var c = mk(640, 264), q = c.getContext('2d'), i, x, y;
     var sky = ['#2A1E5A', '#3A2468', '#552C78', '#7A3A80', '#A84A7A', '#D8686A', '#F08A5A', '#FFB05A', '#FFD27A'], bh = 160 / sky.length; for (i = 0; i < sky.length; i++) r(q, 0, i * bh, 640, bh + 1, sky[i]);
     for (i = 0; i < 46; i++) { x = hash(i, 1) * 640; y = hash(i, 2) * 60; r(q, x, y, 1, 1, i % 5 ? '#C8B0E8' : '#FFFFFF'); }
@@ -264,7 +271,7 @@
       if (!e.landed && a >= 260) { e.landed = d.key + V.openT; }
       if (a >= 260 && a < 290 && !fast && V.lastLand !== i + ':' + V.openT) { V.lastLand = i + ':' + V.openT; burst(fx, fy, i === 0 ? GOLD : '#D8C8A0', i === 0 ? 26 : 10, true); if (i === 0) V.shake = V.t; }
       /* crown */
-      var ca = a - 520; if (ca > 0) { var cu = fast ? 1 : back(ca / 320), cr = CROWN[i], ck = i === 0 ? 4 : 2, headY = fy - 58 * p.k - (i === 0 ? 30 : 16), bob = R(Math.sin(t / 420 + i * 2) * 2) * 2; g.globalAlpha = clamp(ca / 120, 0, 1); g.drawImage(cr, R((fx - cr.width * ck / 2 - (b.id === 'crew' ? 14 : 0)) / 2) * 2, R((headY - (1 - cu) * 60 + bob) / 2) * 2, cr.width * ck, cr.height * ck); g.globalAlpha = 1; }
+      var ca = a - 520; if (ca > 0) { var cu = fast ? 1 : back(ca / 320), cr = CROWN[i], ck = 2, headY = fy - 58 * p.k - (i === 0 ? 20 : 16), bob = R(Math.sin(t / 420 + i * 2) * 2) * 2; g.globalAlpha = clamp(ca / 120, 0, 1); g.drawImage(cr, R((fx - cr.width * ck / 2 - (b.id === 'crew' ? 14 : 0)) / 2) * 2, R((headY - (1 - cu) * 60 + bob) / 2) * 2, cr.width * ck, cr.height * ck); g.globalAlpha = 1; }
       /* the plate on the cargo front */
       var px = p.x * 2 + 8, pw = p.w * 2 - 16, py = fy + 8, ph = (BASE - p.top) * 2 - 12, mid = px + pw / 2, cnt = fast ? 1 : eo((a - 300) / 700), val = Math.round(e.val * cnt), vp = valParts(b, val, true);
       g.fillStyle = M[2]; g.fillRect(mid - 18, py + 2, 36, 30); g.fillStyle = M[0]; g.fillRect(mid - 16, py + 4, 32, 26); g.fillStyle = M[1]; g.fillRect(mid - 16, py + 4, 32, 2); txt('' + (i + 1), mid, py + 28, 30, INK, 'center', { ow: 0 });

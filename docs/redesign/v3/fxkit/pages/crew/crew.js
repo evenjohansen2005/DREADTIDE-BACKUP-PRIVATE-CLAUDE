@@ -3,7 +3,7 @@
    only the pop-up, which covers the page, shows the same art at 6. Everything drawn answers a tap (HITS is rebuilt on every draw). */
 (function () {
   'use strict';
-  var C = window.C276, X = window.PIX, BU = window.C276_BUST, K = 3, W = 1280, H = 584, LW = 852, FY = 384;
+  var C = window.C276, X = window.PIX, BU = window.C276_BUST, K = 3, W = 1280, H = 584, LW = 852, FY = 354;   /* 316-P2: the deck row stands 30 px higher so each mate's stars fit UNDER him (was 384) */
   var S = { sel: 'kuroshio', deck: ['kuroshio', 'biscuit'], big: null, sign: null, signT: 0, own: { wren: 4, sorrel: 3, knox: 5, vesper: 2, nettle: 1, kuroshio: 3, biscuit: 1 }, copies: { wren: [3, 5], sorrel: [1, 3], knox: [0, 0], vesper: [1, 2], nettle: [0, 1], kuroshio: [2, 3], biscuit: [0, 1] },
     bond: { wren: '3,902', sorrel: '2,211', knox: '5,480', vesper: '640', nettle: '88', kuroshio: '1,284', biscuit: '12' }, pulse: 0, fast: false, clicks: 0 };
   var IDS = C.M.map(function (m) { return m.id; }), g, cv, HITS = [], plate3, T0 = 0, NOW = 0;
@@ -22,6 +22,10 @@
   /* 307-B: owned = in S.own (a NEW GAME's mates have 0 stars, so a star count is not a yes/no) */
   function has(id) { return S.own[id] !== undefined && S.own[id] !== null; }
   function starsOf(id) { return S.own[id] || 0; }
+  /* 316-P2: a small star (7 art px + outline) for the row under each deck mate: five fit inside one mate's width, so two rows never read as one bar */
+  var MINI = null; function mini() { if (MINI) return MINI; var mk = function (c, hi, lo) { var l = X.L(9, 9); l.poly([[4.5, 1], [5.7, 3.6], [8.4, 3.8], [6.3, 5.6], [7, 8.4], [4.5, 6.9], [2, 8.4], [2.7, 5.6], [0.6, 3.8], [3.3, 3.6]], c); if (hi) l.atop(function () { l.px(4, 2, hi).px(4, 3, hi).px(3, 4, hi); l.px(6, 6, lo).px(6, 7, lo); }); l.outline(X.OUT); return l; };
+    MINI = { on: mk('#FFD23C', '#FFF6C8', '#C8901E'), off: mk('#2A3358') }; return MINI; }
+  function starRow(cx, y, n) { var M = mini(), x0 = cx - 63; g.fillStyle = '#0A1226'; g.fillRect(x0 - 3, y - 3, 132, 33); g.fillStyle = '#141C3A'; g.fillRect(x0, y, 126, 27); for (var q = 0; q < 5; q++) (q < n ? M.on : M.off).draw(g, x0 + 3 + q * 24, y, K); }   /* whole 3-px positions (SLOTX are multiples of 3) */
   function tick() { return S.fast ? 0 : Math.floor((NOW - T0) / 100); }
 
   /* the tentacles that follow BISCUIT: only while it is on deck (its MYTHICAL world effect) */
@@ -42,8 +46,8 @@
       if (!id) { g.fillStyle = 'rgba(255,210,60,0.22)'; g.fillRect(x - 54, FY - 150, 108, 150); g.fillStyle = '#FFD23C'; for (var d = 0; d < 108; d += 18) { g.fillRect(x - 54 + d, FY - 150, 9, 3); g.fillRect(x - 54 + d, FY - 3, 9, 3); } for (d = 0; d < 150; d += 18) { g.fillRect(x - 54, FY - 150 + d, 3, 9); g.fillRect(x + 51, FY - 150 + d, 3, 9); } txt('+', x, FY - 56, 60, '#FFD23C', { align: 'center', ow: 6 }); plateTag('EMPTY', x, FY + 10, '#FFFFFF', '#141C3A', 22, 96); plateTag(tag, x, FY + 40, i === 0 ? '#3A2408' : '#C8D0F0', i === 0 ? '#FFC83C' : '#232C58', 22, 96);
         hit(x - 70, FY - 190, 140, 262, function () { var m = C.BY[S.sel]; if (has(S.sel) && onDeck(S.sel) < 0) { S.deck[i] = S.sel; say(m.name + ' IS ON DECK'); } else say('TAP A MATE BELOW, THEN THIS SLOT'); }, 'empty' + i); return; }
       var m = C.BY[id], sel = S.sel === id; if (sel) { g.save(); g.globalAlpha = 0.20 + 0.10 * Math.sin(S.fast ? 0 : (NOW - T0) / 300); g.fillStyle = '#FFD23C'; g.fillRect(x - 60, FY - 6, 120, 15); g.fillRect(x - 48, FY - 12, 96, 27); g.restore(); }
-      C.drawMate(g, id, x, FY, K, { tick: tick() + i * 3, stars: S.own[id] }); for (var q = 0; q < 5; q++) (q < S.own[id] ? C.STAR : C.STAR0).draw(g, x - 78 + q * 30, FY - (id === 'biscuit' ? 140 : 236), K);
-      plateTag(m.name, x, FY + 10, C.RAR[m.rar], '#141C3A', 22, 96); plateTag(tag, x, FY + 40, i === 0 ? '#3A2408' : '#C8D0F0', i === 0 ? '#FFC83C' : '#232C58', 22, 96);
+      C.drawMate(g, id, x, FY, K, { tick: tick() + i * 3, stars: S.own[id] });
+      plateTag(m.name, x, FY + 10, C.RAR[m.rar], '#141C3A', 22, 96); plateTag(tag, x, FY + 40, i === 0 ? '#3A2408' : '#C8D0F0', i === 0 ? '#FFC83C' : '#232C58', 22, 96); starRow(x, FY + 72, S.own[id] || 0);
       hit(x - 70, FY - 240, 140, 312, function () { if (S.sel === id) S.big = id; else S.sel = id; }, 'deck:' + id); });
     C.drawMate(g, 'captain', YOUX, FY + 3, K, { tick: tick() }); plateTag('YOU', YOUX, FY + 10, '#FFFFFF', '#141C3A', 22, 96); plateTag('CAPTAIN', YOUX, FY + 40, '#C8D0F0', '#232C58', 22, 96);
     hit(YOUX - 70, FY - 190, 140, 262, function () { say('YOUR MATES TAKE THE HITS BEFORE YOU DO'); }, 'you');
@@ -64,6 +68,8 @@
       if (sel) { g.fillStyle = '#FFFFFF'; g.fillRect(x + 30, y - (dk >= 0 ? 18 : 12), 18, 6); g.fillRect(x + 33, y - (dk >= 0 ? 12 : 6), 12, 3); }
       hit(x - 2, y - 8, 81, 116, function () { S.sign = null; if (S.sel === id && own) S.big = id; else S.sel = id; }, 'chip:' + id); }); }
 
+  function nextRoll() { if (IDS.some(function (q) { return !has(q); })) return 'MORE CREW'; return starsOf(S.sel) < 5 ? 'MORE STARS' : null; }
+  function toRolls() { try { if (window.SHELL && SHELL.go && SHELL.routes) { SHELL.routes.rerolls = '../rolls/index.html?tab=crew'; setTimeout(function () { SHELL.go('rerolls'); }, 600); } } catch (e) { } }
   function drawPanel() { var id = S.sel, m = C.BY[id], own = has(id), dk = onDeck(id), x0 = LW, cx = x0 + 15, col = C.RAR[m.rar];
     g.fillStyle = '#0A1226'; g.fillRect(x0, 0, W - x0, H); g.fillStyle = '#10183A'; g.fillRect(x0 + 3, 0, W - x0 - 3, H);
     C.drawCard(g, id, cx, 3, { stars: starsOf(id) }); if (!own) { g.fillStyle = 'rgba(10,18,38,0.55)'; g.fillRect(cx + 24, 30, 240, 252); plateTag('NOT FOUND YET', cx + 144, 140, '#FFFFFF', '#2A3358', 26); }
@@ -82,6 +88,7 @@
     else if (dk >= 0) button(cx, by, w1, 46, 'REST', 'blue', function () { S.deck[dk] = null; say(m.name + ' RESTS BELOW DECK'); }, 'A');
     else button(cx, by, w1, 46, 'PUT ON DECK', 'gold', function () { var e = S.deck[0] ? (S.deck[1] ? 1 : 1) : 0; if (!S.deck[0]) e = 0; else if (!S.deck[1]) e = 1; var old = S.deck[e]; S.deck[e] = id; say(old ? m.name + ' TAKES ' + C.BY[old].name + "'S PLACE" : m.name + ' IS ON DECK'); }, 'A');
     if (own && dk === 1) button(cx + w1 + 8, by, w2, 46, 'GO IN FRONT', 'gold', function () { S.deck = [S.deck[1], S.deck[0]]; say(m.name + ' STANDS IN FRONT'); }, 'B');
+    else if (own && dk === 0 && nextRoll()) button(cx + w1 + 8, by, w2, 46, nextRoll(), 'gold', function () { say('ROLLS PAGE: CREW TAB'); toRolls(); }, 'B');   /* 316-P2: the one NEXT when he already stands in front: more mates, or stars from copies */
     else if (own && dk === 0) button(cx + w1 + 8, by, w2, 46, 'IN FRONT', 'off', function () { say(m.name + ' ALREADY STANDS IN FRONT'); }, 'B');
     else button(cx + w1 + 8, by, w2, 46, 'IN FRONT', 'off', function () { say(own ? 'PUT ' + m.name + ' ON DECK FIRST' : 'YOU HAVE NOT FOUND ' + m.name + ' YET'); }, 'B');
     button(cx + w1 + w2 + 16, by, w3, 46, 'BIG', 'blue', function () { S.big = id; }, 'BIG'); }
