@@ -280,3 +280,8 @@ Made by the planner after 9 runs (ECONOMY-A, ECONOMY-B, runs R1-R7, APL research
 ## 2026-12-17 05:22 UTC: THE HANDOFF (his 297-298)
 - After tonight's DREADTIDE launch: I write the handoff (log everything, update every file, as detailed as needed; written for an AI). Then I stop for tonight (loop off).
 - The NEW session runs an UNCAPPED learning loop (his 298: "it might learn it all in like 1 hour"), then works with him supervised. Out-of-the-box runs get a section, not the focus.
+
+## 2026-12-17 (owner 335): VIDEOS MAY SHOW THINGS NOT IN THE GAME
+- His words: "Just make stuff, dont worry about it not being in the game." (335). Videos (organic and ads) may use invented scenes, bosses, moves and moments (the clip studio pages/trailer/*). The factory rule "every video includes at least one real clip" (220-era) is LIFTED.
+- Kept: it must GENUINELY look like our game (his 220): the same pixel art, world and characters; English captions only (333).
+- Told him once (334) the risk: an ad showing gameplay not in the game can be rejected or reported (UK ASA banned Top War's TikTok ads for this); his call, decided.

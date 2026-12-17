@@ -4531,3 +4531,8 @@ Done (333): caption languages dropped from the factory plan (NOW) and the CREATI
 "Also perhaps research more hits and flops, perhaps WE need more tiktok worthy content and fake content just to post?"
 Reading (mine): (1) study MORE hit and flop videos (a bigger sample than 43); (2) do we need more TikTok-worthy content, even made-up ("fake") content, just to have things to post?
 Told him in chat (334, ~09:05 UTC): wave 2 of the video study launched (319-R: 150+ videos found via web search + yt-dlp metadata, by subject, within-creator hits vs flops, concept content, posting rhythm). On made-up content, honest view: yes to MORE content and to CONCEPT content in organic posts if framed honestly (concept / should I add this? / devlog day N; vote in the comments = comment signal); NO made-up gameplay in ADS: the UK ad regulator banned Top War's TikTok ads for showing gameplay not in the game (our first ad runs in the UK), TikTok's policy bans exaggerated product claims, and Roblox players call out fake ads; his 220 asks that clips GENUINELY look like our game and the factory rule keeps at least one real clip per video.
+
+## 335 (2026-12-17 09:07 UTC)
+"Just make stuff, dont worry about it not being in the game."
+Reading (mine): DECIDED by him: videos may show made-up things that are not in the game (organic and ads); the earlier "at least one real clip per video" rule is lifted. Kept from his 220: it must GENUINELY look like our game (same art, same world).
+Done/told (335, 09:07 UTC): DECISIONS + CREATIVE CHARTER updated (invented content allowed in videos incl. ads; the real-clip rule lifted; must look genuinely like our game; English only); the clip helper 318-V told.
