@@ -4492,3 +4492,8 @@ Told him in chat (325): yes Indonesia is huge and fast-growing on Roblox (Roblox
 "Only philipines and indosia? Do ur huge research again, i sent the first one out already"
 Reading (mine): the first promotion (US/CA/UK/AU) is already live; research properly which countries belong in the SECOND, cheap promotion (not only the Philippines and Indonesia).
 Told him in chat (326, ~08:38 UTC): docs/research/2026-12-17-tiktok-second-promotion.md (Philippines + Brazil + Indonesia, optional Malaysia; India impossible: TikTok banned; max 3 countries for a small test; a video that works with no English words).
+
+## 327 (2026-12-17 08:41 UTC)
+"Yes but I sent it regardless, we'll see results in about 2 days when the ads finisj and learn everything."
+Reading (mine): the second promotion went out with the English-hook video anyway; results in ~2 days (about 2026-12-19); then we learn from them.
+Told him in chat (327): fine, a send_later reminder at 2026-12-19 09:00 UTC asks for both promotions' results (trig_018wRYYRdU2eruESaXZMAJAk).
