@@ -4536,3 +4536,8 @@ Told him in chat (334, ~09:05 UTC): wave 2 of the video study launched (319-R: 1
 "Just make stuff, dont worry about it not being in the game."
 Reading (mine): DECIDED by him: videos may show made-up things that are not in the game (organic and ads); the earlier "at least one real clip per video" rule is lifted. Kept from his 220: it must GENUINELY look like our game (same art, same world).
 Done/told (335, 09:07 UTC): DECISIONS + CREATIVE CHARTER updated (invented content allowed in videos incl. ads; the real-clip rule lifted; must look genuinely like our game; English only); the clip helper 318-V told.
+
+## 336 (2026-12-17 09:26 UTC)
+"Hows it going"
+Reading (mine): a status check.
+Told him in chat (336, 09:27 UTC): status (done tonight, running: 317-F1, 317-F2, 318-V, 319-R; next).
