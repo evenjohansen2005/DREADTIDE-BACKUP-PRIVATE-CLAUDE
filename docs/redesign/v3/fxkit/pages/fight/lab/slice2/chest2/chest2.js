@@ -16,7 +16,10 @@
   if (!RV || !ST || !M || !U || !F || !C4) { try { console.error('chest2: the reveal files are missing'); } catch (e) { /* no console */ } return; }
   var Q = new URLSearchParams(location.search), R = Math.round, D2R = Math.PI / 180;
   function qn(k) { return Q.has(k) && Q.get(k) !== '' && isFinite(+Q.get(k)) ? +Q.get(k) : undefined; }
-  var KB = { breath: 2200, coinAt: 350, defeated: 500, cleared: 1450, auto: qn('c2auto') === undefined ? 5000 : qn('c2auto'), powBase: 48, powK: 0.5, firstMs: 650, firstSlow: 0.2 };
+  var KB = { breath: 2200, coinAt: 350, defeated: 500, cleared: 1450, auto: qn('c2auto') === undefined ? 5000 : qn('c2auto'), powBase: 48, powK: 0.5, firstMs: 650, firstSlow: 0.2,
+    /* brief 312-A (DECISIONS 'ECONOMY CALLS' 7): the same weapon again = +1 STAR (max 5), each star +starPow of its base POWER; any other WEAKER weapon = SCRAP (scrap[rarity]),
+       temper SCRAP = a sure grade B (the armory's temper). KNOBS, mine: nothing in DECISIONS gives the numbers. */
+    starPow: 0.10, maxStars: 5, scrap: [1, 2, 3, 5, 8, 13, 21], temper: 10 };
   /* brief 266: a reward weapon's POWER is the captain's damage: his own blows x (POWER / 48) ^ 0.5 (48 = a COMMON at grade F; the starting cutlass is x1). One knob (powK), tuned by the lead. */
   function mulOf(pw) { return Math.max(1, Math.pow(Math.max(1, pw) / KB.powBase, KB.powK)); }
   var firstHit = null;
@@ -121,15 +124,38 @@
     else if (n === 'landed') { cur.landed = true; var TT = M.TYPES[P.type]; plate(TT.n, P.type === 5 ? 'THE RAREST OF SIX' : P.type > 0 ? 'CHEST ' + (P.type + 1) + ' OF SIX' : '', TT.c); claimShow(P.type); cur.T.landed = now; if (cur.claimed) RV.claim(); }
     else if (n === 'wait') { phase = 'wait'; el.claim.style.setProperty('--c2auto', KB.auto + 'ms'); el.claim.classList.add('count'); }
     else if (n === 'claim') { phase = 'reveal'; cur.T.claim = now; if (!cur.claimed) { cur.claimed = 'auto'; lg('c2_claim', 'auto'); } claimOff(); hudOut(); setTimeout(plateOff, 400); var w = adapter(P); if (w) w.warm(); }
-    else if (n === 'card') { phase = 'card'; cur.T.card = now; var en = RV._S().ui.end; if (held) { en.mine = { name: 'YOUR ' + held.name.split(' ').pop(), power: held.power };   /* short, so the line fits the card */ en.vs = Math.round((P.power / held.power - 1) * 100); } else en.noVs = true;   // the starting cutlass has no POWER number: nothing honest to compare with
-      lg('c2_card', M.RAR[P.rarity].n + ' ' + M.GRADES[P.grade] + ' x' + F.fmtL(P.luck) + ' 1 in ' + P.oneIn); }
+    else if (n === 'card') { phase = 'card'; cur.T.card = now; var en = RV._S().ui.end; cur.D = decide(P); en.map = cur.D.map; en.lab = cur.D.lab; en.star = cur.D.star; en.scrap = cur.D.scrap; if (held) { en.mine = { name: 'YOUR ' + held.name.split(' ').pop(), power: held.power };   /* short, so the line fits the card */ en.vs = Math.round((P.power / held.power - 1) * 100); } else en.noVs = true;   // the starting cutlass has no POWER number: nothing honest to compare with
+      if (cur.D.star) en.noVs = true;   // brief 312-A: a duplicate shows its star row there instead
+      lg('c2_card', cur.D.mode + ' ' + M.RAR[P.rarity].n + ' ' + M.GRADES[P.grade] + ' x' + F.fmtL(P.luck) + ' 1 in ' + P.oneIn); }
     else if (n === 'return') { phase = 'return'; cur.T.choice = now; cur.choice = d; hudIn(); }
     else if (n === 'done') finish(d); };
-  function finish(hit) { var P = cur.plan; active = false; phase = 'idle'; cur.T.done = performance.now();
-    if (hit === 'equip') { var w = adapter(P); if (w && api.setWeapon(w)) { var m0 = held ? mulOf(held.power) : 1; firstHit = { pct: Math.round((mulOf(P.power) / m0 - 1) * 100), col: M.RAR[P.rarity].c, hi: M.RAR[P.rarity].hi }; held = { id: P.weapon, name: P.name, power: P.power, rarity: P.rarity, grade: P.grade }; cardGot(); } } else kept.push({ id: P.weapon, name: P.name, power: P.power, rarity: P.rarity, grade: P.grade });
-    try { if (window.SHELL_FIGHT && SHELL_FIGHT.onWeapon) SHELL_FIGHT.onWeapon({ key: P.weapon, name: P.name, power: P.power, rarity: P.rarity, grade: M.GRADES[P.grade] }, hit); } catch (e) { err(e); }   // brief 281 P3: the chest weapon goes into PLAYER.weapons (shellbridge.js)
-    var T = cur.T; TIMES.push({ type: M.TYPES[P.type].n, rarity: M.RAR[P.rarity].n, grade: M.GRADES[P.grade], luck: P.luck, oneIn: P.oneIn, stage: P.stage, seed: P.seed, choice: hit, claimed: cur.claimed, killToTake: R(T.take - T.kill), killToClaim: R(T.claim - T.kill), killToCard: R(T.card - T.kill), claimToCard: R(T.card - T.claim), cardToChoice: R(T.choice - T.card) });
+  function finish(hit) { var P = cur.plan, D = cur.D || { mode: 'up' }, scrapIt = hit !== 'equip' && !!D.scrap, pw = D.star ? D.star.p1 : P.power; active = false; phase = 'idle'; cur.T.done = performance.now();
+    if (hit === 'equip') { var w = adapter(P); if (w) w.power = pw; if (w && api.setWeapon(w)) { var m0 = held ? mulOf(held.power) : 1; firstHit = { pct: Math.round((mulOf(pw) / m0 - 1) * 100), col: M.RAR[P.rarity].c, hi: M.RAR[P.rarity].hi }; held = { id: P.weapon, name: P.name, power: pw, rarity: P.rarity, grade: P.grade }; cardGot(); } }
+    else if (!scrapIt) { kept.push({ id: P.weapon, name: P.name, power: P.power, rarity: P.rarity, grade: P.grade }); if (D.star && held && held.id === P.weapon) { held.power = pw; if (ADAPT[P.weapon]) ADAPT[P.weapon].power = pw; } }
+    result(P, D, hit, scrapIt);
+    var T = cur.T; TIMES.push({ type: M.TYPES[P.type].n, rarity: M.RAR[P.rarity].n, grade: M.GRADES[P.grade], luck: P.luck, oneIn: P.oneIn, stage: P.stage, seed: P.seed, choice: hit, mode: D.mode, claimed: cur.claimed, killToTake: R(T.take - T.kill), killToClaim: R(T.claim - T.kill), killToCard: R(T.card - T.kill), claimToCard: R(T.card - T.claim), cardToChoice: R(T.choice - T.card) });
     lg('c2_done', hit); cur = null; if (view) view.style.cursor = ''; api.resume(); }
+  /* ------------------------------------------------ brief 312-A: what the end card offers, decided from what the player OWNS (PLAYER.weapons in the game, else this run's own hand) */
+  var OWN = {};   /* outside the game: key -> { stars, power, base } of this run */
+  function game() { return !!(window.SHELL_FIGHT && SHELL_FIGHT.onWeapon && window.PLAYER && Array.isArray(PLAYER.weapons)); }
+  function entryOf(key) { if (game()) { var L = PLAYER.weapons, i; for (i = 0; i < L.length; i++) if (L[i] && L[i].id === 'c2_' + key) return L[i]; return null; } return OWN[key] || null; }
+  function baseOf(e) { return Math.max(1, +e.base || Math.round((+e.power || 1) / (1 + KB.starPow * (+e.stars || 0)))); }
+  function scrapHave() { try { return game() ? (+(PLAYER.items && PLAYER.items.scrap) || 0) : (OWN._scrap || 0); } catch (e) { return 0; } }
+  function decide(P) { var e = entryOf(P.weapon), hp = held ? held.power : 0, isHeld = !!(held && held.id === P.weapon), sc = function (word) { var n = KB.scrap[P.rarity] || 1; return { n: n, have: scrapHave() + n, need: KB.temper, word: word }; };
+    if (e && (+e.stars || 0) < KB.maxStars) { var s0 = +e.stars || 0, base = Math.max(baseOf(e), P.power), p0 = +e.power || P.power, p1 = Math.round(base * (1 + KB.starPow * (s0 + 1)));
+      var D = { mode: 'star', star: { from: s0, to: s0 + 1, p0: p0, p1: Math.max(p0, p1), base: base } };
+      if (!isHeld && D.star.p1 > hp) { D.map = { equip: 'equip', collect: 'collect' }; D.lab = { small: '+1 STAR', smallDone: 'STARRED' }; }   /* stronger than the one in his hand: EQUIP stays the big one, the star lands either way */
+      else { D.map = { equip: 'collect', collect: null }; D.lab = { big: '+1 STAR', bigDone: 'STARRED!' }; }
+      return D; }
+    if (e) return { mode: 'max', scrap: sc('MAX STARS:'), map: { equip: 'collect', collect: isHeld ? null : 'equip' }, lab: { big: 'KEEP YOURS', bigDone: 'KEPT!', small: 'EQUIP IT', smallDone: 'EQUIPPED' } };
+    if (!held || P.power >= hp) return { mode: 'up', map: { equip: 'equip', collect: 'collect' }, lab: {} };
+    return { mode: 'down', scrap: sc('IT BECOMES'), map: { equip: 'collect', collect: 'equip' }, lab: { big: 'KEEP YOURS', bigDone: 'KEPT!', small: 'EQUIP IT', smallDone: 'EQUIPPED' } }; }
+  /* the result into PLAYER by the contract: a new weapon or +1 star through shellbridge's onWeapon (one entry per id), the star's POWER on top; a weaker one kept away = items.scrap */
+  function result(P, D, hit, scrapIt) { var w = { key: P.weapon, name: P.name, power: P.power, rarity: P.rarity, grade: M.GRADES[P.grade] };
+    if (!game()) { if (scrapIt) OWN._scrap = (OWN._scrap || 0) + D.scrap.n; else { var o = OWN[P.weapon]; if (o) { o.stars = Math.min(KB.maxStars, o.stars + 1); o.base = D.star ? D.star.base : o.base; o.power = D.star ? D.star.p1 : o.power; } else OWN[P.weapon] = { stars: 0, power: P.power, base: P.power }; } }
+    try { if (scrapIt) { if (game()) { PLAYER.items = PLAYER.items || {}; PLAYER.items.scrap = (+PLAYER.items.scrap || 0) + D.scrap.n; PLAYER.changed('items'); if (window.SHELL && SHELL.save) SHELL.save(); } lg('c2_scrap', D.scrap.n); }
+      else if (window.SHELL_FIGHT && SHELL_FIGHT.onWeapon) { SHELL_FIGHT.onWeapon(w, hit);   // brief 281 P3: the chest weapon goes into PLAYER.weapons (shellbridge.js: +1 star on the same id)
+        var e = D.star && entryOf(P.weapon); if (e) { e.base = D.star.base; e.power = D.star.p1; e.stars = Math.min(KB.maxStars, D.star.to); PLAYER.changed('weapons'); if (window.SHELL && SHELL.save) SHELL.save(); } } } catch (e2) { err(e2); } }
   function bail(e) { err(e); try { RV.stop(); } catch (e2) { /* stopped */ } active = false; phase = 'idle'; pend = null; cur = null; claimOff(); plateOff(); if (hud) hud.classList.remove('c2-out', 'c2-in', 'c2-on'); try { api.resume(); } catch (e3) { /* the fight goes on */ } }
 
   function begin() { var sp = api.spots(), P = pend.plan; cur = { plan: P, T: { kill: pend.killAt, take: performance.now() }, landed: false, claimed: null }; pend = null;
@@ -160,8 +186,8 @@
     force: function (o) { o = o || {}; ['type', 'rarity', 'grade', 'stage', 'variantKind', 'seed'].forEach(function (k) { FORCE[k] = o[k]; }); return FORCE; },
     /* brief 281 P3: a chest weapon the player already owns and has EQUIPPED is back in the hand when the fight page opens (w = { key, name, power, rarity, grade index }) */
     hold: function (w) { try { if (!ready || active || !w) return false; if (!w.key) { held = { id: w.id, name: w.name, power: w.power, rarity: w.rarity, grade: w.grade }; return true; }   /* an m4 weapon is drawn by wpn.js: only its stored POWER is taken */
-      var a = adapter({ weapon: w.key, name: w.name, power: w.power, grade: w.grade, rarity: w.rarity }); if (!a || !api.setWeapon(a)) return false; held = { id: w.key, name: w.name, power: w.power, rarity: w.rarity, grade: w.grade }; return true; } catch (e) { err(e); return false; } },
+      var a = adapter({ weapon: w.key, name: w.name, power: w.power, grade: w.grade, rarity: w.rarity }); if (!a || !api.setWeapon(a)) return false; held = { id: w.key, name: w.name, power: w.power, rarity: w.rarity, grade: w.grade }; if (!OWN[w.key]) OWN[w.key] = { stars: +w.stars || 0, power: w.power, base: w.power }; return true; } catch (e) { err(e); return false; } },
     claim: function () { return claim('test'); }, choose: function (hit) { return RV.choose(hit === 'keep' ? 'collect' : 'equip'); },
-    state: function () { return { ready: ready, active: active, phase: phase, pending: !!pend, landed: !!(cur && cur.landed), plan: cur ? { type: cur.plan.type, rarity: cur.plan.rarity, grade: cur.plan.grade, luck: cur.plan.luck, oneIn: cur.plan.oneIn, stage: cur.plan.stage, weapon: cur.plan.weapon, name: cur.plan.name } : null, t: active ? RV.t() : 0, marks: active ? RV.marks() : null, held: held, kept: kept.length, rv: active ? RV.state() : null }; }
+    state: function () { return { ready: ready, active: active, phase: phase, pending: !!pend, landed: !!(cur && cur.landed), plan: cur ? { type: cur.plan.type, rarity: cur.plan.rarity, grade: cur.plan.grade, luck: cur.plan.luck, oneIn: cur.plan.oneIn, stage: cur.plan.stage, weapon: cur.plan.weapon, name: cur.plan.name } : null, t: active ? RV.t() : 0, marks: active ? RV.marks() : null, held: held, kept: kept.length, decide: cur && cur.D ? { mode: cur.D.mode, map: cur.D.map, star: cur.D.star || null, scrap: cur.D.scrap || null } : null, rv: active ? RV.state() : null }; }
   };
 })();

@@ -359,6 +359,9 @@
     Q.tween(t + 40, D - 80, function (u) { S.cap.x = lerp(cx0, hx, F.eio(u)); S.cap.hop = Math.sin(u * Math.PI) * 12; if (u >= 1) S.cap.hop = 0; });
     S.crew.forEach(function (a) { var ax = a.x; if (a.x0 !== undefined && Math.abs(ax - a.x0) > 0.5) Q.tween(t, D, function (u) { a.x = lerp(ax, a.x0, F.eio(u)); }); Q.at(t, function () { actor(a, 'idle', t); }); });
     Q.at(t, function () { hook('return', hit); }); Q.at(t + D + 34, function () { hook('done', hit); playing = false; }); Q.seal(); }
+  /* brief 312-A: the two button BOXES stay where they are (U.buttons.equip = the big gold one, .collect = the small one); en.map says what each box MEANS on this card
+     (chest2.js sets it: a weaker weapon makes the big box KEEP, a duplicate makes it +1 STAR). The answer is always 'equip' or 'collect'; null = no button there. */
+  function btnAt(en, x, y) { var b = U.buttons, m = en.map || { equip: 'equip', collect: 'collect' }, hit = null; ['equip', 'collect'].forEach(function (k) { var r = b[k]; if (m[k] && x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) hit = m[k]; }); return hit; }
   var RV = window.REVEAL = { ready: false, on: null, under: null,
     play: function (opts) { start(opts); return PLAN; },
     /* the fight's frame drives it: step(real ms) then draw(ctx) */
@@ -370,9 +373,9 @@
     seek: function (ms) { if (!S) return; seeking = true; var guard = 0; while (S.t + STEP <= ms + 0.001 && guard++ < 200000) stepSim(STEP); seeking = false; },
     t: function () { return S ? S.t : 0; }, dur: function () { return DUR; }, marks: function () { return MARKS; }, holds: function () { return HOLDS; }, plan: function () { return PLAN; },
     state: function () { return S ? { t: S.t, cam: S.cam, rar: S.chest.rar, type: S.chest.type, open: S.chest.open, end: !!(S.ui.end && S.ui.end.on), choice: S.ui.end ? S.ui.end.choice : null, waiting: RV.waiting(), outro: !!S.outro } : null; },
-    tap: function (x, y) { if (!S) return null; var en = S.ui.end; if (en && en.on) { if (S.t - en.t0 > en.btnAt && !en.choice) { var b = U.buttons, hit = null; ['equip', 'collect'].forEach(function (k) { var r = b[k]; if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) hit = k; }); if (hit) { en.choice = hit; en.choiceT = S.t; if (hit === 'equip') { burst(257, GY - 60, 40, ['#FFD23C', '#FFFFFF', '#FFF6B0'], 240, { life: 380 }); ring(257, GY - 50, 16, 140, 5, '#FFF6B0', 360); } outro(hit); return hit; } } return null; } return null; },
-    choose: function (hit) { var en = S && S.ui.end; if (!en || !en.on || en.choice || S.t - en.t0 <= en.btnAt) return false; en.choice = hit; en.choiceT = S.t; outro(hit); return true; },
-    hover: function (x, y) { if (!S) return null; var en = S.ui.end; if (!en || !en.on || en.choice) return null; var b = U.buttons, hit = null; ['equip', 'collect'].forEach(function (k) { var r = b[k]; if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) hit = k; }); en.hover = hit; return hit; }
+    tap: function (x, y) { if (!S) return null; var en = S.ui.end; if (en && en.on) { if (S.t - en.t0 > en.btnAt && !en.choice) { var hit = btnAt(en, x, y); if (hit) { en.choice = hit; en.choiceT = S.t; if (hit === 'equip') { burst(257, GY - 60, 40, ['#FFD23C', '#FFFFFF', '#FFF6B0'], 240, { life: 380 }); ring(257, GY - 50, 16, 140, 5, '#FFF6B0', 360); } outro(hit); return hit; } } return null; } return null; },
+    choose: function (hit) { var en = S && S.ui.end; if (!en || !en.on || en.choice || S.t - en.t0 <= en.btnAt || (en.map && en.map.equip !== hit && en.map.collect !== hit)) return false; en.choice = hit; en.choiceT = S.t; outro(hit); return true; },
+    hover: function (x, y) { if (!S) return null; var en = S.ui.end; if (!en || !en.on || en.choice) return null; var hit = btnAt(en, x, y); en.hover = hit; return hit; }
   };
   RV._S = function () { return S; };
   RV.bench = function (n) { var t0 = performance.now(); for (var i = 0; i < n; i++) { S.amb += 16; render(); } return (performance.now() - t0) / n; };

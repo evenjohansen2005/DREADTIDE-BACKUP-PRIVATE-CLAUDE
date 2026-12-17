@@ -213,6 +213,8 @@
   SHELL.dev = flag('dev'); SHELL.game = flag('game') || window.SHELL_GAME === true; SHELL.version = 2; SHELL.alias = ALIAS;
   try { document.documentElement.classList.toggle('sh-dev', SHELL.dev); document.documentElement.classList.toggle('sh-game', SHELL.game); } catch (e) { }
   SHELL.base = HERE;
+  /* brief 312-A: POINTERS, the one rule table that badges the dock from PLAYER (a free roll, a new weapon, an affordable upgrade, today's gift). Only in THE GAME. */
+  if (!window.POINTERS) { try { var ptr = document.createElement('script'); ptr.src = HERE + 'pointers.js'; (document.head || document.documentElement).appendChild(ptr); } catch (e) { } }
   /* A page that is not open yet returns {text, have, need}. INVENTED placeholders (the real game has no page locks in its data): change them here. */
   SHELL.locks = {
     dungeon: function (p) { return (p.bossesBeaten || 0) >= 6 ? null : { text: 'BEAT 6 BOSSES', have: p.bossesBeaten || 0, need: 6 }; },
@@ -281,6 +283,7 @@
       window.addEventListener('resize', function () { if (opts.fit) fit(); }); }
     if (o.fit) fit();
     refresh(true); arrive();
+    if (window.POINTERS) { try { POINTERS.run(); } catch (e) { } }   /* brief 312-A: the dock badges from PLAYER (pointers.js) */
     return SHELL;
   };
   /* the stage is scaled by whole numbers when it fits (art pixels stay square), else by the largest fit */
@@ -327,6 +330,7 @@
   /* ---------------------------------------------------------------- THE API */
   SHELL.setPage = function (id, title) { cur = canon(id); opts.title = title; refresh(); };
   SHELL.next = function (fn) { nextRule = fn || null; refresh(); };
+  SHELL.page = function () { return cur; };   /* brief 312-A: pointers.js asks which page is open (it is SEEN while he is on it) */
   SHELL.badge = function (page, n) { page = canon(page); n = Math.max(0, Math.floor(+n || 0)); if (n) badges[page] = n; else delete badges[page]; refresh(); return SHELL; };
   SHELL.more = function (on) { if (!root) return; var now = el.drawer.classList.contains('on'); if (on === undefined) on = !now; if (on === now) return; snd('tap', .4); if (on) drawGrid(); el.drawer.classList.toggle('on', !!on); refresh(); overlay(); };
   SHELL.sign = function (text, ms) { if (!root) return; T.lastSign = text; T.signs++; el.sign.textContent = text; el.sign.classList.add('on'); clearTimeout(signT); signT = setTimeout(function () { el.sign.classList.remove('on'); }, ms || 1700); };
