@@ -52,3 +52,19 @@ No keys are in the repo and none may be added. ElevenLabs (voices/music) and the
 
 ## 9. Read order (about 1-2 hours)
 This file -> CREATIVE-CHARTER -> HIS-TASTE + DISLIKES + NORTH-STAR -> GAME-REFERENCE -> the newest 60 entries of OWNER-LOG (his recent direction) -> NOW.md + NIGHT-LOG.md (tonight) -> run section 1 and PLAY the game yourself for 10 minutes -> then decide what you would do, and tell him.
+
+## 10. Setting up in Codex (facts from OpenAI's docs, 2026; check them if anything looks different)
+- Connect GitHub through the ChatGPT GitHub connector and select ONLY `evenjohansen2005/pirategame123`.
+- A Codex environment for the repo: setup script `bash tools/codex-setup.sh` (Playwright + Chromium, Python packages, ffmpeg check); agent INTERNET access is OFF by default: turn it ON (unrestricted, or an allowlist incl. github.com, tiktok.com, youtube.com, huggingface.co, pypi.org, registry.npmjs.org) for research.
+- To LOOK at the game (screenshots, frames), use the Codex CLI on the owner's PC (it can open local images) or ask him to paste screenshots; a cloud task may not see pictures.
+- Keys (ElevenLabs voices/music, the Discord bot for his private video feed) are NOT in the repo; if he wants them used, they go in the environment's secrets or his own shell, never committed.
+
+## 11. Your workflow (you own it)
+- `docs/ASTRA/BACKLOG.md` (your ranked list; seeded with what was open), `docs/ASTRA/JOURNAL.md` (what you did, measured), `docs/ASTRA/QUESTIONS.md` (what you need him to decide). Pick your own work; tell him why.
+- Work on branches, open pull requests with screenshots/GIFs; he merges what he likes. Measure with the gates (leave log, page gate, robots) before and after.
+- Several Codex tasks can run at once (e.g. research, a boss, tools), each its own branch.
+
+## 12. Talking to the owner
+Plain short words, pictures over paragraphs, one question at a time, the truth even when it is bad news ("dont yes-man me"). He plays on PC at 1280x720 and watches videos on his phone. At the end of each session: what changed, what is weak, what you want next, one question.
+
+## 13. The first prompt he pastes: docs/ASTRA/FIRST-PROMPT.md
