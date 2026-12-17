@@ -4482,3 +4482,8 @@ Told him in chat (323, ~08:31 UTC): docs/research/2026-12-17-tiktok-promote-audi
 "Why notninterests roblox?"
 Reading (mine): why did I not suggest ROBLOX itself as the interest.
 Told him in chat (324, 08:32 UTC): good point; TikTok interests are CATEGORIES (Games, Anime), not game titles, and TikTok's docs show no Roblox interest; if his Promote interest SEARCH finds 'Roblox', pick it (the most precise); the precise version is in TikTok Ads Manager (not Promote): hashtag interaction (people who watched #roblox videos) and creator interaction (followers of Roblox creators).
+
+## 325 (2026-12-17 08:34 UTC)
+"Coouldnt get new zealand. Any other countries se should do? Like indonedia or wtv? They are HUGE roblox fans no? And prob cheap on my ads"
+Reading (mine): New Zealand was not selectable; should he add other countries such as Indonesia (huge Roblox fans, cheap ads)?
+Told him in chat (325): yes Indonesia is huge and fast-growing on Roblox (Roblox Q4 2025 call: Indonesia up 700%+) and cheap, but do NOT mix cheap and expensive countries in ONE promotion: TikTok spends where results are cheapest, so the US would get almost nothing; run them as a SECOND separate promotion (Philippines first: English, then Indonesia), same video, compare cost per follower; Brazil/Mexico later with their own language.
