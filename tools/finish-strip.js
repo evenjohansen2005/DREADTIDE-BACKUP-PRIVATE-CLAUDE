@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 (async () => {
-  const D='/tmp/claude-0/s/856526756403/scratchpad/finish/strip/';
+  const D=require('path').join(require('./root').scratch('finish','strip'), '/');  // PORTABLE (brief 314-T): was an old session scratchpad
   const b = await chromium.launch(); const p = await b.newPage({ viewport:{width:1280,height:720}, deviceScaleFactor:1 });
   await p.goto('http://127.0.0.1:8765/fxkit/pages/fight/lab/slice2/index.html', {waitUntil:'load'});
   await p.waitForFunction(()=>window.SLICE && SLICE.ready, null, {timeout:30000});

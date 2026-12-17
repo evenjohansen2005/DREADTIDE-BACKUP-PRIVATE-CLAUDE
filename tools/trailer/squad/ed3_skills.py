@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """ed3 concept A: "15 SKILLS IN 15 SECONDS" (brief 205). Written 2026-12-16 by Opus 5.5 (editor ed3).
 Frames filmed with tools/trailer/film.js into SCR/fr/<name>/f*.png (1280x720, 30 fps); audio in SCR/au/.
-Cuts land on the 120 bpm beat of an ElevenLabs drum bed (cuts every 1.0 s). Usage: python3 ed3_skills.py"""
-import json, subprocess, os
-ROOT = "/home/user/Ny mappe"; SCR = "/tmp/claude-0/s/856526756403/scratchpad/ed3"
+Cuts land on the 120 bpm beat of an ElevenLabs drum bed (cuts every 1.0 s). Usage: python3 ed3_skills.py   (--check: SAFE, lists the inputs, renders nothing)"""
+import json, subprocess, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from root import ROOT, SCRATCH  # PORTABLE (brief 314-T): was "/home/user/Ny mappe" and an old session scratchpad
+SCR = os.path.join(SCRATCH, "ed3")
 OUT = ROOT + "/docs/videos/squad/ed3"; FR = SCR + "/fr/%s/f*.png"
 BD = ROOT + "/docs/redesign/v3/fxkit/pages/trailer/shots/backdrop.mp4"
 LOGO = ROOT + "/docs/redesign/v3/fxkit/pages/trailer/logo/L3/reveal-9x16.mp4"
 SFX = ROOT + "/docs/videos/trailer/sfx/%s.mp3"
+if "--check" in sys.argv:  # SAFE (brief 314-T): print the inputs this script needs and whether they exist, render nothing
+    for _k in ('SCR', 'OUT', 'BD', 'LOGO', 'SFX'): _v = globals()[_k]; print(_k, _v, "OK" if os.path.exists(_v.split('%')[0].split('/f*')[0]) else "MISSING")
+    sys.exit(0)
 TEAL, GOLD, RED, FOAM, PURP, ORNG = "#19D3C5", "#FFD23C", "#FF2E63", "#E8FFF9", "#B57CFF", "#FF8A2E"
 EYE_AT = 14.0  # the backdrop Maw's eye (6.4 s in backdrop.mp4) opens on the AURORA payoff
 BGOFF = int((6.4 - EYE_AT) * 30)

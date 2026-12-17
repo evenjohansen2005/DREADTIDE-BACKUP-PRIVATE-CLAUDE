@@ -1,6 +1,7 @@
 # usage: gen-queue.sh <list file name|prompt> <prompt suffix> <x> <y> <z> <triangles>
-cd "/c/Users/silje/Ny mappe/tools"
-LIST=/c/Users/silje/AppData/Local/Temp/rbxart/q/$1; OUT=$LIST.results; : > $OUT
+# PORTABLE (brief 314-T): was cd "/c/Users/silje/Ny mappe/tools" and LIST under the Windows Temp folder. OLD (Roblox era: needs rbx.mjs + Studio MCP).
+cd "$(dirname "$0")/.."
+LIST="${DREADTIDE_SCRATCH:-${TMPDIR:-/tmp}/dreadtide}/rbxart/q/$1"; OUT=$LIST.results; : > $OUT
 while IFS='|' read -r name prompt; do
   [ -z "$name" ] && continue
   for attempt in 1 2 3 4 5; do

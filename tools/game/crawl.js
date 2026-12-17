@@ -1,6 +1,6 @@
 /* tools/game/crawl.js: the DREADTIDE game crawl (brief 288). Opens every game page with ?game=1 at 1280x720 in a real browser, taps through it so the
    lazily loaded files are asked for, and lists every file each page asked the server for. It changes no page and copies nothing (ship.py copies).
-   Run from "/home/user/Ny mappe":  node tools/game/crawl.js <base> <out.json> [page,page,...]
+   Run from the repo root:  node tools/game/crawl.js <base> <out.json> [page,page,...]
      base default http://127.0.0.1:8765/ (serves docs/redesign/v3). out.json: { base, when, pages: { name: { url, files, errors, aborted, taps, notes } } }
    What it taps, per page (all in a fresh browser context, so no save leaks between pages):
      every page: the page's own tap targets (the rects/hits/zones its robot API lists, in the frame each page uses) and every visible DOM button

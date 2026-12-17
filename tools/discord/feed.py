@@ -8,14 +8,16 @@ read back as votes (--votes). Token: the network proxy adds it for discord.com (
   python3 tools/discord/feed.py --once          # post what is new, then stop
   python3 tools/discord/feed.py --watch 30      # keep posting new videos every 30 s (run in the background)
   python3 tools/discord/feed.py --votes         # his reactions per video
+  python3 tools/discord/feed.py --dry           # SAFE: list what WOULD be posted, no network, nothing sent (brief 314-T)
 A video is posted when it is finished: a factory video when its .json (qc + speech check) exists, any other mp4 when it
 has not changed for 30 s. A re-render (new mtime) is posted again, marked "re-render".
 """
 import argparse, glob, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from setup import call
+from root import ROOT, SCRATCH as _SCR   # PORTABLE (brief 314-T): was '/home/user/Ny mappe' and an old session scratchpad
 
-ROOT = '/home/user/Ny mappe'
 GUILD = '1582898314083442771'
 CHANNEL_NAME = '🎬・video-feed'
 CATEGORY = '🔒 CREW QUARTERS'
@@ -24,7 +26,7 @@ SOURCES = [ROOT + '/docs/videos/loop/factory/**/*.mp4', ROOT + '/docs/videos/loo
 SINCE = 1797462000   # 2026-12-16 23:00 UTC: only videos made from this batch on (older ones were sent in chat)
 FIX_AT = 1797463306  # 2026-12-16 23:21:46 UTC: render.py text fix (factory videos made before it have the caption-overlap bug)
 LIMIT = 9_800_000    # Discord's free upload limit is 10 MiB
-SCRATCH = '/tmp/claude-0/s/856526756403/scratchpad/feed'
+SCRATCH = os.path.join(_SCR, 'feed')
 
 def channel_id():
     chans = call('GET', f'/guilds/{GUILD}/channels') or []
@@ -99,6 +101,12 @@ def variant_label(d, base):
     if la and lb and la[0] != lb[0]: bits.append('other first line: "' + re.sub(r'\[[^\]]*\]\s*', '', la[0]) + '"')
     return ', '.join(bits)
 
+def load_state():
+    """feed-state.json keys are absolute paths; ones written on the old machine start '/home/user/Ny mappe/': map them onto ROOT, or every old video would be posted again."""
+    st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    return {(ROOT + k[len('/home/user/Ny mappe'):] if k.startswith('/home/user/Ny mappe/') else k): v for k, v in st.items()}
+
+DRY = False
 def post_new(cid, state):
     """His 237: ONE post per idea, versions A/B/C side by side. Only new-voice renders (render_v j2) from the factory;
     other finished videos (not factory) are posted one by one as before."""
@@ -142,6 +150,7 @@ def post_new(cid, state):
         for k, (f, d) in enumerate(items[:3]):
             up = f if os.path.getsize(f) <= cap else shrink_to(f, cap)
             form.append((f'files[{k}]', '@' + up))
+        if DRY: print('WOULD POST', concept, len(items), 'versions'); n += 1; continue
         m = call('POST', f'/channels/{cid}/messages', form=form)
         if m:
             state[key] = sig; n += 1; json.dump(state, open(STATE, 'w'), indent=0)
@@ -151,6 +160,7 @@ def post_new(cid, state):
         if state.get(f) == mt: continue
         b = os.path.basename(f).lower()
         if b.startswith('raw-') or 'deckboss' in b or 'deck-boss' in b: continue
+        if DRY: print('WOULD POST', os.path.relpath(f, ROOT)); n += 1; continue
         up = f if os.path.getsize(f) <= LIMIT else shrink(f)
         m = call('POST', f'/channels/{cid}/messages', form=[('payload_json', json.dumps({'content': ('🔁 ' if f in state else '') + '**' + os.path.basename(f)[:-4] + '**'})), ('files[0]', '@' + up)])
         if m: state[f] = mt; n += 1; json.dump(state, open(STATE, 'w'), indent=0); print('posted', f, flush=True)
@@ -172,10 +182,13 @@ def votes(cid):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--once', action='store_true'); ap.add_argument('--watch', type=int, default=0)
-    ap.add_argument('--votes', action='store_true'); a = ap.parse_args()
+    ap.add_argument('--votes', action='store_true'); ap.add_argument('--dry', action='store_true'); a = ap.parse_args()
+    if a.dry:
+        DRY = True; state = load_state()
+        print('ROOT', ROOT, '| dry run, nothing sent | would post:', post_new(None, state)); sys.exit()
     cid = channel_id()
     if a.votes: votes(cid); sys.exit()
-    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    state = load_state()
     if a.watch:
         while True:
             post_new(cid, state); time.sleep(a.watch)

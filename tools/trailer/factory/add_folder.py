@@ -12,7 +12,9 @@ by hand: give each a real id, the beat's t0/t1, tags, hook_grade 0-3 and a note)
 real = genuine game footage (fight page, chest reveal, fishing page); invented boss/skill/creature films are real: false.
 """
 import argparse, glob, json, os, re, subprocess, sys
-H = os.path.dirname(os.path.abspath(__file__)); ROOT = '/home/user/Ny mappe'
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(H, '..', '..'))
+from root import ROOT  # PORTABLE (brief 314-T): was '/home/user/Ny mappe'
 CAT = os.path.join(H, 'clips.json')
 
 def probe(p):

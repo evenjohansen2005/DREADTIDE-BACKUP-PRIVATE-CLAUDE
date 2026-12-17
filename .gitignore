@@ -5,3 +5,5 @@ docs/redesign/v3/fxkit/**/shots/
 !docs/redesign/v3/fxkit/pages/trailer/shots/
 docs/redesign/v3/fxkit/game/p3/
 docs/redesign/v3/fxkit/game/weapon/
+__pycache__/
+tools/vdiff/node_modules/

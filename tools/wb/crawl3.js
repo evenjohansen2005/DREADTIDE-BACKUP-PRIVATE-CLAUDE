@@ -1,5 +1,5 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
-const BASE = process.argv[2], OUT = process.argv[3], ROOT = '/home/user/Ny mappe/docs/redesign/v3';
+const BASE = process.argv[2], OUT = process.argv[3], ROOT = require('path').join(require('../root').ROOT, 'docs/redesign/v3');  // PORTABLE (brief 314-T): was '/home/user/Ny mappe/docs/redesign/v3'
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 720 } }); const seen = new Set(), errs = [];
   p.on('request', r => { const u = r.url(); if (u.startsWith(BASE)) seen.add(decodeURIComponent(u.slice(BASE.length).split('?')[0].split('#')[0])); });
   p.on('pageerror', e => errs.push(String(e).slice(0, 200))); p.on('requestfailed', r => errs.push('failed ' + r.url())); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });

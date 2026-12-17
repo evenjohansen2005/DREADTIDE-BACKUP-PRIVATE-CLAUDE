@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """ed3 concept B: "DON'T LOOK DOWN" (brief 205), a 8 s horror micro video. Written 2026-12-16 by Opus 5.5 (editor ed3).
-Footage: trailer/shots maw-rise.mp4 + eye-open.mp4 (1080x1920), logo L2. Audio in SCR/au (ElevenLabs: River whisper, eleven_v3 [whispers]; calm sea, rumble, scare)."""
-import json, subprocess, os
-ROOT = "/home/user/Ny mappe"; SCR = "/tmp/claude-0/s/856526756403/scratchpad/ed3"
+Footage: trailer/shots maw-rise.mp4 + eye-open.mp4 (1080x1920), logo L2. --check: SAFE, lists the inputs, renders nothing. Audio in SCR/au (ElevenLabs: River whisper, eleven_v3 [whispers]; calm sea, rumble, scare)."""
+import json, subprocess, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from root import ROOT, SCRATCH  # PORTABLE (brief 314-T): was "/home/user/Ny mappe" and an old session scratchpad
+SCR = os.path.join(SCRATCH, "ed3")
 OUT = ROOT + "/docs/videos/squad/ed3"; SH = ROOT + "/docs/redesign/v3/fxkit/pages/trailer/shots/"
 LOGO = ROOT + "/docs/redesign/v3/fxkit/pages/trailer/logo/L2/reveal-9x16.mp4"
 SFX = ROOT + "/docs/videos/trailer/sfx/%s.mp3"; AU = SCR + "/au/%s"
+if "--check" in sys.argv:  # SAFE (brief 314-T): print the inputs this script needs and whether they exist, render nothing
+    for _k in ('SCR', 'OUT', 'SH', 'LOGO', 'SFX', 'AU'): _v = globals()[_k]; print(_k, _v, "OK" if os.path.exists(_v.split('%')[0].split('/f*')[0]) else "MISSING")
+    sys.exit(0)
 RED, FOAM, TEAL = "#FF2E63", "#E8FFF9", "#19D3C5"
 BRIGHT = SCR + "/maw-bright.mp4"  # the calm opening is near-black on a phone: lift it
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SH + "maw-rise.mp4", "-vf", "eq=gamma=1.3:saturation=1.3", "-c:v", "libx264", "-crf", "14", BRIGHT], check=True)

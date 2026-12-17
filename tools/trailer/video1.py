@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """VIDEO 1: "POV: IT KEEPS GOING" (the 50-viewer panel's winner, docs/army/scripts/WINNER-v2.md).
 Written 2026-12-16 by Opus 5.5. Footage: the reveal v2 KRAKEN'S -> CALAMITY film (new luck scale natively).
-Usage: python3 tools/trailer/video1.py <voice letter A-D> [--backdrop path/to/backdrop.mp4] [--logo path/to/reveal-9x16.mp4]
+Usage: python3 tools/trailer/video1.py --check   (SAFE: lists the inputs, renders nothing)
+       python3 tools/trailer/video1.py <voice letter A-D> [--backdrop path/to/backdrop.mp4] [--logo path/to/reveal-9x16.mp4]
 Shots follow the voice: each line starts where it is planned or right after the previous line ends.
 """
 import json, subprocess, sys, os
-ROOT = "/home/user/Ny mappe"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from root import ROOT, SCRATCH  # PORTABLE (brief 314-T): was "/home/user/Ny mappe" and an old session scratchpad
 FILM = ROOT + "/docs/videos/trailer/src/v2-kraken-calamity-2106.mp4"
 VO = ROOT + "/docs/videos/trailer/vo2/trim/%s-%02d.wav"
 OUT = ROOT + "/docs/videos/trailer/video1"
-TMP = "/tmp/claude-0/s/856526756403/scratchpad/cut"
+TMP = os.path.join(SCRATCH, "cut")
+if "--check" in sys.argv:  # SAFE (brief 314-T): print the inputs this script needs and whether they exist, render nothing
+    for _k in ('FILM', 'VO', 'OUT', 'TMP'): _v = globals()[_k]; print(_k, _v, "OK" if os.path.exists(_v.split('%')[0].split('/f*')[0]) else "MISSING")
+    sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
 v = sys.argv[1]
 backdrop = sys.argv[sys.argv.index("--backdrop") + 1] if "--backdrop" in sys.argv else None

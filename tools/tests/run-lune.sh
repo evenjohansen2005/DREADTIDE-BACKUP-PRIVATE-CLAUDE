@@ -29,7 +29,7 @@
 # power_rules (5.2a).
 # mutate, model_out and parity run directly, because they create their own Rbx.runtime().
 cd "$(dirname "$0")/../.." || exit 2
-LUNE="${LUNE:-/c/Users/silje/Tools/lune/lune.exe}"
+LUNE="${LUNE:-$(command -v lune || echo /c/Users/silje/Tools/lune/lune.exe)}"  # PORTABLE (brief 314-T): lune on PATH first. OLD: Roblox-era tests
 JOBS="${LUNE_JOBS:-$(nproc 2>/dev/null || echo 2)}"
 export GIT_OPTIONAL_LOCKS=0 # concurrent suites call git status; keep them off .git/index.lock
 

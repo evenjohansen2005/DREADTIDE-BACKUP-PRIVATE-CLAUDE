@@ -2,7 +2,7 @@
 // Headless Chromium draws on the CPU, so frame times there do NOT show GPU lag. This counts the operations that are cheap on a CPU
 // and expensive on a GPU, per second of play: pixel read-backs from canvases NOT made with { willReadFrequently: true },
 // ctx.filter draws, and new canvases. It prints the top code lines for each and PASS/WARN against limits.
-// Usage (from /home/user/Ny mappe, a server up): node tools/wb/gpucost.js <url> [seconds=25]
+// Usage (from the repo root, a server up): node tools/wb/gpucost.js <url> [seconds=25]
 const { chromium } = require('playwright');
 const LIMITS = { gpuReadsPerSec: 2, filtersPerSec: 30, newCanvasPerSec: 60 };   // today's published page: ~0 / ~25 / ~37 after warm-up
 (async () => {

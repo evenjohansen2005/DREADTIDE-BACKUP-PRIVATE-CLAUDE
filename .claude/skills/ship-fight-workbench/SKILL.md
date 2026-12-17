@@ -5,8 +5,8 @@ description: Publish the Pirate game's FIGHT WORKBENCH artifact (slug d62db656-c
 # Ship the fight workbench (written 2026-12-15 by Opus 5.5 after two near-misses that day)
 
 ## The one command
-From /home/user/Ny mappe, with both servers up (8765 = docs/redesign/v3, 8767 = <scratchpad>/wb; start with `python3 -m http.server <port> --bind 127.0.0.1` from each root):
-1. `python3 tools/wb/ship.py prepare [page ...]` (default page fxkit/pages/fight/lab/slice2/index.html; add e.g. "fxkit/pages/fight/lab/art/seaking/index.html?k=angler" for another page). It crawls the SOURCE into the build, runs the lane J guard, diffs the build against tools/wb/live-manifest.json (what is LIVE), drops test reports, runs tools/wb/gpucost.js on the build copy, and writes <scratchpad>/ship-files.json.
+From the repo root, with both servers up (8765 = docs/redesign/v3, 8767 = <scratch>/wb, where <scratch> = what `python3 tools/root.py` prints as SCRATCH ($DREADTIDE_SCRATCH, default <tmp>/dreadtide); start with `python3 -m http.server <port> --bind 127.0.0.1` from each root):
+1. `python3 tools/wb/ship.py prepare [page ...]` (default page fxkit/pages/fight/lab/slice2/index.html; add e.g. "fxkit/pages/fight/lab/art/seaking/index.html?k=angler" for another page). It crawls the SOURCE into the build, runs the lane J guard, diffs the build against tools/wb/live-manifest.json (what is LIVE), drops test reports, runs tools/wb/gpucost.js on the build copy, and writes <scratch>/ship-files.json.
 2. Call publish_files with slug d62db656-ca52-4db9-9ff3-d0ab51e52745, mode "patch", base_version and files exactly as ship-files.json says.
 3. `python3 tools/wb/ship.py record <new version>` so the manifest matches what is live.
 4. LOOK at the change yourself (a strip at 1280x720) before telling the owner; tell him what changed AND the known faults.
@@ -20,6 +20,6 @@ From /home/user/Ny mappe, with both servers up (8765 = docs/redesign/v3, 8767 = 
 - Never touch the LIVE demo artifact or src/. Never ship a helper's work you have not checked (read its note, look at its strip, verify two numbers yourself).
 - (added 2026-12-15 evening) SERVERS: start each with the Bash tool's run_in_background and timeout 7200000 (2 h). The default 30-minute limit killed both mid-round at 18:11 and helpers hit ERR_CONNECTION_REFUSED; note the restart time in NOW.md.
 - gpucost in prepare counts 30 s: a 20 s window once printed PASS by luck where 30 s gave WARN 2.5 reads/s.
-- A TAB edit (edit_version on the wrapper index.html) changes the live wrapper: apply the SAME edit to <scratchpad>/wb/index.html and put its new sha256 + version into tools/wb/live-manifest.json, or the next publish undoes it. Then list_files once and compare all sha256 (0 mismatches = in step).
+- A TAB edit (edit_version on the wrapper index.html) changes the live wrapper: apply the SAME edit to <scratch>/wb/index.html and put its new sha256 + version into tools/wb/live-manifest.json, or the next publish undoes it. Then list_files once and compare all sha256 (0 mismatches = in step).
 - Before trusting a helper's numbers, measure with your OWN probe (not its script): on 083 mine found a fault its report did not claim (4/450 samples of an arrival next to a dying body).
 

@@ -15,7 +15,8 @@ H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 import voice as VOICE
 
-ROOT = '/home/user/Ny mappe'
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from root import ROOT  # PORTABLE (brief 314-T): was '/home/user/Ny mappe'
 FONT = ROOT + '/tools/trailer/jersey25.ttf'
 SFX_DIR = ROOT + '/docs/videos/trailer/sfx'
 OUTRO_DIR = ROOT + '/tools/trailer/outro'
@@ -228,7 +229,7 @@ def num_template(groups, V, prefix, suffix):
 
 # ---------------------------------------------------------------- comment card (owner 249)
 # comment card (his 249: "make sure the "comment" thing looks good"): a reply-to-comment sticker, drawn with PIL at 2x then downsampled
-FB = '/home/user/Ny mappe/tools/trailer/fonts/Inter-Bold.otf'; FS = '/home/user/Ny mappe/tools/trailer/fonts/Inter-SemiBold.otf'
+FB = ROOT + '/tools/trailer/fonts/Inter-Bold.otf'; FS = ROOT + '/tools/trailer/fonts/Inter-SemiBold.otf'
 AV = [(255, 94, 87), (255, 184, 0), (61, 139, 255), (25, 211, 197), (180, 85, 255), (124, 240, 122)]
 def comment_png(user, text, out, title=None, width=880):
     k = 2; W = width * k

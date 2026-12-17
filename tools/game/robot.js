@@ -1,5 +1,5 @@
 /* tools/game/robot.js: the DREADTIDE build check (brief 288, the integrator's P1 robot idea run on the BUNDLE). Real browser, 1280x720, real clicks.
-   Run from "/home/user/Ny mappe":  node tools/game/robot.js <base> [out.json]      (base: the build served, e.g. http://127.0.0.1:8771/)
+   Run from the repo root:  node tools/game/robot.js <base> [out.json]      (base: the build served, e.g. http://127.0.0.1:8771/)
    It checks, on the build as the artifact will serve it:
      1. the entries: index.html lands on the FIGHT with game=1, preview.html on the ARMORY with game=1
      2. from three pages (FIGHT, ARMORY, FISHING): every dock tab and every MORE tile, each a real click and a real page load

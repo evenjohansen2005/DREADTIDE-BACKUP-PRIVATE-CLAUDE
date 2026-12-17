@@ -10,7 +10,7 @@ Written 2026-12-17 by the bundler helper (Opus 5.5). It builds the ONE GAME arti
 | `robot.js` | checks the BUILD served on 8771: entries, every dock tab and MORE tile from three pages, the chest claim, the daily haul |
 | `live-manifest.json` | sha256 per served path of the LIVE game artifact (made by the first `record`; until then everything counts as new) |
 
-## How to run (from `/home/user/Ny mappe`, server 8765 up)
+## How to run (from the repo root, server 8765 up)
 ```
 python3 tools/game/ship.py prepare               # about 10 minutes: crawl (~5), build, robot on the build (~4)
 python3 tools/game/ship.py prepare --no-crawl    # rebuild from the last crawl (<scratchpad>/game-crawl.json)
@@ -19,7 +19,7 @@ python3 tools/game/ship.py record <version> [slug]   # after the LAST publish ca
 ```
 Every step prints one line, `ok` or `FAIL`; the first FAIL stops it. Port 8771 is started for the robot and stopped again by its PID; 8765 is never touched.
 
-Outputs in the scratchpad (`/tmp/claude-0/s/856526756403/scratchpad/`):
+Outputs in the scratch folder (`$DREADTIDE_SCRATCH`, default `<tmp>/dreadtide`, see `tools/root.py`):
 - `game-build/`: the build. Paths are the paths under `docs/redesign/v3`, so every relative link works as on 8765.
 - `game-build/index.html`: opens the FIGHT, `fxkit/pages/fight/lab/slice2/index.html?chest=2&game=1`.
 - `game-build/preview.html`: opens the ARMORY, `fxkit/pages/armory/index.html?game=1` (every shell page is one tap away).

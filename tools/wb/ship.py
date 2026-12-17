@@ -8,10 +8,12 @@ Steps it runs, in order (each prints one line; it stops at the first failure):
   5. prints the exact files list for publish_files and writes it to <scratchpad>/ship-files.json
 After a successful publish_files call, run:  python3 tools/wb/ship.py record <new_version>   (updates the manifest from ship-files.json)
 Usage:  python3 tools/wb/ship.py prepare [page ...]     (default page: fxkit/pages/fight/lab/slice2/index.html)
-Servers: 8765 = docs/redesign/v3, 8767 = <scratchpad>/wb (start them if down)."""
+Servers: 8765 = docs/redesign/v3, 8767 = <scratch>/wb (start them if down; <scratch> = python3 tools/root.py)."""
 import sys, os, json, hashlib, subprocess
-ROOT = '/home/user/Ny mappe'
-S = '/tmp/claude-0/s/856526756403/scratchpad'
+# PORTABLE (brief 314-T): ROOT and the scratch folder S from tools/root.py ($DREADTIDE_ROOT / $DREADTIDE_SCRATCH, else the repo root and <tmp>/dreadtide).
+# It was '/home/user/Ny mappe' and an old session's scratchpad. 8767 must serve S/wb (python3 tools/root.py prints S).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from root import ROOT, SCRATCH as S
 WB = os.path.join(S, 'wb'); MAN = os.path.join(ROOT, 'tools/wb/live-manifest.json'); OUT = os.path.join(S, 'ship-files.json')
 SKIP = ('snd/run-sound.json', '/lagtest-', '.txt', 'wb-slice2.png')
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()

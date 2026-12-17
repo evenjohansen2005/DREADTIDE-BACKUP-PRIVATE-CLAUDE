@@ -1,0 +1,10 @@
+{
+  "name": "dreadtide-vdiff",
+  "private": true,
+  "description": "Before/after picture diff of pages (brief 314-T). odiff (fast, ignore regions) with pixelmatch as the fallback.",
+  "dependencies": {
+    "odiff-bin": "^4.5.1",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0"
+  }
+}

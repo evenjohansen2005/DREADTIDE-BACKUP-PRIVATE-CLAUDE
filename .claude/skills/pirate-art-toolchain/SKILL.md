@@ -21,7 +21,7 @@ description: How every picture in the Pirate game prototype is made and checked,
 2. WEAPONS WITH MOVES: swarm m4-weapons (36 weapons, each a clip; arts.js primitives, a native pixel rasteriser, any angle). Sheet: m4-weapons/sheet.png. Not wearable yet (the known gap).
 3. BIG MONSTERS / BOSSES ONLY (not props, not items): art/seaking/sculpt.js (3D ellipsoids, tubes, webs and blocks stamped into a depth buffer and baked ONCE with one light, shadows, crevices, palette ramps, dither). It made THE LANTERN MAW, the owner's favourite image (entry 139). Use this method for every big monster; kings.js shows the part recipes.
 4. SKILL CLIPS AND EFFECTS: dojo/engine.js + the swarm lanes s1-s6; the live page plays them through the SPLIT kit (parts/p6-splitter).
-5. CHECK SHEETS: film any boss move frame by frame with tools/finish-strip.js / finish-strip3.js (SLICE.test holdOn + adv); a 16-frame strip of a card with the ult strip tool in <scratchpad>/u082 (strip.js writes frames, mont.py makes the sheet: look at the NEW sheet, not an old one).
+5. CHECK SHEETS: film any boss move frame by frame with tools/finish-strip.js / finish-strip3.js (SLICE.test holdOn + adv); a 16-frame strip of a card with the ult strip tool in <scratch>/u082 (an old session scratch folder: it may be gone; <scratch> = `python3 tools/root.py`) (strip.js writes frames, mont.py makes the sheet: look at the NEW sheet, not an old one).
 6. MOCKUP BOARDS: the plan canvas (Design type, slug 733edbf4-e7d0-4381-b433-fcedb4b071e0); upload real crops as assets, never invented art.
 
 ## Added 2026-12-15 evening (brief 085, gear check)
