@@ -10,4 +10,4 @@
 - 07:03 server 8765 restarted (bh9mulpwy, until ~09:03); restart reminder at 08:55.
 - 07:06 his 310 logged (work without him; get smarter; decide the compaction/handoff). 07:08 answer told: docs/research/2026-12-17-answer-310.md.
 - 07:26 his 311/312 logged. 07:26 research helpers 311-V (video study: 40-60 Roblox videos + first-15-minute playthroughs of top games) and 311-G (GitHub scout + the vaults) launched beside the 3 game helpers (research-only, no game files). Handoff design written: docs/research/2026-12-17-handoff-design.md.
-- 07:28 his 313 logged (an addictive TikTok sound). 07:32 measured it (136 BPM, drop at 5 s, heavy 808, sliding lead, risers): docs/research/2026-12-17-music-313.md; our own track of that sort will be made in the video round (ElevenLabs credits: 11,661 left; floor 6,000).
+- 07:28 his 313 logged (an addictive TikTok sound). 07:30 measured it (136 BPM, drop at 5 s, heavy 808, sliding lead, risers): docs/research/2026-12-17-music-313.md; our own track of that sort will be made in the video round (ElevenLabs credits: 11,661 left; floor 6,000).
