@@ -28,3 +28,4 @@
 - 08:48 his 328-329 (artistic freedom for the next chat, clips for TikTok ads): docs/CREATIVE-CHARTER.md written and linked from NOW and the handoff design.
 - 08:54 his 330 (a second video without ads). Helper 318-V launched: two organic TikTok clips from the real game (frozen copy, port 8782), judged hard, passing ones to the private Discord feed (dry run first, only c318/ files).
 - 08:55 server 8765 restarted (bx2gug6sv, until ~10:55); next restart reminder 10:45.
+- 09:04 his 334 (more hits/flops research; more content, even made-up). 319-R wave-2 study launched (research only).
