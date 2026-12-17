@@ -4616,3 +4616,8 @@ Told him in chat (349, 10:23 UTC): the final paste; main = claude-final-2026-12-
 "Be certain that it has true freedom, and if you are giving it like \"give me ideas\", that its not locked onto that, thats just a small task or something that I asked for, and otherwise you have full freedom or something, just update me on what they want to work on, like a little roadmap for me or something. I want it to REALLY digest information so it knows my game."
 Reading (mine): rewrite the prompt: TRUE freedom (the asks are small requests, not a fence); it decides what to work on and shows him a small roadmap; it must REALLY digest the material before acting.
 Told him in chat (350, 10:24 UTC): the rewritten prompt (true freedom, the asks are small requests, a ROADMAP for him, digest first: handoff + LEARNING + newest 150 OWNER-LOG entries + reports + 20 min play + read the fight code) and a short follow-up for the case he already sent the earlier one; the file lives on branch claude-late-2026-12-17 (main is ASTRA's).
+
+## 351 (2026-12-17 10:25 UTC)
+"also which repositories do i give it? im connecting to github right now before i even send the prompt"
+Reading (mine): which GitHub repos to give ASTRA while connecting.
+Told him in chat (351): ONLY pirategame123; NOT DREADTIDE-BACKUP-PRIVATE-CLAUDE; since he has not sent the prompt yet, the new full prompt (350 version) is the one to paste.
