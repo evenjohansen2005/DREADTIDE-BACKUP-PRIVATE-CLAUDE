@@ -1,4 +1,4 @@
-# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 08:19 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
+# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 08:17 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
 
 READ FIRST: docs/HANDOFF-2026-12-17.md, docs/LEARNING-2026-12-17.md, docs/NIGHT-LOG.md (tonight, newest at the bottom), docs/research/2026-12-17-coreloop-fix.md (MY VERSION plan), docs/helpers/LEDGER.md (every helper + what its brief missed).
 
