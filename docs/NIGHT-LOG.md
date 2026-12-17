@@ -1,0 +1,10 @@
+# NIGHT LOG 2026-12-17 (owner 308/309: the autonomous night). Newest at the bottom. Times from `date -u`. Written for him (morning) and for the next session.
+
+- 06:35 night plan drafted (docs/briefs/308-NIGHT-PLAN.md); 5 questions asked.
+- 06:45 307-B checked (onecrew robot re-run: 17 ok 0 fails; contact sheet looked at) and committed 8ca316b. 4 faults carried forward.
+- 06:53 his 309 logged verbatim (no helper cap; testers that log every leave moment; yes to the 7 items; no hourly videos, research real ones; I decide the handoff).
+- ~06:50 307-A checked: deck crew right for 4 decks (decks-zoom looked at); 2 old robot checks moved to card keys (p3-robot 0 fails); p3-weapon 0; save ok. Committed f4aa471.
+- ~06:58 answer to 309 told in chat + docs/research/2026-12-17-answer-309.md.
+- ~07:00 307-C checked: sheet looked at (strong: UNDERTOW, LANTERN, MOONFALL, ONE STROKE; weak: SALT, SNACK TIME, EPICs small, numbers pile). In the REAL fight (crew-robot strip): the clip draws its own foes (an extra fishman), the cast bunches. Committed ac72001 (lab only; not live).
+- 07:02 helpers 310-A (moves in the real fight), 310-B (leave log tester), 310-C (his items on the pages) launched; briefs passed banned.py + quotes. Helper ledger started (docs/helpers/LEDGER.md).
+- 07:03 server 8765 restarted (bh9mulpwy, until ~09:03); restart reminder at 08:55.
