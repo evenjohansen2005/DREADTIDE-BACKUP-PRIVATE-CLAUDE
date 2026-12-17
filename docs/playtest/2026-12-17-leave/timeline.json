@@ -1,0 +1,286 @@
+{
+ "run": "2026-12-17 leave run, commit cb89250, 30:00 real time, robot tools/playtest/leave.js",
+ "personas": {
+  "P1": "impatient 11-year-old Roblox player",
+  "P2": "idle/incremental fan",
+  "P3": "TikTok scroller who opened it from a video"
+ },
+ "scale": "howBad 1 annoyed, 2 might leave, 3 gone; howGood 1-3",
+ "marks": [
+  {
+   "t_ms": 6000,
+   "mmss": "00:06",
+   "persona": "P3",
+   "kind": "leave",
+   "category": "HOOK",
+   "onScreen": "game opens mid-fight on WAVE 2, AUTO on, figures 16% of height in a thin band, 4 cards + 6 tabs + 9 HUD boxes",
+   "why": "nothing I did caused anything; no question, no promise; from a TikTok I expected the chest, it is 74 s away",
+   "howBad": 3,
+   "frame": "leaves/L01-0006-open-auto-midfight.jpg"
+  },
+  {
+   "t_ms": 6000,
+   "mmss": "00:06",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CORE MECHANIC",
+   "onScreen": "cards fire by themselves (AUTO) before the kid can tap; tapping a lit card mostly shows QUEUED",
+   "why": "my tap does not visibly change the fight; 448 card taps in 30 min, none decided anything",
+   "howBad": 2,
+   "frame": "sheets/sheet-001.jpg"
+  },
+  {
+   "t_ms": 6000,
+   "mmss": "00:06",
+   "persona": "P2",
+   "kind": "leave",
+   "category": "ECONOMY",
+   "onScreen": "coin counter climbs (19 -> 195 in the first minute) with no shop, upgrade or button that uses it",
+   "why": "an idle fan reads a number with no sink as fake",
+   "howBad": 2,
+   "frame": "sheets/sheet-001.jpg"
+  },
+  {
+   "t_ms": 63000,
+   "mmss": "01:03",
+   "persona": "P1,P3",
+   "kind": "peak",
+   "category": "ANIMATION",
+   "onScreen": "SKYFIRE SALUTE ultimate cut-in banner over the Warden in stage III",
+   "why": "big readable moment, the cards feel powerful",
+   "howGood": 2,
+   "frame": "peaks/P05-0103-skyfire-salute-cutin.jpg"
+  },
+  {
+   "t_ms": 72000,
+   "mmss": "01:12",
+   "persona": "P1,P2",
+   "kind": "peak",
+   "category": "HOOK",
+   "onScreen": "BOSS DEFEATED: the Warden explodes into a coin fountain, LEVEL 3!, SEA 1 CLEARED",
+   "why": "the first clear lands well: loud, gold, numbers up",
+   "howGood": 2,
+   "frame": "peaks/P04-0112-boss-kill-coin-fountain.jpg"
+  },
+  {
+   "t_ms": 82000,
+   "mmss": "01:22",
+   "persona": "P1,P3",
+   "kind": "peak",
+   "category": "HOOK",
+   "onScreen": "first chest: DEEP-SEA chest climbs COMMON > UNCOMMON > RARE > EPIC > LEGENDARY, colour floods per tier",
+   "why": "the best minute of the run; the climb keeps the question open",
+   "howGood": 3,
+   "frame": "peaks/P01-0122-first-chest-legendary-climb.jpg"
+  },
+  {
+   "t_ms": 88000,
+   "mmss": "01:28",
+   "persona": "P1",
+   "kind": "peak",
+   "category": "HOOK",
+   "onScreen": "manga reaction panels (captain !!!, WREN !?, SORREL !!!) at LEGENDARY",
+   "why": "the crew reacting sells it",
+   "howGood": 2,
+   "frame": "peaks/P02-0128-manga-faces-legendary.jpg"
+  },
+  {
+   "t_ms": 90000,
+   "mmss": "01:30",
+   "persona": "P3",
+   "kind": "leave",
+   "category": "WAITING",
+   "onScreen": "first chest reveal: 23.7 s from chest drop to the end card (CLICK TO SKIP in the corner)",
+   "why": "a scroller at 01:15 has already left; if still here, 24 s is long but it is the best part",
+   "howBad": 1,
+   "frame": "peaks/P01-0122-first-chest-legendary-climb.jpg"
+  },
+  {
+   "t_ms": 99000,
+   "mmss": "01:39",
+   "persona": "P1,P2",
+   "kind": "peak",
+   "category": "ECONOMY",
+   "onScreen": "THE NOONBLADE, grade A, POWER 1,540, +3,108% vs your cutlass; EQUIP NOW; the gold sword then shows in the captain hand and the WEAPON card says NEW",
+   "why": "a reward that visibly changes the fight (gold blade, bigger numbers)",
+   "howGood": 3,
+   "frame": "peaks/P03-0139-noonblade-A-equip.jpg"
+  },
+  {
+   "t_ms": 105000,
+   "mmss": "01:45",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CONFUSION",
+   "onScreen": "tapped the locked FRUIT card that says ROLL: nothing happens (stays on the fight, no hint, no route to ROLLS)",
+   "why": "the one card that asks me to do something does nothing",
+   "howBad": 1,
+   "frame": "leaves/L04-0145-locked-roll-card-does-nothing.jpg"
+  },
+  {
+   "t_ms": 120000,
+   "mmss": "02:00",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CONFUSION",
+   "onScreen": "goal chip says NEXT: REACH WAVE 10 from 02:00 and still says it at 30:00 (wave 50)",
+   "why": "the only goal on screen is stale for 28 minutes",
+   "howBad": 2,
+   "frame": "leaves/L07-0840-same-warden-sea6-stale-goal.jpg"
+  },
+  {
+   "t_ms": 165000,
+   "mmss": "02:45",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CONFUSION",
+   "onScreen": "common chest end card: LUCK counter reads x1.00 / 1 in 1 chests, then climbs to x98.3 / 1 in 20 chests, and the prize is COMMON",
+   "why": "a huge luck number and a 1-in-20 badge on the worst tier: is this good or bad?",
+   "howBad": 2,
+   "frame": "leaves/L03-0245-luck-x1-1in1-on-common.jpg"
+  },
+  {
+   "t_ms": 169000,
+   "mmss": "02:49",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "ECONOMY",
+   "onScreen": "2nd chest: COMMON Bilge Cutlass, POWER 54, red -96% vs your Noonblade; EQUIP NOW is the big gold pulsing button, KEEP is small and grey",
+   "why": "the screen pushes a 96% downgrade; a kid who taps the big button loses the legendary he just won and fights weaker for minutes",
+   "howBad": 3,
+   "frame": "leaves/L02-0249-common-minus96-equip-now.jpg"
+  },
+  {
+   "t_ms": 169000,
+   "mmss": "02:49",
+   "persona": "P2",
+   "kind": "leave",
+   "category": "ECONOMY",
+   "onScreen": "same end card",
+   "why": "after a LEGENDARY the next boss gives COMMON: the reward curve goes DOWN after minute 2",
+   "howBad": 2,
+   "frame": "leaves/L02-0249-common-minus96-equip-now.jpg"
+  },
+  {
+   "t_ms": 270000,
+   "mmss": "04:30",
+   "persona": "P1",
+   "kind": "peak",
+   "category": "HOOK",
+   "onScreen": "GOLD chest climbs again to LEGENDARY with LUCK x5,864",
+   "why": "second big climb; spoiled by the duplicate at the end",
+   "howGood": 1,
+   "frame": "peaks/P06-0430-gold-chest-legendary.jpg"
+  },
+  {
+   "t_ms": 283000,
+   "mmss": "04:43",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "HOOK",
+   "onScreen": "3rd chest (Gold, LEGENDARY climb, 30 s) ends in THE NOONBLADE again (a +1 star duplicate)",
+   "why": "the biggest show of the run gives the sword I already have",
+   "howBad": 2,
+   "frame": "leaves/L05-0443-same-noonblade-again.jpg"
+  },
+  {
+   "t_ms": 340000,
+   "mmss": "05:40",
+   "persona": "P2",
+   "kind": "leave",
+   "category": "CORE LOOP",
+   "onScreen": "minute 5-6: 1,600 doubloons, LV 6, sea 5; nothing to buy, no upgrade, no choice, same 5-wave pattern for the 5th time",
+   "why": "no build to make; the run plays itself",
+   "howBad": 3,
+   "frame": "sheets/sheet-010.jpg"
+  },
+  {
+   "t_ms": 351000,
+   "mmss": "05:51",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "ECONOMY",
+   "onScreen": "4th chest COMMON F, POWER 48, -97%, EQUIP NOW gold again",
+   "why": "second downgrade offered as the main button; commons now 3 of 5 chests",
+   "howBad": 2,
+   "frame": "leaves/L06-0551-common-F-minus97-equip-now.jpg"
+  },
+  {
+   "t_ms": 500000,
+   "mmss": "08:20",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "ANIMATION",
+   "onScreen": "from sea 5 on, WREN and SORREL spend most waves lying flat on the deck (DOWN) while the captain fights alone",
+   "why": "the crew looks dead; the party I was given does nothing",
+   "howBad": 1,
+   "frame": "leaves/L12-0820-crew-lying-on-deck.jpg"
+  },
+  {
+   "t_ms": 520000,
+   "mmss": "08:40",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CORE LOOP",
+   "onScreen": "sea 6 boss = THE HARBOUR WARDEN for the 6th time; same deck with a different sky tint; same 10 enemy types",
+   "why": "every sea is the same fight; nothing new appears between 06:05 (LV 6) and 09:37 (a weapon)",
+   "howBad": 2,
+   "frame": "leaves/L07-0840-same-warden-sea6-stale-goal.jpg"
+  },
+  {
+   "t_ms": 773000,
+   "mmss": "12:53",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CORE LOOP",
+   "onScreen": "first defeat (Warden, wave 40, 29% HP left); HOP BACK IN sends me to wave 36: replay 4 waves + boss",
+   "why": "losing costs 90 s of replay with nothing to change before trying again",
+   "howBad": 2,
+   "frame": "leaves/L08-1256-first-defeat-back-to-36.jpg"
+  },
+  {
+   "t_ms": 870000,
+   "mmss": "14:30",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CORE LOOP",
+   "onScreen": "2nd and 3rd defeat at the same Warden (14:30, 16:16); waves 36-40 played 4 times",
+   "why": "312 s with nothing new (12:53-18:05); no upgrade, no hint what to do",
+   "howBad": 3,
+   "frame": "leaves/L09-1600-replaying-waves-36-40.jpg"
+  },
+  {
+   "t_ms": 870000,
+   "mmss": "14:30",
+   "persona": "P2",
+   "kind": "leave",
+   "category": "ECONOMY",
+   "onScreen": "3,300+ doubloons in the wallet during the wall; no prompt to spend them",
+   "why": "the classic idle answer to a wall (buy an upgrade) does not exist on this screen",
+   "howBad": 3,
+   "frame": "leaves/L09-1600-replaying-waves-36-40.jpg"
+  },
+  {
+   "t_ms": 1508000,
+   "mmss": "25:08",
+   "persona": "P1",
+   "kind": "leave",
+   "category": "CORE LOOP",
+   "onScreen": "sea 10 wall: Warden wins 3 times (25:07, 26:46, 28:34); waves 46-50 looped to the end of the run",
+   "why": "325 s with nothing new at the end; strictly-new gap 12:53 -> 21:41 = 528 s",
+   "howBad": 3,
+   "frame": "leaves/L10-2508-wall-wave50-defeat.jpg"
+  },
+  {
+   "t_ms": 1700000,
+   "mmss": "28:20",
+   "persona": "P2",
+   "kind": "leave",
+   "category": "ECONOMY",
+   "onScreen": "5,561 doubloons, 50 gems, 1 free fruit roll and 1 free crew roll unused; nothing on the fight screen ever points at ARMORY, SKILLS or ROLLS (no badge, no arrow)",
+   "why": "rewards pile up as meaningless numbers",
+   "howBad": 3,
+   "frame": "leaves/L11-2820-wall-loop-5400-doubloons-nothing-to-buy.jpg"
+  }
+ ]
+}
