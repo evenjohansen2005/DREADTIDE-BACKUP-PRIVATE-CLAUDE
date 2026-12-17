@@ -4487,3 +4487,8 @@ Told him in chat (324, 08:32 UTC): good point; TikTok interests are CATEGORIES (
 "Coouldnt get new zealand. Any other countries se should do? Like indonedia or wtv? They are HUGE roblox fans no? And prob cheap on my ads"
 Reading (mine): New Zealand was not selectable; should he add other countries such as Indonesia (huge Roblox fans, cheap ads)?
 Told him in chat (325): yes Indonesia is huge and fast-growing on Roblox (Roblox Q4 2025 call: Indonesia up 700%+) and cheap, but do NOT mix cheap and expensive countries in ONE promotion: TikTok spends where results are cheapest, so the US would get almost nothing; run them as a SECOND separate promotion (Philippines first: English, then Indonesia), same video, compare cost per follower; Brazil/Mexico later with their own language.
+
+## 326 (2026-12-17 08:37 UTC)
+"Only philipines and indosia? Do ur huge research again, i sent the first one out already"
+Reading (mine): the first promotion (US/CA/UK/AU) is already live; research properly which countries belong in the SECOND, cheap promotion (not only the Philippines and Indonesia).
+Told him in chat (326, ~08:40 UTC): docs/research/2026-12-17-tiktok-second-promotion.md (Philippines + Brazil + Indonesia, optional Malaysia; India impossible: TikTok banned; max 3 countries for a small test; a video that works with no English words).
