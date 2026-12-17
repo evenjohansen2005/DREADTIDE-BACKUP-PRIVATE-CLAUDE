@@ -1,0 +1,466 @@
+"seconds","event","wave","sea","phase","chest","hp","coins","weapon","deck","fruit","auto"
+"0","start",,,,,,,,"",,
+"0.01","open slice2",,,,,,,,"",,
+"0.44","shot opening","1","1","promise","idle","1000","0","rustcut","wren sorrel",,"False"
+"1.2","state","1","1","promise","idle","1000","0","rustcut","wren sorrel",,"False"
+"4.03","state","1","1","fight","idle","1000","0","rustcut","wren sorrel",,"False"
+"7.18","shot fight","1","1","fight","idle","971","6","rustcut","wren sorrel",,"False"
+"7.22","tap ready for 35s order 0 1 3",,,,,,,,"",,
+"7.98","click 421 579",,,,,,,,"",,
+"8.77","state","2","1","fight","idle","1000","19","rustcut","wren sorrel",,"False"
+"10.75","click 896 573",,,,,,,,"",,
+"18.8","click 421 579",,,,,,,,"",,
+"20.02","state","3","1","fight","idle","871","63","rustcut","wren sorrel",,"False"
+"23.09","click 663 577.5",,,,,,,,"",,
+"25.71","tap ready for 25s order 1 0",,,,,,,,"",,
+"31.87","click 421 579",,,,,,,,"",,
+"32.28","state","4","1","fight","idle","996","97","rustcut","wren sorrel",,"False"
+"34.48","click 906 580",,,,,,,,"",,
+"40.95","state","5","1","boss","idle","996","155","rustcut","wren sorrel",,"False"
+"41.98","click 421 579",,,,,,,,"",,
+"42.39","tap ready for 30s order 3 1 0",,,,,,,,"",,
+"43.38","click 1147 577.5",,,,,,,,"",,
+"47.67","click 421 573",,,,,,,,"",,
+"49.31","state","5","1","boss","idle","954","195","rustcut","wren sorrel",,"False"
+"54.8","click 663 579",,,,,,,,"",,
+"57.06","click 421 579",,,,,,,,"",,
+"57.28","tap ready for 50s order 3 1 0",,,,,,,,"",,
+"58.93","click 421 575",,,,,,,,"",,
+"60.37","state","5","1","boss","idle","958","235","rustcut","wren sorrel",,"False"
+"66.73","click 421 579",,,,,,,,"",,
+"68.96","click 421 573",,,,,,,,"",,
+"70.22","state","5","2","reward","idle","1210","275","rustcut","wren sorrel",,"False"
+"72.49","state","5","2","reward","arrive","1210","425","rustcut","wren sorrel",,"False"
+"73.1","state","5","2","reward","arrive","1210","425","rustcut","wren sorrel",,"False"
+"73.52","state","5","2","reward","wait","1210","425","rustcut","wren sorrel",,"False"
+"77.93","shot claim","5","2","reward","wait","1210","425","rustcut","wren sorrel",,"False"
+"78.01","click @#c2-claim",,,,,,,,"",,
+"78.18","state","5","2","reward","reveal","1210","425","rustcut","wren sorrel",,"False"
+"98.11","shot grade2","5","2","reward","reveal","1210","425","rustcut","wren sorrel",,"False"
+"103.04","state","5","2","reward","card","1210","425","rustcut","wren sorrel",,"False"
+"109.25","shot end-card","5","2","reward","card","1210","425","rustcut","wren sorrel",,"False"
+"112.43","click 837 664",,,,,,,,"",,
+"112.59","state","5","2","reward","return","1210","425","rustcut","wren sorrel",,"False"
+"113","state","5","2","sail","idle","1210","425","c2_mythical","wren sorrel",,"False"
+"116.05","state","6","2","fight","idle","1210","425","c2_mythical","wren sorrel",,"True"
+"119.06","click 77 124",,,,,,,,"",,
+"123.57","click 488 257",,,,,,,,"",,
+"124.04","click 832 216",,,,,,,,"",,
+"124.52","state","7","2","fight","idle","1210","144","c2_mythical","wren sorrel",,"True"
+"129.09","click 312 681",,,,,,,,"",,
+"129.5","open armory",,,,,,,,"",,
+"129.69","state",,,,,,"150","c2_mythical","wren sorrel",,
+"134.86","click 112 575",,,,,,,,"",,
+"135.82","shot forge",,,,,,"150","c2_mythical","wren sorrel",,
+"139.17","click 787 90",,,,,,,,"",,
+"139.75","click 1212 89",,,,,,,,"",,
+"140.28","click 830 83",,,,,,,,"",,
+"140.8","shot collection",,,,,,"150","c2_mythical","wren sorrel",,
+"145.7","click 527 677",,,,,,,,"",,
+"146.04","open skills",,,,,,,,"",,
+"146.1","state",,,,,,"150","c2_mythical","wren sorrel",,
+"147.61","shot skills",,,,,,"150","c2_mythical","wren sorrel",,
+"154.58","click 281 99",,,,,,,,"",,
+"155.42","click 393 92",,,,,,,,"",,
+"156.45","click 183 92",,,,,,,,"",,
+"160.28","click 160 414",,,,,,,,"",,
+"160.62","open rolls",,,,,,,,"",,
+"160.74","state",,,,,,"150","c2_mythical","wren sorrel",,
+"162.37","shot rolls",,,,,,"150","c2_mythical","wren sorrel",,
+"166.03","click 968 472",,,,,,,,"",,
+"178.61","click 954 302",,,,,,,,"",,
+"179.71","click 278 101",,,,,,,,"",,
+"185.73","click 931 459",,,,,,,,"",,
+"193.2","shot mate",,,,,,"150","c2_mythical","wren sorrel","gulls",
+"198.26","click 1001 416",,,,,,,,"",,
+"199.31","click 1153 681",,,,,,,,"",,
+"200.03","shot more",,,,,,"150","c2_mythical","wren sorrel","gulls",
+"203.16","click 190 215",,,,,,,,"",,
+"203.5","open crew",,,,,,,,"",,
+"203.62","state",,,,,,"150","c2_mythical","wren sorrel","gulls",
+"210.43","click 220 569",,,,,,,,"",,
+"343.82","shot knoxnow",,,,,,"150","c2_mythical","wren sorrel","gulls",
+"346.3","click 949 610",,,,,,,,"",,
+"349.61","click 1111 610",,,,,,,,"",,
+"349.92","click 104 676",,,,,,,,"",,
+"350.25","open slice2",,,,,,,,"",,
+"350.4","state",,,,,,"150","c2_mythical","knox wren","gulls",
+"350.8","state","7","2","fight","idle","1210","150","c2_mythical","knox wren","gulls","True"
+"351.84","shot newfight","7","2","fight","idle","1210","150","c2_mythical","knox wren","gulls","True"
+"355.81","state","8","2","fight","idle","1149","178","c2_mythical","knox wren","gulls","True"
+"359.4","shot auto2","8","2","fight","idle","967","184","c2_mythical","knox wren","gulls","True"
+"372.03","state","9","2","fight","idle","1331","212","c2_mythical","knox wren","gulls","True"
+"382.12","state","10","2","boss","idle","1264","280","c2_mythical","knox wren","gulls","True"
+"386.07","state","10","2","boss","idle","1264","320","c2_mythical","knox wren","gulls","True"
+"388.32","shot warden-again","10","2","boss","idle","1264","320","c2_mythical","knox wren","gulls","True"
+"393.41","state","10","2","boss","idle","1264","360","c2_mythical","knox wren","gulls","True"
+"399.82","state","10","3","reward","idle","630","400","c2_mythical","knox wren","gulls","True"
+"401.93","state","10","3","reward","arrive","630","550","c2_mythical","knox wren","gulls","True"
+"402.57","state","10","3","reward","arrive","630","550","c2_mythical","knox wren","gulls","True"
+"402.97","state","10","3","reward","wait","630","550","c2_mythical","knox wren","gulls","True"
+"408.04","state","10","3","reward","reveal","630","550","c2_mythical","knox wren","gulls","True"
+"415.59","state","10","3","reward","card","630","550","c2_mythical","knox wren","gulls","True"
+"420.75","shot bilge","10","3","reward","card","630","550","c2_mythical","knox wren","gulls","True"
+"429","click 863 657",,,,,,,,"",,
+"429.12","state","10","3","reward","return","630","550","c2_mythical","knox wren","gulls","True"
+"429.55","state","10","3","sail","idle","630","550","c2_mythical","knox wren","gulls","True"
+"430.42","click 76 134",,,,,,,,"",,
+"432.64","state","11","3","fight","idle","630","550","c2_mythical","knox wren","gulls","True"
+"434.95","click 495 187",,,,,,,,"",,
+"434.95","click 90 136",,,,,,,,"",,
+"434.95","click 636 96",,,,,,,,"",,
+"435.46","shot modes","11","3","fight","idle","624","273","c2_mythical","knox wren","gulls","True"
+"438.95","click 571 262",,,,,,,,"",,
+"439.26","shot story","11","3","fight","idle","618","273","c2_mythical","knox wren","gulls","True"
+"439.32","click 895 173",,,,,,,,"",,
+"439.62","click 296 33",,,,,,,,"",,
+"440.13","shot pause","11","3","fight","idle","618","273","c2_mythical","knox wren","gulls","True"
+"444.46","click 296 32",,,,,,,,"",,
+"444.46","click 1013 40",,,,,,,,"",,
+"451.72","click 898 162",,,,,,,,"",,
+"454.63","state","12","3","fight","idle","751","295","c2_mythical","knox wren","gulls","True"
+"463.61","state","13","3","fight","idle","684","347","c2_mythical","knox wren","gulls","True"
+"470.76","state","14","3","fight","idle","617","399","c2_mythical","knox wren","gulls","True"
+"480.2","state","15","3","boss","idle","1154","441","c2_mythical","knox wren","gulls","True"
+"487.37","state","15","3","boss","idle","1103","481","c2_mythical","knox wren","gulls","True"
+"491.8","state","15","3","boss","idle","1103","521","c2_mythical","knox wren","gulls","True"
+"498.13","state","15","4","reward","idle","406","561","c2_mythical","knox wren","gulls","True"
+"500.29","state","15","4","reward","arrive","406","711","c2_mythical","knox wren","gulls","True"
+"500.9","state","15","4","reward","arrive","406","711","c2_mythical","knox wren","gulls","True"
+"501.32","state","15","4","reward","wait","406","711","c2_mythical","knox wren","gulls","True"
+"506.3","state","15","4","reward","reveal","406","711","c2_mythical","knox wren","gulls","True"
+"507.16","click 875 439",,,,,,,,"",,
+"513.2","state","15","4","reward","card","406","711","c2_mythical","knox wren","gulls","True"
+"516.46","shot third-card","15","4","reward","card","406","711","c2_mythical","knox wren","gulls","True"
+"516.5","click 852 657",,,,,,,,"",,
+"516.51","state","15","4","reward","return","406","711","c2_mythical","knox wren","gulls","True"
+"516.87","click 80 117",,,,,,,,"",,
+"517.12","state","15","4","sail","idle","406","711","c2_mythical","knox wren","gulls","True"
+"517.38","click 488 328",,,,,,,,"",,
+"520.18","state","16","4","fight","idle","406","371","c2_mythical","knox wren","gulls","True"
+"521.59","click 92 129",,,,,,,,"",,
+"521.6","click 400 34",,,,,,,,"",,
+"521.86","shot off","16","4","fight","idle","406","371","c2_mythical","knox wren","gulls","False"
+"524.93","state","17","4","fight","idle","545","421","c2_mythical","knox wren","gulls","False"
+"525.91","click 908 586",,,,,,,,"",,
+"527.05","click 400 571",,,,,,,,"",,
+"527.35","click 654 571",,,,,,,,"",,
+"535.66","click 418 575",,,,,,,,"",,
+"535.66","click 899 589",,,,,,,,"",,
+"535.66","shot push4","17","4","fight","idle","325","427","c2_mythical","knox wren","gulls","False"
+"542.16","click 1122 591",,,,,,,,"",,
+"546.2","state","18","4","fight","idle","821","457","c2_mythical","knox wren","gulls","False"
+"550.77","click 399 568",,,,,,,,"",,
+"550.77","click 650 573",,,,,,,,"",,
+"554.66","state","19","4","fight","idle","747","493","c2_mythical","knox wren","gulls","False"
+"562.23","click 90 126",,,,,,,,"",,
+"562.59","click 503 185",,,,,,,,"",,
+"562.91","click 85 125",,,,,,,,"",,
+"563.63","state","20","4","boss","idle","673","244","c2_mythical","knox wren","gulls","False"
+"566.01","click 653 587",,,,,,,,"",,
+"569.41","click 399 566",,,,,,,,"",,
+"571.58","state","20","4","boss","idle","673","286","c2_mythical","knox wren","gulls","False"
+"572.9","click 908 570",,,,,,,,"",,
+"581.67","state","20","4","boss","idle","673","328","c2_mythical","knox wren","gulls","False"
+"582.19","click 422 580",,,,,,,,"",,
+"585.66","click 660 580",,,,,,,,"",,
+"585.66","click 912 566",,,,,,,,"",,
+"585.67","state","20","4","defeat","idle","0","328","c2_mythical","knox wren","gulls","False"
+"592.03","shot defeat-settled","20","4","defeat","idle","0","328","c2_mythical","knox wren","gulls","False"
+"596.45","click 645 618",,,,,,,,"",,
+"596.62","state","16","4","fight","idle","1464","328","c2_mythical","knox wren","gulls","False"
+"597.03","click 1152 670",,,,,,,,"",,
+"597.4","click 230 218",,,,,,,,"",,
+"597.79","open crew",,,,,,,,"",,
+"597.8","state",,,,,,"0","rustcut","wren sorrel",,
+"598.91","click 132 559",,,,,,,,"",,
+"602.6","click 952 606",,,,,,,,"",,
+"602.94","click 1119 606",,,,,,,,"",,
+"603.41","click 95 688",,,,,,,,"",,
+"603.74","open slice2",,,,,,,,"",,
+"603.78","state",,,,,,"328","c2_mythical","sorrel knox","gulls",
+"604.17","state","16","4","fight","idle","1464","328","c2_mythical","sorrel knox","gulls","False"
+"605.85","click 401 45",,,,,,,,"",,
+"608.92","state","17","4","fight","idle","1464","348","c2_mythical","sorrel knox","gulls","True"
+"621.35","state","18","4","fight","idle","1260","407","c2_mythical","sorrel knox","gulls","True"
+"631.63","state","19","4","fight","idle","1464","436","c2_mythical","sorrel knox","gulls","True"
+"644.44","state","20","4","boss","idle","1281","517","c2_mythical","sorrel knox","gulls","True"
+"651.91","state","20","4","boss","idle","1225","559","c2_mythical","sorrel knox","gulls","True"
+"657.76","state","20","4","boss","idle","1280","601","c2_mythical","sorrel knox","gulls","True"
+"661.43","shot healing","20","4","boss","idle","514","601","c2_mythical","sorrel knox","gulls","True"
+"664.03","state","20","5","reward","idle","514","643","c2_mythical","sorrel knox","gulls","True"
+"665.14","click 659 558",,,,,,,,"",,
+"665.92","shot healing2","20","5","reward","idle","569","803","c2_mythical","sorrel knox","gulls","True"
+"666.34","state","20","5","reward","arrive","569","803","c2_mythical","sorrel knox","gulls","True"
+"666.92","state","20","5","reward","arrive","569","803","c2_mythical","sorrel knox","gulls","True"
+"667.33","state","20","5","reward","wait","569","803","c2_mythical","sorrel knox","gulls","True"
+"671.13","click 863 443",,,,,,,,"",,
+"671.17","state","20","5","reward","reveal","569","803","c2_mythical","sorrel knox","gulls","True"
+"681.43","state","20","5","reward","card","569","803","c2_mythical","sorrel knox","gulls","True"
+"687.53","click 857 658",,,,,,,,"",,
+"687.7","state","20","5","reward","return","569","803","c2_mythical","sorrel knox","gulls","True"
+"688.11","state","20","5","sail","idle","569","803","c2_mythical","sorrel knox","gulls","True"
+"689.63","shot sea5","20","5","sail","idle","569","803","c2_mythical","sorrel knox","gulls","True"
+"689.68","click 1156 672",,,,,,,,"",,
+"690.05","click 216 235",,,,,,,,"",,
+"690.45","open crew",,,,,,,,"",,
+"690.56","state",,,,,,"803","c2_mythical","sorrel knox","gulls",
+"690.89","click 239 340",,,,,,,,"",,
+"691.21","shot slot3",,,,,,"803","c2_mythical","sorrel knox","gulls",
+"695.29","click 1156 676",,,,,,,,"",,
+"695.76","click 637 233",,,,,,,,"",,
+"696.11","open daily",,,,,,,,"",,
+"696.25","state",,,,,,"803","c2_mythical","sorrel knox","gulls",
+"697.23","shot daily",,,,,,"803","c2_mythical","sorrel knox","gulls",
+"701.31","click 177 576",,,,,,,,"",,
+"708.45","shot tomorrow",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"708.49","click 1151 683",,,,,,,,"",,
+"708.95","click 1062 216",,,,,,,,"",,
+"709.3","open pass",,,,,,,,"",,
+"709.48","state",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"710.29","shot pass",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"714.81","click 680 612",,,,,,,,"",,
+"716.42","shot watch-her-fire",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"722.63","click 676 460",,,,,,,,"",,
+"722.86","click 259 82",,,,,,,,"",,
+"723.4","shot quests",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"723.44","click 461 87",,,,,,,,"",,
+"723.93","shot map",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"731.13","click 265 89",,,,,,,,"",,
+"731.4","click 247 133",,,,,,,,"",,
+"731.91","shot weekly",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"731.96","click 1159 673",,,,,,,,"",,
+"732.37","click 667 438",,,,,,,,"",,
+"732.72","open ranks",,,,,,,,"",,
+"732.87","state",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"738.08","shot ranks-grown",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"738.13","click 243 253",,,,,,,,"",,
+"742.73","click 251 352",,,,,,,,"",,
+"743.38","shot podium",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"748.18","click 920 186",,,,,,,,"",,
+"748.19","click 786 602",,,,,,,,"",,
+"753.14","click 286 88",,,,,,,,"",,
+"753.65","click 538 138",,,,,,,,"",,
+"755.45","shot rarest",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"755.5","click 1167 678",,,,,,,,"",,
+"755.91","click 1052 484",,,,,,,,"",,
+"756.28","open guild",,,,,,,,"",,
+"756.46","state",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"757.32","shot guild",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"767.67","click 1165 384",,,,,,,,"",,
+"773.03","click 461 595",,,,,,,,"",,
+"773.37","open slice2",,,,,,,,"",,
+"773.41","state",,,,,,"7719","c2_mythical","sorrel knox","gulls",
+"773.78","state","21","5","fight","idle","1610","7719","c2_mythical","sorrel knox","gulls","True"
+"774.02","shot guild-hit","21","5","fight","idle","1610","7719","c2_mythical","sorrel knox","gulls","True"
+"777.5","state","22","5","fight","idle","1610","7739","c2_mythical","sorrel knox","gulls","True"
+"779.01","click 90 132",,,,,,,,"",,
+"779.36","click 508 179",,,,,,,,"",,
+"779.82","click 498 184",,,,,,,,"",,
+"780.24","click 500 184",,,,,,,,"",,
+"780.66","click 500 250",,,,,,,,"",,
+"781.15","click 500 250",,,,,,,,"",,
+"781.63","click 88 120",,,,,,,,"",,
+"791.13","state","23","5","fight","idle","1009","5617","c2_mythical","sorrel knox","gulls","True"
+"809.22","state","24","5","fight","idle","1025","5653","c2_mythical","sorrel knox","gulls","True"
+"813.83","state","25","5","boss","idle","999","5731","c2_mythical","sorrel knox","gulls","True"
+"821.34","state","25","5","boss","idle","956","5773","c2_mythical","sorrel knox","gulls","True"
+"825.21","state","25","5","boss","idle","1011","5815","c2_mythical","sorrel knox","gulls","True"
+"831.59","state","25","6","reward","idle","245","5857","c2_mythical","sorrel knox","gulls","True"
+"833.92","state","25","6","reward","arrive","245","6017","c2_mythical","sorrel knox","gulls","True"
+"834.53","state","25","6","reward","arrive","245","6017","c2_mythical","sorrel knox","gulls","True"
+"834.76","state","25","6","reward","wait","245","6017","c2_mythical","sorrel knox","gulls","True"
+"837.09","click 869 449",,,,,,,,"",,
+"837.18","state","25","6","reward","reveal","245","6017","c2_mythical","sorrel knox","gulls","True"
+"845.77","state","25","6","reward","card","245","6017","c2_mythical","sorrel knox","gulls","True"
+"848.64","click 835 666",,,,,,,,"",,
+"848.73","state","25","6","reward","return","245","6017","c2_mythical","sorrel knox","gulls","True"
+"849.14","state","25","6","sail","idle","245","6017","c2_mythical","sorrel knox","gulls","True"
+"849.9","click 1158 680",,,,,,,,"",,
+"850.41","click 1094 84",,,,,,,,"",,
+"850.91","shot settings","25","6","sail","idle","300","6017","c2_mythical","sorrel knox","gulls","True"
+"855.58","click 894 161",,,,,,,,"",,
+"855.59","click 1158 680",,,,,,,,"",,
+"856.06","click 1053 453",,,,,,,,"",,
+"856.48","open guild",,,,,,,,"",,
+"856.72","state",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"857.67","shot guild-after",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"857.73","click 1158 680",,,,,,,,"",,
+"858.2","click 210 490",,,,,,,,"",,
+"858.53","open treasury",,,,,,,,"",,
+"858.69","state",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"859.5","shot store",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"865.02","click 827 88",,,,,,,,"",,
+"865.61","shot looks",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"865.65","click 936 683",,,,,,,,"",,
+"866.02","open out",,,,,,,,"",,
+"866.12","state",,,,,,"0","rustcut","wren sorrel",,
+"871.59","click 626 339",,,,,,,,"",,
+"872.03","click 590 581",,,,,,,,"",,
+"873.21","shot cast",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"876.74","click 590 588",,,,,,,,"",,
+"881.45","click 807 312",,,,,,,,"",,
+"881.46","click 640 312",,,,,,,,"",,
+"881.46","shot bite",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"885.83","click 192 616",,,,,,,,"",,
+"892.26","click 176 196",,,,,,,,"",,
+"892.74","shot reef",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"892.81","click 1202 51",,,,,,,,"",,
+"892.89","click 52 609",,,,,,,,"",,
+"893.36","shot bag",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"897.98","click 217 638",,,,,,,,"",,
+"899.11","shot fish-sale",,,,,,"6017","c2_mythical","sorrel knox","gulls",
+"903.72","shot fish-paid",,,,,,"304125.33468176785","c2_mythical","sorrel knox","gulls",
+"903.84","click 1204 57",,,,,,,,"",,
+"904.42","click 308 600",,,,,,,,"",,
+"911.84","click 1182 59",,,,,,,,"",,
+"911.84","click 99 680",,,,,,,,"",,
+"912.21","open slice2",,,,,,,,"",,
+"912.44","state","26","6","fight","idle","1610","304125.33468176785","c2_mythical","sorrel knox","gulls","True"
+"913.85","click 90 112",,,,,,,,"",,
+"914.24","shot fish-money","26","6","fight","idle","1610","304128","c2_mythical","sorrel knox","gulls","True"
+"916.99","state","27","6","fight","idle","1610","304145","c2_mythical","sorrel knox","gulls","True"
+"926.17","click 509 180",,,,,,,,"",,
+"926.35","click 509 180",,,,,,,,"",,
+"926.54","click 509 180",,,,,,,,"",,
+"926.72","click 509 180",,,,,,,,"",,
+"926.9","click 509 180",,,,,,,,"",,
+"927.09","click 509 180",,,,,,,,"",,
+"927.27","click 509 180",,,,,,,,"",,
+"927.46","click 509 180",,,,,,,,"",,
+"927.64","click 509 180",,,,,,,,"",,
+"927.83","click 509 180",,,,,,,,"",,
+"928.01","click 509 180",,,,,,,,"",,
+"928.19","shot leveled","27","6","fight","idle","765","285742","c2_mythical","sorrel knox","gulls","True"
+"928.25","click 90 126",,,,,,,,"",,
+"930.24","state","28","6","fight","idle","926","285797","c2_mythical","sorrel knox","gulls","True"
+"942.78","state","29","6","fight","idle","1002","285826","c2_mythical","sorrel knox","gulls","True"
+"954.71","state","30","6","boss","idle","923","285877","c2_mythical","sorrel knox","gulls","True"
+"958.76","state","30","6","boss","idle","923","285957","c2_mythical","sorrel knox","gulls","True"
+"963.03","state","30","6","boss","idle","978","285999","c2_mythical","sorrel knox","gulls","True"
+"969.39","state","30","7","reward","idle","805","286041","c2_mythical","sorrel knox","gulls","True"
+"971.49","state","30","7","reward","arrive","805","286201","c2_mythical","sorrel knox","gulls","True"
+"972.33","state","30","7","reward","arrive","805","286201","c2_mythical","sorrel knox","gulls","True"
+"972.56","state","30","7","reward","wait","805","286201","c2_mythical","sorrel knox","gulls","True"
+"973.85","click 886 441",,,,,,,,"",,
+"973.99","state","30","7","reward","reveal","805","286201","c2_mythical","sorrel knox","gulls","True"
+"986.73","state","30","7","reward","card","805","286201","c2_mythical","sorrel knox","gulls","True"
+"992.54","click 1133 662",,,,,,,,"",,
+"992.63","state","30","7","reward","return","805","286201","c2_mythical","sorrel knox","gulls","True"
+"993.05","state","30","7","sail","idle","805","286201","c2_rare","sorrel knox","gulls","True"
+"996.12","state","31","7","fight","idle","860","286201","c2_rare","sorrel knox","gulls","True"
+"1002.66","click 313 682",,,,,,,,"",,
+"1003.06","open armory",,,,,,,,"",,
+"1003.21","state",,,,,,"286207","c2_rare","sorrel knox","gulls",
+"1003.97","click 840 88",,,,,,,,"",,
+"1004.5","shot collect2",,,,,,"286207","c2_rare","sorrel knox","gulls",
+"1011.23","click 105 583",,,,,,,,"",,
+"1011.98","shot harpoon-forge",,,,,,"286207","c2_rare","sorrel knox","gulls",
+"1017.27","click 738 548",,,,,,,,"",,
+"1020.21","click 1215 86",,,,,,,,"",,
+"1020.21","click 667 86",,,,,,,,"",,
+"1020.21","click 619 171",,,,,,,,"",,
+"1020.6","click 195 498",,,,,,,,"",,
+"1027.39","click 639 185",,,,,,,,"",,
+"1027.7","click 234 508",,,,,,,,"",,
+"1028.26","click 110 687",,,,,,,,"",,
+"1028.59","open slice2",,,,,,,,"",,
+"1028.65","state",,,,,,"285607","c2_mythical","sorrel knox","gulls",
+"1029.14","state","31","7","fight","idle","1610","285607","c2_mythical","sorrel knox","gulls","True"
+"1033.9","state","32","7","fight","idle","1610","285627","c2_mythical","sorrel knox","gulls","True"
+"1049.62","state","33","7","fight","idle","1771","285663","c2_mythical","sorrel knox","gulls","True"
+"1055.32","state","34","7","fight","idle","1682","285734","c2_mythical","sorrel knox","gulls","True"
+"1065.45","state","35","7","boss","idle","1648","285785","c2_mythical","sorrel knox","gulls","True"
+"1070.08","state","35","7","boss","idle","1648","285869","c2_mythical","sorrel knox","gulls","True"
+"1073.76","state","35","7","boss","idle","1648","285911","c2_mythical","sorrel knox","gulls","True"
+"1080.26","state","35","8","reward","idle","860","285953","c2_mythical","sorrel knox","gulls","True"
+"1082.56","state","35","8","reward","arrive","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1083.37","state","35","8","reward","arrive","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1083.6","state","35","8","reward","wait","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1086.73","click 880 451",,,,,,,,"",,
+"1086.84","state","35","8","reward","reveal","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1099.31","state","35","8","reward","card","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1102.32","shot duplicate","35","8","reward","card","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1108.81","click 857 663",,,,,,,,"",,
+"1108.87","state","35","8","reward","return","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1109.47","state","35","8","sail","idle","860","286113","c2_mythical","sorrel knox","gulls","True"
+"1111.07","click 312 683",,,,,,,,"",,
+"1111.47","open armory",,,,,,,,"",,
+"1111.61","state",,,,,,"286113","c2_mythical","sorrel knox","gulls",
+"1112.36","click 756 172",,,,,,,,"",,
+"1120.91","click 529 680",,,,,,,,"",,
+"1121.24","open skills",,,,,,,,"",,
+"1121.33","state",,,,,,"286113","c2_mythical","sorrel knox","gulls",
+"1122.13","click 156 91",,,,,,,,"",,
+"1123.02","shot skills-gulls",,,,,,"286113","c2_mythical","sorrel knox","gulls",
+"1123.07","click 269 85",,,,,,,,"",,
+"1123.89","shot skills-sorrel",,,,,,"286113","c2_mythical","sorrel knox","gulls",
+"1123.94","click 102 679",,,,,,,,"",,
+"1124.27","open slice2",,,,,,,,"",,
+"1124.51","state","36","8","fight","idle","1771","286113","c2_mythical","sorrel knox","gulls","True"
+"1128.41","state","37","8","fight","idle","1771","286133","c2_mythical","sorrel knox","gulls","True"
+"1136.7","state","38","8","fight","idle","1175","286209","c2_mythical","sorrel knox","gulls","True"
+"1152.97","state","39","8","fight","idle","941","286245","c2_mythical","sorrel knox","gulls","True"
+"1162.66","state","40","8","boss","idle","852","286296","c2_mythical","sorrel knox","gulls","True"
+"1166.89","state","40","8","boss","idle","907","286385","c2_mythical","sorrel knox","gulls","True"
+"1170.6","state","40","8","boss","idle","907","286427","c2_mythical","sorrel knox","gulls","True"
+"1177.11","state","40","9","reward","idle","941","286469","c2_mythical","sorrel knox","gulls","True"
+"1179.39","state","40","9","reward","arrive","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1179.98","state","40","9","reward","arrive","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1180.39","state","40","9","reward","wait","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1183.15","click 867 444",,,,,,,,"",,
+"1183.23","state","40","9","reward","reveal","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1196.14","state","40","9","reward","card","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1202.22","shot eight-card2","40","9","reward","card","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1202.26","click 849 651",,,,,,,,"",,
+"1202.4","state","40","9","reward","return","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1202.81","state","40","9","sail","idle","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1205.87","state","41","9","fight","idle","941","286629","c2_mythical","sorrel knox","gulls","True"
+"1220.51","state","42","9","fight","idle","1383","286652","c2_mythical","sorrel knox","gulls","True"
+"1228.76","state","43","9","fight","idle","1349","286732","c2_mythical","sorrel knox","gulls","True"
+"1237.01","state","44","9","fight","idle","1315","286768","c2_mythical","sorrel knox","gulls","True"
+"1255.05","state","45","9","boss","idle","1061","286819","c2_mythical","sorrel knox","gulls","True"
+"1259.65","state","45","9","boss","idle","1061","286912","c2_mythical","sorrel knox","gulls","True"
+"1263.45","state","45","9","boss","idle","1116","286954","c2_mythical","sorrel knox","gulls","True"
+"1269.85","state","45","10","reward","idle","273","286996","c2_mythical","sorrel knox","gulls","True"
+"1272.16","state","45","10","reward","arrive","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1272.77","state","45","10","reward","arrive","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1273.16","state","45","10","reward","wait","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1276.34","click 869 451",,,,,,,,"",,
+"1276.37","state","45","10","reward","reveal","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1288.65","state","45","10","reward","card","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1291.27","click 856 653",,,,,,,,"",,
+"1293.78","shot goal10","45","10","reward","card","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1299","click 839 651",,,,,,,,"",,
+"1299.17","state","45","10","reward","return","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1299.59","state","45","10","sail","idle","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1302.66","state","46","10","fight","idle","328","287156","c2_mythical","sorrel knox","gulls","True"
+"1313.33","state","47","10","fight","idle","825","287179","c2_mythical","sorrel knox","gulls","True"
+"1320.89","state","48","10","fight","idle","791","287263","c2_mythical","sorrel knox","gulls","True"
+"1330.59","click 90 125",,,,,,,,"",,
+"1330.9","click 501 259",,,,,,,,"",,
+"1331.19","click 493 254",,,,,,,,"",,
+"1331.45","click 496 251",,,,,,,,"",,
+"1331.79","click 79 137",,,,,,,,"",,
+"1332.62","state","49","10","fight","idle","702","285414","c2_mythical","sorrel knox","gulls","True"
+"1344.81","shot fifty","49","10","fight","idle","560","285462","c2_mythical","sorrel knox","gulls","True"
+"1350.52","state","50","10","boss","idle","573","285486","c2_mythical","sorrel knox","gulls","True"
+"1353.96","click 655 572",,,,,,,,"",,
+"1355.13","state","50","10","boss","idle","573","285583","c2_mythical","sorrel knox","gulls","True"
+"1358.99","state","50","10","boss","idle","573","285625","c2_mythical","sorrel knox","gulls","True"
+"1363.6","shot boss50","50","10","boss","idle","886","285625","c2_mythical","sorrel knox","gulls","True"
+"1365.4","state","50","11","reward","idle","886","285667","c2_mythical","sorrel knox","gulls","True"
+"1367.71","state","50","11","reward","arrive","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1368.31","state","50","11","reward","arrive","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1368.73","state","50","11","reward","wait","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1371.36","click 877 442",,,,,,,,"",,
+"1371.55","state","50","11","reward","reveal","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1380.44","state","50","11","reward","card","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1386.07","shot tenth-card","50","11","reward","card","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1391.09","click 843 660",,,,,,,,"",,
+"1391.22","state","50","11","reward","return","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1391.63","state","50","11","sail","idle","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1394.69","state","51","11","fight","idle","886","285827","c2_mythical","sorrel knox","gulls","True"
+"1395.52","click 288 41",,,,,,,,"",,
+"1395.83","shot finish","51","11","fight","idle","941","285827","c2_mythical","sorrel knox","gulls","True"
+"1396.6","end",,,,,,,,"",,

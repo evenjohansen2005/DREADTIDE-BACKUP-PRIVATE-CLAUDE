@@ -12,3 +12,8 @@
 - Ran p3-robot, p3-weapon, chest-choice-robot, train-robot and onecrew-robot. All passed. For crew-robot, replayed decks, moves and AFK separately via the larger server queue and Windows caption font. 12 decks clean, 28 hit/kill and boss cases clean. Inspected the 49.5 s reel as timed frames. All 13 moves show up. Biscuit and Moonfall read instantly. I had to zoom in to read Gulls.
 - AFK is diagnostic. The robot prints 2035 vs 3003 and 2400 vs 3472 per hour. Inspect the sampled save vs active-time measurement before changing the economy. No page errors in either sample.
 - The first run from a clean clone needs a tracked screenshot. The Linux-only font crashed the move sheet on Windows. Fix both after the playtest.
+
+## 17 December 2026 | 11:01 UTC | First voyage
+
+- [23m16s playtest](RUN.md) in one new save. 11 pages, ten chests, one wave 20 loss, paused at wave 51. Inspected the 13 move reel separately. Posted [first report](FIRST-REPORT.md), ranked backlog and questions.
+- Key findings are the uncounted boss weapons, dead Fruit card, false locks, a first fish sale worth 298,108 and one boss repeated ten times. Kept the late training multiplier out. No game code changed yet.
