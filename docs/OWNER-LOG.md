@@ -4541,3 +4541,4 @@ Done/told (335, 09:07 UTC): DECISIONS + CREATIVE CHARTER updated (invented conte
 "Hows it going"
 Reading (mine): a status check.
 Told him in chat (336, 09:27 UTC): status (done tonight, running: 317-F1, 317-F2, 318-V, 319-R; next).
+Told him in chat (319-R result, 09:36 UTC): the wave-2 numbers with my n=11 caveat and the content plan.

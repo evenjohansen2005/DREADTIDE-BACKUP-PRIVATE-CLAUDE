@@ -29,3 +29,4 @@
 - 08:54 his 330 (a second video without ads). Helper 318-V launched: two organic TikTok clips from the real game (frozen copy, port 8782), judged hard, passing ones to the private Discord feed (dry run first, only c318/ files).
 - 08:55 server 8765 restarted (bx2gug6sv, until ~10:55); next restart reminder 10:45.
 - 09:04 his 334 (more hits/flops research; more content, even made-up). 319-R wave-2 study launched (research only).
+- 09:36 319-R committed (1,016 videos; concept-fake 2.06x but n=11; guides 1.83x; news 1.22x; pulls ~1.0x; devlogs 1.0x; length/time words no effect; 2-4 posts/week).
