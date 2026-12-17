@@ -19,6 +19,9 @@
   function stars(x, y, k, n) { for (var i = 0; i < 5; i++) (i < n ? C.STAR : C.STAR0).draw(g, x + i * 12 * k, y, k); }
   function say(s) { S.sign = s; S.signT = NOW; }
   function onDeck(id) { return S.deck.indexOf(id); }
+  /* 307-B: owned = in S.own (a NEW GAME's mates have 0 stars, so a star count is not a yes/no) */
+  function has(id) { return S.own[id] !== undefined && S.own[id] !== null; }
+  function starsOf(id) { return S.own[id] || 0; }
   function tick() { return S.fast ? 0 : Math.floor((NOW - T0) / 100); }
 
   /* the tentacles that follow BISCUIT: only while it is on deck (its MYTHICAL world effect) */
@@ -37,7 +40,7 @@
     /* the two free slots */
     [0, 1].forEach(function (i) { var id = S.deck[i], x = SLOTX[i], tag = i === 0 ? 'IN FRONT' : 'BEHIND';
       if (!id) { g.fillStyle = 'rgba(255,210,60,0.22)'; g.fillRect(x - 54, FY - 150, 108, 150); g.fillStyle = '#FFD23C'; for (var d = 0; d < 108; d += 18) { g.fillRect(x - 54 + d, FY - 150, 9, 3); g.fillRect(x - 54 + d, FY - 3, 9, 3); } for (d = 0; d < 150; d += 18) { g.fillRect(x - 54, FY - 150 + d, 3, 9); g.fillRect(x + 51, FY - 150 + d, 3, 9); } txt('+', x, FY - 56, 60, '#FFD23C', { align: 'center', ow: 6 }); plateTag('EMPTY', x, FY + 10, '#FFFFFF', '#141C3A', 22, 96); plateTag(tag, x, FY + 40, i === 0 ? '#3A2408' : '#C8D0F0', i === 0 ? '#FFC83C' : '#232C58', 22, 96);
-        hit(x - 70, FY - 190, 140, 262, function () { var m = C.BY[S.sel]; if (S.own[S.sel] && onDeck(S.sel) < 0) { S.deck[i] = S.sel; say(m.name + ' IS ON DECK'); } else say('TAP A MATE BELOW, THEN THIS SLOT'); }, 'empty' + i); return; }
+        hit(x - 70, FY - 190, 140, 262, function () { var m = C.BY[S.sel]; if (has(S.sel) && onDeck(S.sel) < 0) { S.deck[i] = S.sel; say(m.name + ' IS ON DECK'); } else say('TAP A MATE BELOW, THEN THIS SLOT'); }, 'empty' + i); return; }
       var m = C.BY[id], sel = S.sel === id; if (sel) { g.save(); g.globalAlpha = 0.20 + 0.10 * Math.sin(S.fast ? 0 : (NOW - T0) / 300); g.fillStyle = '#FFD23C'; g.fillRect(x - 60, FY - 6, 120, 15); g.fillRect(x - 48, FY - 12, 96, 27); g.restore(); }
       C.drawMate(g, id, x, FY, K, { tick: tick() + i * 3, stars: S.own[id] }); for (var q = 0; q < 5; q++) (q < S.own[id] ? C.STAR : C.STAR0).draw(g, x - 78 + q * 30, FY - (id === 'biscuit' ? 140 : 236), K);
       plateTag(m.name, x, FY + 10, C.RAR[m.rar], '#141C3A', 22, 96); plateTag(tag, x, FY + 40, i === 0 ? '#3A2408' : '#C8D0F0', i === 0 ? '#FFC83C' : '#232C58', 22, 96);
@@ -52,18 +55,18 @@
   function face(id, dark) { var key = id + (dark ? 'd' : ''); if (FACES[key]) return FACES[key]; var big = document.createElement('canvas'); big.width = 96; big.height = 96; var bg = big.getContext('2d'); bg.imageSmoothingEnabled = false; C.drawMate(bg, id, 48, 90, 1, { plain: 1, tick: 0, noShadow: 1 });
     var h = HEAD[id] || [1, -43], c = document.createElement('canvas'); c.width = 26; c.height = 26; var cg = c.getContext('2d'); cg.drawImage(big, 48 + h[0] - 13, 90 + h[1] - 13, 26, 26, 0, 0, 26, 26); if (dark) { cg.globalCompositeOperation = 'source-in'; cg.fillStyle = '#2A3358'; cg.fillRect(0, 0, 26, 26); } return (FACES[key] = c); }
   function drawRoster() { var y0 = 462, n = IDS.length, cw = 81, x0 = 18; g.fillStyle = '#0A1226'; g.fillRect(0, y0 - 9, LW, H - y0 + 9); g.fillStyle = '#10183A'; g.fillRect(0, y0 - 6, LW, H - y0 + 6); g.fillStyle = '#3A4A8C'; g.fillRect(0, y0 - 6, LW, 3);
-    IDS.forEach(function (id, i) { var x = x0 + i * cw, y = y0 + 6, m = C.BY[id], own = S.own[id], dk = onDeck(id), sel = S.sel === id, col = C.RAR[m.rar];
+    IDS.forEach(function (id, i) { var x = x0 + i * cw, y = y0 + 6, m = C.BY[id], own = has(id), ns = starsOf(id), dk = onDeck(id), sel = S.sel === id, col = C.RAR[m.rar];
       g.fillStyle = '#0A1226'; g.fillRect(x - 3, y - 3, 84, 84); g.fillStyle = sel ? '#FFFFFF' : own ? col : '#2A3358'; g.fillRect(x, y, 78, 78); g.fillStyle = own ? '#2A3A78' : '#0E1430'; g.fillRect(x + 3, y + 3, 72, 72); if (own) { g.fillStyle = '#3A4E9C'; g.fillRect(x + 3, y + 3, 72, 36); }
       g.drawImage(face(id, !own), 1, 1, 24, 24, x + 3, y + 3, 72, 72);
       if (!own) txt('?', x + 39, y + 56, 48, '#8FA0D8', { align: 'center', ow: 6 });
-      if (own) for (var s = 0; s < 5; s++) { g.fillStyle = '#0A1226'; g.fillRect(x + 1 + s * 15, y + 84, 15, 15); g.fillStyle = s < own ? '#FFD23C' : '#2A3358'; g.fillRect(x + 4 + s * 15, y + 87, 9, 9); } else txt('ROLL', x + 39, y + 102, 22, '#8FA0D8', { align: 'center', ow: 0 });
+      if (own) for (var s = 0; s < 5; s++) { g.fillStyle = '#0A1226'; g.fillRect(x + 1 + s * 15, y + 84, 15, 15); g.fillStyle = s < ns ? '#FFD23C' : '#2A3358'; g.fillRect(x + 4 + s * 15, y + 87, 9, 9); } else txt('ROLL', x + 39, y + 102, 22, '#8FA0D8', { align: 'center', ow: 0 });
       if (dk >= 0) { g.fillStyle = '#0A1226'; g.fillRect(x - 3, y - 9, 84, 24); g.fillStyle = '#FFC83C'; g.fillRect(x, y - 6, 78, 18); txt(dk === 0 ? 'FRONT' : 'DECK', x + 39, y + 9, 22, '#3A2408', { align: 'center', ow: 0 }); }
       if (sel) { g.fillStyle = '#FFFFFF'; g.fillRect(x + 30, y - (dk >= 0 ? 18 : 12), 18, 6); g.fillRect(x + 33, y - (dk >= 0 ? 12 : 6), 12, 3); }
       hit(x - 2, y - 8, 81, 116, function () { S.sign = null; if (S.sel === id && own) S.big = id; else S.sel = id; }, 'chip:' + id); }); }
 
-  function drawPanel() { var id = S.sel, m = C.BY[id], own = S.own[id], dk = onDeck(id), x0 = LW, cx = x0 + 15, col = C.RAR[m.rar];
+  function drawPanel() { var id = S.sel, m = C.BY[id], own = has(id), dk = onDeck(id), x0 = LW, cx = x0 + 15, col = C.RAR[m.rar];
     g.fillStyle = '#0A1226'; g.fillRect(x0, 0, W - x0, H); g.fillStyle = '#10183A'; g.fillRect(x0 + 3, 0, W - x0 - 3, H);
-    C.drawCard(g, id, cx, 3, { stars: own || 0 }); if (!own) { g.fillStyle = 'rgba(10,18,38,0.55)'; g.fillRect(cx + 24, 30, 240, 252); plateTag('NOT FOUND YET', cx + 144, 140, '#FFFFFF', '#2A3358', 26); }
+    C.drawCard(g, id, cx, 3, { stars: starsOf(id) }); if (!own) { g.fillStyle = 'rgba(10,18,38,0.55)'; g.fillRect(cx + 24, 30, 240, 252); plateTag('NOT FOUND YET', cx + 144, 140, '#FFFFFF', '#2A3358', 26); }
     hit(cx, 3, 288, 400, function () { S.big = id; }, 'card');
     var rx = cx + 296, rw = W - rx - 8; tile(rx, 6, rw, 72, 'BOND', own ? S.bond[id] : '?', '#5CE06A'); hit(rx, 6, rw, 72, function () { say('BOND = HITS ' + m.name + ' HAS TAKEN FOR YOU'); }, 'bond');
     tile(rx, 86, rw, 72, 'DAMAGE', m.dmg, '#FFD23C'); tile(rx, 166, rw, 72, 'RECHARGE', m.rech); tile(rx, 246, rw, 72, 'REACH', m.reach); tile(rx, 326, rw, 72, 'HELPS', m.syn, '#FF9FD0');
@@ -85,15 +88,15 @@
 
   function bubble(s, x, y, size) { g.font = size + "px 'Jersey 25', monospace"; var w = Math.ceil(g.measureText(s).width) + 30, h = size + 18; g.fillStyle = '#0A1226'; g.fillRect(x - 3, y - 3, w + 6, h + 6); g.fillRect(x + 21, y + h + 3, 18, 6); g.fillRect(x + 21, y + h + 9, 12, 6); g.fillStyle = '#FFFFFF'; g.fillRect(x, y, w, h); g.fillRect(x + 24, y + h, 12, 6); g.fillRect(x + 24, y + h + 6, 6, 6); txt(s, x + 15, y + size + 4, size, '#0A1226', { ow: 0 }); }
   /* tap a mate to see them BIG: the same art at 6 (the page behind is dimmed) */
-  function drawBig() { var id = S.big, m = C.BY[id], own = S.own[id], col = C.RAR[m.rar], k = 6, x = 42, y = 16, w = 1196, h = 552;
+  function drawBig() { var id = S.big, m = C.BY[id], own = has(id), col = C.RAR[m.rar], k = 6, x = 42, y = 16, w = 1196, h = 552;
     g.fillStyle = 'rgba(6,10,24,0.80)'; g.fillRect(0, 0, W, H); hit(0, 0, W, H, function () { S.big = null; }, 'big-outside');
     g.fillStyle = '#0A1226'; g.fillRect(x - 6, y - 6, w + 12, h + 12); g.fillStyle = col; g.fillRect(x, y, w, h); g.fillStyle = '#0A1226'; g.fillRect(x + 6, y + 6, w - 12, h - 12); g.fillStyle = '#141C3A'; g.fillRect(x + 12, y + 12, w - 24, h - 24); hit(x, y, w, h, function () {}, 'big-body');
     /* the portrait */ var bx = x + 24, by = y + 26; g.fillStyle = '#0A1226'; g.fillRect(bx - 6, by - 6, 492, 516); BU.bg(id).draw(g, bx, by, k); BU.bust(id).draw(g, bx, by, k); if (!own) { g.fillStyle = 'rgba(10,18,38,0.5)'; g.fillRect(bx, by, 480, 504); }
     /* the figure on a plank */ var fx = x + 660, fy = y + 470; g.fillStyle = '#0A1226'; g.fillRect(fx - 132, fy - 6, 264, 48); g.fillStyle = '#9A6236'; g.fillRect(fx - 126, fy, 252, 36); g.fillStyle = '#C88A4E'; g.fillRect(fx - 126, fy, 252, 6); g.fillStyle = '#6A3E20'; g.fillRect(fx - 126, fy + 30, 252, 6); g.fillRect(fx - 42, fy + 6, 6, 24); g.fillRect(fx + 48, fy + 6, 6, 24);
-    C.drawMate(g, id, fx, fy, k, { tick: tick(), stars: own, noShadow: 1 });
+    C.drawMate(g, id, fx, fy, k, { tick: tick(), stars: starsOf(id), noShadow: 1 });
     bubble(m.shout, fx - 100, y + 30, 30);
     /* the words */ var tx = x + 800, tw = w - 800 - 26; txt(m.name, tx, y + 76, 64, col, { ow: 8, maxW: tw - 60 }); txt(m.rar + ' · ' + m.arch, tx, y + 104, 22, '#C8D0F0', { ow: 0, maxW: tw });
-    for (var i = 0; i < 5; i++) (i < (own || 0) ? C.STAR : C.STAR0).draw(g, tx - 2 + i * 72, y + 110, k);
+    for (var i = 0; i < 5; i++) (i < starsOf(id) ? C.STAR : C.STAR0).draw(g, tx - 2 + i * 72, y + 110, k);
     var py = y + 198; box(tx, py, tw, 112, col); C.icon(id).draw(g, tx + 4, py + 2, k); txt(m.move, tx + 122, py + 38, 30, '#FFFFFF', { ow: 4, maxW: tw - 134 }); txt(m.dmg + '  ·  ' + m.rech + '  ·  ' + m.reach, tx + 122, py + 64, 22, '#FFD23C', { ow: 0, maxW: tw - 134 }); txt('HELPS ' + m.syn, tx + 122, py + 90, 22, '#FF9FD0', { ow: 0, maxW: tw - 134 });
     txt(m.l1, tx + 4, py + 140, 22, '#FFFFFF', { ow: 0, maxW: tw - 4 }); txt(m.l2, tx + 4, py + 164, 22, '#FFFFFF', { ow: 0, maxW: tw - 4 });
     py = y + 378; box(tx, py, tw, 86, '#FF5C5C', '#2A1220'); txt('AVENGE', tx + 14, py + 32, 26, '#FF8A8A', { ow: 0 }); txt('IF ' + m.name + ' FALLS', tx + tw - 14, py + 31, 22, '#C8A0A8', { ow: 0, align: 'right' }); txt(m.a1, tx + 14, py + 54, 22, '#FFFFFF', { ow: 0, maxW: tw - 28 }); txt(m.a2, tx + 14, py + 76, 22, '#FFFFFF', { ow: 0, maxW: tw - 28 });
@@ -103,16 +106,24 @@
   function drawSign() { if (!S.sign) return; if (!S.fast && NOW - S.signT > 1900) { S.sign = null; return; } g.font = "26px 'Jersey 25', monospace"; var w = Math.min(820, Math.ceil(g.measureText(S.sign).width) + 40), x = (S.big ? W : LW) / 2 - w / 2, y = S.big ? 20 : 70; g.fillStyle = '#0A1226'; g.fillRect(x - 4, y - 4, w + 8, 52); g.fillStyle = '#E8B23E'; g.fillRect(x, y, w, 44); g.fillStyle = '#3A2408'; g.fillRect(x + 3, y + 3, w - 6, 38); txt(S.sign, x + w / 2, y + 31, 26, '#FFE98A', { align: 'center', ow: 0, maxW: w - 24 }); }
 
   function render() { NOW = performance.now(); HITS = []; g.imageSmoothingEnabled = false; drawDeck(); drawRoster(); drawPanel(); drawSign(); if (S.big) drawBig(); if (S.big && S.sign) drawSign(); }
-  function click(px, py) { S.clicks++; for (var i = HITS.length - 1; i >= 0; i--) { var h = HITS[i]; if (px >= h.x && py >= h.y && px < h.x + h.w && py < h.y + h.h) { h.fn(); render(); return h.name; } } return null; }
+  function click(px, py) { S.clicks++; for (var i = HITS.length - 1; i >= 0; i--) { var h = HITS[i]; if (px >= h.x && py >= h.y && px < h.x + h.w && py < h.y + h.h) { h.fn(); push(); render(); return h.name; } } return null; }
   function loop() { render(); if (!S.fast) requestAnimationFrame(loop); }
 
+  /* 307-B THE ONE CREW (fxkit/game/DATA-CONTRACT.md): in the game (state.js gives PLAYER.crew) the roster, stars and deck are PLAYER.crew's, not the mock above.
+     pull() reads it once the shell has loaded the save; push() writes the deck back after every tap that changed it. Bond: PLAYER.crew.owned[id].bond if it ever exists, else 0. */
+  function pull() { var PC = window.PLAYER && window.PLAYER.crew; if (!PC || !PC.owned) return; S.game = true; S.own = {}; S.bond = {};
+    Object.keys(PC.owned).forEach(function (id) { var e = PC.owned[id] || {}; if (!C.BY[id]) return; S.own[id] = Math.max(0, Math.min(5, e.stars | 0)); S.bond[id] = String(e.bond || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ','); });
+    var d = PC.deck || []; S.deck = [has(d[0]) ? d[0] : null, has(d[1]) && d[1] !== d[0] ? d[1] : null];
+    S.sel = S.deck[0] || S.deck[1] || Object.keys(S.own)[0] || 'wren'; }
+  function push() { if (!S.game) return; var P = window.PLAYER, d = [S.deck[0] || null, S.deck[1] || null]; if (String(d) === String(P.crew.deck || [])) return; P.crew.deck = d; if (P.changed) P.changed('crew'); }
   window.PAGE_CREW = {
-    open: function (stage, o) { o = o || {}; C.setup(); S.fast = !!o.fast; if (o.sel && C.BY[o.sel]) S.sel = o.sel; if (o.deck) S.deck = [o.deck[0] || null, o.deck[1] || null]; if (o.big && C.BY[o.big]) { S.big = o.big; S.sel = o.big; }
-      window.SHELL.mount({ page: 'crew', title: 'CREW', stage: stage, fit: true, body: true, persist: !o.fresh }); var body = window.SHELL.body; cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:584px;cursor:pointer'; body.appendChild(cv); g = cv.getContext('2d');
+    open: function (stage, o) { o = o || {}; C.setup(); S.fast = !!o.fast;
+      window.SHELL.mount({ page: 'crew', title: 'CREW', stage: stage, fit: true, body: true, persist: !o.fresh }); pull();
+      if (o.sel && C.BY[o.sel]) S.sel = o.sel; if (o.deck) S.deck = [o.deck[0] || null, o.deck[1] || null]; if (o.big && C.BY[o.big]) { S.big = o.big; S.sel = o.big; } var body = window.SHELL.body; cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:584px;cursor:pointer'; body.appendChild(cv); g = cv.getContext('2d');
       plate3 = document.createElement('canvas'); plate3.width = 640; plate3.height = 360; var pg = plate3.getContext('2d'); pg.imageSmoothingEnabled = false; pg.drawImage(o.plate, 0, 0, 1280, 720, 0, 0, 640, 360);
       var p3 = document.createElement('canvas'); p3.width = 284; p3.height = 312; p3.getContext('2d').drawImage(plate3, 0, 0); plate3 = p3;
       cv.addEventListener('click', function (e) { var r = cv.getBoundingClientRect(); click((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height); });
       addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.big) { S.big = null; render(); } });
       T0 = performance.now(); loop(); },
-    test: { state: function () { return JSON.parse(JSON.stringify({ sel: S.sel, deck: S.deck, big: S.big, sign: S.sign, clicks: S.clicks })); }, hits: function () { return HITS.map(function (h) { return { name: h.name, x: h.x + h.w / 2, y: h.y + h.h / 2, w: h.w, h: h.h }; }); }, render: render, ids: IDS } };
+    test: { state: function () { return JSON.parse(JSON.stringify({ sel: S.sel, deck: S.deck, big: S.big, sign: S.sign, clicks: S.clicks, game: !!S.game, own: S.own })); }, hits: function () { return HITS.map(function (h) { return { name: h.name, x: h.x + h.w / 2, y: h.y + h.h / 2, w: h.w, h: h.h }; }); }, render: render, ids: IDS } };
 })();

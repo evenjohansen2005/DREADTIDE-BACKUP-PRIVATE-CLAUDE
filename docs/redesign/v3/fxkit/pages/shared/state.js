@@ -24,6 +24,14 @@
   /* THE FIRST-SESSION SCRIPT (docs/atlas/economy/PACE-292.md section C, owner 292): only a NEW GAME has it. chest / boss = how many of each this player has had; the fight's
      chest (chest2.js roll) gives the first chest as a DIAMOND and the first boss chest as a DEEP-SEA, each with its type's own honest odds, then never again. */
   window.PLAYER.hook = GAME ? { chest: 0, boss: 0 } : undefined;
+  /* ONE CREW, ONE FRUIT (brief 307-B, DATA-CONTRACT.md): a NEW GAME owns WREN and SORREL (0 stars, 1 copy each: the first copy is the mate, every repeat from a crew roll
+     is +1 copy and +1 star, up to 5), both on deck (deck[0] = IN FRONT), and NO fruit. ROLLS keeps its free roll per tab, its "for sure" counters and the one free storage
+     slot here, so a reload does not hand out a new free roll. Outside the game these stay undefined and every page keeps its own demo data. */
+  window.PLAYER.crew = GAME ? { owned: { wren: { stars: 0, copies: 1 }, sorrel: { stars: 0, copies: 1 } }, deck: ['wren', 'sorrel'] } : undefined;
+  window.PLAYER.fruit = GAME ? null : undefined;
+  window.PLAYER.fruitStore = GAME ? [null] : undefined;
+  window.PLAYER.rollsFree = GAME ? { fruit: 1, crew: 1 } : undefined;
+  window.PLAYER.rollsPity = GAME ? { fruit: 300, crew: 200 } : undefined;
   /* THE SAVE (brief 281, shell v2): the shell keeps every field of PLAYER that is not a function, in sessionStorage and localStorage (key 'shellPlayer'), when a page mounts
      with persist:true or the game runs with ?game=1. BUMP saveVersion when the SHAPE of a saved field changes: a save with another number is dropped, never half-loaded.
      NEW GAME (Settings) drops the save, and this file hands out the fresh player again. Backup of the file before 281: state.js.bak-281. */

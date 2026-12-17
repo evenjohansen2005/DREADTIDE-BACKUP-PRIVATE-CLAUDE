@@ -28,7 +28,18 @@
   var BR = [0, 450, 500, 900, 1200, 1500, 1900], HO = [0, 300, 450, 700, 900, 1100, 1300];   /* the held breath before a step, and the hold after it, per level */
   var CR = [], POOL = {};
   /* the mock player of this page */
-  var M = { fruit: { id: 'gulls', stars: 2 }, store: [null], free: { fruit: 1, crew: 1 }, pity: { fruit: 212, crew: 148 }, mates: { knox: 2, vesper: 1 } };
+  var M = { fruit: { id: 'gulls', stars: 2 }, store: [null], free: { fruit: 1, crew: 1 }, pity: { fruit: 212, crew: 148 }, mates: { knox: 2, vesper: 1 } };   /* used only OUTSIDE the game */
+  /* 307-B THE ONE PLAYER (fxkit/game/DATA-CONTRACT.md). In the game (state.js gives PLAYER.crew) M is a view of PLAYER: M.fruit = PLAYER.fruit (null = none yet), M.store =
+     PLAYER.fruitStore, M.free = PLAYER.rollsFree, M.pity = PLAYER.rollsPity (the same objects, so the page's own -- and [0] = write PLAYER), M.mates = stars of the rollable
+     mates in PLAYER.crew.owned. A crew roll adds to PLAYER.crew.owned AT ONCE (the first copy = the mate at 0 stars, every repeat +1 copy and +1 star, up to 5), so leaving
+     during the show loses nothing. A ROLL spends items.roll_fruit / roll_crew first, then the free roll, then gems (brief 307-B). */
+  var GP = null;
+  function bindGame() { var P = window.PLAYER; if (!P || !P.crew || !P.crew.owned) return; GP = P; if (!P.fruitStore) P.fruitStore = [null]; if (!P.rollsFree) P.rollsFree = { fruit: 1, crew: 1 };
+    if (!P.rollsPity) P.rollsPity = { fruit: PITY.fruit, crew: PITY.crew }; if (P.fruit === undefined) P.fruit = null; pullGame(); }
+  function pullGame() { if (!GP) return; M.fruit = GP.fruit || null; M.store = GP.fruitStore; M.free = GP.rollsFree; M.pity = GP.rollsPity; M.mates = {};
+    Object.keys(GP.crew.owned).forEach(function (id) { if (CPCT[id] !== undefined) M.mates[id] = Math.min(5, GP.crew.owned[id].stars | 0); }); }
+  function pushFruit() { if (!GP) return; GP.fruit = M.fruit ? { id: M.fruit.id, stars: M.fruit.stars } : null; M.fruit = GP.fruit; if (GP.changed) GP.changed('fruit'); }
+  function hasMate(id) { return GP ? !!GP.crew.owned[id] : !!M.mates[id]; }
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, u) { return a + (b - a) * u; }
@@ -141,7 +152,7 @@
     l = X.L(AW, AH); l.rect(0, 141, AW, 3, '#A8743E'); l.rect(0, 144, AW, 6, '#5E3A1A'); for (i = 0; i < AW; i += 15) l.rect(i, 141, 1, 3, '#6A4422'); l.rect(0, 150, AW, 2, '#2E1A0C');
     for (i = 20; i < AW; i += 62) { l.rect(i, 152, 7, 43, '#3A2212'); l.rect(i, 152, 2, 43, '#5E3A1A'); } l.rect(0, 166, AW, 3, '#2E1A0C');
     l.rect(62, 76, 3, 65, '#7A5230'); l.rect(62, 76, 14, 2, '#7A5230'); l.rect(62, 76, 1, 65, '#A8743E'); l.rect(74, 78, 1, 4, '#8A94A8'); l.rect(60, 139, 7, 2, '#5E3A1A'); l.outline(INK); ART.pier = l; }
-  function bakeFaces() { window.C276.M.forEach(function (m) { var b = mk(96, 96), c = mk(29, 26), q = c.getContext('2d'), t = T[CT[m.rar]], sy = m.id === 'biscuit' ? 59 : m.id === 'fathom' ? 27 : m.id === 'kuroshio' || m.id === 'barnaby' ? 29 : 31;
+  function bakeFaces() { window.C276.M.forEach(function (m) { if (CPCT[m.id] === undefined) return; var b = mk(96, 96), c = mk(29, 26), q = c.getContext('2d'), t = T[CT[m.rar]], sy = m.id === 'biscuit' ? 59 : m.id === 'fathom' ? 27 : m.id === 'kuroshio' || m.id === 'barnaby' ? 29 : 31;
       ar(q, 0, 0, 29, 26, mix(t.d, INK, 0.5)); ar(q, 0, 13, 29, 13, mix(t.d, INK, 0.25)); try { window.C276.drawMate(b.getContext('2d'), m.id, 48, 90, 1, { plain: true }); } catch (e) { ERR.push('face ' + e.message); } q.drawImage(b, 35, sy, 29, 26, 0, 0, 29, 26); FACE[m.id] = c; }); }
   function drawL(l, x, y) { l.draw(g, s3(x), s3(y), K); }
 
@@ -157,27 +168,34 @@
     seg('shake', 700, cf.start); for (var L = cf.start + 1; L <= Rv; L++) { seg('breath', BR[L], L); seg('surge', 120, L); ups[L] = t; seg('hold', HO[L], L); }
     if (Rv < cf.max) { seg('breath', BR[Rv + 1], Rv + 1); seg('stall', 400, Rv + 1); seg('fall', 450, Rv + 1); }
     seg('drop', 800, Rv); seg('crack', 400, Rv); var tR = t; seg('reveal', 1e9, Rv);
-    var owned = {}; for (var k in M.mates) owned[k] = M.mates[k];
-    var res = items.map(function (it) { var o = { it: it }; if (tab === 'fruit') o.dup = it.id === M.fruit.id; else { o.isNew = !owned[it.id]; owned[it.id] = Math.min(5, (owned[it.id] || 0) + 1); o.stars = owned[it.id]; } return o; });
+    var owned = {}, cop = {}; for (var k in M.mates) owned[k] = M.mates[k]; if (GP) for (k in GP.crew.owned) cop[k] = GP.crew.owned[k].copies || 1;
+    var res = items.map(function (it) { var o = { it: it }; if (tab === 'fruit') o.dup = !!M.fruit && it.id === M.fruit.id; else if (GP) { var c = cop[it.id] || 0; o.isNew = !c; cop[it.id] = c + 1; o.stars = Math.min(5, c); } else { o.isNew = !owned[it.id]; owned[it.id] = Math.min(5, (owned[it.id] || 0) + 1); o.stars = owned[it.id]; } return o; });
     return { tab: tab, res: res, sel: best, best: best, R: Rv, segs: segs, ups: ups, tR: tR, ts: 0, start: cf.start, max: cf.max, n: items.length, applied: false, colAt: 1300 + 250 * (Rv - 2) }; }
   function stateAt(sh, ts) { var sg = sh.segs[0], i; for (i = 0; i < sh.segs.length; i++) if (ts >= sh.segs[i].t0) sg = sh.segs[i];
     var e = ts - sg.t0, u = clamp(e / sg.d, 0, 1), lvl = sh.start, L, f = 0, att = null, lastUp = -1e9; for (L in sh.ups) if (ts >= sh.ups[L]) { lvl = Math.max(lvl, +L); lastUp = Math.max(lastUp, sh.ups[L]); }
     if (sg.n === 'breath') { f = 0.33 * eo(u); att = sg.L; } else if (sg.n === 'surge') { f = 0.33 + 0.67 * u; att = sg.L; } else if (sg.n === 'stall') { f = 0.33; att = sg.L; } else if (sg.n === 'fall') { f = 0.33 * (1 - ei(u)); att = sg.L; }
     return { n: sg.n, e: e, u: u, lvl: lvl, att: att, f: f, upE: ts - lastUp, rev: ts - sh.tR }; }
-  function startRoll(tab, n, force) { if (V.show || V.pop) return false; var free = n === 1 && M.free[tab] > 0, cost = free ? 0 : PRICE[n], P = window.PLAYER;
-    if (!free && P && P.gems < cost) { say('NOT ENOUGH GEMS: ' + cost + ' NEEDED'); return false; }
-    if (free) M.free[tab]--; else if (P) { P.gems -= cost; if (P.changed) P.changed('gems'); }
-    var items = []; for (var i = 0; i < n; i++) items.push(rollOne(tab, i === 0 ? force : null)); V.show = buildShow(tab, items); V.luck = 1; V.luckFrom = 1; return true; }
+  function ticketsOf(tab) { var P = window.PLAYER; return P && P.items ? (P.items['roll_' + tab] | 0) : 0; }
+  function startRoll(tab, n, force) { if (V.show || V.pop) return false; var P = window.PLAYER, key = 'roll_' + tab, tick = ticketsOf(tab) >= n, free = !tick && n === 1 && M.free[tab] > 0, cost = tick || free ? 0 : PRICE[n];
+    if (!tick && !free && P && P.gems < cost) { say('NOT ENOUGH GEMS: ' + cost + ' NEEDED'); return false; }
+    if (tick) { P.items[key] -= n; if (P.itemsBought && P.itemsBought[key] > P.items[key]) P.itemsBought[key] = P.items[key]; if (P.changed) P.changed('items'); }   /* bought ones are spent last */
+    else if (free) M.free[tab]--; else if (P) { P.gems -= cost; if (P.changed) P.changed('gems'); }
+    V.spent = tick ? 'item' : free ? 'free' : 'gems';
+    var items = []; for (var i = 0; i < n; i++) items.push(rollOne(tab, i === 0 ? force : null)); var old = M.fruit; V.show = buildShow(tab, items); V.show.old = old; V.luck = 1; V.luckFrom = 1;
+    if (GP) { if (tab === 'crew') { V.show.applied = true; items.forEach(function (it) { var e = GP.crew.owned[it.id]; if (e) { e.copies = (e.copies || 1) + 1; e.stars = Math.min(5, e.copies - 1); } else GP.crew.owned[it.id] = { stars: 0, copies: 1 }; }); pullGame(); if (GP.changed) GP.changed('crew'); }
+      else if (!M.fruit) { var b = V.show.res[V.show.best].it; M.fruit = { id: b.id, stars: 1 }; pushFruit(); }   /* no fruit yet: the best one is yours at once (EAT IT is the only choice) */
+      if (GP.changed) GP.changed('rolls'); }
+    return true; }
   function skip() { var sh = V.show; if (sh && sh.ts > 1000 && sh.ts < sh.tR) sh.ts = sh.tR; }
   function cur(sh) { return sh.res[sh.sel]; }
   function endShow() { V.show = null; V.tabT = V.t; }
   function applyCrew(sh) { if (sh.applied) return; sh.applied = true; sh.res.forEach(function (r2) { M.mates[r2.it.id] = Math.min(5, (M.mates[r2.it.id] || 0) + 1); }); }
-  function fruitAct(kind) { var sh = V.show, r2 = cur(sh), old = M.fruit;
-    if (r2.dup) { old.stars = Math.min(5, old.stars + 1); say(r2.it.name + ' IS RIPER: ' + old.stars + ' STARS'); }
+  function fruitAct(kind) { var sh = V.show, r2 = cur(sh), old = sh.old || null;
+    if (r2.dup && old) { old.stars = Math.min(5, old.stars + 1); say(r2.it.name + ' IS RIPER: ' + old.stars + ' STARS'); }
     else if (kind === 'eat') { M.fruit = { id: r2.it.id, stars: 1 }; say('YOU ATE ' + r2.it.name); }
     else if (kind === 'store') { M.store[0] = old; M.fruit = { id: r2.it.id, stars: 1 }; say(byId('fruit', old.id).name + ' IS IN STORAGE'); }
-    else say('YOU KEPT ' + byId('fruit', old.id).name);
-    endShow(); }
+    else if (old) { M.fruit = old; say('YOU KEPT ' + byId('fruit', old.id).name); }
+    if (r2.dup && old) M.fruit = old; pushFruit(); endShow(); }
   function say(s) { if (shellOn && window.SHELL && SHELL.sign) { try { SHELL.sign(s, 2200); } catch (e) { } } V.toast = { s: s, t0: V.t }; V.said = s; }
 
   /* ---------------- the scene (art canvas) ---------------- */
@@ -252,7 +270,7 @@
     if (inRev && Rv === 5) { [[22, 120, 0], [92, 70, 1], [206, 100, 2], [258, 134, 4]].forEach(function (k2, n) { var h2 = eo((rev - 200 - n * 160) / 900) * k2[1]; for (var y = 0; y < h2; y++) { var v = y / k2[1], w = R(lerp(19, 4, v)), xo = R(Math.sin(v * 5 + k2[2] + t / 500) * 5 * v * 2); ar(q, k2[0] + xo - w / 2 - 1, 150 - y, w + 2, 1, INK); ar(q, k2[0] + xo - w / 2, 150 - y, w, 1, '#D0284E'); ar(q, k2[0] + xo + w / 2 - R(w / 3), 150 - y, R(w / 3), 1, '#8A1038'); if (y % 7 === 3) ar(q, k2[0] + xo - w / 2 + 1, 150 - y, 2, 2, '#FFC0D0'); } }); }
     ART.pier.draw(q, 0, 0, 1);
     /* the owned mates wait on the pier behind the captain */
-    var own = Object.keys(M.mates), capX = 180, capY = 141; if (!st) own.slice(0, 2).forEach(function (id, n) { mate(q, id, 216 + n * 32, 141, { tick: tick + n * 3, flip: true }); });
+    var own = GP ? (GP.crew.deck || []).filter(Boolean) : Object.keys(M.mates), capX = 180, capY = 141; if (!st) own.slice(0, 2).forEach(function (id, n) { mate(q, id, 216 + n * 32, 141, { tick: tick + n * 3, flip: true }); });
     if (st && st.att >= 4 && !inRev) { q.globalAlpha = 0.3 + 0.08 * (st.att - 4); ar(q, 0, 0, AW, AH, '#04060F'); q.globalAlpha = 1; }
     /* the lantern: its flame is the rarity colour */
     var lc = st ? T[lvl] : { c: '#FFB02A', l: '#FFE8A0', d: '#A8641A' }, lit = st ? lvl >= 2 : true, lx = 71, ly = 82;
@@ -281,23 +299,27 @@
       plate(x, y, 177, 54, on ? GOLD : (V.hover === id ? '#24347A' : NAVY), on ? '#A86A10' : BRASS_D, { hi: on ? '#FFF2A0' : null }); drawL(tb[2], x + 12, y + 6); txt(tb[1], x + 60, y + 39, 32, on ? INK : CREAM, 'left', { ow: on ? 0 : 6 });
       hit(id, x, 6, 177, 60, function () { setTab(tb[0]); }); }); }
   function gemPrice(x, y, n, px, col, al) { var w = tw('' + n, px) + 39, x0 = al === 'center' ? x - w / 2 : x; drawL(ART.gem, x0, y - 28); txt('' + n, x0 + 39, y, px, col, 'left'); }
-  function rollButtons(tab, y) { var free = M.free[tab] > 0, pop = back((V.t - V.tabT) / 320), dy = s3((1 - pop) * 30), b, w = 208;
-    if (free) { b = pill('roll1', CX, y + dy, w, 108, 'gold', function () { startRoll(tab, 1); }, { shine: 1 }); txt('FREE ROLL', b.x + b.w / 2, b.y + 48, 40, '#FFFFFF', 'center', { ow: 6, oc: '#5A3608' }); txt('1 FREE TODAY', b.x + b.w / 2, b.y + 82, 24, '#3A2408', 'center', { ow: 0 }); }
+  function rollButtons(tab, y) { var tk = ticketsOf(tab), free = M.free[tab] > 0, pop = back((V.t - V.tabT) / 320), dy = s3((1 - pop) * 30), b, w = 208;
+    if (tk > 0) { b = pill('roll1', CX, y + dy, w, 108, 'gold', function () { startRoll(tab, 1); }, { shine: 1 }); txt('ROLL 1', b.x + b.w / 2, b.y + 48, 40, '#FFFFFF', 'center', { ow: 6, oc: '#5A3608' }); fit((tab === 'fruit' ? 'FRUIT' : 'CREW') + ' REROLL x' + tk, b.x + b.w / 2, b.y + 82, 24, w - 24, '#3A2408', 'center', { ow: 0 }); }
+    else if (free) { b = pill('roll1', CX, y + dy, w, 108, 'gold', function () { startRoll(tab, 1); }, { shine: 1 }); txt('FREE ROLL', b.x + b.w / 2, b.y + 48, 40, '#FFFFFF', 'center', { ow: 6, oc: '#5A3608' }); txt('1 FREE TODAY', b.x + b.w / 2, b.y + 82, 24, '#3A2408', 'center', { ow: 0 }); }
     else { b = pill('roll1', CX, y + dy, w, 108, 'lime', function () { startRoll(tab, 1); }, { shine: 1 }); txt('ROLL 1', b.x + b.w / 2, b.y + 46, 40, '#FFFFFF', 'center', { ow: 6, oc: '#12300A' }); gemPrice(b.x + b.w / 2, b.y + 86, PRICE[1], 36, '#FFFFFF', 'center'); }
-    b = pill('roll10', CX + w + 12, y + dy, w, 108, 'lime', function () { startRoll(tab, 10); }, { shine: 3 }); txt('ROLL 10', b.x + b.w / 2, b.y + 46, 40, '#FFFFFF', 'center', { ow: 6, oc: '#12300A' }); gemPrice(b.x + b.w / 2, b.y + 86, PRICE[10], 36, '#FFFFFF', 'center'); }
+    b = pill('roll10', CX + w + 12, y + dy, w, 108, 'lime', function () { startRoll(tab, 10); }, { shine: 3 }); txt('ROLL 10', b.x + b.w / 2, b.y + 46, 40, '#FFFFFF', 'center', { ow: 6, oc: '#12300A' }); if (tk >= 10) fit('USES 10 REROLLS', b.x + b.w / 2, b.y + 84, 24, w - 24, '#FFFFFF', 'center'); else gemPrice(b.x + b.w / 2, b.y + 86, PRICE[10], 36, '#FFFFFF', 'center'); }
   function pity(tab, y) { var P = pool(tab), top = P[P.length - 1], left = M.pity[tab], u = 1 - left / PITY[tab]; plate(CX, y, CWD, 54, '#0E1430', V.hover === 'pity' ? BRASS : BRASS_D);
     fit(top.name + ' FOR SURE IN ' + left + ' ROLLS', CX + 15, y + 26, 22, CWD - 30, CREAM, 'left'); g.fillStyle = INK; g.fillRect(CX + 15, y + 33, CWD - 30, 12); g.fillStyle = '#1C2850'; g.fillRect(CX + 18, y + 36, CWD - 36, 6); g.fillStyle = T[top.t].c; g.fillRect(CX + 18, y + 36, s3((CWD - 36) * u), 6);
     hit('pity', CX, y, CWD, 54, function () { say('EVERY ROLL COUNTS DOWN. AT 0 THE NEXT ROLL IS ' + top.name); }); }
   function starsRow(x, y, n) { try { window.C276.stars(g, s3(x), s3(y), K, n, 5); } catch (e) { } }
-  function columnFruit() { var f = byId('fruit', M.fruit.id), ti = f.t, y = 36, bob = Math.sin(V.t / 520) > 0 ? 3 : 0, id = 'myfruit';
-    txt('YOUR FRUIT', CX + 3, 27, 24, MUTE, 'left'); plate(CX, y, CWD, 153, T[ti].d, V.hover === id ? '#FFFFFF' : T[ti].c); g.save(); g.beginPath(); g.rect(CX + 6, y + 6, CWD - 12, 141); g.clip(); bands(CX + 6, y + 6, CWD - 12, 141, ti, 3); g.restore();
+  function columnFruit() { var f = M.fruit ? byId('fruit', M.fruit.id) : null, ti = f ? f.t : 0, y = 36, bob = Math.sin(V.t / 520) > 0 ? 3 : 0, id = 'myfruit';
+    txt('YOUR FRUIT', CX + 3, 27, 24, MUTE, 'left');
+    if (!f) { plate(CX, y, CWD, 153, '#0E1430', V.hover === id ? '#FFFFFF' : '#2E3C74'); plate(CX + 15, y + 15, 90, 90, '#141C3A', '#2E3C74'); txt('?', CX + 60, y + 90, 72, '#5A6AA0', 'center', { ow: 6 });
+      txt('NO FRUIT YET', CX + 120, y + 72, 44, '#FFFFFF', 'left', { ow: 8 }); fit('YOUR FIRST ROLL GOES IN THIS SLOT', CX + 15, y + 135, 22, CWD - 30, CREAM, 'left');
+      hit(id, CX, y - 24, CWD, 177, function () { say('ROLL BELOW: THE FRUIT YOU GET GOES HERE'); }); } else { plate(CX, y, CWD, 153, T[ti].d, V.hover === id ? '#FFFFFF' : T[ti].c); g.save(); g.beginPath(); g.rect(CX + 6, y + 6, CWD - 12, 141); g.clip(); bands(CX + 6, y + 6, CWD - 12, 141, ti, 3); g.restore();
     drawL(FRUIT[f.id], CX + 9, y - 21 - bob); txt(f.name + '!', CX + 114, y + 51, 44, '#FFFFFF', 'left', { ow: 8 }); starsRow(CX + 111, y + 63, M.fruit.stars); fit(f.line, CX + 15, y + 135, 22, CWD - 30, '#FFFFFF', 'left');
-    hit(id, CX, y - 24, CWD, 177, function () { V.pop = { kind: 'fruit', id: f.id, t0: V.t }; });
+    hit(id, CX, y - 24, CWD, 177, function () { V.pop = { kind: 'fruit', id: f.id, t0: V.t }; }); }
     /* storage: one free slot, more for Robux (locked, mock) */
     txt('STORAGE', CX + 3, 219, 24, MUTE, 'left'); for (var i = 0; i < 3; i++) { var sx = CX + i * 111, sy = 228, sid = 'slot' + i, st = i === 0 ? M.store[0] : null, hv = V.hover === sid;
       plate(sx, sy, 102, 102, i === 0 ? '#0E1430' : '#141230', i === 0 ? (hv ? BRASS : BRASS_D) : (hv ? '#B060FF' : '#4A3A7C'));
       if (i === 0) { if (st) drawL(FRUIT[st.id], sx + 3, sy + 3); else txt('EMPTY', sx + 51, sy + 60, 24, '#5A6AA0', 'center', { ow: 0 }); } else { drawL(ART.lock, sx + 33, sy + 12); txt('ROBUX', sx + 51, sy + 84, 22, '#D8C0FF', 'center'); }
-      (function (ii) { hit(sid, sx, sy, 102, 102, function () { if (ii > 0) { say('MORE STORAGE SLOTS: SOLD FOR ROBUX IN THE STORE (LATER)'); return; } if (!M.store[0]) { say('EMPTY. STORE A FRUIT HERE INSTEAD OF LOSING IT'); return; } var o = M.fruit; M.fruit = M.store[0]; M.store[0] = o; say('SWAPPED: YOU NOW HOLD ' + byId('fruit', M.fruit.id).name); }); })(i); }
+      (function (ii) { hit(sid, sx, sy, 102, 102, function () { if (ii > 0) { say('MORE STORAGE SLOTS: SOLD FOR ROBUX IN THE STORE (LATER)'); return; } if (!M.store[0]) { say('EMPTY. STORE A FRUIT HERE INSTEAD OF LOSING IT'); return; } var o = M.fruit; M.fruit = M.store[0]; M.store[0] = o; pushFruit(); say('SWAPPED: YOU NOW HOLD ' + byId('fruit', M.fruit.id).name); }); })(i); }
     var note = wrap(M.store[0] ? 'TAP TO SWAP' : 'A NEW FRUIT REPLACES YOURS', 20, 84); note.forEach(function (s, n) { txt(s, CX + 339, 252 + n * 22, 20, MUTE, 'left'); });
     rollButtons('fruit', 348); pity('fruit', 468); txt('ODDS ARE ON THE FRUITS BELOW', CX + CWD / 2, 558, 22, MUTE, 'center'); }
   function columnCrew() { var m = byId('crew', FEATURED), ti = m.t, y = 96, B = window.C276_BUST, id = 'banner', bob = Math.sin(V.t / 520) > 0 ? 3 : 0;
@@ -324,13 +346,13 @@
     txt(t.name + (sh.tab === 'fruit' ? ' FRUIT!' : ' MATE!'), 24, 60 + dy, 44, t.c, 'left', { ow: 8 }); fit(r2.it.name, 24, 138 + dy, 88, sh.tab === 'fruit' ? 440 : 330, '#FFFFFF', 'left', { ow: 10 });
     txt(pctS(r2.it.pct) + ' A ROLL,  1 IN ' + oneIn(r2.it.pct), 27, 174 + dy, 30, CREAM, 'left'); }
   function columnResult(sh, st) { var e = st.rev - sh.colAt; if (!fast && e < 0) return; var u = fast ? 1 : back(e / 300), dx = s3((1 - u) * 60), x = CX + dx, r2 = cur(sh), it = r2.it, t = T[it.t], b, y;
-    if (sh.tab === 'fruit') { var old = byId('fruit', M.fruit.id);
+    if (sh.tab === 'fruit') { var old = sh.old ? byId('fruit', sh.old.id) : null;
       plate(x, 15, CWD, 180, '#0E1430', t.c); txt(r2.dup ? 'THE SAME FRUIT: IT RIPENS' : 'A NEW FRUIT', x + 18, 51, 26, t.c, 'left'); txt('LUCK x' + comma(luckOfPct(it.pct)), x + 18, 96, 40, '#FFFFFF', 'left');
-      wrap(it.line, 22, CWD - 36).slice(0, 2).forEach(function (s, n) { txt(s, x + 18, 132 + n * 24, 22, CREAM, 'left'); }); if (r2.dup) starsRow(x + 222, 60, Math.min(5, M.fruit.stars + 1));
+      wrap(it.line, 22, CWD - 36).slice(0, 2).forEach(function (s, n) { txt(s, x + 18, 132 + n * 24, 22, CREAM, 'left'); }); if (r2.dup && sh.old) starsRow(x + 222, 60, Math.min(5, sh.old.stars + 1));
       y = 207; if (r2.dup) { b = pill('act_ok', x, y, CWD, 66, 'gold', function () { fruitAct('ok'); }); txt('NICE', b.x + b.w / 2, b.y + 42, 36, b.ink, 'center', { ow: 0 }); }
-      else { b = pill('act_eat', x, y, CWD, 66, 'gold', function () { fruitAct('eat'); }); txt('EAT IT', b.x + 18, b.y + 42, 36, b.ink, 'left', { ow: 0 }); fit('REPLACES ' + old.name, b.x + b.w - 15, b.y + 39, 22, 222, '#5A3608', 'right', { ow: 0 });
-        y += 72; if (!M.store[0]) { b = pill('act_store', x, y, CWD, 66, 'navy', function () { fruitAct('store'); }); txt('EAT IT', b.x + 18, b.y + 42, 36, '#FFFFFF', 'left'); fit('AND STORE ' + old.name, b.x + b.w - 15, b.y + 39, 22, 240, '#D8E0FF', 'right', { ow: 0 }); y += 72; }
-        b = pill('act_keep', x, y, CWD, 66, 'navy', function () { fruitAct('keep'); }); fit('KEEP ' + old.name, b.x + 18, b.y + 42, 36, 250, '#FFFFFF', 'left'); txt('THROW IT BACK', b.x + b.w - 15, b.y + 39, 22, '#D8E0FF', 'right', { ow: 0 }); }
+      else { b = pill('act_eat', x, y, CWD, 66, 'gold', function () { fruitAct('eat'); }); txt('EAT IT', b.x + 18, b.y + 42, 36, b.ink, 'left', { ow: 0 }); fit(old ? 'REPLACES ' + old.name : 'YOUR FIRST FRUIT', b.x + b.w - 15, b.y + 39, 22, 222, '#5A3608', 'right', { ow: 0 });
+        y += 72; if (old && !M.store[0]) { b = pill('act_store', x, y, CWD, 66, 'navy', function () { fruitAct('store'); }); txt('EAT IT', b.x + 18, b.y + 42, 36, '#FFFFFF', 'left'); fit('AND STORE ' + old.name, b.x + b.w - 15, b.y + 39, 22, 240, '#D8E0FF', 'right', { ow: 0 }); y += 72; }
+        if (old) { b = pill('act_keep', x, y, CWD, 66, 'navy', function () { fruitAct('keep'); }); fit('KEEP ' + old.name, b.x + 18, b.y + 42, 36, 250, '#FFFFFF', 'left'); txt('THROW IT BACK', b.x + b.w - 15, b.y + 39, 22, '#D8E0FF', 'right', { ow: 0 }); } }
       if (sh.n > 1) txt('BEST OF 10. TAP ANOTHER TO PICK IT', x + CWD / 2, 435, 22, CREAM, 'center'); }
     else { var m = it.m; plate(x, 15, CWD, 123, '#0E1430', t.c); txt(r2.isNew ? 'A NEW MATE!' : 'YOU HAVE ' + (it.id === 'biscuit' ? 'IT' : it.id === 'vesper' || it.id === 'nettle' ? 'HER' : 'HIM') + ': +1 STAR', x + 18, 51, 26, r2.isNew ? '#7CFFB2' : t.c, 'left'); txt(m.arch, x + 18, 78, 22, CREAM, 'left'); starsRow(x + 15, 87, r2.stars);
       tile(x, 147, 138, 75, 'DAMAGE', m.dmg, GOLD); tile(x + 144, 147, 138, 75, 'RECHARGE', m.rech); tile(x + 288, 147, 141, 75, 'REACH', m.reach);
@@ -350,8 +372,8 @@
       fit(it.name, x + 177, y + 78, 60, cw - 250, '#FFFFFF', 'left', { ow: 8 }); txt(t.name + ' FRUIT', x + 180, y + 114, 28, t.c, 'left'); txt(pctS(it.pct) + ' A ROLL,  1 IN ' + oneIn(it.pct), x + 180, y + 150, 26, CREAM, 'left');
       plate(x + 21, y + 177, cw - 42, 60, '#0E1430', '#2E3C74'); fit(it.line, x + 39, y + 216, 26, cw - 78, '#FFFFFF', 'left');
       txt('GOES IN YOUR FRUIT SLOT. ONE FRUIT AT A TIME.', x + 24, y + 273, 22, MUTE, 'left'); txt('THE SAME FRUIT AGAIN MAKES IT RIPER (+1 STAR).', x + 24, y + 300, 22, MUTE, 'left'); }
-    else { var m = it.m, own = M.mates[it.id] || 0, tx = x + 324, w2 = cw - 324 - 24; try { window.C276.drawCard(g, it.id, x + 18, y + 21, { stars: own }); } catch (e) { }
-      txt(pctS(it.pct) + ' A ROLL,  1 IN ' + oneIn(it.pct), tx, y + 78, 28, t.c, 'left'); txt(own ? 'YOU HAVE ' + own + ' STAR' + (own > 1 ? 'S' : '') : 'NOT FOUND YET', tx, y + 108, 22, own ? '#7CFFB2' : MUTE, 'left');
+    else { var m = it.m, own = M.mates[it.id] || 0, got = hasMate(it.id), tx = x + 324, w2 = cw - 324 - 24; try { window.C276.drawCard(g, it.id, x + 18, y + 21, { stars: own }); } catch (e) { }
+      txt(pctS(it.pct) + ' A ROLL,  1 IN ' + oneIn(it.pct), tx, y + 78, 28, t.c, 'left'); txt(got ? 'IN YOUR CREW, ' + own + ' STAR' + (own === 1 ? '' : 'S') : 'NOT FOUND YET', tx, y + 108, 22, got ? '#7CFFB2' : MUTE, 'left');
       plate(tx, y + 123, w2, 78, '#0E1430', '#2E3C74'); txt('CREW MOVE', tx + 15, y + 150, 20, MUTE, 'left', { ow: 0 }); fit(m.move, tx + 15, y + 186, 34, w2 - 30, '#FFFFFF', 'left');
       var tw3 = s3((w2 - 12) / 3); tile(tx, y + 210, tw3, 75, 'DAMAGE', m.dmg, GOLD); tile(tx + tw3 + 6, y + 210, tw3, 75, 'RECHARGE', m.rech); tile(tx + 2 * tw3 + 12, y + 210, tw3, 75, 'REACH', m.reach);
       txt('GOOD WITH', tx, y + 318, 22, MUTE, 'left'); txt(m.syn, tx + 105, y + 318, 26, '#FFFFFF', 'left'); txt('"' + m.shout + '"', tx, y + 357, 30, CREAM, 'left');
@@ -396,13 +418,13 @@
     cv = mk(W, H); cv.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:584px;image-rendering:pixelated;touch-action:none'; host.appendChild(cv); g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
     A = mk(AW, AH); aq = A.getContext('2d');
     /* MOCK: the demo player gets gems to roll with (state.js has 40) */ if (window.PLAYER && opts.gems !== undefined) { PLAYER.gems = opts.gems; if (PLAYER.changed) PLAYER.changed('gems'); }
-    window.C276.setup(); CR = window.C276.M.map(function (m) { return { id: m.id, name: m.name, t: CT[m.rar], pct: CPCT[m.id], m: m }; }); POOL = { fruit: FR, crew: CR };
+    window.C276.setup(); CR = window.C276.M.filter(function (m) { return CPCT[m.id] !== undefined; }).map(function (m) { return { id: m.id, name: m.name, t: CT[m.rar], pct: CPCT[m.id], m: m }; }); POOL = { fruit: FR, crew: CR };
     V.me = PEOPLE.avatar(); if (opts.tab) S.tab = opts.tab === 'crew' ? 'crew' : 'fruit';
-    bakeFruits(); bakeIcons(); bakeScene(); bakeFaces(); bind(); requestAnimationFrame(frame); }
+    bindGame(); bakeFruits(); bakeIcons(); bakeScene(); bakeFaces(); bind(); requestAnimationFrame(frame); }
 
   window.PAGE_ROLLS = { open: open, FR: FR, T: T, test: {
     state: function () { var sh = V.show, st = sh ? stateAt(sh, sh.ts) : null; return { tab: S.tab, show: sh ? { tab: sh.tab, n: sh.n, R: sh.R, ts: Math.round(sh.ts), tR: sh.tR, seg: st.n, lvl: st.lvl, att: st.att, f: +st.f.toFixed(2), sel: sh.sel, ids: sh.res.map(function (r2) { return r2.it.id; }), ups: sh.ups } : null,
-      luck: V.luck, fruit: M.fruit.id, stars: M.fruit.stars, store: M.store[0] ? M.store[0].id : null, free: { fruit: M.free.fruit, crew: M.free.crew }, pity: { fruit: M.pity.fruit, crew: M.pity.crew }, mates: JSON.parse(JSON.stringify(M.mates)), gems: window.PLAYER ? PLAYER.gems : null, pop: V.pop ? V.pop.id : null, said: V.said || null,
+      luck: V.luck, fruit: M.fruit ? M.fruit.id : null, stars: M.fruit ? M.fruit.stars : 0, game: !!GP, spent: V.spent || null, tickets: { fruit: ticketsOf('fruit'), crew: ticketsOf('crew') }, store: M.store[0] ? M.store[0].id : null, free: { fruit: M.free.fruit, crew: M.free.crew }, pity: { fruit: M.pity.fruit, crew: M.pity.crew }, mates: JSON.parse(JSON.stringify(M.mates)), gems: window.PLAYER ? PLAYER.gems : null, pop: V.pop ? V.pop.id : null, said: V.said || null,
       odds: { fruit: FR.reduce(function (s, p) { return s + p.pct * 10; }, 0) / 10, crew: CR.reduce(function (s, p) { return s + p.pct * 10; }, 0) / 10 }, errors: ERR.concat(window.PEOPLE ? PEOPLE.errors : []) }; },
     rects: function () { var o = {}; V.hits.forEach(function (h) { o[h.id] = [h.x + h.w / 2, h.y + h.h / 2 + 60, h.w, h.h]; }); return o; },
     roll: function (tab, n, force) { S.tab = tab; return startRoll(tab, n, force); }, seek: function (ms) { if (V.show) { V.show.ts = ms; V.pause = true; } }, play: function () { V.pause = false; }, end: function () { V.pause = false; if (V.show) endShow(); },
