@@ -16,7 +16,7 @@ From Python:  import voice; path, seconds = voice.get(text, voice='dave', model=
 * eleven_v3 understands tags: [amazed] [gasps] [excited] [shocked] [nervous] [laughs] [sighs] [sarcastic] [deadpan] [curious] [awe] ...
   eleven_multilingual_v2 would READ tags aloud, so they are stripped for v2.
 """
-import fcntl, hashlib, json, os, re, subprocess, sys, time
+import hashlib, json, os, re, subprocess, sys, time
 
 H = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(H, 'voicecache')
@@ -94,8 +94,14 @@ def get(text, voice='dave', model='eleven_v3', settings=None, tempo=1.0):
     os.makedirs(CACHE, exist_ok=True)
     k = _key(txt, vid, model, st)
     base = os.path.join(CACHE, k)
-    with open(base + '.lock', 'w') as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)
+    with open(base + '.lock', 'a+b') as lk:
+        if os.name == 'nt':
+            import msvcrt
+            lk.seek(0)
+            msvcrt.locking(lk.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lk, fcntl.LOCK_EX)
         if not os.path.exists(base + '.wav'):
             if not os.path.exists(base + '.mp3'):
                 _tts(txt, vid, model, st, base + '.mp3')

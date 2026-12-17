@@ -41,3 +41,8 @@
 - Reproduced the first [angelfish](changes/fish-before.png) in Playwright with its weight draw held fixed. The original earned exactly 298108.33468176785. [Same catch](changes/fish-after.png) earns 37. SELL ALL paid exactly 37. The wallet went 6017 to 6054. No adjustment to existing balances.
 - Removed three mock boss clears and converted thousands to coins only in the shared game. Round once per fish. The [Brass Rod](changes/rod-after.png) costs 31 instead of [250000](changes/rod-before.png). A Hook upgrade costs 7. The bag, lock, rod ownership, selected rod and upgrades share the save. Returned with 6016, two 41-coin fish with distinct IDs and the purchased gear. Standalone Brass remained 250000. Matched source and served JS. No artwork, cast controls or audio changed.
 - The 31 and 7 are first-pass tuning. Test an hour of varied catches and compare Forge iron and TRAIN before raising damage. The price fix is measured, hourly balance is open. The last two existing game checks passed, including 28 hit, kill and Warden cases. The full tool suite found a Windows import failure in the offline video pipeline.
+
+## 17 December 2026 | 11:18 UTC | Offline tools
+
+- The full suite failed render, then both consumers of the missing MP4. Added a Windows byte lock for cache writes and retained flock on Unix. A second Python process was denied while locked and acquired it after release. Replaced the isolated 2018 FFmpeg binary with the locally available 7.1 build for the audio mixer. No voice requests.
+- Full selftest 35 passed / 0 failed / 0 skipped. GPU cost warns on the four-second warm-up. The one-second proof clip is short and dark. Two older video check commands return success while reporting absent inputs. These are tool checks only.
