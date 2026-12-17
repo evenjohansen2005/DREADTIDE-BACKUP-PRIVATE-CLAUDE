@@ -1,5 +1,10 @@
 # SKILLS v2, FIX ROUND (planner review + owner 286 "feels like choppy", 2026-12-17). Newest; wins over everything below.
 
+## Brief 307-B (2026-12-17, one fruit, one crew): read this first
+In the game (state.js gives PLAYER.crew) the FRUIT tab is PLAYER.fruit's move only (no fruit: one locked tile ROLL A FRUIT, its card in the loadout is a lock "NO FRUIT", PLAYER.loadout.fruit = null) and the CREW tab the CREW CARD move (c-<mate>) of every mate in PLAYER.crew.owned with that mate's stars. The loadout's FRUIT = PLAYER.fruit and CREW = the mate IN FRONT on the CREW page, rewritten on every open; a crew move not in front shows GO TO CREW (to the CREW page) instead of EQUIP, and the loadout box says "CREW CARD = THE MATE IN FRONT ON THE CREW PAGE." while the CREW tab is open. The stand-in crew moves (SMOKE, GROG, CANNONBALL, FORGE, POWDER) are not shown in the game. "IN HAND" is now "IN USE" (tile tag and button) everywhere on this page. Outside the game: as before. check.js: fails [], errors []. Backup skills.js.bak-307.
+Weak: the shelf tile words for WREN and SORREL are VOLLEY and BOTTLE while their cards say BROADSIDE and LAST BOTTLE (the SHORT table, older); a shop fruit (STORE) or the pass's LIGHTHOUSE is not shown in the game's FRUIT tab; equipping in the game walk hits a missing sound file (sfx/final/slam.webm, 404: sound is stopped, not this page's file).
+
+
 ## Brief 289 (2026-12-17, P3 page side, the one game): read this first
 Every equip (and the first open) writes PLAYER.loadout = { weapon, fruit, crew, ultimate } for the fight. Skills given by the pass or a store fruit (PLAYER.skills.own) are kept; a store fruit sets the FRUIT slot. A NEW GAME owns only the four starting cards. check.js: fails [], errors [].
 Backups: *.bak-289. The game walk for all eight pages: node docs/redesign/v3/fxkit/game/p3-pages-walk.js.

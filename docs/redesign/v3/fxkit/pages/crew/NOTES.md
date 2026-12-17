@@ -1,5 +1,11 @@
 # CREW: the crew page (pages/crew, brief 280 JOB 4, 2026-12-17, Fable helper)
 
+## Brief 307-B (2026-12-17, one crew): read this first
+In the game (?game=1; state.js gives PLAYER.crew) the roster, stars and deck are PLAYER.crew's (fxkit/game/DATA-CONTRACT.md section 4), not the mock: a new game = WREN in front, SORREL behind, both 0 stars, bond 0; mates you do not own stay "?" ROLL tiles. Every tap that changes the deck writes PLAYER.crew.deck + PLAYER.changed('crew'). The selected mate on arrival = deck[0]. Outside the game: the mock as before. "Owned" is now has(id) (a 0-star mate is owned).
+Walk robot: node docs/redesign/v3/fxkit/pages/crew/onecrew-robot.js -> onecrew-robot.json (17 ok, 0 fails, 0 errors), shots/onecrew-1..12 and shots/onecrew-contact.png. check.js: fails [], 0 errors. Backups crew.js.bak-307, index.html.bak-307.
+Weak: a new game's deck shows two empty star rows (0 stars); PUT ON DECK with a full deck replaces BEHIND, so getting a rolled mate IN FRONT takes two taps (PUT ON DECK, GO IN FRONT).
+
+
 ## Brief 289 (2026-12-17, P3 page side, the one game): read this first
 persist:true; the MOCK tag shows only with ?dev=1; ROLL FOR IT goes to the ROLLS page's CREW tab. check.js: fails [], 0 errors.
 Backups: *.bak-289. The game walk for all eight pages: node docs/redesign/v3/fxkit/game/p3-pages-walk.js.

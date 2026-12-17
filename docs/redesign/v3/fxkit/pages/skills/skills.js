@@ -86,7 +86,16 @@
   function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function snd(f, v) { if (MUTE || (P.settings && P.settings.sound === false)) return; try { var a = new Audio(SFX + f + '.webm'); a.volume = v || .35; var p = a.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { } }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function stars(s) { var v = P.skills.own[s.id]; return v === undefined ? -1 : v; }
+  function stars(s) { if (GM && (s.slot === 'FRUIT' || s.slot === 'CREW')) return gameStars(s); var v = P.skills.own[s.id]; return v === undefined ? -1 : v; }
+  /* 307-B ONE FRUIT, ONE CREW (fxkit/game/DATA-CONTRACT.md). In the game (state.js gives PLAYER.crew) the FRUIT tab is PLAYER.fruit's move only (none: one locked tile,
+     ROLL A FRUIT) and the CREW tab the CREW CARD move of every mate in PLAYER.crew.owned, with their stars. The loadout's FRUIT is PLAYER.fruit and its CREW is the mate
+     IN FRONT (PLAYER.crew.deck[0]): shown here, picked on the CREW page. Outside the game the demo shelf is as before. */
+  var GM = false, NOFRUIT = { id: 'nofruit', name: 'NO FRUIT YET', word: 'NO FRUIT', slot: 'FRUIT', r: 0, k: 'none', dmgTxt: '-', hits: 0, sec: 0, reach: '-', line: 'Roll a fruit on the ROLLS page. It goes in this slot.', how: ['ROLL', 'A FRUIT ROLL'] };
+  function gameStars(s) { if (s.slot === 'FRUIT') return P.fruit && s.fruit && s.id === P.fruit.id ? Math.max(0, Math.min(5, P.fruit.stars | 0)) : -1;
+    var m = s.k === 'bust' && s.mate && s.id === 'c-' + s.mate && P.crew.owned[s.mate]; return m ? Math.max(0, Math.min(5, m.stars | 0)) : -1; }
+  function front() { var d = P.crew.deck || []; return d[0] || d[1] || null; }
+  function gameLoadout() { if (!GM) return; var L = P.skills.loadout, f = front(); L.FRUIT = P.fruit && BY[P.fruit.id] && BY[P.fruit.id].slot === 'FRUIT' ? P.fruit.id : 'nofruit';
+    if (f && BY['c-' + f]) L.CREW = 'c-' + f; }
   function owned(s) { return stars(s) >= 0; }
   function awake(s) { return stars(s) >= 5; }
   function dmgOf(s) { if (s.dmgTxt) return s.dmgTxt; return fmt(dmgN(s)); }   /* +10% a star; 5 stars = AWAKENED = +50% */
@@ -110,6 +119,7 @@
   function img(src, cb) { if (IMG[src]) { if (IMG[src].complete) cb(IMG[src]); else IMG[src].addEventListener('load', function () { cb(IMG[src]); }); return; } var im = IMG[src] = new Image(); im.onload = function () { cb(im); }; im.src = src; }
   function picCv(s, w, h) { var c = cv(w, h), x = c.getContext('2d'); x.imageSmoothingEnabled = false;   /* the icon at 3 on its rarity's four flat bands */
     if (true) { var n = 4; for (var i = 0; i < n; i++) { x.fillStyle = mixc(RD[s.r], RC[s.r], i / (n + 1)); x.fillRect(0, Math.round(i * h / n / 3) * 3, w, h); } }
+    if (s.id === 'nofruit') { var lk = SHELL.test.icon('lock'); x.drawImage(lk, Math.round((w - lk.width * 3) / 6) * 3, Math.round((h - lk.height * 3) / 6) * 3, lk.width * 3, lk.height * 3); return c; }
     var dx = Math.round((w - 96) / 6) * 3, dy = Math.round((h - 72) / 6) * 3, ic = window.SKICON && SKICON.get(s.icon || s.id);
     if (ic) ic.draw(x, dx, dy, 3);
     else img(s.pic, function (im) { x.drawImage(im, 0, 5, 32, 24, dx, dy, 96, 72); });   /* the dreadfruits: their own 32 x 32 art, rows 5-28 */
@@ -183,7 +193,7 @@
     var dragY = null; el.gwrap.addEventListener('pointerdown', function (e) { dragY = e.clientY; }); addEventListener('pointerup', function () { dragY = null; });
     addEventListener('pointermove', function (e) { if (dragY === null) return; var k = (SHELL.scale || 1), d = (e.clientY - dragY) / k; if (Math.abs(d) > 60) { scroll(d < 0 ? 1 : -1); dragY = e.clientY; } });
     /* MORE TO FIND: the locked ones, grouped by where they come from (covers the grid) */
-    el.hint = mk('div', 'sk-hint', el.gwrap); mk('div', 'h ink2', el.hint, 'YOU HOLD ONE FRUIT, PLUS ONE IN STORAGE.'); mk('div', 't', el.hint, 'A NEW FRUIT REPLACES YOURS. EAT IT HERE TO SWAP WITH THE ONE IN STORAGE.');
+    el.hint = mk('div', 'sk-hint', el.gwrap); mk('div', 'h ink2', el.hint, 'YOU HOLD ONE FRUIT, PLUS ONE IN STORAGE.'); el.hintT = mk('div', 't', el.hint, 'A NEW FRUIT REPLACES YOURS. EAT IT HERE TO SWAP WITH THE ONE IN STORAGE.');
     var gr = mk('div', 'sk-pl sk-goroll sk-btn ink2', el.hint, 'GO TO ROLLS'); gr.setAttribute('data-k', 'go-rolls'); press(gr, function () { snd('ui_tap', .3); if (window.SHELL && SHELL.go) SHELL.go('rerolls'); });
     el.find = mk('div', 'sk-find', col); el.findH = mk('div', 'h ink2', el.find, ''); var fx = mk('div', 'x sk-btn ink2', el.find, 'X'); fx.setAttribute('data-k', 'find-close'); press(fx, function () { el.find.classList.remove('on'); });
     el.findL = mk('div', 'l', el.find);
@@ -205,9 +215,9 @@
     el.srow = mk('div', 'sr', nr); el.stxt = mk('span', 'st ink2', nr, '');
     el.fav = mk('div', 'sk-pl sk-heart sk-btn', el.row); el.fav.setAttribute('data-k', 'fav'); press(el.fav, function () { var s = BY[cur.sel]; if (!s) return; P.skills.fav[s.id] = !P.skills.fav[s.id]; if (P.changed) P.changed('skills'); snd('ui_tap', .3); renderGrid(); renderInfo(); });
     el.act = mk('div', 'sk-pl sk-act sk-sh sk-btn ink2', el.row, 'EQUIP'); el.act.setAttribute('data-k', 'equip');
-    press(el.act, function () { if (el.act.classList.contains('eq')) equip(); });
+    press(el.act, function () { if (el.act.classList.contains('eq')) equip(); else if (el.act.classList.contains('go')) { snd('ui_tap', .3); if (window.SHELL && SHELL.go) SHELL.go('crew'); } });
     /* the loadout */
-    var lo = el.lo = mk('div', 'sk-pl sk-lo', el.row); mk('div', 't ink2', lo, 'YOUR LOADOUT'); mk('div', 's', lo, 'YOUR FOUR FIGHT CARDS. TAP ONE TO CHANGE IT.');
+    var lo = el.lo = mk('div', 'sk-pl sk-lo', el.row); mk('div', 't ink2', lo, 'YOUR LOADOUT'); el.loS = mk('div', 's', lo, 'YOUR FOUR FIGHT CARDS. TAP ONE TO CHANGE IT.');
     el.cards = {};
     SLOTS.forEach(function (s, i) { var c = mk('div', 'sk-pl sk-card sk-sh', el.row); c.style.left = (306 + i * 242) + 'px'; c.setAttribute('data-k', 'card-' + s.toLowerCase());
       var o = { el: c, pic: mk('div', 'pic', c), slot: mk('div', 'slot', c, s), nm: mk('div', 'nm ink2', c, ''), bar: mk('div', 'bar', c) }; o.u = mk('u', '', o.bar); el.cards[s] = o;
@@ -225,6 +235,7 @@
       if (F.sort === 1) return dmgN(b) - dmgN(a); if (F.sort === 2) return a.sec - b.sec; if (F.sort === 3) return a.name < b.name ? -1 : 1;
       return rank(a) - rank(b) || b.r - a.r || stars(b) - stars(a) || (a.name < b.name ? -1 : 1); });
     var locked = L.filter(function (s) { return !owned(s) && (F.rar < 0 || s.r === F.rar) && !F.fav; });
+    if (GM && (slot === 'FRUIT' || slot === 'CREW')) { L = L.filter(owned); locked = []; if (slot === 'FRUIT' && !L.length) L = [NOFRUIT]; }   /* 307-B: only what you have */
     return { own: own, locked: locked, all: L };
   }
   function scroll(d) { var n = el.rows || 0, max = Math.max(0, n - 3); scrollRow = Math.max(0, Math.min(max, scrollRow + d)); place(); }
@@ -236,7 +247,7 @@
     var nmc = ptext(SHORT[s.id] || s.word, '#F4F8FF', 3, 32); nmc.className = 'pnm'; nmc.style.left = Math.max(0, Math.round((96 - nmc.width) / 6) * 3) + 'px'; t.appendChild(nmc);
     starRow(t, st);
     if (st >= 5) { t.classList.add('awake'); t.style.boxShadow = 'inset 0 0 0 3px ' + RC[6]; }
-    if (lo) { var e1 = ptext('IN HAND', '#9CF06A', 3); e1.className = 'peq'; t.appendChild(e1); } else if (P.skills.isNew[s.id]) { var e2 = ptext('NEW!', '#FFFFFF', 3); e2.className = 'pnw'; t.appendChild(e2); }
+    if (lo) { var e1 = ptext('IN USE', '#9CF06A', 3); e1.className = 'peq'; t.appendChild(e1); } else if (P.skills.isNew[s.id]) { var e2 = ptext('NEW!', '#FFFFFF', 3); e2.className = 'pnw'; t.appendChild(e2); }
     if (P.skills.fav[s.id]) pix(HEART, HEARTP, 3, t, 'ht');
     if (s.id === cur.sel) t.classList.add('sel');
     press(t, function () { select(s.id, true); }); el.tiles[s.id] = t; return t;
@@ -246,11 +257,15 @@
     L.own.forEach(function (s) { tileEl(s, i++); });
     if (!F.owned && L.locked.length) { var t = mk('div', 'sk-tile sk-more-t', el.grid); t.style.left = (i % COLS) * 105 + 'px'; t.style.top = Math.floor(i / COLS) * 120 + 'px'; t.setAttribute('data-k', 'tile-more');
       var q = mk('div', 'q', t); lockCv(q, 3); var qn = ptext(L.locked.length + ' MORE', '#FFE27A', 3); qn.className = 'pn'; qn.style.left = Math.round((96 - qn.width) / 6) * 3 + 'px'; q.appendChild(qn); var mt = ptext('TO FIND', '#FFE27A', 3); mt.className = 'pnm'; mt.style.left = Math.round((96 - mt.width) / 6) * 3 + 'px'; t.appendChild(mt); press(t, openFind); i++; }
+    if (GM && cur.slot === 'FRUIT' && !P.fruit && !F.fav) { var t2 = mk('div', 'sk-tile sk-more-t', el.grid); t2.style.left = (i % COLS) * 105 + 'px'; t2.style.top = Math.floor(i / COLS) * 120 + 'px'; t2.setAttribute('data-k', 'tile-nofruit');
+      if (cur.sel === 'nofruit') t2.classList.add('sel'); var q2 = mk('div', 'q', t2); lockCv(q2, 3); var r1 = ptext('ROLL A', '#FFE27A', 3); r1.className = 'pn'; r1.style.left = Math.round((96 - r1.width) / 6) * 3 + 'px'; q2.appendChild(r1);
+      var r2 = ptext('FRUIT', '#FFE27A', 3); r2.className = 'pnm'; r2.style.left = Math.round((96 - r2.width) / 6) * 3 + 'px'; t2.appendChild(r2); press(t2, function () { select('nofruit', true); }); el.tiles.nofruit = t2; i++; }
     if (!i) mk('div', 'sk-empty ink2', el.grid, F.fav ? 'NO FAVOURITES HERE YET. TAP THE HEART ON A SKILL.' : 'NOTHING MATCHES. TAP A FILTER TO CLEAR IT.');
     el.rows = Math.ceil(i / COLS); var max = Math.max(0, el.rows - 3); if (scrollRow > max) scrollRow = max; place();
     SLOTS.forEach(function (s) { var t = el.tabs[s], o = list(s); t.classList.toggle('on', s === cur.slot); t.firstChild.textContent = s; });
     var L0 = list(cur.slot); el.fOwn.textContent = 'OWNED ' + L0.all.filter(owned).length + '/' + L0.all.length;
     el.hint.style.display = cur.slot === 'FRUIT' && !F.fav && F.rar < 0 ? '' : 'none';
+    if (GM) { el.hintT.textContent = 'A NEW FRUIT REPLACES YOURS. THE ONE IN STORAGE SWAPS ON THE ROLLS PAGE.'; el.loS.textContent = cur.slot === 'CREW' ? 'CREW CARD = THE MATE IN FRONT ON THE CREW PAGE.' : 'YOUR FOUR FIGHT CARDS. TAP ONE TO CHANGE IT.'; }
     el.fOwn.classList.toggle('on', F.owned); el.fFav.classList.toggle('on', F.fav); el.fRar.textContent = F.rar < 0 ? 'ALL RARITIES' : RN[F.rar]; el.fRar.style.color = F.rar < 0 ? '' : RC[F.rar]; el.fSort.textContent = SORTS[F.sort];
   }
   function openFind() {
@@ -272,18 +287,19 @@
     var s = BY[cur.sel], eqd = BY[P.skills.loadout[s.slot]], own = owned(s), st = stars(s), r = awake(s) && s.awake ? 6 : s.r;
     el.nm.textContent = nameOf(s); el.nm.style.fontSize = nameOf(s).length > 18 ? '32px' : '';
     el.cap.textContent = awake(s) && s.awake ? s.awake.line : s.line;
-    el.rw.textContent = RN[r] + ' ' + s.slot + (s.mate ? ': ' + s.mate.toUpperCase() : ''); el.rw.style.background = RBG[r]; el.rw.style.color = RTXT[r]; el.rw.style.borderColor = r === 6 ? '#19D3C5' : '#05070F';
+    el.rw.textContent = s.id === 'nofruit' ? 'FRUIT SLOT' : RN[r] + ' ' + s.slot + (s.mate ? ': ' + s.mate.toUpperCase() : ''); el.rw.style.background = RBG[r]; el.rw.style.color = RTXT[r]; el.rw.style.borderColor = r === 6 ? '#19D3C5' : '#05070F';
     el.srow.innerHTML = ''; if (own) { starRow(el.srow, st); el.stxt.textContent = st >= 5 ? 'AWAKENED: +50% DAMAGE' : st === 4 ? 'ONE MORE COPY AWAKENS IT' : (5 - st) + ' MORE COPIES AWAKEN IT (+10% EACH)'; el.stxt.className = 'st ink2' + (st === 4 ? ' near' : ''); } else el.stxt.textContent = '';
     var real = s.k === 'clip' || (s.mate && s.k === 'bust');
     el.stH.textContent = real ? 'IN THE FIGHT' : 'PLANNED'; el.stH.classList.toggle('plan', !real);
     function stat(k, txt, diff, good) { var o = el.stat[k]; o.v.textContent = txt; o.v.className = 'ink2' + (k === 'reach' ? (txt.length > 9 ? ' sm' : ' sm2') : txt.length > 6 ? ' md' : ''); o.d.textContent = diff || ''; o.d.className = 'ink2 ' + (/^BASE/.test(diff || '') ? 'base' : good ? 'up' : 'dn'); }
     var same = eqd.id === s.id, dv = dmgN(s) - dmgN(eqd);
     stat('dmg', dmgOf(s), s.dmg && stars(s) > 0 ? 'BASE ' + fmt(s.dmg) : same || s.dmgTxt || eqd.dmgTxt ? '' : (dv > 0 ? '+' : '') + fmt(dv), dv >= 0 && !same);   /* BASE = the number in the clip; stars add 10% each */
-    stat('hits', s.hits ? String(s.hits) : '-'); stat('sec', s.sec + 's', same || s.sec === eqd.sec ? '' : (s.sec > eqd.sec ? '+' : '') + (s.sec - eqd.sec) + 's', s.sec < eqd.sec); stat('reach', s.reach);
+    stat('hits', s.hits ? String(s.hits) : '-'); stat('sec', s.sec ? s.sec + 's' : '-', same || s.sec === eqd.sec ? '' : (s.sec > eqd.sec ? '+' : '') + (s.sec - eqd.sec) + 's', s.sec < eqd.sec); stat('reach', s.reach);
     var a = el.act; a.className = 'sk-pl sk-act sk-sh sk-btn ink2'; a.innerHTML = ''; el.fav.style.display = own ? '' : 'none';
     el.fav.innerHTML = ''; pix(HEART, P.skills.fav[s.id] ? HEARTP : HEART0P, 3, el.fav); el.fav.classList.toggle('on', !!P.skills.fav[s.id]);
     if (!own) { a.classList.add('lk'); lockCv(a, 3); var h = how(s); mk('div', '', a, G[h[0]] || h[0]); mk('div', '', a, h[1]).style.color = '#FFD0DC'; }
-    else if (same) { a.classList.add('in'); a.textContent = 'IN HAND'; }
+    else if (same) { a.classList.add('in'); a.textContent = 'IN USE'; }
+    else if (GM && s.slot === 'CREW') { a.classList.add('go'); a.textContent = 'GO TO CREW'; }   /* 307-B: a crew move is picked by putting its mate IN FRONT */
     else { a.classList.add('eq', 'rdy'); a.textContent = s.slot === 'FRUIT' ? 'EAT IT' : 'EQUIP'; }
     el.awk.style.display = s.awake && !awake(s) ? '' : 'none';
   }
@@ -294,12 +310,13 @@
     for (i = 0; i < 6; i++) { x.fillStyle = mixc('#0A1226', RD[s.r], i / 5 * .8); x.fillRect(0, i * 60, 640, 60); }
     for (i = 0; i < 40; i++) { x.fillStyle = i % 4 ? 'rgba(255,255,255,.25)' : RC[s.r]; x.fillRect((i * 97 + 31) % 640 - (i * 97 + 31) % 3, (i * 53 + 7) % 330 - (i * 53 + 7) % 3, 3, 3); }
     if (s.k === 'bust') img('pics/bust-' + s.mate + '.png', function (im) { x.drawImage(im, 0, 0, 80, 84, 36, 54, 240, 252); });
+    else if (s.id === 'nofruit') { var lk = SHELL.test.icon('lock'); x.drawImage(lk, 120 - Math.round(lk.width * 9 / 6) * 3, 180 - Math.round(lk.height * 9 / 6) * 3, lk.width * 9, lk.height * 9); }
     else img(s.pic, function (im) { x.drawImage(im, 0, 0, 32, 32, 48, 36, 288, 288); });
     x.fillStyle = '#05070F'; x.fillRect(306, 96, 312, 3);
     var w = s.k === 'bust' && window.C276 ? C276.BY[s.mate] : null;
     txtc(x, s.name, 318, 84, 40, '#FFFFFF'); txtc(x, w ? '"' + w.shout + '"' : '', 318, 136, 26, RC[s.r]);
     wrapc(x, s.line, 318, w ? 180 : 140, 24, 300, '#E8EEFF');
-    txtc(x, 'NO CLIP YET: THIS IS ITS PICTURE', 318, 336, 20, '#9FB0DA');
+    if (s.id !== 'nofruit') txtc(x, 'NO CLIP YET: THIS IS ITS PICTURE', 318, 336, 20, '#9FB0DA');
   }
   function txtc(x, t, X, Y, px, col) { x.font = px + 'px "Jersey 25", monospace'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; x.strokeStyle = '#05070F'; x.lineWidth = px >= 30 ? 6 : 4; x.strokeText(t, X, Y); x.fillStyle = col; x.fillText(t, X, Y); }
   function wrapc(x, t, X, Y, px, w, col) { x.font = px + 'px "Jersey 25", monospace'; var ws = t.split(' '), line = '', y = Y; ws.forEach(function (wd) { var n = line ? line + ' ' + wd : wd; if (x.measureText(n).width > w && line) { txtc(x, line, X, y, px, col); line = wd; y += px + 4; } else line = n; }); if (line) txtc(x, line, X, y, px, col); }
@@ -388,10 +405,11 @@
   /* ---------------------------------------------------------------- open */
   function open(stage, opt) {
     opt = opt || {}; P = window.PLAYER || {}; MUTE = !!opt.mute; ALT = !!opt.alt; COLS = ALT ? 8 : 4;
+    GM = !!(P.crew && P.crew.owned); if (GM && SK.indexOf(NOFRUIT) < 0) SK.push(NOFRUIT);
     var bad = !P.skills || !P.skills.own || !P.skills.loadout || !BY_ok(P.skills.loadout), old = P.skills;
     if (bad || opt.fresh) P.skills = { loadout: JSON.parse(JSON.stringify(LO0)), own: JSON.parse(JSON.stringify(OWN0)), isNew: JSON.parse(JSON.stringify(NEW0)), fav: JSON.parse(JSON.stringify(FAV0)) };
     if ((bad || opt.fresh) && P.isNewGame) { P.skills.own = {}; SLOTS.forEach(function (sl) { P.skills.own[LO0[sl]] = 0; }); P.skills.isNew = {}; P.skills.fav = {}; }   /* 289: a NEW GAME (state.js) owns only the four starting cards, no mock shelf */
-    prep(); fromContract(bad && !opt.fresh ? old : null, !opt.fresh); if (opt.many) many();
+    prep(); fromContract(bad && !opt.fresh ? old : null, !opt.fresh); if (GM) { gameLoadout(); toContract(); if (P.changed) P.changed('skills'); } if (opt.many) many();
     build(stage);
     var s0 = opt.sel && BY[opt.sel] ? BY[opt.sel] : BY[P.skills.loadout.WEAPON]; cur.slot = s0.slot; renderCards(); select(s0.id, false);
     API.ready = true;
@@ -401,7 +419,7 @@
      every equip and once on open. Skills granted by other pages before this page ever opened (the battle pass: LIGHTHOUSE, GHOST FLEET; the store: a shop fruit) sit in
      PLAYER.skills.own and are kept when the demo shelf is first made. A slot that another page set (the store's fruit) is taken if that skill is owned. */
   var CK = { WEAPON: 'weapon', FRUIT: 'fruit', CREW: 'crew', ULTIMATE: 'ultimate' };
-  function toContract() { var L = P.skills.loadout, o = {}; SLOTS.forEach(function (s) { o[CK[s]] = L[s]; }); P.loadout = o; }
+  function toContract() { var L = P.skills.loadout, o = {}; SLOTS.forEach(function (s) { o[CK[s]] = L[s] === 'nofruit' ? null : L[s]; }); P.loadout = o; }
   function fromContract(old, useLo) { var S2 = P.skills;
     if (old && old.own) Object.keys(old.own).forEach(function (id) { if (BY[id] && old.own[id] !== undefined) { S2.own[id] = Math.max(S2.own[id] === undefined ? -1 : S2.own[id], old.own[id]); if (old.isNew && old.isNew[id]) S2.isNew[id] = 1; } });
     if (useLo && P.loadout) SLOTS.forEach(function (s) { var id = P.loadout[CK[s]]; if (id && BY[id] && BY[id].slot === s && S2.own[id] !== undefined) S2.loadout[s] = id; });

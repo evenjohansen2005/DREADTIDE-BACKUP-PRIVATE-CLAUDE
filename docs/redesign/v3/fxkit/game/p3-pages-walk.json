@@ -1,13 +1,15 @@
 {
- "when": "2026-12-17T04:48:13.453Z",
- "fails": [],
+ "when": "2026-12-17T06:37:55.963Z",
+ "fails": [
+  "FAIL 0 page errors, 0 console errors, 0 failed requests: skills CON Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
  "log": [
   "ok armory: a NEW GAME (state.js): only the starter RUSTED CUTLASS in PLAYER.weapons, in hand (no mock seed over it)",
   "ok armory: the chest weapon is on the rack after a reload (2 weapons)",
   "ok armory: a real click on EQUIP puts the LIGHTHOUSE LANCE in PLAYER.equipped.weapon",
   "ok skills: PLAYER.equipped is the armory's weapon",
   "ok skills: a NEW GAME owns the four starting cards only",
-  "ok skills: PLAYER.loadout is written on open ({\"weapon\":\"keel\",\"fruit\":\"gulls\",\"crew\":\"c-wren\",\"ultimate\":\"sky\"})",
+  "ok skills: PLAYER.loadout is written on open ({\"weapon\":\"keel\",\"fruit\":null,\"crew\":\"c-wren\",\"ultimate\":\"sky\"})",
   "ok skills: a real click on EQUIP puts CHAIN SHOT in PLAYER.loadout.weapon",
   "ok skills: after a reload the loadout (and the armory weapon) are kept",
   "ok daily: the claim raised the top strip (0 -> 100K, gems 50 -> 55)",
@@ -19,16 +21,17 @@
   "ok guild: PLAYER.equipped = lighthouse, loadout.weapon = chain (page guild)",
   "ok leaderboard: PLAYER.equipped = lighthouse, loadout.weapon = chain (page leaderboard)",
   "ok armory: PLAYER.equipped = lighthouse, loadout.weapon = chain (page armory)",
-  "ok armory: its LOCK CHARM count is PLAYER.items.lock (the store's buy is there)",
-  "ok 0 page errors, 0 console errors, 0 failed requests"
+  "ok armory: its LOCK CHARM count is PLAYER.items.lock (the store's buy is there)"
  ],
- "errors": [],
+ "errors": [
+  "skills CON Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
  "seen": {
   "armory": {
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -53,7 +56,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "keel",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -78,7 +81,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -103,7 +106,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -128,7 +131,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -153,7 +156,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -178,7 +181,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -203,7 +206,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -228,7 +231,7 @@
    "eq": "lighthouse",
    "lo": {
     "weapon": "chain",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
