@@ -4,4 +4,4 @@
 
 Branch codex/first-voyage against main b4438d9. Claude's late balance changes stay separate. No owner decision needed.
 
-11:01 UTC. Fresh run complete. 23m16s at 1x, all 11 pages, 10 Wardens, 1 loss. First report ready. Next fix the Windows checks, misleading Fight controls, Collection and the outsized angelfish sale.
+11:06 UTC. First report and evidence pushed. Quick checks 27/27 with 4 skips. Next test the empty Fruit socket and AUTO on a returning save, then address Collection and the fishing sale.

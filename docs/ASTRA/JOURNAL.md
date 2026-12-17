@@ -17,3 +17,8 @@
 
 - [23m16s playtest](RUN.md) in one new save. 11 pages, ten chests, one wave 20 loss, paused at wave 51. Inspected the 13 move reel separately. Posted [first report](FIRST-REPORT.md), ranked backlog and questions.
 - Key findings are the uncounted boss weapons, dead Fruit card, false locks, a first fish sale worth 298,108 and one boss repeated ten times. Kept the late training multiplier out. No game code changed yet.
+
+## 17 December 2026 | 11:06 UTC | Portable checks
+
+- Committed the baseline p3 robot's opening screenshot as a fixture. The quick suite no longer expects an ignored output. 23 pass / 4 fail / 4 skip on a clean checkout became 27 pass / 0 fail / 4 skip without the ignored file. Pixel grid 95%. The moving frame from my own run scored 79%, so I kept the test's original subject and threshold.
+- The crew report uses Arial Bold on Windows. Pillow found the font. This affects proof labels only. The quick suite skips the media factory, judge, outro and browser groups. Run the game robots separately.

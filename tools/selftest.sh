@@ -9,7 +9,7 @@ ROOT=$(pwd); SCR="${DREADTIDE_SCRATCH:-${TMPDIR:-/tmp}/dreadtide}"; T="$SCR/self
 QUICK=0; [ "$1" = "--quick" ] && QUICK=1
 OK=0; FAIL=0; SKIP=0; FAILED=""; T0=$(date +%s)
 V=docs/redesign/v3/fxkit/pages/fight/lab/crewfruit/reel.mp4
-FIGHT=docs/redesign/v3/fxkit/game/p3/1-fresh-fight.png
+FIGHT=tools/fixtures/fresh-fight.png
 G=docs/redesign/v3/fxkit/game
 
 # t <name> <command...>: OK when the command exits 0 (unless EXPECT=<code> is set before the call); the last line of output is shown

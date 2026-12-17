@@ -19,7 +19,8 @@ const DECKS = [['wren', 'sorrel'], ['kuroshio', 'biscuit'], ['knox', 'nettle'], 
 const MOVES = [['gulls', 'fruit', 'GULLS'], ['salt', 'fruit', 'SALT STATUES'], ['undertow', 'fruit', 'UNDERTOW'], ['lantern', 'fruit', 'LANTERN'], ['moonfall', 'fruit', 'MOONFALL'],
   ['knox', 'crew', 'ANCHOR UPPERCUT'], ['vesper', 'crew', 'CHECKMATE'], ['nettle', 'crew', 'STING OPERATION'], ['fathom', 'crew', 'ECHO'], ['kuroshio', 'crew', 'ONE STROKE'],
   ['marrow', 'crew', 'UNSEAL'], ['barnaby', 'crew', 'STILL GOT IT'], ['biscuit', 'crew', 'SNACK TIME']];
-const FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
+// Pillow resolves font names in the system font directories, including Windows Fonts.
+const FONT = process.platform === 'win32' ? 'arialbd.ttf' : 'DejaVuSans-Bold.ttf';
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch(), rows = []; let bad = 0;
   const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(); let errs = [];
