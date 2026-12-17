@@ -68,3 +68,25 @@ The real fight page (slice.js wiring, clipFigs redraw, the veil, a boss as targe
 
 ## Hard to port (background only)
 The jaws, moon, rocks, fist, claw arm and tentacles are rasterised per pixel every frame (pre-render rotation / growth sheets); the salt climb and Fathom's ghost use tinted copies of sprites; the gulls are 30 small pieces.
+
+## Brief 310-A (2026-12-17, Opus 5.5 helper): the 13 moves IN THE REAL FIGHT
+Backups: crewfruit.js.bak-310, index.html.bak-310, shoot.js.bak-310; slice2/slice.js.bak-310, crewdeck.js.bak-310 (unchanged), crew-robot.js.bak-310.
+
+### What was wrong (found by reading the code, then seen in the fight)
+- The BLUE FISHMAN / second cast: SPLIT builds every clip with the stand-in id 'recruit'; the fight then swaps each foe's sprite, but deaths cut FROM a sprite at build time (split halves, shatter blocks) kept the recruit (ONE STROKE's halves = the blue fishman). And every cf clip always had 3 foes at clip x 142/180/218: with fewer enemies the extras were drawn as clip-only figures; with 3 they stood 38 px apart (the fight's are 60) = the cast bunched.
+- The mate was drawn at clip x 46 (in the gap, beside the captain) and the captain dashed into the gap too: the bunching. The deck figure vanished 200 ms early (hidden during the pre-dash).
+- Three enemies span more than the clip's 256 art px canvas; the third was left out of the card (others filter < 250).
+
+### What changed
+- crewfruit.js T(): reads `CREWFRUIT.stage` (set by slice.js only while it builds a cf clip): n enemies (1-3) at their real clip x, the captain's home (crew moves: he stays home), the mate's deck spot and feet line (M() eases the mate's feet onto it), a boss target lifted to the Warden's chest. Lab without it = as before. Every 3-foe assumption removed (salt, nettle, barnaby). raster() draws -260..W+260.
+- slice.js fire(): sets the stage, builds, clears it; re-cuts sprite deaths from the live sprite (reSprite); cf clips are drawn in THREE passes (the same frame moved +256 / -256 art px: our deck on the left, the far enemy on the right) by shifting the engine canvas' setTransform for that pass; keyClip finds the key from 9 edge pixels (a tentacle on the corner made a red veil box); a crew move: no pre-dash, the captain stays, the deck mate is hidden only while the clip draws it; a cf clip on the Warden plays whole (not fx-only); cf kills keep their own death (no rare EXT death over salt slabs / halves); numbers of one cf clip are staggered by enemy (0 / 34 / 12 art px) and the group total sits 56 px higher.
+- SALT STATUES redone: the statue is the enemy's own sprite re-cut into 4 flat salt tones (outline kept), cracks (filled, 2-3 art px, a lit running tip, salt dust) run from the chest over 420 ms, then the crust breaks into 7 jagged slabs that fall, bounce and lie on the deck. KILL: he is gone with it; HIT: he staggers out of it.
+- SNACK TIME redone: Biscuit = the crew page's own sprite (C276.drawMate, 31 art px; crewfruit/index.html now loads crew/art pix/rigs/mates); the giant eye (84 x 60 art px) rises out of the sea BETWEEN the ships in full view, arms rise right of it and from behind, drag the row down; dim 0.55, 3.0 s (longest crew move).
+- CHECKMATE bigger: reticles 19-36 px, marks 8, X per enemy 48 px wide, then ONE giant X across the whole row, a taller board. STING OPERATION bigger: half the jellyfish drawn at 2x size on the same 1-px grid, the hat bursts big (rings 48/30).
+- Rarity labels = the game's ladder (GULLS RARE, SALT EPIC, UNDERTOW LEGENDARY, LANTERN MYTHICAL, MOONFALL CALAMITY); sheet.png regenerated.
+- AFK (slice.js PROG): doubloons EARNED (coins setter, positive steps) over active real ms (not paused/held/defeated, tab visible; x speed), both decayed with tau 15 min; saved in PLAYER.fight.afk; PLAYER.afkPerHour = round(0.15 x rate) with every PROG save once 60 s are measured. SLICE.test.afk().
+- MARROW's arm thicker (6-11) and arched higher over the long reach; KUROSHIO stops past the Warden (last + 64).
+
+### How to repeat
+`node docs/redesign/v3/fxkit/pages/fight/lab/slice2/crew-robot.js <out> http://127.0.0.1:8765/ [all|decks|moves|afk]` (ONLY=kuroshio,salt-kill for a quick look). Outputs mv-<id>-<form>.png, mv-sheet.png, reel.mp4, crew-robot-moves.json, crew-robot-afk.json. Grid in the fight: scratch grid.js (pixelgrid.py grid 2 on PNG crops, numbers off).
+- Real-fight outputs of the final run (2026-12-17): realfight/ (mv-<id>-<form>.png strips, mv-sheet.png, reel.mp4 49 s, crew-robot-moves.json 28/28 ok, crew-robot-afk.json).

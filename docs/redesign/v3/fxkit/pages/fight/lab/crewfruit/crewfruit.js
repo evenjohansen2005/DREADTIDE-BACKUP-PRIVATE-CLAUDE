@@ -11,8 +11,8 @@
   if (window.CREWFRUIT || !window.DJ) return;
   var E = window.DJ, W = E.W, H = E.H, GY = E.GY, HX = E.HX, COL = E.COL, Clip = E.Clip, Foe = E.Foe, clamp = E.clamp, eo = E.eo, ei = E.ei, lerp = E.lerp, R = E.R, disc = E.disc, pline = E.pline, rng = E.rng;
   var OUT = '#0A1226', FOD = 60, REG = 220, ELI = 300, SLOT = [142, 180, 218], MX = 46, PI = Math.PI;
-  var RAR = { uncommon: { col: '#5CE06A', word: 'UNCOMMON', t: 2 }, rare: { col: '#4AA0FF', word: 'RARE', t: 3 }, epic: { col: '#B060FF', word: 'EPIC', t: 4 },
-    legendary: { col: '#FFD23C', word: 'LEGENDARY', t: 5 }, mythical: { col: '#FF2E63', word: 'MYTHICAL', t: 6 } };
+  var RAR = { uncommon: { col: '#5CE06A', word: 'UNCOMMON', t: 1 }, rare: { col: '#4AA0FF', word: 'RARE', t: 2 }, epic: { col: '#B060FF', word: 'EPIC', t: 3 },
+    legendary: { col: '#FFD23C', word: 'LEGENDARY', t: 4 }, mythical: { col: '#FF2E63', word: 'MYTHICAL', t: 5 }, calamity: { col: '#19D3C5', word: 'CALAMITY', t: 6 } };   // brief 310-A: the game's ladder (rolls.js t; crewdeck.js FRUIT): the fruits were one rung low
   /* the mates as engine figures (copied from pages/crew/art/rigs.js, 2026-12-17) */
   var RIGS = [
     { id: 'knox', build: 'chunk', skin: 'skin3', hair: ['crest', 'hred'], eyes: 'hteal', top: { k: 'straps', c: 'leather', band: 'brass' }, bottom: { c: 'navy', len: .6, sash: 'crimson', boots: ['bootbrown', .4, 'tan'] }, weapon: { fist: 'w_gauntlet', m: 'iron', g: 'iron', cls: 'fist' }, st: 'brawler', face: { e: 'keen', m: 'grin' } },
@@ -31,9 +31,9 @@
   function raster(X, fn, cx, cy, ang, bb, noOut) {
     var c = Math.cos(ang || 0), s = Math.sin(ang || 0), l = bb[0], t = bb[1], r = bb[2], b = bb[3], pts = [[l, t], [r, t], [l, b], [r, b]], x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     pts.forEach(function (p) { var wx = cx + p[0] * c - p[1] * s, wy = cy + p[0] * s + p[1] * c; x0 = Math.min(x0, wx); x1 = Math.max(x1, wx); y0 = Math.min(y0, wy); y1 = Math.max(y1, wy); });
-    x0 = Math.max(-2, Math.floor(x0) - 2); x1 = Math.min(W + 2, Math.ceil(x1) + 2); y0 = Math.max(-2, Math.floor(y0) - 2); y1 = Math.min(H + 2, Math.ceil(y1) + 2); if (x1 < x0 || y1 < y0) return;
+    x0 = Math.max(-260, Math.floor(x0) - 2); x1 = Math.min(W + 260, Math.ceil(x1) + 2); /* brief 310-A: the fight draws a cf clip 768 art px wide (three passes) */ y0 = Math.max(-2, Math.floor(y0) - 2); y1 = Math.min(H + 2, Math.ceil(y1) + 2); if (x1 < x0 || y1 < y0) return;
     function at(x, y) { var dx = x + 0.5 - cx, dy = y + 0.5 - cy; return fn(dx * c + dy * s, -dx * s + dy * c); }
-    var w = x1 - x0 + 1, h = y1 - y0 + 1, grid = new Array(w * h), i, j;
+    var w = x1 - x0 + 1, h = y1 - y0 + 1, i, j; if (!(w > 0 && h > 0 && w * h < 2e6)) return; var grid = new Array(w * h);
     for (j = 0; j < h; j++) for (i = 0; i < w; i++) grid[j * w + i] = at(x0 + i, y0 + j);
     for (j = 0; j < h; j++) for (i = 0; i < w; i++) { var col = grid[j * w + i];
       if (col) { X.fillStyle = col; X.fillRect(x0 + i, y0 + j, 1, 1); }
@@ -49,14 +49,21 @@
   function flatRings(X, x, y, rs, cols, sq) { for (var i = 0; i < rs.length; i++) { X.fillStyle = cols[i]; var r = rs[i]; for (var dy = -R(r * (sq || 1)); dy <= R(r * (sq || 1)); dy++) { var w = Math.floor(r * Math.sqrt(Math.max(0, 1 - Math.pow(dy / (r * (sq || 1)), 2)))); X.fillRect(R(x) - w, R(y) + dy, 2 * w + 1, 1); } } }
 
   /* ------------------------------------------------------------ the timeline: hero segments, mates, a crowd of the fight's enemies */
+  /* brief 310-A: CREWFRUIT.stage (set by the fight's slice.js only while it builds the clip; absent in the lab) = { n, xs[], hx, mx, my, boss, lift, crew }:
+     n enemies (1-3) standing at clip x xs[i]; the captain's home hx; the playing mate's deck spot mx with its feet at my; a boss target lifted by lift art px.
+     A clip then has exactly the fight's enemies (no clip-only foe), each where he stands, and a mate move starts from the mate's own deck spot. */
   function T(o) {
+    var ST = (window.CREWFRUIT && window.CREWFRUIT.stage) || null, n = ST ? Math.max(1, Math.min(3, ST.n | 0)) : 3, xs = ST && ST.xs ? ST.xs : SLOT;
     var c = new Clip('cf', o.name), foes = [];
-    o.crowd.forEach(function (q, i) { var f = new Foe(E.foeH(q[0]), SLOT[i], -300, 200); f.hp0 = q[1]; c.foes.push(f); foes.push(f); });
+    o.crowd.slice(0, n).forEach(function (q, i) { var f = new Foe(E.foeH(q[0]), xs[i] !== undefined ? R(xs[i]) : SLOT[i], -300, 200); f.hp0 = q[1]; c.foes.push(f); foes.push(f); });
     var tt = { c: c, f: foes[0], foes: foes, segs: [], o: o, P: { bg: [], back: [], front: [], top: [], hud: [] } };
+    tt.n = foes.length; tt.last = foes[foes.length - 1].x; tt.boss = !!(ST && ST.boss); tt.lift = ST && ST.boss ? (ST.lift | 0) : 0;
+    tt.hx = ST && ST.crew ? R(ST.hx) : HX;   // the captain: at home during a crew move (the mate acts), in the gap (92) for his own fruit
+    tt.mx = ST && ST.mx !== null && ST.mx !== undefined ? R(ST.mx) : MX; tt.mdy = ST && ST.my ? R(ST.my - GY) : 0; tt.MG = GY + tt.mdy;   // the mate's deck spot and its feet line
     tt.pose = function (g0, g1, fn) { tt.segs.push({ g0: g0, g1: g1, fn: typeof fn === 'function' ? fn : (function (p) { return function () { return p; }; })(fn) }); };
     tt.paint = function (layer, fn) { tt.P[layer].push(fn); };
     tt.mate = function (fn) { c.more.push(fn); };
-    c.hero = function (g) { var p = null; for (var i = tt.segs.length - 1; i >= 0; i--) { var s = tt.segs[i]; if (g >= s.g0 && g < s.g1) { p = s.fn(g); break; } } if (!p) p = { anim: 'idle', tick: Math.floor(g / 100) % 8, x: HX }; if (!p.trail) p.trail = o.trail || COL.cyan; return p; };
+    c.hero = function (g) { var p = null; for (var i = tt.segs.length - 1; i >= 0; i--) { var s = tt.segs[i]; if (g >= s.g0 && g < s.g1) { p = s.fn(g); break; } } if (!p) p = { anim: 'idle', tick: Math.floor(g / 100) % 8, x: tt.hx }; if (!p.trail) p.trail = o.trail || COL.cyan; return p; };
     c.bg = function () { return 'cfdusk'; };
     return tt;
   }
@@ -66,6 +73,7 @@
     tt.c.hit(f, g, h); if (f.death.hold === undefined) f.death.hold = h.stop || 60; if (o.tint) f.death.tint = o.tint; if (o.inPlace) f.death.inPlace = true;
     window.BEATS.deathFx(tt.c, f, g, d, { col: o.col || COL.pale }); }
   function fin(tt, dur, best) { var c = tt.c, P = tt.P; c.dur = dur; c.best = best; c.keys = [];
+    if (tt.lift) { var f0 = tt.foes[0], l0 = f0.lift; f0.lift = function (g) { return (l0 ? l0(g) : 0) - tt.lift; }; }   // the Warden: every effect aimed at the target lands on his chest
     c.paint = function (X, g, t, layer, ox, oy) { if (layer === 'bg') dress(X, ox, oy); (P[layer] || []).forEach(function (fn) { fn(X, g, t, ox, oy); }); };
     return c; }
   /* the lab's sky (the fight paints its own: this layer is keyed out there) */
@@ -84,7 +92,7 @@
     X.fillStyle = OUT; for (j = 0; j < 5; j++) for (i = 0; i < 9; i++) if (m[j][left ? 8 - i : i] !== '.') X.fillRect(x + i - 1, y + j - 1, 3, 3);
     for (j = 0; j < 5; j++) for (i = 0; i < 9; i++) { var ch = m[j][left ? 8 - i : i]; if (ch !== '.') { X.fillStyle = GCOL[ch]; X.fillRect(x + i, y + j, 1, 1); } }
     X.fillStyle = OUT; X.fillRect(x + (left ? 2 : 6), y + (fr === 2 ? 1 : fr === 1 ? 2 : 3), 1, 1); }
-  reg('gulls', { name: 'GULLS', rarity: 'uncommon', slot: 'FRUIT', who: 'CAPTAIN', idea: 'A screaming cloud of gulls pours out of the sky, mobs the front enemy and carries him up out of sight.',
+  reg('gulls', { name: 'GULLS', rarity: 'rare', slot: 'FRUIT', who: 'CAPTAIN', idea: 'A screaming cloud of gulls pours out of the sky, mobs the front enemy and carries him up out of sight.',
     nums: { dmg: '220', hits: '2 + LIFT', rech: '12 s', reach: 'ONE FOE' }, main: { box: [96, 20, 200, 120] } }, function () {
     var t = T({ name: 'GULLS', crowd: [['m1_swinger', REG], ['m1_powder', FOD], ['m1_keg', REG]], trail: '#C8F4FF' }), c = t.c, f = t.f;
     var LIFT0 = 760, KG = 880, NG = 30, ARR = 340, rr = rng(77), G = [];
@@ -107,45 +115,77 @@
     return fin(t, 1650, 1040);
   });
 
-  /* ================================================================ FRUIT 2. SALT STATUES (rare, t3): a crust that turns them to salt */
-  var SALT = 'tint:#D2C8B0:0.62';
-  reg('salt', { name: 'SALT STATUES', rarity: 'rare', slot: 'FRUIT', who: 'CAPTAIN', idea: 'He slaps the deck: a salt crust races along the boards, climbs the front row, they set into salt statues and crumble.',
-    nums: { dmg: '300', hits: '1', rech: '14 s', reach: 'FRONT ROW' }, main: { box: [120, 60, 200, 132] } }, function () {
+  /* ================================================================ FRUIT 2. SALT STATUES (epic, t3): a crust that turns them to salt, CRACKS and BREAKS OFF
+     brief 310-A redo: the statue is the enemy's own sprite re-cut in 4 flat salt tones (made from whatever enemy stands there, so it is always HIS shape);
+     cracks run through it from the chest (filled, 2 art px); then the crust breaks into its slabs, which fall to the deck as rubble.
+     KILL form: he is gone with the crust. HIT form: the crust breaks off him and he staggers out of it. */
+  var SALTK = {}, SALTT = ['#0A1226', '#8E846F', '#BDB39C', '#E2DACA', '#FFFFFF'], CRK = '#1E1418';
+  function saltOf(h) { var key = h.id + (h.half ? 'H' : ''); if (SALTK[key]) return SALTK[key];
+    var src = E.spr(h, 'hit', 1, true, '', ''), bb = src.bb || { t: 70, l: 80, r: 120 }, sc = document.createElement('canvas'); sc.width = 200; sc.height = 150;
+    var sg = sc.getContext('2d', { willReadFrequently: true }); sg.drawImage(src, 0, 0); var im = sg.getImageData(0, 0, 200, 150), d = im.data, x, y, i, k;
+    var t0 = bb.t, l0 = bb.l, r0 = bb.r, b0 = 131, NS = 7, seeds = [];   // the slabs: 7 seeds spread over the body, wider than tall
+    for (k = 0; k < NS; k++) seeds.push([l0 + (r0 - l0) * (0.15 + 0.7 * hash(k, 31)), t0 + (b0 - t0) * ((k + 0.25 + 0.5 * hash(k, 57)) / NS)]);
+    var cell = new Int8Array(200 * 150).fill(-1), tone = new Int8Array(200 * 150).fill(-1);
+    for (y = 0; y < 150; y++) for (x = 0; x < 200; x++) { i = (y * 200 + x) * 4; if (d[i + 3] <= 60) continue; var lum = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
+      var rim = d[i - 1] <= 60 || d[i + 7] <= 60 || d[i - 797] <= 60 || d[i + 803] <= 60;   // the silhouette's own edge keeps the ink outline; dark insides become dark salt, not ink
+      tone[y * 200 + x] = rim || lum < 22 ? 0 : lum < 75 ? 1 : lum < 135 ? 2 : lum < 195 ? 3 : 4; var best = 1e9;
+      for (k = 0; k < NS; k++) { var dx = x - seeds[k][0], dy = (y - seeds[k][1]) * 1.1, dd = dx * dx + dy * dy + hash(x >> 1, y >> 1) * 80; if (dd < best) { best = dd; cell[y * 200 + x] = k; } } }   // jagged slab borders: the cracks zig-zag
+    var crack = [], cx0 = (l0 + r0) / 2, cy0 = t0 + (b0 - t0) * 0.35;   // a crack pixel: a body pixel next to another slab (both sides = 2 art px wide); its time = distance from the chest
+    for (y = 1; y < 149; y++) for (x = 1; x < 199; x++) { var q = y * 200 + x, c0 = cell[q]; if (c0 < 0) continue;
+      var nb = [q - 1, q + 1, q - 200, q + 200, q - 201, q - 199, q + 199, q + 201], on = false; for (k = 0; k < 8; k++) if (cell[nb[k]] >= 0 && cell[nb[k]] !== c0) on = true;
+      if (on) crack.push([x, y, Math.hypot(x - cx0, (y - cy0) * 0.8)]); }
+    var maxD = crack.reduce(function (m, c) { return Math.max(m, c[2]); }, 1);
+    function paint(g2, only) { for (var yy = 0; yy < 150; yy++) for (var xx = 0; xx < 200; xx++) { var qq = yy * 200 + xx; if (tone[qq] < 0 || (only !== undefined && cell[qq] !== only)) continue; g2.fillStyle = SALTT[tone[qq]]; g2.fillRect(xx, yy, 1, 1); } }
+    var whole = document.createElement('canvas'); whole.width = 200; whole.height = 150; paint(whole.getContext('2d'));
+    var slabs = []; for (k = 0; k < NS; k++) { var bx0 = 999, by0 = 999, bx1 = -1, by1 = -1; for (y = 0; y < 150; y++) for (x = 0; x < 200; x++) if (cell[y * 200 + x] === k) { bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); }
+      if (bx1 < 0) continue; var sl = document.createElement('canvas'); sl.width = bx1 - bx0 + 3; sl.height = by1 - by0 + 3; var g3 = sl.getContext('2d');
+      for (y = by0; y <= by1; y++) for (x = bx0; x <= bx1; x++) { var q2 = y * 200 + x; if (cell[q2] !== k) continue; var edge = cell[q2 - 1] !== k || cell[q2 + 1] !== k || cell[q2 - 200] !== k || cell[q2 + 200] !== k;
+        g3.fillStyle = edge ? '#0A1226' : SALTT[Math.max(1, tone[q2])]; g3.fillRect(x - bx0 + 1, y - by0 + 1, 1, 1); }
+      slabs.push({ c: sl, x: bx0 - 1, y: by0 - 1, cx: (bx0 + bx1) / 2, cy: (by0 + by1) / 2, k: k }); }
+    return (SALTK[key] = { whole: whole, crack: crack, maxD: maxD, slabs: slabs, cx: cx0, top: t0 }); }
+  reg('salt', { name: 'SALT STATUES', rarity: 'epic', slot: 'FRUIT', who: 'CAPTAIN', idea: 'He slaps the deck: a salt crust races along the boards and climbs the row; they set into salt statues, the salt cracks and breaks off them.',
+    nums: { dmg: '300', hits: '1', rech: '12 s', reach: 'THE ROW' }, main: { box: [120, 50, 250, 132] } }, function () {
     var t = T({ name: 'SALT STATUES', crowd: [['m1_swinger', REG], ['m1_powder', FOD], ['m1_hatch', REG]], trail: '#E8E2D4' }), c = t.c, fs = t.foes;
-    var SL = 230, SPD = 0.36, X0 = HX + 12, CR = 1060, KG = 1180;
-    function xc(g) { return g < SL ? X0 : Math.min(252, X0 + (g - SL) * SPD); }
-    fs.forEach(function (f, i) { f.tr = SL + (f.x - 12 - X0) / SPD; f.top = i < 2 ? 1 : 0.42; f.end = i < 2 ? KG + i * 40 : KG + 40;
-      f.pose = function (g) { if (g < f.tr || g >= f.end) return null; if (i === 2) return { anim: 'hit', tick: (Math.floor(g / 90) & 1) ? 1 : 2, keep: 1, dx: (Math.floor(g / 45) & 1) ? 1 : 0 }; return { anim: 'hit', tick: 1, keep: 1, dx: g > CR && g < f.end ? ((Math.floor(g / 33) & 1) ? 1 : -1) : 0 }; }; });
-    function frac(f, g) { return f.top * eo(clamp((g - f.tr) / 360, 0, 1)); }
-    t.paint('back', function (X, g) { var x1 = xc(g), x;   // the crust and its crystals
-      for (x = X0; x < x1; x++) { var top = GY - 1 - (hash(x, 3) > 0.6 ? 1 : 0), lead = x1 - x < 4; rect(X, OUT, x, top - 1, 1, 1); rect(X, lead ? '#FFFFFF' : '#E8E2D4', x, top, 1, GY + 2 - top); rect(X, '#B8B0A0', x, GY + 2, 1, 2); }
+    var SL = 230, SPD = 0.36, X0 = HX + 12, CLIMB = 340;
+    fs.forEach(function (f) { f.tr = R(SL + Math.max(0, f.x - 12 - X0) / SPD); });
+    var CR = fs.reduce(function (m, f) { return Math.max(m, f.tr + CLIMB); }, 0) + 120, CRL = 420, KG = CR + CRL + 80;
+    fs.forEach(function (f, i) { f.brk = KG + i * 45;
+      f.pose = function (g) { if (g < f.tr || g >= f.brk) return null; return { anim: 'hit', tick: 1, keep: 1, dx: g > CR && g < f.brk ? ((Math.floor(g / 33) & 1) ? 1 : -1) * (g > f.brk - 120 ? 1 : 0) : 0 }; }; });
+    function xc(g) { return g < SL ? X0 : Math.min(t.last + 8, X0 + (g - SL) * SPD); }
+    function frac(f, g) { return eo(clamp((g - f.tr) / CLIMB, 0, 1)); }
+    t.paint('back', function (X, g) { if (g > KG + 900) return; var x1 = xc(g), x;   // the crust on the boards and its crystals
+      for (x = X0; x < x1; x++) { var top = GY - 1 - (hash(x, 3) > 0.6 ? 1 : 0), lead = x1 - x < 4; rect(X, OUT, x, top - 1, 1, 1); rect(X, lead ? '#FFFFFF' : '#E2DACA', x, top, 1, GY + 2 - top); rect(X, '#8E846F', x, GY + 2, 1, 2); }
       for (x = X0 + 3; x < x1; x += 6) { var h0 = hash(x, 9), ht = R((3 + h0 * 8) * eo(clamp((g - SL - (x - X0) / SPD) / 90, 0, 1))), bx = x + R(hash(x, 4) * 3); if (ht < 2) continue;
         for (var r = 0; r < ht; r++) { var hw = Math.max(0, R((1 - r / ht) * 2.6)); rect(X, OUT, bx - hw - 1, GY - 1 - r, 2 * hw + 3, 1); }
         rect(X, OUT, bx, GY - 2 - ht, 1, 1);
-        for (r = 0; r < ht; r++) { var hw2 = Math.max(0, R((1 - r / ht) * 2.6)); rect(X, '#F2EEE4', bx - hw2, GY - 1 - r, hw2 + 1, 1); if (hw2 > 0) rect(X, '#B8B0A0', bx + 1, GY - 1 - r, hw2, 1); } } });
-    t.paint('front', function (X, g) { fs.forEach(function (f, i) {   // the salt climbing each figure: the foe's own sprite, tinted, from the feet up
-      if (g < f.tr || g >= f.end) return; if (f.death && g >= f.death.g) return; if (f.unkilled && g >= f.unkilled) return;
-      var p = f.posAt(g), fp = f.pose(g), fr = frac(f, g), row = R(131 - 64 * fr); if (fr <= 0) return;
-      E.fig(X, f.h, { anim: fp ? fp.anim : 'idle', tick: fp ? fp.tick : 0, x: p.x + (fp && fp.dx ? fp.dx : 0), y: p.y, flip: true, mode: SALT, clipY: [row, 150] });
-      if (fr < f.top) for (var k = 0; k < 5; k++) rect(X, k & 1 ? '#FFFFFF' : '#E8E2D4', p.x - 16 + hash(k, f.x + Math.floor(g / 60)) * 22, GY - 66 + row - 2 - hash(k + 9, g >> 6) * 3, 2, 1);
-      if (g > CR) for (var q = 0; q < 3; q++) if (hash(q, Math.floor(g / 80) + i * 5) < 0.5) rect(X, '#FFFFFF', p.x - 14 + hash(q + 3, Math.floor(g / 80)) * 18, GY - 60 + hash(q + 7, Math.floor(g / 80)) * 50, 1, 1); }); });
-    t.paint('front', function (X, g) { [0, 1].forEach(function (i) { var f = fs[i]; if (!f.death || g < f.death.g) return; var a = g - f.death.g, h = R(8 * eo(Math.min(1, a / 400))), w = 13; if (h < 1) return;   // the salt pile left behind
-      for (var r = 0; r < h; r++) { var hw = R(w * Math.sqrt(1 - r / (h + 1))); rect(X, OUT, f.x - 6 - hw - 1, GY + 1 - r, 2 * hw + 3, 1); } rect(X, OUT, f.x - 6, GY - h, 1, 1);
-      for (r = 0; r < h; r++) { var hw2 = R(w * Math.sqrt(1 - r / (h + 1))); rect(X, '#E8E2D4', f.x - 6 - hw2, GY + 1 - r, 2 * hw2 + 1, 1); rect(X, '#B8B0A0', f.x - 6 + R(hw2 * 0.4), GY + 1 - r, R(hw2 * 0.6) + 1, 1); } rect(X, '#FFFFFF', f.x - 9, GY + 2 - h, 3, 1); }); });
+        for (r = 0; r < ht; r++) { var hw2 = Math.max(0, R((1 - r / ht) * 2.6)); rect(X, '#FFFFFF', bx - hw2, GY - 1 - r, hw2 + 1, 1); if (hw2 > 0) rect(X, '#BDB39C', bx + 1, GY - 1 - r, hw2, 1); } } });
+    t.paint('front', function (X, g) { fs.forEach(function (f) {   // the statue (climbing, then whole), its cracks, then the slabs falling
+      if (g < f.tr) return; var S = saltOf(f.h), p = f.posAt(Math.min(g, f.brk)), fp = f.pose(Math.min(g, f.brk - 1)), ox = R(p.x + (fp && fp.dx ? fp.dx : 0)) - 100, oy = R(p.y) - 130;
+      if (g < f.brk) { var row = R(131 - (131 - S.top + 2) * frac(f, g)); X.drawImage(S.whole, 0, row, 200, 150 - row, ox, oy + row, 200, 150 - row);
+        if (frac(f, g) < 1) for (var k = 0; k < 6; k++) rect(X, k & 1 ? '#FFFFFF' : '#E2DACA', ox + 82 + hash(k, f.x + Math.floor(g / 60)) * 26, oy + row - 1 - R(hash(k + 9, g >> 6) * 3), 2, 1);   // the climbing rim glitters
+        if (g >= CR) { var u = clamp((g - CR) / CRL, 0, 1), lim = S.maxD * eo(u); X.fillStyle = CRK; S.crack.forEach(function (q) { if (q[2] <= lim) X.fillRect(ox + q[0], oy + q[1], 1, 1); });
+          X.fillStyle = '#FFFFFF'; S.crack.forEach(function (q) { if (q[2] <= lim && q[2] > lim - 5 && u < 1) X.fillRect(ox + q[0], oy + q[1] - 1, 2, 1); });   // the running tip of each crack is lit
+          if (u > 0.2) for (var k2 = 0; k2 < 4; k2++) { var cq = S.crack[Math.floor(hash(k2 + 3, Math.floor(g / 70) + f.x) * S.crack.length)]; if (cq && cq[2] <= lim) rect(X, k2 & 1 ? '#FFFFFF' : '#E2DACA', ox + cq[0] + R(hash(k2, g >> 5) * 4) - 2, oy + cq[1] - 2 - R(((g - CR) % 140) / 35), 2, 2); } }   // salt dust spits from the cracks
+        return; }
+      var a = g - f.brk; if (a > 1100) return;   // the slabs fall off: out from the body, down to the deck, a bounce, then they lie there and go
+      S.slabs.forEach(function (sl, j) { var vx = (sl.cx - S.cx) * 0.0028 + (hash(j, f.x) - 0.5) * 0.05 + 0.03, vy = -0.05 - hash(j + 4, f.x) * 0.10 - (sl.cy < S.top + 30 ? 0.06 : 0), tt2 = Math.min(a, 700);
+        var x = ox + sl.x + vx * tt2, y = oy + sl.y + vy * tt2 + 0.00045 * tt2 * tt2, floor = GY + 1 - sl.c.height + 2;
+        if (y > floor) y = floor - (a > 380 && a < 470 ? 2 : 0); if (a > 760 + j * 40) return; X.drawImage(sl.c, R(x), R(y)); }); }); });
     t.pose(0, 120, { anim: 'crouch', tick: 3, x: HX - 2, sx: 1.06, sy: 0.94, nw: 1 });
     t.pose(120, 420, function (g) { var a = g - 120; return { anim: 'downslash', tick: a < 50 ? 0 : a < 90 ? 2 : 3, x: HX + 4, nw: 1, sx: a > 90 && a < 140 ? 1.12 : 1, sy: a > 90 && a < 140 ? 0.9 : 1, trail: '#E8E2D4' }; });
-    t.pose(CR - 90, CR + 260, function (g) { var a = g - CR + 90; return { anim: 'palm', tick: a < 90 ? 2 : a < 150 ? 3 : 4, x: HX + 2, nw: 1, trail: '#E8E2D4' }; });
-    t.pose(CR + 260, 1e9, function (g) { return g > KG + 200 ? { anim: 'victory', tick: Math.min(5, Math.floor((g - KG - 200) / 70)), x: HX } : { anim: 'idle', tick: 0, x: HX }; });
-    c.fx.push({ type: 'ring', g0: SL, x: X0, y: GY, r0: 4, r1: 30, th: 3, sq: 0.25, col: '#E8E2D4', col2: '#FFFFFF', life: 300 }); c.shakes.push({ g: SL, amp: 3, dur: 160, dir: 'x' });
-    parts(c, SL, X0, GY - 2, 10, ['#FFFFFF', '#E8E2D4'], { spd: [60, 160], ang: [-2.6, -0.5] });
-    fs.forEach(function (f, i) { hit(t, f, R(f.tr + 360), { dmg: [100, 60, 30][i], kb: 0, stop: i === 0 ? 50 : 0, shake: i === 0 ? 2 : 0, star: 0, sparks: 6, sparkCols: ['#FFFFFF', '#E8E2D4'], col: '#E8E2D4', num: [0, -8 - i * 6] }); });
-    ringFx(c, CR, HX + 22, GY - 36, 14, '#FFFFFF', '#E8E2D4', 200);
-    [0, 1].forEach(function (i) { var f = fs[i], g = KG + i * 40;
-      kill(t, f, g, { dmg: 300, death: 'sink', tint: SALT, stop: i ? 40 : 120, shake: i ? 3 : 6, star: 0, sparks: 0, col: '#E8E2D4', num: [0, -14 - i * 10] });
-      parts(c, g, f.x - 6, GY - 34, 26, ['#FFFFFF', '#E8E2D4', '#B8B0A0'], { spd: [70, 220], life: 640, ang: [-3.0, -0.1] }); parts(c, g + 60, f.x - 6, GY - 50, 14, ['#E8E2D4', '#B8B0A0', '#8A8478'], { spd: [30, 90], ang: [-2.2, -0.9], life: 560, size: 3, grav: 500 }); });
-    hit(t, fs[2], KG + 40, { dmg: 60, kb: 6, stop: 0, shake: 0, star: 0, sparks: 10, sparkCols: ['#FFFFFF', '#E8E2D4'], num: [6, -18] });
-    parts(c, KG + 40, fs[2].x - 6, GY - 12, 12, ['#FFFFFF', '#E8E2D4', '#B8B0A0'], { spd: [60, 170] });
-    return fin(t, 1900, KG - 40);
+    t.pose(420, CR - 90, { anim: 'crouch', tick: 0, x: HX + 2, nw: 1 });
+    t.pose(CR - 90, KG + 120, function (g) { var a = g - CR + 90; return { anim: 'palm', tick: a < 90 ? 2 : a < 150 ? 3 : g > KG - 40 ? 5 : 4, x: HX + 2, nw: 1, sx: g > KG - 40 && g < KG + 40 ? 1.1 : 1, sy: g > KG - 40 && g < KG + 40 ? 0.92 : 1, trail: '#E8E2D4' }; });   // the fist closes: it breaks
+    t.pose(KG + 120, 1e9, function (g) { return g > KG + 260 ? { anim: 'victory', tick: Math.min(5, Math.floor((g - KG - 260) / 70)), x: HX } : { anim: 'idle', tick: 0, x: HX }; });
+    c.fx.push({ type: 'ring', g0: SL, x: X0, y: GY, r0: 4, r1: 30, th: 3, sq: 0.25, col: '#E2DACA', col2: '#FFFFFF', life: 300 }); c.shakes.push({ g: SL, amp: 3, dur: 160, dir: 'x' });
+    parts(c, SL, X0, GY - 2, 10, ['#FFFFFF', '#E2DACA'], { spd: [60, 160], ang: [-2.6, -0.5] });
+    fs.forEach(function (f, i) { hit(t, f, R(f.tr + CLIMB), { dmg: [100, 60, 30][i], kb: 0, stop: i === 0 ? 50 : 0, shake: i === 0 ? 2 : 0, star: 0, sparks: 6, sparkCols: ['#FFFFFF', '#E2DACA'], col: '#E2DACA' }); });
+    c.shakes.push({ g: CR, amp: 2, dur: CRL, dir: 'x' }); c.slow(CR + CRL - 80, 140, 0.45);   // the cracks run, the world holds
+    fs.forEach(function (f, i) { var g = f.brk;
+      kill(t, f, g, { dmg: 300, death: 'shatter', stop: i ? 30 : 130, shake: i ? 3 : 8, big: i === 0, star: 0, sparks: 0, col: '#E2DACA' }); f.death.hold = 0;
+      c.fx = c.fx.filter(function (x) { return !(x.type === 'shards' && x.g0 === g); });   // the engine's sprite blocks are replaced by the salt slabs
+      ringFx(c, g, f.x - 6, GY - 34, 26, '#FFFFFF', '#E2DACA', 260);
+      parts(c, g, f.x - 6, GY - 40, 22, ['#FFFFFF', '#E2DACA', '#BDB39C'], { spd: [80, 230], life: 560, ang: [-3.0, -0.1], size: 2 }); parts(c, g + 300, f.x - 6, GY - 2, 10, ['#E2DACA', '#BDB39C'], { spd: [20, 60], ang: [-2.6, -0.5], life: 500, grav: 80, size: 2 }); });
+    return fin(t, KG + 1150, CR + R(CRL * 0.8));
   });
 
   /* ================================================================ FRUIT 3. UNDERTOW (epic, t4): the water drains to us and comes back as a fist */
@@ -160,7 +200,7 @@
       if (y < topY + 3) return hash(Math.floor((x + tm * 0.12) / 3), 1) < 0.5 ? '#E8FFF9' : '#9FE8FF';
       if (y > 12) return '#1B4E8A';
       var band = Math.sin(x * 0.22 - y * 0.12 + tm * 0.03); return band > 0.6 ? '#5FD4FF' : band < -0.5 ? '#1F7AAA' : '#2FA4C8'; }; }
-  reg('undertow', { name: 'UNDERTOW', rarity: 'epic', slot: 'FRUIT', who: 'CAPTAIN', idea: 'The water drains off their deck toward us, piles up behind the captain and comes back as a giant fist that punches the row off the ship.',
+  reg('undertow', { name: 'UNDERTOW', rarity: 'legendary', slot: 'FRUIT', who: 'CAPTAIN', idea: 'The water drains off their deck toward us, piles up behind the captain and comes back as a giant fist that punches the row off the ship.',
     nums: { dmg: '450', hits: '2', rech: '16 s', reach: 'ALL' }, main: { box: [110, 50, 250, 110] } }, function () {
     var t = T({ name: 'UNDERTOW', crowd: [['m1_flounder', FOD], ['m1_gunner', REG], ['m1_brawler', REG]], trail: '#5FD4FF' }), c = t.c, fs = t.foes;
     var DR = 150, DRAG = 380, SW0 = 640, PULL = 880, PUNCH = 960, PEND = 1160, BURST = 1240, FY = 78;
@@ -218,7 +258,7 @@
     if (x - fr < 3) return y < 20 ? '#7A5A20' : '#2A3A5A';
     if (y < 7) return '#24304E';
     return '#0F1628'; }
-  reg('lantern', { name: 'LANTERN', rarity: 'legendary', slot: 'FRUIT', who: 'CAPTAIN', idea: 'The sky goes dark, one angler\'s light hangs in front of them, they shuffle into it and giant jaws close on the whole row.',
+  reg('lantern', { name: 'LANTERN', rarity: 'mythical', slot: 'FRUIT', who: 'CAPTAIN', idea: 'The sky goes dark, one angler\'s light hangs in front of them, they shuffle into it and giant jaws close on the whole row.',
     nums: { dmg: '650', hits: '1 + BITE', rech: '20 s', reach: 'ALL' }, main: { box: [110, 30, 256, 140] } }, function () {
     var t = T({ name: 'LANTERN', crowd: [['m1_gunner', REG], ['m1_hatch', REG], ['m1_chief', ELI]], trail: '#FFD23C' }), c = t.c, fs = t.foes, f0 = fs[0];
     var LON = 260, ZAP = 1260, J0 = 1300, SNAP = 1500, SINK = 1900, MXJ = 112, LX = 118, LY = 54;
@@ -259,7 +299,7 @@
       var l = (ux + 0.35) * (ux + 0.35) + (uy + 0.35) * (uy + 0.35); return l < 0.45 ? '#FFF4D8' : l < 1.1 ? '#E8DCC0' : '#C8B896'; }; }
   function rockFn(s, seed, r0) { return function (x, y) { var a = Math.atan2(y, x), d = Math.sqrt(x * x + y * y), rr = s * (0.72 + 0.18 * Math.sin(a * 3 + seed) + 0.1 * Math.sin(a * 5 + seed * 2)); if (d > rr) return null;
       if (x + y > rr * 0.6) return '#9A8A6C'; if (hash(Math.floor((x + 40) / 4) + seed, Math.floor((y + 40) / 4)) < 0.12) return '#B8A684'; return x + y < -rr * 0.4 ? '#FFF4D8' : '#E8DCC0'; }; }
-  reg('moonfall', { name: 'MOONFALL', rarity: 'mythical', slot: 'FRUIT', who: 'CAPTAIN', idea: 'He hooks the moon with a chain, drags it down in two pulls and drops it on their deck; it bursts into rocks.',
+  reg('moonfall', { name: 'MOONFALL', rarity: 'calamity', slot: 'FRUIT', who: 'CAPTAIN', idea: 'He hooks the moon with a chain, drags it down in two pulls and drops it on their deck; it bursts into rocks.',
     nums: { dmg: '740', hits: '1 + MOON', rech: '22 s', reach: 'ALL' }, main: { box: [100, 0, 256, 144] } }, function () {
     var t = T({ name: 'MOONFALL', crowd: [['m1_keg', REG], ['m1_brawler', REG], ['m1_chief', ELI]], trail: '#FF2E63' }), c = t.c, fs = t.foes;
     var THR = 140, HOOK = 400, Y1 = 560, Y2 = 800, REL = 1060, IMP = 1520, HAND = [HX + 8, GY - 44];
@@ -302,7 +342,8 @@
   });
 
   /* ================================================================ CREW helpers: a mate on our deck (x 46), props drawn on the grid */
-  function M(tt, h, trail, fn) { tt.mate(function (g) { var p = fn(g); if (!p) return null; if (!p.h) p.h = h; if (!p.trail) p.trail = trail; return p; }); }
+  function M(tt, h, trail, fn) { tt.mate(function (g) { var p = fn(g); if (!p) return null; if (!p.h) p.h = h; if (!p.trail) p.trail = trail;
+      if (tt.mdy) { var w = clamp(1 - Math.abs(p.x - tt.mx) / 40, 0, 1); p.y = (p.y === undefined ? GY : p.y) + R(tt.mdy * w); } return p; }); }
   function anchorFn(sc, c1, c2, c3) { return function (x, y) { x /= sc; y /= sc; var d = Math.hypot(x, y - 1);
       if (Math.hypot(x, y + 15) <= 3.6 && Math.hypot(x, y + 15) >= 1.6) return c2;
       if (Math.abs(x) <= 1.6 && y >= -12 && y <= 10) return x < 0 ? c1 : c3;
@@ -316,15 +357,15 @@
   reg('knox', { name: 'ANCHOR UPPERCUT', rarity: 'rare', slot: 'CREW', who: 'KNOX', idea: 'Knox charges under the front enemy and uppercuts him straight up with a ghost anchor; he crashes back down.',
     nums: { dmg: '260', hits: '1 + LANDING', rech: '9 s', reach: 'FRONT' }, main: { box: [100, 10, 170, 130] } }, function () {
     var t = T({ name: 'ANCHOR UPPERCUT', crowd: [['m1_keg', REG], ['m1_brawler', REG], ['m1_gunner', REG]] }), c = t.c, fs = t.foes, f = t.f, kh = mate('knox'), TR = '#FF8A2C';
-    var CR0 = 80, DASH = 210, ARR = 330, UP = 440, APEX = 740, LAND = 1040, BACK = 1240, KXP = 118;
+    var CR0 = 80, DASH = 210, ARR = 330, UP = 440, APEX = 740, LAND = 1040, BACK = 1240, KXP = f.x - 24;
     M(t, kh, TR, function (g) {
-      if (g < CR0) return idleP(g, MX);
-      if (g < DASH) return { anim: 'crouch', tick: 3, x: MX - 2, sx: 1.08, sy: 0.92 };
-      if (g < ARR) return { anim: 'dash', tick: 0, x: lerp(MX, KXP, eo((g - DASH) / (ARR - DASH))), ghosts: 1, ghostCol: '#7A3010' };
+      if (g < CR0) return idleP(g, t.mx);
+      if (g < DASH) return { anim: 'crouch', tick: 3, x: t.mx - 2, sx: 1.08, sy: 0.92 };
+      if (g < ARR) return { anim: 'dash', tick: 0, x: lerp(t.mx, KXP, eo((g - DASH) / (ARR - DASH))), ghosts: 1, ghostCol: '#7A3010' };
       if (g < UP - 30) return { anim: 'crouch', tick: 0, x: KXP, sx: 1.12, sy: 0.88 };
       if (g < BACK) { var a = g - UP + 30; return { anim: 'flurry_b', tick: a < 50 ? 0 : 1, x: KXP + 4, y: GY - (a < 260 ? R(10 * Math.sin(PI * a / 260)) : 0), sx: a < 50 ? 0.92 : 1, sy: a < 50 ? 1.1 : 1 }; }
-      if (g < BACK + 260) return window.BEATS.hop(g, BACK, 260, KXP + 4, MX, 18, GY, GY, TR);
-      return idleP(g, MX); });
+      if (g < BACK + 260) return window.BEATS.hop(g, BACK, 260, KXP + 4, t.mx, 18 + R(Math.abs(KXP - t.mx) * 0.08), GY, GY, TR);
+      return idleP(g, t.mx); });
     function an(g) { var u = clamp((g - (UP - 40)) / 140, 0, 1), up = g > UP + 100 ? (g - UP - 100) * 0.7 : 0; return { x: lerp(KXP + 22, f.x - 8, u), y: lerp(GY + 6, GY - 44, eo(u)) - up, a: lerp(PI + 0.9, PI - 0.15, eo(u)) }; }
     t.paint('front', function (X, g) { if (g < UP - 40 || g > UP + 220) return; var p = an(g), fade = g > UP + 120;   // the ghost anchor swings up with the fist
       raster(X, anchorFn(2.3, fade ? '#4AA0FF' : '#E8F4FF', fade ? '#1D4F9E' : '#9FD0FF', fade ? '#0E2A5A' : '#4AA0FF'), p.x, p.y, p.a, [-32, -40, 32, 34]); });
@@ -345,61 +386,66 @@
     X.fillStyle = OUT; E.ring(X, x, y, r + 1, 3, 1, 1); X.fillStyle = '#B060FF'; E.ring(X, x, y, r, 2, 1, 1); X.fillStyle = '#E4C8FF'; E.ring(X, x, y, r - 2, 1, 1, 1);
     for (var k = 0; k < 4; k++) { var a = rot + k * PI / 2, ca = Math.cos(a), sa = Math.sin(a); X.fillStyle = OUT; pline(X, x + ca * (r - 5), y + sa * (r - 5), x + ca * (r + 4), y + sa * (r + 4), 4); X.fillStyle = locked ? '#FF2E63' : '#E4C8FF'; pline(X, x + ca * (r - 4), y + sa * (r - 4), x + ca * (r + 3), y + sa * (r + 3), 2); }
     if (locked) { rect(X, OUT, x - 2, y - 2, 4, 4); rect(X, '#FF2E63', x - 1, y - 1, 2, 2); } }
-  function diamond(X, x, y) { x = R(x); y = R(y); for (var r = -5; r <= 5; r++) { var w = 5 - Math.abs(r); rect(X, OUT, x - w - 1, y + r, 2 * w + 3, 1); } rect(X, OUT, x, y - 6, 1, 1); rect(X, OUT, x, y + 6, 1, 1);
-    for (r = -4; r <= 4; r++) { var w2 = 4 - Math.abs(r); rect(X, r < 0 ? '#FF5C84' : '#FF2E63', x - w2, y + r, 2 * w2 + 1, 1); } rect(X, '#FFC0D0', x - 1, y - 2, 1, 2); rect(X, '#8A1038', x + 1, y + 1, 2, 1); }
+  function diamond(X, x, y, n) { n = n || 5; x = R(x); y = R(y); for (var r = -n; r <= n; r++) { var w = n - Math.abs(r); rect(X, OUT, x - w - 1, y + r, 2 * w + 3, 1); } rect(X, OUT, x, y - n - 1, 1, 1); rect(X, OUT, x, y + n + 1, 1, 1);
+    for (r = -n + 1; r <= n - 1; r++) { var w2 = n - 1 - Math.abs(r); rect(X, r < 0 ? '#FF5C84' : '#FF2E63', x - w2, y + r, 2 * w2 + 1, 1); } rect(X, '#FFC0D0', x - 2, y - 3, 2, 3); rect(X, '#8A1038', x + 1, y + 2, 3, 1); }
   reg('vesper', { name: 'CHECKMATE', rarity: 'epic', slot: 'CREW', who: 'VESPER', idea: 'She lifts her spyglass; three crosshairs fly out and lock on three enemies; red marks stay over them; CHECKMATE cuts an X.',
     nums: { dmg: '+80%', hits: '3 MARKS', rech: '12 s', reach: '3 MARKS' }, main: { box: [120, 40, 240, 132] } }, function () {
     var t = T({ name: 'CHECKMATE', crowd: [['m1_hatch', REG], ['m1_gunner', REG], ['m1_chief', ELI]] }), c = t.c, fs = t.foes, vh = mate('vesper'), TR = '#B060FF';
-    var RAISE = 140, L = [300, 470, 640], LK = 220, CM = 1100, TIP = [MX + 21, GY - 47];
-    M(t, vh, TR, function (g) { if (g < RAISE) return idleP(g, MX); if (g < CM) return { anim: 'cast', tick: Math.min(3, Math.floor((g - RAISE) / 50)), x: MX, nw: 1 }; if (g < CM + 400) return { anim: 'victory', tick: Math.min(5, Math.floor((g - CM) / 60)), x: MX, nw: 1 }; return idleP(g, MX); });
-    t.paint('front', function (X, g) { if (g < RAISE + 60 || g >= CM) return; var x = MX + 7, y = GY - 46;   // the spyglass at her eye
+    var RAISE = 140, L = [300, 470, 640], LK = 220, CM = 1100, TIP = [t.mx + 21, t.MG - 47], B0 = fs[0].x - 24, B1 = t.last + 34;
+    M(t, vh, TR, function (g) { if (g < RAISE) return idleP(g, t.mx); if (g < CM) return { anim: 'cast', tick: Math.min(3, Math.floor((g - RAISE) / 50)), x: t.mx, nw: 1 }; if (g < CM + 400) return { anim: 'victory', tick: Math.min(5, Math.floor((g - CM) / 60)), x: t.mx, nw: 1 }; return idleP(g, t.mx); });
+    t.paint('front', function (X, g) { if (g < RAISE + 60 || g >= CM) return; var x = t.mx + 7, y = t.MG - 46;   // the spyglass at her eye
       rect(X, OUT, x - 1, y - 2, 16, 5); rect(X, '#A86A18', x, y - 1, 6, 3); rect(X, '#E0A93A', x + 6, y - 1, 5, 3); rect(X, '#FFE08A', x + 6, y - 1, 5, 1); rect(X, '#C98A1C', x + 11, y - 2, 3, 5); rect(X, OUT, x + 11, y - 3, 4, 7); rect(X, '#E0A93A', x + 12, y - 2, 2, 5); rect(X, (Math.floor(g / 90) & 1) ? '#FFFFFF' : '#C8F4FF', x + 14, y - 1, 1, 3); });
-    t.paint('back', function (X, g) { if (g < 260 || g > CM + 500) return; var x1 = Math.min(252, 118 + (g - 260) * 0.7), sh = g > CM + 200 ? R((g - CM - 200) * 0.45) : 0;   // the board under their feet
-      for (var x = 118 + sh; x < x1 - sh; x += 6) for (var r = 0; r < 2; r++) rect(X, ((x - 118) / 6 + r) & 1 ? '#5A2A9E' : '#1E1236', x, GY + r * 3, 6, 3); });
+    t.paint('back', function (X, g) { if (g < 260 || g > CM + 500) return; var x1 = Math.min(B1, B0 + (g - 260) * 0.7), sh = g > CM + 200 ? R((g - CM - 200) * 0.45) : 0;   // the board under their feet
+      for (var x = B0 + sh; x < x1 - sh; x += 8) for (var r = 0; r < 3; r++) rect(X, ((x - B0) / 8 + r) & 1 ? '#5A2A9E' : '#1E1236', x, GY - 1 + r * 4, 8, 4); });
     t.paint('front', function (X, g) { fs.forEach(function (f, i) { var l0 = L[i], lk = l0 + LK; if (g < l0) return; if (f.death && g >= f.death.g) return; var p = f.posAt(g), tx = p.x - 6, ty = p.y - 34;
-        if (g < CM) { if (g < lk) { var u = eo((g - l0) / LK); reticle(X, lerp(TIP[0], tx, u), lerp(TIP[1], ty, u), lerp(22, 11, u), lerp(PI * 0.75, 0, u), false); } else reticle(X, tx, ty, 11 + ((g - lk) < 60 ? 3 : 0), (g - lk) * 0.002, true); }
-        else if (g < CM + 80) reticle(X, tx, ty, lerp(11, 3, (g - CM) / 80), 0, true);
-        if (g >= lk) diamond(X, tx, p.y - 74 + ((Math.floor(g / 200) & 1) ? 1 : 0)); }); });
-    fs.forEach(function (f, i) { var lk = L[i] + LK; hit(t, f, lk, { dmg: i === 0 ? 50 : 0, kb: 0, stop: i === 0 ? 60 : 30, shake: 2, star: 0, sparks: 6, sparkCols: ['#E4C8FF', '#FF2E63'], num: [0, -8] }); ringFx(c, lk, f.x - 6, GY - 34, 22, '#FF2E63', '#FFC0D0', 240); });
+        if (g < CM) { if (g < lk) { var u = eo((g - l0) / LK); reticle(X, lerp(TIP[0], tx, u), lerp(TIP[1], ty, u), lerp(36, 19, u), lerp(PI * 0.75, 0, u), false); } else reticle(X, tx, ty, 19 + ((g - lk) < 60 ? 5 : 0), (g - lk) * 0.002, true); }
+        else if (g < CM + 80) reticle(X, tx, ty, lerp(19, 4, (g - CM) / 80), 0, true);
+        if (g >= lk) diamond(X, tx, p.y - 78 + ((Math.floor(g / 200) & 1) ? 1 : 0), 8); }); });
+    t.paint('front', function (X, g) { var a = g - CM; if (a < 0 || a > 420) return; var x0 = B0 + 4, x1 = B1 - 4, y0 = GY - 92, y1 = GY - 6, u = eo(Math.min(1, a / 90)), w = a < 260 ? 8 : 8 - R((a - 260) / 40);   // CHECKMATE: one giant X across the whole row
+      if (w < 2) return; [[x0, y0, x1, y1], [x1, y0, x0, y1]].forEach(function (L2, j) { var uu = clamp(u * 2 - j, 0, 1); if (uu <= 0) return; var ex = lerp(L2[0], L2[2], uu), ey = lerp(L2[1], L2[3], uu);
+        X.fillStyle = OUT; pline(X, L2[0], L2[1], ex, ey, w + 2); X.fillStyle = '#B060FF'; pline(X, L2[0], L2[1], ex, ey, w); X.fillStyle = '#E4C8FF'; pline(X, L2[0], L2[1], ex, ey, Math.max(2, w - 4)); }); });
+    fs.forEach(function (f, i) { var lk = L[i] + LK; hit(t, f, lk, { dmg: i === 0 ? 50 : 0, kb: 0, stop: i === 0 ? 60 : 30, shake: 2, star: 0, sparks: 6, sparkCols: ['#E4C8FF', '#FF2E63'], num: [0, -8] }); ringFx(c, lk, f.x - 6, GY - 34, 34, '#FF2E63', '#FFC0D0', 260); });
     fs.forEach(function (f, i) { var g = CM + 40 + i * 40, cx = f.x - 6, cy = GY - 34;
-      c.fx.push({ type: 'line', g0: g - 10, x0: cx - 16, y0: cy - 16, x1: cx + 16, y1: cy + 16, w: 4, col: '#E4C8FF', deep: '#B060FF', life: 280 }); c.fx.push({ type: 'line', g0: g, x0: cx + 16, y0: cy - 16, x1: cx - 16, y1: cy + 16, w: 4, col: '#E4C8FF', deep: '#B060FF', life: 280 });
+      c.fx.push({ type: 'line', g0: g - 10, x0: cx - 24, y0: cy - 24, x1: cx + 24, y1: cy + 24, w: 6, col: '#E4C8FF', deep: '#B060FF', life: 300 }); c.fx.push({ type: 'line', g0: g, x0: cx + 24, y0: cy - 24, x1: cx - 24, y1: cy + 24, w: 6, col: '#E4C8FF', deep: '#B060FF', life: 300 });
       if (i === 0) kill(t, f, g, { dmg: 160, death: 'star', launch: [180, -560, 12], stop: 120, shake: 6, big: 1, col: '#B060FF', ncol: COL.pale, nshade: '#B060FF', num: [0, -8] });
       else hit(t, f, g, { dmg: 160, kb: 8, stop: 0, shake: 2, star: 10, col: '#E4C8FF', sparks: 6, num: [0, -8 - i * 6] }); });
     return fin(t, 1750, L[2] + LK + 60);
   });
 
   /* ================================================================ CREW 3. NETTLE: STING OPERATION (epic): a rain of jellyfish, a heal on us */
-  function jelly(X, x, y, g, ph) { x = R(x); y = R(y); var sq = (Math.floor((g + ph) / 140) & 1), W0 = sq ? [6, 9, 11, 11] : [5, 7, 9, 9, 9], i, j;
-    for (i = 0; i < 5; i++) { var tx = x - 4 + i * 2, ln = 4 + ((i + Math.floor((g + ph) / 120)) % 4); for (j = 0; j < ln; j++) { var wx = tx + ((j + Math.floor((g + ph) / 100)) % 2); rect(X, OUT, wx - 1, y + W0.length + j - 1, 3, 3); } }
+  function jelly(X, x, y, g, ph, s) { s = s || 1; x = R(x); y = R(y); var sq = (Math.floor((g + ph) / 140) & 1), B0 = sq ? [6, 9, 11, 11] : [5, 7, 9, 9, 9], W0 = [], i, j, nt = s > 1 ? 7 : 5, sp = s > 1 ? 3 : 2;   // s 2: the same jellyfish drawn twice as big on the same 1-art-px grid
+    B0.forEach(function (w) { for (var r = 0; r < s; r++) W0.push(w * s - (w * s % 2 ? 0 : 1)); });
+    function tl(i2) { return (4 + ((i2 + Math.floor((g + ph) / 120)) % 4)) * s; }
+    for (i = 0; i < nt; i++) { var tx = x - (nt >> 1) * sp + i * sp; for (j = 0; j < tl(i); j++) { var wx = tx + ((j + Math.floor((g + ph) / 100)) % 2); rect(X, OUT, wx - 1, y + W0.length + j - 1, 3, 3); } }
     for (i = 0; i < W0.length; i++) rect(X, OUT, x - (W0[i] >> 1) - 1, y + i - 1, W0[i] + 2, 3);
-    for (i = 0; i < 5; i++) { var tx2 = x - 4 + i * 2, ln2 = 4 + ((i + Math.floor((g + ph) / 120)) % 4); for (j = 0; j < ln2; j++) rect(X, j & 1 ? '#FF5CA8' : '#FFD6EC', tx2 + ((j + Math.floor((g + ph) / 100)) % 2), y + W0.length + j, 1, 1); }
-    for (i = 0; i < W0.length; i++) rect(X, i === 0 ? '#FFD6EC' : i === W0.length - 1 ? '#C8508F' : '#FF8FC6', x - (W0[i] >> 1), y + i, W0[i], 1);
-    rect(X, '#3A1030', x - 2, y + W0.length - 3, 1, 2); rect(X, '#3A1030', x + 2, y + W0.length - 3, 1, 2); rect(X, '#FFFFFF', x - 3, y + 1, 2, 1); }
+    for (i = 0; i < nt; i++) { var tx2 = x - (nt >> 1) * sp + i * sp; for (j = 0; j < tl(i); j++) rect(X, (j >> (s - 1)) & 1 ? '#FF5CA8' : '#FFD6EC', tx2 + ((j + Math.floor((g + ph) / 100)) % 2), y + W0.length + j, 1, 1); }
+    for (i = 0; i < W0.length; i++) rect(X, i < s ? '#FFD6EC' : i >= W0.length - s ? '#C8508F' : (s > 1 && i > W0.length / 2 && (i & 1)) ? '#E870AE' : '#FF8FC6', x - (W0[i] >> 1), y + i, W0[i], 1);
+    rect(X, '#3A1030', x - 2 * s, y + W0.length - 3 * s, s, 2 * s); rect(X, '#3A1030', x + 2 * s, y + W0.length - 3 * s, s, 2 * s); rect(X, '#FFFFFF', x - 3 * s, y + s, 2 * s, s); }
   reg('nettle', { name: 'STING OPERATION', rarity: 'epic', slot: 'CREW', who: 'NETTLE', idea: 'She throws her jellyfish hat up; it bursts into little jellyfish that drift down and sting every enemy while green crosses heal us.',
     nums: { dmg: '45/s', hits: '8 STINGS', rech: '14 s', reach: 'ALL + HEAL' }, main: { box: [110, 20, 240, 110] } }, function () {
     var t = T({ name: 'STING OPERATION', crowd: [['m1_powder', FOD], ['m1_swinger', REG], ['m1_keg', REG]] }), c = t.c, fs = t.foes, nh = mate('nettle'), TR = '#FF8FC6';
-    var THR = 240, POP = 440, KG = 1400, HEAD = [MX + 1, GY - 50], TOP = [128, 14], J = [];
-    for (var j = 0; j < 9; j++) { var fi = j % 3, k = Math.floor(j / 3); J.push({ f: fs[fi], fi: fi, ox: [-9, 1, 10][k], a: -PI * 0.9 + j * 0.2, arr: POP + 360 + fi * 70 + k * 130, ph: j * 37 }); }
+    var THR = 240, POP = 440, KG = 1400, HEAD = [t.mx + 1, t.MG - 50], TOP = [R((fs[0].x + t.last) / 2) - 6, 14], J = [];
+    for (var j = 0; j < 3 * fs.length; j++) { var fi = j % fs.length, k = Math.floor(j / fs.length); J.push({ f: fs[fi], fi: fi, ox: [-12, 1, 13][k], a: -PI * 0.9 + j * 0.2, arr: POP + 360 + fi * 70 + k * 130, ph: j * 37, big: k === 1 }); }
     function jp(q, g) { if (g < POP) return null; var p = q.f.posAt(Math.min(g, q.f.death ? q.f.death.g : g)), tx = p.x - 6 + q.ox, ty = p.y - 70, s0 = [TOP[0] + Math.cos(q.a) * 24, TOP[1] + 8 + Math.sin(q.a) * 8];
       if (g < POP + 80) { var u0 = eo((g - POP) / 80); return [lerp(TOP[0], s0[0], u0), lerp(TOP[1], s0[1], u0)]; }
       if (g < q.arr) { var u = (g - POP - 80) / (q.arr - POP - 80), s = u * u * (3 - 2 * u); return [lerp(s0[0], tx, s) + Math.sin(g / 90 + q.ph) * 3 * (1 - u), lerp(s0[1], ty, s)]; }
       return [tx, ty + ((Math.floor((g + q.ph) / 140) & 1) ? 1 : 0)]; }
-    M(t, nh, TR, function (g) { if (g < 60) return idleP(g, MX); if (g < THR) return { anim: 'cast', tick: Math.min(1, Math.floor((g - 60) / 90)), x: MX - 1, nw: 1, sx: 1.05, sy: 0.95 }; if (g < THR + 240) return { anim: 'cast', tick: 2 + (g > THR + 60 ? 1 : 0), x: MX + 1, nw: 1 }; if (g < KG + 300) return { anim: 'victory', tick: Math.min(5, Math.floor((g - THR - 240) / 70)), x: MX, nw: 1 }; return idleP(g, MX); });
-    t.mate(function (g) { if (g < 560 || g > 1100 || (Math.floor(g / 90) & 1)) return null; return { h: E.hero, anim: 'idle', tick: Math.floor(g / 100) % 8, x: HX, mode: 'edge:#7CF08A' }; });   // the heal: a green rim on the captain
+    M(t, nh, TR, function (g) { if (g < 60) return idleP(g, t.mx); if (g < THR) return { anim: 'cast', tick: Math.min(1, Math.floor((g - 60) / 90)), x: t.mx - 1, nw: 1, sx: 1.05, sy: 0.95 }; if (g < THR + 240) return { anim: 'cast', tick: 2 + (g > THR + 60 ? 1 : 0), x: t.mx + 1, nw: 1 }; if (g < KG + 300) return { anim: 'victory', tick: Math.min(5, Math.floor((g - THR - 240) / 70)), x: t.mx, nw: 1 }; return idleP(g, t.mx); });
+    t.mate(function (g) { if (g < 560 || g > 1100 || (Math.floor(g / 90) & 1)) return null; return { h: E.hero, anim: 'idle', tick: Math.floor(g / 100) % 8, x: t.hx, mode: 'edge:#7CF08A' }; });   // the heal: a green rim on the captain
     t.paint('front', function (X, g) { if (g < THR) { jelly(X, HEAD[0], HEAD[1] - 2, g, 0); return; }   // the hat, its flight, the rain
-      if (g < POP) { var u = (g - THR) / (POP - THR); jelly(X, lerp(HEAD[0], TOP[0], u), lerp(HEAD[1], TOP[1], u) - Math.sin(PI * u) * 22, g, 0); return; }
-      J.forEach(function (q) { if (q.f.death && g > q.f.death.g + 120) return; if (q.f.unkilled && g > q.f.unkilled + 60) return; var p = jp(q, g); if (p) jelly(X, p[0], p[1], g, q.ph); }); });
+      if (g < POP) { var u = (g - THR) / (POP - THR); jelly(X, lerp(HEAD[0], TOP[0], u), lerp(HEAD[1], TOP[1], u) - Math.sin(PI * u) * 22, g, 0, u > 0.45 ? 2 : 1); return; }
+      J.forEach(function (q) { if (q.f.death && g > q.f.death.g + 120) return; var p = jp(q, g); if (p) jelly(X, p[0], p[1] - (q.big ? 10 : 0), g, q.ph, q.big ? 2 : 1); }); });
     t.paint('front', function (X, g) { fs.forEach(function (f, i) { var a0 = J[i].arr; if (g < a0 || (f.death && g > f.death.g)) return; var p = f.posAt(g), rr = rng(Math.floor(g / 70) + i * 13);   // stings + poison bubbles
         for (var k = 0; k < 3; k++) rect(X, k & 1 ? '#FFFFFF' : '#FF5CA8', p.x - 14 + rr() * 16, p.y - 60 + rr() * 12, 2, 2);
         for (k = 0; k < 4; k++) { var bt = (g - a0 + k * 150) % 600, bx = p.x - 12 + ((k * 7 + i * 3) % 14), by = p.y - 20 - bt * 0.06; X.fillStyle = OUT; disc(X, bx, by, 2, 1); X.fillStyle = k & 1 ? '#7CE04A' : '#B060FF'; disc(X, bx, by, 1, 1); } }); });
-    t.paint('front', function (X, g) { if (g < 560 || g > 1300) return; for (var k = 0; k < 6; k++) { var a = (g - 560 - k * 90); if (a < 0 || a > 600) continue; var bx = k < 3 ? HX - 12 + k * 12 : MX - 10 + (k - 3) * 10; cross(X, bx + Math.sin(a / 100 + k) * 2, GY - 20 - a * 0.07, '#5CE06A', '#E8FFE0'); } });
-    ringFx(c, 560, HX, GY, 30, '#5CE06A', '#B8F07C', 360, 0.25); ringFx(c, 620, MX, GY, 24, '#5CE06A', '#B8F07C', 360, 0.25);
-    ringFx(c, POP, TOP[0], TOP[1] + 4, 26, '#FF8FC6', '#FFD6EC', 260); parts(c, POP, TOP[0], TOP[1] + 4, 12, ['#FFD6EC', '#FF8FC6', '#FFFFFF'], { spd: [60, 160], grav: 200, life: 420 });
+    t.paint('front', function (X, g) { if (g < 560 || g > 1300) return; for (var k = 0; k < 6; k++) { var a = (g - 560 - k * 90); if (a < 0 || a > 600) continue; var bx = k < 3 ? t.hx - 12 + k * 12 : t.mx - 10 + (k - 3) * 10; cross(X, bx + Math.sin(a / 100 + k) * 2, (k < 3 ? GY : t.MG) - 20 - a * 0.07, '#5CE06A', '#E8FFE0'); } });
+    ringFx(c, 560, t.hx, GY, 30, '#5CE06A', '#B8F07C', 360, 0.25); ringFx(c, 620, t.mx, t.MG, 24, '#5CE06A', '#B8F07C', 360, 0.25);
+    ringFx(c, POP, TOP[0], TOP[1] + 8, 48, '#FF8FC6', '#FFD6EC', 340); ringFx(c, POP + 60, TOP[0], TOP[1] + 8, 30, '#B060FF', '#FFD6EC', 300); parts(c, POP, TOP[0], TOP[1] + 8, 22, ['#FFD6EC', '#FF8FC6', '#FFFFFF'], { spd: [80, 220], grav: 200, life: 520 });
     fs.forEach(function (f, i) { J.filter(function (q) { return q.fi === i; }).forEach(function (q, k) { hit(t, f, q.arr, { dmg: i === 0 ? 45 : 0, kb: 1, stop: i === 0 && k === 0 ? 50 : 0, shake: 1, star: 6, col: '#FF8FC6', sparks: 4, sparkCols: ['#FF5CA8', '#FFFFFF'], num: [k * 6 - 6, -4 - k * 8] }); });
       if (i === 0) kill(t, f, KG, { dmg: 120, death: 'bounce', launch: [40, -200, 0], tint: 'tint:#7CE04A:0.22', stop: 120, shake: 5, star: 10, col: '#7CE04A', ncol: COL.pale, nshade: '#3FBF5F', num: [0, -8] });
       else kill(t, f, KG + i * 50, { dmg: 120, death: 'bounce', launch: [40 + i * 20, -200, 0], tint: 'tint:#7CE04A:0.22', stop: 0, shake: 2, star: 8, col: '#7CE04A', num: [0, -8 - i * 6] });
       parts(c, KG + i * 50, f.x - 6, GY - 60, 8, ['#FFD6EC', '#FF8FC6'], { spd: [60, 140], life: 400 }); });
-    return fin(t, 1900, J[6].arr + 30);
+    return fin(t, 1900, J[2 * fs.length].arr + 30);
   });
 
   /* ================================================================ CREW 4. FATHOM: ECHO (epic): a ghost of the captain replays the strike, then echoes of the echo */
@@ -412,13 +458,13 @@
   reg('fathom', { name: 'ECHO', rarity: 'epic', slot: 'CREW', who: 'FATHOM', idea: 'Two knocks on the diving helmet (sonar rings); a teal ghost of the captain steps out and replays a strike, then echoes of the echo.',
     nums: { dmg: '70%', hits: 'COPY + 2 ECHOES', rech: '16 s', reach: 'COPY' }, main: { box: [86, 60, 160, 132] } }, function () {
     var t = T({ name: 'ECHO', crowd: [['m1_brawler', REG], ['m1_powder', FOD], ['m1_hatch', REG]] }), c = t.c, fs = t.foes, f = t.f, fh = mate('fathom'), TR = '#19D3C5';
-    var K1 = 140, K2 = 320, STR = [700, 980, 1240], GX = 116, HP = [MX + 1, GY - 47];
-    M(t, fh, TR, function (g) { var k = (g >= K1 - 60 && g < K1 + 40) || (g >= K2 - 60 && g < K2 + 40); if (k) return { anim: 'cast', tick: 1, x: MX, nw: 1 }; if (g >= K2 + 40 && g < STR[2] + 200) return { anim: 'cast', tick: 3, x: MX, nw: 1 }; return idleP(g, MX); });
+    var K1 = 140, K2 = 320, STR = [700, 980, 1240], GX = f.x - 26, HP = [t.mx + 1, t.MG - 47];
+    M(t, fh, TR, function (g) { var k = (g >= K1 - 60 && g < K1 + 40) || (g >= K2 - 60 && g < K2 + 40); if (k) return { anim: 'cast', tick: 1, x: t.mx, nw: 1 }; if (g >= K2 + 40 && g < STR[2] + 200) return { anim: 'cast', tick: 3, x: t.mx, nw: 1 }; return idleP(g, t.mx); });
     t.paint('front', function (X, g) { var bob = (g >= K1 && g < K1 + 50) || (g >= K2 && g < K2 + 50) ? 1 : 0, fl = (g >= K1 && g < K1 + 90) || (g >= K2 && g < K2 + 90) || STR.some(function (s) { return g >= s && g < s + 60; }); helmet(X, HP[0], HP[1] + bob, fl); });
     var MODES = [['tint:#19D3C5:0.62', '#B8FFF2'], ['tint:#19D3C5:0.78', null], ['tint:#0E6A70:0.8', null]];
     STR.forEach(function (s, e) { var b = s - 80, appear = b - 160;   // ghost e: steps out of the captain, thrusts, breaks into bubbles
       t.mate(function (g) { if (g < appear || g > s + 220) return null; var p;
-        if (g < b) p = window.BEATS.hop(g, appear, 160, HX, GX, 14, GY, GY, TR); else p = E.swing2(g, b, { kind: 'c', ant: 50, str: 30, lunge: 12, x: GX, trail: TR });
+        if (g < b) p = window.BEATS.hop(g, appear, 160, t.hx, GX, 14 + R(Math.abs(GX - t.hx) * 0.06), GY, GY, TR); else p = E.swing2(g, b, { kind: 'c', ant: 50, str: 30, lunge: 12, x: GX, trail: TR });
         p.h = E.hero; p.mode = MODES[e][0]; p.outline = MODES[e][1]; p.trail = TR; if (g > s + 150 && (Math.floor(g / 33) & 1)) return null; return p; });
       parts(c, s + 180, GX + 4, GY - 30, 14, ['#B8FFF2', '#19D3C5', '#0E6A70'], { spd: [30, 90], ang: [-2.2, -0.9], grav: -80, life: 600, size: e === 0 ? 2 : 1, seed: 30 + e });
       c.fx.push({ type: 'arc', g0: s - 18, x: GX + 18, y: GY - 34, r: 26 - e * 3, a0: -1.2, a1: 1.0, th: 7 - e * 2, life: 180, col: '#19D3C5', edge: '#B8FFF2', deep: '#0E6A70' });
@@ -434,21 +480,21 @@
   reg('kuroshio', { name: 'ONE STROKE', rarity: 'legendary', slot: 'CREW', who: 'KUROSHIO', idea: 'Silence; he is suddenly past the whole row; one gold line hangs in the air; he sheathes and every enemy falls in two at once.',
     nums: { dmg: '900', hits: '1', rech: '18 s', reach: 'WHOLE ROW' }, main: { box: [40, 80, 256, 110] } }, function () {
     var t = T({ name: 'ONE STROKE', crowd: [['m1_swinger', REG], ['m1_brawler', REG], ['m1_chief', ELI]] }), c = t.c, fs = t.foes, kh = mate('kuroshio'), TR = '#FFD23C';
-    var GL = 420, D0 = 520, D1 = 590, SH = 1240, HOME = 1620, KX2 = 240, LY = GY - 31;
-    function kx(g) { return g < D0 ? MX : g < D1 ? lerp(MX, KX2, (g - D0) / (D1 - D0)) : g < HOME ? KX2 : null; }
-    M(t, kh, TR, function (g) { if (g < 200) return idleP(g, MX); if (g < D0) return { anim: 'crouch', tick: 3, x: MX, nw: 1, sx: 1.04, sy: 0.96 };
+    var GL = 420, D0 = 520, D1 = 600, SH = 1240, HOME = 1620, KX2 = t.last + (t.boss ? 64 : 26), LY = GY - 31;
+    function kx(g) { return g < D0 ? t.mx : g < D1 ? lerp(t.mx, KX2, (g - D0) / (D1 - D0)) : g < HOME ? KX2 : null; }
+    M(t, kh, TR, function (g) { if (g < 200) return idleP(g, t.mx); if (g < D0) return { anim: 'crouch', tick: 3, x: t.mx, nw: 1, sx: 1.04, sy: 0.96 };
       if (g < D1) return { anim: 'dash', tick: 0, x: kx(g), nw: 1, ghosts: 1, ghostCol: '#A8741A' }; if (g < SH) return { anim: 'flurry_c', tick: 2, x: KX2, nw: 1 };
-      if (g < HOME) return { anim: 'idle', tick: 0, x: KX2, nw: 1 }; if (g < HOME + 300) { var p = window.BEATS.hop(g, HOME, 300, KX2, MX, 34, GY, GY, TR); p.nw = 1; return p; } return idleP(g, MX); });
+      if (g < HOME) return { anim: 'idle', tick: 0, x: KX2, nw: 1 }; if (g < HOME + 300) { var p = window.BEATS.hop(g, HOME, 300, KX2, t.mx, 34 + R(Math.abs(KX2 - t.mx) * 0.05), GY, GY, TR); p.nw = 1; return p; } return idleP(g, t.mx); });
     t.paint('front', function (X, g) { var x = kx(g); if (x === null || (g >= D0 && g < D1)) return;   // the scabbard at his hip; the bare blade after the cut
-      if (g < D1 || g >= SH) { var y = GY - 26; rect(X, OUT, x - 10, y - 1, 21, 4); rect(X, '#1C2233', x - 9, y, 15, 2); rect(X, '#3A4660', x - 9, y, 15, 1); rect(X, '#FFD23C', x + 6, y - 1, 2, 4); rect(X, '#8A5A30', x + 8, y, 3, 2); }
+      if (g < D1 || g >= SH) { var y = (x === t.mx ? t.MG : GY) - 26; rect(X, OUT, x - 10, y - 1, 21, 4); rect(X, '#1C2233', x - 9, y, 15, 2); rect(X, '#3A4660', x - 9, y, 15, 1); rect(X, '#FFD23C', x + 6, y - 1, 2, 4); rect(X, '#8A5A30', x + 8, y, 3, 2); }
       else { X.fillStyle = OUT; pline(X, x + 6, GY - 30, x + 17, GY - 6, 4); X.fillStyle = '#E8F4FF'; pline(X, x + 6, GY - 30, x + 17, GY - 6, 2); X.fillStyle = '#FFD23C'; pline(X, x + 5, GY - 32, x + 7, GY - 28, 2); } });
-    t.paint('front', function (X, g) { if (g < D0 || g > SH + 220) return; var x0 = HX + 16, x1 = Math.min(KX2 - 6, g < D1 ? kx(g) : KX2 - 6), th = g >= SH && g < SH + 60 ? 3 : 2; if (x1 <= x0) return;   // the one gold line
+    t.paint('front', function (X, g) { if (g < D0 || g > SH + 220) return; var x0 = Math.max(t.hx, t.mx) + 16, x1 = Math.min(KX2 - 6, g < D1 ? kx(g) : KX2 - 6), th = g >= SH && g < SH + 60 ? 3 : 2; if (x1 <= x0) return;   // the one gold line
       if (g < SH) { rect(X, OUT, x0, LY - th - 1, x1 - x0, 1); rect(X, OUT, x0, LY + th + 1, x1 - x0, 1); rect(X, '#FFD23C', x0, LY - th, x1 - x0, 2 * th + 1); rect(X, '#FFF6C8', x0, LY, x1 - x0, 1); return; }
       var a = g - SH, sp = R(a * 0.04), cut = R(a * 0.5); [[-1, -sp], [1, sp]].forEach(function (h) { var y = LY + h[1] + (h[0] < 0 ? -2 : 1), w = Math.max(0, x1 - x0 - 2 * cut); rect(X, OUT, x0 + cut, y - 1, w, 4); rect(X, '#FFD23C', x0 + cut, y, w, 2); rect(X, '#FFF6C8', x0 + cut, y + (h[0] < 0 ? 1 : 0), w, 1); }); });
     c.dim = function (g) { return g < 200 ? 0 : g < SH + 200 ? 0.5 * clamp((g - 200) / 200, 0, 1) : 0.5 * (1 - clamp((g - SH - 200) / 300, 0, 1)); };
-    c.fx.push({ type: 'glint', g0: GL, x: MX + 7, y: GY - 27, s: 10, life: 220, col: '#FFF6C8' });
+    c.fx.push({ type: 'glint', g0: GL, x: t.mx + 7, y: t.MG - 27, s: 10, life: 220, col: '#FFF6C8' });
     c.fx.push({ type: 'speed', g0: D0, x0: 0, x1: W, y0: GY - 50, y1: GY - 10, n: 10, seed: 9, life: 200, col: '#FFF6C8' });
-    fs.forEach(function (f, i) { var gi = R(D0 + (f.x - MX) / (KX2 - MX) * (D1 - D0));
+    fs.forEach(function (f, i) { var gi = R(D0 + (f.x - t.mx) / (KX2 - t.mx) * (D1 - D0));
       hit(t, f, gi, { kb: 0, stop: 0, shake: 0, star: 0, sparks: 0 });
       f.pose = function (g) { return g >= gi && g < SH ? { anim: 'hit', tick: 1, keep: 1 } : null; };
       kill(t, f, SH, { dmg: 900, size: 3, death: 'split', stop: i === 0 ? 170 : 0, shake: i === 0 ? 9 : 0, big: i === 0, star: i === 0 ? 0 : 0, sparks: 6, col: '#FFD23C', ncol: COL.gold, nshade: COL.orange, num: [0, -10 - (i & 1) * 12], numLife: 1100 }); });
@@ -460,19 +506,19 @@
   reg('marrow', { name: 'UNSEAL', rarity: 'legendary', slot: 'CREW', who: 'MARROW', idea: 'He tears the bandages off his sealed arm; it grows into a giant bone claw across the deck that crushes ONE enemy in its fist.',
     nums: { dmg: '1,600', hits: '3', rech: '22 s', reach: 'ONE' }, main: { box: [40, 30, 170, 130] } }, function () {
     var t = T({ name: 'UNSEAL', crowd: [['m1_chief', ELI], ['m1_hatch', REG], ['m1_powder', FOD]] }), c = t.c, fs = t.foes, f = t.f, mh = mate('marrow'), TR = '#19D3C5';
-    var GRIP = 120, TEAR = 300, G0 = 420, G1 = 760, GRAB = 820, SQZ = 1040, CRUSH = 1240, R0 = 1400, R1 = 1740, WRAP = 1880, S = [MX + 8, GY - 34];
+    var GRIP = 120, TEAR = 300, G0 = 420, G1 = 760, GRAB = 820, SQZ = 1040, CRUSH = 1240, R0 = 1400, R1 = 1740, WRAP = 1880, S = [t.mx + 8, t.MG - 34];
     function tgt(g) { var p = f.posAt(Math.min(g, CRUSH)); return [p.x - 4, p.y - 52]; }
     function hand(g) { if (g < G0 || g >= R1) return null; var T0 = tgt(Math.max(g, GRAB)), u;
       if (g < G1) u = eo((g - G0) / (G1 - G0)); else if (g < R0) u = 1; else u = 1 - ei((g - R0) / (R1 - R0));
-      var C = [(S[0] + T0[0]) / 2, Math.min(S[1], T0[1]) - 34], end = g < G1 ? [lerp(S[0], T0[0], u), lerp(S[1], T0[1], u)] : g < R0 ? T0 : [lerp(S[0], T0[0], u), lerp(S[1], T0[1], u)]; return { e: end, C: C, u: u }; }
+      var C = [(S[0] + T0[0]) / 2, Math.min(S[1], T0[1]) - 34 - Math.max(0, T0[0] - S[0] - 100) * 0.12], end = g < G1 ? [lerp(S[0], T0[0], u), lerp(S[1], T0[1], u)] : g < R0 ? T0 : [lerp(S[0], T0[0], u), lerp(S[1], T0[1], u)]; return { e: end, C: C, u: u }; }
     function open(g) { if (g < GRAB - 70) return 1; if (g < GRAB) return 1 - (g - GRAB + 70) / 70; var rel = f.unkilled || CRUSH + 50; if (g < rel) return 0; return clamp((g - rel) / 120, 0, 1); }
-    M(t, mh, TR, function (g) { if (g < GRIP) return idleP(g, MX); if (g < TEAR) return { anim: 'crouch', tick: 0, x: MX - 1, nw: 1, sx: 1.05, sy: 0.95 }; if (g < R1) return { anim: 'palm', tick: 4, x: MX + 2, nw: 1 }; return idleP(g, MX); });
-    t.paint('back', function (X, g) { if (g < TEAR || g > R1 + 100) return; flatRings(X, MX + 2, GY + 1, [26, 15], ['#0E3A40', '#156A6A'], 0.2); });
-    t.paint('front', function (X, g) { var wrapOn = g < TEAR || g >= WRAP, x = MX + 2;   // the bandaged arm, the strips tearing off
+    M(t, mh, TR, function (g) { if (g < GRIP) return idleP(g, t.mx); if (g < TEAR) return { anim: 'crouch', tick: 0, x: t.mx - 1, nw: 1, sx: 1.05, sy: 0.95 }; if (g < R1) return { anim: 'palm', tick: 4, x: t.mx + 2, nw: 1 }; return idleP(g, t.mx); });
+    t.paint('back', function (X, g) { if (g < TEAR || g > R1 + 100) return; flatRings(X, t.mx + 2, t.MG + 1, [26, 15], ['#0E3A40', '#156A6A'], 0.2); });
+    t.paint('front', function (X, g) { var wrapOn = g < TEAR || g >= WRAP, x = t.mx + 2, GY = t.MG;   // the bandaged arm, the strips tearing off
       if (wrapOn) { for (var i = 0; i < 4; i++) { rect(X, OUT, x + 4 + i - 1, GY - 29 + i * 3 - 1, 6, 4); } for (i = 0; i < 4; i++) { rect(X, '#EFE6D0', x + 4 + i, GY - 29 + i * 3, 4, 2); rect(X, '#3A3448', x + 4 + i, GY - 27 + i * 3, 4, 1); } rect(X, '#19D3C5', x + 9, GY - 17, 2, 2); }
       if (g >= TEAR && g < TEAR + 700) { var a = g - TEAR; for (var k = 0; k < 5; k++) { var sx = x + 6 - a * (0.03 + k * 0.012), sy = GY - 26 - a * (0.06 + (k % 3) * 0.02) + 0.00012 * a * a; raster(X, function (dx, dy) { return Math.abs(dx) <= 1 && Math.abs(dy) <= 4 ? (Math.abs(dy) < 1 ? '#3A3448' : '#EFE6D0') : null; }, sx, sy, a * 0.01 * (k + 1), [-3, -6, 3, 6]); } } });
     t.paint('front', function (X, g) { var hd = hand(g); if (!hd) return; var pts = [], n = 26, i;   // the arm: a tube of bone and shadow, teal seals glowing
-      for (i = 0; i <= n; i++) { var s = i / n, b = bez(S, [S[0] + 6, S[1] - 20], hd.C, hd.e, s); pts.push([b[0], b[1], R(lerp(5, 9, s))]); }
+      for (i = 0; i <= n; i++) { var s = i / n, b = bez(S, [S[0] + 6, S[1] - 20], hd.C, hd.e, s); pts.push([b[0], b[1], R(lerp(6, 11, s))]); }
       tube(X, pts, '#2E2A3E', '#4A4460');
       for (i = 3; i < n; i += 4) { rect(X, '#19D3C5', pts[i][0] - 1, pts[i][1] - 1, 2, 2); rect(X, '#B8FFF2', pts[i][0] - 1, pts[i][1] - 1, 1, 1); }
       for (i = 5; i < n - 2; i += 5) { var px = R(pts[i][0]), py = R(pts[i][1] - pts[i][2] - 1); rect(X, OUT, px - 2, py - 3, 5, 4); rect(X, '#EFE6D0', px - 1, py - 2, 3, 2); rect(X, '#EFE6D0', px, py - 3, 1, 1); }
@@ -483,7 +529,7 @@
       [[-6, -9], [0, -12], [6, -9]].forEach(function (kn) { X.fillStyle = OUT; disc(X, cx + kn[0], cy + kn[1], 3, 1); X.fillStyle = '#EFE6D0'; disc(X, cx + kn[0], cy + kn[1], 2, 1); });
       rect(X, '#19D3C5', cx - 3, cy - 1, 6, 3); rect(X, '#B8FFF2', cx - 2, cy, 4, 1); });
     c.dim = function (g) { return g < TEAR ? 0 : g < R1 ? 0.35 * clamp((g - TEAR) / 150, 0, 1) : 0.35 * (1 - clamp((g - R1) / 200, 0, 1)); };
-    parts(c, TEAR, MX + 8, GY - 24, 12, ['#19D3C5', '#B8FFF2'], { spd: [60, 160], life: 420 }); ringFx(c, TEAR, MX + 8, GY - 22, 24, '#19D3C5', '#B8FFF2', 300);
+    parts(c, TEAR, t.mx + 8, t.MG - 24, 12, ['#19D3C5', '#B8FFF2'], { spd: [60, 160], life: 420 }); ringFx(c, TEAR, t.mx + 8, t.MG - 22, 24, '#19D3C5', '#B8FFF2', 300);
     f.lift = function (g) { return g < GRAB ? 0 : -24 * eo((g - GRAB) / 200); };
     f.pose = function (g) { return g >= GRAB && g < CRUSH ? { anim: 'hurt_air', tick: (Math.floor(g / 70) & 1) ? 0 : 2, keep: 1, dx: g >= SQZ && g < SQZ + 120 ? ((Math.floor(g / 30) & 1) ? 1 : -1) : 0 } : null; };
     hit(t, f, GRAB, { dmg: 300, kb: 0, stop: 90, shake: 5, star: 0, sparks: 8, sparkCols: ['#19D3C5', '#EFE6D0'], num: [-10, -10] });
@@ -501,17 +547,17 @@
   reg('barnaby', { name: 'STILL GOT IT', rarity: 'legendary', slot: 'CREW', who: 'BARNABY', idea: 'The old man is asleep (snot bubble); he wakes, hurls one harpoon flat through the row and hauls them into one heap; then dozes off again.',
     nums: { dmg: '700', hits: '1 + HAUL', rech: '15 s', reach: 'PIERCE' }, main: { box: [56, 70, 256, 112] } }, function () {
     var t = T({ name: 'STILL GOT IT', crowd: [['m1_gunner', REG], ['m1_swinger', REG], ['m1_brawler', REG]] }), c = t.c, fs = t.foes, bh = mate('barnaby'), TR = '#C9A87C';
-    var WAKE = 420, UP = 640, THR = 840, FLY = 130, HL = [1160, 1280, 1400], CRASH = 1460, NAP = 1900, END = 252;
-    function hp(g) { if (g < THR) return null; var u = clamp((g - THR) / FLY, 0, 1), x = lerp(MX + 16, END, u), y = lerp(GY - 48, GY - 34, u) - Math.sin(PI * u) * 14, dy = (GY - 34 - (GY - 48)) - Math.cos(PI * u) * PI * 14, a = Math.atan2(dy, END - MX - 16);
+    var WAKE = 420, UP = 640, THR = 840, FLY = 170, HL = [1160, 1280, 1400], CRASH = 1460, NAP = 1900, END = t.last + 34, MG = t.MG;
+    function hp(g) { if (g < THR) return null; var u = clamp((g - THR) / FLY, 0, 1), x = lerp(t.mx + 16, END, u), y = lerp(MG - 48, GY - 34, u) - Math.sin(PI * u) * 14, dy = (GY - 34 - (MG - 48)) - Math.cos(PI * u) * PI * 14, a = Math.atan2(dy, END - t.mx - 16);
       if (u >= 1) { a = 0.05; y = GY - 34; var pull = 0; HL.forEach(function (h, k) { if (g >= h) pull += 10 * eo(Math.min(1, (g - h) / 80)); }); x = END - pull + (g < HL[0] ? ((Math.floor(g / 40) & 1) ? 1 : 0) : 0); } return { x: x, y: y, a: a, u: u }; }
-    M(t, bh, TR, function (g) { if (g < WAKE) return { anim: 'crouch', tick: 3, x: MX, sx: 1.02, sy: 0.96 }; if (g < UP) return { anim: 'getup', tick: Math.min(3, Math.floor((g - WAKE) / 55)), x: MX };
-      if (g < THR - 120) return idleP(g, MX); if (g < THR) return { anim: 'flurry_c', tick: 0, x: MX - 3, sx: 1.05, sy: 0.95 };
-      if (g < THR + 220) return { anim: 'flurry_c', tick: 1, x: MX + 4, nw: 1 }; if (g < HL[0] - 60) return { anim: 'idle', tick: 0, x: MX, nw: 1 };
-      if (g < CRASH + 60) { var j = HL.some(function (h) { return g >= h && g < h + 70; }); return { anim: 'crouch', tick: 0, x: MX - (j ? 4 : 2), nw: 1, sx: j ? 1.08 : 1, sy: j ? 0.92 : 1 }; }
-      if (g < NAP) return { anim: 'victory', tick: Math.min(5, Math.floor((g - CRASH - 60) / 70)), x: MX, nw: 1 }; return { anim: 'crouch', tick: 3, x: MX, nw: 1, sx: 1.02, sy: 0.96 }; });
+    M(t, bh, TR, function (g) { if (g < WAKE) return { anim: 'crouch', tick: 3, x: t.mx, sx: 1.02, sy: 0.96 }; if (g < UP) return { anim: 'getup', tick: Math.min(3, Math.floor((g - WAKE) / 55)), x: t.mx };
+      if (g < THR - 120) return idleP(g, t.mx); if (g < THR) return { anim: 'flurry_c', tick: 0, x: t.mx - 3, sx: 1.05, sy: 0.95 };
+      if (g < THR + 220) return { anim: 'flurry_c', tick: 1, x: t.mx + 4, nw: 1 }; if (g < HL[0] - 60) return { anim: 'idle', tick: 0, x: t.mx, nw: 1 };
+      if (g < CRASH + 60) { var j = HL.some(function (h) { return g >= h && g < h + 70; }); return { anim: 'crouch', tick: 0, x: t.mx - (j ? 4 : 2), nw: 1, sx: j ? 1.08 : 1, sy: j ? 0.92 : 1 }; }
+      if (g < NAP) return { anim: 'victory', tick: Math.min(5, Math.floor((g - CRASH - 60) / 70)), x: t.mx, nw: 1 }; return { anim: 'crouch', tick: 3, x: t.mx, nw: 1, sx: 1.02, sy: 0.96 }; });
     function bubble(X, x, y, r) { r = R(r); if (r < 1) return; X.fillStyle = OUT; disc(X, x, y, r + 1, 1); X.fillStyle = '#9FE8FF'; disc(X, x, y, r, 1); X.fillStyle = '#E8FFF9'; disc(X, x - R(r * 0.4), y - R(r * 0.4), Math.max(0, R(r * 0.35)), 1); }
-    t.paint('front', function (X, g) { if (g < WAKE) bubble(X, MX + 10, GY - 38, 2 + 3 * Math.abs(Math.sin(g / 220))); if (g > NAP + 150) bubble(X, MX + 10, GY - 38, Math.min(5, (g - NAP - 150) / 70)); });
-    t.paint('front', function (X, g) { var h = hp(g); if (!h || g > CRASH + 60) return; var tl = [h.x - Math.cos(h.a) * 57, h.y - Math.sin(h.a) * 57], hand = [MX + 10, GY - 38], taut = g >= HL[0] - 60, n = Math.max(2, Math.floor(Math.hypot(tl[0] - hand[0], tl[1] - hand[1]) / 2)), i, pts = [];   // the rope, the harpoon
+    t.paint('front', function (X, g) { if (g < WAKE) bubble(X, t.mx + 10, MG - 38, 2 + 3 * Math.abs(Math.sin(g / 220))); if (g > NAP + 150) bubble(X, t.mx + 10, MG - 38, Math.min(5, (g - NAP - 150) / 70)); });
+    t.paint('front', function (X, g) { var h = hp(g); if (!h || g > CRASH + 60) return; var tl = [h.x - Math.cos(h.a) * 57, h.y - Math.sin(h.a) * 57], hand = [t.mx + 10, MG - 38], taut = g >= HL[0] - 60, n = Math.max(2, Math.floor(Math.hypot(tl[0] - hand[0], tl[1] - hand[1]) / 2)), i, pts = [];   // the rope, the harpoon
       for (i = 0; i <= n; i++) { var q = i / n; pts.push([lerp(hand[0], tl[0], q), lerp(hand[1], tl[1], q) + (taut ? 0 : Math.sin(PI * q) * 7 * h.u)]); }
       X.fillStyle = OUT; for (i = 0; i < pts.length; i++) X.fillRect(R(pts[i][0]) - 1, R(pts[i][1]) - 1, 4, 4); for (i = 0; i < pts.length; i++) { X.fillStyle = (i >> 1) & 1 ? '#8A6A3C' : '#C9A87C'; X.fillRect(R(pts[i][0]), R(pts[i][1]), 2, 2); }
       raster(X, function (x, y) { return harpoonFn(x / 1.5, y / 1.5); }, h.x, h.y, h.a, [-60, -9, 18, 9]); });
@@ -519,11 +565,11 @@
     fs.forEach(function (f, i) { hit(t, f, TP[i], { dmg: [250, 200, 160][i], kb: 2, stop: i === 0 ? 80 : 0, shake: i === 0 ? 5 : 1, star: 12, col: '#DDE8F4', sparks: 8, num: [0, -8 - i * 8] });
       f.pose = function (g) { return g >= TP[i] && g < CRASH ? { anim: 'hurt_air', tick: (Math.floor((g + i * 50) / 80) & 1) ? 0 : 2, keep: 1 } : null; };
       if (i > 0) HL.forEach(function (h) { hit(t, f, h, { kb: -[0, 12, 18][i], stop: 0, shake: i === 2 ? 2 : 0, star: 0, sparks: 0 }); }); });
-    c.fx.push({ type: 'speed', g0: THR, x0: MX, x1: W, y0: GY - 54, y1: GY - 30, n: 8, seed: 3, life: 220, col: '#FFF4D8' });
-    c.fx.push({ type: 'glint', g0: UP - 40, x: MX + 6, y: GY - 46, s: 9, life: 220, col: '#FFFFFF' }); ringFx(c, WAKE, MX + 10, GY - 38, 12, '#9FE8FF', '#E8FFF9', 200);
-    [0, 1, 2].forEach(function (i) { var f = fs[i]; kill(t, f, CRASH + i * 20, { dmg: [450, 300, 300][i], death: 'launch', launch: [[240, -640, 13], [300, -700, -12], [360, -600, 15]][i], stop: i === 0 ? 160 : 0, shake: i === 0 ? 10 : 0, big: i === 0, col: '#FFD23C', num: [0, -14 - i * 10] }); });
+    c.fx.push({ type: 'speed', g0: THR, x0: t.mx, x1: W, y0: GY - 54, y1: GY - 30, n: 8, seed: 3, life: 220, col: '#FFF4D8' });
+    c.fx.push({ type: 'glint', g0: UP - 40, x: t.mx + 6, y: MG - 46, s: 9, life: 220, col: '#FFFFFF' }); ringFx(c, WAKE, t.mx + 10, MG - 38, 12, '#9FE8FF', '#E8FFF9', 200);
+    fs.forEach(function (f, i) { kill(t, f, CRASH + i * 20, { dmg: [450, 300, 300][i], death: 'launch', launch: [[240, -640, 13], [300, -700, -12], [360, -600, 15]][i], stop: i === 0 ? 160 : 0, shake: i === 0 ? 10 : 0, big: i === 0, col: '#FFD23C', num: [0, -14 - i * 10] }); });
     window.BEATS.boom(c, CRASH, fs[0].x + 4, GY - 26, { r: 50, n: 20, cols: ['#FFD23C', '#FFF4D8'] });
-    return fin(t, 2400, TP[2] + 20);
+    return fin(t, 2400, TP[TP.length - 1] + 20);
   });
 
   /* ================================================================ CREW 8. BISCUIT: SNACK TIME (mythical): the rest of the kraken eats the row */
@@ -540,42 +586,47 @@
   function tentacle(X, P, gr, r0, back) { var pts = [], n = 44, i; for (i = 0; i <= n; i++) { var s = i / n; if (s > gr) break; var b = bez(P[0], P[1], P[2], P[3], s); pts.push([b[0], b[1], Math.max(1, R(lerp(r0, 1.5, s)))]); } if (pts.length < 2) return;
     tube(X, pts, back ? '#5A0E34' : '#8A1A50', back ? '#7A1A48' : '#C02A62');
     for (i = 3; i < pts.length - 3; i += 3) { var a = pts[i + 1], b2 = pts[i - 1], nx = -(a[1] - b2[1]), ny = a[0] - b2[0], l = Math.hypot(nx, ny) || 1, o = pts[i][2] - 1; if (o < 2) continue; var sx = pts[i][0] + nx / l * o, sy = pts[i][1] + ny / l * o; rect(X, '#FF7FA8', sx - 1, sy - 1, 2, 2); rect(X, '#FFC0D0', sx - 1, sy - 1, 1, 1); } }
-  reg('biscuit', { name: 'SNACK TIME', rarity: 'mythical', slot: 'CREW', who: 'BISCUIT', idea: 'The baby kraken in the bucket drops its biscuit among them; its eyes go red; the rest of the kraken rises through their deck and drags the row under.',
-    nums: { dmg: '3,000', hits: '1 + GRAB', rech: '40 s', reach: 'EVERYTHING' }, main: { box: [120, 0, 256, 144] } }, function () {
-    var t = T({ name: 'SNACK TIME', crowd: [['m1_swinger', REG], ['m1_hatch', REG], ['m1_chief', ELI]] }), c = t.c, fs = t.foes;
-    var TOSS = 300, LAND = 620, RED = 740, EYE = 820, T0 = 960, GRAB = 1380, PULL = 1680, BACK = 2160, EAT = 2480, CK = [196, GY - 3];
-    var TE = [T0, T0 + 90, T0 + 40], BG = [[204, T0 + 140, -1], [250, T0 + 200, 1]];
-    function ckPos(g) { if (g < TOSS) return [MX + 11, GY - 17 - ((Math.floor(g / 160) & 1))]; if (g < LAND) { var u = (g - TOSS) / (LAND - TOSS); return [lerp(MX + 11, CK[0], u), lerp(GY - 17, CK[1], u) - Math.sin(PI * u) * 52]; }
-      if (g < BACK) return CK; if (g < EAT) { var v = (g - BACK) / (EAT - BACK); return [lerp(CK[0], MX + 2, v), lerp(CK[1], GY - 24, v) - Math.sin(PI * v) * 60]; } return null; }
+  /* ================================================================ CREW 8. BISCUIT: SNACK TIME (mythical): the kraken under our ship eats the row
+     brief 310-A redo: Biscuit is the crew page's own sprite (the one on our deck: yellow cat-eared baby kraken with a hat, in a bucket; 31 art px, was a 20-px egg);
+     the giant eye rises out of the sea BETWEEN the ships, in full view; the tentacles come up from under OUR ship, arc over their rail and drag the row down. */
+  function biscuitAt(X, x, y, red, flip) { var C = window.C276; if (C && C.drawMate) { try { C.drawMate(X, 'biscuit', R(x), R(y), 1, { plain: true, noShadow: true, red: red, flip: flip }); return; } catch (e) { /* the raster below */ } }
+    raster(X, bucketFn, x, y, 0, [-11, -13, 11, 1]); raster(X, babyFn(red), x, y - 19, 0, [-10, -15, 10, 8]); }
+  reg('biscuit', { name: 'SNACK TIME', rarity: 'mythical', slot: 'CREW', who: 'BISCUIT', idea: 'Biscuit drops his biscuit among them; his eyes go red; the rest of the kraken rises from under our ship, its eye between the ships, and drags the row under.',
+    nums: { dmg: '3,000', hits: '1 + GRAB', rech: '40 s', reach: 'EVERYTHING' }, main: { box: [40, 0, 256, 144] } }, function () {
+    var t = T({ name: 'SNACK TIME', crowd: [['m1_swinger', REG], ['m1_hatch', REG], ['m1_chief', ELI]] }), c = t.c, fs = t.foes, MG = t.MG;
+    var TOSS = 300, LAND = 620, RED = 740, EYE = 800, T0 = 1000, GRAB = 1420, PULL = 1760, BACK = 2240, EAT = 2560;
+    var CK = [R((fs[0].x + t.last) / 2) + 6, GY - 3], gap0 = Math.max(t.hx, t.mx) + 26, gap1 = fs[0].x - 34, EX = R(Math.max(gap0 + 20, (gap0 + gap1) / 2)), EY = GY - 74;
+    var TE = fs.map(function (f, i) { return T0 + [0, 90, 40][i]; }), BASE = fs.map(function (f, i) { return R(lerp(EX + 50, Math.max(EX + 60, fs[0].x - 20), fs.length > 1 ? i / (fs.length - 1) : 0.5)); });   // the arms rise right of the eye: the eye stays in full view
+    var BG = [[EX - 58, T0 - 120, -1], [EX + 66, T0 - 60, 1], [EX - 80, T0 - 180, -1]]; c.paintsMate = 'biscuit';
+    function ckPos(g) { if (g < TOSS) return [t.mx + 11, MG - 30 - ((Math.floor(g / 160) & 1))]; if (g < LAND) { var u = (g - TOSS) / (LAND - TOSS); return [lerp(t.mx + 11, CK[0], u), lerp(MG - 30, CK[1], u) - Math.sin(PI * u) * 64]; }
+      if (g < BACK) return CK; if (g < EAT) { var v = (g - BACK) / (EAT - BACK); return [lerp(CK[0], t.mx + 2, v), lerp(CK[1], MG - 24, v) - Math.sin(PI * v) * 70]; } return null; }
     var red = function (g) { return g >= RED && g < EAT + 80; };
-    t.paint('back', function (X, g) { var bob = (Math.floor(g / 160) & 1) && g < RED ? 1 : 0, sh = red(g) && g < PULL ? ((Math.floor(g / 40) & 1) ? 1 : -1) : 0;   // Biscuit in the bucket
-      raster(X, bucketFn, MX, GY, 0, [-11, -13, 11, 1]); raster(X, babyFn(red(g)), MX + sh, GY - 19 - bob, 0, [-10, -15, 10, 8]);
-      for (var k = 0; k < 4; k++) { var side = k < 2 ? -1 : 1, wig = ((Math.floor(g / 140) + k) & 1), pts = [], bx0 = MX + side * (k % 2 ? 4 : 8);   // little tentacles spilling over the rim
-        for (var j = 0; j <= 6; j++) { var q = j / 6; pts.push([bx0 + side * (2 + q * 4) + (q > 0.7 ? -side * (q - 0.7) * 8 : 0), GY - 13 + q * (k % 2 ? 6 : 10) + (q > 0.6 ? wig : 0), 1]); }
-        tube(X, pts, '#FFD9A0', null); rect(X, '#FF7FA8', pts[3][0], pts[3][1], 1, 1); rect(X, '#FF7FA8', pts[5][0], pts[5][1], 1, 1); }
-      if (g >= EAT && g < EAT + 400) { var ch = Math.floor((g - EAT) / 90) & 1; rect(X, OUT, MX - 2, GY - 15, 5, 3); rect(X, ch ? '#7A3A2A' : '#FF7FA8', MX - 1, GY - 14, 3, 1); } });
-    t.paint('back', function (X, g) { if (g < EYE || g > PULL + 500) return; var u = g < T0 + 200 ? eo((g - EYE) / (T0 + 200 - EYE)) : 1 - ei(clamp((g - PULL - 100) / 400, 0, 1)), y = lerp(H + 40, GY - 84, u), bl = g > GRAB + 80 && g < GRAB + 150;   // the eye under their ship
-      raster(X, function (x, yy) { var d = x * x / 900 + yy * yy / 400; if (d > 1) return null; var e = x * x / 420 + yy * yy / (bl ? 4 : 160); if (e <= 1) { if (bl) return '#5A0E34'; var ir = x * x + yy * yy * 1.3; if (ir < 110) { if (Math.abs(yy) < 2.4 && Math.abs(x) < 8) return OUT; if (x < -2 && yy < -3 && ir < 60) return '#FFC0D0'; return ir < 50 ? '#FF5C84' : '#FF2E63'; } return e > 0.8 ? '#C8A0A8' : '#FFE8E0'; } if (yy < 0 && d > 0.7) return '#3A0820'; return yy < -4 ? '#7A1A48' : '#5A0E34'; }, 226, y, -0.08, [-31, -21, 31, 21]); });
-    function wrapP(f, i, g) { var p = f.posAt(Math.min(g, PULL)), bx = f.x + 12, tight = clamp((g - GRAB) / 140, 0, 1), down = g > PULL ? ei(clamp((g - PULL) / 320, 0, 1)) * 170 : 0, w = Math.sin(g / 130 + i) * 4 * (1 - tight);
-      return [[bx, H + 16 + down], [bx + 8 + w, GY - 64 + down], [lerp(p.x - 30, p.x - 20, tight), lerp(GY - 104, GY - 80, tight) + down], [lerp(p.x - 24, p.x - 8, tight) + w, lerp(GY - 44, GY - 32, tight) + down]]; }
-    t.paint('back', function (X, g) { BG.forEach(function (b, k) { if (g < b[1]) return; var gr = eo((g - b[1]) / 360), dn = g > PULL ? ei(clamp((g - PULL) / 320, 0, 1)) * 170 : 0, sw = Math.sin(g / 160 + k * 2) * 14;   // two more, behind
-        tentacle(X, [[b[0], H + 16 + dn], [b[0] + 4, GY - 50 + dn], [b[0] + sw * b[2], GY - 110 + dn], [b[0] - 10 * b[2] + sw, GY - 126 + dn]], gr, 9, true); }); });
-    t.paint('back', function (X, g) { fs.forEach(function (f, i) { if (g < TE[i] - 40 || g > PULL + 600) return; var hx = f.x + 12;   // the holes they come through
-      X.fillStyle = OUT; for (var dy = -3; dy <= 3; dy++) { var w = R(12 * Math.sqrt(1 - dy * dy / 12)); X.fillRect(hx - w, GY + 3 + dy, 2 * w + 1, 1); } X.fillStyle = '#06040C'; for (dy = -2; dy <= 2; dy++) { var w2 = R(10 * Math.sqrt(1 - dy * dy / 8)); X.fillRect(hx - w2, GY + 3 + dy, 2 * w2 + 1, 1); }
-      for (var k = 0; k < 4; k++) { var px = hx - 10 + k * 6; rect(X, OUT, px - 1, GY - 2 - (k & 1) * 2, 4, 4 + (k & 1) * 2); rect(X, '#8A5A34', px, GY - 1 - (k & 1) * 2, 2, 2 + (k & 1) * 2); } }); });
-    t.paint('front', function (X, g) { fs.forEach(function (f, i) { if (g < TE[i]) return; var gr = eo(clamp((g - TE[i]) / 380, 0, 1)); tentacle(X, wrapP(f, i, g), gr, 8, false); }); });
-    t.paint('front', function (X, g) { var p = ckPos(g); if (p) cookie(X, p[0], p[1], g > TOSS && g < LAND ? (Math.floor(g / 60) & 1) : 0);   // the biscuit, out and home (a small one flicks it back)
+    t.paint('back', function (X, g) { var bob = (Math.floor(g / 160) & 1) && g < RED ? 1 : 0, sh = red(g) && g < PULL ? ((Math.floor(g / 40) & 1) ? 1 : -1) : 0, hop = g >= RED && g < RED + 160 ? -R(4 * Math.sin(PI * (g - RED) / 160)) : 0;   // Biscuit, as on our deck
+      biscuitAt(X, t.mx + sh, MG - bob + hop, red(g));
+      if (g >= EAT && g < EAT + 400) { var ch = Math.floor((g - EAT) / 90) & 1; rect(X, OUT, t.mx - 2, MG - 16, 5, 3); rect(X, ch ? '#7A3A2A' : '#FF7FA8', t.mx - 1, MG - 15, 3, 1); } });
+    t.paint('back', function (X, g) { if (g < EYE || g > PULL + 600) return; var u = g < T0 + 200 ? eo((g - EYE) / (T0 + 200 - EYE)) : 1 - ei(clamp((g - PULL - 150) / 450, 0, 1)), y = lerp(H + 50, EY, u), bl = g > GRAB + 80 && g < GRAB + 150;   // THE EYE, between the ships
+      raster(X, function (x, yy) { var d = x * x / 1600 + yy * yy / 784; if (d > 1) return null; var e = x * x / 760 + yy * yy / (bl ? 6 : 300); if (e <= 1) { if (bl) return '#5A0E34'; var ir = x * x + yy * yy * 1.3; if (ir < 210) { if (Math.abs(yy) < 3.4 && Math.abs(x) < 11) return OUT; if (x < -3 && yy < -4 && ir < 110) return '#FFC0D0'; return ir < 95 ? '#FF5C84' : '#FF2E63'; } return e > 0.82 ? '#C8A0A8' : '#FFE8E0'; }
+        if (yy < 0 && d > 0.72) return '#3A0820'; if (d > 0.9) return '#3A0820'; return yy < -5 ? '#7A1A48' : '#5A0E34'; }, EX, y, -0.05, [-42, -30, 42, 30]); });
+    t.paint('back', function (X, g) { BG.forEach(function (b, k) { if (g < b[1]) return; var gr = eo((g - b[1]) / 360), dn = g > PULL ? ei(clamp((g - PULL) / 360, 0, 1)) * 170 : 0, sw = Math.sin(g / 160 + k * 2) * 14;   // more arms behind, out of the sea
+        tentacle(X, [[b[0], H + 16 + dn], [b[0] + 4, GY - 56 + dn], [b[0] + sw * b[2], GY - 118 + dn], [b[0] - 10 * b[2] + sw, GY - 134 + dn]], gr, 10, true); }); });
+    function wrapP(f, i, g) { var p = f.posAt(Math.min(g, PULL)), bx = BASE[i], tight = clamp((g - GRAB) / 140, 0, 1), down = g > PULL ? ei(clamp((g - PULL) / 320, 0, 1)) * 170 : 0, w = Math.sin(g / 130 + i) * 5 * (1 - tight);
+      return [[bx, H + 16], [bx + 6 + w, GY - 96], [lerp(p.x - 34, p.x - 22, tight), lerp(GY - 118, GY - 84, tight) + down * 0.6], [lerp(p.x - 22, p.x - 8, tight) + w, lerp(GY - 46, GY - 32, tight) + down]]; }
+    t.paint('front', function (X, g) { fs.forEach(function (f, i) { if (g < TE[i]) return; var gr = eo(clamp((g - TE[i]) / 380, 0, 1)); tentacle(X, wrapP(f, i, g), gr, 9, false); }); });
+    t.paint('front', function (X, g) { var p = ckPos(g); if (p) cookie(X, p[0], p[1], g > TOSS && g < LAND ? (Math.floor(g / 60) & 1) : 0);   // the biscuit, out and home (a small arm flicks it back)
       if (g > BACK - 200 && g < BACK + 220) { var u = g < BACK ? eo((g - BACK + 200) / 200) : 1 - ei((g - BACK) / 220); tentacle(X, [[CK[0] + 8, GY + 6], [CK[0] + 10, GY - 10], [CK[0] - 4, GY - 22], [CK[0] - 4, GY - 6]], u, 3, false); } });
-    c.dim = function (g) { return g < RED ? 0 : g < BACK ? 0.5 * clamp((g - RED) / 220, 0, 1) : 0.5 * (1 - clamp((g - BACK) / 400, 0, 1)); };
-    c.shakes.push({ g: RED, amp: 2, dur: 300, dir: 'y' }); c.shakes.push({ g: T0, amp: 6, dur: 420, dir: 'xy' });
-    parts(c, RED, MX, GY - 20, 8, ['#FF2E63', '#FFC0D0'], { spd: [40, 100], life: 380 });
-    fs.forEach(function (f, i) { c.fx.push({ type: 'debris', g0: TE[i], x: f.x + 12, y: GY - 2, n: 14, seed: 5 + i, spd: [120, 280], ang: [-2.8, -0.4], grav: 900, life: 620, cols: [COL.wood, COL.woodL, COL.woodD], size: 2 });
+    c.dim = function (g) { return g < RED ? 0 : g < BACK ? 0.55 * clamp((g - RED) / 220, 0, 1) : 0.55 * (1 - clamp((g - BACK) / 400, 0, 1)); };
+    c.shakes.push({ g: RED, amp: 2, dur: 300, dir: 'y' }); c.shakes.push({ g: EYE + 100, amp: 4, dur: 500, dir: 'xy' }); c.shakes.push({ g: T0, amp: 6, dur: 420, dir: 'xy' });
+    parts(c, RED, t.mx, MG - 24, 10, ['#FF2E63', '#FFC0D0'], { spd: [40, 110], life: 380 });
+    parts(c, EYE + 80, EX, GY + 4, 24, ['#E8FFF9', '#9FE8FF', '#5FD4FF'], { spd: [120, 300], ang: [-2.4, -0.7], grav: 700, life: 760, seed: 91 });   // the sea bursts where it rises
+    c.slow(GRAB - 40, 220, 0.4);
+    fs.forEach(function (f, i) { c.fx.push({ type: 'parts', g0: TE[i] + 60, x: BASE[i], y: GY + 2, n: 12, seed: 5 + i, spd: [120, 260], ang: [-2.4, -0.8], grav: 800, life: 600, cols: ['#E8FFF9', '#9FE8FF'], size: 2 });
       f.pose = function (g) { return g >= GRAB - 120 && g < PULL ? { anim: 'hurt_air', tick: (Math.floor((g + i * 40) / 80) & 1) ? 0 : 2, keep: 1, dx: g >= GRAB ? ((Math.floor(g / 40) & 1) ? 1 : 0) : 0 } : g >= LAND && g < GRAB - 120 ? { anim: 'hit', tick: 1, keep: 1 } : null; };
-      hit(t, f, GRAB + i * 30, { dmg: i === 0 ? 600 : 0, kb: 0, stop: i === 0 ? 60 : 0, shake: 3, star: 0, sparks: 8, sparkCols: ['#FF2E63', '#FFC0D0'], num: [0, -16] });
-      kill(t, f, PULL + i * 25, { dmg: 2400, size: i === 0 ? 4 : 3, death: 'sink', stop: i === 0 ? 200 : 0, shake: i === 0 ? 12 : 0, big: i === 0, star: 0, sparks: 0, col: '#FF2E63', ncol: COL.pale, nshade: '#FF2E63', num: [0, -30 - i * 10], numLife: 1000 });
-      parts(c, PULL + 220 + i * 40, f.x + 12, GY - 2, 18, ['#E8FFF9', '#9FE8FF', '#5FD4FF'], { spd: [140, 300], ang: [-2.0, -1.1], grav: 700, life: 700, seed: 60 + i }); });
-    parts(c, EAT, MX, GY - 24, 10, ['#D8A050', '#8A5A20'], { spd: [40, 110], life: 420, size: 1 });
-    return fin(t, 2800, GRAB + 40);
+      hit(t, f, GRAB + i * 30, { dmg: i === 0 ? 600 : 0, kb: 0, stop: i === 0 ? 70 : 0, shake: 3, star: 0, sparks: 8, sparkCols: ['#FF2E63', '#FFC0D0'] });
+      kill(t, f, PULL + i * 25, { dmg: 2400, size: i === 0 ? 4 : 3, death: 'sink', stop: i === 0 ? 220 : 0, shake: i === 0 ? 12 : 0, big: i === 0, star: 0, sparks: 0, col: '#FF2E63', ncol: COL.pale, nshade: '#FF2E63', numLife: 1000 });
+      c.fx.push({ type: 'debris', g0: PULL + i * 25, x: f.x - 6, y: GY - 2, n: 14, seed: 15 + i, spd: [120, 280], ang: [-2.8, -0.4], grav: 900, life: 620, cols: [COL.wood, COL.woodL, COL.woodD], size: 2 });
+      parts(c, PULL + 220 + i * 40, f.x - 6, GY - 2, 18, ['#E8FFF9', '#9FE8FF', '#5FD4FF'], { spd: [140, 300], ang: [-2.0, -1.1], grav: 700, life: 700, seed: 60 + i }); });
+    parts(c, EAT, t.mx, MG - 24, 10, ['#D8A050', '#8A5A20'], { spd: [40, 110], life: 420, size: 1 });
+    return fin(t, 3000, EYE + 260);
   });
 
   window.CREWFRUIT = { keys: LIST.map(function (m) { return m.key; }), meta: LIST, RAR: RAR };

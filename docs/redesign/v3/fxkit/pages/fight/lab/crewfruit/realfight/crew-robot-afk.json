@@ -1,0 +1,22 @@
+[
+ {
+  "from": "wave 1",
+  "nowWave": 5,
+  "activeMin": 1.41,
+  "doubloons": 413,
+  "perHourActive": 17589,
+  "afkPerHour": 1728,
+  "expected": 2638,
+  "errs": []
+ },
+ {
+  "from": "wave 6",
+  "nowWave": 10,
+  "activeMin": 1.17,
+  "doubloons": 396,
+  "perHourActive": 20306,
+  "afkPerHour": 1956,
+  "expected": 3046,
+  "errs": []
+ }
+]

@@ -108,18 +108,27 @@
      wallet, the shell saves it, and every other page's top strip shows it. Without the shell (?noshell=1) the fight counts for itself from 0, as before. */
   (function () { var P = window.PLAYER, pend = 0; if (!P || !window.SHELL || !SHELL.el) return;
     Object.defineProperty(S, 'coins', { enumerable: true, configurable: true, get: function () { return Math.floor(+P.beli || 0); },
-      set: function (v) { v = +v || 0; if (v === P.beli) return; P.beli = v; if (!pend) { pend = 1; setTimeout(function () { pend = 0; try { P.changed('beli'); } catch (e) { } }, 0); } } }); })();
+      set: function (v) { v = +v || 0; if (v === P.beli) return; var was = Math.floor(+P.beli || 0); if (v > was && S.onEarn) S.onEarn(v - was); P.beli = v; /* brief 310-A: what the fight EARNS (never what is spent) feeds the AFK rate */ if (!pend) { pend = 1; setTimeout(function () { pend = 0; try { P.changed('beli'); } catch (e) { } }, 0); } } }); })();
   /* THE FIGHT'S PROGRESS IS SAVED (owner 307, new orchestrator 2026-12-17). Before this, every visit to another page reset LV, XP and the wave to 1 (P3-NOTES weak point 5).
      Inside the game shell: PLAYER.fight = { lv, xp, xpMax, wave, best } and PLAYER.level = the captain's level. Kept fresh on every kill (no save call: the shell's own
      pagehide/leave save picks it up) and saved at once on a new wave, a level-up, a clear, the boss's death and a hop back. The fight opens on the wave it was left on
      (that wave starts fresh), with the saved level, XP and best. Not used with ?boss=1 or without the shell (?noshell=1). Backup: scratchpad slice.js.bak-307. */
+  /* brief 310-A (ECONOMY CALLS 10, AFK): the fight measures what it EARNS per hour of ACTIVE play: doubloons gained (the coins setter, positive steps only) over real ms
+     while the fight runs (not paused, not held, not defeated, the tab visible; 2x speed counts as it pays), both summed with an exponential decay (AFK.tau = 15 min),
+     so the rate follows the player's current sea. Saved in PLAYER.fight.afk = { c, t } (the decayed sums); PLAYER.afkPerHour = round(AFK.share 0.15 x rate), written
+     with every PROG save once AFK.minMs (60 s) of active fight is measured. The AFK pages (brief 310-C) read PLAYER.afkPerHour; nothing else about AFK is here. */
+  var AFK = { tau: 15 * 60000, share: 0.15, minMs: 60000 };
   var PROG = (function () { var P = window.PLAYER; if (!P || !window.SHELL || !SHELL.el || BOSSONLY) return null;
+    var A = { c: 0, t: 0 }; S.onEarn = function (n) { A.c += n; };
+    function tick(ms) { if (!(ms > 0)) return; var k = Math.exp(-ms / AFK.tau); A.c *= k; A.t = A.t * k + ms; }
+    function rate() { return A.t > 0 ? A.c / A.t * 3600000 : 0; }
     function snap() { var live = S.waveLive || S.phase === 'boss' || S.phase === 'defeat', w = live ? Math.max(1, S.wave) : Math.max(S.wave + 1, (S.sea - 1) * 5 + 1);   // a cleared wave (or a dead boss: reward, sail, sea already +1) saves the NEXT one
-      P.fight = { lv: S.lv, xp: S.xp, xpMax: S.xpMax, wave: w, best: S.best }; P.level = S.lv; }
+      P.fight = { lv: S.lv, xp: S.xp, xpMax: S.xpMax, wave: w, best: S.best, afk: { c: Math.round(A.c * 100) / 100, t: Math.round(A.t) } }; P.level = S.lv;
+      if (A.t >= AFK.minMs) P.afkPerHour = Math.round(AFK.share * rate()); }
     function save() { setTimeout(function () { try { snap(); P.changed('fight'); } catch (e) { ERR.push('prog save: ' + e); } }, 0); }   // after the emitting code has finished (bossDie raises the sea after 'reward')
-    function load() { var f = P.fight; if (!f || !(f.lv >= 1)) return 0; S.lv = f.lv | 0; S.xp = +f.xp || 0; S.xpMax = +f.xpMax || KN.xpMax0; S.best = f.best | 0;
+    function load() { var f = P.fight; if (f && f.afk && f.afk.t > 0) { A.c = +f.afk.c || 0; A.t = +f.afk.t || 0; } if (!f || !(f.lv >= 1)) return 0; S.lv = f.lv | 0; S.xp = +f.xp || 0; S.xpMax = +f.xpMax || KN.xpMax0; S.best = f.best | 0;
       var m = KN.heroHp, i; for (i = 1; i < S.lv; i++) m = Math.round(m * (1 + KN.lvHp)); S.hero.max = S.hero.hp = S.hero.gh = m; return Math.max(1, f.wave | 0); }
-    return { snap: snap, save: save, load: load }; })();
+    return { snap: snap, save: save, load: load, tick: tick, rate: rate, sums: function () { return { c: A.c, t: A.t }; } }; })();
   var cards = [mkCard('WEAPON', 'keel'), mkCard('CREW', CD && CARD[CD.crewKey()] ? CD.crewKey() : 'smoke'), mkCard('FRUIT', CD && CD.fruitKey() && CARD[CD.fruitKey()] ? CD.fruitKey() : 'moon'), mkCard('ULTIMATE', 'sky')];
   var WP = window.WPN || null;   // brief 086: ?wpn=<m4 id> (wpn.js, loaded only then): the captain holds that m4 weapon; the WEAPON card is its own clip and death, with today's WEAPON numbers
   if (WP) { CARD.wpn = { range: 'MELEE', name: WP.name, word: WP.word, clip: WP.clipS, clipF: WP.clipF, spread: CARD.keel.spread, pct: CARD.keel.pct, power: CARD.keel.power, sec: CARD.keel.sec, fx: WP.fx, wpn: 1 }; cards[0] = mkCard('WEAPON', 'wpn'); }
@@ -243,7 +252,7 @@
   function addNum(t, d, o) {
     o = o || {}; var n = t.num, ours = !!(o.hero || !t.tier), max = t.max || 1;
     if (n && n.gold) return;   // a killing blow's number is already on its way to the counter
-    if (!n || (C2 && (n.solo || o.solo)) || S.g - n.last > KN.num.join || S.nums.indexOf(n) < 0) { /* C2: brief 266, the first blow with a new weapon shows its own damage alone */ if (n) dropNum(n); n = t.num = { v: 0, from: d, rollT: S.g - KN.num.roll, born: S.g, last: S.g, bump: S.g, t: t, ours: ours, max: max, crit: false, step: 0, big: false, flashT: -9999 }; var hp0 = hitPoint(t, o); n.px = hp0.x; n.py = hp0.y - freeLift(n, hp0, numLift(t)); S.nums.push(n); }
+    if (!n || (C2 && (n.solo || o.solo)) || S.g - n.last > KN.num.join || S.nums.indexOf(n) < 0) { /* C2: brief 266, the first blow with a new weapon shows its own damage alone */ if (n) dropNum(n); n = t.num = { v: 0, from: d, rollT: S.g - KN.num.roll, born: S.g, last: S.g, bump: S.g, t: t, ours: ours, max: max, crit: false, step: 0, big: false, flashT: -9999 }; var hp0 = hitPoint(t, o); n.px = hp0.x; n.py = hp0.y - freeLift(n, hp0, o.lift !== undefined ? o.lift : numLift(t)); S.nums.push(n); }
     if (n.v > 0) { n.from = numShown(n); n.rollT = S.g; } n.v += d; n.last = S.g; n.bump = S.g; if (C2 && o.solo) n.solo = true; if (o.crit) n.crit = true; if (o.big) n.big = true; if (o.open && KN.openMul > 1) n.open = true;   /* entry 145: no bonus, so no gold number */   // brief 087: a hit in his open window
     if (o.col) n.col = o.col;   // brief 118: a crew signature's number in the mate's colour (crewsig.js; never set without ?crew=)
     var st = n.big ? 3 : t.tier === 'boss' ? bossStep(n.v) : stepOf(n.v, max); if (st > n.step) { n.step = st; if (st === 3) n.flashT = S.g; }
@@ -367,7 +376,7 @@
   function killFoe(f, o) {
     if (holder(f) && !countering(f)) relTok(f);
     f.hp = 0; f.dead = { t: S.g, vx: 200 + rnd(0, 120), vy: -280 - rnd(0, 80), inClip: !!o.inClip }; if (S.atk === f) S.atk = null;
-    var xd = !o.wpn && (!o.inClip || o.clipX !== undefined) && (f.tier === 'regular' || f.tier === 'elite') ? extDeath(f, o) : null; f.dead.ext = xd;   // brief 086: a kill by the m4 weapon card keeps that weapon's own death   // EXT.death: a rare death replaces the fall; a card's kill too when the slice draws that clip's figures (the clip's own death is then hidden)
+    var xd = !o.wpn && !o.own && (!o.inClip || o.clipX !== undefined) && (f.tier === 'regular' || f.tier === 'elite') ? extDeath(f, o) : null; f.dead.ext = xd;   // brief 086: a kill by the m4 weapon card keeps that weapon's own death   // EXT.death: a rare death replaces the fall; a card's kill too when the slice draws that clip's figures (the clip's own death is then hidden)
     var p = toS(f.bx, 126 - 30); emit('kill', { id: f.id, x: Math.round(p.x), y: Math.round(p.y), finisher: !!o.fin, cause: xd ? xd.cause : undefined, rare: !!xd }); log('kill', f.id + (o.fin ? ' finisher' : ''));
     if (f.T.coin) { var cn = f.T.coin * (o.fin ? 2 : 1); if (!goldNum(f, cn, xd ? xd.o.ms : 0)) { if (xd) after(xd.o.ms, function () { coin(cn, f.bx, 126 - 30); }); else coin(cn, f.bx, 126 - 30); } } addXp(f.T.xp);   // FINISH GOLD pays when the number reaches the counter (an EXT death: at its end)
     if (!o.inClip) star(f.x - 4, 126 - 30, 12, COL.pale);
@@ -758,7 +767,7 @@
     if (S.clip && S.clip.fxOnly) { var nc = Math.max(1, P.len(E.hero, 'cast')), ck = S.clip.pre > 0 ? 1 - S.clip.pre / KN.clipDash : 1;   // against the Warden: he coils and casts from his own spot
       if (S.clip.pre > 0 && ck < 0.45) return { anim: 'crouch', tick: 3, x: HX(), sx: 1.05, sy: 0.95 };
       return { anim: P.len(E.hero, 'cast') ? 'cast' : 'attack', tick: Math.min(nc - 1, Math.floor((S.clip.pre > 0 ? 0 : S.clip.t) / 90)), x: HX(), trail: E.TRAIL }; }
-    if (S.clip && S.clip.pre > 0) { var up = 1 - S.clip.pre / KN.clipDash, np = Math.max(1, P.len(E.hero, 'dash')); return { anim: up < 0.3 ? 'crouch' : 'attack', tick: up < 0.3 ? 3 : 1, x: HX() + (92 + S.clip.dx - HX()) * ei(up), rot: up < 0.3 ? 0 : KN.dashLean * eo((up - 0.3) / 0.3), sx: 1 + 0.06 * up, sy: 1 - 0.03 * up, trail: E.TRAIL }; }   // into the gap for a skill (upright, brief 080)
+    if (S.clip && S.clip.pre > 0 && !S.clip.ownMate) { var up = 1 - S.clip.pre / KN.clipDash, np = Math.max(1, P.len(E.hero, 'dash')); return { anim: up < 0.3 ? 'crouch' : 'attack', tick: up < 0.3 ? 3 : 1, x: HX() + (S.clip.hx0 + S.clip.dx - HX()) * ei(up), rot: up < 0.3 ? 0 : KN.dashLean * eo((up - 0.3) / 0.3), sx: 1 + 0.06 * up, sy: 1 - 0.03 * up, trail: E.TRAIL }; }   // into the gap for a skill (upright, brief 080)
     if (h.ret) { var ra = (S.g - h.ret.t) / KN.clipDash; if (ra < 1) return { anim: 'jump', tick: 2, x: h.ret.x + (HX() - h.ret.x) * eo(ra), y: 126 - Math.sin(ra * Math.PI) * 8, trail: E.TRAIL }; h.ret = null; }
     if (S.g < S.brace || S.g - S.gust < 600) return { anim: 'crouch', tick: 0, x: HX() - 3, sx: 1.06, sy: 0.94 };   // he braces
     var ip = E.idle(S.g, HX()); ip.bob = Math.round(Math.sin(S.g / 540) * 1.5); return ip;
@@ -985,33 +994,40 @@
     else { mode = 'hit'; power = pw; }
     power = Math.round(power);
     /* the clip plays where they stand: its whole frame is moved so its own enemy spot lands on the target's real spot (CX = whole art px) */
-    var tgX = Math.round(tg.x - tg.off), CX = tgX - clipFx, others = a.slice(1).filter(function (f) { return f.x - CX < 250; }), opt = { mode: mode, power: power, spread: spread, pct: d.pct, bars: false, tag: false, hero: { hp: S.hero.hp, max: S.hero.max },
+    var tgX = Math.round(tg.x - tg.off), CX = tgX - clipFx, others = a.slice(1).filter(function (f) { return f.x - CX < (/^cf\//.test(clipKey) && window.CREWFRUIT ? 520 : 250); }), opt = { mode: mode, power: power, spread: spread, pct: d.pct, bars: false, tag: false, hero: { hp: S.hero.hp, max: S.hero.max },
       target: { id: 'recruit', hp: Math.max(1, Math.round(tg.hp)), max: tg.max, tier: tg.tier === 'fodder' ? 'fodder' : tg.tier === 'regular' ? 'regular' : 'elite' },
       crowd: others.map(function (f) { return { id: 'recruit', hp: Math.max(1, Math.round(f.hp)), max: f.max, tier: f.tier === 'fodder' ? 'fodder' : f.tier === 'elite' ? 'elite' : 'regular', x: f.x - CX, row: 0 }; }) };
-    var plan; try { plan = window.SPLIT.build(clipKey, opt); } catch (e) { if (!(d.stand && d.stand.clip)) throw e; ERR.push('own clip ' + clipKey + ': ' + (e && e.message || e)); clipKey = d.stand.clip; CX += clipFx - d.stand.fx; clipFx = d.stand.fx; d.own = false; d.clip = clipKey; d.fx = clipFx;
-      opt.crowd.forEach(function (q, j) { q.x = others[j].x - CX; }); plan = window.SPLIT.build(clipKey, opt); }   // brief 307-A: an own clip (cf/<id>) that SPLIT refuses falls back to its stand-in for good
+    /* brief 310-A: a crew/fruit clip (cf/<id>) is built FOR this fight: as many clip foes as there are enemies, standing where they stand, the captain at home, the mate on its deck spot (CREWFRUIT.stage, read by crewfruit.js T() while the clip is built) */
+    var CFW = window.CREWFRUIT, mate0 = d.crew ? S.crew.filter(function (m) { return m.id === d.crew; })[0] : null, stg = null;
+    function cfStage() { if (!CFW || !/^cf\//.test(clipKey)) return null; var xs = [tgX].concat(others.slice(0, 2).map(function (f) { return Math.round(f.x - (f.off || 0)); })).map(function (x) { return x - CX; });
+      return (CFW.stage = { n: xs.length, xs: xs, hx: Math.round(HX()) - CX, mx: mate0 ? Math.round(mate0.x) - CX : null, my: mate0 ? KN.crewY : 126, boss: !!b, lift: b ? Math.round(KN.wClipLift / KK) : 0, crew: !!d.crew }); }
+    var plan; try { stg = cfStage(); plan = window.SPLIT.build(clipKey, opt); } catch (e) { if (!(d.stand && d.stand.clip)) throw e; ERR.push('own clip ' + clipKey + ': ' + (e && e.message || e)); clipKey = d.stand.clip; CX += clipFx - d.stand.fx; clipFx = d.stand.fx; d.own = false; d.clip = clipKey; d.fx = clipFx; stg = null;
+      opt.crowd.forEach(function (q, j) { q.x = others[j].x - CX; }); plan = window.SPLIT.build(clipKey, opt); } finally { if (CFW) CFW.stage = null; }   // brief 307-A: an own clip (cf/<id>) that SPLIT refuses falls back to its stand-in for good
+    var hx0 = stg && stg.crew ? stg.hx : 92;   // where the clip's captain stands: 92 (he dashes into the gap), or his own home for a crew move (the mate acts, he stays)
     var cl = plan.clip, list = [tg].concat(others);
     plan.enemies.forEach(function (e, q) { if (list[q] && list[q].tier === 'boss') e.foe.visible = function () { return false; };   // the clip never draws a boss figure: the live Warden rig stands there
       if (b) e.foe.visible = function () { return false; };   // in the boss fight no clip draws any enemy body: only its effect layer
       if (list[q] && list[q].h) { e.foe.h = list[q].h; if (list[q].h.half) e.foe.half = true; if (q > 0 && list[q].dy) (function (dy) { e.foe.lift = function () { return dy; }; })(list[q].dy); } });
+    reSprite(cl, plan);   // brief 310-A: a death that was cut from the clip's own sprite (split halves, shatter blocks) is cut again from the live enemy's
     /* the clip keeps its figures and effects; its own numbers, name band, camera, counters and the kit's plates are taken out: the live bars and numbers are ours */
     if (US) window.ULTSHOW.take(cl, S, plan, d, US);   // brief 082: the ultimate's face cut-in is taken (and drawn full size by ultshow.js) before the clip's are emptied
     cl.nums = []; cl.shouts = []; cl.words = []; cl.cutins = []; cl.count = null; cl.coins = null; cl.cam = null; cl.bg = function () { return pal(); };
     if (d.wpn) cl.segs = cl.segs.filter(function (sg) { return sg.kind !== 'cutin'; });   // brief 086 adapter: an m4 weapon's cut-in is taken out like every card's, and so is the freeze it held (no 520 ms frozen frame)
     var op = cl.paint; cl.paint = function (X, g, t, layer, ox, oy) { if (layer === 'hud') return; if (op) op.call(cl, X, g, t, layer, ox, oy);
-      if (layer === 'bg') { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#FF00FF'; X.fillRect(0, 0, 256, 144); X.restore(); } };   // the clip's own stage is painted in a key colour and cut out: our backdrop shows through
+      if (layer === 'bg') { X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#FF00FF'; X.fillRect(0, 0, 256, 144); X.restore();
+        if (S.cfShift) { var st0 = Object.getPrototypeOf(X).setTransform, sh0 = S.cfShift; X.setTransform = function (a, b2, c2, d2, e2, f2) { return st0.call(this, a, b2, c2, d2, e2 + sh0, f2); }; S.cfX = X; } } };   // brief 310-A: the second pass (the clip's left half: our deck, the mate on its spot) is the same frame moved 256 art px right   // the clip's own stage is painted in a key colour and cut out: our backdrop shows through
     var lastG = 0, dieG = 0; plan.enemies.forEach(function (e) { e.ev.forEach(function (v) { lastG = Math.max(lastG, v.g); }); if (e.dies) dieG = Math.max(dieG, e.dieG); });
     var rd = cl.realDur(), end = Math.min(rd, Math.max(cl.realOf(lastG) + KN.clipTailHit, dieG ? cl.realOf(dieG) + KN.clipTailKill : 0));
-    for (; end < rd; end += 30) { var hp = cl.hero(cl.warp(end)); if (!hp || (Math.abs((hp.x === undefined ? 92 : hp.x) - 92) <= 4 && (hp.y === undefined || hp.y >= 124))) break; }
+    for (; end < rd; end += 30) { var hp = cl.hero(cl.warp(end)); if (!hp || (Math.abs((hp.x === undefined ? 92 : hp.x) - hx0) <= 4 && (hp.y === undefined || hp.y >= 124))) break; }
     end = Math.min(rd, end);
-    var fxOnly = !!b;   // against the Warden (270 art px away, not the 50 the clips were made for) only the clip's effect layer plays: its own captain is hidden, ours stays home and casts
+    var fxOnly = !!b && !stg;   // brief 310-A: a crew/fruit clip is built for the Warden (its target lifted to his chest, its figures where they stand): it plays whole   // against the Warden (270 art px away, not the 50 the clips were made for) only the clip's effect layer plays: its own captain is hidden, ours stays home and casts
     if (!fxOnly) { var oh2 = cl.hero; cl.heroRaw = oh2; cl.hero = function (g) { var hp = oh2.call(cl, g); if (!hp || !(S.clip && S.clip.c === cl && S.clip.self)) return hp; var q = {}; for (var kk in hp) q[kk] = hp[kk]; q.hide = true; q._raw = hp; return q; };   // brief 080: the clip's figures are drawn by the slice at whole STAGE px (1 px steps), not by the engine at art px
       plan.enemies.forEach(function (e, q) { var ov = e.foe.visible, lf = list[q]; e.foe.visRaw = ov; e.foe.visible = function (g) { if ((S.clip && S.clip.c === cl && S.clip.self) || (lf && lf.dead && lf.dead.ext)) return false; return ov.call(e.foe, g); }; }); }
     if (fxOnly) { var oh = cl.hero; cl.hero = function (g) { var hp = oh.call(cl, g); if (!hp) return hp; var q = {}; for (var kk in hp) q[kk] = hp[kk]; q.hide = true; return q; }; }
     if (c) { c.charge = 0; c.ready = false; c.queued = false; c.finish = false; }
     S.hero.act = null; S.waves = [];   // a wind-up that was running is not cancelled: it lands after the clip
     S.clip = { fxOnly: fxOnly, heroX0: HX(), plan: plan, c: cl, t: 0, end: end, dx: CX, pre: KN.clipDash, card: i, form: kill ? 'kill' : 'hit', fin: kill, boss: b, bossFin: bossFin, segDone: false, death: death, dieT: -1,
-      list: plan.enemies.map(function (e, q) { return { e: e, f: list[q], idx: 0, dead: false }; }), wpn: !!d.wpn, ownMate: d.own && d.crew && clipKey === d.clip && /^cf\//.test(clipKey) ? d.crew : null };
+      list: plan.enemies.map(function (e, q) { return { e: e, f: list[q], idx: 0, dead: false }; }), wpn: !!d.wpn, ownMate: d.own && d.crew && clipKey === d.clip && /^cf\//.test(clipKey) ? d.crew : null, hx0: hx0, stg: stg };
     E.S.paused = true; E.S.list = [plan.key]; E.S.idx = 0; E.S.prev = null; E.S.clip = null; E.S.t = 0;
     takeTok('card', 'card ' + (c ? c.key : 'finisher')); if (S.holdEvery && S.boss) { S.held = true; S.heldWhy = 'card ' + (c ? c.key : 'fin'); }
     if (c) { emit('card', { i: i, form: kill ? 'kill' : 'hit' }); log('card', c.word + ' ' + (kill ? 'kill' : 'hit'));
@@ -1025,6 +1041,11 @@
     if (death) log('special', 'death_' + clipKey);
   }
   /* brief 080: a clip's figures at whole stage px. Poses as the engine works them out (dojo/engine.js drawFoe / drawPose / ghosts); during an invert/negative flash the engine draws them in ink */
+  function reSprite(cl, plan) {   // brief 310-A: SPLIT builds the clip with stand-in sprites ('recruit'); the fight then swaps each foe's sprite. Deaths cut from a sprite (split halves, shatter blocks) are cut again from the live one
+    try { plan.enemies.forEach(function (e) { var f = e.foe; if (!f.h || f.half) return;
+      cl.fx.forEach(function (x) { if (x.type !== 'halves' && x.type !== 'shards') return; if (x._death ? x._death !== f : !(f.death && f.death.g === x.g0)) return; var p = f.posAt(x.g0);
+        if (x.type === 'halves') x.img = E.spr(f.h, 'hit', 1, true, '', ''); else x.blocks = E.shatterBlocks(f.h, 'hit', 1, true, Math.round(p.x), E.GY, p.x - 14, E.GY - 30, x.g0 + 9, 1); x._death = f; }); }); }
+    catch (e) { ERR.push('reSprite: ' + (e && e.message || e)); } }
   function clipBlack(k) { var cl = k.c; return (cl.flashes || []).some(function (fl) { var ra = k.t - cl.realOf(fl.g0); return ra >= 0 && ra < fl.dur && (fl.kind === 'invert' || fl.kind === 'neg'); }); }
   function clipShake(k) { var cl = k.c, ox = 0, oy = 0; (cl.shakes || []).forEach(function (s) { var ra = k.t - cl.realOf(s.g); if (ra < 0 || ra >= s.dur) return; var fall = 1 - ra / s.dur, idx = Math.floor(ra / 33); ox += Math.round(s.amp * fall * fall * (idx & 1 ? -1 : 1) * E.S.shake); if (s.dir === 'xy') oy += Math.round(s.amp * 0.6 * fall * fall * ((idx >> 1) & 1 ? 1 : -1) * E.S.shake); }); return [ox, oy]; }
   function clipFoePose(c, f, g, t) {
@@ -1059,7 +1080,7 @@
       sfig(h, { anim: hp.anim, tick: hp.tick, x: hp.x + dx, y: (hp.y === undefined ? 126 : hp.y) + dy, flip: hp.flip, trail: hp.trail, sx: hp.sx, sy: hp.sy, rot: hp.rot, nw: hp.nw, outline: hp.outline || null, mode: hp.mode || '' });
     } catch (e) { ERR.push('clipFigs: ' + (e && e.message || e)); k.self = false; S.clipSelfOff = true; }
   }
-  function clipKillO(k, it, g) { var o = { fin: true, inClip: true, wpn: !!k.wpn, blow: it.f.lastBlow || { d: it.f.max, hp0: it.f.max } };
+  function clipKillO(k, it, g) { var o = { fin: true, inClip: true, wpn: !!k.wpn, own: !!k.stg, blow: it.f.lastBlow || { d: it.f.max, hp0: it.f.max } };   /* brief 310-A: a crew/fruit clip keeps the death it was drawn with (salt slabs, split halves, the kraken's pull): no rare EXT death over it */
     if (k.self) { try { var pp = it.e.foe.posAt(g); if (pp && isFinite(pp.x)) o.clipX = Math.round(stX(pp.x + k.dx)); } catch (e) { /* no clip spot: the clip's own death plays */ } }
     return o; }
   function clipStep() {
@@ -1069,7 +1090,7 @@
         f.hp = k.boss && f === k.boss.foe ? Math.max(fl, v.after) : Math.max(e.dies ? 0 : 1, v.after); f.hitT = S.g; f.ghT = S.g;
         f.lastBlow = { d: shown, hp0: f.hp + shown, crit: false };
         var bop = f.tier === 'boss' && !!f.open; if (f.tier === 'boss') { S.cnt.oCard++; if (bop) S.cnt.oCardOpen++; }   // brief 087: card hits on the Warden, and how many land in his open window
-        addNum(f, shown, { big: k.fin && e.i === 0, open: bop }); log('hit', shown); emit('hit', { amount: shown, by: 'card:' + (k.card >= 0 ? cards[k.card].key : 'finisher'), target: f.id, crit: false }); if (f.tier === 'boss') { bossHurt(f); k.bossHits = (k.bossHits || 0) + 1; }
+        addNum(f, shown, { big: k.fin && e.i === 0, open: bop, lift: k.stg && f.tier !== 'boss' ? [0, 34, 12][k.list.indexOf(it) % 3] : undefined });   /* brief 310-A: three blows landing together read one by one: each enemy's number on its own height */ log('hit', shown); emit('hit', { amount: shown, by: 'card:' + (k.card >= 0 ? cards[k.card].key : 'finisher'), target: f.id, crit: false }); if (f.tier === 'boss') { bossHurt(f); k.bossHits = (k.bossHits || 0) + 1; }
         var cfl = feel(shown, f.max, { kill: v.after <= 0 && f.tier !== 'boss' }); f.flashMs = cfl.flash; if (!(f.tier === 'boss')) { f.kbA = cfl.kb / KK; f.kbT = S.g; } groupAdd(k, f, shown); }
       if (e.dies && !it.dead && g >= e.dieG) { it.dead = true; if (k.death) k.dieT = k.t;
         if (k.boss && f === k.boss.foe) { if (!k.segDone) { k.segDone = true; segFinish(true); } }
@@ -1079,7 +1100,7 @@
   function groupAdd(k, f, d) {   // a card that hits several enemies: ONE big total over the group ("2,608 x3") for 700 ms after its last blow
     if (f.tier === 'boss') return; var G = k.grp; if (!G) { G = k.grp = { tot: 0, who: [], born: S.g, last: S.g, n: 0 }; }
     G.tot += d; G.last = S.g; if (G.who.indexOf(f) < 0) G.who.push(f); G.n = G.who.length;
-    if (G.n >= 2) { var xs = G.who.map(function (q) { return stX(q.x - (q.off || 0)); }), tops = G.who.map(function (q) { return barGeo(q).y; }); G.x = xs.reduce(function (s, v) { return s + v; }, 0) / xs.length; G.y = Math.max(120, Math.min.apply(null, tops) - 64); if (S.group !== G) { S.group = G; G.born = S.g; } }
+    if (G.n >= 2) { var xs = G.who.map(function (q) { return stX(q.x - (q.off || 0)); }), tops = G.who.map(function (q) { return barGeo(q).y; }); G.x = xs.reduce(function (s, v) { return s + v; }, 0) / xs.length; G.y = Math.max(120, Math.min.apply(null, tops) - 64 - (k.stg ? 56 : 0)); /* brief 310-A: over a crew/fruit move the staggered numbers rise higher: the total sits above them */ if (S.group !== G) { S.group = G; G.born = S.g; } }
   }
   function clipDone() {
     var k = S.clip, plan = k.plan, res = window.SPLIT.after(plan), gEnd = k.c.warp(k.end);
@@ -1089,7 +1110,7 @@
       f.hp = Math.max(1, Math.min(f.hp, r.hp)); var p = it.e.foe.posAt(gEnd); if (p && isFinite(p.x)) f.x = clamp(p.x + k.dx, HX() + 50, rightEdge() - 10); if (f.st !== 'wind') { f.st = 'idle'; f.age = 0; } });
     if (k.bossFin && !k.segDone && S.boss) { k.segDone = true; segFinish(true); }
     try { var uid = plan.key.split('/')[1]; if (E.DEFS.p6) delete E.DEFS.p6[uid]; delete window.SPLIT.plans[plan.key]; } catch (e) { /* the kit keeps its plan */ }
-    S.hero.ret = k.fxOnly ? null : { t: S.g, x: 92 + k.dx }; relTok('card');   // he comes back from the gap (200 ms, ease-out); against the Warden he never left
+    S.hero.ret = k.fxOnly || (k.hx0 !== 92 && Math.abs(k.hx0 + k.dx - HX()) < 2) ? null : { t: S.g, x: k.hx0 + k.dx }; relTok('card');   // he comes back from the gap (200 ms, ease-out); against the Warden he never left
     if (k.fxOnly) log('clipcheck', JSON.stringify({ card: k.card, x0: Math.round(stX(k.heroX0)), x1: Math.round(stX(heroPose().x)), home: Math.round(stX(HX())), bossHits: k.bossHits || 0 }));
     E.S.clip = null; S.clip = null; S.hero.act = null; S.hero.cd = 350; S.atk = null;
   }
@@ -1259,6 +1280,8 @@
      leaves the key darkened: that veil is read from the corner pixel and laid over the whole stage, the clip's own copy of it is cut out with the key */
   function keyClip() {
     var im = CP.getImageData(0, 0, 256, 144), d = im.data, r0 = d[0], g0 = d[1], b0 = d[2], veil = null, i;
+    (function () { var cnt = {}, best = null, bn = 0; [[0, 0], [255, 0], [0, 143], [255, 143], [128, 0], [0, 72], [255, 72], [64, 0], [192, 0]].forEach(function (q) { var o = (q[1] * 256 + q[0]) * 4, r = d[o], gg = d[o + 1], bb = d[o + 2]; if (Math.min(r, bb) - gg < 20) return; var key = r + ',' + gg + ',' + bb; cnt[key] = (cnt[key] || 0) + 1; if (cnt[key] > bn) { bn = cnt[key]; best = [r, gg, bb]; } });
+      if (best) { r0 = best[0]; g0 = best[1]; b0 = best[2]; } })();   /* brief 310-A: the key (or the veil over it) is the colour most of the edge shows, not just the corner (an arm or a tentacle may cover the corner) */
     if (!(r0 === 255 && g0 === 0 && b0 === 255) && Math.min(r0, b0) - g0 >= 20) { var a = clamp(1 - (Math.min(r0, b0) - g0) / 255, 0, 1); if (a > 0.06) veil = 'rgba(' + Math.round(clamp((r0 - 255 * (1 - a)) / a, 0, 255)) + ',' + Math.round(clamp(g0 / a, 0, 255)) + ',' + Math.round(clamp((b0 - 255 * (1 - a)) / a, 0, 255)) + ',' + a.toFixed(2) + ')'; }
     for (i = 0; i < d.length; i += 4) { var r = d[i], g = d[i + 1], b = d[i + 2];
       if (r === r0 && g === g0 && b === b0) { d[i + 3] = 0; continue; }
@@ -1312,7 +1335,7 @@
       if (S.mate && S.mate.c === m) { var p = matePose(m); shadow(p.x, 14, KN.crewY); sfig(h, { anim: p.anim, tick: p.tick, x: p.x, y: p.y, rot: p.rot }); return; }
       if (m.down) { sfig(h, { anim: 'hit', tick: 2, x: m.x - 4, y: m.y, rot: -1.5 }); return; }
       if (m.guard) return;
-      if (S.clip && S.clip.ownMate === m.id) return;   // brief 307-A: the mate's OWN clip (cf/<id>) draws the mate doing the move
+      if (S.clip && S.clip.pre <= 0 && S.clip.ownMate === m.id) return;   // brief 307-A: the mate's OWN clip (cf/<id>) draws the mate doing the move
       if (m.dash && !S.clip) { var dp = dashPose(m); shadow(dp.x, 16, m.y); sfig(h, { anim: dp.anim, tick: Math.min(P.len(h, dp.anim) - 1, dp.tick), x: dp.x, y: dp.y, mode: md }); return; }   // brief 307-A: the dash-cut   // drawn in front of the captain (drawGuards)   // knocked flat until the next wave
       var pushedNow = S.phase === 'pushed', px = m.x + rc, hu = (S.g - m.hopT) / 320, py = m.y - (hu >= 0 && hu < 1 ? Math.sin(hu * Math.PI) * 7 : 0), braced = S.g < S.brace || S.g - S.gust < 600;
       if (pushedNow) { var u = clamp((S.g - S.pushT) / KN.pushedMs, 0, 1); px = m.x + (i ? 8 : 16) * Math.sin(u * Math.PI); }
@@ -1428,7 +1451,7 @@
   }
   var NCOL = { us: ['#FFF4D8', '#FFF4D8', '#FFE7A0', '#FFD23C'], them: ['#FF8070', '#FF6A5A', '#FF5A4A', '#FF3A2A'] };
   function numbers() {   // ONE NUMBER LADDER: one slot per target, born on the body, pops on birth, bumps and counts up on each blow, rises 28 px, fades; size by the TOTAL
-    var cnt = 0;
+    var cnt = 0; S.numBox = [];
     S.nums.forEach(function (n) { var a = S.g - n.born, ba = S.g - n.bump, st = n.gold ? 3 : n.step, px = (n.t && n.t.tier === 'boss' ? KN.num.bossPx : KN.num.px)[st], g = n.gold, gp = goldPos(n);
       var end = g ? g.t + g.hold + KN.num.goldFly : n.last + KN.num.life + (st === 3 ? 150 : 0), al = g ? 1 : clamp((end - S.g) / 150, 0, 1); if (al <= 0) return; cnt++;
       var sc = a < 60 ? 0.6 + 0.7 * eo(a / 60) : a < 160 ? 1.3 - 0.3 * eo((a - 60) / 100) : ba < 140 ? 1 + 0.22 * (1 - ba / 140) : 1;   // birth pop, then a bump on each blow
@@ -1437,11 +1460,11 @@
       V.globalAlpha = al;
       var fa = S.g - n.flashT; if (st === 3 && fa >= 0 && fa < 110) { var fw = size * 0.3 * s.length + 14, fk = 1 - fa / 110; V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = 'rgba(255,255,255,' + (0.6 * fk).toFixed(2) + ')'; V.beginPath(); V.ellipse(x, y, fw, size * 0.5, 0, 0, Math.PI * 2); V.fill(); }   // toned down: 110 ms, 60%   // a short white flash behind the top step
       if (st === 2 && !g) { V.setTransform(1, 0, 0, 1, 0, 0); V.font = Math.round(size) + "px 'Jersey 25', monospace"; V.textAlign = 'center'; V.textBaseline = 'middle'; V.lineJoin = 'round'; V.lineWidth = Math.max(5, size / 6) + 4; V.strokeStyle = n.ours ? '#FFB0A0' : '#C8962C'; V.strokeText(s, x, y); }   // step 3: a 2 px outline round the ink
-      txt(s, x, y, size, col);
+      txt(s, x, y, size, col); if (al > 0.5) { V.font = Math.round(size) + "px 'Jersey 25', monospace"; S.numBox.push({ x: Math.round(x), y: Math.round(y), w: Math.round(V.measureText(s).width), h: Math.round(size * 0.8), s: s, gold: !!g }); }   // brief 310-A robot: what is on screen
       if (n.crit && !g && st < 3) txt('CRIT', x, y - size * 0.72, 16, '#FFE27A');
       V.globalAlpha = 1; });
     var G = S.group; if (G && G.n >= 2) { var ga2 = S.g - G.born, gs = ga2 < 60 ? 0.6 + 0.7 * eo(ga2 / 60) : ga2 < 160 ? 1.3 - 0.3 * eo((ga2 - 60) / 100) : 1, gal = clamp((G.last + KN.num.group - S.g) / 150, 0, 1), gx = clamp(G.x, 160, 1120), gy = G.y;   // ONE big total over the group
-      cnt++; V.globalAlpha = gal; var gt = fmtN(G.tot); txt(gt, gx, gy, 52 * gs, '#FFD23C'); V.font = Math.round(52 * gs) + "px 'Jersey 25', monospace"; var gw = V.measureText(gt).width; txt('x' + G.n, gx + gw / 2 + 8, gy + 8, 30 * gs, '#FFF4D8', 'left'); V.globalAlpha = 1; }
+      cnt++; V.globalAlpha = gal; var gt = fmtN(G.tot); txt(gt, gx, gy, 52 * gs, '#FFD23C'); V.font = Math.round(52 * gs) + "px 'Jersey 25', monospace"; var gw = V.measureText(gt).width; if (gal > 0.5) S.numBox.push({ x: Math.round(gx + 15), y: Math.round(gy), w: Math.round(gw + 46), h: Math.round(52 * gs * 0.8), s: gt + ' x' + G.n, group: true }); txt('x' + G.n, gx + gw / 2 + 8, gy + 8, 30 * gs, '#FFF4D8', 'left'); V.globalAlpha = 1; }
     if (cnt > S.cnt.numMax) { S.cnt.numMax = cnt; S.cnt.numMaxAt = Math.round(S.g); } S.cnt.numNow = cnt;
     var h = S.hero, hn = h.hnum; if (hn) { var ha = S.g - hn.born; if (ha > 900) h.hnum = null; else { var hx = OX0 + HX() * KK, hy = OY0 + (126 - 34) * KK - 34 * eo(ha / 700), hs = ha < 60 ? 0.6 + 0.7 * eo(ha / 60) : ha < 160 ? 1.3 - 0.3 * eo((ha - 60) / 100) : 1;   // +55 rising from his body, green, with small pluses
       V.globalAlpha = clamp((900 - ha) / 150, 0, 1); txt('+' + hn.v, hx, hy, 30 * hs, '#7CFFB0');
@@ -1467,8 +1490,10 @@
       CP.clearRect(0, 0, 256, 144); CP.drawImage(document.getElementById('lab'), 0, 0, 1280, 720, 0, 0, 256, 144); var veil = keyClip(); if (veil) { V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = veil; V.fillRect(0, 0, 1280, 720); }   // the clip, read back at 1:1 art px (the engine draws it 5x), pasted at our whole scale
       if (k.self) clipFigs(k);   // under the clip's effects, as in the engine
       V.drawImage(cpc, 0, 0, 256, 144, OX + k.dx * KK, OY - (k.fxOnly ? KN.wClipLift : 0), 256 * KK, 144 * KK);   // on the Warden the clip's effects land on his chest (55% of his height)
+      if (k.stg) [256, -256].forEach(function (sh) { S.cfShift = sh; try { E.S.clip = k.c; E.draw(); } finally { E.S.clip = null; S.cfShift = 0; if (S.cfX) { delete S.cfX.setTransform; S.cfX = null; } }   // brief 310-A: a cf clip is 768 art px wide: its left third (our deck, the captain's home, the mate on its spot) and its right third (the far enemy) are the same frame drawn moved 256 px
+        CP.clearRect(0, 0, 256, 144); CP.drawImage(document.getElementById('lab'), 0, 0, 1280, 720, 0, 0, 256, 144); keyClip(); V.drawImage(cpc, 0, 0, 256, 144, OX + (k.dx - sh) * KK, OY - (k.fxOnly ? KN.wClipLift : 0), 256 * KK, 144 * KK); });
       var inC = k.list.map(function (it) { return it.f; });
-      S.foes.slice().reverse().forEach(function (f) { if (f === bf || inC.indexOf(f) >= 0 || (f.dead && f.dead.inClip) || f.x - k.dx < 250) return; drawFoe(f); });
+      S.foes.slice().reverse().forEach(function (f) { if (f === bf || inC.indexOf(f) >= 0 || (f.dead && f.dead.inClip) || (f.x - k.dx < 250 && !k.stg)) return; drawFoe(f); });
       drawXDeaths(); drawCrew(); if (k.fxOnly) drawHero(); plg(function (m) { m.world(V, S.g, OX, OY, KK); });
     }
     xcall('crewsig', function (m) { if (m.world) { V.save(); m.world(V); V.restore(); } }); V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1;   // brief 118: the acting mate and her signature's effects, over the fighters
@@ -1547,6 +1572,15 @@
         live: S.nums.map(function (n) { return { step: n.gold ? 4 : n.step + 1, ours: n.ours, gold: !!n.gold, v: n.v }; }), intents: S.foes.filter(function (f) { return intentLive(f); }).map(function (f) { return { id: f.id, v: f.intent.v, st: f.st, shat: !!f.intent.shat }; }) }; },   // brief 078 counters
       death: function (n) { var X2 = xmod('death'); if (!X2 || !X2.list) return false; var d = X2.list[(n | 0) - 1]; if (!d) return false; var f = inReach().filter(function (q) { return q.tier !== 'boss'; })[0]; if (!f) return false; S.forceDeath = d.key; f.blocked = true; dmgFoe(f, f.hp + 1, { crit: true }); var ok = !!(f.dead && f.dead.ext); S.forceDeath = null; return ok ? d.key : false; },   // brief 080: kill the front enemy with rare death n (1-8)
       bossKill: function () { if (!S.boss || S.clip) return false; S.boss.seg = KN.bossSegs - 1; S.boss.breakOpen = false; segFinish(false); return true; },   // brief 090 strips: the Warden dies now (his death, then the chest)
+      afk: function () { return PROG ? { rate: Math.round(PROG.rate()), sums: PROG.sums(), perHour: window.PLAYER ? PLAYER.afkPerHour : null } : null; },   // brief 310-A: the measured AFK rate
+      hpFront: function (fr) { var a = alive(); if (!a[0] || a[0].tier === 'boss') return false; a[0].hp = Math.max(1, Math.round(a[0].max * fr)); return true; },   // brief 310-A robot: the front enemy low, so a card plays its KILL form
+      cf: function () { var k = S.clip, in2 = !!(k && k.pre <= 0), g = k ? k.c.warp(k.t) : 0, ids = S.crew.map(function (m) { return m.id; }), clipM = [];   // brief 310-A robot: the clip now (real ms, end), its foes vs the live ones, who of the crew is drawn where
+        if (in2 && k.c.paintsMate) clipM.push(k.c.paintsMate);   /* a mate the clip paints itself (Biscuit) */
+        if (in2) k.c.more.forEach(function (fn) { var p = null; try { p = fn(g); } catch (e) { } if (p && p.h && ids.indexOf(p.h.id) >= 0 && !(p.mode && /edge|ghost/.test(p.mode))) clipM.push(p.h.id); });
+        return { on: !!k, pre: k ? Math.max(0, k.pre) : 0, t: k ? Math.round(k.t) : 0, end: k ? Math.round(k.end) : 0, band: S.band ? Math.round(S.band.dur - S.band.t) : 0, key: k && k.plan ? k.plan.src : null, form: k ? k.form : null,
+          clipFoes: k ? k.list.length : 0, unmapped: k ? k.list.filter(function (it) { return !it.f; }).length : 0, alive: alive().length, inClip: in2, hx0: k ? k.hx0 : null, stg: k ? k.stg : null,
+          stale: k ? k.c.fx.filter(function (x) { return (x.type === 'halves' || x.type === 'shards') && x._death && k.list.every(function (it) { return it.e.foe !== x._death; }); }).length : 0,
+          deck: S.crew.filter(function (m) { return !(k && k.pre <= 0 && k.ownMate === m.id); }).map(function (m) { return m.id; }), clipMates: clipM, nums: (S.numBox || []).slice() }; },
       extErrors: function () { return XERR.slice(); }, charge: function (i) { var c = cards[i]; if (!c || c.locked) return false; c.charge = 1; c.ready = true; c.readyAt = S.g; return true; },   // brief 307-A robot: fill one card now
       fireWpn: function (kill) { var c = cards[0]; if (!c || c.key !== 'wpn') return false; S.wpnKillNext = !!kill; c.charge = 1; c.ready = true; c.readyAt = S.g; c.queued = true; return true; },   // brief 086 strips: the weapon card fires at the next gap (kill: as a finisher)
       wpnTrace: function (on) { if (on) S.wpnTrace = []; var t = S.wpnTrace || []; if (on === false) S.wpnTrace = null; return t; },
@@ -1580,7 +1614,7 @@
   function frame(now) {
     var dtR = last ? now - last : 16; last = now; FT.push(dtR); if (FT.length > 600) FT.shift(); dtR = Math.min(120, dtR);
     try { if (C2 && C2.busy()) { S.g += dtR; C2.frame(V, dtR); }   // brief 246: the reveal owns the canvas; the fight's clock runs on (the sea, the clouds, the lanterns live), nothing else steps
-      else { var total = S.held || S.paused ? 0 : dtR * S.speed * FAST, n = 0; while (total > 0.01 && n++ < 40 && !S.held) { var st = Math.min(33, total); step(st); total -= st; } render(); } }
+      else { var total = S.held || S.paused ? 0 : dtR * S.speed * FAST, n = 0; if (PROG && !S.held && !S.paused && S.phase !== 'defeat' && !document.hidden) PROG.tick(dtR * S.speed * FAST); /* brief 310-A: active fight time for the AFK rate */ while (total > 0.01 && n++ < 40 && !S.held) { var st = Math.min(33, total); step(st); total -= st; } render(); } }
     catch (e) { ERR.push(String(e && e.stack || e)); if (ERR.length <= 3) console.error(e); S.stop = 0; S.tok = null; S.band = null; if (S.clip) { try { E.S.clip = null; S.clip = null; } catch (e2) { /* keep running */ } } }
     requestAnimationFrame(frame);
   }
