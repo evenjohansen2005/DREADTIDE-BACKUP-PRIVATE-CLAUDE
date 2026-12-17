@@ -17,8 +17,12 @@ Publishing (the planner): new artifact = publish_files(files=game-files.json, ti
 Later publishes: game-files.json holds only what differs from live; game-ship.json lists the parts, base_version and the paths to remove.
 Servers: 8765 = docs/redesign/v3 (must be running; this never starts or stops it), 8771 = the build (started and stopped here)."""
 import sys, os, re, json, time, shutil, hashlib, subprocess, urllib.request
-ROOT = '/home/user/Ny mappe'; SRC = os.path.join(ROOT, 'docs/redesign/v3')
-S = '/tmp/claude-0/s/856526756403/scratchpad'
+# PORTABLE PATHS (2026-12-17, new orchestrator, learning loop step 5): the project moved from '/home/user/Ny mappe' (one container) to a git repo whose
+# root can sit anywhere, and every session has its own scratchpad. ROOT = the repo root found from this file (tools/game/ship.py), or $DREADTIDE_ROOT;
+# S = $DREADTIDE_SCRATCH, else the old session scratchpad if it still exists, else <tmp>/dreadtide-ship. Nothing else in this file changed.
+ROOT = os.environ.get('DREADTIDE_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); SRC = os.path.join(ROOT, 'docs/redesign/v3')
+S = os.environ.get('DREADTIDE_SCRATCH') or ('/tmp/claude-0/s/856526756403/scratchpad' if os.path.isdir('/tmp/claude-0/s/856526756403/scratchpad') else os.path.join(os.environ.get('TMPDIR', '/tmp'), 'dreadtide-ship'))
+os.makedirs(S, exist_ok=True)
 BUILD = os.path.join(S, 'game-build'); CRAWL = os.path.join(S, 'game-crawl.json'); OUT = os.path.join(S, 'game-files.json'); SHIP = os.path.join(S, 'game-ship.json')
 ROBOT_OUT = os.path.join(S, 'game-robot.json'); MAN = os.path.join(ROOT, 'tools/game/live-manifest.json'); GUARD = os.path.join(ROOT, 'tools/wb/guard-laneJ.py')
 SRC_URL = 'http://127.0.0.1:8765/'; BUILD_PORT = 8771
