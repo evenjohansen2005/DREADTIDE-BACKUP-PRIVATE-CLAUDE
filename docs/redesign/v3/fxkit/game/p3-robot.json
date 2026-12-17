@@ -74,13 +74,13 @@
    ],
    "plate": "209",
    "sliceErr": 0,
-   "mul": 4.281744192888376
+   "mul": 5.66421515598881
   },
   "script": {
    "hook": {
     "chest": 0,
     "boss": 1,
-    "bossMs": 8980
+    "bossMs": 10350
    },
    "first": [
     "DEEP-SEA CHEST",
@@ -126,7 +126,7 @@
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 880
+   "power": 1540
   },
   "cards": [
    "wpn/THE NOONBLADE",
@@ -136,7 +136,7 @@
   ],
   "plate": "228",
   "sliceErr": 0,
-  "mul": 4.281744192888376
+  "mul": 5.66421515598881
  },
  "loadout": {
   "wpn": "lighthouse",
@@ -160,7 +160,7 @@
    "f-none/ROLL",
    "sky/SKYFIRE SALUTE"
   ],
-  "plate": "240",
+  "plate": "246",
   "sliceErr": 0,
   "mul": 5.35218024111047
  },
@@ -185,7 +185,7 @@
    "f-gulls/GULLS",
    "sky/SKYFIRE SALUTE"
   ],
-  "plate": "240",
+  "plate": "261",
   "sliceErr": 0,
   "mul": 1
  },

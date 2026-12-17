@@ -308,8 +308,8 @@
      A hoard cell is a CHEST of fixed items (REWARDS286.daily.hoards). 'N HOURS OF AFK GAIN' pays N x the AFK rate. Premium cells carry 'bought' (spent after EARNED);
      a bought LUCK or REROLL cell says 'ODDS SHOWN WHEN USED'. */
   var RW = window.REWARDS286 || null, HOARD = {}, CHK = { 'REGULAR': 'regular', 'GOLD': 'gold', 'DIAMOND': 'diamond', 'RUBY': 'ruby', 'DEEP-SEA': 'deepsea', "KRAKEN'S": 'kraken' };
-  function afk() { var P = window.PLAYER; return (P && +P.afkPerHour) || (RW && RW.AFK_PER_HOUR) || 50000; }
-  function hoardLine(items) { return items.map(function (it) { var n = it.n || 1, s = n > 1 ? 's' : ''; switch (it.kind) { case 'gain_hours': return it.h + ' h of AFK gain'; case 'luck': return 'luck x' + it.x + ' ' + it.min + ' min';
+  function afk() { var P = window.PLAYER; return (P && +P.afkPerHour) || 2900; }   /* 310-C: the fight's PLAYER.afkPerHour, else state.js's measured new-game default (15% of waves 1-5), never the old 50,000 placeholder */
+  function hoardLine(items) { return items.map(function (it) { var n = it.n || 1, s = n > 1 ? 's' : ''; switch (it.kind) { case 'gain_hours': return it.h + ' h of AFK gain (' + comma(it.h * afk()) + ' doubloons)'; case 'luck': return 'luck x' + it.x + ' ' + it.min + ' min';
       case 'grade_reroll': return n + ' grade reroll' + s; case 'fruit_reroll': return n + ' fruit reroll' + s; case 'crew_reroll': return n + ' crew reroll' + s; case 'lock': return n + ' lock charm' + s; case 'sure_hammer': return n + ' sure hammer' + s;
       case 'black_pearl': return n + ' black pearl' + s; case 'gems': return it.n + ' gems'; default: return it.kind; } }).join(' + '); }
   function fromJson(cell, prem, tier) { var it = cell.items[0], o, n = it.n || 1, LOOKW = { name: 'NAME COLOUR', deck: 'DECK LIGHTS', effect: 'EFFECT', outfit: 'OUTFIT', pet: 'PET', hull: 'SHIP HULL', sails: 'SAILS', crew: 'CREW OUTFITS', rod: 'FISHING ROD', flag: 'FLAG' };

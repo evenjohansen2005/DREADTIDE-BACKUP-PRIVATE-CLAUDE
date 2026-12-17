@@ -83,3 +83,7 @@
 .ar-again{position:absolute;left:290px;top:340px;width:278px;height:56px;border-radius:12px;font-size:32px;line-height:46px;background:#7CE23C;color:#0A2A0A;border:2px solid #0A2A0A;box-shadow:inset 0 -6px #2E9A1E,inset 0 4px #D8FFA8;cursor:pointer;white-space:nowrap}
 .ar-again.poor{background:#4A5680;color:#DCE6FF;border-color:#0A1226;box-shadow:inset 0 -6px #2A3458,inset 0 4px #6A78A8}
 .up{color:#7CF08A}.dn{color:#FF6A7E}
+
+/* 310-C: a weapon still to find in an empty slot of MY WEAPONS: its dark shape, a big ?, where it drops */
+.ar-find .ar-plate{color:#C9D6F0;text-align:center;padding:0 0 0 30px;font-size:20px;letter-spacing:-1px;overflow:hidden}
+.ar-qm{position:absolute;right:12px;top:4px;font-size:44px;line-height:44px;color:#C9D6F0;text-shadow:2px 0 #0A1226,-2px 0 #0A1226,0 2px #0A1226,0 -2px #0A1226;pointer-events:none}

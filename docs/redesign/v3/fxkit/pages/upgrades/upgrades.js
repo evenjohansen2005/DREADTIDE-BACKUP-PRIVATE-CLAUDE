@@ -222,8 +222,8 @@
   function eff(u, l) { var v = Math.round(u.per * l * 10) / 10; return (u.unit.indexOf('FASTER') > 0 ? '-' : '+') + v + u.unit; }
   function after(ms, fn) { timers.push({ at: T + ms, fn: fn }); }
 
-  // ---------- sound (files that already exist; nothing generated)
-  var ac = null, buf = {}, SND = { hit: 'final/hit.webm', slam: 'final/slam.webm', coins: 'final/coins.webm', ding: 'final/ding.webm', fanfare: 'final/fanfare.webm', tap: 'final/ui_tap.webm', unlock: 'final/unlock.webm', drum: 'final/drum.webm', plop: 'final/plop.webm' }, played = [];
+  // ---------- sound (files that already exist; nothing generated). 310-C: 'slam' removed from the map: final/slam.webm does not exist (a 404 in the game); snd('slam') now stays silent, as it always sounded
+  var ac = null, buf = {}, SND = { hit: 'final/hit.webm', coins: 'final/coins.webm', ding: 'final/ding.webm', fanfare: 'final/fanfare.webm', tap: 'final/ui_tap.webm', unlock: 'final/unlock.webm', drum: 'final/drum.webm', plop: 'final/plop.webm' }, played = [];
   function wake() { if (ac || !(window.AudioContext || window.webkitAudioContext)) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); Object.keys(SND).forEach(function (k) { fetch((api && api.sfx || '../../../sfx/') + SND[k]).then(function (x) { return x.arrayBuffer(); }).then(function (b) { return ac.decodeAudioData(b); }).then(function (b) { buf[k] = b; }).catch(function () { }); }); } catch (e) { } }
   function snd(k, vol, rate) { played.push(k); if (played.length > 60) played.shift(); if (!ac || !buf[k]) return; try { var s = ac.createBufferSource(), gn = ac.createGain(); s.buffer = buf[k]; s.playbackRate.value = rate || 1; gn.gain.value = vol === undefined ? .5 : vol; s.connect(gn); gn.connect(ac.destination); s.start(); } catch (e) { } }
 

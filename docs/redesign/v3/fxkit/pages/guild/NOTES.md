@@ -36,3 +36,7 @@ The weekly boss and its 10M bar, chest steps (25 / 60 / 100%) and gem amounts (1
 ## Checks
 node docs/redesign/v3/fxkit/pages/guild/check.js : bar = sum of members; a hit adds the same to you and the bar; the next chest claims; the list scrolls by whole rows; LEAVE; the five wheels; CREATE (1 member, -50,000 Beli); JOIN; 200-click fuzz. Last run 2026-12-17 03:35 UTC: fails [], errors [].
 Stills looked at one by one at full size: shots/main.png, join.png, created.png, chest_claim.png. Made by the check but not opened one by one after the polish: hit.png, after_hits.png, members_end.png, make.png, joined.png.
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- In the game a new player sees NO GUILD YET + 4 guilds to join; JOIN/CREATE write PLAYER.guild {seed|null,name,flag,n,rank,solo}, LEAVE sets null; your damage starts at 0.

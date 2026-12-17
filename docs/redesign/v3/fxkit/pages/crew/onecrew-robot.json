@@ -5,16 +5,16 @@
   "ok PLAYER.crew.deck = wren,sorrel; PLAYER.fruit = null",
   "ok the selected mate on arrival = deck[0]",
   "ok the first crew roll spends the free roll (free)",
-  "ok the rolled mate nettle is in PLAYER.crew.owned at once; gems unchanged; the free roll used",
-  "ok CREW roster now shows nettle",
-  "ok IN FRONT writes PLAYER.crew.deck[0] = nettle",
-  "ok EAT IT: PLAYER.fruit = {\"id\":\"salt\",\"stars\":1}",
-  "ok SKILLS loadout: FRUIT salt, CREW c-nettle",
-  "ok PLAYER.loadout follows: {\"weapon\":\"keel\",\"fruit\":\"salt\",\"crew\":\"c-nettle\",\"ultimate\":\"sky\"}",
-  "ok FRUIT tab = the owned fruit only (salt)",
-  "ok CREW tab = the owned mates' moves (c-nettle,c-wren,c-sorrel)",
+  "ok the rolled mate fathom is in PLAYER.crew.owned at once; gems unchanged; the free roll used",
+  "ok CREW roster now shows fathom",
+  "ok IN FRONT writes PLAYER.crew.deck[0] = fathom",
+  "ok EAT IT: PLAYER.fruit = {\"id\":\"gulls\",\"stars\":1}",
+  "ok SKILLS loadout: FRUIT gulls, CREW c-fathom",
+  "ok PLAYER.loadout follows: {\"weapon\":\"keel\",\"fruit\":\"gulls\",\"crew\":\"c-fathom\",\"ultimate\":\"sky\"}",
+  "ok FRUIT tab = the owned fruit only (gulls)",
+  "ok CREW tab = the owned mates' moves (c-fathom,c-wren,c-sorrel)",
   "ok after a reload: fruit, front mate and roster kept",
-  "ok CREW after the walk: nettle in front and selected",
+  "ok CREW after the walk: fathom in front and selected",
   "ok the roll spent one CREW REROLL (left 1), gems 50 -> 50",
   "ok new game SKILLS: FRUIT = one locked ROLL A FRUIT tile, PLAYER.loadout.fruit = null",
   "ok a crew move not in front: the button says GO TO CREW (GO TO CREW)"
@@ -54,7 +54,7 @@
    }
   },
   {
-   "step": "2 crew roll (nettle)",
+   "step": "2 crew roll (fathom)",
    "player": {
     "crew": {
      "owned": {
@@ -66,7 +66,7 @@
        "stars": 0,
        "copies": 1
       },
-      "nettle": {
+      "fathom": {
        "stars": 0,
        "copies": 1
       }
@@ -90,7 +90,7 @@
    }
   },
   {
-   "step": "3 CREW: nettle in front",
+   "step": "3 CREW: fathom in front",
    "player": {
     "crew": {
      "owned": {
@@ -102,13 +102,13 @@
        "stars": 0,
        "copies": 1
       },
-      "nettle": {
+      "fathom": {
        "stars": 0,
        "copies": 1
       }
      },
      "deck": [
-      "nettle",
+      "fathom",
       "wren"
      ]
     },
@@ -126,7 +126,7 @@
    }
   },
   {
-   "step": "4 fruit roll (salt)",
+   "step": "4 fruit roll (gulls)",
    "player": {
     "crew": {
      "owned": {
@@ -138,18 +138,18 @@
        "stars": 0,
        "copies": 1
       },
-      "nettle": {
+      "fathom": {
        "stars": 0,
        "copies": 1
       }
      },
      "deck": [
-      "nettle",
+      "fathom",
       "wren"
      ]
     },
     "fruit": {
-     "id": "salt",
+     "id": "gulls",
      "stars": 1
     },
     "fruitStore": [
@@ -177,18 +177,18 @@
        "stars": 0,
        "copies": 1
       },
-      "nettle": {
+      "fathom": {
        "stars": 0,
        "copies": 1
       }
      },
      "deck": [
-      "nettle",
+      "fathom",
       "wren"
      ]
     },
     "fruit": {
-     "id": "salt",
+     "id": "gulls",
      "stars": 1
     },
     "fruitStore": [
@@ -200,8 +200,8 @@
     },
     "loadout": {
      "weapon": "keel",
-     "fruit": "salt",
-     "crew": "c-nettle",
+     "fruit": "gulls",
+     "crew": "c-fathom",
      "ultimate": "sky"
     },
     "items": {},
@@ -221,18 +221,18 @@
        "stars": 0,
        "copies": 1
       },
-      "nettle": {
+      "fathom": {
        "stars": 0,
        "copies": 1
       }
      },
      "deck": [
-      "nettle",
+      "fathom",
       "wren"
      ]
     },
     "fruit": {
-     "id": "salt",
+     "id": "gulls",
      "stars": 1
     },
     "fruitStore": [
@@ -244,8 +244,8 @@
     },
     "loadout": {
      "weapon": "keel",
-     "fruit": "salt",
-     "crew": "c-nettle",
+     "fruit": "gulls",
+     "crew": "c-fathom",
      "ultimate": "sky"
     },
     "items": {},
@@ -265,18 +265,22 @@
        "stars": 0,
        "copies": 1
       },
-      "nettle": {
-       "stars": 1,
-       "copies": 2
+      "fathom": {
+       "stars": 0,
+       "copies": 1
+      },
+      "knox": {
+       "stars": 0,
+       "copies": 1
       }
      },
      "deck": [
-      "nettle",
+      "fathom",
       "wren"
      ]
     },
     "fruit": {
-     "id": "salt",
+     "id": "gulls",
      "stars": 1
     },
     "fruitStore": [
@@ -288,8 +292,8 @@
     },
     "loadout": {
      "weapon": "keel",
-     "fruit": "salt",
-     "crew": "c-nettle",
+     "fruit": "gulls",
+     "crew": "c-fathom",
      "ultimate": "sky"
     },
     "items": {

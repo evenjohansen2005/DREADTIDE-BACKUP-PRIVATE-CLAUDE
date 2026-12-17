@@ -87,6 +87,9 @@
 
   /* ---- state ---- */
   function owned(id) { return A.own[id] !== undefined; }
+  /* 310-C: where a weapon not yet found drops. Weapons come only from fight chests, the boss's chest above all (DATA-CONTRACT 'from: boss'), and anything can drop from the
+     start (his rule), so every one of them can come from the first boss you meet. */
+  var DROP = 'SEA 1 BOSS';
   function list() { return Object.keys(A.own).sort(function (a, b) { return power(b, A.own[b]) - power(a, A.own[a]) || rarOf(b) - rarOf(a); }); }
   function found(r) { return POOL[r].filter(owned).length; }
   function total() { var n = 0; POOL.forEach(function (row) { n += row.length; }); return n; }
@@ -155,10 +158,12 @@
     /* right */
     D.tabMine.className = 'ar-tab b' + (V.tab === 'mine' ? ' on' : ''); D.tabMine.innerHTML = 'MY WEAPONS<u>' + list().length + '</u>'; D.tabAll.className = 'ar-tab b' + (V.tab === 'all' ? ' on' : ''); D.tabAll.innerHTML = 'COLLECTION<u>' + list().filter(function (q) { return RARITY[q] !== undefined; }).length + '/' + total() + '</u>';
     D.rows.innerHTML = ''; var nrows;
-    if (V.tab === 'mine') { var ls = list(), n = Math.max(15, Math.ceil(ls.length / 5) * 5); nrows = n / 5;
+    if (V.tab === 'mine') { var ls = list(), n = Math.max(15, Math.ceil(ls.length / 5) * 5), todo = [].concat.apply([], POOL).filter(function (q) { return !owned(q); }); nrows = n / 5;
       for (var ri = 0; ri < nrows; ri++) { var row = el('div', 'ar-row', D.rows); el('div', 'ar-shelf', row);
         for (var ci = 0; ci < 5; ci++) { (function (wid, i) { var c = el('div', 'ar-cell b', row); c.style.left = (4 + ci * 140) + 'px'; c.style.width = '140px';
-          if (!wid) { c.className += ' ar-empty'; el('div', 'ar-board', c); el('div', 'ar-plate', c, 'EMPTY'); c.dataset.id = 'empty' + i; c.onclick = function () { say('NEW WEAPONS COME FROM CHESTS'); }; return; }
+          if (!wid) { var tw = todo[i - ls.length];   /* 310-C: an empty slot shows the next weapon still to find, as its own dark shape with "?" and where it drops (low rarity first) */
+            if (tw) { c.className += ' ar-q ar-find'; board(c, tw, 66, 54, 2.0, false); el('div', 'ar-qm', c, '?'); el('div', 'ar-plate', c, '<b style="color:' + RAR[rarOf(tw)].c + '">?</b>' + DROP); c.dataset.id = 'find_' + tw; c.onclick = function () { pick(tw); say(RAR[rarOf(tw)].n + ': DROPS FROM THE ' + DROP + '\'S CHEST'); }; return; }
+            c.className += ' ar-empty'; el('div', 'ar-board', c); el('div', 'ar-plate', c, 'EMPTY'); c.dataset.id = 'empty' + i; c.onclick = function () { say('NEW WEAPONS COME FROM CHESTS'); }; return; }
           board(c, wid, 66, 54, 2.0, true); var g2 = A.own[wid]; el('div', 'ar-plate', c, '<b style="color:' + GCOL[g2] + '">' + GL[g2] + '</b>' + fmt(power(wid, g2))); if (wid === A.eq) el('div', 'ar-tag', c, 'IN HAND'); if (plusOf(wid)) el('div', 'ar-plus', c, '+' + plusOf(wid));
           if (wid === V.sel) c.className += ' sel'; c.dataset.id = 'w_' + wid; c.onclick = function () { pick(wid); }; })(ls[ri * 5 + ci], ri * 5 + ci); } } }
     else { nrows = 7; for (var k = 6; k >= 0; k--) { (function (rr) { var row = el('div', 'ar-row', D.rows), RQ = RAR[rr], f = found(rr), all = POOL[rr].length, done = f === all, got = !!A.claimed[rr]; el('div', 'ar-shelf', row);

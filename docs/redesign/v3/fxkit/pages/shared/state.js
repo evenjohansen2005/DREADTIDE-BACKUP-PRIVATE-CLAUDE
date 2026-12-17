@@ -24,6 +24,11 @@
   /* THE FIRST-SESSION SCRIPT (docs/atlas/economy/PACE-292.md section C, owner 292): only a NEW GAME has it. chest / boss = how many of each this player has had; the fight's
      chest (chest2.js roll) gives the first chest as a DIAMOND and the first boss chest as a DEEP-SEA, each with its type's own honest odds, then never again. */
   window.PLAYER.hook = GAME ? { chest: 0, boss: 0 } : undefined;
+  /* AFK RATE (DECISIONS 'ECONOMY CALLS' 10: one AFK hour = 15% of the real fight rate). The fight writes PLAYER.afkPerHour as you play (brief 310-A); a NEW GAME starts at
+     2,900 = 15% of 19,300 doubloons per active hour, MEASURED 2026-12-17 by brief 310-C: a fresh ?game=1 fight left alone at SLICE.test.fast(6), doubloons vs game time
+     (SLICE.state().t) from wave 1 to the first boss's paid reward at wave 5: 419 at 76.7 s and 405 at 77.0 s in two runs (19,666 and 18,935 an hour). Robot:
+     the scratchpad afk.js of 310-C, same method as game/p3-pace.js. pages/daily and pages/pass use the same 2,900 when the field is missing. */
+  window.PLAYER.afkPerHour = GAME ? 2900 : undefined;
   /* ONE CREW, ONE FRUIT (brief 307-B, DATA-CONTRACT.md): a NEW GAME owns WREN and SORREL (0 stars, 1 copy each: the first copy is the mate, every repeat from a crew roll
      is +1 copy and +1 star, up to 5), both on deck (deck[0] = IN FRONT), and NO fruit. ROLLS keeps its free roll per tab, its "for sure" counters and the one free storage
      slot here, so a reload does not hand out a new free roll. Outside the game these stay undefined and every page keeps its own demo data. */

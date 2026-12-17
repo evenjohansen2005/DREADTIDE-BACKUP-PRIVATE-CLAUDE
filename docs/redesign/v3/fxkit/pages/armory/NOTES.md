@@ -54,3 +54,7 @@ node docs/redesign/v3/fxkit/pages/armory/check.js : real clicks on every button,
 pixelgrid.py (grid 2): scene 96 %, captain 100 %, big weapon 100 %, grade letter 100 %, rack 88 %, collection 85 %, chests 91 %: all PASS (the off-grid runs are the text).
 Stills (1280x720) in shots/: main, pick_lodestone, pick_rustcut, in_hand, equipped, result_better, result_worse, result_kept, no_gems, collection_top, not_found, collection_end, claimed, tide_1, tide_2, tide_3, tide_result, tide_skipped.
 Not checked: every weapon inside THE TIDE, a real person's eye on the film at speed, more than 15 owned weapons (the rack then scrolls with the same rail, untested).
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- MY WEAPONS: empty slots show the weapons still to find (low rarity first) as dark silhouettes with a rarity rim, ? and SEA 1 BOSS; tap = select + where it drops. check.js updated (find_<id> replaces empty12). Silhouette canvases 100% on the 2-px grid.

@@ -184,6 +184,7 @@
     var items = []; for (var i = 0; i < n; i++) items.push(rollOne(tab, i === 0 ? force : null)); var old = M.fruit; V.show = buildShow(tab, items); V.show.old = old; V.luck = 1; V.luckFrom = 1;
     if (GP) { if (tab === 'crew') { V.show.applied = true; items.forEach(function (it) { var e = GP.crew.owned[it.id]; if (e) { e.copies = (e.copies || 1) + 1; e.stars = Math.min(5, e.copies - 1); } else GP.crew.owned[it.id] = { stars: 0, copies: 1 }; }); pullGame(); if (GP.changed) GP.changed('crew'); }
       else if (!M.fruit) { var b = V.show.res[V.show.best].it; M.fruit = { id: b.id, stars: 1 }; pushFruit(); }   /* no fruit yet: the best one is yours at once (EAT IT is the only choice) */
+      else { GP.rollsPending = { tab: 'fruit', ids: items.map(function (it) { return it.id; }), old: { id: old.id, stars: old.stars } }; }   /* 310-C (307-B fault b): the EAT / STORE / KEEP choice is saved until it is made */
       if (GP.changed) GP.changed('rolls'); }
     return true; }
   function skip() { var sh = V.show; if (sh && sh.ts > 1000 && sh.ts < sh.tR) sh.ts = sh.tR; }
@@ -195,7 +196,11 @@
     else if (kind === 'eat') { M.fruit = { id: r2.it.id, stars: 1 }; say('YOU ATE ' + r2.it.name); }
     else if (kind === 'store') { M.store[0] = old; M.fruit = { id: r2.it.id, stars: 1 }; say(byId('fruit', old.id).name + ' IS IN STORAGE'); }
     else if (old) { M.fruit = old; say('YOU KEPT ' + byId('fruit', old.id).name); }
-    if (r2.dup && old) M.fruit = old; pushFruit(); endShow(); }
+    if (r2.dup && old) M.fruit = old; if (GP) GP.rollsPending = null; pushFruit(); endShow(); }
+  /* 310-C: a player who left during a fruit roll's show (another page, a reload) finds the same result waiting at its choice: EAT IT / STORE / KEEP. PLAYER.rollsPending =
+     { tab: 'fruit', ids: [fruit ids rolled], old: {id, stars} } is written when a roll starts with a fruit in hand and cleared when the choice is made. */
+  function resumePending() { var pd = GP && GP.rollsPending; if (!pd) return; var items = (pd.ids || []).map(function (id) { return byId('fruit', id); }).filter(Boolean);
+    if (!items.length || !M.fruit) { GP.rollsPending = null; return; } S.tab = 'fruit'; V.show = buildShow('fruit', items); V.show.old = M.fruit; V.show.ts = V.show.tR + V.show.colAt; V.luck = 1; V.luckFrom = 1; V.resumed = true; say('YOUR ROLL WAITED FOR YOU: PICK'); }
   function say(s) { if (shellOn && window.SHELL && SHELL.sign) { try { SHELL.sign(s, 2200); } catch (e) { } } V.toast = { s: s, t0: V.t }; V.said = s; }
 
   /* ---------------- the scene (art canvas) ---------------- */
@@ -420,12 +425,12 @@
     /* MOCK: the demo player gets gems to roll with (state.js has 40) */ if (window.PLAYER && opts.gems !== undefined) { PLAYER.gems = opts.gems; if (PLAYER.changed) PLAYER.changed('gems'); }
     window.C276.setup(); CR = window.C276.M.filter(function (m) { return CPCT[m.id] !== undefined; }).map(function (m) { return { id: m.id, name: m.name, t: CT[m.rar], pct: CPCT[m.id], m: m }; }); POOL = { fruit: FR, crew: CR };
     V.me = PEOPLE.avatar(); if (opts.tab) S.tab = opts.tab === 'crew' ? 'crew' : 'fruit';
-    bindGame(); bakeFruits(); bakeIcons(); bakeScene(); bakeFaces(); bind(); requestAnimationFrame(frame); }
+    bindGame(); bakeFruits(); bakeIcons(); bakeScene(); bakeFaces(); bind(); try { resumePending(); } catch (e) { ERR.push('resume ' + e.message); } requestAnimationFrame(frame); }
 
   window.PAGE_ROLLS = { open: open, FR: FR, T: T, test: {
     state: function () { var sh = V.show, st = sh ? stateAt(sh, sh.ts) : null; return { tab: S.tab, show: sh ? { tab: sh.tab, n: sh.n, R: sh.R, ts: Math.round(sh.ts), tR: sh.tR, seg: st.n, lvl: st.lvl, att: st.att, f: +st.f.toFixed(2), sel: sh.sel, ids: sh.res.map(function (r2) { return r2.it.id; }), ups: sh.ups } : null,
       luck: V.luck, fruit: M.fruit ? M.fruit.id : null, stars: M.fruit ? M.fruit.stars : 0, game: !!GP, spent: V.spent || null, tickets: { fruit: ticketsOf('fruit'), crew: ticketsOf('crew') }, store: M.store[0] ? M.store[0].id : null, free: { fruit: M.free.fruit, crew: M.free.crew }, pity: { fruit: M.pity.fruit, crew: M.pity.crew }, mates: JSON.parse(JSON.stringify(M.mates)), gems: window.PLAYER ? PLAYER.gems : null, pop: V.pop ? V.pop.id : null, said: V.said || null,
-      odds: { fruit: FR.reduce(function (s, p) { return s + p.pct * 10; }, 0) / 10, crew: CR.reduce(function (s, p) { return s + p.pct * 10; }, 0) / 10 }, errors: ERR.concat(window.PEOPLE ? PEOPLE.errors : []) }; },
+      odds: { fruit: FR.reduce(function (s, p) { return s + p.pct * 10; }, 0) / 10, crew: CR.reduce(function (s, p) { return s + p.pct * 10; }, 0) / 10 }, pending: GP && GP.rollsPending ? GP.rollsPending.ids.slice() : null, resumed: !!V.resumed, errors: ERR.concat(window.PEOPLE ? PEOPLE.errors : []) }; },
     rects: function () { var o = {}; V.hits.forEach(function (h) { o[h.id] = [h.x + h.w / 2, h.y + h.h / 2 + 60, h.w, h.h]; }); return o; },
     roll: function (tab, n, force) { S.tab = tab; return startRoll(tab, n, force); }, seek: function (ms) { if (V.show) { V.show.ts = ms; V.pause = true; } }, play: function () { V.pause = false; }, end: function () { V.pause = false; if (V.show) endShow(); },
     segs: function () { return V.show ? V.show.segs.map(function (s) { return [s.n, s.t0, s.d, s.L]; }) : null; }, set: function (o) { if (o.tab) setTab(o.tab); if (o.fruit) M.fruit = { id: o.fruit, stars: o.stars || 1 }; if (o.store !== undefined) M.store[0] = o.store ? { id: o.store, stars: 1 } : null; if (o.free !== undefined) { M.free.fruit = M.free.crew = o.free; } },

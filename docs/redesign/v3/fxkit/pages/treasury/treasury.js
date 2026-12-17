@@ -56,7 +56,8 @@
     { id: 'pets', cat: 'looks', name: 'DECK PETS', line: 'A CRAB OR A PARROT THAT WALKS YOUR DECK', kind: 'shelf', price: [299, 399, 499], opt: ['DECK CRAB', 'PARROT', 'GHOST CRAB'], gift: 1, lines: ['IT WALKS YOUR DECK AND STANDS ON YOUR PODIUM', 'IT CHEERS WHEN YOU WIN. NO STATS'] },
     { id: 'emotes', cat: 'looks', name: 'EMOTES + TITLES', line: 'FACES TO SEND, NAMES TO WEAR', kind: 'shelf', price: [49, 99, 149], opt: ['GRIN', 'TEARS', 'TIDECALLER'], gift: 1, lines: ['EMOTES POP OVER YOUR CAPTAIN FOR THE SERVER TO SEE', 'A TITLE SHOWS UNDER YOUR NAME ON THE LEADERBOARDS'] }
   ];
-  function fruitLines() { ITEMS.forEach(function (it) { if (it.kind === 'fruit') { var mine = it.fruit === MYFRUIT_ID; it.line = mine ? 'YOU HOLD IT: ONE MORE = +1 STAR' : 'REPLACES: ' + MYFRUIT; it.lines = [it.say, 'YOU GET THIS EXACT FRUIT: NOTHING IS RANDOM', mine ? 'YOU HOLD ' + MYFRUIT + ': A SECOND ONE ADDS A STAR' : 'IT REPLACES ' + MYFRUIT + '. STORE ' + MYFRUIT + ' FIRST TO KEEP IT']; } }); }
+  function fruitLines() { ITEMS.forEach(function (it) { if (it.kind === 'fruit') { var mine = it.fruit === MYFRUIT_ID;
+      if (!MYFRUIT_ID) { it.line = 'YOUR FIRST FRUIT: IT GOES IN YOUR SLOT'; it.lines = [it.say, 'YOU GET THIS EXACT FRUIT: NOTHING IS RANDOM', 'YOU HAVE NO FRUIT YET: IT IS YOURS AT ONCE']; return; }   /* 310-C: a new game holds no fruit */ it.line = mine ? 'YOU HOLD IT: ONE MORE = +1 STAR' : 'REPLACES: ' + MYFRUIT; it.lines = [it.say, 'YOU GET THIS EXACT FRUIT: NOTHING IS RANDOM', mine ? 'YOU HOLD ' + MYFRUIT + ': A SECOND ONE ADDS A STAR' : 'IT REPLACES ' + MYFRUIT + '. STORE ' + MYFRUIT + ' FIRST TO KEEP IT']; } }); }
   fruitLines();
   ITEMS.forEach(function (it) {
     if (it.kind === 'gems') { it.line = fmt(it.gems) + ' GEMS'; it.lines = [fmt(it.gems) + ' GEMS' + (it.bonus ? ': ' + it.bonus + '% MORE PER ROBUX THAN THE HANDFUL' : ''), 'THE FIRST TIME YOU BUY THIS PACK IT IS DOUBLED: ' + fmt(it.gems * 2) + ' GEMS', 'GEMS BUY REROLLS, ROLLS, KEYS, POTIONS, LOCK CHARMS AND STORAGE']; } });
@@ -348,7 +349,7 @@
   function clockText() { var ms = 6 * 3600e3, left = ms - (Date.now() % ms), hh = Math.floor(left / 3600e3), mm = Math.floor((left % 3600e3) / 60e3); return 'NEW FRUITS IN ' + hh + ' H ' + mm + ' MIN'; }
   function fruitsTab(t) { SHOP.forEach(function (id, i) { card(byId(id), i, 0, t, 4); }); var y0 = CY + CH + 10, st = byId('storage');
     plate(CX, y0, 938, CH, '#101836', '#4A5A9A'); txt("TODAY'S FRUITS", CX + 28, y0 + 50, 34, GOLD); txt(clockText(), CX + 910, y0 + 48, 26, CREAM, 'right');
-    ['YOU PICK THE EXACT FRUIT. NOTHING HERE IS RANDOM.', 'THE SHOP CHANGES EVERY 6 HOURS ON THE REAL CLOCK.', 'IT IS NEVER REFRESHED FOR ROBUX OR GEMS.', 'A NEW FRUIT REPLACES ' + MYFRUIT + ' UNLESS YOU STORE IT.'].forEach(function (s, i) { img(A.tick, CX + 30, y0 + 74 + i * 42, 2); txt(s, CX + 68, y0 + 94 + i * 42, 24, CREAM); });
+    ['YOU PICK THE EXACT FRUIT. NOTHING HERE IS RANDOM.', 'THE SHOP CHANGES EVERY 6 HOURS ON THE REAL CLOCK.', 'IT IS NEVER REFRESHED FOR ROBUX OR GEMS.', (MYFRUIT_ID ? 'A NEW FRUIT REPLACES ' + MYFRUIT + ' UNLESS YOU STORE IT.' : 'YOUR FIRST FRUIT GOES STRAIGHT INTO YOUR SLOT.')].forEach(function (s, i) { img(A.tick, CX + 30, y0 + 74 + i * 42, 2); txt(s, CX + 68, y0 + 94 + i * 42, 24, CREAM); });
     card(st, 3, 1, t, 4); }
   function grid(t) { for (var y = 0; y < H; y += 26) { g.fillStyle = (y / 26) % 2 ? '#1E1A44' : '#1A163C'; g.fillRect(0, y, W, 26); }
     if (S.cat === 'featured') { FEATC.forEach(function (id, i) { card(byId(id), i, 1, t, 3); }); banner(t); return; } if (S.cat === 'gems') return gemsTab(t); if (S.cat === 'fruits') return fruitsTab(t);
@@ -392,6 +393,12 @@
       if (it.kind === 'shelf') { it.opt.forEach(function (o, i) { if (B[keyOf(it, i)]) S.owned[it.id + ':' + i] = 1; }); return; } if (it.kind === 'pass' || it.kind === 'once') { if (B[keyOf(it)]) S.owned[it.id] = 1; return; }
       var n = 0, seen = {}; (it.opt || [0]).forEach(function (o, i) { var k = keyOf(it, i); if (!seen[k]) { seen[k] = 1; n += +B[k] || 0; } }); if (n) S.count[it.id] = n; }); }
   function grant(key, n) { var B = bag(); B[key] = (+B[key] || 0) + n; }
+  /* 310-C (307-B fault a): in the game a shop fruit is PLAYER.fruit by the DATA CONTRACT (the one fruit you hold, stars 1-5), as a rolled fruit is: none -> it is yours;
+     the same fruit -> +1 star; another -> it REPLACES yours (the panel says so; storing is on the ROLLS page). Outside the game (no PLAYER.crew) the old skills.own path stays. */
+  function gameP() { var P = window.PLAYER; return P && P.crew && P.crew.owned && P.fruit !== undefined ? P : null; }
+  function giveFruit(id) { var P = gameP(); if (!P) { giveSkill(id, true); return; }
+    if (P.fruit && P.fruit.id === id) P.fruit = { id: id, stars: Math.min(5, (P.fruit.stars | 0) + 1) }; else P.fruit = { id: id, stars: 1 };
+    P.loadout = P.loadout || {}; P.loadout.fruit = id; MYFRUIT_ID = id; MYFRUIT = FRUIT_NAMES[id] || MYFRUIT; fruitLines(); try { P.changed('fruit'); } catch (e) { } }
   function giveSkill(id, equip) { var P = window.PLAYER; if (!P) return; P.skills = P.skills || {}; P.skills.own = P.skills.own || {}; var o = P.skills.own; o[id] = o[id] === undefined ? 0 : Math.min(5, o[id] + 1); if (equip) { P.loadout = P.loadout || {}; P.loadout.fruit = id; MYFRUIT_ID = id; MYFRUIT = FRUIT_NAMES[id] || MYFRUIT; fruitLines(); } }
   function payGems(n) { var P = window.PLAYER; if (!P) return true; if ((+P.gems || 0) < n) return false; P.gems -= n; try { P.changed('gems'); } catch (e) { } return true; }
   function gainGems(n) { var P = window.PLAYER; if (!P || !n) return; if (shellOn && window.SHELL && SHELL.coins) { try { SHELL.coins(640, 300, n, 'gems', fast ? { n: 1 } : { n: 12 }); return; } catch (e) { } } P.gems = (+P.gems || 0) + n; try { P.changed('gems'); } catch (e) { } }
@@ -401,7 +408,7 @@
     if (!robux && !payGems(price)) { say('NOT ENOUGH GEMS: GEM PACKS ARE ON THE GEMS TAB'); return; }
     if (it.kind === 'gems') { var first = !(+bag()[key]), n = it.gems * (first ? 2 : 1); grant(key, 1); gainGems(n); if (window.PLAYER && typeof PLAYER.gemsBought === 'number') PLAYER.gemsBought += n;   /* the BOUGHT bucket (state.js) */
       word = '+' + fmt(n) + ' GEMS' + (first ? ' (FIRST TIME x2)' : ''); }
-    else if (it.kind === 'fruit') { word = it.fruit === MYFRUIT_ID ? it.name + ': +1 STAR' : it.name + ' REPLACES ' + MYFRUIT; grant(key, 1); giveSkill(it.fruit, true); }
+    else if (it.kind === 'fruit') { word = it.fruit === MYFRUIT_ID ? it.name + ': +1 STAR' : !MYFRUIT_ID ? it.name + ' IS YOUR FRUIT' : it.name + ' REPLACES ' + MYFRUIT; grant(key, 1); giveFruit(it.fruit); }
     else if (it.kind === 'product') { grant(key, it.qty ? it.qty[opt] : 1); word = 'ADDED: ' + it.name + (it.qty ? ' x' + it.qty[opt] : it.opt && !Array.isArray(it.cur) ? ' ' + it.opt[opt] : ''); }
     else if (it.kind === 'shelf') { grant(key, 1); word = it.opt[opt] + ' UNLOCKED'; }
     else { grant(key, 1); var gv = GIVES[it.id]; if (gv) { for (var k in gv.items) grant(k, gv.items[k]); if (gv.fruit) giveSkill(gv.fruit, false); gainGems(gv.gems); if (gv.gems && window.PLAYER && typeof PLAYER.gemsBought === 'number') PLAYER.gemsBought += gv.gems; }
@@ -420,7 +427,8 @@
     if (!host) { host = document.createElement('div'); host.style.cssText = 'position:absolute;left:0;top:60px;width:1280px;height:584px;overflow:hidden'; st.appendChild(host); }
     cv = mk(W, H); cv.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:584px;image-rendering:pixelated;touch-action:none'; host.appendChild(cv); g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
     if (opts.cat && CATS.some(function (c) { return c[0] === opts.cat; })) S.cat = opts.cat; if (opts.feat) V.feat = +opts.feat % FEAT.length; if (opts.gems !== undefined && opts.gems !== null && opts.gems !== '' && window.PLAYER) { PLAYER.gems = +opts.gems; PLAYER.changed('gems'); }
-    var P0 = window.PLAYER || {}, mf = (P0.loadout && P0.loadout.fruit) || (P0.skills && P0.skills.loadout && P0.skills.loadout.FRUIT); if (mf && FRUIT_NAMES[mf]) { MYFRUIT_ID = mf; MYFRUIT = FRUIT_NAMES[mf]; fruitLines(); }
+    var P0 = window.PLAYER || {}, mf = (P0.loadout && P0.loadout.fruit) || (P0.skills && P0.skills.loadout && P0.skills.loadout.FRUIT); if (gameP()) mf = P0.fruit ? P0.fruit.id : null;   /* 310-C: in the game YOUR fruit is PLAYER.fruit */
+    if (mf && FRUIT_NAMES[mf]) { MYFRUIT_ID = mf; MYFRUIT = FRUIT_NAMES[mf]; fruitLines(); } else if (gameP()) { MYFRUIT_ID = null; MYFRUIT = 'NO FRUIT'; fruitLines(); }
     if (opts.owned) opts.owned.split(',').forEach(function (k) { var it = byId(k.split(':')[0]); if (it) grant(keyOf(it, +k.split(':')[1] || 0), 1); }); sync(); S.region = !!opts.region; bake(); bake2();
     cv.addEventListener('pointermove', function (ev) { var h = find(pos(ev)); V.hover = h ? h.id : null; cv.style.cursor = h && h.id !== 'shade' && h.id !== 'pbody' ? 'pointer' : 'default'; });
     cv.addEventListener('pointerleave', function () { V.hover = null; });

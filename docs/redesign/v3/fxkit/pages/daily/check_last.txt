@@ -1,4 +1,4 @@
-2026-12-17T04:48:53.200Z
+2026-12-17T07:47:50.709Z
 ok   opens on the main screen, day 3
 ok   no word under 22 px (smallest 24 px, 9 words)
 ok   every word inside the page
@@ -6,12 +6,12 @@ ok   tomorrow is teased on the main screen
 ok   no test buttons without ?dev=1
 ok   every thing on the page answers a tap (11 of 11: week plate, buoy, the two far chests, the captain)
 ok   those taps claimed nothing
-ok   a real click on HAUL IT UP! claims day 3 (GOLD CHEST = 8 HOURS OF AFK GAIN = 400K at the placeholder rate, 10 gems), paid at the tap
-ok   the film ends by itself (5510 ms); coins and gems are in the counters (2900000, 50 gems)
+ok   a real click on HAUL IT UP! claims day 3 (GOLD CHEST = 8 HOURS OF AFK GAIN = 8 x the AFK rate, 10 gems), paid at the tap
+ok   the film ends by itself (5510 ms); coins and gems are in the counters (2523200, 50 gems)
 ok   after: tomorrow teased, a real come-back time on the button
 ok   a second click pays nothing
 ok   a tap on the prize itself claims it (day 5, DIAMOND CHEST)
-ok   a tap after one second skips to the slam (1274 -> 3072 ms)
+ok   a tap after one second skips to the slam (1263 -> 3072 ms)
 ok   regular: pays right; its haul lasts 2400 ms to the slam, 4860 ms in all
 ok   luck: pays right; its haul lasts 2850 ms to the slam, 5810 ms in all
 ok   gold: pays right; its haul lasts 2750 ms to the slam, 5510 ms in all

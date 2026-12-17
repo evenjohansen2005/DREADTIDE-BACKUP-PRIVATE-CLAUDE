@@ -65,3 +65,7 @@ REVEAL-BIBLE.md was not read (only the rules quoted in ART-DIRECTION and COMMON)
 node docs/redesign/v3/fxkit/pages/rolls/check.js (from /home/user/Ny mappe): real clicks on tabs, every tile, both roll buttons, the skip, every result button, storage, the banner, the mates; the gem prices; "not enough gems"; the honesty sweep (level never above the result, failed step peaks at 0.33); 20,000 rolls against the printed odds; 200-click fuzz; fps. Last run: fails [], errors [], 61 fps.
 Stills (1280x720) in shots/: fruits_idle, fruit_card, captain_cheer, fruits_stored, fruit_1_shake, fruit_2_rise33, fruit_3_step_up, fruit_4_dark_breath, fruit_5_falls_back, fruit_6_drop, fruit_result_rare / epic / legendary / mythical / calamity_1 / calamity_2, fruit_10_result, crew_idle, mate_card, crew_1_rise33, crew_2_falls_back, crew_3_shape, crew_4_on_the_moon, crew_result_rare / epic / legendary / mythical, crew_10_result.
 The stills of the show use a TEST hook that forces the result (test.roll(tab, n, id)); the buttons always roll by the printed odds.
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- A fruit roll with a fruit in hand saves PLAYER.rollsPending {tab,ids,old}; leaving mid-show (another page, reload) reopens the same result at EAT IT / STORE / KEEP; cleared when the choice is made. test.state() has pending/resumed.

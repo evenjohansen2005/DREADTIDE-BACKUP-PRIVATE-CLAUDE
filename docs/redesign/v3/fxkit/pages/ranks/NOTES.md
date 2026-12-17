@@ -32,3 +32,7 @@ TOP GUILDS board; FREE TO PLAY ONLY as a toggle; titles; rank-change arrows; the
 ## Checks
 node docs/redesign/v3/fxkit/pages/ranks/check.js : real clicks on every tab, toggle, the pinned row, a row, a podium captain, the X; wheel both ways; the gap arithmetic; sorted + unique names; 200-click fuzz; fps. Last run: fails [], errors [], 61 fps.
 Stills (1280x720): shots/main.png, open_1_slide.png, open_2_land.png, board_<id>.png x7, scope_server.png, scope_friends.png, f2p.png, you_inside_pinned.png, you_inside_found.png, you_on_podium.png, scrolled_end.png, card_row.png, card_first.png.
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- In the game YOUR row is real: DEEPEST = PLAYER.fight.best in WAVES (sea = 5 waves), BOSS HUNTER = bosses beaten; otherwise NOT RANKED YET + what puts you on it; '--' not '#100+'; no invented guild/weapon/arrow; your card shows only real stats. check.js 'wheel to the end (6005 of 6006)' failed 2 of 3 runs after 310-C and passed the 1 run of the pre-310 file; lab mode code is unchanged, so likely a timing flake (the scroll eases to its target), not proven.

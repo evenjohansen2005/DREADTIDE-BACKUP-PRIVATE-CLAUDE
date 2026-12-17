@@ -84,7 +84,8 @@
   var F = { owned: false, fav: false, rar: -1, sort: 0 }, SORTS = ['BEST FIRST', 'DAMAGE', 'RECHARGE', 'A TO Z'], scrollRow = 0;
   function mk(tag, cls, par, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; if (par) par.appendChild(e); return e; }
   function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-  function snd(f, v) { if (MUTE || (P.settings && P.settings.sound === false)) return; try { var a = new Audio(SFX + f + '.webm'); a.volume = v || .35; var p = a.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { } }
+  var HAVE = { ui_tap: 1, ding: 1 };   /* 310-C: the only files in sfx/final/; slam, ring_lock and reveal_* were 404s (silent anyway), now they are not asked for. No new sounds (his 121). */
+  function snd(f, v) { if (!HAVE[f]) return; if (MUTE || (P.settings && P.settings.sound === false)) return; try { var a = new Audio(SFX + f + '.webm'); a.volume = v || .35; var p = a.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { } }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function stars(s) { if (GM && (s.slot === 'FRUIT' || s.slot === 'CREW')) return gameStars(s); var v = P.skills.own[s.id]; return v === undefined ? -1 : v; }
   /* 307-B ONE FRUIT, ONE CREW (fxkit/game/DATA-CONTRACT.md). In the game (state.js gives PLAYER.crew) the FRUIT tab is PLAYER.fruit's move only (none: one locked tile,
@@ -138,6 +139,13 @@
     '5': ['111', '100', '110', '001', '110'], '6': ['011', '100', '110', '101', '010'], '7': ['111', '001', '010', '010', '010'], '8': ['010', '101', '010', '101', '010'], '9': ['010', '101', '011', '001', '110'],
     '!': ['1', '1', '1', '0', '1'], "'": ['1', '1', '0', '0', '0'], ':': ['0', '1', '0', '1', '0'], '-': ['00', '00', '11', '00', '00'], '+': ['000', '010', '111', '010', '000'], '/': ['001', '001', '010', '100', '100'], '%': ['101', '001', '010', '100', '101'], '.': ['0', '0', '0', '0', '1'], ' ': ['0', '0', '0', '0', '0'] };
   var SHORT = { 'c-wren': 'VOLLEY', 'c-vesper': 'CHECK', guillotine: 'BLADE', mega: 'SHARK', bell: 'BELL', fleet: 'FLEET', cannon: 'CANNON', 'c-barnaby': 'HARPOON', slap: 'SLAP', lightsout: 'LIGHTS' };   /* tile names that fit 32 art px */
+  /* 310-C (307-B fault c): a mate's CREW-CARD tile says the move's own name, the one on its card (mates.js 'move' = s.name: FULL BROADSIDE, LAST BOTTLE, STILL GOT IT ...),
+     never a short stand-in. A name wider than the tile goes on two lines: the first word(s) on the picture's foot, the last word in the name row (a long single word may
+     run 1-2 art px over the tile's frame). Returns null for every other tile. */
+  function cardLines(s) { if (s.k !== 'bust' || !s.mate || s.id !== 'c-' + s.mate) return null; var n = String(s.name).toUpperCase(); if (ptW(n) <= 34) return [n];
+    var w = [], L = []; n.split(' ').forEach(function (q) { if (ptW(q) <= 35) w.push(q); else { var h = Math.ceil(q.length / 2); w.push(q.slice(0, h) + '-', q.slice(h)); } });   /* CHECK- MATE, OPERA- TION */
+    w.forEach(function (q) { var j = L.length - 1; if (j >= 0 && !/-$/.test(L[j]) && ptW(L[j] + ' ' + q) <= 34 && L.length + (w.length - w.indexOf(q)) > 2) L[j] += ' ' + q; else L.push(q); });
+    return L.length > 3 ? [n] : L; }
   function ptW(t) { var w = 0; for (var i = 0; i < t.length; i++) { var g = GL[t[i]] || GL[' ']; w += (t[i] === ' ' ? 2 : g[0].length) + 1; } return w + 1; }
   function ptext(t, col, k, maxArt) { t = String(t).toUpperCase(); if (maxArt && ptW(t) > maxArt && t.indexOf(' ') > 0) { var ws = t.split(' '); t = ws.reduce(function (a, b) { return a.length >= b.length ? a : b; }); }
     var w = ptW(t), h = 7, a = cv(w, h), x = a.getContext('2d'), cx = 1, i, r, c;
@@ -221,7 +229,7 @@
     el.cards = {};
     SLOTS.forEach(function (s, i) { var c = mk('div', 'sk-pl sk-card sk-sh', el.row); c.style.left = (306 + i * 242) + 'px'; c.setAttribute('data-k', 'card-' + s.toLowerCase());
       var o = { el: c, pic: mk('div', 'pic', c), slot: mk('div', 'slot', c, s), nm: mk('div', 'nm ink2', c, ''), bar: mk('div', 'bar', c) }; o.u = mk('u', '', o.bar); el.cards[s] = o;
-      press(c, function () { tab(s, true); }); });
+      press(c, function () { if (GM && s === 'WEAPON' && window.SHELL && SHELL.go) { snd('ui_tap', .3); SHELL.go('armory'); return; } tab(s, true); }); });   /* 310-C: the weapon card opens the ARMORY */
     el.flash = mk('div', 'sk-flash', R); el.sign = mk('div', 'sk-sign ink2', R, '');
     if (window.SHELL && SHELL.dev) { var d = mk('div', 'sk-dev sk-btn', R, 'DEV: OWN ALL'); press(d, function () { SK.forEach(function (s) { if (!owned(s)) P.skills.own[s.id] = 0; }); renderGrid(); renderInfo(); }); }
   }
@@ -244,7 +252,9 @@
     var t = mk('div', 'sk-tile', el.grid), st = stars(s), lo = P.skills.loadout[s.slot] === s.id;
     t.style.left = (i % COLS) * 105 + 'px'; t.style.top = Math.floor(i / COLS) * 120 + 'px'; t.style.boxShadow = 'inset 0 0 0 3px ' + RC[s.r]; t.setAttribute('data-k', 'tile-' + s.id);
     var p = picCv(s, 96, 72); p.className = 'pic'; t.appendChild(p);
-    var nmc = ptext(SHORT[s.id] || s.word, '#F4F8FF', 3, 32); nmc.className = 'pnm'; nmc.style.left = Math.max(0, Math.round((96 - nmc.width) / 6) * 3) + 'px'; t.appendChild(nmc);
+    var two = cardLines(s);
+    if (two) two.forEach(function (ln, k) { var c = ptext(ln, '#F4F8FF', 3); c.className = 'pnm'; c.style.left = Math.round((96 - c.width) / 6) * 3 + 'px'; if (k < two.length - 1) c.style.top = (78 - 24 * (two.length - 1 - k)) + 'px'; t.appendChild(c); });
+    else { var nmc = ptext(SHORT[s.id] || s.word, '#F4F8FF', 3, 32); nmc.className = 'pnm'; nmc.style.left = Math.max(0, Math.round((96 - nmc.width) / 6) * 3) + 'px'; t.appendChild(nmc); }
     starRow(t, st);
     if (st >= 5) { t.classList.add('awake'); t.style.boxShadow = 'inset 0 0 0 3px ' + RC[6]; }
     if (lo) { var e1 = ptext('IN USE', '#9CF06A', 3); e1.className = 'peq'; t.appendChild(e1); } else if (P.skills.isNew[s.id]) { var e2 = ptext('NEW!', '#FFFFFF', 3); e2.className = 'pnw'; t.appendChild(e2); }
@@ -265,7 +275,7 @@
     SLOTS.forEach(function (s) { var t = el.tabs[s], o = list(s); t.classList.toggle('on', s === cur.slot); t.firstChild.textContent = s; });
     var L0 = list(cur.slot); el.fOwn.textContent = 'OWNED ' + L0.all.filter(owned).length + '/' + L0.all.length;
     el.hint.style.display = cur.slot === 'FRUIT' && !F.fav && F.rar < 0 ? '' : 'none';
-    if (GM) { el.hintT.textContent = 'A NEW FRUIT REPLACES YOURS. THE ONE IN STORAGE SWAPS ON THE ROLLS PAGE.'; el.loS.textContent = cur.slot === 'CREW' ? 'CREW CARD = THE MATE IN FRONT ON THE CREW PAGE.' : 'YOUR FOUR FIGHT CARDS. TAP ONE TO CHANGE IT.'; }
+    if (GM) { el.hintT.textContent = 'A NEW FRUIT REPLACES YOURS. THE ONE IN STORAGE SWAPS ON THE ROLLS PAGE.'; el.loS.textContent = cur.slot === 'CREW' ? 'CREW CARD = THE MATE IN FRONT ON THE CREW PAGE.' : cur.slot === 'WEAPON' ? 'WEAPON CARD = THE WEAPON IN YOUR HAND. TAP IT: ARMORY.' : 'YOUR FOUR FIGHT CARDS. TAP ONE TO CHANGE IT.'; }
     el.fOwn.classList.toggle('on', F.owned); el.fFav.classList.toggle('on', F.fav); el.fRar.textContent = F.rar < 0 ? 'ALL RARITIES' : RN[F.rar]; el.fRar.style.color = F.rar < 0 ? '' : RC[F.rar]; el.fSort.textContent = SORTS[F.sort];
   }
   function openFind() {
@@ -279,8 +289,29 @@
   }
 
   /* ---------------------------------------------------------------- the loadout cards: the fight card's frame, slot tag, word and bar; the picture is the tile picture at 3 on the rarity's bands */
-  function cardSet(o, s) { o.pic.innerHTML = ''; o.pic.appendChild(picCv(s, 213, 72, true)); o.nm.innerHTML = ''; var nc = ptext(s.word, '#F4F8FF', 3); nc.style.marginLeft = Math.max(0, Math.round((224 - nc.width) / 6) * 3) + 'px'; o.nm.appendChild(nc); o.u.style.background = RC[s.r]; o.u.style.boxShadow = 'inset 0 3px 0 rgba(255,255,255,.55)'; o.el.classList.toggle('awk', awake(s)); }
-  function renderCards() { SLOTS.forEach(function (s) { var o = el.cards[s]; cardSet(o, BY[P.skills.loadout[s]]); o.el.classList.toggle('on', s === cur.slot); }); }
+  function cardSet(o, s) { o.pic.innerHTML = ''; o.pic.appendChild(picCv(s, 213, 72, true)); o.nm.innerHTML = ''; var nc = ptext(cardLines(s) ? s.name : s.word, '#F4F8FF', 3, 72); nc.style.marginLeft = Math.max(0, Math.round((224 - nc.width) / 6) * 3) + 'px'; o.nm.appendChild(nc); o.u.style.background = RC[s.r];   /* 310-C: a crew card says the move's full name, as the tile and the CREW page do */ o.u.style.boxShadow = 'inset 0 3px 0 rgba(255,255,255,.55)'; o.el.classList.toggle('awk', awake(s)); }
+  function renderCards() { SLOTS.forEach(function (s) { var o = el.cards[s]; if (GM && s === 'WEAPON') weaponCard(o); else cardSet(o, BY[P.skills.loadout[s]]); o.el.classList.toggle('on', s === cur.slot); }); }
+  /* 310-C (his item): in the game the WEAPON card is THE WEAPON IN YOUR HAND (PLAYER.equipped.weapon + its PLAYER.weapons entry), drawn from the armory's own art
+     (M4ART rasterised natively by M4.raster, lying blade-right as the armory's anvil view; chest2 pictures turned by 90 degrees), on the 3-px grid; a tap opens the ARMORY.
+     PLAYER.loadout.weapon (the weapon tab's move) is still written for the fight. */
+  var WBK = {};
+  function handW() { var id = P.equipped && P.equipped.weapon, L = P.weapons || [], e = null, M = window.MODEL4, r; if (!id) return null;
+    for (var i = 0; i < L.length; i++) if (L[i] && L[i].id === id) e = L[i];
+    r = e && typeof e.rarity === 'number' ? e.rarity : 0; if (M) M.POOL.forEach(function (row, ri) { if (row.indexOf(id) >= 0) r = ri; });
+    return { id: id, name: (e && e.name) || (M && M.NAMES[id]) || String(id).toUpperCase(), r: Math.max(0, Math.min(6, r)), grade: (e && e.grade) || 'F' }; }
+  function wBake(id, bw, bh) { var d = window.M4ART && window.M4ART[id]; if (!d || !window.M4 || !window.M4.raster) return null;
+    function bk(k) { var key = id + '|' + k.toFixed(3); if (WBK[key]) return WBK[key]; var o = {}; for (var q in d) o[q] = d[q]; o.id = id + '_sk' + k.toFixed(3); o.k = k;
+      var r = window.M4.raster(o, 90, 0, 0, false), W = r.c.width, H = r.c.height, px = r.c.getContext('2d').getImageData(0, 0, W, H).data, x0 = W, y0 = H, x1 = 0, y1 = 0;
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      return (WBK[key] = { c: r.c, x0: x0, y0: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, k: k }); }
+    var b = bk(2.0), s = Math.min(bw / b.w, bh / b.h); if (s < 1) b = bk(Math.max(0.3, 2.0 * s * 0.97)); if (b.w > bw || b.h > bh) b = bk(Math.max(0.3, b.k * Math.min(bw / b.w, bh / b.h) * 0.96)); return b; }
+  function weaponCard(o) { var w = handW(), r = w ? w.r : 0, c = cv(213, 72), x = c.getContext('2d'), n = 4, i; x.imageSmoothingEnabled = false;
+    for (i = 0; i < n; i++) { x.fillStyle = mixc(RD[r], RC[r], i / (n + 1)); x.fillRect(0, Math.round(i * 72 / n / 3) * 3, 213, 72); }
+    if (w && /^c2_/.test(w.id)) img('../fight/lab/slice2/chest2/weapons/' + w.id.slice(3) + '.png', function (im) { var t = cv(im.naturalHeight, im.naturalWidth), g = t.getContext('2d'); g.imageSmoothingEnabled = false; g.translate(im.naturalHeight, 0); g.rotate(Math.PI / 2); g.drawImage(im, 0, 0);
+      var k = Math.max(1, Math.min(3, Math.floor(Math.min(201 / t.width, 66 / t.height)))); x.drawImage(t, Math.round((213 - t.width * k) / 6) * 3, Math.round((72 - t.height * k) / 6) * 3, t.width * k, t.height * k); });
+    else if (w) { var b = wBake(w.id, 64, 21); if (b) x.drawImage(b.c, b.x0, b.y0, b.w, b.h, Math.round((71 - b.w) / 2) * 3, Math.round((24 - b.h) / 2) * 3, b.w * 3, b.h * 3); }
+    o.pic.innerHTML = ''; o.pic.appendChild(c); o.nm.innerHTML = ''; var nc = ptext(w ? w.name : 'NO WEAPON', '#F4F8FF', 3, 72); nc.style.marginLeft = Math.max(0, Math.round((224 - nc.width) / 6) * 3) + 'px'; o.nm.appendChild(nc);
+    o.u.style.background = RC[r]; o.u.style.boxShadow = 'inset 0 3px 0 rgba(255,255,255,.55)'; o.el.classList.remove('awk'); o.el.setAttribute('data-w', w ? w.id : ''); }
 
   /* ---------------------------------------------------------------- the info */
   function renderInfo() {
@@ -411,7 +442,7 @@
     if ((bad || opt.fresh) && P.isNewGame) { P.skills.own = {}; SLOTS.forEach(function (sl) { P.skills.own[LO0[sl]] = 0; }); P.skills.isNew = {}; P.skills.fav = {}; }   /* 289: a NEW GAME (state.js) owns only the four starting cards, no mock shelf */
     prep(); fromContract(bad && !opt.fresh ? old : null, !opt.fresh); if (GM) { gameLoadout(); toContract(); if (P.changed) P.changed('skills'); } if (opt.many) many();
     build(stage);
-    var s0 = opt.sel && BY[opt.sel] ? BY[opt.sel] : BY[P.skills.loadout.WEAPON]; cur.slot = s0.slot; renderCards(); select(s0.id, false);
+    var s0 = opt.sel && BY[opt.sel] ? BY[opt.sel] : BY[P.skills.loadout[GM ? 'FRUIT' : 'WEAPON']] || BY[P.skills.loadout.WEAPON];   /* 310-C: in the game the WEAPON card is the armory's, so the page opens on FRUIT */ cur.slot = s0.slot; renderCards(); select(s0.id, false);
     API.ready = true;
   }
   function BY_ok(lo) { prep(); return SLOTS.every(function (s) { return BY[lo[s]] && BY[lo[s]].slot === s; }); }

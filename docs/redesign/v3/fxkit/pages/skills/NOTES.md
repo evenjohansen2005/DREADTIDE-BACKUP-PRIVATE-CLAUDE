@@ -136,3 +136,7 @@ Re-make the films: `cd lab/rec && NODE_PATH=$(npm root -g) node record.js` (figh
    Owned/locked and the 3/10 progress are demo state in PLAYER.skills (not in shared/state.js).
 6. The flash on a MYTHICAL/CALAMITY equip tints the whole stage for ~0.2 s: strong, may be too much if he equips often. Sounds were not heard (headless).
 7. Not judged by a stranger.
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- In the game the WEAPON card is the weapon in hand (PLAYER.equipped.weapon, armory art via M4/M4ART loaded in index.html), tap = ARMORY; the page opens on FRUIT. The WEAPON tab's moves still write PLAYER.loadout.weapon (p3-pages-walk needs it). Crew-card tiles/cards say the move's full card name (FULL BROADSIDE, LAST BOTTLE, CHECK-/MATE, STING/OPERA-/TION). snd() asks only for sfx that exist (ui_tap, ding): no slam/ring_lock/reveal 404s.

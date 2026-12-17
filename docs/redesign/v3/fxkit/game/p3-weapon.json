@@ -16,11 +16,11 @@
    "last": "c2_legendary",
    "power": 48
   },
-  "mul": 5.020790110464023,
+  "mul": 4.7871355387816905,
   "eq": "c2_legendary",
   "weapons": [
    "rustcut RUSTED CUTLASS F 48",
-   "c2_legendary THE NOONBLADE C 1210"
+   "c2_legendary THE NOONBLADE D 1100"
   ]
  },
  "viaSkills": {
@@ -38,13 +38,13 @@
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 1210
+   "power": 1100
   },
-  "mul": 5.020790110464023,
+  "mul": 4.7871355387816905,
   "eq": "c2_legendary",
   "weapons": [
    "rustcut RUSTED CUTLASS F 48",
-   "c2_legendary THE NOONBLADE C 1210"
+   "c2_legendary THE NOONBLADE D 1100"
   ]
  },
  "armory": {
@@ -70,13 +70,13 @@
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 1210
+   "power": 1100
   },
-  "mul": 5.020790110464023,
+  "mul": 4.7871355387816905,
   "eq": "c2_legendary",
   "weapons": [
    "rustcut RUSTED CUTLASS F 48",
-   "c2_legendary THE NOONBLADE C 1210"
+   "c2_legendary THE NOONBLADE D 1100"
   ]
  }
 }

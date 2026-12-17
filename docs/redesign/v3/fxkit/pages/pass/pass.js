@@ -64,7 +64,7 @@
     K.candy(x, y, w, h, P && st === 'locked' ? '#8A44D0' : K.mix(col, '#FFFFFF', hot ? 0.12 : 0), P && st === 'locked' ? '#3A1670' : K.RD[rw.r], { shine: hot ? 3400 : 0, phase: P ? 1700 : 300, dim: st === 'claimed' ? 0.4 : 0 });
     var ih = K.itemH(rw, 'M'), hx = x + 88, hy = y + 112 + (hot ? K.bobY(P ? 2 : 0) : 0); if (st === 'claimed') g.globalAlpha = 0.6; K.orbit(hx, hy - ih / 2, 84, 22, hot ? 5 : 0, '#FFFFFF', false); K.item(rw, hx, hy + (rw.k === 'chest' ? 6 : 0), 'M', t); K.orbit(hx, hy - ih / 2, 84, 22, hot ? 5 : 0, '#FFFFFF', true); g.globalAlpha = 1;
     K.sticker(P ? 'PREMIUM' : 'FREE', x + w - (P ? 64 : 46), y + 2, P ? '#7A3AB8' : '#1E8AD8', 5, 22);
-    K.title(rw.name[0] + (hot ? '!' : ''), x + 176, y + 46, 36, '#FFFFFF', 'left', w - 190); K.txt(rw.name[1], x + 178, y + 72, 26, K.mix(col, '#FFFFFF', 0.55), 'left', { ow: 5, maxW: w - 190 });
+    K.title(rw.name[0] + (hot && !rw.name[1] ? '!' : ''), x + 176, y + 46, 36, '#FFFFFF', 'left', w - 236); K.txt(rw.name[1] + (hot && rw.name[1] ? '!' : ''), x + 178, y + 72, 26, K.mix(col, '#FFFFFF', 0.55), 'left', { ow: 5, maxW: w - 190 });
     if (rw.oddsNote) K.txt('ODDS SHOWN WHEN USED', x + 16, y + h - 12, 22, '#FFE878', 'left', { ow: 5, maxW: w - 30 }); else K.txt(K.what(rw), x + 16, y + h - 12, 22, '#FFFFFF', 'left', { ow: 5, maxW: w - 30 });   /* 289: a BOUGHT luck or reroll cell */
     var bx = x + 176, by = y + 82;
     if (st === 'ready') K.btn(id + '_claim', bx, by, 190, 54, 'gold', 'CLAIM', { fn: function () { K.claim(track, n, { x: hx, y: hy - ih / 2 }); }, bob: true, px: 34, phase: P ? 2 : 0 });

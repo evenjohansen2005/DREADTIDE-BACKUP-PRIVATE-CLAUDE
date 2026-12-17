@@ -119,26 +119,45 @@
   function itemOf(luck, seed) { var ri = luck < 50 ? 0 : luck < 500 ? 1 : luck < 5000 ? 2 : luck < 100000 ? 3 : luck < 1500000 ? 4 : 5, id = pick(WPN[ri], hash(seed, 301)), gi = clamp(Math.floor(hash(seed, 302) * 4) + (luck > 100000 ? 3 : luck > 5000 ? 2 : 1), 0, 6);
     return { odds: Math.round(luck * (2.1 + hash(seed, 303) * 3)), id: id, name: (PEOPLE.ITEMS[id].name || id).toUpperCase(), r: ri, grade: GRADES[gi], luck: luck }; }
   var DC = {};
+  /* 310-C (his item): IN THE GAME (state.js PLAYER_GAME) YOUR row is never invented. A board with a real record of yours ranks it among the listed captains: DEEPEST =
+     PLAYER.fight.best (the best wave the fight saved; sea = 5 waves each), BOSS HUNTER = bosses beaten. The other boards have no record yet, so you are NOT RANKED YET and the
+     row says what puts you on it. No made-up guild, weapon or stats on your row or your card. The OTHER captains stay mock (the page's ALL DATA IS MOCK). */
+  var GM = window.PLAYER_GAME === true;
+  if (GM) { BOARDS[0].unit = 'WAVE'; BOARDS[0].more = 'WAVES'; BOARDS[0].mean = 'THE BEST WAVE REACHED IN THE FIGHT (5 WAVES A SEA)'; }   /* the fight counts WAVES */
+  function myGuild() { var gd = window.PLAYER && PLAYER.guild; return gd && gd.name ? gd.name : null; }
+  function bestWave() { var P = window.PLAYER || {}; return Math.max(0, (P.fight && P.fight.best) | 0); }
+  function seaOf(w) { return Math.max(1, Math.floor((Math.max(1, w) - 1) / 5) + 1); }
+  function realVal(b) { var P = window.PLAYER || {}; if (b.id === 'deep') return bestWave(); if (b.id === 'boss') return Math.max(P.bossesBeaten | 0, (P.hook && P.hook.boss) | 0); return 0; }
+  function needText(b, d) { var n = d.last + 1, y = d.you.val;
+    if (b.id === 'deep') return (y ? 'YOUR BEST: WAVE ' + y + ', SEA ' + seaOf(y) + '. ' : '') + 'NOT RANKED YET: CLEAR WAVE ' + comma(n);
+    if (b.id === 'boss') return 'NOT RANKED YET: BEAT ' + comma(n) + ' BOSSES' + (y ? ' (YOU: ' + y + ')' : '');
+    if (b.id === 'crew') return myGuild() ? 'NOT RANKED YET: YOUR GUILD HAS NO BOUNTY ON THIS BOARD' : 'JOIN A GUILD ON THE GUILD PAGE TO BE ON THIS BOARD';
+    if (b.id === 'drop') return 'NOT RANKED YET: PULL A WEAPON FROM A BOSS CHEST';
+    if (b.id === 'catch') return 'NOT RANKED YET: LAND A FISH ON THE FISHING PAGE';
+    return 'NOT RANKED YET: NO ' + b.name + ' RECORDED FOR YOU'; }
   function data() { var key = [S.board, S.scope, S.period, S.f2p ? 1 : 0].join('|'); if (DC[key]) return DC[key];
     var b = board(), k = b[S.period], sd = str(key), rows = [], i, n, you = { you: true, seed: 0, name: (window.PLAYER && PLAYER.name) || 'K0RSAIR', title: 'SEA DOG', tr: 1, chg: 0 }, yv = k[2];
     if (S.scope === 'global') { n = 100; var top = k[0] * (S.f2p ? 0.62 : 1), low = k[1] * (S.f2p ? 0.45 : 1), prev = Infinity;
       for (i = 0; i < n; i++) { var v = Math.round(top * Math.pow(low / top, Math.pow(i / 99, 0.62)) * (1 + (hash(sd, i) - 0.5) * 0.02)); if (v >= prev) v = prev - 1; prev = v; rows.push({ val: v, seed: 1000 + Math.floor(hash(sd, i + 500) * 90000) }); }
-      var want = b.id === 'catch' && S.period === 'all' ? b.youAll : (S.f2p && b.id === 'deep') ? 61 : 0;
+      var want = GM ? 0 : b.id === 'catch' && S.period === 'all' ? b.youAll : (S.f2p && b.id === 'deep') ? 61 : 0;
+      if (GM) { var rv0 = realVal(b); if (rv0 > rows[n - 1].val) { rows.pop(); rows.push(you); } }   /* 310-C: you enter the top 100 only by beating #100 */
       if (want) { yv = rows[want - 2].val - Math.max(1, Math.round((rows[want - 2].val - rows[want - 1].val) * 0.4)); rows.splice(want - 1, 0, you); rows.pop(); } }
     else { n = S.scope === 'server' ? 13 : 8; var hi = S.scope === 'server' ? 4.2 : 2.6; if (b.id === 'catch' && S.period === 'all') yv = 706;
       for (i = 0; i < n; i++) rows.push({ val: Math.max(1, Math.round(yv * Math.pow(hi, 1 - 2 * hash(sd, i + 40)) * (0.9 + hash(sd, i + 80) * 0.2))), seed: 1000 + Math.floor(hash(sd, i + 500) * 90000) });
-      rows.push(you); }
-    you.val = yv; rows.sort(function (p, q) { return q.val - p.val; });
+      if (!GM || realVal(b) > 0) rows.push(you); }
+    you.val = GM ? realVal(b) : yv; rows.sort(function (p, q) { return q.val - p.val; });
     var used = {}; rows.forEach(function (e, j) { e.rank = j + 1; if (!e.you) { var nm = b.id === 'crew' ? crewName(e.seed) : nameOf(e.seed), t = 0; while (used[nm]) { e.seed += 7; nm = b.id === 'crew' ? crewName(e.seed) : nameOf(e.seed); if (++t > 20) break; } used[nm] = 1; e.name = nm;
         var ti = clamp(Math.floor((1 - j / rows.length) * 5 + hash(e.seed, 7) * 9), 0, TITLES.length - 1); e.title = TITLES[ti][0]; e.tr = TITLES[ti][1];
         var c = hash(e.seed, sd); e.chg = c < 0.5 ? 0 : c < 0.72 ? 1 + Math.floor(hash(e.seed, 9) * 5) : c < 0.94 ? -(1 + Math.floor(hash(e.seed, 9) * 4)) : (S.period === 'week' ? 'NEW' : 0); }
       if (b.id === 'drop') e.item = itemOf(e.val, e.you ? 77 : e.seed);
       if (b.id === 'crew') { e.members = e.you ? 12 : 8 + Math.floor(hash(e.seed, 5) * 23); if (e.you) { e.name = 'THE GALE GUILD'; e.title = ''; } } });
-    you.chg = S.period === 'week' ? 2 : 0;
+    if (GM) delete you.item;   /* 310-C: no invented weapon on your row */
+    you.chg = S.period === 'week' && !GM ? 2 : 0;
     var d = { rows: rows, you: you, inside: rows.indexOf(you) >= 0, n: rows.length, last: rows[rows.length - 1].val, key: key };
-    if (!d.inside) { you.rank = 0; if (b.id === 'drop') you.item = itemOf(yv, 77); if (b.id === 'crew') { you.name = 'THE GALE GUILD'; you.members = 12; you.title = ''; } }
+    if (!d.inside) { you.rank = 0; if (b.id === 'drop' && !GM) you.item = itemOf(yv, 77); if (b.id === 'crew') { you.name = GM ? (myGuild() || 'NO GUILD YET') : 'THE GALE GUILD'; you.members = GM ? 0 : 12; you.title = ''; } }
     d.gap = gapText(d); return (DC[key] = d); }
   function gapText(d) { var b = board(), y = d.you, lim = S.scope === 'global' ? 'THE TOP 100' : null;
+    if (GM && !d.inside) return needText(b, d);
     if (!d.inside) { if (b.id === 'drop') return 'TOP 100: LUCK x' + comma(d.last) + '+'; return big(d.last - y.val + 1) + ' MORE ' + b.more + ' TO ENTER ' + lim; }
     if (y.rank === 1) return d.n > 1 ? 'YOU LEAD BY ' + big(y.val - d.rows[1].val) + (b.more ? ' ' + b.more : ' LUCK') : 'YOU LEAD';
     var up = d.rows[y.rank - 2]; if (b.id === 'drop') return 'NEXT RANK: LUCK x' + comma(up.val) + '+';
@@ -199,15 +218,16 @@
     plate(x, y, w, h, you ? '#3A2E0E' : hv ? '#26346A' : (e.rank % 2 ? NAVY : NAVY2), you ? GOLD : hv ? BRASS : '#2E3C74', { hi: you ? '#FFF2A0' : null });
     if (pulse > 0) { g.fillStyle = hexA(GOLD, 0.35 * pulse * (0.6 + 0.4 * Math.sin(V.t / 70))); g.fillRect(x + 6, y + 6, w - 12, h - 12); }
     var cy = y + h / 2, rk = e.rank ? '' + e.rank : '100+';
-    if (!e.rank) { txt('#', x + 14, cy + 11, 24, GOLD, 'left'); txt('100+', x + 28, cy + 13, 36, GOLD, 'left'); } else txt(rk, x + 46, cy + 13, rk.length > 2 ? 32 : 38, you ? GOLD : top10 ? '#FFE08A' : CREAM, 'center');
+    if (!e.rank && GM) txt('--', x + 46, cy + 13, 38, GOLD, 'center');   /* 310-C: not ranked is not "#100+" */
+    else if (!e.rank) { txt('#', x + 14, cy + 11, 24, GOLD, 'left'); txt('100+', x + 28, cy + 13, 36, GOLD, 'left'); } else txt(rk, x + 46, cy + 13, rk.length > 2 ? 32 : 38, you ? GOLD : top10 ? '#FFE08A' : CREAM, 'center');
     chg(e, x + (e.rank ? 92 : 112), cy);
-    var fx = x + (e.rank ? 114 : 132); if (b.id === 'crew') { var fl = flag(you ? 4242 : e.seed); g.drawImage(fl, fx + 2, R((cy - 26) / 2) * 2, 52, 36); g.fillStyle = '#B07A3A'; g.fillRect(fx - 2, cy - 28, 4, 54); g.fillStyle = INK; g.fillRect(fx - 4, cy - 28, 2, 54); } else g.drawImage(face(e), fx - 2, R((cy - 30) / 2) * 2, 64, 64);
+    var fx = x + (e.rank ? 114 : 132); if (b.id === 'crew' && GM && you && !e.rank) { } else if (b.id === 'crew') { var fl = flag(you ? 4242 : e.seed); g.drawImage(fl, fx + 2, R((cy - 26) / 2) * 2, 52, 36); g.fillStyle = '#B07A3A'; g.fillRect(fx - 2, cy - 28, 4, 54); g.fillStyle = INK; g.fillRect(fx - 4, cy - 28, 2, 54); } else g.drawImage(face(e), fx - 2, R((cy - 30) / 2) * 2, 64, 64);
     var nx = fx + 70, nameW = (b.id === 'drop' ? 232 : 330) - (e.rank ? 0 : 18);
     if (o.gap) { fit(e.name + (you && b.id !== 'crew' ? '  (YOU)' : ''), nx, y + 28, 28, nameW, you ? GOLD : CREAM); fit(o.gap, nx, y + 52, 20, w - (nx - x) - (b.id === 'drop' ? 330 : 220), '#FFE08A'); }
     else { fit(e.name + (you && b.id !== 'crew' ? '  (YOU)' : ''), nx, cy + 2, 28, nameW, you ? GOLD : CREAM); if (b.id === 'crew') txt(e.members + ' / 30 MEMBERS', nx, cy + 23, 20, MUTE); else txt(e.title, nx, cy + 23, 20, RC[e.tr]); }
     if (b.id === 'drop' && e.item) { var it = e.item, tx = x + w - 318; itemTile(it, tx, y + 6, 76, h - 12, 2); fit(it.name, tx + 84, y + 27, 22, 222, RC[it.r]);
       txt('GRADE ' + it.grade, tx + 84, y + 51, 20, it.grade === 'S' ? GOLD : CREAM); txt('LUCK x' + comma(it.luck), x + w - 14, y + 51, 22, RC[it.r], 'right'); }
-    else valueRight(e, x + w - 16, cy + 12, 36, you ? GOLD : top10 ? '#FFE08A' : CREAM); }
+    else if (!(GM && you && !e.rank && !e.val)) valueRight(e, x + w - 16, cy + 12, 36, you ? GOLD : top10 ? '#FFE08A' : CREAM); }   /* 310-C: no "0" on a row that is not ranked */
 
   function list(t) { var d = data(), rows = d.rows.slice(3), i, vis = LB - LY, total = rows.length * RH; V.max = Math.max(0, total - vis); V.target = clamp(V.target, 0, V.max); V.scroll = clamp(V.scroll, 0, V.max);
     g.save(); g.beginPath(); g.rect(LX - 4, LY, LW + 8, vis); g.clip();
@@ -265,6 +285,14 @@
 
   /* ---------------- the captain's card (tap any captain): a clean game card ---------------- */
   function openCard(e) { V.card = { e: e, t0: V.t }; }
+  /* 310-C: YOUR card in the game shows only what the game knows about you */
+  function youCard(e, x, y, cw, tx, tw2) { var P = window.PLAYER || {}, bw = bestWave(), fr = P.fruit && P.fruit.id ? String(P.fruit.id).toUpperCase() : 'NONE YET', eq = P.equipped && P.equipped.weapon, w = null;
+    (P.weapons || []).forEach(function (q) { if (q && q.id === eq) w = q; });
+    var stats = [['BEST WAVE', bw ? comma(bw) : 'NONE YET'], ['SEA REACHED', 'SEA ' + seaOf(bw || 1)], ['FRUIT', fr], ['BOSSES BEATEN', comma(Math.max(P.bossesBeaten | 0, (P.hook && P.hook.boss) | 0))]];
+    stats.forEach(function (s, i) { var sx = tx + (i % 2) * (tw2 / 2 + 4), sy = y + 122 + Math.floor(i / 2) * 68; plate(sx, sy, tw2 / 2 - 4, 62, '#0E1430', '#2E3C74'); txt(s[0], sx + 12, sy + 24, 18, MUTE, 'left', { ow: 0 }); fit(s[1], sx + 12, sy + 52, 30, tw2 / 2 - 28, CREAM, 'left'); });
+    var by = y + 262, rc = w ? (['#C8D0DC', '#5CE06A', '#4AA0FF', '#B060FF', '#FFD23C', '#FF2E63', '#19D3C5'][w.rarity | 0] || CREAM) : MUTE; plate(tx, by, tw2, 106, '#0E1430', rc); txt('IN YOUR HAND', tx + 12, by + 24, 18, MUTE, 'left', { ow: 0 });
+    fit(w ? w.name : 'NO WEAPON', tx + 12, by + 58, 30, tw2 - 24, rc); if (w) txt('GRADE ' + w.grade + '   POWER ' + comma(w.power | 0), tx + 12, by + 90, 22, CREAM, 'left');
+    plate(x + cw - 52, y + 8, 44, 44, '#8A1E2A', '#FF5A4A'); txt('X', x + cw - 30, y + 41, 30, CREAM, 'center'); hit('cardx', x + cw - 56, y + 4, 52, 52, function () { V.card = null; }); }
   function card(t) { var C = V.card; if (!C) return; var e = C.e, b = board(), u = fast ? 1 : back((t - C.t0) / 260), cw = 620, ch = 400, x = (W - cw) / 2, y = R((H - ch) / 2 + (1 - u) * 40), isCrew = b.id === 'crew';
     g.fillStyle = 'rgba(6,8,24,0.72)'; g.fillRect(0, 0, W, H); hit('shade', 0, 0, W, H, function () { V.card = null; });
     plate(x, y, cw, ch, NAVY, e.you ? GOLD : BRASS, { hi: '#3A4C8A' }); hit('cardbody', x, y, cw, ch, function () { });
@@ -273,7 +301,8 @@
     var h = handle(e), tick = Math.floor(t / 100); g.fillStyle = 'rgba(10,18,38,0.45)'; g.fillRect(x + 116 - 40, y + 318, 80, 6); PEOPLE.draw(g, h, x + 112, y + 320, { anim: 'idle', tick: tick, k: 4 });
     var sd = e.you ? 77 : e.seed, tx = x + 236, tw2 = cw - 236 - 20, rq = e.rank ? 1 - (e.rank - 1) / Math.max(1, data().n) : 0.2, st = function (k, lo, hi) { return Math.round(lo * Math.pow(hi / lo, clamp(rq * 0.75 + hash(sd, k) * 0.25, 0, 1))); };
     fit(isCrew ? (e.you ? 'K0RSAIR' : nameOf(e.seed)) : e.name, tx, y + 52, 44, tw2 - 50, e.you ? GOLD : CREAM); txt(isCrew ? 'CAPTAIN OF ' + e.name : (e.title || 'SEA DOG'), tx, y + 80, 22, isCrew ? MUTE : RC[e.tr || 1]);
-    if (e.rank) txt('#' + e.rank + ' ' + b.name, tx, y + 106, 20, '#FFE08A'); else txt('#100+ ' + b.name, tx, y + 106, 20, '#FFE08A');
+    if (e.rank) txt('#' + e.rank + ' ' + b.name, tx, y + 106, 20, '#FFE08A'); else txt((GM ? 'NOT RANKED YET: ' : '#100+ ') + b.name, tx, y + 106, 20, '#FFE08A');
+    if (GM && e.you) { youCard(e, x, y, cw, tx, tw2); return; }
     var it = e.item || itemOf(st(31, 200, 400000), sd), stats = [['DEEPEST STAGE', b.id === 'deep' ? comma(e.val) : comma(st(32, 40, 1500))], ['BIGGEST HIT', b.id === 'hit' ? big(e.val) : big(st(33, 20000, 30000000))], ['FRUIT', pick(['EMBER', 'TIDE', 'STORM', 'GLOOM', 'FROST', 'NONE YET'], hash(sd, 36))], ['SEA REACHED', 'SEA ' + (1 + Math.floor(hash(sd, 35) * 6))]];
     stats.forEach(function (s, i) { var sx = tx + (i % 2) * (tw2 / 2 + 4), sy = y + 122 + Math.floor(i / 2) * 68; plate(sx, sy, tw2 / 2 - 4, 62, '#0E1430', '#2E3C74'); txt(s[0], sx + 12, sy + 24, 18, MUTE, 'left', { ow: 0 }); txt(s[1], sx + 12, sy + 52, 30, CREAM, 'left'); });
     var by = y + 262; plate(tx, by, tw2, 106, '#0E1430', RC[it.r]); txt('RAREST DROP', tx + 12, by + 24, 18, MUTE, 'left', { ow: 0 }); itemTile(it, tx + 12, by + 32, 104, 62, 3);

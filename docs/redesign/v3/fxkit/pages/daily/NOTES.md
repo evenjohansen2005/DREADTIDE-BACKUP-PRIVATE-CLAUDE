@@ -284,3 +284,7 @@ one number (the real game has four kinds; all four get the same amount). beliBas
 - Slow motion and hit-stop: the page has ONE clock (step(dt)); in Roblox every motion reads the same clock value. No TweenService for the shows.
 - Gold rain uses up to 80 coin images and the whale splash 110 particles: pool about 120 ImageLabels in the overlay ScreenGui, or cut the counts.
 - Nothing uses blur, masks or blend modes. Flat alpha is used only for the flash and the dimmed unpicked shells.
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- AFK: PLAYER.afkPerHour, else 2,900 (state.js new-game default, measured: 15% of ~19,300 doubloons per active hour at waves 1-5). Day 1 pays 2 h = 5,800. Item words show the amount; K.fmt is exact under 10,000. check.js amounts = hours x 2,900.

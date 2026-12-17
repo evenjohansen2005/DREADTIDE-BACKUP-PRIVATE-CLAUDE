@@ -17,7 +17,7 @@
     { id: 'sinker',   n: 'LEAD SINKER',    tier: 1, price: 6,  buyable: true,  line: 'Always sinks 1 zone deeper',           fx: { deep: 1 } },
     { id: 'oyster',   n: 'OYSTER',         tier: 1, price: 6,  buyable: true,  line: 'Bubbles pay double pearls',            fx: { pearlMult: 2 } },
     { id: 'jerky',    n: 'KRAKEN JERKY',   tier: 2, price: 8,  buyable: true,  line: 'The dive holds 90%, not 70%',          fx: { diveSafe: .2 } },
-    { id: 'chili',    n: 'CHILI',          tier: 2, price: 9,  buyable: true,  line: 'x2 Beli, but a faster hook wheel',     fx: { beli: 2, window: .7 } },
+    { id: 'chili',    n: 'CHILI',          tier: 2, price: 9,  buyable: true,  line: 'x2 doubloons, but a faster hook wheel',     fx: { beli: 2, window: .7 } },
     { id: 'dynamite', n: 'DYNAMITE',       tier: 2, price: 12, buyable: true,  line: '2 zones deeper. 25%: the line snaps',  fx: { deep: 2, snapRisk: .25 } },
     { id: 'flake',    n: 'GOLD FLAKE',     tier: 2, price: 14, buyable: true,  line: '3x chance of a shiny finish',          fx: { finish: 3 } },
     { id: 'tin',      n: 'MYSTERY TIN',    tier: 3, price: 7,  buyable: true,  line: 'Turns into a random other bait',       fx: { random: true } },

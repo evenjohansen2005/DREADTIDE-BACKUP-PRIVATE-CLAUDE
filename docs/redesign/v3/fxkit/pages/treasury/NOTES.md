@@ -53,3 +53,7 @@ node docs/redesign/v3/fxkit/pages/treasury/check.js (108 checks with real mouse 
 Stills looked at one by one at full size: shots/featured_0.png, featured_1.png, featured_2.png, gems.png, fruits.png, boosts.png, tab_gems.png, tab_looks.png, passes_owned.png, panel_pack.png, panel_reroll_details.png, panel_flag_details.png, region_boosts.png, region_panel.png.
 Made by the check but NOT opened one by one after the last run (same screens as above, or seen in an earlier run): passes.png, looks.png, tab_passes.png, tab_fruits.png, tab_boosts.png, panel_vip.png, panel_fruit.png, panel_server_luck.png, panel_key_details.png, panel_ships.png.
 Backup of the candy-card version: none in the project (it was replaced in place).
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- In the game a shop fruit is PLAYER.fruit (none -> yours, same -> +1 star, other -> replaces), texts say YOUR FIRST FRUIT when you have none. Outside the game the old skills.own path stays.

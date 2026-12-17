@@ -15,7 +15,8 @@
   var RW = window.REWARDS286, RD = K.RD = RW.daily;
   K.CHKEY = { 'REGULAR': 'regular', 'GOLD': 'gold', 'DIAMOND': 'diamond', 'RUBY': 'ruby', 'DEEP-SEA': 'deepsea', "KRAKEN'S": 'kraken' };
   K.HOARD = {}; Object.keys(RD.hoards).forEach(function (n) { K.HOARD[K.CHKEY[n]] = RD.hoards[n].items; });
-  K.afk = function () { var P = window.PLAYER; return (P && +P.afkPerHour) || RW.AFK_PER_HOUR || 50000; };
+  K.afk = function () { var P = window.PLAYER; return (P && +P.afkPerHour) || AFK0; };   /* 310-C: the fight writes PLAYER.afkPerHour (ECONOMY CALLS 10); a new game starts at state.js's measured default; never the old 50,000 placeholder */
+  var AFK0 = 2900;   /* the same number as state.js new-game PLAYER.afkPerHour: 15% of the measured doubloons per active hour at waves 1-5 */
   K.DAYS = [1, 2, 3, 4, 5, 6, 7].map(function (d) { var w = RD.week[d], it = w.items[0];
     return it.kind === 'hoard' ? { chest: K.CHKEY[it.chest], gemsW: w.gems, extra3: w.extra_from_week3 || null } : { luck: it.x, min: it.min, gemsW: w.gems }; });
   function monthOf(n) { var o = { hoard: null, gems: 0 }; (RD.month[n] ? RD.month[n].items : []).forEach(function (it) { if (it.kind === 'hoard') o.hoard = K.CHKEY[it.chest]; else if (it.kind === 'gems') o.gems += it.n; }); return o; }
@@ -25,7 +26,7 @@
   /* words for a list of items: long = the pay-off line, short = the tips and the left panel */
   K.ITEMID = { grade_reroll: 'reroll', fruit_reroll: 'roll_fruit', crew_reroll: 'roll_crew', lock: 'lock', sure_hammer: 'hammer', black_pearl: 'black_pearl' };
   K.itemWord = function (it, short) { var n = it.n || 1, s = n > 1 ? 'S' : '';
-    switch (it.kind) { case 'gain_hours': return it.h + (short ? ' H' : (it.h > 1 ? ' HOURS' : ' HOUR')) + ' OF AFK GAIN'; case 'luck': return 'LUCK x' + it.x + (short ? ' ' : ' FOR ') + it.min + ' MIN';
+    switch (it.kind) { case 'gain_hours': return it.h + (short ? ' H AFK: ' : (it.h > 1 ? ' HOURS' : ' HOUR') + ' OF AFK GAIN: ') + String(Math.round(it.h * K.afk())).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (short ? '' : ' DOUBLOONS');   /* 310-C: the real amount */ case 'luck': return 'LUCK x' + it.x + (short ? ' ' : ' FOR ') + it.min + ' MIN';
       case 'grade_reroll': return n + ' GRADE REROLL' + s; case 'fruit_reroll': return n + ' FRUIT REROLL' + s; case 'crew_reroll': return n + ' CREW REROLL' + s; case 'lock': return n + ' LOCK CHARM' + s;
       case 'sure_hammer': return n + ' SURE HAMMER' + s; case 'black_pearl': return n + ' BLACK PEARL' + s; case 'gems': return it.n + ' GEMS'; default: return (it.kind || '').toUpperCase(); } };
   K.line = function (items, short) { return (items || []).map(function (it) { var w = K.itemWord(it, short); return short ? w.replace(/ /g, '\u00A0') : w; }).join(short ? ' · ' : ' + '); };   /* short: no break inside one item */
@@ -40,7 +41,7 @@
     kraken: { n: "KRAKEN'S CHEST", s: "KRAKEN'S", c: '#F06AC0', g: ['#B060FF', '#4C1E82'], tier: 5 } };
   K.LUCK = { c: '#C8FF5A', g: ['#9CF23C', '#12B4A0'] };
   /* a LUCK prize is a timed luck potion (LUCK xN for M min, it runs only while you fight): an item luck_x<N>_<M>m in PLAYER.items (REWARDS286 units.luck) */
-  K.fmt = function (n) { return n >= 1e6 ? (Math.round(n / 1e4) / 100) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : '' + n; };
+  K.fmt = function (n) { return n >= 1e6 ? (Math.round(n / 1e4) / 100) + 'M' : n >= 1e5 ? Math.round(n / 1e3) + 'K' : n >= 1e4 ? (Math.round(n / 100) / 10) + 'K' : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };   /* 310-C: amounts under 10,000 (the real day-1 AFK pay) are exact, never rounded up */
   function hash(a, b) { var h = (a * 374761393 + (b || 0) * 668265263) >>> 0; h = (h ^ (h >>> 13)) * 1274126177 >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
   K.hash = hash;
   K.ease = function (u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };

@@ -83,3 +83,7 @@ All numbers (1,000 XP a tier, 449, quest XP, which reward sits on which tier), t
 
 ## Not checked
 No fresh stranger. No frame rate. No 30 fps dump of the claim. The seat notebook was not updated.
+
+## Brief 310-C (2026-12-17 07:58 UTC, Opus 5.5 helper): a new player's page tells the truth
+Backups *.bak-310. Shots: fxkit/game/310c-before.png / 310c-after.png (?game=1, 1280x720).
+- AFK pays PLAYER.afkPerHour, else 2,900 (not 50,000); hoard lines show the amount. Hot reward title: the '!' goes on the second line ('AFK GAIN!'), title kept clear of the FREE badge. NOT DONE: LIGHTHOUSE (beacon) still goes to skills.own: it is not one of the contract's 5 fruits; the fight (CREWDECK.FRUIT) and ROLLS (FR, art) cannot show it.

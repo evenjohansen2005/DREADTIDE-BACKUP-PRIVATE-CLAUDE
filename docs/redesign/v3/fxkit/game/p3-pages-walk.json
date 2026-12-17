@@ -1,8 +1,6 @@
 {
- "when": "2026-12-17T06:37:55.963Z",
- "fails": [
-  "FAIL 0 page errors, 0 console errors, 0 failed requests: skills CON Failed to load resource: the server responded with a status of 404 (File not found)"
- ],
+ "when": "2026-12-17T07:50:29.638Z",
+ "fails": [],
  "log": [
   "ok armory: a NEW GAME (state.js): only the starter RUSTED CUTLASS in PLAYER.weapons, in hand (no mock seed over it)",
   "ok armory: the chest weapon is on the rack after a reload (2 weapons)",
@@ -12,8 +10,8 @@
   "ok skills: PLAYER.loadout is written on open ({\"weapon\":\"keel\",\"fruit\":null,\"crew\":\"c-wren\",\"ultimate\":\"sky\"})",
   "ok skills: a real click on EQUIP puts CHAIN SHOT in PLAYER.loadout.weapon",
   "ok skills: after a reload the loadout (and the armory weapon) are kept",
-  "ok daily: the claim raised the top strip (0 -> 100K, gems 50 -> 55)",
-  "ok daily: paid {\"day\":1,\"coins\":100000,\"gems\":5,\"chest\":\"regular\",\"luck\":null,\"extra\":null,\"items\":{}}; equipped still the lance",
+  "ok daily: the claim raised the top strip (0 -> 5800, gems 50 -> 55)",
+  "ok daily: paid {\"day\":1,\"coins\":5800,\"gems\":5,\"chest\":\"regular\",\"luck\":null,\"extra\":null,\"items\":{}}; equipped still the lance",
   "ok store: LOCK CHARM costs 40 gems",
   "ok store: a real click on BUY: gems 55 -> 15, PLAYER.items.lock 0 -> 1",
   "ok battlepass: PLAYER.equipped = lighthouse, loadout.weapon = chain (page battlepass)",
@@ -21,11 +19,10 @@
   "ok guild: PLAYER.equipped = lighthouse, loadout.weapon = chain (page guild)",
   "ok leaderboard: PLAYER.equipped = lighthouse, loadout.weapon = chain (page leaderboard)",
   "ok armory: PLAYER.equipped = lighthouse, loadout.weapon = chain (page armory)",
-  "ok armory: its LOCK CHARM count is PLAYER.items.lock (the store's buy is there)"
+  "ok armory: its LOCK CHARM count is PLAYER.items.lock (the store's buy is there)",
+  "ok 0 page errors, 0 console errors, 0 failed requests"
  ],
- "errors": [
-  "skills CON Failed to load resource: the server responded with a status of 404 (File not found)"
- ],
+ "errors": [],
  "seen": {
   "armory": {
    "eq": "lighthouse",
@@ -38,12 +35,12 @@
    "items": {
     "lock": 1
    },
-   "beli": 100000,
+   "beli": 5800,
    "gems": 15,
    "page": "armory",
    "game": true,
    "strip": {
-    "beli": "100K",
+    "beli": "5800",
     "gems": "15",
     "pearls": "0",
     "name": "K0RSAIR",
@@ -138,12 +135,12 @@
    "items": {
     "lock": 1
    },
-   "beli": 100000,
+   "beli": 5800,
    "gems": 15,
    "page": "premium",
    "game": true,
    "strip": {
-    "beli": "100K",
+    "beli": "5800",
     "gems": "15",
     "pearls": "0",
     "name": "K0RSAIR",
@@ -163,12 +160,12 @@
    "items": {
     "lock": 1
    },
-   "beli": 100000,
+   "beli": 5800,
    "gems": 15,
    "page": "battlepass",
    "game": true,
    "strip": {
-    "beli": "100K",
+    "beli": "5800",
     "gems": "15",
     "pearls": "0",
     "name": "K0RSAIR",
@@ -188,12 +185,12 @@
    "items": {
     "lock": 1
    },
-   "beli": 100000,
+   "beli": 5800,
    "gems": 15,
    "page": "crew",
    "game": true,
    "strip": {
-    "beli": "100K",
+    "beli": "5800",
     "gems": "15",
     "pearls": "0",
     "name": "K0RSAIR",
@@ -213,12 +210,12 @@
    "items": {
     "lock": 1
    },
-   "beli": 100000,
+   "beli": 5800,
    "gems": 15,
    "page": "guild",
    "game": true,
    "strip": {
-    "beli": "100K",
+    "beli": "5800",
     "gems": "15",
     "pearls": "0",
     "name": "K0RSAIR",
@@ -238,12 +235,12 @@
    "items": {
     "lock": 1
    },
-   "beli": 100000,
+   "beli": 5800,
    "gems": 15,
    "page": "leaderboard",
    "game": true,
    "strip": {
-    "beli": "100K",
+    "beli": "5800",
     "gems": "15",
     "pearls": "0",
     "name": "K0RSAIR",
