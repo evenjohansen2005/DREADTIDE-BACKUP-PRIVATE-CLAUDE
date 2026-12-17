@@ -4436,3 +4436,8 @@ Done/told (314, 07:33 UTC): the video-study helper now builds on the earlier res
 Can you try mske something for me to hear"
 Reading (mine): the account @bizzarehistory.tv uses that same sound on many videos and the comments keep praising it; make an original track of that sort NOW for him to hear.
 Done (315, 07:36 UTC): fiddle-phonk-A.mp3 and whistle-phonk-B.mp3 sent (docs/videos/music-315/); measured, not heard; his ear decides.
+
+## 316 (2026-12-17 07:37 UTC)
+"Its nothing near the samd, cant elevenlabs figure that out?"
+Reading (mine): both tracks sound nothing like the reference; he asks whether ElevenLabs can work it out (match the sound).
+Told him in chat (316, 07:47 UTC): ElevenLabs music takes words only and cannot listen to a reference; my words came from numbers, not ears, so the genre was a guess; Shazam finds no match (the account's own track); the intro is a spoken hook; the exact sound can be used in the TikTok app; 3-5 words from his ears would beat my numbers; the CLAP 'ears' attempt failed (my setup). GitHub scout finished (pixelfx etc.).
