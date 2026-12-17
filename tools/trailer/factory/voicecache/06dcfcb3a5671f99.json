@@ -1,0 +1,13 @@
+{
+ "text": "But the chest doesn't just open. It climbs.",
+ "asked": "But the chest doesn't just open. It climbs.",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 3.516,
+ "made": "2026-12-17 09:27:12"
+}

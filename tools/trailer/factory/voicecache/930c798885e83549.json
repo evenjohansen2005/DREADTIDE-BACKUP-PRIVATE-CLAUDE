@@ -1,0 +1,13 @@
+{
+ "text": "[excited] Should I keep building? See you on day two!",
+ "asked": "[excited] Should I keep building? See you on day two!",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 2.612,
+ "made": "2026-12-17 09:27:25"
+}

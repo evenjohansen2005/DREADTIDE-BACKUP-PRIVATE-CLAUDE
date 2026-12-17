@@ -1,0 +1,13 @@
+{
+ "text": "And the weapon inside is yours.",
+ "asked": "And the weapon inside is yours.",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 2.589,
+ "made": "2026-12-17 09:27:21"
+}

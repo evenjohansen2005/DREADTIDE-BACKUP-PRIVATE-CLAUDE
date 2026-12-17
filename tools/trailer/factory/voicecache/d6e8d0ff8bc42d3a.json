@@ -1,0 +1,13 @@
+{
+ "text": "Legendary. Mythical. It can stop on any of them.",
+ "asked": "Legendary. Mythical. It can stop on any of them.",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 3.958,
+ "made": "2026-12-17 09:27:17"
+}

@@ -1,0 +1,13 @@
+{
+ "text": "[shocked] Calamity!",
+ "asked": "[shocked] Calamity!",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 0.92,
+ "made": "2026-12-17 09:46:00"
+}

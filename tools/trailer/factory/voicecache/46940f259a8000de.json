@@ -1,0 +1,13 @@
+{
+ "text": "[shocked] Mythical?!",
+ "asked": "[shocked] Mythical?!",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 1.011,
+ "made": "2026-12-17 09:33:58"
+}

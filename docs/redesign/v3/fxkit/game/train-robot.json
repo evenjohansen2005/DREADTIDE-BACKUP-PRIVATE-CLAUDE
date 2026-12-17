@@ -1,0 +1,507 @@
+{
+ "start": {
+  "inGame": true,
+  "levels": {
+   "dmg": 0,
+   "crew": 0,
+   "coins": 0
+  },
+  "mul": {
+   "dmg": 1,
+   "crew": 1,
+   "coins": 1
+  },
+  "cost": {
+   "dmg": 280,
+   "crew": 300,
+   "coins": 340
+  },
+  "wallet": 19,
+  "lit": false,
+  "open": false,
+  "where": "hud",
+  "defeatShown": false,
+  "defeatLine": " | "
+ },
+ "beforeBoss": {
+  "train": {
+   "inGame": true,
+   "levels": {
+    "dmg": 0,
+    "crew": 0,
+    "coins": 0
+   },
+   "mul": {
+    "dmg": 1,
+    "crew": 1,
+    "coins": 1
+   },
+   "cost": {
+    "dmg": 280,
+    "crew": 300,
+    "coins": 340
+   },
+   "wallet": 157,
+   "lit": false,
+   "open": false,
+   "where": "hud",
+   "defeatShown": false,
+   "defeatLine": " | "
+  },
+  "pops": {
+   "crates": 1,
+   "made": 2,
+   "paid": 16,
+   "iron": 0,
+   "waves": 4,
+   "useWC": true
+  },
+  "log": [
+   [
+    "wave",
+    {
+     "n": 1,
+     "cnt": 1,
+     "src": "cleared"
+    },
+    10019
+   ],
+   [
+    "wave",
+    {
+     "n": 2,
+     "cnt": 2,
+     "src": "wavecleared"
+    },
+    22337
+   ],
+   [
+    "crate",
+    {
+     "x": 832,
+     "coins": 16,
+     "iron": false,
+     "why": "wave 2"
+    },
+    22337
+   ],
+   [
+    "paid",
+    {
+     "coins": 16,
+     "iron": false
+    },
+    22813
+   ],
+   [
+    "wave",
+    {
+     "n": 3,
+     "cnt": 3,
+     "src": "wavecleared"
+    },
+    24893
+   ],
+   [
+    "wave",
+    {
+     "n": 4,
+     "cnt": 4,
+     "src": "wavecleared"
+    },
+    26093
+   ],
+   [
+    "crate",
+    {
+     "x": 900,
+     "coins": 16,
+     "iron": false,
+     "why": "wave 4"
+    },
+    26093
+   ]
+  ]
+ },
+ "litBeforeBoss": false,
+ "iron": {
+  "items": 1,
+  "got": 1,
+  "popIron": 0
+ },
+ "chest1": {
+  "claimAt": {
+   "x": 772,
+   "y": 392,
+   "w": 216,
+   "h": 102
+  },
+  "plan": {
+   "type": 4,
+   "rarity": 4,
+   "grade": 0,
+   "luck": 23.758787847868,
+   "oneIn": 8,
+   "stage": 5,
+   "weapon": "legendary",
+   "name": "THE NOONBLADE"
+  },
+  "decide": {
+   "mode": "up",
+   "map": {
+    "equip": "equip",
+    "collect": "collect"
+   },
+   "star": null,
+   "scrap": null
+  },
+  "chose": true,
+  "left": "idle"
+ },
+ "afterBoss": {
+  "inGame": true,
+  "levels": {
+   "dmg": 0,
+   "crew": 0,
+   "coins": 0
+  },
+  "mul": {
+   "dmg": 1,
+   "crew": 1,
+   "coins": 1
+  },
+  "cost": {
+   "dmg": 280,
+   "crew": 300,
+   "coins": 340
+  },
+  "wallet": 443,
+  "lit": true,
+  "open": false,
+  "where": "hud",
+  "defeatShown": false,
+  "defeatLine": " | "
+ },
+ "litEvents": [
+  [
+   "lit",
+   {
+    "wallet": 293,
+    "cost": 280,
+    "k": "dmg"
+   },
+   5,
+   "reward",
+   31582
+  ]
+ ],
+ "damage": {
+  "before": {
+   "n": 5,
+   "at1": 3,
+   "atKnob": 0,
+   "other": 2,
+   "vals": [
+    "274@lv3",
+    "390@lv3",
+    "390@lv3",
+    "274@lv3",
+    "390@lv3"
+   ]
+  },
+  "after": {
+   "n": 6,
+   "at1": 0,
+   "atKnob": 5,
+   "other": 1,
+   "vals": [
+    "488@lv3",
+    "569@lv3",
+    "531@lv4",
+    "531@lv4",
+    "531@lv4",
+    "531@lv4"
+   ]
+  },
+  "buy": {
+   "inGame": true,
+   "levels": {
+    "dmg": 1,
+    "crew": 0,
+    "coins": 0
+   },
+   "mul": {
+    "dmg": 1.25,
+    "crew": 1,
+    "coins": 1
+   },
+   "cost": {
+    "dmg": 330,
+    "crew": 300,
+    "coins": 340
+   },
+   "wallet": 242,
+   "lit": false,
+   "open": true,
+   "where": "hud",
+   "defeatShown": false,
+   "defeatLine": " | "
+  },
+  "wallet": [
+   516,
+   242
+  ],
+  "knob": 0.25,
+  "closedByOutsideTap": true,
+  "buyEvent": {
+   "k": "dmg",
+   "lv": 1,
+   "cost": 280,
+   "how": "tap",
+   "mul": 1.25
+  }
+ },
+ "reload": {
+  "t": {
+   "dmg": 1,
+   "crew": 0,
+   "coins": 0
+  },
+  "s": {
+   "inGame": true,
+   "levels": {
+    "dmg": 1,
+    "crew": 0,
+    "coins": 0
+   },
+   "mul": {
+    "dmg": 1.25,
+    "crew": 1,
+    "coins": 1
+   },
+   "cost": {
+    "dmg": 330,
+    "crew": 300,
+    "coins": 340
+   },
+   "wallet": 378,
+   "lit": true,
+   "open": false,
+   "where": "hud",
+   "defeatShown": false,
+   "defeatLine": " | "
+  }
+ },
+ "first": {
+  "seed": 237812383,
+  "stage": 5,
+  "type": 4,
+  "rarity": 4
+ },
+ "dup": {
+  "claimAt": {
+   "x": 772,
+   "y": 392,
+   "w": 216,
+   "h": 102
+  },
+  "plan": {
+   "type": 4,
+   "rarity": 4,
+   "grade": 0,
+   "luck": 93914.85505499117,
+   "oneIn": 2000,
+   "stage": 5,
+   "weapon": "legendary",
+   "name": "THE NOONBLADE"
+  },
+  "decide": {
+   "mode": "star",
+   "map": {
+    "equip": "collect",
+    "collect": null
+   },
+   "star": {
+    "from": 0,
+    "to": 1,
+    "p0": 880,
+    "p1": 968,
+    "base": 880,
+    "name": "YOUR NOONBLADE"
+   },
+   "scrap": null
+  },
+  "chose": false,
+  "left": "idle"
+ },
+ "common": {
+  "claimAt": {
+   "x": 772,
+   "y": 392,
+   "w": 216,
+   "h": 102
+  },
+  "plan": {
+   "type": 0,
+   "rarity": 0,
+   "grade": 1,
+   "luck": 102.85912696499032,
+   "oneIn": 20,
+   "stage": 15,
+   "weapon": "common",
+   "name": "THE BILGE CUTLASS"
+  },
+  "decide": {
+   "mode": "down",
+   "map": {
+    "equip": "collect",
+    "collect": "equip"
+   },
+   "star": null,
+   "scrap": {
+    "n": 1,
+    "have": 1,
+    "need": 10,
+    "word": "IT BECOMES"
+   }
+  },
+  "chose": true,
+  "left": "idle"
+ },
+ "preDefeat": {
+  "ph": "defeat",
+  "wave": 16,
+  "hero": {
+   "hp": 0,
+   "max": 1331,
+   "lastStand": false
+  },
+  "c2": "idle",
+  "act": false,
+  "d": "seq",
+  "err": [],
+  "foes": [
+   "m1_puffer:idle"
+  ],
+  "log": [
+   {
+    "t": 70.08,
+    "e": "hit",
+    "v": 386
+   },
+   {
+    "t": 70.08,
+    "e": "kill",
+    "v": "m1_flounder"
+   },
+   {
+    "t": 70.08,
+    "e": "gold",
+    "v": 3
+   },
+   {
+    "t": 70.33,
+    "e": "mainE",
+    "v": "7 captain"
+   },
+   {
+    "t": 70.4,
+    "e": "special",
+    "v": "test_lose"
+   },
+   {
+    "t": 70.58,
+    "e": "goldin",
+    "v": 3
+   },
+   {
+    "t": 70.68,
+    "e": "goldin",
+    "v": 3
+   },
+   {
+    "t": 70.83,
+    "e": "mainS",
+    "v": "8 enemy m1_puffer MELEE"
+   },
+   {
+    "t": 71.2,
+    "e": "special",
+    "v": "test_lose"
+   },
+   {
+    "t": 71.48,
+    "e": "hurt",
+    "v": 23
+   },
+   {
+    "t": 71.48,
+    "e": "special",
+    "v": "defeat"
+   },
+   {
+    "t": 71.48,
+    "e": "defeat",
+    "v": "{\"wave\":16,\"time\":71.481,\"kills\":4,\"dealt\":1843,\"big\":552,\"skills\":0}"
+   }
+  ]
+ },
+ "defeat": {
+  "s": {
+   "inGame": true,
+   "levels": {
+    "dmg": 1,
+    "crew": 0,
+    "coins": 0
+   },
+   "mul": {
+    "dmg": 1.25,
+    "crew": 1,
+    "coins": 1
+   },
+   "cost": {
+    "dmg": 330,
+    "crew": 300,
+    "coins": 340
+   },
+   "wallet": 764,
+   "lit": true,
+   "open": false,
+   "where": "hud",
+   "defeatShown": true,
+   "defeatLine": "YOU FELL AT WAVE 16 | DAMAGE +25% FOR 330"
+  },
+  "d": "count"
+ },
+ "defeat2": {
+  "open": true,
+  "where": "defeat",
+  "phase": "paused"
+ },
+ "defeatBoss": {
+  "inGame": true,
+  "levels": {
+   "dmg": 1,
+   "crew": 0,
+   "coins": 0
+  },
+  "mul": {
+   "dmg": 1.25,
+   "crew": 1,
+   "coins": 1
+  },
+  "cost": {
+   "dmg": 330,
+   "crew": 300,
+   "coins": 340
+  },
+  "wallet": 804,
+  "lit": true,
+  "open": false,
+  "where": "hud",
+  "defeatShown": true,
+  "defeatLine": "YOU LOST BY 60% | DAMAGE +25% FOR 330"
+ },
+ "errors": [],
+ "fails": []
+}

@@ -1,0 +1,13 @@
+{
+ "text": "[excited] Equipped!",
+ "asked": "[excited] Equipped!",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 0.905,
+ "made": "2026-12-17 09:53:14"
+}

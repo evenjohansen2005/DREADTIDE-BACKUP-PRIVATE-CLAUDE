@@ -1,0 +1,13 @@
+{
+ "text": "First hit with it? Sixteen hundred percent more damage.",
+ "asked": "First hit with it? Sixteen hundred percent more damage.",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 3.768,
+ "made": "2026-12-17 09:27:23"
+}

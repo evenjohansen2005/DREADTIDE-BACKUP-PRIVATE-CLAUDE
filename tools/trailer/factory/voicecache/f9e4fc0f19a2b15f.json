@@ -1,0 +1,13 @@
+{
+ "text": "Legendary... and it keeps going.",
+ "asked": "Legendary... and it keeps going.",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 2.675,
+ "made": "2026-12-17 09:48:32"
+}

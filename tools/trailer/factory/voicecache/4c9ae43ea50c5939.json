@@ -1,0 +1,13 @@
+{
+ "text": "[excited] One in eighty thousand.",
+ "asked": "[excited] One in eighty thousand.",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 2.008,
+ "made": "2026-12-17 09:34:02"
+}

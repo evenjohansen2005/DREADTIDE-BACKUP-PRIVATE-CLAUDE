@@ -1,0 +1,13 @@
+{
+ "text": "Every rarity is a new roll. And every roll can fail.",
+ "asked": "Every rarity is a new roll. And every roll can fail.",
+ "voice": "jessica",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "seconds": 3.944,
+ "made": "2026-12-17 09:48:31"
+}
