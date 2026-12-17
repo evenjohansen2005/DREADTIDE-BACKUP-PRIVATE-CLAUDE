@@ -4461,3 +4461,8 @@ Told him in chat (319): the page gate (brief 313-G): measured (errors, one pixel
 "Drop snd remove rhe colour blindndss testx its irrelevanr snd can hold us bsck on redult snd time and usage. Upgrade old tools"
 Reading (mine): (1) DROP the colour-blindness test from the page gate and REMOVE it from our tools and rules: irrelevant, it costs results, time and usage. (2) UPGRADE the old tools.
 Told him in chat (320): he is right and it was my fault: colour blindness was already banned by his 168 (HIS-TASTE hard rule) and I still put it in the gate; dropped, tools/cvd_check.py deleted, lesson in the ledger (grep HIS-TASTE/DISLIKES/DECISIONS before naming a tool or criterion in a brief). Tools upgrade helper launched (314-T).
+
+## 321 (2026-12-17 08:21 UTC)
+"I found out my tiktok ad was based in scandinavia, which countries shoild it really be? Icouldve missed out on alot due to this I feel"
+Reading (mine): his TikTok ad ran with Scandinavia as the target; he asks which countries it SHOULD target, and worries he missed a lot.
+Told him in chat (321, ~08:24 UTC): docs/research/2026-12-17-tiktok-ad-countries.md (US+Canada first, Philippines as cheap reach, Australia/NZ; not Scandinavia: EEA bans personalised ads to 13-17 and it is small and expensive; English videos only fit English-speaking markets; split test two ad groups).
