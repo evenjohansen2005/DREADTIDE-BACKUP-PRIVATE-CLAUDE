@@ -1,4 +1,4 @@
-# The first prompt to paste into Codex (GPT-6.3 Astra). Rewritten 2026-12-17 for the owner's 350 (true freedom; a roadmap for him; really digest the game). Copy everything between the lines. If he already sent the earlier version, the short follow-up at the bottom says the same.
+# The first prompt to paste into Codex (GPT-6.3 Astra). Rewritten 2026-12-17 for the owner's 350 (true freedom; a roadmap for him; really digest the game). Copy everything between the lines.
 
 BEFORE PASTING (Codex app on his PC): click "Custom" under the message box and choose the option with the most access; model 6.3 Astra, Extra High.
 
@@ -25,6 +25,3 @@ You are taking over DREADTIDE, my 2D pixel-art pirate game for Roblox, built fir
 
 ---
 
-## If the earlier prompt was already sent: paste this as a follow-up
-
-One correction to my first message: you have TRUE freedom. The things I asked for (the report, the 100 ideas) are small requests, not limits; you decide what to work on, how and in what order. Before you change anything, really digest the game: read docs/HANDOFF-ASTRA.md and everything it points to, docs/LEARNING-2026-12-17.md, the newest 150 entries of docs/OWNER-LOG.md, the playtest and page-gate reports and the video studies, and play the game for at least 20 minutes. Then send me the game in your own words, your honest view of its looks and its first 10 minutes, and YOUR ROADMAP: what you want to work on, in what order, and why. After that, go.

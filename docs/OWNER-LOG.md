@@ -4621,3 +4621,8 @@ Told him in chat (350, 10:24 UTC): the rewritten prompt (true freedom, the asks 
 "also which repositories do i give it? im connecting to github right now before i even send the prompt"
 Reading (mine): which GitHub repos to give ASTRA while connecting.
 Told him in chat (351): ONLY pirategame123; NOT DREADTIDE-BACKUP-PRIVATE-CLAUDE; since he has not sent the prompt yet, the new full prompt (350 version) is the one to paste.
+
+## 352 (2026-12-17 10:27 UTC)
+"Dude, i didnt send the mssage yet, just make it one message, no need for ur \"paste this as a followup\" give me one paste dude.."
+Reading (mine): one clean paste only, no follow-up variant.
+Done (352): the follow-up section removed from FIRST-PROMPT.md (late branch); one paste given in chat.
