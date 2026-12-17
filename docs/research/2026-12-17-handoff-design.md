@@ -1,4 +1,4 @@
-# HANDOFF DESIGN (owner 311: "do anotjer brainstorm on how yoire doing the handoff and starting the new chat, so it knows all this kinda stuff"). Mine. 2026-12-17 ~07:32 UTC.
+# HANDOFF DESIGN (owner 311: "do anotjer brainstorm on how yoire doing the handoff and starting the new chat, so it knows all this kinda stuff"). Mine. 2026-12-17 ~07:27 UTC.
 
 ## The problem
 A new chat knows only what it reads, and reading costs: every file it reads stays in its context and is paid again on every turn. My learning loop read the whole owner log and cost about a third of my context. Knowledge that is only in MY head (habits, tool tricks, what helpers miss) is lost unless it is written where the new chat will meet it WITHOUT having to know it exists.

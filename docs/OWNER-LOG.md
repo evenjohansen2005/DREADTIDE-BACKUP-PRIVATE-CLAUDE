@@ -4415,7 +4415,7 @@ Told him in chat (310, ~07:08 UTC): docs/research/2026-12-17-answer-310.md (stay
 Reading (mine): (1) start the video study NOW while the 310 helpers run; (2) study GitHub repos A LOT (free, time-saving, eye-opening tools), found also through trending videos that name repos; (3) brainstorm again how the handoff and the new chat start, so the new chat KNOWS all of this (the research, the tools, the habits).
 Decision (mine): the research runs as 2 research-only helpers beside the 3 game helpers (they touch no game file, so no collisions; "at most 3 at once" was the previous orchestrator's own usage rule, and his 309 replaced counts with value). Not in my own context: I am near my 2nd compaction and need it for checking the 310 work; I keep the conclusions only.
 
-## 312 (2026-12-17 07:28 UTC)
+## 312 (2026-12-17 07:26 UTC)
 "Also I know our game is 2d. So your videos you make have to be genuinelly REALLY well edited, planned, good hooks. U have to choose really well what scenes ur gonna make or create. I do hope I can get atleast 1 vrszy good video for tiktok when I wake up"
 Reading (mine): the game is 2D, so a video must win on EDITING, PLANNING and the HOOK: choose (or make) the scenes very carefully. He wants AT LEAST ONE very good TikTok video when he wakes up.
 Told him in chat (311/312): the research runs as 2 helpers now; the handoff design (docs/research/2026-12-17-handoff-design.md: skills that travel by themselves, CLAUDE.md pointer, a short handoff, exam + taste test, the new chat asks me up to 5 questions); the video plan for the morning (after the playbook and the fixed moves: 2-3 candidates, judged, the best one to his private feed; pixel art scaled by whole numbers only).
