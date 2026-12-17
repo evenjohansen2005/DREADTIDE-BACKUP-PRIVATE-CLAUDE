@@ -11,6 +11,7 @@ A new chat knows only what it reads, and reading costs: every file it reads stay
    - scout: re-run the video study and the GitHub scout (from 311-V/G).
    - hand-off: THIS protocol, so every chat hands off the same way and the habit spreads by itself.
 2. CLAUDE.md is loaded on EVERY turn of every chat: the first lines must point to the newest handoff (cheap and impossible to miss). Keep it short: every line in it is paid on every turn.
+2b. docs/CREATIVE-CHARTER.md (his 328-329): the artistic freedom every session has (invent, make 3 keep 1, one WILD CARD per wave, ad clips that work sound-off and wordless) and the ONLY hard limits; the CLAUDE.md pointer names it next to the handoff.
 3. ONE handoff file, short (about 150 lines): who he is and how he works, the hard rules, the state, what is running, the roadmap with my reasons, where the research is, the exam. Everything else by pointer.
 4. A READ PLAN with a budget: verbatim = his entries ~250 to the newest + HANDOFF + NOW + NIGHT-LOG + LEDGER/BRIEF-CRAFT + the two research summaries; distilled = everything older (DISLIKES, HIS-TASTE, OWNER-GUIDANCE-DIGEST, DECISIONS newest at the bottom); old entries opened by number when quoted.
 5. DOING, not reading: run the robots, look at the 11 pages and the reels, play 10 minutes. The bugs I found came from doing.

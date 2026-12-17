@@ -1,6 +1,6 @@
 # NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 08:17 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
 
-READ FIRST: docs/HANDOFF-2026-12-17.md, docs/LEARNING-2026-12-17.md, docs/NIGHT-LOG.md (tonight, newest at the bottom), docs/research/2026-12-17-coreloop-fix.md (MY VERSION plan), docs/helpers/LEDGER.md (every helper + what its brief missed).
+READ FIRST: docs/HANDOFF-2026-12-17.md, docs/CREATIVE-CHARTER.md (his 328-329: artistic freedom, worthy of Roblox and of TikTok ad clips), docs/LEARNING-2026-12-17.md, docs/NIGHT-LOG.md (tonight, newest at the bottom), docs/research/2026-12-17-coreloop-fix.md (MY VERSION plan), docs/helpers/LEDGER.md (every helper + what its brief missed).
 
 ## THE NIGHT (his 308-320; he may still send messages, then sleeps)
 - MY VERSION (his 318): main = my own version of the game, built in full (no switches), one commit per feature. The OLD game is saved: live DREADTIDE untouched (v 1797485131-8b3e) + git branch saved/dreadtide-1797485131 (39b504a). My version is shown as a SEPARATE artifact in the morning; DREADTIDE changes only on his word.

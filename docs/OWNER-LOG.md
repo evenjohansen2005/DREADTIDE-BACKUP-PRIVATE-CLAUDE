@@ -4497,3 +4497,12 @@ Told him in chat (326, ~08:38 UTC): docs/research/2026-12-17-tiktok-second-promo
 "Yes but I sent it regardless, we'll see results in about 2 days when the ads finisj and learn everything."
 Reading (mine): the second promotion went out with the English-hook video anyway; results in ~2 days (about 2026-12-19); then we learn from them.
 Told him in chat (327): fine, a send_later reminder at 2026-12-19 09:00 UTC asks for both promotions' results (trig_018wRYYRdU2eruESaXZMAJAk).
+
+## 328 (2026-12-17 08:48 UTC)
+"I wanr tou for the next chat to have some artisric freedom and crearovity worthy for roblox and clips"
+Reading (mine): make sure the next chat (and the ones after) gets real ARTISTIC FREEDOM and creativity, at a level worthy of a Roblox hit and of clips (videos): written into the handoff, not left to chance.
+
+## 329 (2026-12-17 08:48 UTC)
+"Like clips for our tiktok sdverisement"
+Reading (mine): the "clips" in 328 are clips for our TikTok ADVERTISING: the next chat needs creative freedom to make ad clips.
+Told him in chat (328-329, ~08:52 UTC): docs/CREATIVE-CHARTER.md written: the freedom (invent, build our own take, break guidelines with a reason), the only hard limits, how freedom avoids slop (one WILD CARD helper per wave, make 3 keep 1, steal the principle not the thing, gates judge the result), worthy of Roblox, worthy of TikTok AD clips (frame 0 shows power, works sound-off and wordless for PH/BR/ID, 9:16 whole-pixel scaling, the ad results decide the next clips); the handoff and NOW point to it.
