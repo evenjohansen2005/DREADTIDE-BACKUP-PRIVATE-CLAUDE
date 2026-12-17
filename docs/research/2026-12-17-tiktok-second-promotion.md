@@ -1,4 +1,4 @@
-# The SECOND (cheap) TikTok promotion: which countries (owner 326, 2026-12-17 ~08:40 UTC). Web research (3 searches, one extended) + my reasoning. The first promotion (US, CA, UK, AU) is already live.
+# The SECOND (cheap) TikTok promotion: which countries (owner 326, 2026-12-17 ~08:37 UTC). Web research (3 searches, one extended) + my reasoning. The first promotion (US, CA, UK, AU) is already live.
 ## What the data says (third-party estimates disagree; no official per-country Roblox numbers exist)
 - Roblox player share: the PHILIPPINES is #2 after the US in most sources (about 10-12%); BRAZIL is the most-cited challenger (one 2025 estimate 18%; Roblox's own report: Brazil daily users +181% from 2020 to 2024); Mexico ~5%; Vietnam and Thailand ~4.5% each; India ~6% in one estimate; Indonesia small in older data but Roblox's Q4 2025 call says Indonesia grew 700%+.
 - Asia-Pacific is Roblox's fastest-growing region (+76% to +108% a year).
