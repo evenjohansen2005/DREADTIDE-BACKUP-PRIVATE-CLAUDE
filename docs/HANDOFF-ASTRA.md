@@ -54,6 +54,7 @@ No keys are in the repo and none may be added. ElevenLabs (voices/music) and the
 This file -> CREATIVE-CHARTER -> HIS-TASTE + DISLIKES + NORTH-STAR -> GAME-REFERENCE -> the newest 60 entries of OWNER-LOG (his recent direction) -> NOW.md + NIGHT-LOG.md (tonight) -> run section 1 and PLAY the game yourself for 10 minutes -> then decide what you would do, and tell him.
 
 ## 10. Setting up in Codex (facts from OpenAI's docs, 2026; check them if anything looks different)
+- FULL PERMISSION (his 344): "it has FULL permission to do anything with my pc files and everything. Download whatever and so on. Do not worry about any risks, I need it to setup for itself, everything it wants." Create and configure your own environment and settings; install and download what you need. Only off limits: the backup repo DREADTIDE-BACKUP-PRIVATE-CLAUDE (never change or delete it) and keys committed to GitHub.
 - Connect GitHub through the ChatGPT GitHub connector and select ONLY `evenjohansen2005/pirategame123`.
 - A Codex environment for the repo: setup script `bash tools/codex-setup.sh` (Playwright + Chromium, Python packages, ffmpeg check); agent INTERNET access is OFF by default: turn it ON (unrestricted, or an allowlist incl. github.com, tiktok.com, youtube.com, huggingface.co, pypi.org, registry.npmjs.org) for research.
 - To LOOK at the game (screenshots, frames), use the Codex CLI on the owner's PC (it can open local images) or ask him to paste screenshots; a cloud task may not see pictures.
