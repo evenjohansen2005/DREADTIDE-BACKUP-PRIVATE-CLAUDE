@@ -4,6 +4,7 @@ How to use: before proposing anything, check it against this list. A decision ch
 Older decisions (October, game rules): `docs/game-bible/07-decisions.md`, `docs/STATUS.md` section 2.
 
 ## 2026-12-15 (entries 105-126): IN FORCE, newest first. Where an older line below disagrees, this block wins.
+- [NOTE 2026-12-17, new orchestrator: this block is NOT the newest any more. The newest decisions are at the BOTTOM of this file (16-17 Dec: the reveal rules, THE PAGE LIST, MONEY + CORE ANSWERS, THE ECONOMY CALLS, WEAPONS ONLY FROM FIGHTING, THE HOOK PACE, THE WEAPON YOU PULL, THE HANDOFF). Where they disagree with this block, THEY win. Overtaken here: LEARNING PHASE (ended by 136), THE GENRE IS OPEN's 'no economy' (planned since 136/282/284), 'The fight workbench is where new work is shown' (the game is DREADTIDE since 281).]
 - LEARNING PHASE (127, 15:08 UTC): no helper launches, no publishes, no builds until HE ends it; everything in creation stays saved and listed in NOW.md.
 - THE LOOP NEVER STOPS BY ITSELF (133: "A loop is a never ending stop until I say so"): self-driven learning rounds with a restart net; only "stop the loop" ends it.
 - NEVER PUT WORDS IN HIS MOUTH (131): every "you said" cites an entry.

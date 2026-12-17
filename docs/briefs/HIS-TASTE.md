@@ -39,7 +39,7 @@ Sources: OWNER-LOG.md (entry numbers) and DISLIKES.md (rows from before the log,
 | Generic, "AI-made" looking art; old Blender crew models | DISLIKES 12-08..12-12 | no identity, made fast | the shelf pieces he liked; the art bar in NORTH-STAR.md |
 
 ## D. MY OWN RULES (Opus, can be wrong; labelled so nobody mistakes them for his)
-- Items are never destroyed and upgrades never fail (from our old rulebook; he has not said it).
+- [OLD 2026-12-17, marked by the new orchestrator: overturned by DECISIONS 'THE ECONOMY CALLS' call 2 (upgrades CAN fail from +6; a fail never drops a level or breaks a weapon) and his 275 ("if you reroll you cant get worse, like why? We have to monetize ALOT."). Still true: items are never destroyed.] Items are never destroyed and upgrades never fail (from our old rulebook; he has not said it).
 - Earned random chests only; anything random sold for Robux follows Roblox's odds rules (research 2026-12-15).
 - REJECTED (2026-12-16 15:30 UTC, entry 169): REVEAL v3 (tabs REVEAL GOLD/COMMON): "Reveal gold is so bad." (169) WHY: too fast to process the tier, the grade or the item; the chest opened instantly on EPIC then jumped to LEGENDARY with no reason ("why did it upgrade, it felt nothing like upgrading?" (169)); choppy, unplanned opening. STILL FINE: the ending pose holding the weapon ("The ending dance animaton is nice like holding our weapon so they can see it what they got" (169)); WANTED there: the weapon's strength shown long + EQUIP / COLLECT.
 

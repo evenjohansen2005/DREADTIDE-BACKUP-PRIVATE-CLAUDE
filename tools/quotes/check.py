@@ -1,5 +1,6 @@
 import re,sys,unicodedata
-root='/home/user/Ny mappe/docs/'
+import os  # PORTABLE (2026-12-17): the repo's docs/ found from this file (tools/quotes/check.py), or $DREADTIDE_ROOT/docs; it used to be '/home/user/Ny mappe/docs/'
+root=os.path.join(os.environ.get('DREADTIDE_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'docs')+os.sep
 log=open(root+'OWNER-LOG.md',encoding='utf-8').read()
 def norm(t):
     t=unicodedata.normalize('NFKC',t)

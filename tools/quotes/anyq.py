@@ -2,7 +2,8 @@ import re,sys,unicodedata,glob,os
 def norm(t):
     t=unicodedata.normalize('NFKC',t).replace('’',"'").replace('‘',"'").replace('“','"').replace('”','"')
     return re.sub(r'\s+',' ',t).lower()
-srcs=['/home/user/Ny mappe/docs/OWNER-LOG.md','/home/user/Ny mappe/docs/blender/01-owner-words.md','/home/user/Ny mappe/docs/redesign/v3/NOTES.md']
+_D=os.path.join(os.environ.get('DREADTIDE_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'docs')  # PORTABLE (2026-12-17): was '/home/user/Ny mappe/docs'
+srcs=[os.path.join(_D,'OWNER-LOG.md'),os.path.join(_D,'blender/01-owner-words.md'),os.path.join(_D,'redesign/v3/NOTES.md')]
 srcs+=["/tmp/claude-0/s/856526756403/scratchpad/his-words-clean.txt"]
 srcs+=glob.glob('/home/user/claude-memory/**/*.md',recursive=True)
 corpus={p:norm(open(p,encoding='utf-8',errors='ignore').read()) for p in srcs if os.path.exists(p)}
