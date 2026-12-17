@@ -4477,3 +4477,8 @@ Told him in chat (322, ~08:27 UTC): change the goal to MORE FOLLOWERS (likes/com
 (With a screenshot, 09:28 his time: TikTok Promote "Edit audience", name "Dreadtide Roblox", Locations: United States, Gender & age: All | 18-24, 25-34, 35-44, 45-54, 55+, Interests: none selected, estimated audience 136.51M-166.84M "wide".)
 Reading (mine): research properly (now) how to set this Promote audience (location, gender, age, interests) so the ad performs as well as possible; he calls it probably the most important thing.
 Told him in chat (323, ~08:31 UTC): docs/research/2026-12-17-tiktok-promote-audience.md (US+CA+UK+AU+NZ; gender ALL; ages 18-24 + 25-34 only; interests Games + Anime; goal MORE FOLLOWERS; $16 over 2-3 days; best-retention video; 2-3 more videos on the profile).
+
+## 324 (2026-12-17 08:31 UTC)
+"Why notninterests roblox?"
+Reading (mine): why did I not suggest ROBLOX itself as the interest.
+Told him in chat (324, 08:32 UTC): good point; TikTok interests are CATEGORIES (Games, Anime), not game titles, and TikTok's docs show no Roblox interest; if his Promote interest SEARCH finds 'Roblox', pick it (the most precise); the precise version is in TikTok Ads Manager (not Promote): hashtag interaction (people who watched #roblox videos) and creator interaction (followers of Roblox creators).
