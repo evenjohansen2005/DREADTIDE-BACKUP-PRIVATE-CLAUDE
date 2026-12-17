@@ -35,3 +35,9 @@
 - Judged three rendered takes at full resolution. The [list](changes/ledger-crop.png) shrinks the blades too far. The [vertical rack](changes/vertical-crop.png) makes players turn their heads to read. Chose the four-by-two cabinet with the original sprites at 2x and [unowned silhouettes](changes/unknown.png).
 - Browser checks passed on fresh, Fang, upgraded Harpoon and legacy saves. Archive retains old claims without counting those rows toward the current eight. The standalone lab still has 27. Removed the fictitious weapon count from the reveal. The existing reveal score still uses historical pool sizes. Its meaning needs a separate review.
 - The save, weapon round trip, TRAIN and crew integration checks passed. No loot, grade, price or drop logic changed here.
+
+## 17 December 2026 | 11:16 UTC | Fishing wallet
+
+- Reproduced the first [angelfish](changes/fish-before.png) in Playwright with its weight draw held fixed. The original earned exactly 298108.33468176785. [Same catch](changes/fish-after.png) earns 37. SELL ALL paid exactly 37. The wallet went 6017 to 6054. No adjustment to existing balances.
+- Removed three mock boss clears and converted thousands to coins only in the shared game. Round once per fish. The [Brass Rod](changes/rod-after.png) costs 31 instead of [250000](changes/rod-before.png). A Hook upgrade costs 7. The bag, lock, rod ownership, selected rod and upgrades share the save. Returned with 6016, two 41-coin fish with distinct IDs and the purchased gear. Standalone Brass remained 250000. Matched source and served JS. No artwork, cast controls or audio changed.
+- The 31 and 7 are first-pass tuning. Test an hour of varied catches and compare Forge iron and TRAIN before raising damage. The price fix is measured, hourly balance is open. The last two existing game checks passed, including 28 hit, kill and Warden cases. The full tool suite found a Windows import failure in the offline video pipeline.

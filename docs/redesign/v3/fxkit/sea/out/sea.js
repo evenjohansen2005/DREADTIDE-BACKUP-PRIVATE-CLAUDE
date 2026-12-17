@@ -818,8 +818,8 @@
     }
     if (id === 'charged') {                          // CHARGED: the bolt jumps to the fish swimming nearby, and they are caught too
       var near = amb.filter(function (f) { var yy = sy(f.y); return !f.far && f.x > 60 && f.x < 1220 && yy > sy(0) + 30 && yy < H - 80; }).sort(function (a, b) { return Math.hypot(a.x - HX, sy(a.y) - ty) - Math.hypot(b.x - HX, sy(b.y) - ty); }).slice(0, KNOB.chainMax), chain = 0;
-      near.forEach(function (f, k) { var fx = f.x, fy = sy(f.y); zaps.push({ x0: HX, y0: ty, x1: fx, y1: fy, t0: K.t + k * 130 }); chain += TIER[f.sp.tier].beli * Math.pow(KNOB.perBoss, S.B) * .5;
-        K.wait(k * 130 + 120).then(function () { K.snd('hit', .4, 1.6 + k * .2); K.ring(fx, fy, '#FFF26A', 160, 360, 'add', .9); K.burst({ x: fx, y: fy, n: 12, color: '#FFF26A', speed: [160, 520], life: [300, 600], size: [10, 24] }); K.pop('+' + K.fmt(TIER[f.sp.tier].beli * Math.pow(KNOB.perBoss, S.B) * .5), { x: fx, y: fy - 40, size: 30, color: '#FFF26A', rise: 30, ms: 800 }); f.x = f.dir > 0 ? -500 - k * 200 : 1800 + k * 200; }); });
+      near.forEach(function (f, k) { var fx = f.x, fy = sy(f.y), bonus = wholeCoins(TIER[f.sp.tier].beli * Math.pow(KNOB.perBoss, S.B) * .5); zaps.push({ x0: HX, y0: ty, x1: fx, y1: fy, t0: K.t + k * 130 }); chain += bonus;
+        K.wait(k * 130 + 120).then(function () { K.snd('hit', .4, 1.6 + k * .2); K.ring(fx, fy, '#FFF26A', 160, 360, 'add', .9); K.burst({ x: fx, y: fy, n: 12, color: '#FFF26A', speed: [160, 520], life: [300, 600], size: [10, 24] }); K.pop('+' + K.fmt(bonus), { x: fx, y: fy - 40, size: 30, color: '#FFF26A', rise: 30, ms: 800 }); f.x = f.dir > 0 ? -500 - k * 200 : 1800 + k * 200; }); });
       beli += chain; o.chain = near.length; K.snd('zap', .6);
     }
     K.snd(fish ? TIER[o.tier].snd : o.kind === 'junk' ? 'letgo' : o.kind === 'crate' ? 'reveal_rare' : o.kind === 'chest' ? 'reveal_legend' : 'reveal_mythic', .8);
@@ -843,6 +843,8 @@
     if (o.lucky > 1 && o.kind !== 'junk') bits.push('<b style="background:#FFD24A;color:#0A1024">LUCK x' + o.lucky + '</b>');
     if (o.v > 3 && VAR[o.v].perk) bits.push('<b style="background:' + col + ';color:#0A1024">' + (id === 'charged' ? 'CHAIN x' + o.chain : id === 'ghost' ? 'NEXT CAST: ' + ZONE[o.zone].n + ' OR DEEPER' : VAR[o.v].perk) + '</b>');
     sub.innerHTML = bits.join(' · '); sub.style.top = (392 + size * .5 + 22) + 'px'; K.tw(200, function (e) { sub.style.opacity = e; });
+    // Price each twin individually so the two bag entries add up to the reveal.
+    beli = o.twin ? 2 * wholeCoins(beli / 2) : wholeCoins(beli);
     S.earned = (S.earned || 0) + beli;      /* what was caught, sold or not: Auto's trial is judged by this */
     var toBag = KNOB.bag && fish && beli > 0;      // owner (entry 53): caught fish go into the BAG; Beli comes when you SELL (the cat eats them). Chests still pay at once.
     if (beli) K.pop((toBag ? 'WORTH ' : '+') + K.fmt(beli) + ' BELI' + (o.v ? '  x' + VAR[o.v].mult : ''), { x: HX, y: 526, size: 38 + big * 3, color: '#FFE27A', rise: 12, ms: 1000 + big * 150 });
@@ -852,8 +854,11 @@
     // everything goes where it is counted
     K.bars(false); K.dim(0, 300); name.out(220); K.tw(200, function (e) { tag.style.opacity = 1 - e; sub.style.opacity = 1 - e; });
     if (rays) { K.tw(260, function (e) { rays.a *= 1 - e; halo.a *= 1 - e; }).then(function () { rays.dead = halo.dead = true; }); }
-    if (toBag) { for (var bi = 0; bi < (o.twin ? 2 : 1); bi++) S.bag.push({ uid: ++S.uid, id: sp.id, v: o.v, kg: o.kg, beli: beli / (o.twin ? 2 : 1), lock: false, t: Date.now() }); bagFly(sp, ty); if (S.panelOpen && window.INVENTORY && INVENTORY.refresh && openMod === INVENTORY) INVENTORY.refresh(); }
-    else if (beli) { var n = Math.min(40, 8 + big * 5 + Math.min(o.v, 3) * 6), each = beli / n; K.fly({ frames: coins, from: [HX, ty], to: S.oneWallet ? [866, 27] : [1130, 42], n: n, size: 40, onHit: function (i) { beliC.add(each); S.wallet += each; if (i % 2 === 0) K.snd('coins', .22, R(.9, 1.2)); } }); }
+    if (toBag) { for (var bi = 0; bi < (o.twin ? 2 : 1); bi++) S.bag.push({ uid: ++S.uid, id: sp.id, v: o.v, kg: o.kg, beli: beli / (o.twin ? 2 : 1), lock: false, t: Date.now() }); if (sharedGame) PLAYER.changed('fishing'); bagFly(sp, ty); if (S.panelOpen && window.INVENTORY && INVENTORY.refresh && openMod === INVENTORY) INVENTORY.refresh(); }
+    else if (beli) {
+      // A coin flight can be interrupted by a page change. Credit once on award.
+      if (sharedGame) S.wallet += beli;
+      var n = Math.min(40, 8 + big * 5 + Math.min(o.v, 3) * 6), each = beli / n; K.fly({ frames: coins, from: [HX, ty], to: S.oneWallet ? [866, 27] : [1130, 42], n: n, size: 40, onHit: function (i) { beliC.add(each); if (!sharedGame) S.wallet += each; if (i % 2 === 0) K.snd('coins', .22, R(.9, 1.2)); } }); }
     if (o.roll) K.fly({ img: K.img.dice, from: [HX, ty], to: [736, 684], n: 1, size: 70, spread: 60, onHit: function () { S.rolls++; var b = $('navRn'); b.textContent = S.rolls; K.snd('ding', .6); K.tw(320, function (e) { b.style.transform = 'scale(' + lerp(1.8, 1, e) + ')'; }, E.out); kick($('navR'), .12); } });
     var tx0 = T.x, ty0 = T.y, s0 = T.s, r0 = T.rot;
     if (o.kind === 'junk') { await K.tw(520, function (e) { T.x = lerp(tx0, 330, e); T.y = lerp(ty0, sy(0) + 10, e) - Math.sin(e * Math.PI) * 120; T.rot = r0 + e * 7; T.s = lerp(s0, .6, e); }, E.lin); K.snd('plop', .6); rip.push({ x: 330, size: 80, age: 0, life: 600 }); }
@@ -890,8 +895,8 @@
       MOD.open(lh, { wallet: function () { return S.wallet; }, rods: RODS, owned: S.rods, equipped: function () { return S.rod; }, luckBase: function () { return S.eye; }, zoneName: function (i) { return ZONE[i] ? ZONE[i].n : ''; }, fmt: K.fmt, snd: sndFn, onClose: closePanel,
         onUse: function (i) { if (S.rods[i]) { S.rod = i; hud(); } },
         onBuyRod: function (i) { var r = RODS[i]; if (!r || S.rods[i]) return false; if (!r.rbx) { if (S.wallet < r.price) return false; S.wallet -= r.price; beliC.add(-r.price); } S.rods[i] = 1; S.rod = i; hud(); rod.whip = 1; K.tw(700, function (e) { rod.whip = 1 - e; }, E.out); return true; },
-        upgrades: [['eye', "FISHERMAN'S EYE", 'luck', 1, KNOB.eye, 'EYE'], ['hookLv', 'LUCKY HOOK', 'beli', .1, KNOB.hookUp, 'HOOK']].map(function (u) { return { id: u[0], n: u[1], short: u[5], kind: u[2], step: u[3], max: u[4][2], lv: function () { return S[u[0]]; }, price: function () { return u[4][0] * Math.pow(u[4][1], S[u[0]]); } }; }),
-        onBuyUp: function (id) { var k = id === 'eye' ? KNOB.eye : id === 'hookLv' ? KNOB.hookUp : null, p; if (!k || S[id] >= k[2]) return false; p = k[0] * Math.pow(k[1], S[id]); if (S.wallet < p) return false; S.wallet -= p; beliC.add(-p); S[id]++; hud(); return true; } });
+        upgrades: [['eye', "FISHERMAN'S EYE", 'luck', 1, KNOB.eye, 'EYE'], ['hookLv', 'LUCKY HOOK', 'beli', .1, KNOB.hookUp, 'HOOK']].map(function (u) { return { id: u[0], n: u[1], short: u[5], kind: u[2], step: u[3], max: u[4][2], lv: function () { return S[u[0]]; }, price: function () { return upgradePrice(u[4], S[u[0]]); } }; }),
+        onBuyUp: function (id) { var k = id === 'eye' ? KNOB.eye : id === 'hookLv' ? KNOB.hookUp : null, p; if (!k || S[id] >= k[2]) return false; p = upgradePrice(k, S[id]); if (S.wallet < p) return false; S.wallet -= p; beliC.add(-p); S[id]++; hud(); return true; } });
     } else if (which === 'sky' && MOD) {      /* the skies as four painted windows (skyshop.js); buying does exactly what the plain sheet below does */
       MOD.open(lh, { list: Object.keys(WX).map(function (k) { var w = WX[k], sp = null; VAR.forEach(function (q) { if (q && q.id === w.boost) sp = q; }); return { id: k, n: w.n, c: w.c, luck: w.luck, fish: sp.n, mult: sp.mult, casts: KNOB.wxBuy, rbx: PRICE[k] }; }), active: function () { return wx ? { id: wx.id, left: wx.left } : null; }, snd: sndFn, onClose: closePanel,
         paint: function (c, k) { var cx = c.getContext('2d'); cx.imageSmoothingEnabled = false; cx.setTransform(1 / PX, 0, 0, 1 / PX, -200, 0); if (K.img.sky) { cx.drawImage(PIX.low(K.img.sky), 0, 200 - SKYH, W, SKYH); WXART.sky(cx, k, 1, 700, 200, PIX.low(K.img.sky), SKYH); WXART.front(cx, k, 1, 700, 200); } },
@@ -941,7 +946,7 @@
           if (fresh) { K.snd('unlock', .7); K.flash(r.prism ? '#FF7AD9' : r.c, .4, 500); K.shake(5); K.burst && 0; K.pop(r.n + '!', { x: 300, y: 250, size: 56, color: r.prism ? '#FF7AD9' : r.c, stroke: '#030A18', ms: 1300 }); rod.whip = 1; K.tw(700, function (e) { rod.whip = 1 - e; }, E.out); } else K.snd('ui_tap', .5); }); });
       g.insertAdjacentHTML('beforeend', '<div class="tierH" style="color:#A9BBDB;margin-top:18px">UPGRADES <small>they stay when you change rod</small></div>');
       [['eye', "FISHERMAN'S EYE", '+1 luck a level: the hook passes each depth more often', KNOB.eye], ['hookLv', 'LUCKY HOOK', '+10% Beli from every fish, a level', KNOB.hookUp]].forEach(function (u) {
-        var lv = S[u[0]], max = lv >= u[3][2], price = u[3][0] * Math.pow(u[3][1], lv), can = !max && S.wallet >= price, d = document.createElement('div'); d.className = 'upg';
+        var lv = S[u[0]], max = lv >= u[3][2], price = upgradePrice(u[3], lv), can = !max && S.wallet >= price, d = document.createElement('div'); d.className = 'upg';
         d.innerHTML = '<div><div class="nm">' + u[1] + ' · LEVEL ' + lv + '</div><div class="ds">' + u[2] + '</div></div><div class="buy' + (can ? '' : ' no') + '">' + (max ? 'MAX' : K.fmt(price) + ' BELI') + '</div>'; g.appendChild(d);
         if (can) d.querySelector('.buy').addEventListener('pointerdown', function () { S.wallet -= price; beliC.add(-price); S[u[0]]++; K.snd('unlock', .6); hud(); openPanel('rod'); });
       });
@@ -971,7 +976,33 @@
   // owner (entry 50, 'still choppy'): the picture was stretched by a broken number (1.5 on a 1080p screen in fullscreen), so some art pixels were 1 screen pixel wide and their neighbours 2,
   // and every moving thing shimmered. Now the canvases are made at the next WHOLE number (every art pixel the same size) and the browser shrinks that smoothly to the screen.
   function sizeCanvases(s) { if (!sea || /[?&]dpr=old/.test(location.search)) return; var T = s * (window.devicePixelRatio || 1), k = Math.max(1, Math.min(3, Math.ceil(T - .04))); if (k === dpr && sea.width === W * k) return; dpr = k; [sea, act].forEach(function (c) { c.width = W * k; c.height = H * k; }); ax.imageSmoothingEnabled = false; var e = $('devFps'); if (e) e.title = 'canvas x' + k; }
+  /* The standalone sea used thousands of Beli and three fictional boss clears.
+     The shared wallet uses everyday coins. Change units once, before perks. */
+  var sharedGame = S.oneWallet && SHELL.game;
+  function wholeCoins(n) { return sharedGame && n > 0 ? Math.max(1, Math.round(n)) : n; }
+  function upgradePrice(k, level) { return wholeCoins(k[0] * Math.pow(k[1], level)); }
+  function startFishingSave() {
+    if (!sharedGame) return;
+    S.B = 0;
+    TIER.forEach(function (t) { t.beli /= 1000; });
+    KNOB.chestBeli /= 1000;
+    KNOB.eye[0] /= 1000;
+    KNOB.hookUp[0] /= 1000;
+    // Preserve how many ordinary catches buy a rod, including the old 2^3 multiplier.
+    RODS.forEach(function (r) { if (r.price) r.price = wholeCoins(r.price / 8000); });
+
+    // SHELL.mount restores PLAYER before boot. Share only durable items, never an active cast.
+    var gear = PLAYER.fishing = PLAYER.fishing || {};
+    ['bag', 'uid', 'rods', 'rod', 'eye', 'hookLv'].forEach(function (key) {
+      if (gear[key] === undefined) gear[key] = S[key];
+      Object.defineProperty(S, key, {
+        enumerable: true, configurable: true,
+        get: function () { return gear[key]; }, set: function (value) { gear[key] = value; }
+      });
+    });
+  }
   function boot() {
+    startFishingSave();
     sea = $('sea'); act = $('act'); dpr = Math.min(/[?&]dpr=old/.test(location.search) ? 1.5 : 3, window.devicePixelRatio || 1); [sea, act].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; }); vis = sea.getContext('2d'); ax = act.getContext('2d'); ax.imageSmoothingEnabled = false;
     lo = document.createElement('canvas'); lo.width = W / PX * BUF; lo.height = H / PX * BUF; sx = lo.getContext('2d'); lv = document.createElement('canvas'); lv.width = W / PX * 2; lv.height = H / PX * 2;      /* the line layer stays at half size: hardening it is the dear step */ vc = lv.getContext('2d', { willReadFrequently: true });
     K.setup({ world: $('world'), over: $('over'), text: $('text'), flash: $('flash'), dim: $('dim'), barTop: $('barT'), barBottom: $('barB'), back: $('fxBack'), add: $('fxAdd'), top: $('fxTop') });
@@ -979,7 +1010,7 @@
     var pics = { sky: 'art/sky.jpg', dice: 'art/dice.png', glow: 'sprites/glow.png', spark: 'sprites/spark.png', rays: 'sprites/rays.png', ring: 'sprites/ring.png', puff: 'sprites/puff.png', shard: 'sprites/shard.png', streak: 'sprites/streak.png' }, i;
     for (i = 0; i < 16; i++) pics['coin' + i] = 'coin/spin_' + (i < 10 ? '0' : '') + i + '.png';
     if (window.QUESTS && QUESTS.K) { QUESTS.K.scale = function (r) { return (1 + .25 * r) * .2; }; QUESTS.K.chestPearls = 40; QUESTS.K.bait = 'tear'; QUESTS.K.baitName = "SIREN'S TEAR"; }      /* the board's own numbers were about ten times the pearls a cast gives; all placeholders */
-    if (window.QUESTS && QUESTS.init) QUESTS.init({ onClose: function () { closePanel(); }, save: S.quest, ZONE: ZONE, TIER: TIER, reached: function () { return S.reached; }, fmt: K.fmt, snd: function (n, v, p) { K.snd(n, v || .6, p || 1); }, now: function () { return Date.now(); }, onChange: function () { questHud(); },
+    if (window.QUESTS && QUESTS.init) QUESTS.init({ onClose: function () { closePanel(); }, save: S.quest, coinUnit: sharedGame ? 1000 : 1, ZONE: ZONE, TIER: TIER, reached: function () { return S.reached; }, fmt: K.fmt, snd: function (n, v, p) { K.snd(n, v || .6, p || 1); }, now: function () { return Date.now(); }, onChange: function () { questHud(); },
       onReward: function (r) { if (!r) return; if (r.pearls) S.pearls += r.pearls; if (r.beli) { S.wallet += r.beli; beliC.add(r.beli); } if (r.bait) S.bait[r.bait] = (S.bait[r.bait] || 0) + (r.n || 1); hud(); } });
     buildGauge(); fit(); window.addEventListener('resize', fit);
     K.load(pics).then(function () {

@@ -93,7 +93,7 @@
     if (r < .55) return pearls(r5(ri(150, 250) * s));
     if (r < .80) return pearls(r5(ri(300, 450) * s), 'A FAT PURSE!');
     if (r < .93) { var p = r5(100 * s); return { pearls: p, bait: K.bait, text: K.baitName + ' + ' + fmt(p) + ' PEARLS', head: 'RARE BAIT!', big: 1 }; }
-    var j = r5(1000 * s); return { pearls: j, beli: 100000 * (reached() + 1), text: '+' + fmt(j) + ' PEARLS AND A SACK OF BELI', head: 'JACKPOT!', big: 2 };
+    var j = r5(1000 * s); return { pearls: j, beli: 100000 * (reached() + 1) / (api.coinUnit || 1), text: '+' + fmt(j) + ' PEARLS AND A SACK OF BELI', head: 'JACKPOT!', big: 2 };
   }
   function pearls(n, head) { return { pearls: n, text: '+' + fmt(n) + ' PEARLS', head: head || '', big: head ? 1 : 0 }; }
   function pay(rw) { var o = { text: rw.text }; if (rw.pearls) { o.pearls = rw.pearls; sv.total += rw.pearls; } if (rw.beli) o.beli = rw.beli; if (rw.bait) o.bait = rw.bait; try { if (api.onReward) api.onReward(o); } catch (e) { } }
