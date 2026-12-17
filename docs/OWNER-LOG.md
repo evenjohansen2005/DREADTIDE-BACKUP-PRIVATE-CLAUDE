@@ -4419,3 +4419,8 @@ Decision (mine): the research runs as 2 research-only helpers beside the 3 game 
 "Also I know our game is 2d. So your videos you make have to be genuinelly REALLY well edited, planned, good hooks. U have to choose really well what scenes ur gonna make or create. I do hope I can get atleast 1 vrszy good video for tiktok when I wake up"
 Reading (mine): the game is 2D, so a video must win on EDITING, PLANNING and the HOOK: choose (or make) the scenes very carefully. He wants AT LEAST ONE very good TikTok video when he wakes up.
 Told him in chat (311/312): the research runs as 2 helpers now; the handoff design (docs/research/2026-12-17-handoff-design.md: skills that travel by themselves, CLAUDE.md pointer, a short handoff, exam + taste test, the new chat asks me up to 5 questions); the video plan for the morning (after the playbook and the fixed moves: 2-3 candidates, judged, the best one to his private feed; pixel art scaled by whole numbers only).
+
+## 313 (2026-12-17 07:28 UTC)
+"Also on this tt videox the background music people are saying is addicting, could be sorth trying to replicate something of the soet for our videos https://www.tiktok.com/t/ZPFBSuWt4/"
+Reading (mine): a TikTok whose background music the comments call addictive; try to make something of that sort (the feel, not a copy) for our videos.
+Told him in chat (313): the sound measured and the plan (docs/research/2026-12-17-music-313.md).
