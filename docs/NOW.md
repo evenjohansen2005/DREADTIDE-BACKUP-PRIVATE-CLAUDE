@@ -13,7 +13,7 @@ READ FIRST: docs/HANDOFF-2026-12-17.md (the entry point; replaces docs/HANDOVER.
 - Usage: ~80% of his week used; resets Wed 2026-12-23 14:00 UTC. Helpers = Opus 5.5 MEDIUM (effort set), max 3; orchestrator = Opus 5.5 extra-high (his 291).
 
 ## WAITING ON HIM
-- His 300: he wants the NEXT session started on Opus 5.5 extra-high with a real loop (wakes ~every minute when idle). The new session gets a NEW EMPTY container: the 11 GB project is only here, no git. Proposed: a private GitHub repo (he clicks one form), push the essentials, then I start the session with create_session (repo + model + effort xhigh + the learning-loop prompt) and bind an hourly safety net to it.
+- Nothing. His 300: the next session is started on Opus 5.5 extra-high from the private repo github.com/evenjohansen2005/pirategame123 (main), with an UNCAPPED learning loop (298) that wakes itself every minute while it works, plus an hourly safety net. After learning, it reports to him in chat and works SUPERVISED (296-297).
 
 ## NEXT (for the next session; full list HANDOFF section 9)
 1. Make every item work (rerolls, rolls, keys, luck potions, hearts + materials from bosses, black pearls, AFK rate + morning haul).
