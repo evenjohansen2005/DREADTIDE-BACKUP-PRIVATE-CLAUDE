@@ -1,6 +1,12 @@
 # The first prompt to paste into Codex (GPT-6.3 Astra). Written 2026-12-17 for the owner (his 343, full permission per his 344). Copy everything between the lines.
 
-Before pasting (so it really has full access on your PC): start the Codex CLI with `codex --sandbox danger-full-access --ask-for-approval never` (or `codex --yolo`), or put `approval_policy = "never"` and `sandbox_mode = "danger-full-access"` in its config.toml. In Codex cloud, set the environment's internet access to unrestricted.
+BEFORE PASTING, on your Windows PC (plain steps):
+1. Open the Microsoft Store, search "ChatGPT", install the ChatGPT desktop app (Codex is inside it). Also install Git: go to git-scm.com, Download for Windows, click Next until it finishes.
+2. Open the ChatGPT app and sign in with your ChatGPT account. Open CODEX in it.
+3. When it asks for a folder to work in, make a new empty folder, e.g. Documents\Dreadtide, and pick it.
+4. Below the message box there is a permission choice (it may say "Ask for approval"): switch it to the option with the MOST access (the name may be "Full access"). If you cannot find it, send a screenshot of that screen.
+5. Pick the model GPT-6.3 Astra and the effort Extra high.
+6. Paste the prompt below. If ASTRA asks you to log in to GitHub, follow its link and approve; that is the only thing you need to click.
 
 ---
 

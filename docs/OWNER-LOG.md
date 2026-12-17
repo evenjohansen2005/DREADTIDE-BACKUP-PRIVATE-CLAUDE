@@ -4584,3 +4584,10 @@ Told him in chat (342-343, 10:14 UTC): the brainstorm (docs/research/2026-12-17-
 "I want it it to create its own enviorment, change the envornment settings etc, it has FULL permission to do anything with my pc files and everything. Download whatever and so on. Do not worry about any risks, I need it to setup for itself, everything it wants."
 Reading (mine): DECIDED by him: ASTRA gets FULL permission on his PC (files, installs, downloads, its own environment and settings); it sets itself up; he accepts the risks.
 Done/told (344, 10:16 UTC): FIRST-PROMPT and the handoff now give ASTRA FULL permission (own environment, settings, installs, downloads; he accepts the risks); only off limits: the backup repo and keys committed to GitHub; how to start Codex with full access: codex --sandbox danger-full-access --ask-for-approval never (or --yolo) / config.toml approval_policy never + sandbox_mode danger-full-access; cloud internet unrestricted.
+
+## 345 (2026-12-17 10:16 UTC)
+"Dude what is this \"Before pasting (so it really has full access on your PC): start the Codex CLI with codex --sandbox danger-full-access --ask-for-approval never (or codex --yolo), or put approval_policy = \"never\" and sandbox_mode = \"danger-full-access\" in its config.toml. In Codex cloud, set the environment's internet access to unrestricted\"
+
+IDK HOW TO DO ANY OF THIS"
+Reading (mine): the setup lines were too technical; he needs plain click-by-click steps.
+Told him in chat (345, 10:17 UTC): plain steps: ChatGPT desktop app from the Microsoft Store (Codex inside), Git for Windows, sign in, open Codex, pick an empty folder, permission switch to the most access (may be called Full access; send a screenshot if not found), model GPT-6.3 Astra + Extra high, paste the prompt; approve the GitHub login if asked. FIRST-PROMPT.md rewritten the same way.
