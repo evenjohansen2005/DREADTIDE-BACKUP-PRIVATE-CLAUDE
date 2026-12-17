@@ -2,7 +2,7 @@
    and ../crewfruit/crewfruit.js (brief 307-C), BEFORE slice.js. slice.js asks window.CREWDECK; without this file the fight is as it was.
    What it does:
    1. reads the DATA CONTRACT with defaults: PLAYER.crew.deck = [front, behind] (missing, a lab page or ?noshell -> ['wren', 'sorrel']); PLAYER.fruit = { id, stars } | null
-      (null = no fruit yet -> card 3 is a locked socket that says ROLL; undefined = a lab page / old save -> card 3 stays today's MOONWELL);
+      (null = no fruit yet -> card 3 is an empty fruit socket; undefined = a lab page / old save -> card 3 stays today's MOONWELL);
    2. ONE IDENTITY (owner 294): a mate on deck is drawn as the CREW page draws it. The 7 new mates' rigs are pushed into RIG.CREW once (as crew/art/mates.js does), and
       PEOPLE.draw is wrapped so a crew page mate also gets its props (Fathom's helmet, Kuroshio's oar, Nettle's jellyfish, ...) on every pose the fight draws: the props
       are cut out of the crew page's own drawing (C276.drawMate minus the bare figure) and follow the head. BISCUIT (no rig: a baby kraken in a bucket) is the crew page's
@@ -69,7 +69,7 @@
     r[kind] = id; if (kind === 'crew' && id === 'wren') r.power = 130;   /* Wren's move keeps today's SMOKE FAN numbers (130, chain 0.6) */
     return r; }
   function rows(CARD) { Object.keys(MATE).forEach(function (id) { CARD['c-' + id] = row('crew', id, MATE[id]); }); Object.keys(FRUIT).forEach(function (id) { CARD['f-' + id] = row('fruit', id, FRUIT[id]); });
-    CARD['f-none'] = { range: 'REACH', name: 'ROLL', word: 'ROLL', clip: null, fx: 142, spread: 'single', pct: 0, power: 0, sec: 1e9, locked: 1, fruit: null, own: false }; return CARD; }
+    CARD['f-none'] = { range: 'REACH', name: 'NO FRUIT', word: 'EMPTY', clip: null, fx: 142, spread: 'single', pct: 0, power: 0, sec: 1e9, locked: 1, fruit: null, own: false }; return CARD; }
   function crewKey() { return 'c-' + deck()[0]; }
   function fruitKey() { var f = fruit(); return f === undefined ? null : f ? 'f-' + f.id : 'f-none'; }
 

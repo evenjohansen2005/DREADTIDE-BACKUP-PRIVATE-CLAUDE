@@ -120,6 +120,14 @@
     press(c, function () { var r = SL.tap(i); if (r === 'notready') { var st = SL.state().cards[i], left = SL.secondsLeft ? SL.secondsLeft(i) : (o.rate > 0 ? (1 - st.charge) / o.rate : 0); o.sec.textContent = left > 0 ? Math.max(1, Math.ceil(left)) + 's' : '...'; again(c, 'shake'); setTimeout(function () { c.classList.remove('shake'); }, 620); } idleT = 0; el.hand.classList.remove('on'); });
     return o; });
 
+  var fruitTip = mk('div', 'h-pl x-atip x-fruit-tip h-o2', root, 'EAT A FRUIT TO USE THIS SLOT'), fruitTimer;
+  fruitTip.setAttribute('role', 'status');
+  SL.on('locked', function (ev) {
+    if (ev.i !== 2) return;
+    again(fruitTip, 'on'); clearTimeout(fruitTimer);
+    fruitTimer = setTimeout(function () { fruitTip.classList.remove('on'); }, 1800);
+  });
+
   /* dock */
   el.dock = mk('div', 'h-dock', root); el.tabs = {};
   /* brief 076: JOBS became FISHING (open, no padlock): it opens the existing fishing page in a layer (hud-extra.js, H.openFishing) */
@@ -243,7 +251,7 @@
       set(0, P + 'f', !!(c.finish && c.ready), function (x) { o.el.classList.toggle('fin', x); });
       set(0, P + 'q', !!c.queued, function (x) { o.el.classList.toggle('q', x); });
       set(0, P + 'n', !!c.isNew, function (x) { o.el.classList.toggle('new', x); });
-      set(0, P + 'L', !!c.locked, function (x) { o.el.classList.toggle('lock', x); });   /* brief 307-A: no fruit rolled yet: an empty socket that says ROLL (never charges, never fires) */
+      set(0, P + 'L', !!c.locked, function (x) { o.el.classList.toggle('lock', x); });   /* brief 307-A: no fruit rolled yet: an empty socket (never charges, never fires) */
       set(0, P + 'm', !s.auto, function (x) { o.el.classList.toggle('man', x); });
       if (c.ready && !c.locked && firstReady < 0) firstReady = i; });
     /* [317-B2] TAP on the FIRST ready card only (MANUAL); in the Warden's BREAK, TAP NOW! on the card that ends it */

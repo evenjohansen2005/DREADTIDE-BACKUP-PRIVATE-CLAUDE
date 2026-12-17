@@ -4,4 +4,4 @@
 
 Branch codex/first-voyage against main b4438d9. Claude's late balance changes stay separate. No owner decision needed.
 
-11:06 UTC. First report and evidence pushed. Quick checks 27/27 with 4 skips. Next test the empty Fruit socket and AUTO on a returning save, then address Collection and the fishing sale.
+11:08 UTC. First-voyage report complete. Windows checks and the Fight, Story and Crew corrections pass. Now verifying weapon ownership, then fishing prices.

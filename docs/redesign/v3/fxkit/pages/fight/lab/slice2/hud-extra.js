@@ -35,7 +35,7 @@
   };
   var MODES = [
     { k: 'endless', name: 'ENDLESS', ic: 'wave', line: function () { return 'BEST WAVE ' + (SL.state().best || 0); }, lit: true },
-    { k: 'story', name: 'STORY', ic: 'book', line: function () { return 'OPENS AT WAVE 10'; } },
+    { k: 'story', name: 'STORY', ic: 'book', line: function () { return 'SOON'; } },
     { k: 'horde', name: 'HORDE', ic: 'heads', line: function () { return 'SOON'; } },
     { k: 'bossrush', name: 'BOSS RUSH', ic: 'skull', line: function () { return 'SOON'; } }
   ];

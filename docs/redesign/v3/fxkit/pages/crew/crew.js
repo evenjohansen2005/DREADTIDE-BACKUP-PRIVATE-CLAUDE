@@ -38,8 +38,8 @@
   function drawDeck() { g.drawImage(plate3, 0, 117, 284, 195, 0, 0, 852, 585);
     if (onDeck('biscuit') >= 0) { tentacles(); g.drawImage(plate3, 0, 198, 284, 26, 0, 243, 852, 78); }
     /* slot 4: game pass, slot 3: sea 5 */
-    [[3, 'SLOT 4', 'GAME PASS', 'SLOT 4 COMES WITH A GAME PASS'], [2, 'SLOT 3', 'SEA 5', 'SLOT 3 OPENS WHEN YOU REACH SEA 5']].forEach(function (L) { var x = SLOTX[L[0]]; silhouette(x); C.LOCK.draw(g, x - 21, FY - 130, K);
-      plateTag(L[1], x, FY + 10, '#8FA0D8', '#141C3A', 22, 96); if (L[0] === 3) { var w = 110, rx = x - w / 2, cols = ['#FF5C7A', '#FFC83C', '#5CE06A', '#4AA0FF', '#B060FF']; g.fillStyle = '#0A1226'; g.fillRect(rx - 3, FY + 37, w + 6, 32); cols.forEach(function (c, i) { g.fillStyle = c; g.fillRect(rx + i * 22, FY + 40, 22, 26); }); g.fillStyle = '#141C3A'; g.fillRect(rx + 3, FY + 43, w - 6, 20); txt(L[2], x, FY + 61, 22, '#FFFFFF', { align: 'center', ow: 0 }); } else plateTag(L[2], x, FY + 40, '#FFD23C', '#141C3A', 22, 96);
+    [[3, 'SLOT 4', 'CLOSED', 'TWO MATES CAN FIGHT FOR NOW'], [2, 'SLOT 3', 'CLOSED', 'TWO MATES CAN FIGHT FOR NOW']].forEach(function (L) { var x = SLOTX[L[0]]; silhouette(x); C.LOCK.draw(g, x - 21, FY - 130, K);
+      plateTag(L[1], x, FY + 10, '#8FA0D8', '#141C3A', 22, 96); plateTag(L[2], x, FY + 40, '#FFD23C', '#141C3A', 22, 96);
       hit(x - 70, FY - 190, 140, 262, function () { say(L[3]); }, 'slot' + (L[0] + 1)); });
     /* the two free slots */
     [0, 1].forEach(function (i) { var id = S.deck[i], x = SLOTX[i], tag = i === 0 ? 'IN FRONT' : 'BEHIND';

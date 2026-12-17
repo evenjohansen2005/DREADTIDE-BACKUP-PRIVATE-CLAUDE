@@ -153,16 +153,17 @@
 .h-tb.on{background:#FFC440;color:#3A1A02}.h-tb:active{transform:translateY(2px)}
 /* brief 081: test controls (GAP buttons, "L = TEST DEFEAT" hint) only with ?test=1 (index.html adds body.test) */
 body:not(.test) .h-gap, body:not(.test) .d-hint { display: none }
-/* brief 307-A: the FRUIT card before any fruit is rolled: an empty socket, the word ROLL, no charge bar, never lit */
+/* brief 307-A: the FRUIT card before any fruit is rolled: an empty socket, an EMPTY label, no charge bar, never lit */
 .h-card.lock .pic{filter:none}.h-card.lock .chg,.h-card.lock .lit,.h-card.lock .tap{display:none}.h-card.lock .nm{color:#7E88A0;top:82px}.h-card.lock{animation:none}
 /* ---- brief 317-F1 (MY VERSION). [317-B5] THE PROMISE: during the opening shot only the canvas shows (HUD, dock, plug-ins hidden), then they step back in */
 html.x-promise #stage>:not(#fight){visibility:hidden!important}
 html.x-promise-in #stage>:not(#fight){animation:xpin .5s steps(5)}@keyframes xpin{0%{opacity:0}100%{opacity:1}}
 /* [317-B2] AUTO LOCKED: a dark plate with a padlock until the first boss falls; a tap shows why */
-.h-auto .x-alk{display:none;position:absolute;right:-8px;top:-10px;width:24px;height:27px}
-.h-auto.lock{border-image-source:var(--h-plate);color:#7E88A0}.h-auto.lock .x-alk{display:block}
+#hud .h-auto .x-alk{display:none;position:absolute;right:-8px;top:-10px;width:24px;height:27px}
+.h-auto.lock{border-image-source:var(--h-plate);color:#7E88A0}#hud .h-auto.lock .x-alk{display:block}
 .h-auto.shake{animation:hshake .28s steps(4)}.h-auto.land{animation:hland .7s steps(8)}
 .x-atip{position:absolute;left:190px;top:104px;height:28px;padding:0 12px;display:none;align-items:center;border-image:var(--h-plate) 6 fill / 12px;font-size:22px;color:#FFE8C0;z-index:30;white-space:nowrap}
+.x-fruit-tip{top:auto;bottom:202px;left:750px}
 .x-atip.on{display:flex;animation:hgoal .5s steps(5)}
 /* [317-B2] TAP only on the first ready card (MANUAL); gone after 3 taps (the pulse stays); TAP NOW! in the Warden's BREAK */
 .h-card.rdy.man .tap{display:none}.h-card.rdy.man.tp1 .tap{display:block}#hud.x-tapped .h-card .tap{display:none!important}

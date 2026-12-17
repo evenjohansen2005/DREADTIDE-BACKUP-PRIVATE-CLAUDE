@@ -22,3 +22,9 @@
 
 - Committed the baseline p3 robot's opening screenshot as a fixture. The quick suite no longer expects an ignored output. 23 pass / 4 fail / 4 skip on a clean checkout became 27 pass / 0 fail / 4 skip without the ignored file. Pixel grid 95%. The moving frame from my own run scored 79%, so I kept the test's original subject and threshold.
 - The crew report uses Arial Bold on Windows. Pillow found the font. This affects proof labels only. The quick suite skips the media factory, judge, outro and browser groups. Run the game robots separately.
+
+## 17 December 2026 | 11:08 UTC | Honest controls
+
+- A tap on [EMPTY](changes/empty.png) explains the socket and leaves the battle running. [AUTO](changes/auto.png) drops the padlock after unlock. The HUD canvas rule had overridden the icon rule. Preserved the shared navigation. No timers or combat balance changed.
+- [Story](changes/story.png) no longer promises wave 10. Both unavailable [Crew](changes/crew.png) slots say CLOSED. Their tap explains the current two-mate limit.
+- New game/voyage-robot.js exercises real clicks and then a saved wave 6 fixture. The opening hides the whole HUD, so the check waits for the button itself. Passed with no page errors. Windows crew proof also rendered 12 deck cases with zero errors.
