@@ -4611,3 +4611,8 @@ Told him in chat (348): yes, one last message when the leave test run 2 and the 
 "Thats going to take too much time. I want to start on astra sooner or later. I gave it full permission. Give me a paste."
 Reading (mine): he starts ASTRA NOW; give the final paste now; the two running jobs must not disturb ASTRA (they go to a separate branch).
 Told him in chat (349, 10:23 UTC): the final paste; main = claude-final-2026-12-17 = b4438d9 on GitHub and in the backup (ids match); late jobs only to claude-late-2026-12-17.
+
+## 350 (2026-12-17 10:24 UTC)
+"Be certain that it has true freedom, and if you are giving it like \"give me ideas\", that its not locked onto that, thats just a small task or something that I asked for, and otherwise you have full freedom or something, just update me on what they want to work on, like a little roadmap for me or something. I want it to REALLY digest information so it knows my game."
+Reading (mine): rewrite the prompt: TRUE freedom (the asks are small requests, not a fence); it decides what to work on and shows him a small roadmap; it must REALLY digest the material before acting.
+Told him in chat (350, 10:24 UTC): the rewritten prompt (true freedom, the asks are small requests, a ROADMAP for him, digest first: handoff + LEARNING + newest 150 OWNER-LOG entries + reports + 20 min play + read the fight code) and a short follow-up for the case he already sent the earlier one; the file lives on branch claude-late-2026-12-17 (main is ASTRA's).
