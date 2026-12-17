@@ -3,3 +3,5 @@
 docs/redesign/v3/fxkit/**/shots/
 *.bak-*
 !docs/redesign/v3/fxkit/pages/trailer/shots/
+docs/redesign/v3/fxkit/game/p3/
+docs/redesign/v3/fxkit/game/weapon/

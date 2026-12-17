@@ -232,6 +232,7 @@
       set(0, P + 'f', !!(c.finish && c.ready), function (x) { o.el.classList.toggle('fin', x); });
       set(0, P + 'q', !!c.queued, function (x) { o.el.classList.toggle('q', x); });
       set(0, P + 'n', !!c.isNew, function (x) { o.el.classList.toggle('new', x); });
+      set(0, P + 'L', !!c.locked, function (x) { o.el.classList.toggle('lock', x); });   /* brief 307-A: no fruit rolled yet: an empty socket that says ROLL (never charges, never fires) */
       set(0, P + 'm', !s.auto, function (x) { o.el.classList.toggle('man', x); });
       if (c.ready && firstReady < 0) firstReady = i; });
     /* the pointing hand: MANUAL, a card ready, nothing tapped for 6 s */

@@ -153,3 +153,5 @@
 .h-tb.on{background:#FFC440;color:#3A1A02}.h-tb:active{transform:translateY(2px)}
 /* brief 081: test controls (GAP buttons, "L = TEST DEFEAT" hint) only with ?test=1 (index.html adds body.test) */
 body:not(.test) .h-gap, body:not(.test) .d-hint { display: none }
+/* brief 307-A: the FRUIT card before any fruit is rolled: an empty socket, the word ROLL, no charge bar, never lit */
+.h-card.lock .pic{filter:none}.h-card.lock .chg,.h-card.lock .lit,.h-card.lock .tap{display:none}.h-card.lock .nm{color:#7E88A0;top:82px}.h-card.lock{animation:none}

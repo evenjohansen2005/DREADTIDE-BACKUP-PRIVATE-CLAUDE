@@ -60,7 +60,9 @@
   /* ================================================================ 3. CREW PLATES */
   /* names read from slice.js (S.crew ids 'wren', 'sorrel') and PEOPLE's crew data (Wren, Sorrel): hard-coded here as the brief asks */
   /* jobs read from slice.js: wren = range GUN (KN.range), sorrel = range LOB and healer: true (+55 every 8000 ms, KN.heal / KN.healEvery) */
-  var CREW = [{ id: 'wren', name: 'WREN', job: 'GUNNER' }, { id: 'sorrel', name: 'SORREL', heal: true }], HEAL_MS = 8000, HEAL = 55;
+  /* brief 307-A: the two mates ON DECK (PLAYER.crew.deck via SLICE.state().crew): name, the crew page's own face (CREWDECK.face), job line; a healer keeps the HEAL 8s clock */
+  var CREW = (function () { var s = SL.state(), l = (s && s.crew) || []; if (l.length < 2) return [{ id: 'wren', name: 'WREN', job: 'GUNNER' }, { id: 'sorrel', name: 'SORREL', heal: true }];
+    return l.slice(0, 2).map(function (c) { return { id: c.id, name: c.name, job: c.healer ? null : c.job || 'GUNNER', heal: !!c.healer }; }); })(), HEAL_MS = 8000, HEAL = 55;
   /* two plates spanning the captain's HP bar (x 8-288): (280 - 6) / 2 = 137 px each */
   E.crew = CREW.map(function (m, i) { var p = mk('div', 'h-pl x-crew', root); p.style.left = (8 + i * 143) + 'px'; p.setAttribute('data-k', 'crew-' + m.id);
     var f = mk('div', 'x-cface', p), c = show(cv(28, 28), f, 1), top = mk('div', 'x-ctop', p); mk('div', 'x-cname h-o2', top, m.name); var bar = mk('div', 'x-cbar', top), u = mk('u', '', bar);
@@ -70,7 +72,7 @@
      captain's HP jumps up by exactly the heal amount (that is the heal landing), and on each 'wave' event as asked */
   var healAt = 0, lastT = -1, lastHp = -1, healTxt = '';
   /* the 28 px head: PEOPLE's bust crop, which is cut from the crew sprite's first idle frame (R.still) */
-  if (window.PEOPLE) PEOPLE.ready(function (P) { E.crew.forEach(function (o) { try { var x = o.cv.getContext('2d'); x.clearRect(0, 0, 28, 28); P.draw(x, P.crewmate(o.id), 0, 0, { size: 'bust' }); } catch (e) { console.warn('crew face', e); } }); });
+  if (window.PEOPLE) PEOPLE.ready(function (P) { E.crew.forEach(function (o) { try { var x = o.cv.getContext('2d'); x.clearRect(0, 0, 28, 28); if (window.CREWDECK) x.drawImage(CREWDECK.face(o.id), 0, 0); else P.draw(x, P.crewmate(o.id), 0, 0, { size: 'bust' }); } catch (e) { console.warn('crew face', e); } }); });
   function crewHp() { var s = SL.state(); E.crew.forEach(function (o, i) { var c = s.crew && s.crew[i]; if (c && c.max) o.u.style.width = Math.max(0, Math.min(100, 100 * c.hp / c.max)) + '%'; });
     var t = s.t || 0; if (lastT < 0 || t < lastT) healAt = t + HEAL_MS / 1000; var hp = s.hero ? s.hero.hp : 0; if (lastHp >= 0 && hp - lastHp === HEAL) healAt = t + HEAL_MS / 1000; lastHp = hp; lastT = t;
     if (t > healAt) healAt += HEAL_MS / 1000 * Math.ceil((t - healAt) / (HEAL_MS / 1000));
@@ -155,10 +157,10 @@
   E.intent = mk('div', 'x-intent', root); E.intent.setAttribute('data-k', 'boss-intent'); E.inName = mk('div', 'x-inname h-o2', E.intent, '');
   E.inWho = mk('div', 'x-inwho', E.intent); E.inBar = mk('div', 'x-inbar', E.intent); E.inFill = mk('u', '', E.inBar);
   var STCOL = ['#FF3C6E', '#FF9A2E', '#B06CFF'], WHO = {}, inPrev = { ms: -1, move: '' , who: '' }, wipeT = 0;
-  function whoIcon(target) { var key = !target || /captain|hero/.test(target) ? 'captain' : /all/.test(target) ? 'all' : (target === 'sorrel' ? 'sorrel' : 'wren');
+  function whoIcon(target) { var key = !target || /captain|hero/.test(target) ? 'captain' : /all/.test(target) ? 'all' : CREW.some(function (m) { return m.id === target; }) ? target : CREW[0].id;   /* brief 307-A: the mate on deck */
     if (WHO[key]) return WHO[key]; var c = cv(28, 28), x = c.getContext('2d');
     if (key === 'all') { x.fillStyle = '#FFE27A'; [4, 12, 20].forEach(function (px) { x.fillRect(px, 11, 6, 6); }); }
-    else if (window.PEOPLE && PEOPLE.loaded) { try { PEOPLE.draw(x, key === 'captain' ? PEOPLE.avatar() : PEOPLE.crewmate(key), 0, 0, { size: 'bust' }); } catch (e) { } } else return c;
+    else if (window.PEOPLE && PEOPLE.loaded) { try { if (key !== 'captain' && window.CREWDECK) x.drawImage(CREWDECK.face(key), 0, 0); else PEOPLE.draw(x, key === 'captain' ? PEOPLE.avatar() : PEOPLE.crewmate(key), 0, 0, { size: 'bust' }); } catch (e) { } } else return c;
     return (WHO[key] = c); }
   function intentLoop() { var s = SL.state(), b = s && s.boss, n = b && b.next;
     if (!(b && n)) { if (root.classList.contains('x-inon')) root.classList.remove('x-inon'); inPrev.ms = -1; requestAnimationFrame(intentLoop); return; }

@@ -53,7 +53,8 @@
     (function go() { if (C2.state && C2.state().ready) { if (C2.hold({ id: id, key: m4 ? '' : id.slice(3), name: e.name, power: e.power, rarity: e.rarity, grade: Math.max(0, GR.indexOf(e.grade)) })) { rep.weapon = id; rep.power = e.power; if (SL && SL.seen) SL.seen(); } return; } if (n++ < 100) setTimeout(go, 100); })(); }
   /* the loadout: weapon -> card 1, fruit -> card 3, ultimate -> card 4. Card 2 (STYLE) has no slot on the skills page and the fight has no CREW card, so they stay. The fight can
      only play the skills it has a clip for (SLICE.cardKeys()); any other pick leaves that slot's card as it is, and state().cards says so with false. */
-  function loadout() { var L = P && P.loadout; if (!L || !SL || !SL.setCard) return; [['weapon', 0], ['fruit', 2], ['ultimate', 3]].forEach(function (a) { if (L[a[0]]) rep.cards[a[0]] = L[a[0]] + ':' + !!SL.setCard(a[1], L[a[0]]); }); }
+  /* brief 307-A: card 2 is now CREW (the front mate's move) and card 3 is FRUIT = PLAYER.fruit (the rolled fruit, slice.js + crewdeck.js); the skills page's loadout.fruit is no longer read here */
+  function loadout() { var L = P && P.loadout; if (!L || !SL || !SL.setCard) return; [['weapon', 0], ['ultimate', 3]].forEach(function (a) { if (L[a[0]]) rep.cards[a[0]] = L[a[0]] + ':' + !!SL.setCard(a[1], L[a[0]]); }); }
   try { loadout(); holdOwned(); } catch (e) { rep.err = String(e && e.message || e); }
   B.state = (function (f) { return function () { var s = f(); s.weapon = rep.weapon; s.cards = rep.cards; s.got = rep.got; s.last = rep.last; s.power = rep.power; s.err = rep.err; return s; }; })(B.state);
   B.ready = true;

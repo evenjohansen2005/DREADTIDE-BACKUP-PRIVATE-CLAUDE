@@ -41,9 +41,9 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirn
   /* E. the loadout and an armory (m4) weapon */
   await p.evaluate(() => { if (!PLAYER.weapons.some(w => w.id === 'lighthouse')) PLAYER.weapons.push({ id: 'lighthouse', name: 'LIGHTHOUSE LANCE', rarity: 4, grade: 'B', plus: 0, stars: 0, power: 1375, from: 'key' }); PLAYER.equipped.weapon = 'lighthouse'; PLAYER.loadout = { weapon: 'snuff', fruit: 'wire', crew: 'c-wren', ultimate: 'sky' }; PLAYER.changed('loadout'); SHELL.save(); });
   await p.reload(); await fightReady(); await p.waitForTimeout(2500); f = await fstate(); R.loadout = f; await shot('5-loadout');
-  ok(f.wpn === 'lighthouse' && /LIGHTHOUSE/.test(f.cards[0]), 'loadout', 'equipped lighthouse not held: ' + JSON.stringify(f)); ok(/^wire\//.test(f.cards[2]) && /^sky\//.test(f.cards[3]), 'loadout', 'fruit/ultimate cards ' + f.cards);
-  await p.evaluate(() => { PLAYER.equipped.weapon = 'none-such'; PLAYER.loadout = { weapon: 'snuff', fruit: 'gulls', crew: 'c-wren', ultimate: 'fleet' }; SHELL.save(); }); await p.reload(); await fightReady(); await p.waitForTimeout(1500); f = await fstate(); R.loadout2 = f;
-  ok(/^snuff\//.test(f.cards[0]) && /^moon\//.test(f.cards[2]) && /^sky\//.test(f.cards[3]), 'loadout2', 'cards ' + f.cards);
+  ok(f.wpn === 'lighthouse' && /LIGHTHOUSE/.test(f.cards[0]), 'loadout', 'equipped lighthouse not held: ' + JSON.stringify(f)); /* 307: card 3 is PLAYER.fruit now, not loadout.fruit: no fruit rolled = a locked ROLL socket */ ok(/^f-none\//.test(f.cards[2]) && /^sky\//.test(f.cards[3]), 'loadout', 'fruit/ultimate cards ' + f.cards + ' own ' + f.own);
+  await p.evaluate(() => { PLAYER.equipped.weapon = 'none-such'; PLAYER.loadout = { weapon: 'snuff', fruit: 'gulls', crew: 'c-wren', ultimate: 'fleet' }; PLAYER.fruit = { id: 'gulls', stars: 1 }; SHELL.save(); }); await p.reload(); await fightReady(); await p.waitForTimeout(1500); f = await fstate(); R.loadout2 = f;
+  ok(/^snuff\//.test(f.cards[0]) && /^f-gulls\//.test(f.cards[2]) && /^sky\//.test(f.cards[3]), 'loadout2', 'cards ' + f.cards + ' own ' + f.own);
   /* F. NEW GAME (Settings, two taps) */
   await p.evaluate(() => { SHELL.coins(640, 300, 5000, 'beli'); SHELL.settings(true); }); await p.waitForTimeout(500);
   const nb = await p.locator('.sh-set [data-s="newgame"]').boundingBox(); await p.mouse.click(nb.x + nb.width / 2, nb.y + nb.height / 2); await p.waitForTimeout(400); await shot('6-newgame-ask');
