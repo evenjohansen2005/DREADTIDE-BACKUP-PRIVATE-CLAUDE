@@ -4606,3 +4606,7 @@ Told him in chat (347): click "Custom" (bottom left under the box) and pick the 
 "You have another final handover coming in?"
 Reading (mine): is there one more handover message to wait for.
 Told him in chat (348): yes, one last message when the leave test run 2 and the polish round finish (estimate 11:00-11:30 UTC); it will say READY; the prompt stays the same.
+
+## 349 (2026-12-17 10:23 UTC)
+"Thats going to take too much time. I want to start on astra sooner or later. I gave it full permission. Give me a paste."
+Reading (mine): he starts ASTRA NOW; give the final paste now; the two running jobs must not disturb ASTRA (they go to a separate branch).

@@ -1,3 +1,5 @@
+# HANDED OVER to ASTRA (GPT-6.3 Astra in Codex) on 2026-12-17 ~10:25 UTC (his 349). Read docs/HANDOFF-ASTRA.md. Claude's last two jobs (317-F3 polish, 320-L leave run 2) go ONLY to branch claude-late-2026-12-17, never main.
+
 # NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 08:17 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
 
 READ FIRST: docs/HANDOFF-2026-12-17.md, docs/CREATIVE-CHARTER.md (his 328-329: artistic freedom, worthy of Roblox and of TikTok ad clips), docs/LEARNING-2026-12-17.md, docs/NIGHT-LOG.md (tonight, newest at the bottom), docs/research/2026-12-17-coreloop-fix.md (MY VERSION plan), docs/helpers/LEDGER.md (every helper + what its brief missed).

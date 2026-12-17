@@ -1,4 +1,4 @@
-# HANDOFF FOR ASTRA (GPT-6.3 Astra in Codex), 2026-12-17. Read this file first, in full. It is self-contained; everything else is by pointer. (DRAFT 10:10 UTC; finalized after leave run 2 and the last fixes.)
+# HANDOFF FOR ASTRA (GPT-6.3 Astra in Codex), 2026-12-17. Read this file first, in full. It is self-contained; everything else is by pointer. (FINAL 2026-12-17 ~10:25 UTC. Two late jobs by Claude, a fight polish round and the second 30-minute leave test, may arrive within ~1 hour on the separate branch claude-late-2026-12-17, never on main: merge them only if you want.)
 Written by the previous orchestrator (Claude Opus 5.5) for the owner's test of a fresh mind (owner entry 337: "I am going to give it alot of creative freedom, basically in every aspect of the game and see how good it really is."). Status sections are dated; where this file and a newer note disagree, the newer note wins.
 
 ## 0. The 60-second version
@@ -34,7 +34,7 @@ Written by the previous orchestrator (Claude Opus 5.5) for the owner's test of a
 ## 5. State on 2026-12-17 (what changed tonight; all committed)
 - MY VERSION of the fight (his 318: "make your own version as exact as you want it"): a 3-second opening promise ("SINK HIM. HIS CHEST IS YOURS."), AUTO off until the first boss is beaten (TAP prompts, "TAP NOW" on the boss's BREAK, "AUTO UNLOCKED" as a reward), a goal ladder at the top, crew HP that scales, TRAIN (a doubloon sink in the fight: DAMAGE/CREW/COINS, also on the defeat panel), crates every 2nd wave, 1 IRON per boss, an honest chest end card (a weaker weapon: KEEP YOURS big + becomes SCRAP; the same weapon: +1 STAR), dock badges for real news. One crew and one fruit everywhere (PLAYER.crew, PLAYER.fruit), 13 crew/fruit moves in the real fight, the save kept between pages.
 - The pages: the owner's 7 items done (honest new-player ranks/guild, armory silhouettes, AFK = 15% of the active rate, day-1 daily 5,800, etc.); the PAGE GATE (`tools/pagegate/`) run once and two fix rounds (guild, skills, pass, crew, store, rolls, armory improved; ranks and part of rolls still fail).
-- The old version is saved: git branch `saved/dreadtide-1797485131` = the game as it was live before tonight. The state you start from: branch `claude-final-2026-12-17`.
+- The old version is saved: git branch `saved/dreadtide-1797485131` = the game as it was live before tonight. The state you start from: `main` (= branch `claude-final-2026-12-17` at handover).
 - Not live: the public DREADTIDE page (a Claude artifact) still shows the old version; hosting is open for you (any static host can serve `docs/redesign/v3`; `tools/game/ship.py prepare` builds and checks a bundle).
 
 ## 6. What is measured to be weak (start here if you want impact)

@@ -12,7 +12,7 @@ BEFORE PASTING, on your Windows PC (plain steps):
 
 You are taking over DREADTIDE, my 2D pixel-art pirate game for Roblox, built first as a web prototype. The previous AI (Claude) handed it over tonight. I am giving you broad creative freedom over every part of the game, and I want to see how good you really are.
 
-1. GitHub: work in my repository evenjohansen2005/pirategame123 (main branch). It is the only repository you get. Start from the branch claude-final-2026-12-17 (the state Claude handed over). Make your own branches and open pull requests so I can see every change with pictures before I merge.
+1. GitHub: work in my repository evenjohansen2005/pirategame123 (main branch). It is the only repository you get. Start from main (the state Claude handed over; also saved as the branch claude-final-2026-12-17). Within about an hour Claude may push one late branch, claude-late-2026-12-17 (a fight polish round and a second 30-minute playtest report); look at it and merge it only if you want. Make your own branches and open pull requests so I can see every change with pictures before I merge.
 
 2. Read first, in this order: AGENTS.md, then docs/HANDOFF-ASTRA.md in full (it explains the game, how to run and test it, my taste, the hard limits, your freedom, what was measured to be weak, and where everything is). Then docs/CREATIVE-CHARTER.md, docs/briefs/HIS-TASTE.md, docs/DISLIKES.md, docs/NORTH-STAR.md, and the newest 60 entries of docs/OWNER-LOG.md (my own words).
 
