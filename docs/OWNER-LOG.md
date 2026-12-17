@@ -4578,3 +4578,4 @@ Reading (mine): (1) an extensive brainstorm: did ASTRA get EVERYTHING (gap check
 
 Also I want you to polish a handoff prompt by me, so it knows to connect to github etc, like something I can paste in chat so it can find everything"
 Reading (mine): (1) which reasoning effort to start ASTRA on (high, extra high ...); (2) a polished, paste-ready first prompt so ASTRA connects to GitHub and finds everything.
+Told him in chat (342-343, 10:14 UTC): the brainstorm (docs/research/2026-12-17-astra-brainstorm.md: gap check, Codex setup, best use, fair comparison, effort advice: XHIGH for the first session, then HIGH default, XHIGH for big decisions, MEDIUM for mechanical work, MAX only if needed) and the paste-ready first prompt (docs/ASTRA/FIRST-PROMPT.md, also pasted in chat).

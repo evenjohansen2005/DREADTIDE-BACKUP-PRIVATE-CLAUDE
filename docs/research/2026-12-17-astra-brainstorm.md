@@ -41,3 +41,9 @@ Same starting point (branch claude-final-2026-12-17), same gates, his eye as the
 See docs/HANDOFF-ASTRA.md section 10 (kept there so ASTRA reads it too).
 
 Sources: https://developers.openai.com/codex/cloud/environments ; https://developers.openai.com/codex/cloud/agent-internet ; https://developers.openai.com/codex/cloud.md ; https://developers.openai.com/codex/cli/features ; https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
+
+## F. Which effort to start ASTRA on (his 343)
+OpenAI lists GPT-6 Astra efforts as low, medium, high, xhigh, max (developers.openai.com/api/docs/models/gpt-6-astra.md); Codex also has an optional persistent mode (the infinity button) that keeps the effort fixed.
+- FIRST SESSION (read the handoff, play, the first report with the looks critique and 100 ideas): XHIGH. It is a one-time deep read where judgement matters most, and its whole understanding is built here. Not MAX at first: slower and costlier for little gain; use MAX only if the XHIGH report comes back shallow, or for one hard design question later.
+- After that: HIGH as the default for building features and art; XHIGH for big design decisions and critiques; MEDIUM for mechanical work (running robots, fixing paths, small edits). This mirrors how Claude ran tonight (the planner on extra-high, the builders on medium).
+- Cost: higher effort uses more of his ChatGPT plan's Codex limits; if it burns fast, drop building tasks to MEDIUM before dropping the planning sessions.
