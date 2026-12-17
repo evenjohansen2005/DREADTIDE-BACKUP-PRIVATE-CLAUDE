@@ -4596,3 +4596,8 @@ Told him in chat (345, 10:17 UTC): plain steps: ChatGPT desktop app from the Mic
 (He pasted the text of the ChatGPT app's Personalization settings page, starting "This? Personalization / Choose what the assistant remembers and how it responds", with ChatGPT memory, Codex memory (Enable Codex memories; Allow memories from tool-assisted chats), custom instructions for ChatGPT and Codex, AGENTS.md per computer, and other settings.)
 Reading (mine): he thinks this is the permissions screen; it is not (it is Personalization). Tell him what helps here and where the permission switch really is.
 Told him in chat (346): wrong page; useful here: Enable Codex memories ON + tool-assisted ON; the permission switch is below the message box inside a Codex chat (Local), set to the most access; send a screenshot of the Codex chat screen if not found.
+
+## 347 (2026-12-17 10:19 UTC)
+(A screenshot of the Codex app on his PC: project DREADTIDE, "This computer", folder DREADTIDE, the model already set to "6.3 Astra Extra High", and below the message box a "+" and a button "Custom".)
+Reading (mine): the setup is almost done; "Custom" is most likely the permission switch.
+Told him in chat (347): click "Custom" (bottom left under the box) and pick the option with the most access (Full access); model is right; then paste the prompt and send.
