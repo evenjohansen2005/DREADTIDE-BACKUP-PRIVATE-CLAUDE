@@ -54,8 +54,10 @@
     /* brief 317-F1 (MY VERSION). [317-B5] THE PROMISE: a new player's opening shot before wave 1 (ms from its start; zoom 2 on the Warden on the moored ship, focus fx/fy stage px);
        [317-B2] THE TAP MATTERS: the TAP label leaves after tapHint taps, the first boss's BREAK window is breakMsNew long; [317-F4] crewLv: the crew's max HP grows with the level like the captain's (KN.lvHp);
        [317-5b] edgeAt: the red damage edge only below this share of the captain's HP; [317-F3] goals: the goal ladder (then every 5 seas: REACH SEA n, BEAT THE SEA n BOSS) */
-    promise: { ms: 3300, fadeIn: 250, l1: 250, l2: 850, mark: 1500, pull: 2750, zoom: 2, fx: 990, fy: 236, wx: 1000, wy: 336, cx: 1112, cy: 336, cut: 320 },
+    promise: { ms: 3300, fadeIn: 250, l1: 250, l2: 850, mark: 1500, pull: 2750, zoom: 2, fx: 990, fy: 236, wx: 1000, wy: 336, cx: 1112, cy: 336, cut: 320, swingAt: 900, swingMs: 1700 },   // [318-D] one slow anchor swing in the shot (the rig's WAIT twirl stretched to swingMs), idle breathing before it
     tapHint: 3, breakMsNew: 3600, crewLv: true, edgeAt: 0.5,
+    first: { dmg: 0.6, hp: 1 },
+    pow: { hits: 3, win: [0.4, 1.0], col: '#FFD23C', ink: '#7A4A08', ring: 520 },   // [318-B] brief 317-F3: after a TRAIN DAMAGE buy the next 'hits' captain blows flash gold (blade + body tint over the dash's last 60% to the slash's end) and their numbers are gold   // [318-A] brief 317-F3 (MY VERSION): the FIRST Warden (sea 1) only: his blows x dmg (captain and crew, the slam too), his HP x hp; later bosses unchanged
     goals: [['boss', 1], ['boss', 2], ['sea', 5], ['boss', 5], ['sea', 10], ['boss', 10]]
   };
   var CARD = {   // power = damage of the HIT form on the target; the KILL form is at least double and never less than the target's HP
@@ -264,7 +266,7 @@
     o = o || {}; var n = t.num, ours = !!(o.hero || !t.tier), max = t.max || 1;
     if (n && n.gold) return;   // a killing blow's number is already on its way to the counter
     if (!n || (C2 && (n.solo || o.solo)) || S.g - n.last > KN.num.join || S.nums.indexOf(n) < 0) { /* C2: brief 266, the first blow with a new weapon shows its own damage alone */ if (n) dropNum(n); n = t.num = { v: 0, from: d, rollT: S.g - KN.num.roll, born: S.g, last: S.g, bump: S.g, t: t, ours: ours, max: max, crit: false, step: 0, big: false, flashT: -9999 }; var hp0 = hitPoint(t, o); n.px = hp0.x; n.py = hp0.y - freeLift(n, hp0, o.lift !== undefined ? o.lift : numLift(t)); S.nums.push(n); }
-    if (n.v > 0) { n.from = numShown(n); n.rollT = S.g; } n.v += d; n.last = S.g; n.bump = S.g; if (C2 && o.solo) n.solo = true; if (o.crit) n.crit = true; if (o.big) n.big = true; if (o.open && KN.openMul > 1) n.open = true;   /* entry 145: no bonus, so no gold number */   // brief 087: a hit in his open window
+    if (n.v > 0) { n.from = numShown(n); n.rollT = S.g; } n.v += d; n.last = S.g; n.bump = S.g; if (C2 && o.solo) n.solo = true; if (o.crit) n.crit = true; if (o.pow) n.pow = true; /* [318-B] */ if (o.big) n.big = true; if (o.open && KN.openMul > 1) n.open = true;   /* entry 145: no bonus, so no gold number */   // brief 087: a hit in his open window
     if (o.col) n.col = o.col;   // brief 118: a crew signature's number in the mate's colour (crewsig.js; never set without ?crew=)
     var st = n.big ? 3 : t.tier === 'boss' ? bossStep(n.v) : stepOf(n.v, max); if (st > n.step) { n.step = st; if (st === 3) n.flashT = S.g; }
   }
@@ -314,7 +316,7 @@
   /* ------------------------------------------------------------ enemies */
   function Foe(id, tier, x) {
     var T = KN.tier[tier]; this.id = id; this.tier = tier; this.T = T; this.h = tier === 'boss' ? null : E.foeH(id);   // the boss has NO sprite: only the Warden rig (warden.js) draws him
-    var wi = (S.wave - 1) % 5, mul = (tier === 'boss' || tier === 'elite' || wi === 3 ? (tier === 'regular' ? 0.6 : 1) : 1 + KN.waveHp * wi) * (tier === 'boss' ? 1 + KN.wSeaHp * (S.sea - 1) : Math.pow(KN.seaMul, S.sea - 1));   // the boss's HP grows slower than our level (his fight stays 24-30 s)   // +15% a wave; the elite wave's own men are not scaled (the elite is the weight)
+    var wi = (S.wave - 1) % 5, mul = (tier === 'boss' || tier === 'elite' || wi === 3 ? (tier === 'regular' ? 0.6 : 1) : 1 + KN.waveHp * wi) * (tier === 'boss' ? (1 + KN.wSeaHp * (S.sea - 1)) * (S.sea === 1 && KN.first ? KN.first.hp : 1) : Math.pow(KN.seaMul, S.sea - 1));   /* [318-A] */   // the boss's HP grows slower than our level (his fight stays 24-30 s)   // +15% a wave; the elite wave's own men are not scaled (the elite is the weight)
     this.bh = C2B[id] || null; if (this.bh && this.bh.hp) mul *= this.bh.hp;   // brief 080: a cast2 type's behaviour (blockFirst / speed, hp, hits / LOB with a fuse)
     this.max = Math.round(T.hp * mul); this.hp = this.max; this.gh = this.max; this.ghT = 0; this.dmg = Math.round(T.dmg * Math.pow(KN.seaMul, S.sea - 1) * (tier === 'boss' ? 1 : tier === 'fodder' ? KN.fodMul : KN.foeMul));
     this.x = x; this.tx = x; this.bx = x; this.st = 'walk'; this.x0 = x; this.walk0 = S.g; this.age = 0; this.windCd = rnd(300, 900); this.hitT = -9999; this.kb = 0; this.kbA = 0; this.kbT = -9999; this.ph = Math.random() * 6.28; this.dead = null; this.finish = false; this.num = null; this.head = tier === 'boss' ? 104 : 64; this.off = 0; this.hop = 0; this.dy = 0; this.ranged = !!(T.ranged && T.ranged[id]); if (tier === 'boss') this.hd = KN.wHd;
@@ -514,7 +516,7 @@
     hits.forEach(function (h) { h.d = Math.round(h.d); });
     return { v: hits.reduce(function (s, h) { return s + h.d; }, 0), hits: hits, t0: S.g };
   }
-  function wStg() { return S.boss ? KN.wStage[Math.min(2, S.boss.seg)] : 1; }   // brief 088: every Warden blow x his stage's multiplier (no number scaled his damage by stage; stageSpd is read nowhere)
+  function wStg() { return S.boss ? KN.wStage[Math.min(2, S.boss.seg)] * (S.sea === 1 && KN.first ? KN.first.dmg : 1) : 1; }   // [318-A] x the first boss's beginner knob   // brief 088: every Warden blow x his stage's multiplier (no number scaled his damage by stage; stageSpd is read nowhere)
   function bossIntent(f) {   // the Warden's coming move: the same, from his declared targets
     var sea = (1 + KN.wSeaDmg * (S.sea - 1)) * KN.wDmg * wStg(), T = f.tgts || [], mv = f.move, hits = [];
     if (mv === 'swing') { var d = KN.tier.boss.dmg * sea, st = standing(); if (st.length) { var part = Math.round(d * KN.crewShare); hits = [{ who: null, d: d - part }, { who: st[st.length - 1], d: part }]; } else hits = [{ who: null, d: d }]; }
@@ -725,7 +727,7 @@
     var h = S.hero, r = inReach();
     if (h.act || h.ret || (S.solo && S.solo !== 'captain') || !r.length || S.g - h.dodgeT < KN.dodgeMs || r[0].st === 'walk' || Math.abs(r[0].x - r[0].tx) >= 8) return false;
     var tg = r[0]; takeTok('captain', 'captain'); h.act = { k: 'atk', t: 0, kind: KINDS[h.swingN++ % 4], hit: false, crit: Math.random() < KN.crit, tg: tg, cx: tg.tier === 'boss' ? tg.x - tg.off - KN.wReach : tg.x - KN.reach - (tg.tier === 'elite' ? 4 : 0) };
-    h.act.base = rnd(KN.baseDmg[0], KN.baseDmg[1]) * lvMul() * (h.act.crit ? KN.critMul : 1); h.act.fin = finCut(tg, h.act.base); if (h.act.fin) holdAt('fincut');   // SILENT FINISHING CUT: decided at the dash
+    h.act.base = rnd(KN.baseDmg[0], KN.baseDmg[1]) * lvMul() * (h.act.crit ? KN.critMul : 1); if (S.pow > 0) { S.pow--; h.act.pow = true; }   /* [318-B] */ h.act.fin = finCut(tg, h.act.base); if (h.act.fin) holdAt('fincut');   // SILENT FINISHING CUT: decided at the dash
     var D0 = KN.slots3[0] - KN.reach - KN.heroX; h.act.D = clamp((h.act.cx - HX()) / D0 * KN.dashMs, 80, KN.dashMax);   // same speed at every gap; never over 300 ms
     fx({ type: 'dust', x: HX() - 6, y: 126, n: 5, dir: -1, seed: (S.g | 0) % 89, life: 260 }); if (S.holdOn === 'captain') { S.held = true; S.holdOn = null; S.solo = 'captain'; } log('atk', tg.id);
     crewShot(); return true;
@@ -735,8 +737,9 @@
     var base = a.base || rnd(KN.baseDmg[0], KN.baseDmg[1]) * lvMul() * (a.crit ? KN.critMul : 1);
     if (finCut(tg, base)) {   // the finishing cut: a wider, brighter arc; he is cut down at once; the full remaining HP as a gold kill number
       if (tg.num) dropNum(tg.num); tg.num = null; S.cnt.fincut++; log('fb', 'fincut'); fx({ type: 'arc', x: a.cx + 16, y: 126 - 30, r: 30, a0: -1.35, a1: 1.35, th: 8, life: 240, col: '#FFF4D8', edge: '#FFFFFF', deep: '#FFD23C' }); fx({ type: 'arc', x: a.cx + 16, y: 126 - 30, r: 22, a0: -1.2, a1: 1.2, th: 3, life: 180, col: '#FFFFFF', edge: '#FFFFFF', deep: '#FFE27A' });
-      dmgFoe(tg, tg.hp, {}); } else
-    dmgFoe(tg, base, { crit: a.crit });
+      dmgFoe(tg, tg.hp, { pow: a.pow }); } else
+    dmgFoe(tg, base, { crit: a.crit, pow: a.pow });
+    if (a.pow) { fx({ type: 'arc', x: a.cx + 16, y: 126 - 30, r: 28, a0: -1.3, a1: 1.3, th: 6, life: 220, col: '#FFE27A', edge: '#FFF4D8', deep: KN.pow.col }); star(a.cx + 22, 126 - 34, 14, KN.pow.col); log('fb', 'pow'); }   /* [318-B] the trained blow: a gold arc + a gold star */
     if (a.crit) { S.cnt.crit++; log('fb', 'crit'); }
     if (rest.length) S.waves.push({ x: a.cx + 26, tg: rest, i: 0, base: base * (rest.length === 1 ? KN.sweep2 : KN.sweep), crit: a.crit, born: S.g });
   }
@@ -935,7 +938,7 @@
   function crewUpdate(dt) {
     S.crew.forEach(function (c) { if (S.g - (c.ghT || 0) > KN.ghostMs) c.gh = (c.gh === undefined ? c.hp : c.gh) + (c.hp - (c.gh === undefined ? c.hp : c.gh)) * Math.min(1, dt / 140);
       if (c.down || c.guard || (S.mate && S.mate.c === c)) { c.aim = null; c.dash = null; return; }
-      var dmg = function () { return rnd(KN.crewDmg[0], KN.crewDmg[1]) * (1 + KN.lvDmg * (S.lv - 1)); }, rg = KN.range[c.id];
+      var dmg = function () { return rnd(KN.crewDmg[0], KN.crewDmg[1]) * (1 + KN.lvDmg * (S.lv - 1)) * tm('dmg'); }   /* [318-B] TRAIN DAMAGE lifts the crew's shots too */, rg = KN.range[c.id];
       if (c.dash) { dashStep(c); return; }
       if (c.aim && rg === 'MELEE') { var mt = c.aim.t;   // brief 307-A: a MELEE mate (Knox, Kuroshio) dash-cuts once the captain is home and the stage is still (never through his own basic)
         if (mt.dead || mt.st === 'leave' || S.g - c.aim.born > KN.mateCut.giveUp) { c.aim = null; return; }
@@ -1179,7 +1182,7 @@
     if (S.sband && S.g - S.sband.t0 > KN.band.stageMs) S.sband = null;
     if (S.stop > 0) { S.stop -= dt; return; }
     S.g += dt;
-    if (S.phase === 'promise') { if (!S.promise) S.phase = 'fight'; else { if (S.promise.wait) S.promise.t0 = S.g; S.storm = Math.min(0.6, S.storm + dt / 1500); if (S.g - S.promise.t0 >= KN.promise.ms) endPromise(false); } return; }   // [317-B5] nothing acts during the promise
+    if (S.phase === 'promise') { if (!S.promise) S.phase = 'fight'; else { if (S.promise.wait) S.promise.t0 = S.g; else if (!S.promise.swung && W && S.g - S.promise.t0 >= KN.promise.swingAt) { S.promise.swung = true; W.play('wait', S.g, KN.promise.swingMs); }   /* [318-D] the rig's WAIT: a half step in, the anchor twirled round once, planted, the eye flares (held to the cut) */ S.storm = Math.min(0.6, S.storm + dt / 1500); if (S.g - S.promise.t0 >= KN.promise.ms) endPromise(false); } return; }   // [317-B5] nothing acts during the promise
     numStep(); guardStep();
     if (S.timers.length) { var due = S.timers.filter(function (t) { return t.at <= S.g; }); if (due.length) { S.timers = S.timers.filter(function (t) { return t.at > S.g; }); due.forEach(function (t) { t.fn(); }); } }
     if (S.clip && S.clip.pre > 0) { if (S.band && !S.clip.underBand) return; S.clip.pre -= dt; return; }   // he dashes into the gap first (the world holds its breath for 200 ms)
@@ -1425,6 +1428,11 @@
     sfig(f.h, { anim: p.anim, tick: p.tick, x: p.x, y: p.y, flip: p.flip === undefined ? true : p.flip, sx: (p.sx || 1) * (f.dsc || 1), sy: (p.sy || 1) * (f.dsc || 1), rot: p.rot, mode: mode, outline: outl, bob: p.bob, nw: nw, dim: dim });
     if (f.blockT !== undefined && S.g - f.blockT < 200) { var bf2 = c2fx(); if (bf2 && bf2.block) { try { bf2.block(V, OX + p.x * KK, OY + (p.y + (p.bob || 0) / KK) * KK, (S.g - f.blockT) / 200, -1, KK); } catch (e) { xfail('cast2', e); } } V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1; }
   }
+  var GB = null;   // [318-B] the held weapon drawn once more as a white silhouette on a scratch canvas, turned gold (source-in), laid over the real one
+  function goldBlade(wo) { try { if (!GB) { GB = document.createElement('canvas'); GB.width = V.canvas.width; GB.height = V.canvas.height; } var g = GB.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, GB.width, GB.height); g.imageSmoothingEnabled = false;
+    var o = {}; for (var k in wo) o[k] = wo[k]; o.white = true; if (!WP.held(g, o)) return; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = KN.pow.col; g.fillRect(0, 0, GB.width, GB.height);
+    V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 0.85; V.drawImage(GB, 0, 0); V.globalAlpha = 1; } catch (e) { ERR.push('gold: ' + (e && e.message || e)); } }
+  function powerUp(n) { S.pow = Math.max(S.pow || 0, n || KN.pow.hits); S.powT = S.g; fx({ type: 'ring', x: HX(), y: 126, r0: 6, r1: 56, th: 3, sq: 0.3, col: KN.pow.col, life: KN.pow.ring }); emit('powerup', { hits: S.pow }); log('special', 'powerup'); return S.pow; }   // [318-B] TRAIN DAMAGE bought (lever.js)
   function drawHero() {
     var hp = heroPose(), h = S.hero, nw = WP ? 1 : undefined; if (h.act && h.act.k === 'counter' && h.act.t < 300) sfig(E.hero, { anim: 'idle', tick: 0, x: HX(), y: 126, mode: 'fill:#9AA4B8', alpha: 0.55 * (1 - h.act.t / 300), nw: nw });   // the grey after-image where he stood
     if (hp.hide) return; shadow(hp.x, 22);
@@ -1435,8 +1443,10 @@
         wo = { X0: sx(hp.x), Y0: sy(hp.y === undefined ? 126 : hp.y) + (hp.bob || 0), K: KK, sx: hp.sx, sy: hp.sy, rot: hp.rot, flip: hp.flip, anim: hp.anim, tick: hp.tick, white: hm === 'fill:#FFFFFF', g: S.g, OX: OX, OY: OY, layer: 'back',
           swing: wa ? { t: wa.t, D: wa.D || KN.dashMs, SL: KN.slashMs, hitAt: KN.slashHit, ret: KN.retMs, hit: wa.hit, id: wa } : null, aim: wt ? { x: sx(wt.x - (wt.off || 0) + (wt.kb || 0) + (wbb.l + wbb.r) / 2), y: sy(126 + (wt.dy || 0) - wbb.top * 0.55) } : null };
         var wr = WP.held(V, wo); } catch (e) { ERR.push('wpn: ' + (e && e.message || e)); wo = null; } }   // a hand behind his body: the weapon is drawn behind him (brief 086b)
+    var pa = h.act && h.act.k === 'atk' && h.act.pow ? h.act : null, pf = pa && pa.t >= (pa.D || KN.dashMs) * KN.pow.win[0] && pa.t < (pa.D || KN.dashMs) + KN.slashMs * 2 * KN.pow.win[1], pr = S.g - (S.powT || -1e9);   // [318-B] the trained swing's gold window; pr: the buy's own ring
+    if (!hm && (pf || pr < 300)) hm = 'tint:' + KN.pow.col + ':' + (pf ? '0.35' : pr < 100 ? '0.5' : pr < 200 ? '0.3' : '0.15');   // fixed steps: each mode string is a cached sprite
     sfig(E.hero, { anim: hp.anim, tick: hp.tick, x: hp.x, y: hp.y, rot: hp.rot, sx: hp.sx, sy: hp.sy, flip: hp.flip, trail: WP ? '#010101' : hp.trail || E.TRAIL, mode: hm, bob: hp.bob, nw: nw, outline: h.lastStand && (Math.floor(S.g / 160) & 1) ? '#FFD23C' : h.lastStand ? '#FF9A1F' : null });
-    if (wo) { try { if (!wr) { wo.layer = 'front'; wr = WP.held(V, wo); }
+    if (wo) { try { if (!wr) { wo.layer = 'front'; wr = WP.held(V, wo); } if (wr && pf) goldBlade(wo);   /* [318-B] */
         if (S.wpnTrace) { var nf = alive().filter(function (f) { return f.tier !== 'boss'; }).reduce(function (m, f) { return Math.min(m, sx(f.x - (f.off || 0))); }, 1e9); S.wpnTrace.push({ g: Math.round(S.g), anim: hp.anim, tick: hp.tick, err: wr ? wr.err : null, white: hm === 'fill:#FFFFFF', ang: wr ? Math.round(wr.ang) : null, act: h.act ? h.act.k : '', contact: wr ? wr.contact : null, aim: wr && wr.aim !== null ? Math.round(wr.aim) : null, tipX: wr ? Math.round(wr.tipX) : null, foeX: nf < 1e9 ? nf : null, back: wr ? !!wr.back : null }); } } catch (e) { ERR.push('wpn: ' + (e && e.message || e)); } }   // brief 086: the m4 weapon in his hand (trail '#010101' = m4's no-arc sprite)
   }
   function hurtOff(a, px) { if (a < 0 || a >= KN.hurtKbOut + KN.hurtKbBack) return 0; return (px || S.hero.kbPx || 22) / KK * (a < KN.hurtKbOut ? eo(a / KN.hurtKbOut) : 1 - eio((a - KN.hurtKbOut) / KN.hurtKbBack)); }
@@ -1513,12 +1523,13 @@
       var end = g ? g.t + g.hold + KN.num.goldFly : n.last + KN.num.life + (st === 3 ? 150 : 0), al = g ? 1 : clamp((end - S.g) / 150, 0, 1); if (al <= 0) return; cnt++;
       var sc = a < 60 ? 0.6 + 0.7 * eo(a / 60) : a < 160 ? 1.3 - 0.3 * eo((a - 60) / 100) : ba < 140 ? 1 + 0.22 * (1 - ba / 140) : 1;   // birth pop, then a bump on each blow
       if (g) { var ga = S.g - g.t; sc = ga < 80 ? 1 + 0.3 * eo(ga / 80) : ga < g.hold ? 1.3 - 0.3 * eo((ga - 80) / 120) : 1 - 0.55 * gp.u; }   // gold: a punch, a hold, then it shrinks as it flies
-      var op = n.open && !g, size = px * sc * (op ? KN.num.openK : 1), x = gp.x, y = gp.y, col = n.col ? n.col /* brief 118 */ : g ? '#FFD23C' : op ? KN.num.openCol : n.ours ? NCOL.them[st] : NCOL.us[st], s = (n.ours ? '-' : '') + fmtN(g ? n.v : numShown(n));   // brief 087: open = +30% and gold
+      var op = n.open && !g, size = px * sc * (op ? KN.num.openK : 1), x = gp.x, y = gp.y, col = n.col ? n.col /* brief 118 */ : g ? '#FFD23C' : n.pow ? KN.pow.col /* [318-B] */ : op ? KN.num.openCol : n.ours ? NCOL.them[st] : NCOL.us[st], s = (n.ours ? '-' : '') + fmtN(g ? n.v : numShown(n));   // brief 087: open = +30% and gold
       V.globalAlpha = al;
       var fa = S.g - n.flashT; if (st === 3 && fa >= 0 && fa < 110) { var fw = size * 0.3 * s.length + 14, fk = 1 - fa / 110; V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = 'rgba(255,255,255,' + (0.6 * fk).toFixed(2) + ')'; V.beginPath(); V.ellipse(x, y, fw, size * 0.5, 0, 0, Math.PI * 2); V.fill(); }   // toned down: 110 ms, 60%   // a short white flash behind the top step
-      if (st === 2 && !g) { V.setTransform(1, 0, 0, 1, 0, 0); V.font = Math.round(size) + "px 'Jersey 25', monospace"; V.textAlign = 'center'; V.textBaseline = 'middle'; V.lineJoin = 'round'; V.lineWidth = Math.max(5, size / 6) + 4; V.strokeStyle = n.ours ? '#FFB0A0' : '#C8962C'; V.strokeText(s, x, y); }   // step 3: a 2 px outline round the ink
+      if (n.pow && !g && st !== 2) { V.setTransform(1, 0, 0, 1, 0, 0); V.font = Math.round(size) + "px 'Jersey 25', monospace"; V.textAlign = 'center'; V.textBaseline = 'middle'; V.lineJoin = 'round'; V.lineWidth = Math.max(5, size / 6) + 4; V.strokeStyle = KN.pow.ink; V.strokeText(s, x, y); }   // [318-B] a trained blow: gold with a dark-gold rim
+      if (st === 2 && !g) { V.setTransform(1, 0, 0, 1, 0, 0); V.font = Math.round(size) + "px 'Jersey 25', monospace"; V.textAlign = 'center'; V.textBaseline = 'middle'; V.lineJoin = 'round'; V.lineWidth = Math.max(5, size / 6) + 4; V.strokeStyle = n.ours ? '#FFB0A0' : n.pow ? KN.pow.ink : '#C8962C'; V.strokeText(s, x, y); }   // step 3: a 2 px outline round the ink
       txt(s, x, y, size, col); if (al > 0.5) { V.font = Math.round(size) + "px 'Jersey 25', monospace"; S.numBox.push({ x: Math.round(x), y: Math.round(y), w: Math.round(V.measureText(s).width), h: Math.round(size * 0.8), s: s, gold: !!g }); }   // brief 310-A robot: what is on screen
-      if (n.crit && !g && st < 3) txt('CRIT', x, y - size * 0.72, 16, '#FFE27A');
+      if (n.crit && !g && st < 3) txt('CRIT', x, y - size * 0.72, 16, '#FFE27A'); else if (n.pow && !g) txt('TRAINED', x, y - size * 0.72, 16, KN.pow.col);   // [318-B]
       V.globalAlpha = 1; });
     var G = S.group; if (G && G.n >= 2) { var ga2 = S.g - G.born, gs = ga2 < 60 ? 0.6 + 0.7 * eo(ga2 / 60) : ga2 < 160 ? 1.3 - 0.3 * eo((ga2 - 60) / 100) : 1, gal = clamp((G.last + KN.num.group - S.g) / 150, 0, 1), gx = clamp(G.x, 160, 1120), gy = G.y;   // ONE big total over the group
       cnt++; V.globalAlpha = gal; var gt = fmtN(G.tot); txt(gt, gx, gy, 52 * gs, '#FFD23C'); V.font = Math.round(52 * gs) + "px 'Jersey 25', monospace"; var gw = V.measureText(gt).width; if (gal > 0.5) S.numBox.push({ x: Math.round(gx + 15), y: Math.round(gy), w: Math.round(gw + 46), h: Math.round(52 * gs * 0.8), s: gt + ' x' + G.n, group: true }); txt('x' + G.n, gx + gw / 2 + 8, gy + 8, 30 * gs, '#FFF4D8', 'left'); V.globalAlpha = 1; }
@@ -1602,12 +1613,14 @@
       boss: b ? { name: b.name, hp: Math.round(b.foe.hp), max: b.foe.max, segs: KN.bossSegs, seg: b.seg, breakOpen: b.breakOpen,
         next: b.next && !b.breakOpen ? { move: ({ swing: 'SWING', throw: 'THROW', reach: 'REACH', slam: 'SLAM' })[b.next.mv], inMs: Math.max(0, Math.round(b.next.at - S.g)), total: Math.round(b.next.at - b.next.t0), target: b.next.mv === 'slam' ? 'all' : b.next.tg ? b.next.tg.id : 'captain' } : null } : null,
       crew: S.crew.map(function (c) { return { id: c.id, name: c.id.toUpperCase(), hp: Math.round(c.hp), max: c.max, down: !!c.down, role: KN.range[c.id], healer: !!c.healer, job: c.healer ? 'HEAL' : CD && CD.job(c.id) !== 'HEAL' ? CD.job(c.id) : c.lob ? 'BOMBS' : 'GUNNER' }; }),
-      goal: S.goal, clip: S.clip && S.clip.card >= 0 ? { card: S.clip.card } : null, autoLocked: !S.autoOK, taps: S.taps, promise: S.promise ? Math.round(S.g - S.promise.t0) : null };   /* [317-B2] [317-B5] */
+      goal: S.goal, clip: S.clip && S.clip.card >= 0 ? { card: S.clip.card } : null, autoLocked: !S.autoOK, taps: S.taps, pow: S.pow || 0, promise: S.promise ? Math.round(S.g - S.promise.t0) : null };   /* [317-B2] [317-B5] */
   }
   function setGap(n) { if (!KN.gaps[n]) return false; var cur = gapOff(); S.gap = { from: cur, to: gapOffOf(n), t: S.g }; S.gapName = n; S.gapMoving = true; log('special', 'gap_' + n); return true; }
   var SL = window.SLICE = {
     ready: false, insets: { top: 92, bottom: 204 }, knobs: KN,
     state: state, tap: tap, setGap: setGap,
+    powerUp: function (n) { return powerUp(n); },   /* [318-B] lever.js calls it on a DAMAGE buy */
+    spots: function () { var h = toS(HX(), 126); return { hero: { x: Math.round(h.x), y: Math.round(h.y) }, crew: S.crew.map(function (m) { var p = toS(m.x, m.y); return { id: m.id, x: Math.round(p.x), y: Math.round(p.y), down: !!m.down }; }) }; },   /* [318-C] where the captain and each mate stand (stage px, feet) for the buy pops */
     setAuto: function (b) { if (b && !S.autoOK) { emit('autolocked', {}); return false; } S.auto = !!b; if (PROG) PROG.save(); return S.auto; },   /* [317-B2] locked until the first boss is beaten; then his choice, saved */
     hopBackIn: function () { return hopBackIn(); },
     pause: function (b) { S.paused = !!b; emit('pause', { on: S.paused }); return S.paused; },   // truly freezes world time, timers and clips; resumes at the earlier speed

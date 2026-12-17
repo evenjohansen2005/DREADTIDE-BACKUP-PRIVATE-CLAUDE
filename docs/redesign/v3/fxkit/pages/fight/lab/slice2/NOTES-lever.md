@@ -31,3 +31,10 @@ Pops (top of pops.js): every 2nd cleared normal wave; doubloons = (12 + 4 x sea)
 - COINS: slice.js (317-F1) multiplies kill, segment and boss coins by TRAIN 'coins'; SLICE.addCoins is not multiplied, so pops.js multiplies its own crate (no double count). The wave-clear coin is slice.js's to decide.
 - The pop positions (captain 396,360; crew 250,340) are fixed points; with another gap preset they can sit off the figure.
 - Phone layout not looked at (his 105).
+
+## Brief 317-F3 (helper 318, 2026-12-17): TRAIN you can FEEL. MY VERSION, NOT DECIDED BY HIM
+- DAMAGE per level **+8% -> +25%**, and it now lifts the CREW's shots too (slice.js `crewShot` dmg x tm('dmg'), tag [318-B]); cards and the counter already took it. L3 = +75%. Cost curve unchanged (280 x1.18: 280, 330, 390, 460, 545, 640). CREW and COINS rows unchanged.
+- Why so big: wave time is bound by the turn order (captain -> enemy -> captain), so damage only shortens a wave when a kill needs one swing fewer. Measured (scratch robot, AUTO, fast 2, Math.random seeded, 4 seeds, waves 1-4 of sea 1, game seconds): L0 sum 36.6 s; L3 at +8% captain only 35.0 (-4%); +25% captain only 33.0 (-10%); +20% captain+crew 29.1 (-20%); **+25% captain+crew 28.4 and 28.9 (two rounds, -22% / -21%; waves 2-4 alone -23%)**. One seed of four (101) stays slow (34.6): its wave 3 waits on a bomber's turns.
+- FELT: a DAMAGE buy calls `SLICE.powerUp(3)` (lever.js KN.powHits): a gold ring at his feet and a 300 ms gold tint, then the next 3 captain blows: body tint gold + the held weapon redrawn gold over the dash's last 60% and the slash, a gold arc + star on contact, the number gold with a dark-gold rim and the word TRAINED (slice.js KN.pow). state().pow = blows left.
+- POPS: DAMAGE pops over the captain's head, CREW over the first standing mate with a small +HP over the others, read from `SLICE.spots()` (any gap preset), kept inside x 190-1090.
+- train-robot.js line 99 tests the text `DAMAGE \+8% FOR`: it now reads +25% and fails there only (not my file; the regex should be `DAMAGE \+\d+% FOR`).

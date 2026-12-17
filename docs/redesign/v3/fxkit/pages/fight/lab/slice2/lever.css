@@ -64,3 +64,6 @@
 /* pops.js: the "+1 IRON" word over the ingot (crates and the boss) */
 .pops-iron{position:absolute;transform:translate(-50%,0);font:400 32px/1 'Jersey 25',sans-serif;letter-spacing:2px;color:#E8ECF8;white-space:nowrap;pointer-events:none;z-index:28;text-shadow:3px 0 #05070F,-3px 0 #05070F,0 3px #05070F,0 -3px #05070F,3px 3px #05070F,-3px 3px #05070F,3px -3px #05070F,-3px -3px #05070F;animation:popiron 1.5s steps(15) forwards}
 @keyframes popiron{0%{transform:translate(-50%,10px) scale(1.6);opacity:0}12%{transform:translate(-50%,0) scale(1);opacity:1}80%{transform:translate(-50%,-30px);opacity:1}100%{transform:translate(-50%,-44px);opacity:0}}
+/* [318-C] brief 317-F3: the small +HP pop over the other mates on a CREW buy */
+.tr-pop.tr-pop-s b{font-size:30px;line-height:28px}
+.tr-pop.tr-pop-s u{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:4px}

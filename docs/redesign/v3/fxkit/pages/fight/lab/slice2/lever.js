@@ -14,13 +14,14 @@
   /* ------------------------------------------------------------ THE KNOBS (mine) */
   var KN = {
     rows: [
-      { k: 'dmg', name: 'DAMAGE', word: 'DAMAGE', base: 280, grow: 1.18, per: 0.08, icon: 'sword' },     /* each level +8% of the captain's damage (additive: L5 = +40%) */
+      { k: 'dmg', name: 'DAMAGE', word: 'DAMAGE', base: 280, grow: 1.18, per: 0.25, icon: 'sword' },     /* [318-B] each level +25% of the captain's AND the crew's damage (additive: L3 = +75%); was +8% captain only (not felt) */
       { k: 'crew', name: 'CREW', word: 'CREW HP', base: 300, grow: 1.20, per: 0.15, icon: 'heart' },     /* each level +15% of the crew's max HP */
       { k: 'coins', name: 'COINS', word: 'DOUBLOONS', base: 340, grow: 1.25, per: 0.06, icon: 'coin' }   /* each level +6% of every doubloon the fight pays */
     ],
     round: 5,            /* costs are rounded to 5 */
     maxLv: 99,
     popMs: 1200,         /* the buy pop */
+    powHits: 3,          /* [318-B] after a DAMAGE buy the next 3 captain blows flash gold (SLICE.powerUp) */
     defeatAt: 3400       /* the defeat box arrives with HOP BACK IN (defeat.js T.end) */
   };
   var ROW = {}; KN.rows.forEach(function (r) { ROW[r.k] = r; });
@@ -96,12 +97,16 @@
 
   /* ------------------------------------------------------------ the buy and its pop */
   var SPOT = { dmg: { x: 396, y: 360, col: '#FFD23C' }, crew: { x: 250, y: 340, col: '#7CFFB0' }, coins: { x: 1170, y: 112, col: '#FFE27A' } };   /* the captain, the crew, the coin counter (stage px) */
-  function popAt(k, txt, sub) { var s = SPOT[k]; if (k === 'coins' && window.HUD && HUD.target) { try { var tg = HUD.target('coins'); s = { x: tg.x, y: tg.y + 56, col: s.col }; } catch (e) { } }
-    var p = mk('div', 'tr-pop', pops); p.style.left = Math.round(s.x) + 'px'; p.style.top = Math.round(s.y) + 'px'; p.style.setProperty('--c', s.col); mk('b', '', p, txt); if (sub) mk('i', '', p, sub); mk('u', '', p);
+  function popAt(k, txt, sub) { var s = SPOT[k], extra = []; if (k === 'coins' && window.HUD && HUD.target) { try { var tg = HUD.target('coins'); s = { x: tg.x, y: tg.y + 56, col: s.col }; } catch (e) { } }
+    /* [318-C] DAMAGE pops over the captain's head, CREW over each standing mate (the big one over the first, a small +HP over the others), wherever the gap preset put them */
+    if ((k === 'dmg' || k === 'crew') && SL && SL.spots) { try { var sp = SL.spots(); if (k === 'dmg') s = { x: sp.hero.x, y: sp.hero.y - 150, col: s.col };
+      else { var ms = sp.crew.filter(function (m) { return !m.down; }); if (!ms.length) ms = sp.crew; if (ms.length) { s = { x: ms[0].x, y: ms[0].y - 150, col: s.col }; extra = ms.slice(1); } } } catch (e) { } }
+    extra.forEach(function (m) { var q = mk('div', 'tr-pop tr-pop-s', pops); q.style.left = Math.round(m.x) + 'px'; q.style.top = Math.round(m.y - 130) + 'px'; q.style.setProperty('--c', s.col); mk('b', '', q, '+HP'); mk('u', '', q); setTimeout(function () { if (q.parentNode) q.parentNode.removeChild(q); }, KN.popMs + 100); });
+    var p = mk('div', 'tr-pop', pops); p.style.left = Math.round(Math.max(190, Math.min(1090, s.x))) + 'px';   /* [318-C] kept inside the window */ p.style.top = Math.round(s.y) + 'px'; p.style.setProperty('--c', s.col); mk('b', '', p, txt); if (sub) mk('i', '', p, sub); mk('u', '', p);
     setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, KN.popMs + 100); }
   function buy(k, how) { var r = ROW[k]; if (!r) return false; var c = cost(k); if (level(k) >= KN.maxLv || wallet() < c) { if (rowsEl[k]) again(rowsEl[k].buy, 'no'); emit('nobuy', { k: k, cost: c, wallet: wallet() }); return false; }
     pay(c); var t = T(); t[k] = level(k) + 1; if (inGame) { try { P.changed('training'); } catch (e) { } try { if (SHELL.save) SHELL.save(); } catch (e) { } }
-    popAt(k, '+' + pct(r.per) + '% ' + r.word, 'LV ' + t[k]); if (rowsEl[k]) again(rowsEl[k].e, 'got'); emit('buy', { k: k, lv: t[k], cost: c, how: how, mul: mul(k) }); refresh(); if (where === 'defeat') defeatText(); return true; }
+    popAt(k, '+' + pct(r.per) + '% ' + r.word, 'LV ' + t[k]); if (k === 'dmg' && SL && SL.powerUp) { try { SL.powerUp(KN.powHits); } catch (e) { } }   /* [318-B] */ if (rowsEl[k]) again(rowsEl[k].e, 'got'); emit('buy', { k: k, lv: t[k], cost: c, how: how, mul: mul(k) }); refresh(); if (where === 'defeat') defeatText(); return true; }
 
   /* ------------------------------------------------------------ refresh (4x a second, and on every wallet change) */
   var lastLit = null;
