@@ -46,24 +46,24 @@
      {
       "id": "c2_legendary",
       "stars": 0,
-      "power": 1870
+      "power": 1210
      }
     ],
     "scrap": 0,
     "held": {
      "id": "legendary",
      "name": "THE NOONBLADE",
-     "power": 1870,
+     "power": 1210,
      "rarity": 4,
-     "grade": 6
+     "grade": 3
     },
-    "mul": 6.241661103691335
+    "mul": 5.020790110464023
    }
   },
   {
    "n": 2,
    "rarity": 0,
-   "plan": "THE SEA-GLASS MACHETE",
+   "plan": "THE BILGE CUTLASS",
    "decide": {
     "mode": "down",
     "map": {
@@ -72,8 +72,8 @@
     },
     "star": null,
     "scrap": {
-     "n": 2,
-     "have": 2,
+     "n": 1,
+     "have": 1,
      "need": 10,
      "word": "IT BECOMES"
     }
@@ -90,18 +90,18 @@
      {
       "id": "c2_legendary",
       "stars": 0,
-      "power": 1870
+      "power": 1210
      }
     ],
     "scrap": 0,
     "held": {
      "id": "legendary",
      "name": "THE NOONBLADE",
-     "power": 1870,
+     "power": 1210,
      "rarity": 4,
-     "grade": 6
+     "grade": 3
     },
-    "mul": 6.241661103691335
+    "mul": 5.020790110464023
    },
    "after": {
     "eq": "c2_legendary",
@@ -114,18 +114,18 @@
      {
       "id": "c2_legendary",
       "stars": 0,
-      "power": 1870
+      "power": 1210
      }
     ],
-    "scrap": 2,
+    "scrap": 1,
     "held": {
      "id": "legendary",
      "name": "THE NOONBLADE",
-     "power": 1870,
+     "power": 1210,
      "rarity": 4,
-     "grade": 6
+     "grade": 3
     },
-    "mul": 6.241661103691335
+    "mul": 5.020790110464023
    }
   },
   {
@@ -141,9 +141,9 @@
     "star": {
      "from": 0,
      "to": 1,
-     "p0": 1870,
-     "p1": 2057,
-     "base": 1870,
+     "p0": 1210,
+     "p1": 1331,
+     "base": 1210,
      "name": "YOUR NOONBLADE"
     },
     "scrap": null
@@ -160,18 +160,18 @@
      {
       "id": "c2_legendary",
       "stars": 0,
-      "power": 1870
+      "power": 1210
      }
     ],
-    "scrap": 2,
+    "scrap": 1,
     "held": {
      "id": "legendary",
      "name": "THE NOONBLADE",
-     "power": 1870,
+     "power": 1210,
      "rarity": 4,
-     "grade": 6
+     "grade": 3
     },
-    "mul": 6.241661103691335
+    "mul": 5.020790110464023
    },
    "after": {
     "eq": "c2_legendary",
@@ -184,18 +184,18 @@
      {
       "id": "c2_legendary",
       "stars": 1,
-      "power": 2057
+      "power": 1331
      }
     ],
-    "scrap": 2,
+    "scrap": 1,
     "held": {
      "id": "legendary",
      "name": "THE NOONBLADE",
-     "power": 2057,
+     "power": 1331,
      "rarity": 4,
-     "grade": 6
+     "grade": 3
     },
-    "mul": 6.5463093928309455
+    "mul": 5.26584909265986
    }
   },
   {
@@ -223,18 +223,18 @@
      {
       "id": "c2_legendary",
       "stars": 1,
-      "power": 2057
+      "power": 1331
      }
     ],
-    "scrap": 2,
+    "scrap": 1,
     "held": {
      "id": "legendary",
      "name": "THE NOONBLADE",
-     "power": 2057,
+     "power": 1331,
      "rarity": 4,
-     "grade": 6
+     "grade": 3
     },
-    "mul": 6.5463093928309455
+    "mul": 5.26584909265986
    },
    "after": {
     "eq": "c2_mythical",
@@ -247,23 +247,23 @@
      {
       "id": "c2_legendary",
       "stars": 1,
-      "power": 2057
+      "power": 1331
      },
      {
       "id": "c2_mythical",
       "stars": 0,
-      "power": 2320
+      "power": 2610
      }
     ],
-    "scrap": 2,
+    "scrap": 1,
     "held": {
      "id": "mythical",
      "name": "THE KRAKEN'S FANG",
-     "power": 2320,
+     "power": 2610,
      "rarity": 5,
-     "grade": 0
+     "grade": 1
     },
-    "mul": 6.95221787153807
+    "mul": 7.3739406018763125
    }
   }
  ],
@@ -303,7 +303,7 @@
      "daily": 1
     },
     "forge": true,
-    "runs": 89
+    "runs": 88
    }
   },
   "afterVisits": {
@@ -348,7 +348,7 @@
      "daily": 1
     },
     "forge": true,
-    "runs": 8
+    "runs": 5
    }
   },
   "afterArmoryVisit": {
@@ -362,23 +362,23 @@
     {
      "id": "c2_legendary",
      "stars": 1,
-     "power": 2057
+     "power": 1331
     },
     {
      "id": "c2_mythical",
      "stars": 0,
-     "power": 2320
+     "power": 2610
     }
    ],
-   "scrap": 2,
+   "scrap": 1,
    "held": {
     "id": "mythical",
     "name": "THE KRAKEN'S FANG",
-    "power": 2320,
+    "power": 2610,
     "rarity": 5,
-    "grade": 0
+    "grade": 1
    },
-   "mul": 6.95221787153807
+   "mul": 7.3739406018763125
   },
   "cost": {
    "doubloons": 4800,
@@ -431,7 +431,7 @@
      "daily": 1
     },
     "forge": true,
-    "runs": 11
+    "runs": 7
    }
   },
   "cleared": {

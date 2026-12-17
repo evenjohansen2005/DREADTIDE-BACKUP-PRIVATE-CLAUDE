@@ -247,7 +247,7 @@
     var st = S.state, dy = st === 'bite' ? -4 : st === 'show' ? -Math.abs(Math.round(Math.sin(t / 110) * 2)) * 4 : Math.round(Math.sin(t / 900)) * 2, dx = (st === 'bite' || st === 'haul' ? -4 : 0) - Math.round(Math.max(0, rod.whip) * 2) * 4, fx = 108 + dx, fy = wl - 176 - 44 + dy;
     x.imageSmoothingEnabled = false;
     /* owner entry 64: the fisher is the game's ONE base hero (pages/shared/people.js), sitting, no hat; the old sprite stays as a fallback. Sitting at 3 px per art px: standing at 4 the head left the top of the screen */
-    if (window.PEOPLE && PEOPLE.isReady) { if (!heroH) heroH = PEOPLE.avatar(window.PLAYER && PLAYER.look, Object.assign({}, window.PLAYER && PLAYER.gear, { hat: null })); PEOPLE.draw(x, heroH, 110 + dx, wl - 156 + dy, { size: 'small', anim: st === 'show' ? 'cheer' : 'sit', tick: Math.floor(t / 200), k: 3 }); fx = 84 + dx; fy = wl - 216 + dy; }
+    if (window.PEOPLE && PEOPLE.isReady) { if (!heroH) heroH = PEOPLE.avatar(window.PLAYER && PLAYER.look, Object.assign({}, window.PLAYER && PLAYER.gear, { hat: null })); PEOPLE.draw(x, heroH, 110 + dx, wl - 147 + dy, { size: 'small', anim: st === 'show' ? 'cheer' : 'sit', tick: Math.floor(t / 200), k: 3 }); fx = 84 + dx; fy = wl - 207 + dy; }   /* 310-C: 9 px lower (seated on the planks, not their top edge), so his hair never leaves the top of the screen */
     else x.drawImage(fisher, fx, fy, 48, 64);
     if (S.auto && st !== 'show') { var zp = (t / 1600) % 1; x.globalAlpha = 1 - zp; x.fillStyle = '#FFFFFF'; var zx = fx + 52 + zp * 14, zy = fy - 4 - zp * 26; zx = Math.round(zx / 4) * 4; zy = Math.round(zy / 4) * 4; x.fillRect(zx, zy, 12, 4); x.fillRect(zx + 4, zy + 4, 4, 4); x.fillRect(zx, zy + 8, 12, 4); x.globalAlpha = 1; }
   }
@@ -530,11 +530,11 @@
   function fireLv() { var f = KNOB.fire; return S.fire >= f[2] ? 3 : S.fire >= f[1] ? 2 : S.fire >= f[0] ? 1 : 0; }
   var FIREC = [null, ['#FF5A1F', '#FFB428', '#FFF26A'], ['#2A6BFF', '#5AC8FF', '#E6FBFF'], ['#B9C8FF', '#FFFFFF', '#FFFFFF']], FIREN = [null, 'THE ROD IS ON FIRE!', 'BLUE FIRE!', 'WHITE FIRE!'];
   function fireStep(g) { if (S.auto) return; var l0 = fireLv(); if (g >= 4) S.fire++; else if (g < 3) { if (l0) { K.snd('letgo', .7, .7); K.pop('THE FIRE IS OUT', { x: 300, y: 300, color: '#8FA0C2', size: 36, stroke: '#0A1024', ms: 1100 }); } S.fire = 0; }
-    var l1 = fireLv(); if (l1 > l0) { K.snd('fanfare', .6, 1 + l1 * .1); K.snd('hit', .6, .8); K.flash(FIREC[l1][1], .35, 420); K.shake(6 + l1 * 2); K.pop(FIREN[l1], { x: HX, y: 214, color: FIREC[l1][1], size: 56 + l1 * 6, stroke: '#3A0A02', ms: 1500 }); K.pop('+' + Math.round(KNOB.fireBeli[l1] * 100) + '% BELI' + (l1 === 1 ? ' · FIRST BUBBLE GOLDEN' : l1 === 2 ? ' · +1 BUBBLE' : ' · LUCK x2'), { x: HX, y: 274, color: '#FFFFFF', size: 32, stroke: '#3A0A02', ms: 1500 }); } hud(); }
+    var l1 = fireLv(); if (l1 > l0) { K.snd('fanfare', .6, 1 + l1 * .1); K.snd('hit', .6, .8); K.flash(FIREC[l1][1], .35, 420); K.shake(6 + l1 * 2); K.pop(FIREN[l1], { x: HX, y: 214, color: FIREC[l1][1], size: 56 + l1 * 6, stroke: '#3A0A02', ms: 1500 }); K.pop('+' + Math.round(KNOB.fireBeli[l1] * 100) + '% DOUBLOONS' + (l1 === 1 ? ' · FIRST BUBBLE GOLDEN' : l1 === 2 ? ' · +1 BUBBLE' : ' · LUCK x2'), { x: HX, y: 274, color: '#FFFFFF', size: 32, stroke: '#3A0A02', ms: 1500 }); } hud(); }
   function fireDraw(x, L, n, t) { var lv = fireLv(); if (!lv) return; var C3 = FIREC[lv], i, k; for (i = 5; i <= n; i++) { var q = L[i], h = 3 + lv + ((i * 7 + Math.floor(t / 70)) % 4); for (k = 0; k < h; k++) { var fx = q4(q[2] + Math.sin(i * 3.1 + k * 1.7 + Math.floor(t / 90)) * (4 + k)), fy = q4(q[3] - 10 - k * 8); x.fillStyle = C3[k < h * .34 ? 2 : k < h * .7 ? 1 : 0]; x.globalAlpha = k > h - 2 ? .7 : 1; var w = k < 2 ? 12 : k < h - 1 ? 8 : 4; x.fillRect(fx - w / 2, fy, w, 8); } } x.globalAlpha = 1; glow(x, L[n][2], L[n][3] - 20, 150 + lv * 40 + Math.sin(t / 80) * 16, C3[1], .5); }
   function streakMult() { return 1 + Math.min(S.streak * KNOB.streakStep, KNOB.streakCap); }
   function hud() {
-    $('streakN').textContent = 'STREAK ' + S.streak; var fl = fireLv(), sb = $('streakB'); sb.textContent = fl ? 'FIRE x' + S.fire + ' · +' + Math.round(KNOB.fireBeli[fl] * 100) + '% BELI' : S.fire >= 2 ? 'PERFECT x' + S.fire + ' · FIRE AT ' + KNOB.fire[0] : '+' + Math.round((streakMult() - 1) * 100) + '% BELI'; sb.style.color = fl ? FIREC[fl][1] : '';
+    $('streakN').textContent = 'STREAK ' + S.streak; var fl = fireLv(), sb = $('streakB'); sb.textContent = fl ? 'FIRE x' + S.fire + ' · +' + Math.round(KNOB.fireBeli[fl] * 100) + '% DOUBLOONS' : S.fire >= 2 ? 'PERFECT x' + S.fire + ' · FIRE AT ' + KNOB.fire[0] : '+' + Math.round((streakMult() - 1) * 100) + '% DOUBLOONS'; sb.style.color = fl ? FIREC[fl][1] : '';
     var n = 0, tot = C.list.filter(function (s) { return !s.kind; }).length; Object.keys(S.log).forEach(function (k) { if (!C.by[k].kind) n++; });
     pearlHud(); bagHud(); baitHud(); questHud(); $('logS').textContent = n + ' of ' + tot; $('rodN').textContent = ROD().n.replace(' ROD', ''); $('rodS').textContent = 'ROD · LUCK ' + (S.eye + ROD().luck);
   }
@@ -679,7 +679,7 @@
       A.v = v; K.freeze(70 + si * 30); K.slow(.3, 220 + si * 90); K.snd('luck_on', .7, v > 3 ? 1.18 : [1, 1.12, 1.26][si]); K.snd('hit', .4 + si * .12, 1.2 - si * .15); K.buzz(30 + si * 20); K.flash(vc, .2 + si * .1, 300 + si * 60); K.shake(4 + si * 4); punch(1.035 + si * .02, 380 + si * 80);
       var ax0 = A.x + side * A.fr.u / 3, ay0 = sy(A.y); K.burst({ x: ax0, y: ay0, n: 22 + si * 16, color: v === 3 ? '#FFFFFF' : VAR[v].c, speed: [180, 560 + si * 160], life: [400, 900], size: [12, 30 + si * 6] }); K.ring(ax0, ay0, vc, 280 + si * 110, 520, 'add', .9); if (si) K.ring(ax0, ay0, '#FFFFFF', 180 + si * 90, 420, 'add', .8);
       K.tw(320, function (e) { A.s = 1 + .3 * (1 - e) * (1 + si * .3); }, E.out);
-      K.pop((si ? 'UPGRADED: ' : '') + VAR[v].n + '!', { x: HX, y: 150, color: VAR[v].c, size: 42 + si * 12, stroke: '#061426', ms: 800 }); if (VAR[v].mult) K.pop('x' + VAR[v].mult + ' BELI', { x: HX, y: 205, color: '#FFFFFF', size: 28 + si * 4, stroke: '#061426', ms: 1000 });
+      K.pop((si ? 'UPGRADED: ' : '') + VAR[v].n + '!', { x: HX, y: 150, color: VAR[v].c, size: 42 + si * 12, stroke: '#061426', ms: 800 }); if (VAR[v].mult) K.pop('x' + VAR[v].mult + ' DOUBLOONS', { x: HX, y: 205, color: '#FFFFFF', size: 28 + si * 4, stroke: '#061426', ms: 1000 });
       await K.wait(si === steps.length - 1 ? 620 : 260);
     }
     if (!thing) { await K.wait(170); var lx = A.x; await K.tw(110, function (e) { A.x = lerp(lx, hook.x, e); }, E.in); }
@@ -845,7 +845,7 @@
     sub.innerHTML = bits.join(' · '); sub.style.top = (392 + size * .5 + 22) + 'px'; K.tw(200, function (e) { sub.style.opacity = e; });
     S.earned = (S.earned || 0) + beli;      /* what was caught, sold or not: Auto's trial is judged by this */
     var toBag = KNOB.bag && fish && beli > 0;      // owner (entry 53): caught fish go into the BAG; Beli comes when you SELL (the cat eats them). Chests still pay at once.
-    if (beli) K.pop((toBag ? 'WORTH ' : '+') + K.fmt(beli) + ' BELI' + (o.v ? '  x' + VAR[o.v].mult : ''), { x: HX, y: 526, size: 38 + big * 3, color: '#FFE27A', rise: 12, ms: 1000 + big * 150 });
+    if (beli) K.pop((toBag ? 'WORTH ' : '+') + K.fmt(beli) + ' DOUBLOONS' + (o.v ? '  x' + VAR[o.v].mult : ''), { x: HX, y: 526, size: 38 + big * 3, color: '#FFE27A', rise: 12, ms: 1000 + big * 150 });
     if (L >= 5 || top) banner('<span style="color:' + col + '">ApplePicker</span> hauled up ' + (o.v ? 'a ' + VAR[o.v].n + ' ' : 'a ') + sp.name + '! The whole server sees this.', col);
     hud(); kick($('streak'));
     await waitOrTap((was && L <= 0 && !o.v ? 260 : was && L === 1 && !o.v ? 460 : 760 + big * 240) + (o.v ? 500 : 0));      // do not celebrate a sardine like a legend; and a tap moves on
@@ -906,7 +906,7 @@
     } else if (which === 'log') {
       $('sheetT').textContent = 'THE LOG'; $('sheetS').textContent = 'EVERY KIND YOU HAVE CAUGHT';
       for (var t = 0; t < TIER.length; t++) {
-        var h = document.createElement('div'); h.className = 'tierH'; h.style.color = TIER[t].c; var ch = chance('t' + t); h.innerHTML = TIER[t].n + ' <small>' + TIER[t].z + ' · 1 in ' + (1 / ch < 10 ? (1 / ch).toFixed(1) : Math.round(1 / ch)) + ' casts · ' + K.fmt(TIER[t].beli * Math.pow(KNOB.perBoss, S.B)) + ' Beli</small>'; g.appendChild(h);
+        var h = document.createElement('div'); h.className = 'tierH'; h.style.color = TIER[t].c; var ch = chance('t' + t); h.innerHTML = TIER[t].n + ' <small>' + TIER[t].z + ' · 1 in ' + (1 / ch < 10 ? (1 / ch).toFixed(1) : Math.round(1 / ch)) + ' casts · ' + K.fmt(TIER[t].beli * Math.pow(KNOB.perBoss, S.B)) + ' doubloons</small>'; g.appendChild(h);
         var row = document.createElement('div'); row.className = 'cells'; g.appendChild(row);
         kindsOf(t).forEach(function (sp) {
           var lg = S.log[sp.id], c = document.createElement('div'); c.className = 'cell'; if (lg) c.style.borderColor = TIER[sp.tier].c;
@@ -921,13 +921,13 @@
       $('sheetT').textContent = 'CHANGE THE SKY'; $('sheetS').textContent = 'FOR EVERYONE ON THE SERVER';
       Object.keys(WX).forEach(function (k) { var w = WX[k], d = document.createElement('div'); d.className = 'sky'; var sp = null; VAR.forEach(function (q) { if (q && q.id === w.boost) sp = q; });
         var c = document.createElement('canvas'); c.width = 160; c.height = 50; var cx = c.getContext('2d'); cx.imageSmoothingEnabled = false; cx.setTransform(1 / PX, 0, 0, 1 / PX, -160, 0); if (K.img.sky) { cx.drawImage(PIX.low(K.img.sky), 0, 200 - SKYH, W, SKYH); WXART.sky(cx, k, 1, 700, 200, PIX.low(K.img.sky), SKYH); WXART.front(cx, k, 1, 700, 200); }
-        d.appendChild(c); d.insertAdjacentHTML('beforeend', '<div><div class="nm" style="color:' + w.c + '">' + w.n + '</div><div class="ds">LUCK x' + w.luck + ' · ' + sp.n + ' FISH (x' + sp.mult + ' BELI) · ' + KNOB.wxBuy + ' CASTS</div></div><div class="buy kbtn">R$ ' + PRICE[k] + '</div>'); g.appendChild(d);
+        d.appendChild(c); d.insertAdjacentHTML('beforeend', '<div><div class="nm" style="color:' + w.c + '">' + w.n + '</div><div class="ds">LUCK x' + w.luck + ' · ' + sp.n + ' FISH (x' + sp.mult + ' DOUBLOONS) · ' + KNOB.wxBuy + ' CASTS</div></div><div class="buy kbtn">R$ ' + PRICE[k] + '</div>'); g.appendChild(d);
         d.querySelector('.buy').addEventListener('pointerdown', function () { closePanel(); K.snd('unlock', .6); wxStart(k, KNOB.wxBuy, 'SUMMONED BY ' + $('who').textContent + ' FOR THE WHOLE SERVER'); }); });
       g.insertAdjacentHTML('beforeend', '<div class="note">THIS IS A MOCK-UP: NO ROBUX IS SPENT HERE, AND THE PRICES ARE A PROPOSAL. WEATHER ALSO COMES BY ITSELF NOW AND THEN, FOR FREE.</div>');
     } else if (which === 'auto') {
       $('sheetT').textContent = 'AUTO FISH'; $('sheetS').textContent = 'GAME PASS';
       var tr = S.trialDone, got = S.trialGot || 0, d2 = document.createElement('div'); d2.style.cssText = 'padding:26px 10px;text-align:center';
-      d2.innerHTML = (tr ? '<div class="big" style="color:#7CF29A">AUTO CAUGHT ' + K.fmt(got) + ' BELI FOR YOU</div><div class="big" style="font-size:26px;margin-top:6px">IN ' + KNOB.trial + ' CASTS, WHILE YOU DID NOTHING.</div>' : '<div class="big">THE ROD CASTS AND HOOKS BY ITSELF.</div><div class="big" style="font-size:26px;color:#FFE27A;margin-top:6px">YOU KEEP EVERYTHING IT CATCHES.</div>') +
+      d2.innerHTML = (tr ? '<div class="big" style="color:#7CF29A">AUTO CAUGHT ' + K.fmt(got) + ' DOUBLOONS FOR YOU</div><div class="big" style="font-size:26px;margin-top:6px">IN ' + KNOB.trial + ' CASTS, WHILE YOU DID NOTHING.</div>' : '<div class="big">THE ROD CASTS AND HOOKS BY ITSELF.</div><div class="big" style="font-size:26px;color:#FFE27A;margin-top:6px">YOU KEEP EVERYTHING IT CATCHES.</div>') +
         '<div class="note">AUTO HITS THE PERFECT HOOK HALF THE TIME AND NEVER POPS THE GOLDEN BUBBLE: FISHING BY HAND STAYS BETTER.</div>' +
         '<div style="display:flex;gap:20px;justify-content:center;margin-top:28px">' + (tr ? '' : '<div class="sky" style="margin:0"><div class="buy kbtn gold" id="tryB" style="margin:0;min-width:330px">TRY ' + KNOB.trial + ' CASTS FREE</div></div>') + '<div class="sky" style="margin:0"><div class="buy kbtn" id="getB" style="margin:0;min-width:330px">GET IT · R$ ' + KNOB.autoPrice + '</div></div></div>' +
         '<div class="note">THIS IS A MOCK-UP: NO ROBUX IS SPENT HERE, AND THE PRICE IS A PROPOSAL.</div>'; g.appendChild(d2);
@@ -936,13 +936,13 @@
     } else {
       $('sheetT').textContent = 'RODS'; $('sheetS').textContent = 'LUCK SENDS THE HOOK DEEPER';
       RODS.forEach(function (r, ri) { var own = S.rods[ri], use = S.rod === ri, can = own || r.rbx || S.wallet >= r.price, d = document.createElement('div'); d.className = 'sky'; if (use) d.style.filter = 'brightness(1.25)';
-        d.appendChild(rodPic(r)); d.insertAdjacentHTML('beforeend', '<div><div class="nm" style="color:' + (r.prism ? '#FF7AD9' : r.c) + '">' + r.n + '</div><div class="ds">' + r.perk + '<br><span style="color:' + ZONE[r.line].c + '">LINE REACHES ' + ZONE[r.line].n + '</span></div></div><div class="buy kbtn ' + (use ? 'used' : own ? 'gold' : r.rbx ? '' : can ? 'gold' : 'no') + '">' + (use ? 'IN USE' : own ? 'USE' : r.rbx ? 'R$ ' + r.rbx : K.fmt(r.price) + ' BELI') + '</div>'); g.appendChild(d);
+        d.appendChild(rodPic(r)); d.insertAdjacentHTML('beforeend', '<div><div class="nm" style="color:' + (r.prism ? '#FF7AD9' : r.c) + '">' + r.n + '</div><div class="ds">' + r.perk + '<br><span style="color:' + ZONE[r.line].c + '">LINE REACHES ' + ZONE[r.line].n + '</span></div></div><div class="buy kbtn ' + (use ? 'used' : own ? 'gold' : r.rbx ? '' : can ? 'gold' : 'no') + '">' + (use ? 'IN USE' : own ? 'USE' : r.rbx ? 'R$ ' + r.rbx : K.fmt(r.price) + ' DOUBLOONS') + '</div>'); g.appendChild(d);
         if (!use && can) d.querySelector('.buy').addEventListener('pointerdown', function () { var fresh = !own; if (fresh && !r.rbx) { S.wallet -= r.price; beliC.add(-r.price); } S.rods[ri] = 1; S.rod = ri; hud(); closePanel();
           if (fresh) { K.snd('unlock', .7); K.flash(r.prism ? '#FF7AD9' : r.c, .4, 500); K.shake(5); K.burst && 0; K.pop(r.n + '!', { x: 300, y: 250, size: 56, color: r.prism ? '#FF7AD9' : r.c, stroke: '#030A18', ms: 1300 }); rod.whip = 1; K.tw(700, function (e) { rod.whip = 1 - e; }, E.out); } else K.snd('ui_tap', .5); }); });
       g.insertAdjacentHTML('beforeend', '<div class="tierH" style="color:#A9BBDB;margin-top:18px">UPGRADES <small>they stay when you change rod</small></div>');
-      [['eye', "FISHERMAN'S EYE", '+1 luck a level: the hook passes each depth more often', KNOB.eye], ['hookLv', 'LUCKY HOOK', '+10% Beli from every fish, a level', KNOB.hookUp]].forEach(function (u) {
+      [['eye', "FISHERMAN'S EYE", '+1 luck a level: the hook passes each depth more often', KNOB.eye], ['hookLv', 'LUCKY HOOK', '+10% doubloons from every fish, a level', KNOB.hookUp]].forEach(function (u) {
         var lv = S[u[0]], max = lv >= u[3][2], price = u[3][0] * Math.pow(u[3][1], lv), can = !max && S.wallet >= price, d = document.createElement('div'); d.className = 'upg';
-        d.innerHTML = '<div><div class="nm">' + u[1] + ' · LEVEL ' + lv + '</div><div class="ds">' + u[2] + '</div></div><div class="buy' + (can ? '' : ' no') + '">' + (max ? 'MAX' : K.fmt(price) + ' BELI') + '</div>'; g.appendChild(d);
+        d.innerHTML = '<div><div class="nm">' + u[1] + ' · LEVEL ' + lv + '</div><div class="ds">' + u[2] + '</div></div><div class="buy' + (can ? '' : ' no') + '">' + (max ? 'MAX' : K.fmt(price) + ' DOUBLOONS') + '</div>'; g.appendChild(d);
         if (can) d.querySelector('.buy').addEventListener('pointerdown', function () { S.wallet -= price; beliC.add(-price); S[u[0]]++; K.snd('unlock', .6); hud(); openPanel('rod'); });
       });
       g.insertAdjacentHTML('beforeend', '<div id="pupH" class="tierH" style="color:#9FE6FF;margin-top:18px">BUBBLE UPGRADES <small>paid in pearls · you have ' + K.fmt(S.pearls) + '</small></div>');

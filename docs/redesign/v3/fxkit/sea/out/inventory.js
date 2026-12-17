@@ -337,7 +337,7 @@
     var g = el('iv-grid', 'left:' + L.grid[0] + 'px;top:' + L.grid[1] + 'px;width:' + L.grid[2] + 'px;height:' + L.grid[3] + 'px'), cw = Math.floor((L.grid[2] - 4 - 18 - (L.cols - 1) * 8) / L.cols); r.appendChild(g);
     if (!all.length) {
       g.style.overflow = 'hidden'; g.style.display = 'block';
-      g.innerHTML = '<div style="position:absolute;inset:10px;outline:4px dashed #34406C;outline-offset:-4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><div class="iv-ol" style="font-size:54px;color:#FFC440">THE BAG IS EMPTY</div><div class="iv-grey" style="font-size:28px;line-height:34px">EVERY FISH YOU CATCH LANDS HERE.<br>KEEP IT, OR FEED IT TO THE CAT FOR BELI.</div><div class="iv-go"></div></div>';
+      g.innerHTML = '<div style="position:absolute;inset:10px;outline:4px dashed #34406C;outline-offset:-4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><div class="iv-ol" style="font-size:54px;color:#FFC440">THE BAG IS EMPTY</div><div class="iv-grey" style="font-size:28px;line-height:34px">EVERY FISH YOU CATCH LANDS HERE.<br>KEEP IT, OR FEED IT TO THE CAT FOR DOUBLOONS.</div><div class="iv-go"></div></div>';
       var go = plate('iv-tap iv-glow', frame(F_GOLD), 'width:300px;height:72px;margin-top:10px', '<div class="iv-c iv-nw" style="height:100%;font-size:38px;color:#3A1A02">GO FISH</div>'); go.onclick = x.onclick; g.querySelector('.iv-go').appendChild(go);
     } else all.forEach(function (it) { g.appendChild(card(it, cw)); });
     g.scrollTop = st; scrollbar(g, r);
@@ -482,7 +482,7 @@
         for (i = 0; i < n; i++) { var a = -1.2 + (s.R() - .5) * 1.5, v = .34 + s.R() * .3; s.coins.push({ x: hx, y: hy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: T.burp + i * 8, home: 260 + i * 14, life: 620 + i * 14, hit: 0 }); }
         s.to0 = [to[0] - to[2] / 2 + 34, to[1]]; s.bone = { x: hx, y: hy, vx: .2 + s.R() * .1, vy: -.62, t: T.burp };
         pop(s.L === 2 ? 'BUUUURP!!' : s.L === 1 ? 'BURP!' : 'burp!', hx + 120, hy - 40, T.burp, 620, 40 + s.L * 14, '#FFFFFF', 22);
-        pop('+' + fmt(s.tot) + ' BELI', to[0] + to[2] / 2 + 190, to[1] + 6, T.burp + 200, T.end - T.burp - 200, 44 + s.L * 6, '#FFE27A', 6); }
+        pop('+' + fmt(s.tot) + ' DOUBLOONS', to[0] + to[2] / 2 + 190, to[1] + 6, T.burp + 200, T.end - T.burp - 200, 44 + s.L * 6, '#FFE27A', 6); }
       if (st >= T.lick && !s.ev.li) { s.ev.li = 1; snd(s.L === 2 ? 'fanfare' : s.L === 1 ? 'perfect' : 'ding', .7); }
       // ---- the shake, the dim, the film bars
       if (st >= T.swell && st < T.swell + 200) sh = 3 * (1 - (st - T.swell) / 200); if (st >= T.chomp && st < T.chomp + 280) sh = (8 + 4 * s.L) * (1 - (st - T.chomp) / 280); if (st >= T.gulp && st < T.gulp + 120) sh = 3;

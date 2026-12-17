@@ -13,10 +13,10 @@
   // 'luck' (value = +luck for ever), 'rodSkin' (value = 'finishId:zone'), 'rolls' (value = rolls), 'title' (value = the title).
   function reward(zi, fi) {
     var z = the(zi), v, rank;
-    if (fi === 0) { v = 10 + 5 * zi; return { type: 'beliZone', value: v, zone: zi, text: '+' + v + '% BELI IN ' + z, short: '+' + v + '% BELI' }; }
+    if (fi === 0) { v = 10 + 5 * zi; return { type: 'beliZone', value: v, zone: zi, text: '+' + v + '% DOUBLOONS IN ' + z, short: '+' + v + '% DOUBLOONS' }; }
     var f = api.finishes[fi - 1]; rank = Math.floor((fi - 1) / 5);
     switch ((fi - 1) % 5) {
-      case 0: v = 2 + Math.floor(zi / 3) + rank; return { type: 'beliZoneMult', value: v, zone: zi, text: 'x' + v + ' BELI IN ' + z, short: 'x' + v + ' BELI' };
+      case 0: v = 2 + Math.floor(zi / 3) + rank; return { type: 'beliZoneMult', value: v, zone: zi, text: 'x' + v + ' DOUBLOONS IN ' + z, short: 'x' + v + ' DOUBLOONS' };
       case 1: v = 1 + Math.floor(zi / 3) + rank; return { type: 'luck', value: v, text: '+' + v + ' LUCK FOREVER', short: '+' + v + ' LUCK' };
       case 2: return { type: 'rodSkin', value: f.id + ':' + zi, text: f.n + ' ROD SKIN', short: 'ROD SKIN' };
       case 3: v = 3 + zi + 2 * rank; return { type: 'rolls', value: v, text: '+' + v + ' ROLLS', short: '+' + v + ' ROLLS' };
@@ -38,7 +38,7 @@
   function ready() { var a = []; zones.forEach(function (z) { if (!z.reached) return; for (var f = 0; f <= NF; f++) if (open_(z, f) && done(z, f) && !claimed(z, f)) a.push([z, f]); }); return a; }
   function kg(b) { b = +b || 0; return (b >= 100 ? Math.round(b) : b.toFixed(1)) + ' kg'; }
   function bonus() { var b = 0, l = 0; Object.keys(api.claimed).forEach(function (k) { if (!api.claimed[k]) return; var p = k.split(':'), r; if (!api.ZONE[+p[0]] || +p[1] > NF) return; r = reward(+p[0], +p[1]); if (r.type === 'beliZone') b += r.value; if (r.type === 'luck') l += r.value; }); return { beli: b, luck: l }; }
-  function bonusHTML(b) { return 'BONUS&nbsp;<span class="lg-grn">+' + b.beli + '% BELI' + (b.luck ? ' · +' + b.luck + ' LUCK' : '') + '</span>'; }
+  function bonusHTML(b) { return 'BONUS&nbsp;<span class="lg-grn">+' + b.beli + '% DOUBLOONS' + (b.luck ? ' · +' + b.luck + ' LUCK' : '') + '</span>'; }
 
   // ---------- pictures
   // a nine-slice pixel frame (the same recipe as ui.js): 16 x 16, stepped corners, a dark line, a trim line, a lit top edge, a lip at the bottom

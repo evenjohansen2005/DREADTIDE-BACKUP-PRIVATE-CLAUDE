@@ -303,8 +303,8 @@
 
   function coinTxt(n, k) { var s = document.createElement('span'); s.style.cssText = 'display:inline-flex;align-items:center;gap:6px;white-space:nowrap'; s.appendChild(icon('coin', k || 3)); s.insertAdjacentHTML('beforeend', '<span>' + fmt(n) + '</span>'); return s; }
   function signature() { var nx = pickNext(); return [page, sel, eq(), nx.key, fmt(nx.need), fmt(wallet())].concat(rods().map(function (r, i) { return rodState(i); }), ups().map(function (u, i) { return upState(i) + u.lv(); }), sel ? [stateOf(sel)] : []).join('|'); }
-  var EXTRA = { bubble: 'THE GOLDEN BUBBLE COMES TWICE AS OFTEN', cool: 'THE LINE COMES BACK 30% FASTER', floor: 'THE HOOK NEVER STOPS IN THE SHALLOWS', special: 'SPECIAL FISH TWICE AS OFTEN', pay: 'EVERY FISH PAYS x1.5 BELI' };
-  function extra(r) { var k; for (k in EXTRA) if (r[k]) return k === 'cool' ? 'THE LINE COMES BACK ' + Math.round((1 - r.cool) * 100) + '% FASTER' : k === 'pay' ? 'EVERY FISH PAYS x' + r.pay + ' BELI' : EXTRA[k]; return r.price === 0 && !r.rbx ? 'THE ROD YOU START WITH' : ''; }
+  var EXTRA = { bubble: 'THE GOLDEN BUBBLE COMES TWICE AS OFTEN', cool: 'THE LINE COMES BACK 30% FASTER', floor: 'THE HOOK NEVER STOPS IN THE SHALLOWS', special: 'SPECIAL FISH TWICE AS OFTEN', pay: 'EVERY FISH PAYS x1.5 DOUBLOONS' };
+  function extra(r) { var k; for (k in EXTRA) if (r[k]) return k === 'cool' ? 'THE LINE COMES BACK ' + Math.round((1 - r.cool) * 100) + '% FASTER' : k === 'pay' ? 'EVERY FISH PAYS x' + r.pay + ' DOUBLOONS' : EXTRA[k]; return r.price === 0 && !r.rbx ? 'THE ROD YOU START WITH' : ''; }
   function ln(ct, y, ic, html) { var d = el('rr-ln', 'top:' + y + 'px'); d.appendChild(icon(ic, 3)); d.insertAdjacentHTML('beforeend', '<span>' + html + '</span>'); ct.appendChild(d); }
 
   function render() {
@@ -367,7 +367,7 @@
       var ui = +sel.slice(1), u = us[ui], lv = u.lv(), mx = lv >= u.max, bl = base() + rs[eq()].luck; price = u.price();
       nmEl = el('rr-name', '', '<span>' + u.n + '</span>' + chip(mx ? 'rr-g' : 'rr-d', mx ? 'MAX LEVEL' : 'LEVEL ' + lv + ' OF ' + u.max) + (isNext ? chip('rr-g', nx.need ? 'NEXT GOAL' : 'NEXT: CHEAPEST YOU CAN BUY') : '')); ct.appendChild(nmEl);
       if (u.kind === 'luck') ln(ct, 50, 'luck', mx ? 'LUCK ' + bl + ': <i>BETTER FISH MORE OFTEN</i>' : 'LUCK ' + bl + ' &gt; <b>' + (bl + u.step) + '</b>: BETTER FISH MORE OFTEN');
-      else ln(ct, 50, 'coin', mx ? 'EVERY FISH PAYS +' + Math.round(lv * u.step * 100) + '% BELI' : 'EVERY FISH PAYS +' + Math.round(lv * u.step * 100) + '% &gt; <b>+' + Math.round((lv + 1) * u.step * 100) + '%</b> BELI');
+      else ln(ct, 50, 'coin', mx ? 'EVERY FISH PAYS +' + Math.round(lv * u.step * 100) + '% DOUBLOONS' : 'EVERY FISH PAYS +' + Math.round(lv * u.step * 100) + '% &gt; <b>+' + Math.round((lv + 1) * u.step * 100) + '%</b> DOUBLOONS');
       ln(ct, 81, 'plus', 'WORKS WITH EVERY ROD: <i>IT STAYS WHEN YOU CHANGE ROD</i>');
       if (st === 'buy') { bt = btn(F_GOLD, 'right:28px;top:30px;width:340px;height:92px', '', 44); bt.inn.style.color = '#3A1A02'; bt.inn.innerHTML = '<span>BUY</span>'; bt.inn.appendChild(coinTxt(price, 4)); bt.className += ' rr-pulse'; }
       else if (st === 'dear') { bt = btn(F_OFF, 'right:28px;top:44px;width:340px;height:78px', '', 32); bt.inn.style.color = '#FFB8A8'; bt.inn.innerHTML = '<span>NEED ' + fmt(price - wallet()) + ' MORE</span>'; var pr2 = el('rr-note rr-c', 'top:12px;gap:8px;font-size:26px', '<span>COSTS</span>'); pr2.appendChild(coinTxt(price, 2)); ct.appendChild(pr2); }
@@ -399,7 +399,7 @@
     if (st !== 'buy') { snd('ding', .5, .7); wig(btnEl); wig(q$('.rr-purse')); return false; }
     var u = ups()[i]; try { ok = !!api.onBuyUp(u.id); } catch (e3) { if (window.console) console.error(e3); }
     if (!ok) { snd('ding', .5, .7); wig(btnEl); return false; }
-    snd('unlock', .6); render(); celebrate(key, u.kind === 'luck' ? 'LUCK +' + u.step + '!' : '+' + Math.round(u.step * 100) + '% BELI!', '#FFD24A'); return true;
+    snd('unlock', .6); render(); celebrate(key, u.kind === 'luck' ? 'LUCK +' + u.step + '!' : '+' + Math.round(u.step * 100) + '% DOUBLOONS!', '#FFD24A'); return true;
   }
   function tick() { if (!root) return; var s = signature(); if (s !== sig) render(); }
 

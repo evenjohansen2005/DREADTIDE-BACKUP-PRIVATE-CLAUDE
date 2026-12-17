@@ -93,7 +93,7 @@
     if (r < .55) return pearls(r5(ri(150, 250) * s));
     if (r < .80) return pearls(r5(ri(300, 450) * s), 'A FAT PURSE!');
     if (r < .93) { var p = r5(100 * s); return { pearls: p, bait: K.bait, text: K.baitName + ' + ' + fmt(p) + ' PEARLS', head: 'RARE BAIT!', big: 1 }; }
-    var j = r5(1000 * s); return { pearls: j, beli: 100000 * (reached() + 1), text: '+' + fmt(j) + ' PEARLS AND A SACK OF BELI', head: 'JACKPOT!', big: 2 };
+    var j = r5(1000 * s); return { pearls: j, beli: 100000 * (reached() + 1), text: '+' + fmt(j) + ' PEARLS AND A SACK OF DOUBLOONS', head: 'JACKPOT!', big: 2 };
   }
   function pearls(n, head) { return { pearls: n, text: '+' + fmt(n) + ' PEARLS', head: head || '', big: head ? 1 : 0 }; }
   function pay(rw) { var o = { text: rw.text }; if (rw.pearls) { o.pearls = rw.pearls; sv.total += rw.pearls; } if (rw.beli) o.beli = rw.beli; if (rw.bait) o.bait = rw.bait; try { if (api.onReward) api.onReward(o); } catch (e) { } }
@@ -311,7 +311,7 @@
         if (rw.head) banner(rw.head, big ? 640 : cx, big ? 110 : 20 + g.y + 70, big ? 104 : 52).className += ' qb-tmp';
         var prize = el('qb-a qb-c qb-pop qb-tmp', 'left:8px;top:' + (g.h / 2 - 60) + 'px;width:' + (g.w - 16) + 'px;height:' + (rw.bait || rw.beli ? 150 : 104) + 'px;background:#1B2A5A;border:4px solid #2A1A0C;z-index:6;flex-direction:column;gap:6px;color:#D8F4FF');
         var row = el('qb-c', 'gap:10px;font-size:64px;white-space:nowrap'); row.appendChild(icon('pearl', 6)); row.insertAdjacentHTML('beforeend', '<span>+' + fmt(rw.pearls) + '</span>'); prize.appendChild(row);
-        if (rw.bait) prize.appendChild(el('', 'font-size:30px;color:#FFE9B8;white-space:nowrap', '+ ' + K.baitName)); else if (rw.beli) prize.appendChild(el('', 'font-size:30px;color:#FFE9B8;white-space:nowrap', '+ ' + fmt(rw.beli) + ' BELI'));
+        if (rw.bait) prize.appendChild(el('', 'font-size:30px;color:#FFE9B8;white-space:nowrap', '+ ' + K.baitName)); else if (rw.beli) prize.appendChild(el('', 'font-size:30px;color:#FFE9B8;white-space:nowrap', '+ ' + fmt(rw.beli) + ' DOUBLOONS'));
         el0.appendChild(prize);
       }]);
       S2.push([1250, function () { snd('coins'); fly(cx, 20 + g.y + g.h / 2, big ? 40 : nP, rw.pearls, from); }]);
