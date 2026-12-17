@@ -1,0 +1,34 @@
+page,state,verdict,appeal_J1,appeal_J2,appeal_J3,appeal_median,understood_0_3,load_ms,errors,failed_requests,load_ok,pixel_tiles_on_grid,mixel,eye_top3,eye_pass,min_text_px,small_text_under_4_5,words,primary_by_eye,primary_ok,fails
+armory,mid,FAIL,8,8,7,8,3,1915,0,0,True,0.91,,"280,680 600,80 40,600",True,20,3,86,1,True,contrast: LATER 22px 4.46:1; LATER 22px 4.46:1
+armory,new,FAIL,8,8,7,8,3,1614,0,0,True,1.0,,"280,680 600,120 40,600",True,20,3,89,1,True,contrast: LATER 22px 4.46:1; LATER 22px 4.46:1
+armory,rich,FAIL,8,8,7,8,3,2322,0,0,False,1.0,,"280,680 600,120 440,160",True,20,3,101,1,True,load 2322 ms | contrast: LATER 22px 4.46:1; LATER 22px 4.46:1
+crew,mid,FAIL,7,7,7,7,2,1066,0,0,True,0.95,,"960,240 1120,680 560,480",True,22,0,73,0,False,primary NEXT buttons: 0 | appeal median 7
+crew,new,FAIL,7,7,7,7,2,997,0,0,True,1.0,,"1120,680 720,360 80,520",True,22,0,74,0,False,primary NEXT buttons: 0 | appeal median 7
+crew,rich,FAIL,7,7,7,7,2,871,0,0,True,1.0,,"480,560 200,560 880,120",False,22,0,65,0,False,"eye: top-3 [[480, 560], [200, 560], [880, 120]] miss main/next | primary NEXT buttons: 0 | appeal median 7"
+daily,mid,PASS,9,8,9,9,3,940,0,0,True,1.0,,"280,360 160,560 80,360",True,24,0,38,1,True,
+daily,new,PASS,9,8,9,9,3,1069,0,0,True,1.0,,"280,360 160,560 80,360",True,24,0,37,1,True,
+daily,rich,PASS,9,8,9,9,3,1093,0,0,True,1.0,,"280,360 840,560 80,360",True,22,0,47,1,True,
+fight,mid,FAIL,9,7,7,7,3,2219,0,0,False,0.45,background rigging off-grid diagonals (main crop 55-72%),"640,560 40,640 880,40",True,15.9,0,35,0,False,load 2219 ms | pixel: background rigging off-grid diagonals (main crop 55-72%) | primary NEXT buttons: 0 | appeal median 7
+fight,new,FAIL,9,7,7,7,3,2402,0,0,False,0.46,background rigging off-grid diagonals (main crop 55-72%),"400,440 40,640 240,640",True,15.9,0,34,0,False,load 2402 ms | pixel: background rigging off-grid diagonals (main crop 55-72%) | primary NEXT buttons: 0 | appeal median 7
+fight,rich,FAIL,9,7,7,7,3,3088,0,0,False,0.71,background rigging off-grid diagonals (main crop 55-72%),"40,640 880,40 1160,560",True,15.9,1,35,0,False,load 3088 ms | pixel: background rigging off-grid diagonals (main crop 55-72%) | contrast: -150 18px 1.15:1 | primary NEXT buttons: 0 | appeal median 7
+fishing,mid,FAIL,8,8,8,8,3,4877,0,0,False,,,"920,680 640,360 800,360",True,26,0,17,1,True,load 4877 ms
+fishing,new,FAIL,8,8,8,8,3,4655,0,0,False,,,"920,680 640,360 800,360",True,25.7,0,16,1,True,load 4655 ms
+fishing,rich,FAIL,8,8,8,8,3,4500,0,0,False,,,"920,680 640,360 800,360",True,25.7,0,18,1,True,load 4500 ms
+guild,mid,FAIL,5,6,5,5,3,453,0,0,True,0.88,,"120,320 600,560 600,320",True,20,0,97,4,False,primary NEXT buttons: 4 | appeal median 5
+guild,new,FAIL,5,6,5,5,3,348,0,0,True,0.88,,"120,320 600,560 600,320",True,20,0,96,4,False,primary NEXT buttons: 4 | appeal median 5
+guild,rich,FAIL,8,7,7,7,2,1322,0,0,True,1.0,,"120,560 200,160 1120,680",True,18,0,122,2,False,primary NEXT buttons: 2 | appeal median 7
+pass,mid,FAIL,7,7,6,7,2,818,0,0,True,0.68,,"120,600 120,120 320,600",False,24.1,0,17,2,False,"eye: top-3 [[120, 600], [120, 120], [320, 600]] miss main/next | primary NEXT buttons: 2 | appeal median 7"
+pass,new,FAIL,7,7,6,7,2,1092,0,0,True,0.68,,"120,600 120,120 320,600",False,24.1,0,16,2,False,"eye: top-3 [[120, 600], [120, 120], [320, 600]] miss main/next | primary NEXT buttons: 2 | appeal median 7"
+pass,rich,FAIL,7,7,6,7,2,826,0,0,True,0.71,,"120,120 200,600 240,320",True,24.1,0,18,3,False,primary NEXT buttons: 3 | appeal median 7
+ranks,mid,FAIL,9,8,8,8,3,316,0,0,True,0.6,#1 captain 3px beside 2px #2/#3,"40,80 320,280 1120,680",True,18,1,124,0,False,pixel: #1 captain 3px beside 2px #2/#3 | contrast: 3 18px 4.32:1 | primary NEXT buttons: 0
+ranks,new,FAIL,9,8,8,8,3,387,0,0,True,0.6,#1 captain 3px beside 2px #2/#3,"40,80 320,280 1120,680",True,18,1,123,0,False,pixel: #1 captain 3px beside 2px #2/#3 | contrast: 3 18px 4.32:1 | primary NEXT buttons: 0
+ranks,rich,FAIL,9,8,8,8,3,443,0,0,True,0.6,#1 captain 3px beside 2px #2/#3,"40,80 320,280 1120,680",True,18,1,125,0,False,pixel: #1 captain 3px beside 2px #2/#3 | contrast: 3 18px 4.32:1 | primary NEXT buttons: 0
+rolls,mid,FAIL,9,8,8,8,3,691,0,0,True,0.43,,"80,80 1160,480 720,680",True,18,0,83,2,False,primary NEXT buttons: 2
+rolls,new,FAIL,9,8,8,8,3,733,0,0,True,0.43,,"80,80 560,360 720,680",True,18,0,82,2,False,primary NEXT buttons: 2
+rolls,rich,FAIL,9,8,8,8,3,429,0,0,True,0.47,,"80,80 720,680 1080,480",True,18,0,80,2,False,primary NEXT buttons: 2
+skills,mid,FAIL,5,7,5,5,2,377,0,0,True,0.29,fruit/lock 9px beside 3px icons,"840,640 1040,80 480,600",True,15.9,0,93,0,False,pixel: fruit/lock 9px beside 3px icons | primary NEXT buttons: 0 | appeal median 5
+skills,new,FAIL,5,7,5,5,2,331,0,0,True,0.2,fruit/lock 9px beside 3px icons,"600,280 480,680 1120,640",True,15.9,0,82,0,False,pixel: fruit/lock 9px beside 3px icons | primary NEXT buttons: 0 | appeal median 5
+skills,rich,FAIL,5,7,5,5,2,539,0,0,True,0.33,fruit/lock 9px beside 3px icons,"520,160 760,160 920,160",True,15.9,1,103,0,False,pixel: fruit/lock 9px beside 3px icons | contrast: SNEAK PEEK FILM 21px 3.43:1 | primary NEXT buttons: 0 | appeal median 5
+store,mid,FAIL,8,8,7,8,3,349,0,0,True,1.0,lantern 6px beside 2px captain,"920,240 160,320 1120,640",True,18,7,84,4,False,pixel: lantern 6px beside 2px captain | contrast: +10% 22px 2.4:1; +10% 22px 2.4:1 | primary NEXT buttons: 4
+store,new,FAIL,8,8,7,8,3,361,0,0,True,1.0,lantern 6px beside 2px captain,"920,240 160,320 1120,640",True,18,7,83,4,False,pixel: lantern 6px beside 2px captain | contrast: +10% 22px 2.4:1; +10% 22px 2.4:1 | primary NEXT buttons: 4
+store,rich,FAIL,8,8,7,8,3,340,0,0,True,1.0,lantern 6px beside 2px captain,"960,240 160,320 1120,640",True,18,5,86,4,False,pixel: lantern 6px beside 2px captain | contrast: +10% 22px 1.06:1; +10% 22px 1.2:1 | primary NEXT buttons: 4
