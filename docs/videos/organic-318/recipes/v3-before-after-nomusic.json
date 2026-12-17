@@ -1,0 +1,137 @@
+{
+ "family": "o318-before-after",
+ "notes": "V3 music-only montage: AFTER (+1,625%) / BEFORE (222) / the chest climbs to CALAMITY / AFTER. Whole-pixel 3x fight + native 9:16 reveal.",
+ "allow_no_real": true,
+ "auto_captions": false,
+ "outro": {
+  "logo": "L2",
+  "vo": "none"
+ },
+ "shots": [
+  {
+   "src": "/tmp/claude-0/s/221222728680/scratchpad/318v/v3/body.mp4",
+   "t0": 0.0,
+   "dur": 17.3,
+   "frame": {
+    "mode": "fill"
+   }
+  }
+ ],
+ "lines": [],
+ "hit_at": 11.235,
+ "sfx": [
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 0.02,
+   "gain": -6
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 1.0,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 1.2,
+   "gain": -10
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 2.25,
+   "gain": -6
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 3.2,
+   "gain": -12
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 4.533,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 5.033,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 5.533,
+   "gain": -14
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 6.3,
+   "gain": -9
+  },
+  {
+   "name": "slam",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/slam.mp3",
+   "at": 6.9,
+   "gain": -10
+  },
+  {
+   "name": "riser",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/riser.mp3",
+   "at": 7.933,
+   "gain": -12
+  },
+  {
+   "name": "glitch",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/glitch.mp3",
+   "at": 9.6,
+   "gain": -12
+  },
+  {
+   "name": "slam",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/slam.mp3",
+   "at": 11.235,
+   "gain": -8
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 11.235,
+   "gain": -6
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 13.367,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 14.567,
+   "gain": -8
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 15.367,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 15.767,
+   "gain": -6
+  }
+ ],
+ "id": "v3-before-after-nomusic",
+ "music": {
+  "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/silence.wav",
+  "gain": -14
+ }
+}

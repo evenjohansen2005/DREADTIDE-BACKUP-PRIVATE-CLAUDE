@@ -1,0 +1,258 @@
+{
+ "family": "o318-ten-chests",
+ "notes": "V2 pull session: 10 chests, counter, near misses, CALAMITY last. Native 9:16 reveal (whole pixels).",
+ "voice": "jessica",
+ "model": "eleven_v3",
+ "voice_style": "as_written",
+ "allow_no_real": true,
+ "auto_captions": false,
+ "outro": {
+  "logo": "L2",
+  "vo": "none"
+ },
+ "shots": [
+  {
+   "src": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/body.mp4",
+   "t0": 0.0,
+   "dur": 35.967,
+   "frame": {
+    "mode": "fill"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "text": "[excited] Ten chests. One of them is Calamity.",
+   "at": 0.1,
+   "caption": false
+  },
+  {
+   "text": "[sighs] Common... again.",
+   "at": 3.4400000000000004,
+   "caption": false
+  },
+  {
+   "text": "[excited] Epic!",
+   "at": 7.42,
+   "caption": false
+  },
+  {
+   "text": "Epic... again.",
+   "at": 8.950000000000001,
+   "caption": false
+  },
+  {
+   "text": "[excited] Legendary!",
+   "at": 12.43,
+   "caption": false
+  },
+  {
+   "text": "[shocked] Mythical?!",
+   "at": 16.439999999999998,
+   "caption": false
+  },
+  {
+   "text": "Last chest.",
+   "at": 19.783,
+   "caption": false
+  },
+  {
+   "text": "[shocked] CALAMITY!",
+   "at": 26.610000000000003,
+   "caption": false
+  },
+  {
+   "text": "[excited] One in eighty thousand.",
+   "at": 33.717,
+   "caption": false
+  }
+ ],
+ "hit_at": 26.56,
+ "sfx": [
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 0.9,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 0.92,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 2.7,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 2.72,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 4.5,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 4.52,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 5.367,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 5.387,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 6.167,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 6.187,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 7.0,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 7.02,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 8.8,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 8.82,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 10.2,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 10.22,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 14.267,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 14.287,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 19.733,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 19.753,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 12.4,
+   "gain": -7
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 16.42,
+   "gain": -7
+  },
+  {
+   "name": "riser",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/riser.mp3",
+   "at": 22.233,
+   "gain": -12
+  },
+  {
+   "name": "slam",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/slam.mp3",
+   "at": 26.56,
+   "gain": -6
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 26.56,
+   "gain": -4
+  },
+  {
+   "name": "glitch",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/glitch.mp3",
+   "at": 24.467,
+   "gain": -12
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 29.267,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 30.267,
+   "gain": -8
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 33.707,
+   "gain": -8
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 0.02,
+   "gain": -6
+  }
+ ],
+ "id": "v2-ten-chests-nomusic",
+ "music": {
+  "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/silence.wav",
+  "gain": -14
+ }
+}

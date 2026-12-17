@@ -1,0 +1,199 @@
+{
+ "family": "o318-devlog",
+ "notes": "V1 devlog day 1: the boss chest that climbs, CALAMITY, the first hit +1,625%. Real fight 3x + native 9:16 reveal.",
+ "voice": "jessica",
+ "model": "eleven_v3",
+ "voice_style": "as_written",
+ "allow_no_real": true,
+ "auto_captions": false,
+ "outro": {
+  "logo": "L2",
+  "vo": "none"
+ },
+ "shots": [
+  {
+   "src": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/body.mp4",
+   "t0": 0.0,
+   "dur": 37.467,
+   "frame": {
+    "mode": "fill"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "text": "[excited] Day one of making a Roblox pirate game.",
+   "at": 0.1
+  },
+  {
+   "text": "Every boss you beat drops a chest.",
+   "at": 2.85
+  },
+  {
+   "text": "But the chest doesn't just open. It climbs.",
+   "at": 4.483
+  },
+  {
+   "text": "Every rarity is a new roll. And every roll can fail.",
+   "at": 7.583
+  },
+  {
+   "text": "Legendary... and it keeps going.",
+   "at": 11.283
+  },
+  {
+   "text": "Mythical. It can stop on any of them.",
+   "at": 13.7
+  },
+  {
+   "text": "[shocked] Calamity! Look at that luck!",
+   "at": 19.077
+  },
+  {
+   "text": "The weapon inside? The Great Wave.",
+   "at": 22.233
+  },
+  {
+   "text": "Watch the luck.",
+   "at": 25.333
+  },
+  {
+   "text": "One in eighty thousand chests.",
+   "at": 27.033
+  },
+  {
+   "text": "[excited] Equipped!",
+   "at": 29.083
+  },
+  {
+   "text": "First hit with it? Sixteen hundred percent more damage.",
+   "at": 30.9
+  },
+  {
+   "text": "[excited] Should I keep building? See you on day two!",
+   "at": 34.8
+  }
+ ],
+ "hit_at": 19.027,
+ "sfx": [
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 0.02,
+   "gain": -6
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 0.9,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 2.85,
+   "gain": -7
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 4.133,
+   "gain": -12
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 6.4,
+   "gain": -12
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 7.673,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 8.473,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 9.513,
+   "gain": -14
+  },
+  {
+   "name": "tick",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/tick.mp3",
+   "at": 10.533,
+   "gain": -14
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 11.333,
+   "gain": -9
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 13.77,
+   "gain": -8
+  },
+  {
+   "name": "riser",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/riser.mp3",
+   "at": 15.6,
+   "gain": -13
+  },
+  {
+   "name": "glitch",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/glitch.mp3",
+   "at": 17.883,
+   "gain": -12
+  },
+  {
+   "name": "slam",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/slam.mp3",
+   "at": 19.027,
+   "gain": -6
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 19.027,
+   "gain": -4
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 21.933,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 27.073,
+   "gain": -9
+  },
+  {
+   "name": "whoosh",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/whoosh.mp3",
+   "at": 28.933,
+   "gain": -12
+  },
+  {
+   "name": "impact",
+   "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/impact.mp3",
+   "at": 32.45,
+   "gain": -5
+  }
+ ],
+ "id": "v1-devlog-day-1-nomusic",
+ "music": {
+  "file": "/tmp/claude-0/s/221222728680/scratchpad/318v/sfx/silence.wav",
+  "gain": -14
+ }
+}

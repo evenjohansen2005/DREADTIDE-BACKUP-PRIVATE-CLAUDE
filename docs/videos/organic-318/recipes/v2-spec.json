@@ -1,0 +1,266 @@
+{
+ "out": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/body.mp4",
+ "bg": "#0A1226",
+ "shots": [
+  {
+   "name": "hook",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/hook",
+   "a": 0,
+   "b": 26,
+   "step": 1.0,
+   "k": 1,
+   "flash": [
+    0,
+    0.06,
+    "#E8FFF9",
+    0.7
+   ]
+  },
+  {
+   "name": "c1",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p01",
+   "a": 0,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c2",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p02",
+   "a": 0,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c3",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p03",
+   "a": 30,
+   "b": null,
+   "step": 1.5,
+   "k": 1
+  },
+  {
+   "name": "c4",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p04",
+   "a": 40,
+   "b": null,
+   "step": 1.5,
+   "k": 1
+  },
+  {
+   "name": "c5",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p05",
+   "a": 38,
+   "b": null,
+   "step": 1.5,
+   "k": 1
+  },
+  {
+   "name": "c6",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/q06",
+   "a": 45,
+   "b": null,
+   "step": 1.4,
+   "k": 1
+  },
+  {
+   "name": "c7",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p06",
+   "a": 70,
+   "b": null,
+   "step": 1.3,
+   "k": 1
+  },
+  {
+   "name": "c8a",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p08",
+   "a": 30,
+   "b": 104,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c8b",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p08",
+   "a": 122,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c9a",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/q09",
+   "a": 20,
+   "b": 62,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c9b",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/q09",
+   "a": 110,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c10a",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p10",
+   "a": 0,
+   "b": 58,
+   "step": 2.0,
+   "k": 1
+  },
+  {
+   "name": "c10b",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p10",
+   "a": 59,
+   "b": 189,
+   "step": 1.3,
+   "k": 1
+  },
+  {
+   "name": "c10black",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p10",
+   "a": 190,
+   "b": 200,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c10break",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p10",
+   "a": 212,
+   "b": 245,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c10cal",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p10",
+   "a": 261,
+   "b": 370,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c10wave",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/p10",
+   "a": 371,
+   "b": 448,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "c10card",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/card",
+   "a": 0,
+   "b": null,
+   "step": 1.0,
+   "k": 1,
+   "hold": 12
+  }
+ ],
+ "texts": [
+  {
+   "text": "ONE OF THESE\nIS CALAMITY",
+   "t0": 0,
+   "t1": 0.9,
+   "y": 1690,
+   "size": 118,
+   "color": "#19D3C5",
+   "slam": true
+  },
+  {
+   "text": "CHEST 1/10",
+   "t0": 0.9,
+   "t1": 2.7,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 2/10",
+   "t0": 2.7,
+   "t1": 4.5,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 3/10",
+   "t0": 4.5,
+   "t1": 5.367,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 4/10",
+   "t0": 5.367,
+   "t1": 6.167,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 5/10",
+   "t0": 6.167,
+   "t1": 7.0,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 6/10",
+   "t0": 7.0,
+   "t1": 8.8,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 7/10",
+   "t0": 8.8,
+   "t1": 10.2,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 8/10",
+   "t0": 10.2,
+   "t1": 14.267,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "CHEST 9/10",
+   "t0": 14.267,
+   "t1": 19.733,
+   "y": 1715,
+   "size": 112,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "LAST CHEST",
+   "t0": 19.733,
+   "t1": 25.6,
+   "y": 1715,
+   "size": 112,
+   "color": "#FF2E63",
+   "slam": true
+  }
+ ]
+}

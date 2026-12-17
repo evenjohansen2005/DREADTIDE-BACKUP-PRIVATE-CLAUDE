@@ -32,3 +32,4 @@
 - 09:36 319-R committed (1,016 videos; concept-fake 2.06x but n=11; guides 1.83x; news 1.22x; pulls ~1.0x; devlogs 1.0x; length/time words no effect; 2-4 posts/week).
 - 10:01 317-F1 checked (stills) and committed f01619c. 3 draft clips posted to his private Discord feed (his 339).
 - 10:06 317-F2 committed 729baea. 320-L (leave log run 2 on my version, port 8783) and 317-F3 (beginner-winnable first boss, TRAIN felt, bigger crates, the promise's Warden moves) launched. HANDOFF-ASTRA.md drafted + AGENTS.md (Codex reads it).
+- 10:28 318-V done: V2 '10 chests, one is CALAMITY' PASSED (median 8) and was posted with a no-music version; V1 devlog (7) and V3 before/after (6) failed; scores are the helper's own; sound effects made with ffmpeg (he should listen). Committed on claude-late-2026-12-17.

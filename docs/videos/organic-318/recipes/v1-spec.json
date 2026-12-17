@@ -1,0 +1,508 @@
+{
+ "out": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/body.mp4",
+ "bg": "#0A1226",
+ "shots": [
+  {
+   "name": "hook",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v2/hook",
+   "a": 0,
+   "b": 26,
+   "step": 1.0,
+   "k": 1,
+   "flash": [
+    0,
+    0.06,
+    "#E8FFF9",
+    0.7
+   ]
+  },
+  {
+   "name": "blows",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/c2tmp/chest2-frames-kraken-calamity",
+   "a": 4,
+   "b": 60,
+   "step": 1.0,
+   "k": 3,
+   "cx": 860,
+   "cy": 320
+  },
+  {
+   "name": "falls",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/c2tmp/chest2-frames-kraken-calamity",
+   "a": 76,
+   "b": 115,
+   "step": 1.0,
+   "k": 3,
+   "cx": 870,
+   "cy": 320,
+   "shake": [
+    0.1,
+    0.4,
+    4
+   ]
+  },
+  {
+   "name": "arrive",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/c2tmp/chest2-frames-kraken-calamity",
+   "a": 190,
+   "b": 268,
+   "step": 1.5,
+   "k": 3,
+   "cx": 780,
+   "cy": 320
+  },
+  {
+   "name": "claim",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/c2tmp/chest2-frames-kraken-calamity",
+   "a": 270,
+   "b": 312,
+   "step": 1.0,
+   "k": 3,
+   "cx": 800,
+   "cy": 320
+  },
+  {
+   "name": "climb",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/climb2",
+   "a": 0,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "myth",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/myth2",
+   "a": 0,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "breath",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/breath",
+   "a": 13,
+   "b": 20,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "crack",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/breath",
+   "a": 47,
+   "b": 66,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "cal",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/cal",
+   "a": 0,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "wave",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/wave",
+   "a": 0,
+   "b": 98,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "card",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/v1/card",
+   "a": 0,
+   "b": null,
+   "step": 1.0,
+   "k": 1
+  },
+  {
+   "name": "equip",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/c2tmp/chest2-frames-kraken-calamity",
+   "a": 1316,
+   "b": 1362,
+   "step": 1.0,
+   "k": 3,
+   "cx": 420,
+   "cy": 400
+  },
+  {
+   "name": "fight",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/c2tmp/chest2-frames-kraken-calamity",
+   "a": 1400,
+   "b": 1445,
+   "step": 0.75,
+   "k": 3,
+   "cx": 470,
+   "cy": 320,
+   "cx2": 760
+  },
+  {
+   "name": "fight2",
+   "dir": "/tmp/claude-0/s/221222728680/scratchpad/318v/c2tmp/chest2-frames-kraken-calamity",
+   "a": 1446,
+   "b": 1541,
+   "step": 0.75,
+   "k": 3,
+   "cx": 770,
+   "cy": 320,
+   "hold": 20
+  }
+ ],
+ "texts": [
+  {
+   "text": "DAY 1",
+   "t0": 0,
+   "t1": 0.9,
+   "y": 1700,
+   "size": 210,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "MAKING A ROBLOX\nPIRATE GAME",
+   "t0": 0.9,
+   "t1": 4.133,
+   "y": 410,
+   "size": 105,
+   "color": "#FFFFFF"
+  },
+  {
+   "text": "DAY 1",
+   "t0": 0.9,
+   "t1": 7.333,
+   "y": 250,
+   "size": 120,
+   "color": "#FFD23C"
+  },
+  {
+   "text": "SEE YOU ON\nDAY 2",
+   "t0": 34.5,
+   "t1": 99,
+   "y": 760,
+   "size": 140,
+   "color": "#FFD23C",
+   "slam": true
+  },
+  {
+   "text": "EVERY BOSS YOU",
+   "t0": 2.85,
+   "t1": 3.528,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "BEAT DROPS",
+   "t0": 3.528,
+   "t1": 4.013,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "A CHEST.",
+   "t0": 4.013,
+   "t1": 4.4,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "BUT THE CHEST",
+   "t0": 4.48,
+   "t1": 5.428,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "DOESN'T JUST OPEN.",
+   "t0": 5.428,
+   "t1": 6.741,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "IT CLIMBS.",
+   "t0": 6.741,
+   "t1": 7.47,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "EVERY RARITY IS",
+   "t0": 7.58,
+   "t1": 8.606,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "A NEW ROLL.",
+   "t0": 8.606,
+   "t1": 9.358,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "AND EVERY ROLL",
+   "t0": 9.358,
+   "t1": 10.315,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "CAN FAIL.",
+   "t0": 10.315,
+   "t1": 10.93,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "LEGENDARY AND IT",
+   "t0": 11.28,
+   "t1": 12.583,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "KEEPS GOING.",
+   "t0": 12.583,
+   "t1": 13.56,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "MYTHICAL. IT CAN",
+   "t0": 13.7,
+   "t1": 14.806,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "STOP ON ANY",
+   "t0": 14.806,
+   "t1": 15.567,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "OF THEM.",
+   "t0": 15.567,
+   "t1": 16.12,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "CALAMITY! LOOK AT",
+   "t0": 19.08,
+   "t1": 20.566,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "THAT LUCK!",
+   "t0": 20.566,
+   "t1": 21.44,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "THE WEAPON INSIDE?",
+   "t0": 22.23,
+   "t1": 23.566,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "THE GREAT WAVE.",
+   "t0": 23.566,
+   "t1": 24.68,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "WATCH THE LUCK.",
+   "t0": 25.33,
+   "t1": 26.13,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "ONE IN EIGHTY",
+   "t0": 27.03,
+   "t1": 27.913,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "THOUSAND CHESTS.",
+   "t0": 27.913,
+   "t1": 29.0,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "EQUIPPED!",
+   "t0": 29.08,
+   "t1": 29.86,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "FIRST HIT WITH",
+   "t0": 30.9,
+   "t1": 31.743,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "IT? SIXTEEN HUNDRED",
+   "t0": 31.743,
+   "t1": 32.886,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "PERCENT MORE DAMAGE.",
+   "t0": 32.886,
+   "t1": 34.09,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "SHOULD I KEEP",
+   "t0": 34.8,
+   "t1": 35.501,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "BUILDING? SEE YOU",
+   "t0": 35.501,
+   "t1": 36.417,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  },
+  {
+   "text": "ON DAY TWO!",
+   "t0": 36.417,
+   "t1": 37.01,
+   "y": 1725,
+   "size": 96,
+   "color": "#FFFFFF",
+   "box": true,
+   "cap": true,
+   "maxw": 980
+  }
+ ]
+}

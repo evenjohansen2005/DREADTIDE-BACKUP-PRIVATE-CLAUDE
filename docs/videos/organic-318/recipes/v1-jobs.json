@@ -1,0 +1,6 @@
+[{"name":"climb","opts":{"type":5,"rarity":6,"grade":5,"seed":7},"segs":[[7600,16300,2.4]]},
+ {"name":"myth","opts":{"type":5,"rarity":6,"grade":5,"seed":7},"segs":[[16300,23250,1.5]]},
+ {"name":"breath","opts":{"type":5,"rarity":6,"grade":5,"seed":7},"segs":[[23250,25600,1.0]]},
+ {"name":"cal","opts":{"type":5,"rarity":6,"grade":5,"seed":7},"segs":[[27350,31200,1.0]]},
+ {"name":"wave","opts":{"type":5,"rarity":6,"grade":5,"seed":7},"segs":[[31700,35000,1.0]]},
+ {"name":"card","opts":{"type":5,"rarity":6,"grade":5,"seed":7},"segs":[[38900,42600,1.0]]}]
