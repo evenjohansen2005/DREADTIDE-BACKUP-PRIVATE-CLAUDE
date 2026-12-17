@@ -31,4 +31,4 @@ No public posting, no new music generation, no image-generation tools, no wanted
 ## Report (under 150 words, weakest first)
 Which clip is weaker and why; the judge scores and the swipe seconds; HOOK check numbers; what was sent (or why nothing was); what you did NOT check.
 
-## CHANGED 08:56 UTC (owner 331): concepts from the video study: scripts for FOUR (V2 10 CHESTS ONE IS CALAMITY; V3 LEVEL 1 vs MAX music-only, wordless for the PH/BR/ID ad; V1 DEVLOG Day 1; A 13 moves rarest last or V4), rank by the playbook's evidence, finish the best THREE; playbook lengths (montage 16-25 s, narrated 30-50 s); library music only (not music-315) + a no-music export of each for an in-app trending sound.
+## CHANGED 08:54 UTC (owner 331): concepts from the video study: scripts for FOUR (V2 10 CHESTS ONE IS CALAMITY; V3 LEVEL 1 vs MAX music-only, wordless for the PH/BR/ID ad; V1 DEVLOG Day 1; A 13 moves rarest last or V4), rank by the playbook's evidence, finish the best THREE; playbook lengths (montage 16-25 s, narrated 30-50 s); library music only (not music-315) + a no-music export of each for an in-app trending sound.
