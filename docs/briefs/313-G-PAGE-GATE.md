@@ -33,4 +33,4 @@ All 11 pages (fight, armory, skills, rolls, fishing, crew, daily, pass, store, r
 ## Report (under 200 words, worst first)
 The 3 worst pages and why (measured + judged); how many pass; the most common failure across pages; what you did NOT check.
 
-## CHANGED 08:07 UTC (owner 320 + 168): the colour-blindness check is DROPPED from this gate and tools/cvd_check.py is deleted. No colour-blindness work anywhere (HIS-TASTE hard rule, entry 168).
+## CHANGED 08:06 UTC (owner 320 + 168): the colour-blindness check is DROPPED from this gate and tools/cvd_check.py is deleted. No colour-blindness work anywhere (HIS-TASTE hard rule, entry 168).

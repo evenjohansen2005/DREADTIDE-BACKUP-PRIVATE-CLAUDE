@@ -1,7 +1,7 @@
 # Brief 314-T: UPGRADE THE OLD TOOLS: every tool works from the repo, one index says what each is for, the best free tools from the scout are added, and one self-test proves it all
 GOAL (what he and every later session get): a new session runs ONE command and knows which tools work; no tool is broken by the old machine's paths; the visual-diff, pixel-snap and shot-detection tools the scout found are part of our kit.
 
-Written 2026-12-17 ~08:09 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123 (old docs say "/home/user/Ny mappe/X" = the repo root + X). Server: http://127.0.0.1:8765/ serves docs/redesign/v3. Do NOT run git. Do NOT publish, post or send anything (no Discord message, no artifact publish: ship.py only with `prepare`/dry runs).
+Written 2026-12-17 ~08:06 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123 (old docs say "/home/user/Ny mappe/X" = the repo root + X). Server: http://127.0.0.1:8765/ serves docs/redesign/v3. Do NOT run git. Do NOT publish, post or send anything (no Discord message, no artifact publish: ship.py only with `prepare`/dry runs).
 
 ## His words (verbatim, OWNER-LOG entry numbers)
 - "Upgrade old tools" (320)
