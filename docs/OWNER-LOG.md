@@ -4460,3 +4460,4 @@ Told him in chat (319): the page gate (brief 313-G): measured (errors, one pixel
 ## 320 (2026-12-17 08:06 UTC)
 "Drop snd remove rhe colour blindndss testx its irrelevanr snd can hold us bsck on redult snd time and usage. Upgrade old tools"
 Reading (mine): (1) DROP the colour-blindness test from the page gate and REMOVE it from our tools and rules: irrelevant, it costs results, time and usage. (2) UPGRADE the old tools.
+Told him in chat (320): he is right and it was my fault: colour blindness was already banned by his 168 (HIS-TASTE hard rule) and I still put it in the gate; dropped, tools/cvd_check.py deleted, lesson in the ledger (grep HIS-TASTE/DISLIKES/DECISIONS before naming a tool or criterion in a brief). Tools upgrade helper launched (314-T).
