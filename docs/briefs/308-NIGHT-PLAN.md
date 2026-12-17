@@ -16,7 +16,9 @@
 - MORNING: ship.py prepare + robots, ONE DREADTIDE update (rollback id in NOW), a morning report in chat: what to play, the reels, the hook variants to pick, the faults I know.
 
 ## Caps and rules for the night
-- Helper runs: at most 12 tonight unless he says otherwise; never more than 3 at once.
+- Helper runs: NO count cap (his 309). A helper launches only with a checkable deliverable, a pass/fail gate, and a reason it is the most valuable thing now. Never more than 3 at once. Every helper gets a row in docs/helpers/LEDGER.md.
 - Wakeups: helpers wake me when they finish; a fallback send_later only when nothing is running and work is queued (every ~20 min, never 1-minute polling while helpers run).
 - Commits: only my own files while helpers write (never `git add -A` mid-wave: on 17 Dec it swept their half-done files into a commit).
 - Nothing he rejected comes back (DISLIKES, banned.py); no phone, no Roblox, no new game sounds, no image-generation art, nothing that costs money.
+
+## UPDATE after his 309 (06:53 UTC): the order is now docs/research/2026-12-17-answer-309.md section 9 (LEAVE LOG tester first; his 7 items all yes; DREADTIDE update whenever after the gates; no hourly videos: research 40-60 real videos first; customization v1 on the fight rig behind a switch; morning report as a page).
