@@ -1,4 +1,4 @@
-# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 06:28 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
+# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 06:37 UTC by the orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high).
 
 READ FIRST: docs/HANDOFF-2026-12-17.md (the entry point), docs/LEARNING-2026-12-17.md (what this session learned, measured and found).
 
@@ -12,7 +12,14 @@ READ FIRST: docs/HANDOFF-2026-12-17.md (the entry point), docs/LEARNING-2026-12-
 - Servers: 8765 (docs/redesign/v3) as background task, started ~06:18 UTC (2 h: restart before ~08:15).
 - Loop: OFF (supervised). Safety net trig_013WqMz2JzWq8dFNU5k8hmto disabled. Helpers wake me when they finish.
 
-## WAITING ON HIM (asked in chat 2026-12-17 06:28 UTC; my pick first in each)
+## OWNER 308: AUTONOMOUS NIGHT. The plan: docs/briefs/308-NIGHT-PLAN.md (waves 1-4, caps, rules). Asked him 5 questions at 06:37 UTC (he answers once, then sleeps; after that I decide alone with the defaults):
+- A. Usage % left / a cap (default: at most 12 helper runs tonight, max 3 at once).
+- B. DREADTIDE: one update near morning after ship.py + robots + my look, rollback id in NOW (default yes).
+- C. The 7 items below (default: yes to 1, 2, 3, 5, 6; 4 into the hook variants; 7 only with his yes).
+- D. Videos: private #video-feed only, 3-5 good ones, not a fixed one an hour (default as written).
+- E. Fresh session after 2 compactions (not 4-6), reading HANDOFF + LEARNING + NOW + the night plan.
+
+## THE 7 EARLIER ITEMS (asked in chat 2026-12-17 06:28 UTC; my pick first in each)
 1. WEAPON card: the held weapon decides the move (pick) vs a separate WEAPON skill from the SKILLS page.
 2. AFK rate = 15% of the real fight rate (decided in ECONOMY CALLS 10, never built): day 1 daily ~2,000 doubloons instead of 100,000.
 3. New-player honesty: real best stage on the leaderboards; guild page "no guild yet" + guilds to join, instead of fake rank 141 and a fake guild.
