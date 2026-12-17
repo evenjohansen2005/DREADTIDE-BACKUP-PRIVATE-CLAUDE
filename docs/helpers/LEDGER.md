@@ -9,6 +9,8 @@ One row per helper, written when its report is CHECKED (not when it says done). 
 | 310-A moves in the real fight | 07:02 | | | | | |
 | 310-B leave log tester | 07:02 | | | | | |
 | 310-C his items on the pages | 07:02 | | | | | |
+| 311-V video study | 07:26 | | | | redirected at 07:33 to build on the earlier research | MY BRIEF MISSED the existing hook research + his votes (he had to remind me, 314). CLAUDE.md says read docs/SHELF.md before ANY brief; I skipped it. Rule: grep SHELF.md, docs/videos, docs/research_notes for the topic before writing a brief |
+| 311-G GitHub scout | 07:26 | | | | | |
 
 ## Patterns so far (feed BRIEF-CRAFT.md)
 - Helpers check what the brief names and little else: every "it must look right in X" needs a robot or a picture of X in the Check list.
