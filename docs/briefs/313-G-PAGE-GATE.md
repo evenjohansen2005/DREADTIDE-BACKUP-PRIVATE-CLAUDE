@@ -1,7 +1,7 @@
 # Brief 313-G: THE PAGE GATE: every page must pass measurements, fresh judges and the orchestrator for BEAUTY and UNDERSTANDING (build it + run it once on all 11 pages)
 GOAL (what he gets): one repeatable gate. A page passes only if a stranger understands it from a still in 5 seconds, judges find it appealing against HIS taste, and the measurements (pixel grid, where the eye goes, text size and contrast, one clear NEXT) pass. Run 1 ranks our 11 pages and says exactly what fails on each.
 
-Written 2026-12-17 ~08:06 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything. Do NOT edit any game file: you MEASURE and JUDGE only.
+Written 2026-12-17 ~08:04 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything. Do NOT edit any game file: you MEASURE and JUDGE only.
 
 ## His words (verbatim, OWNER-LOG entry numbers)
 - "I also want pages to be clear like it must pass you and some judges for being visually appealing and easily understandable and maybe more u perdonally think of, ur the orchasdtartor and the smartest" (319)
