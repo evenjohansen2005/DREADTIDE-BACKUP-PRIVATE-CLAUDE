@@ -1,21 +1,18 @@
-# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 05:36 UTC by the Opus 5.5 orchestrator, at the HANDOFF. The previous NOW.md is docs/NOW-HISTORY-2026-12-17.md (and older pages in docs/NOW-HISTORY.md).
+# NOW (one page; rewritten whole at every step). Last rewrite: 2026-12-17 05:49 UTC by the NEW orchestrator (session_01Ki5FEKoJr8MtHHN93U8P5c, Opus 5.5 extra-high), during its learning loop. The handoff-time NOW.md is in git history (commit 0ccfeb8).
 
-READ FIRST: docs/HANDOFF-2026-12-17.md (the entry point; replaces docs/HANDOVER.md). Then follow its section 13, THE LEARNING LOOP.
+READ FIRST: docs/HANDOFF-2026-12-17.md (the entry point). The learning loop's progress and notes: docs/LEARNING-2026-12-17.md (its PROGRESS list says where to continue).
 
-## STATE AT HANDOFF
-- DREADTIDE (the one game) is live: artifact dbf89204-fbdc-4f3f-8f15-7d526467663b, https://claude.ai/artifact/UATBK6mdtksyFzWMV1nAXc, v 1797485131-8b3e. It includes the finished FORGE (armory, 293): its final files were in the 05:25 crawl; checked by sha256.
-- Robots: the bundle robot 34 steps 0 errors; p3-weapon 0 fails (pull -> armory -> fight, same weapon); every page fills the window at 3 sizes.
-- Economy page: 22dde20b-dbcb-481c-9c4d-b28439ac08b7 v 1797480651-e5e9. All decisions in docs/DECISIONS.md (newest sections: ECONOMY CALLS, WEAPONS ONLY FROM FIGHTING, PASS GIVES NO WEAPONS, MODELS, REWARDS, WITHDRAWN SLOWER CLIMB, HOOK PACE, THE WEAPON YOU PULL, THE HANDOFF).
-- Memory files updated for entries 266-299 (brief 299): SHELF (+76 lines), SELF-QUIZ (pairs 35-86), DISLIKES (table of 25), HIS-TASTE (section A2).
-- LOOP: OFF (his 297). Hourly task trig_01My8HoWoUa5jhvTNngPN8cR DISABLED; no pending send_later. Stop word "stop the loop" = disable it + delete any pending send_later + confirm.
-- Helpers running: none.
-- Servers: 8765 (bjd5xyf8a, docs/redesign/v3) until ~06:41 UTC; 8767 stopped.
-- Usage: ~80% of his week used; resets Wed 2026-12-23 14:00 UTC. Helpers = Opus 5.5 MEDIUM (effort set), max 3; orchestrator = Opus 5.5 extra-high (his 291).
+## STATE
+- The project lives in the private repo github.com/evenjohansen2005/pirategame123 (main); every finished step is committed and pushed (pull --rebase first: the old session also pushed once).
+- Learning loop (HANDOFF 13): step 1 DONE (rule files). NOW: step 2, OWNER-LOG.md in full. Then steps 3-7.
+- Wakeups: a send_later 1 minute after every turn while learning. Hourly safety net: trig_013WqMz2JzWq8dFNU5k8hmto (bound to this session). The old trig_01My8HoWoUa5jhvTNngPN8cR stays DISABLED.
+- Stop word "stop the loop" = disable trig_013WqMz2JzWq8dFNU5k8hmto + delete any pending send_later + confirm.
+- DREADTIDE live: dbf89204-fbdc-4f3f-8f15-7d526467663b, v 1797485131-8b3e (not touched by me). Nothing published, no helpers, no game files changed.
+- Servers: none started yet (step 4 starts 8765).
 
 ## WAITING ON HIM
-- Nothing. His 300: the next session is started on Opus 5.5 extra-high from the private repo github.com/evenjohansen2005/pirategame123 (main), with an UNCAPPED learning loop (298) that wakes itself every minute while it works, plus an hourly safety net. After learning, it reports to him in chat and works SUPERVISED (296-297).
+- Nothing yet. When learning is done: a 5-line chat report + one question; then wakeups stop, the safety net is disabled, and work is SUPERVISED (296-297).
 
-## NEXT (for the next session; full list HANDOFF section 9)
-1. Make every item work (rerolls, rolls, keys, luck potions, hearts + materials from bosses, black pearls, AFK rate + morning haul).
-2. Every pull visibly changes the fight (crew on deck, fruit skills, loadout reaches all skills).
-3. Weapon art at the chest reveal's quality for every ownable weapon.
+## NEXT
+1. OWNER-LOG.md in full, notes per chunk into LEARNING-2026-12-17.md.
+2. HANDOVER 6-11 + HANDOVER-TECH; play the game; hands-on; self-quiz; unsure list; report.
