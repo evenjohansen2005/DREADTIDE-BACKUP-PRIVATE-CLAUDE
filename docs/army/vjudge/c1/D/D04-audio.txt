@@ -1,0 +1,4 @@
+D04: length 10.4 s; loudness I:         -15.0 LUFS Peak:       -2.3 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.56- 3.00 s: You asked for a chest that breathes, it breathes.
+ 4.88- 5.94 s: Please don't ask again.

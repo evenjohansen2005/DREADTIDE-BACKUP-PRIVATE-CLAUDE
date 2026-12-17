@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE GRADE, SHOWN AS POWER (brief 128)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#0B0A14;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:766px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;cursor:pointer}
+#bar{position:absolute;left:0;right:0;top:720px;height:46px;display:flex;gap:4px;align-items:stretch;justify-content:center;padding:3px 6px;box-sizing:border-box;background:#0B0A14}
+#bar button{font:inherit;font-size:20px;line-height:1;padding:0 8px 2px;background:#1A1830;color:#F4ECD8;border:3px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#F4ECD8;color:#140C1C;box-shadow:inset 0 -3px #B8AC94}
+#bar .sep{width:8px}
+#loading{position:absolute;left:0;top:330px;width:1280px;text-align:center;font-size:40px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas><div id="loading">LOADING</div>
+<div id="bar">
+ <button class="v" data-v="1">1 RANGE BAR</button><button class="v" data-v="2">2 TEST STRIKE</button><button class="v" data-v="3">3 SHIP'S BELL</button><button class="v" data-v="4">4 LETTER + NUMBER</button><button class="v" data-v="5">5 THE TEMPER</button><div class="sep"></div>
+ <button class="g" data-g="F">F</button><button class="g" data-g="E">E</button><button class="g" data-g="D">D</button><button class="g" data-g="C">C</button><button class="g" data-g="B">B</button><button class="g" data-g="A">A</button><button class="g" data-g="S">S</button><div class="sep"></div>
+ <button class="r" data-r="legendary">LEG</button><button class="r" data-r="mythical">MYTH</button><div class="sep"></div>
+ <button id="replay">REPLAY</button>
+</div></div>
+<canvas id="lab" width="1280" height="720" style="display:none"></canvas>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/766);s.style.transform='translate('+(-640*k)+'px,'+(-383*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script><script src="../dojo/labclips.js"></script><script src="../dojo/clips.js"></script><script src="../dojo/clips2.js"></script><script src="../dojo/skills.js"></script>
+<script src="../swarm/m4-weapons/base.js"></script><script src="../swarm/m4-weapons/weapons.js"></script><script src="../swarm/m4-weapons/arts.js"></script>
+<script src="../swarm/m4-weapons/items_a.js"></script><script src="../swarm/m4-weapons/items_b.js"></script><script src="../swarm/m4-weapons/items_c.js"></script><script src="../swarm/m4-weapons/items_d.js"></script>
+<script src="grade.js"></script>
+</body></html>

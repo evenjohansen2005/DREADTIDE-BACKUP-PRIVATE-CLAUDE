@@ -1,0 +1,299 @@
+{
+ "seas": [
+  {
+   "key": "1",
+   "skyHue": 298,
+   "skyRgb": [
+    85,
+    48,
+    86
+   ],
+   "contrastMean": 31.3,
+   "contrastMin": 6.7,
+   "pxDiffMean": 69.4,
+   "fighters": [
+    {
+     "who": "sorrel",
+     "n": 5748,
+     "fig": 127.4,
+     "back": 72.9,
+     "diff": 54.5,
+     "pxDiff": 87
+    },
+    {
+     "who": "wren",
+     "n": 8432,
+     "fig": 106.9,
+     "back": 75.9,
+     "diff": 31,
+     "pxDiff": 75.1
+    },
+    {
+     "who": "captain",
+     "n": 8004,
+     "fig": 106.5,
+     "back": 76.6,
+     "diff": 29.9,
+     "pxDiff": 73.2
+    },
+    {
+     "who": "m1_swinger",
+     "n": 7588,
+     "fig": 102,
+     "back": 66.8,
+     "diff": 35.2,
+     "pxDiff": 71.1
+    },
+    {
+     "who": "m1_chief",
+     "n": 9188,
+     "fig": 114.5,
+     "back": 67.9,
+     "diff": 46.7,
+     "pxDiff": 74.1
+    },
+    {
+     "who": "m1_gunner",
+     "n": 6868,
+     "fig": 79,
+     "back": 72.3,
+     "diff": 6.7,
+     "pxDiff": 48.2
+    },
+    {
+     "who": "m1_brawler",
+     "n": 5556,
+     "fig": 88.2,
+     "back": 73,
+     "diff": 15.2,
+     "pxDiff": 57
+    }
+   ]
+  },
+  {
+   "key": "A",
+   "skyHue": 94,
+   "skyRgb": [
+    31,
+    37,
+    27
+   ],
+   "contrastMean": 57.2,
+   "contrastMin": 32.1,
+   "pxDiffMean": 74.2,
+   "fighters": [
+    {
+     "who": "sorrel",
+     "n": 5748,
+     "fig": 127.4,
+     "back": 46.8,
+     "diff": 80.6,
+     "pxDiff": 94.9
+    },
+    {
+     "who": "wren",
+     "n": 8432,
+     "fig": 106.9,
+     "back": 48.4,
+     "diff": 58.5,
+     "pxDiff": 77.5
+    },
+    {
+     "who": "captain",
+     "n": 8004,
+     "fig": 106.5,
+     "back": 48.1,
+     "diff": 58.4,
+     "pxDiff": 78.3
+    },
+    {
+     "who": "m1_swinger",
+     "n": 7588,
+     "fig": 102,
+     "back": 43.7,
+     "diff": 58.3,
+     "pxDiff": 75.6
+    },
+    {
+     "who": "m1_chief",
+     "n": 9188,
+     "fig": 114.5,
+     "back": 43.6,
+     "diff": 71,
+     "pxDiff": 84
+    },
+    {
+     "who": "m1_gunner",
+     "n": 6868,
+     "fig": 79,
+     "back": 46.9,
+     "diff": 32.1,
+     "pxDiff": 50
+    },
+    {
+     "who": "m1_brawler",
+     "n": 5556,
+     "fig": 88.2,
+     "back": 46.8,
+     "diff": 41.5,
+     "pxDiff": 58.9
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "skyHue": 235,
+   "skyRgb": [
+    20,
+    21,
+    38
+   ],
+   "contrastMean": 67.1,
+   "contrastMin": 40.5,
+   "pxDiffMean": 77.9,
+   "fighters": [
+    {
+     "who": "sorrel",
+     "n": 5748,
+     "fig": 127.4,
+     "back": 34.1,
+     "diff": 93.3,
+     "pxDiff": 101.6
+    },
+    {
+     "who": "wren",
+     "n": 8432,
+     "fig": 106.9,
+     "back": 35.5,
+     "diff": 71.4,
+     "pxDiff": 82.1
+    },
+    {
+     "who": "captain",
+     "n": 8004,
+     "fig": 106.5,
+     "back": 36,
+     "diff": 70.5,
+     "pxDiff": 82.7
+    },
+    {
+     "who": "m1_swinger",
+     "n": 7588,
+     "fig": 102,
+     "back": 32.8,
+     "diff": 69.2,
+     "pxDiff": 79
+    },
+    {
+     "who": "m1_chief",
+     "n": 9188,
+     "fig": 114.5,
+     "back": 33.4,
+     "diff": 81.1,
+     "pxDiff": 89.5
+    },
+    {
+     "who": "m1_gunner",
+     "n": 6868,
+     "fig": 79,
+     "back": 38.5,
+     "diff": 40.5,
+     "pxDiff": 52.6
+    },
+    {
+     "who": "m1_brawler",
+     "n": 5556,
+     "fig": 88.2,
+     "back": 44.8,
+     "diff": 43.4,
+     "pxDiff": 58.1
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "skyHue": 174,
+   "skyRgb": [
+    100,
+    125,
+    122
+   ],
+   "contrastMean": 33.3,
+   "contrastMin": 8.2,
+   "pxDiffMean": 66.9,
+   "fighters": [
+    {
+     "who": "sorrel",
+     "n": 5748,
+     "fig": 127.4,
+     "back": 70.9,
+     "diff": 56.5,
+     "pxDiff": 83.1
+    },
+    {
+     "who": "wren",
+     "n": 8432,
+     "fig": 106.9,
+     "back": 71,
+     "diff": 35.8,
+     "pxDiff": 70.2
+    },
+    {
+     "who": "captain",
+     "n": 8004,
+     "fig": 106.5,
+     "back": 70.1,
+     "diff": 36.4,
+     "pxDiff": 72.1
+    },
+    {
+     "who": "m1_swinger",
+     "n": 7588,
+     "fig": 102,
+     "back": 68.4,
+     "diff": 33.7,
+     "pxDiff": 71.7
+    },
+    {
+     "who": "m1_chief",
+     "n": 9188,
+     "fig": 114.5,
+     "back": 71,
+     "diff": 43.5,
+     "pxDiff": 69.8
+    },
+    {
+     "who": "m1_gunner",
+     "n": 6868,
+     "fig": 79,
+     "back": 70.8,
+     "diff": 8.2,
+     "pxDiff": 47.6
+    },
+    {
+     "who": "m1_brawler",
+     "n": 5556,
+     "fig": 88.2,
+     "back": 69.2,
+     "diff": 19.1,
+     "pxDiff": 54
+    }
+   ]
+  }
+ ],
+ "errors": {
+  "page": [],
+  "failed": []
+ },
+ "strip": {
+  "flashAt": 8998.125851640361,
+  "from": 8748.125851640361,
+  "crop": {
+   "x": 240,
+   "y": 0,
+   "w": 800,
+   "h": 450
+  }
+ },
+ "loopErrors": []
+}

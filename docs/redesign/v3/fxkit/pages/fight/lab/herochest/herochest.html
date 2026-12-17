@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE HERO CHEST, LIT (brief 131, M1 SCULPT)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#0B0A14;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#bar{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;gap:4px;align-items:stretch;justify-content:center;padding:0 8px 6px;box-sizing:border-box}
+#bar button{font:inherit;font-size:19px;line-height:1;padding:0 8px 2px;background:#1A1830;color:#F4ECD8;border:3px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer}
+#bar button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -3px #E07A10,inset 0 2px #FFF0A8}
+#bar .sep{width:10px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas><div id="bar"></div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../art/seaking/sculpt.js"></script>
+<script src="herochest.js"></script>
+<script>
+/* brief 131 M1 dev page: the hero chest on the dusk deck at 2 screen px per art px, feet ~70% down.
+   ?rar=common..calamity  ?lid=0|8|35|100 (any 0..100 bakes that angle)  ?fin=reg|gold
+   Robot hooks: window.HCPAGE (deck stills, sheets, bare sprites as data URLs). */
+(function () {
+  var Q = new URLSearchParams(location.search), HC = window.HEROCHEST, ST = { rar: Q.get('rar') || 'legendary', lid: +(Q.get('lid') || 0), fin: Q.get('fin') === 'reg' ? 'reg' : 'gold' };
+  var view = document.getElementById('view'), g = view.getContext('2d'); g.imageSmoothingEnabled = false;
+  var IMG = {}, n = 0, FLOOR = [320, 246];
+  ['sky', 'ship', 'us', 'deck'].forEach(function (k) { var im = new Image(); im.onload = function () { n++; if (n === 4) start(); }; im.src = '../chest/deck-' + k + '.png'; IMG[k] = im; });
+  function art(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').imageSmoothingEnabled = false; return c; }
+  function up(c, m) { var o = art(c.width * m, c.height * m), x = o.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, o.width, o.height); return o; }
+  function scene(c) { ['sky', 'ship', 'us', 'deck'].forEach(function (k) { c.drawImage(IMG[k], 0, 0); }); }
+  function deckArt(rar, lid, fin) { var a = art(640, 360), c = a.getContext('2d'); scene(c); var L = HC.layers(rar, lid, fin), x = FLOOR[0] - L.ox, y = FLOOR[1] - L.oy;
+    c.drawImage(L.over, x, y); c.drawImage(L.under, x, y); c.drawImage(L.chest, x, y); return a; }
+  function label(c, txt, x, y, size, col) { c.font = size + "px 'Jersey 25'"; c.textBaseline = 'top'; c.textAlign = 'center'; var w = c.measureText(txt).width + 12; c.fillStyle = 'rgba(11,10,20,0.85)'; c.fillRect(x - w / 2, y, w, size + 4); c.fillStyle = col || '#F4ECD8'; c.fillText(txt, x, y + 2); }
+  /* a sheet: rows = 7 rarities, columns = 4 lid angles; each cell = a crop of the real deck at 2x */
+  function sheet(fin) {
+    var cw = 210, ch = 200, top = 22, left = 0, S = 2, a = art((cw * 4) * S, (ch * 7 + top) * S), c = a.getContext('2d'); c.imageSmoothingEnabled = false; c.fillStyle = '#0B0A14'; c.fillRect(0, 0, a.width, a.height);
+    HC.RAR.forEach(function (r, ri) { HC.LIDS.forEach(function (l, li) { var d = deckArt(r, l, fin); c.drawImage(d, FLOOR[0] - cw / 2, FLOOR[1] - 150, cw, ch, li * cw * S, (top + ri * ch) * S, cw * S, ch * S);
+      label(c, r.toUpperCase() + '  LID ' + l, li * cw * S + cw * S / 2, (top + ri * ch) * S + 6, 22, HC.RHEX[r]); }); });
+    label(c, 'HERO CHEST M1 SCULPT  ' + (fin === 'gold' ? 'GOLD' : 'REGULAR') + '  (2 screen px per art px, on the deck)', a.width / 2, 8, 26);
+    return a;
+  }
+  function draw() { g.drawImage(up(deckArt(ST.rar, ST.lid, ST.fin), 2), 0, 0); }
+  function start() {
+    var t = performance.now(); HC.bakeAll(); HC.bakeMs.page = performance.now() - t;
+    if (HC.LIDS.indexOf(ST.lid) < 0) HC.layers(ST.rar, ST.lid, ST.fin);
+    var bar = document.getElementById('bar');
+    function btn(txt, on, f) { var b = document.createElement('button'); b.textContent = txt; if (on) b.className = 'on'; b.onclick = function () { f(); build(); draw(); }; bar.appendChild(b); }
+    function build() { bar.innerHTML = ''; HC.RAR.forEach(function (r) { btn(r.slice(0, 4).toUpperCase(), ST.rar === r, function () { ST.rar = r; }); });
+      bar.appendChild(Object.assign(document.createElement('div'), { className: 'sep' })); HC.LIDS.forEach(function (l) { btn('LID ' + l, ST.lid === l, function () { ST.lid = l; }); });
+      bar.appendChild(Object.assign(document.createElement('div'), { className: 'sep' })); btn('REG', ST.fin === 'reg', function () { ST.fin = 'reg'; }); btn('GOLD', ST.fin === 'gold', function () { ST.fin = 'gold'; }); }
+    if (!Q.has('nobar')) build(); draw();
+    window.HCPAGE = { ready: true, bakeMs: HC.bakeMs,
+      deck: function (r, l, f) { return up(deckArt(r, l, f), 2).toDataURL(); },
+      sheet: function (f) { return sheet(f).toDataURL(); },
+      sprite: function (r, l, f, m) { return up(HC.frame(r, l, f, { bare: true }), m || 1).toDataURL(); },
+      floor: FLOOR };
+  }
+})();
+</script></body></html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gacha reveal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.b-gold{background:linear-gradient(180deg,#FFE7A0 0%,#FFC93F 48%,#F0A21E 100%);border:3px solid #4A2C04;border-radius:12px;box-shadow:0 6px 0 #4A2C04,inset 0 3px 0 rgba(255,255,255,.55);color:#3A2205;text-decoration:none}
+.b-dark{background:linear-gradient(180deg,#2A3F64 0%,#1A2A46 100%);border:3px solid #060B16;border-radius:10px;box-shadow:0 4px 0 #060B16,inset 0 2px 0 rgba(255,255,255,.12);color:#EEF2F8}
+.flip{background-repeat:no-repeat}
+@keyframes fx{from{background-position-x:0}to{background-position-x:-1200px}}
+@keyframes fy{from{background-position-y:0}to{background-position-y:-1200px}}
+@keyframes fxs{from{background-position-x:0}to{background-position-x:-480px}}
+@keyframes fys{from{background-position-y:0}to{background-position-y:-480px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-520px) scale(1.2);opacity:0}}
+@keyframes grow{0%{transform:scale(.2);opacity:.2}85%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:1}}
+@keyframes ramp{from{opacity:.05}to{opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+@keyframes slam{0%{transform:scale(2.4);opacity:0}55%{transform:scale(.94);opacity:1}100%{transform:scale(1)}}
+@keyframes stamp{0%{transform:rotate(-14deg) scale(3);opacity:0}60%{transform:rotate(-14deg) scale(.9);opacity:1}100%{transform:rotate(-14deg) scale(1)}}
+@keyframes itemIn{0%{transform:translateY(40px) scale(.5);opacity:0}60%{transform:translateY(-8px) scale(1.06);opacity:1}100%{transform:translateY(0) scale(1)}}
+@keyframes speed{from{background-position:0 0}to{background-position:-160px 160px}}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes jitter{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-1px)}}
+@keyframes bigShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
+@keyframes prism{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@keyframes drop{from{transform:translateY(-70px)}to{transform:translateY(0)}}
+@keyframes heart{0%,100%{transform:scale(1)}12%{transform:scale(1.35)}24%{transform:scale(1)}36%{transform:scale(1.2)}48%{transform:scale(1)}}
+@keyframes haki{0%,100%{opacity:0}10%,30%{opacity:.9}20%{opacity:.2}50%,70%{opacity:1}60%{opacity:.3}}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@keyframes popCard{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}60%{transform:translate(-50%,-50%) scale(1.06);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes letters{from{letter-spacing:40px;opacity:0}to{letter-spacing:.5px;opacity:1}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #000; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+
+  <!-- COMMON / UNCOMMON: no cinematic, a card pops over the Rerolls page and you keep rolling -->
+  <sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0">
+      <img src="/_blob/16c5f7db2e20eac873a51babc078dfc8" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .18">
+      <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(20,24,40,.6) 0%, rgba(8,12,24,.95) 62%)"></div>
+      <span style="position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-size: 15px; font-weight: 800; color: #A8B8D2">The Rerolls page, mid-roll. Low rolls just pop and fade.</span>
+      <div style="{{popStyle}}">
+        <div class="flip" role="img" aria-label="{{itemName}}" style="width: 120px; height: 120px; background-image: url(/_blob/0f922ef639dfad700663ec28010967a4); background-size: 480px 480px; filter: {{itemFilter}}; animation: fxs .5s steps(4) infinite, fys 2s steps(4) infinite"></div>
+        <span class="lg2" style="font-size: 24px; color: #FFFFFF">{{itemName}}</span>
+        <span style="{{popRar}}">{{rarityLabel}}</span>
+        <span style="font-size: 13px; font-weight: 700; color: #C9D6EC">{{statLine}}</span>
+        <div style="display: flex; gap: 8px; margin-top: 6px">
+          <a href="ChooseSlot.dc.html" class="b-gold" style="height: 40px; padding: 0 14px; display: flex; align-items: center; font-size: 14px; font-weight: 900">KEEP</a>
+          <button onClick="{{play}}" class="b-dark" style="height: 40px; padding: 0 14px; font-size: 14px; font-weight: 900">ROLL AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- BUILD-UP -->
+  <sc-if value="{{showBuild}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; animation: {{jitterAnim}}">
+      <img src="{{altar}}" alt="" style="position: absolute; left: 50%; top: 50%; width: 760px; margin: -380px 0 0 -380px; opacity: .35; animation: ramp {{buildDur}} ease-in both">
+      <!-- Mythical: the game's red Haki lightning frames flicker in -->
+      <sc-if value="{{isVoid}}" hint-placeholder-val="{{ false }}">
+        <img src="/_blob/9f05470df9a90c9be2b4dcef41bea1c5" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: ramp {{buildDur}} ease-in both">
+      </sc-if>
+      <!-- Secret: silence, a heartbeat, then prismatic cracks spread across the screen -->
+      <sc-if value="{{isCosmic}}" hint-placeholder-val="{{ false }}">
+        <img src="/_blob/515d8af1efac25e07d95aaaad086f2ab" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: ramp {{buildDur}} ease-in both">
+        <sc-for list="{{stars}}" as="st" hint-placeholder-count="20"><div style="{{st.style}}"></div></sc-for>
+        <svg width="1280" height="720" viewBox="0 0 1280 720" style="position: absolute; inset: 0; animation: prism 1.6s linear infinite" aria-hidden="true">
+          <g fill="none" stroke="#FF8AD8" stroke-width="4" stroke-linecap="round" style="stroke-dasharray: 1400; animation: draw 2.4s ease-in 1s both">
+            <path d="M640 360 L560 240 L520 120 L470 0"></path><path d="M640 360 L760 260 L880 230 L1040 90"></path><path d="M640 360 L780 430 L900 560 L980 720"></path>
+            <path d="M640 360 L500 420 L360 400 L180 520"></path><path d="M640 360 L620 520 L540 640 L520 720"></path><path d="M640 360 L840 330 L1100 380 L1280 330"></path>
+          </g>
+        </svg>
+      </sc-if>
+      <div style="position: absolute; left: 50%; top: 50%; width: 1800px; height: 1800px; margin: -900px 0 0 -900px; background: {{shafts}}; opacity: .0; animation: ramp {{buildDur}} ease-in both, spin 7s linear infinite"></div>
+      <sc-for list="{{sparks}}" as="s" hint-placeholder-count="12"><div style="{{s.style}}"></div></sc-for>
+      <div style="position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: {{orb}}; animation: {{orbAnim}}"></div>
+      <button onClick="{{skip}}" style="position: absolute; right: 20px; bottom: 20px; height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.5); color: #FFFFFF; font-size: 15px; font-weight: 900; letter-spacing: 1px">SKIP</button>
+    </div>
+  </sc-if>
+
+  <!-- REVEAL -->
+  <sc-if value="{{showReveal}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; animation: {{revealShake}}">
+      <div style="position: absolute; inset: 0; background: {{revealBg}}"></div>
+      <sc-if value="{{isVoid}}" hint-placeholder-val="{{ false }}"><img src="/_blob/9f05470df9a90c9be2b4dcef41bea1c5" alt="" style="position: absolute; left: -412px; top: -118px; width: 1664px; height: 936px; object-fit: cover; animation: fadeIn .4s ease-out both"></sc-if>
+      <sc-if value="{{isCosmic}}" hint-placeholder-val="{{ false }}"><img src="/_blob/515d8af1efac25e07d95aaaad086f2ab" alt="" style="position: absolute; left: -412px; top: -118px; width: 1664px; height: 936px; object-fit: cover; animation: fadeIn .4s ease-out both; opacity: .9"></sc-if>
+      <div style="position: absolute; inset: -40px; background: repeating-linear-gradient(135deg, rgba(255,255,255,0) 0 22px, {{lineColor}} 22px 26px, rgba(255,255,255,0) 26px 60px, rgba(255,255,255,.18) 60px 61px, rgba(255,255,255,0) 61px 80px); animation: speed .35s linear infinite; opacity: .55"></div>
+      <div style="position: absolute; left: 50%; top: 50%; width: 1800px; height: 1800px; margin: -900px 0 0 -900px; background: {{shafts}}; opacity: .55; animation: spin 18s linear infinite"></div>
+      <sc-if value="{{isCosmic}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{stars}}" as="st" hint-placeholder-count="20"><div style="{{st.style}}"></div></sc-for>
+      </sc-if>
+      <div style="position: absolute; left: 160px; top: 90px; width: 520px; height: 520px; border-radius: 50%; overflow: hidden; opacity: .9; animation: fadeIn .4s ease-out both">
+        <img src="{{altar}}" alt="" style="position: absolute; left: -12%; top: -28%; width: 124%; animation: spinR 40s linear infinite">
+      </div>
+      <div class="flip" role="img" aria-label="{{itemName}}" style="position: absolute; left: 270px; top: 200px; width: 300px; height: 300px; background-image: url(/_blob/0f922ef639dfad700663ec28010967a4); background-size: 1200px 1200px; filter: {{itemFilter}}; animation: fx .5s steps(4) infinite, fy 2s steps(4) infinite, itemIn .5s cubic-bezier(.2,1.4,.4,1) both"></div>
+
+      <div style="position: absolute; left: 700px; top: 170px; width: 540px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 16px; font-weight: 900; letter-spacing: 4px; color: #FFFFFF; opacity: .85; animation: up .3s ease-out .1s both">NEW DEVIL FRUIT</span>
+        <span class="lg" style="font-size: 84px; line-height: .9; color: #FFFFFF; -webkit-text-stroke: 6px #0B0406; text-shadow: 0 6px 0 {{deepColor}}, 0 0 36px {{glowColor}}; animation: {{nameAnim}}; transform-origin: left center">{{itemName}}</span>
+        <div style="display: flex; align-items: center; gap: 16px; margin-top: 6px">
+          <span class="lg" style="display: inline-block; font-size: 40px; color: #FFFFFF; background: {{stampBg}}; border: 4px solid #0B0406; border-radius: 10px; padding: 6px 18px 2px; box-shadow: 0 6px 0 #0B0406; -webkit-text-stroke-width: 4px; animation: stamp .36s cubic-bezier(.2,1.4,.4,1) .3s both, {{stampAnim}}">{{rarityLabel}}</span>
+          <span style="font-size: 15px; font-weight: 800; color: #DCE4F0; animation: up .3s ease-out .5s both">{{oddsLine}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px; animation: up .35s ease-out .55s both">
+          <span style="font-size: 20px; font-weight: 900; color: #FFFFFF">{{statLine}}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{skills}}" as="k" hint-placeholder-count="4">
+              <span style="font-size: 13px; font-weight: 800; color: #FFFFFF; background: rgba(0,0,0,.45); border: 2px solid {{glowColor}}; border-radius: 999px; padding: 3px 10px">{{k}}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 20px; animation: up .35s ease-out .7s both">
+          <a href="ChooseSlot.dc.html" class="b-gold" style="height: 60px; padding: 0 26px; display: flex; align-items: center; gap: 12px">
+            <span class="lg2" style="font-size: 26px; color: #FFFFFF; -webkit-text-stroke: 3px #4A2C04; text-shadow: 0 3px 0 #4A2C04">CHOOSE A SLOT</span>
+          </a>
+          <button onClick="{{play}}" class="b-dark" style="height: 54px; padding: 0 18px; font-size: 16px; font-weight: 900">ROLL AGAIN</button>
+        </div>
+      </div>
+
+      <sc-if value="{{isSecret}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 50%; top: 18px; transform: translateX(-50%); animation: drop .4s cubic-bezier(.2,1.4,.4,1) .6s both">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; border: 3px solid #0B0406; background: linear-gradient(90deg,#FF6A8A,#FFD45C,#7BEA9F,#5AC8FF,#C08AFF); box-shadow: 0 4px 0 #0B0406; animation: prism 2.5s linear infinite">
+            <span class="lg2" style="font-size: 18px; color: #FFFFFF">SERVER</span>
+            <span style="font-size: 15px; font-weight: 900; color: #0B0406">ApplePicker found the Sun God Fruit!</span>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showBlack}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: #000; animation: fadeIn .18s ease-out both">
+      <sc-if value="{{isCosmic}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 30px 10px rgba(255,255,255,.6); animation: heart 1s ease-in-out infinite"></div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{showFlash}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: {{flashColor}}; animation: flash {{flashDur}} ease-out both; pointer-events: none"></div>
+  </sc-if>
+
+  <sc-if value="{{showPlayBtn}}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{play}}" style="position: absolute; left: 16px; bottom: 16px; height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid #2C4570; background: rgba(9,15,30,.88); color: #EEF2F8; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="#FFC93F"></path></svg>
+      Play the {{rarityWord}} roll
+    </button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rarity":{"editor":"enum","options":["Common","Uncommon","Rare","Epic","Legendary","Mythical","Secret"],"default":"Epic"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { phase: 'reveal' }; this.timers = []; }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  spec() {
+    // build-up length and spectacle grow with rarity. Only Flame Fruit has a model yet; the others are tinted stand-ins.
+    const R = {
+      Common:    { mode: 'pop', c: '#B4BCC8', deep: '#2A3040', ms: 0, item: 'SPLIT FRUIT', f: 'grayscale(.8) brightness(1.1)', stat: 'Common fruit', sk: [], altar: '', odds: '53.9%' },
+      Uncommon:  { mode: 'pop', c: '#5AD77A', deep: '#0E3A1C', ms: 0, item: 'BUBBLE FRUIT', f: 'hue-rotate(160deg) saturate(.7) brightness(1.2)', stat: 'Uncommon fruit', sk: [], altar: '', odds: '25%' },
+      Rare:      { mode: 'normal', c: '#3C96FF', deep: '#0E3A7A', ms: 900, item: 'ICE FRUIT', f: 'hue-rotate(185deg) saturate(.9) brightness(1.1)', stat: '+36% DMG · +10% Dodge', sk: ['Ice Lance', 'Frozen Field', 'Glacial Rush'], altar: '/_blob/4b9ca7bc778e5ffa6dc3232320256e05', odds: '14% chance' },
+      Epic:      { mode: 'normal', c: '#AF5AFF', deep: '#3E1478', ms: 1400, item: 'FLAME FRUIT', f: 'none', stat: '+58% DMG · +10% Crit', sk: ['Flame Fist', 'Flame Pillar', 'Inferno', 'Burning Will'], altar: '/_blob/4a5bd9a2f598fc7eff911b0252d87772', odds: '5% chance' },
+      Legendary: { mode: 'normal', c: '#FFB428', deep: '#7A4A04', ms: 2000, item: 'MAGMA FRUIT', f: 'hue-rotate(-12deg) saturate(1.4) contrast(1.1)', stat: '+88% DMG · +72% HP', sk: ['Volcano Fist', 'Meteor Barrage', 'Great Eruption'], altar: '/_blob/0921a9f798e76e367afd5b3cd401aee3', odds: '1.5% chance · pity at 50' },
+      Mythical:  { mode: 'void', c: '#FF3C6E', deep: '#7A0A26', ms: 2800, item: 'FLAME FRUIT: AWAKENED', f: 'saturate(1.5) brightness(1.15) drop-shadow(0 0 18px #FF3C6E)', stat: 'Burns last 1 extra turn', sk: ['White Flames', "Fire God's Fist", 'Inferno Storm'], altar: '/_blob/4a5bd9a2f598fc7eff911b0252d87772', odds: '0.5% chance · pity at 200' },
+      Secret:    { mode: 'cosmic', c: '#FFFFFF', deep: '#3A2A5A', ms: 3600, item: 'SUN GOD FRUIT', f: 'hue-rotate(28deg) brightness(1.35) saturate(1.3) drop-shadow(0 0 24px #FFF1A0)', stat: 'Secret · 1 in 1,000', sk: ['Drums of Freedom', 'Power Shift', "Sun God's Fist", 'Drums of Liberation', 'Gatling'], altar: '/_blob/ee9fdb36e73aa86317cc140c1b004d47', odds: '0.1% chance · pity at 500' },
+    };
+    return R[this.props.rarity] || R.Epic;
+  }
+  play() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    const s = this.spec();
+    const at = (ms, phase) => this.timers.push(setTimeout(() => this.setState({ phase }), ms));
+    if (s.mode === 'pop') { this.setState({ phase: 'none' }); at(40, 'reveal'); return; }
+    // Secret holds a silent black beat with a heartbeat before anything shows
+    const black = s.mode === 'cosmic' ? 1400 : s.mode === 'void' ? 600 : 350;
+    this.setState({ phase: 'black' });
+    at(black, 'build'); at(black + s.ms, 'flash'); at(black + s.ms + 90, 'reveal');
+  }
+  skip() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ phase: 'flash' });
+    this.timers.push(setTimeout(() => this.setState({ phase: 'reveal' }), 90));
+  }
+  renderVals() {
+    const p = this.state.phase, s = this.spec(), secret = s.mode === 'cosmic', pop = s.mode === 'pop';
+    const prism = 'conic-gradient(from 0deg, #FF6A8A, #FFD45C, #7BEA9F, #5AC8FF, #C08AFF, #FF6A8A)';
+    const shafts = secret
+      ? 'repeating-conic-gradient(from 0deg, rgba(255,106,138,.5) 0deg 6deg, rgba(0,0,0,0) 6deg 18deg, rgba(90,200,255,.5) 18deg 24deg, rgba(0,0,0,0) 24deg 36deg, rgba(255,212,92,.5) 36deg 42deg, rgba(0,0,0,0) 42deg 54deg)'
+      : `repeating-conic-gradient(from 0deg, ${s.c}99 0deg 5deg, rgba(0,0,0,0) 5deg 20deg)`;
+    const n = { Rare: 10, Epic: 16, Legendary: 24, Mythical: 32, Secret: 44 }[this.props.rarity] || 16;
+    const sparks = [];
+    for (let i = 0; i < n; i++) {
+      const left = (i * 37) % 100, size = 4 + (i * 7) % 8, delay = ((i * 113) % 1000) / 1000 * 1.2, dur = 1 + ((i * 53) % 10) / 10;
+      const col = secret ? ['#FF6A8A', '#FFD45C', '#7BEA9F', '#5AC8FF', '#C08AFF'][i % 5] : s.c;
+      sparks.push({ style: `position:absolute;left:${left}%;bottom:-20px;width:${size}px;height:${size}px;border-radius:50%;background:${col};box-shadow:0 0 ${size * 2}px ${col};animation:rise ${dur}s linear ${delay}s infinite` });
+    }
+    const stars = [];
+    for (let i = 0; i < 26; i++) stars.push({ style: `position:absolute;left:${(i * 53) % 100}%;top:${(i * 29) % 100}%;width:${2 + i % 3}px;height:${2 + i % 3}px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 6px #FFFFFF;animation:twinkle ${1 + (i % 4) * .4}s ease-in-out ${(i % 7) * .2}s infinite` });
+    const big = this.props.rarity === 'Legendary' || s.mode === 'void' || secret;
+    return {
+      showPop: pop && p === 'reveal',
+      popStyle: `position:absolute;left:50%;top:50%;width:300px;padding:18px;box-sizing:border-box;border-radius:18px;border:3px solid ${s.c};background:linear-gradient(180deg,rgba(30,40,60,.98),rgba(14,20,34,.98));box-shadow:0 0 24px ${s.c}66,0 8px 0 rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;gap:4px;animation:popCard .35s cubic-bezier(.2,1.5,.4,1) both`,
+      popRar: `font-size:13px;font-weight:900;letter-spacing:2px;color:${s.c}`,
+      showBlack: p === 'black', showBuild: p === 'build',
+      showFlash: !pop && (p === 'flash' || p === 'reveal'),
+      showReveal: !pop && (p === 'reveal' || p === 'flash'),
+      showPlayBtn: p === 'reveal',
+      isVoid: s.mode === 'void', isCosmic: secret, isSecret: secret,
+      buildDur: (s.ms / 1000) + 's',
+      jitterAnim: big ? 'jitter .12s linear infinite' : 'none',
+      orbAnim: s.mode === 'void' ? `grow ${s.ms / 1000}s cubic-bezier(.5,0,.8,.6) both, heart .9s ease-in-out infinite` : `grow ${s.ms / 1000}s cubic-bezier(.5,0,.8,.6) both`,
+      shafts, sparks, stars,
+      orb: secret ? prism : s.mode === 'void' ? 'radial-gradient(circle, #FFFFFF 0%, #FF3C6E 30%, #2A0008 60%, rgba(0,0,0,0) 72%)' : `radial-gradient(circle, #FFFFFF 0%, ${s.c} 40%, rgba(0,0,0,0) 70%)`,
+      altar: s.altar,
+      revealBg: secret ? 'radial-gradient(ellipse at 32% 50%, #5A4A8A 0%, #05030E 70%)' : s.mode === 'void' ? 'radial-gradient(ellipse at 32% 50%, #5A0A1E 0%, #050002 70%)' : `radial-gradient(ellipse at 32% 50%, ${s.c}44 0%, #05070E 70%)`,
+      revealShake: big ? 'bigShake .5s ease-out both' : 'none',
+      lineColor: secret ? 'rgba(255,255,255,.4)' : s.c + '88',
+      glowColor: secret ? '#FFF1A0' : s.c,
+      deepColor: s.deep,
+      nameAnim: secret ? 'letters .9s cubic-bezier(.2,1,.3,1) .05s both' : 'slam .38s cubic-bezier(.2,1.4,.4,1) .05s both',
+      stampBg: secret ? 'linear-gradient(90deg,#FF6A8A,#FFD45C,#7BEA9F,#5AC8FF,#C08AFF)' : s.c,
+      stampAnim: secret ? 'prism 2.5s linear infinite' : 'none',
+      flashColor: s.mode === 'void' ? '#FF3C6E' : '#FFFFFF',
+      flashDur: secret ? '.9s' : '.3s',
+      itemFilter: s.f, itemName: s.item,
+      rarityLabel: (this.props.rarity || 'Epic').toUpperCase(),
+      rarityWord: this.props.rarity || 'Epic',
+      oddsLine: s.odds, statLine: s.stat, skills: s.sk,
+      play: () => this.play(), skip: () => this.skip(),
+    };
+  }
+}
+</script>
+</body>
+</html>

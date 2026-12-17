@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>whale parts</title>
+<style>html,body{margin:0;background:#1a2030}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../../fight/lab/art/seaking/sculpt.js"></script><script src="whale.js"></script>
+<script>
+/* dev view: every baked part on one sheet (1 art px = 1 px) */
+var R = WHALE.build(), c = document.getElementById('c'); c.width = 2200; c.height = 1300; var g = c.getContext('2d');
+g.fillStyle = '#5a6a80'; g.fillRect(0, 0, 2200, 1300);
+g.drawImage(R.body.cv, 0, 0); g.drawImage(R.bodyLit.cv, 650, 0); g.drawImage(R.dive.cv, 1300, 0);
+g.drawImage(R.head.cv, 0, 600); g.drawImage(R.headLit.cv, 750, 600);
+g.drawImage(R.eye.cv, 1500, 600);
+g.drawImage(R.fluke[0].cv, 1450, 820);
+g.drawImage(R.fluke[1].cv, 1700, 760);
+document.title = 'baked ' + R.ms + 'ms stars ' + R.starPx.length; window.DONE = true;
+</script></body></html>

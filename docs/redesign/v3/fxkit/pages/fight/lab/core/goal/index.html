@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE GOAL (brief 046)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace;touch-action:manipulation}
+#bar{position:absolute;left:0;top:0;right:0;height:48px;display:flex;align-items:center;gap:6px;padding:0 8px;background:#0C0A12;border-bottom:2px solid #2A347A;box-sizing:border-box}
+#bar button{font:28px 'Jersey 25',monospace;min-width:64px;height:44px;background:#1B2350;color:#C8D8FF;border:2px solid #140C1C;border-radius:4px;cursor:pointer;padding:0 10px}
+#bar button.on{background:#FFD23C;color:#140C1C}
+#bar #still{margin-left:auto;font-size:20px;min-width:0}
+#toy{position:absolute;left:0;top:48px;width:100vw;height:calc(100vh - 48px);display:block;cursor:default}
+body.bare #bar{display:none} body.bare #toy{top:0;height:100vh}
+</style></head><body>
+<div id="bar"><button data-g="1">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button><button id="still">MOTION ON</button></div>
+<canvas id="toy"></canvas>
+<script>
+/* the switcher lives OFF the play screen (a stranger never sees it); ?bare=1 hides it for phone shots; keys 1-4 switch too */
+if (/[?&]bare=1/.test(location.search)) document.body.className = 'bare';
+(function () {
+  var bs = [].slice.call(document.querySelectorAll('#bar button[data-g]')), st = document.getElementById('still');
+  function mark(g) { bs.forEach(function (b) { b.className = +b.dataset.g === g ? 'on' : ''; }); }
+  function markStill() { if (window.TOY && TOY.ready) st.textContent = TOY.motion() ? 'MOTION OFF' : 'MOTION ON'; }
+  window.onGoal = mark;
+  bs.forEach(function (b) { b.addEventListener('click', function () { if (window.TOY && TOY.ready) TOY.goal(+b.dataset.g); }); });
+  st.addEventListener('click', function () { if (window.TOY && TOY.ready) { TOY.motion(!TOY.motion()); markStill(); } });
+  window.addEventListener('keydown', function (e) { if (/^[1-4]$/.test(e.key) && window.TOY && TOY.ready) TOY.goal(+e.key); });
+  var iv = setInterval(function () { if (window.TOY && TOY.ready) { mark(TOY.goal()); markStill(); clearInterval(iv); } }, 100);
+})();
+</script>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script><script src="icons.js"></script><script src="toy.js"></script>
+</body></html>

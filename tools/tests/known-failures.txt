@@ -1,0 +1,29 @@
+# Pinned baseline of tools/tests/*.lua on the unchanged game (2026-10-25).
+# Format: name@Mode | expected last line | reason      (Mode = Edit or Server; the reason must not contain " | ")
+# run-all.sh prints XFAIL only when the test did not pass AND its last output line equals the pinned line exactly;
+# any other result for a listed test is FAIL, and XPASS means it now passes (delete or update the entry).
+# Edit mode runs cached, out-of-date modules, so Server (during a playtest) is the canonical mode for behaviour checks.
+# Do not fix these in the economy-overhaul branch unless a task says so; when a task changes one, update its pin.
+#
+# --- Edit ---
+data-integrity@Edit | 73 FAILED | 73 real data problems (unknown drop items Iron Mace/Cutlass, missing Enchanted boss items, dungeon enemies not in StoryArcs, Source "Boss drop"/"Dungeon drop"); the list is printed above the footer
+mechanics-fixes@Edit | 4 FAILED | 4 of 13 checks fail because Edit mode runs cached pre-fix modules (loaded Skills still has duplicate names and no "Drums of Liberation"); passes 13/13 in Server
+phase0-receipt@Edit | sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:126: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: AssistantCommand:6: attempt to index nil with 'Rerolls' | playtest-only helper: no player state in Edit
+read-bloodline@Edit | sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:126: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: PlayerGui is not a valid member of Player "Players.ApplePicker" | Client-datamodel UI probe, not a test: Edit has no PlayerGui
+receipt-once@Edit | sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:126: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: ProcessReceipt is a callback member of MarketplaceService; you can only set the callback value, get is not available | helper, not a test: Roblox does not allow calling ProcessReceipt
+skill-ownership@Edit | 1 FAILED | 1 of 6 checks fails (Sun God "Drums of Liberation") because Edit mode runs the cached pre-fix Skills module; passes 6/6 in Server
+status-stacking@Edit | PROBE ONLY: no pass/fail verdict | probe with random combat traces and no verdict (footer added so the last line is stable)
+sim_smoke@Edit | NOT RUN: needs a playtest (Server) | needs a playtest (Server)
+replay_golden@Edit | NOT RUN: needs a playtest (Server) | needs a playtest (Server)
+servertick@Edit | NOT RUN: needs a playtest (Server) | needs a playtest (Server)
+timestep@Edit | NOT RUN: needs a playtest (Server) | needs a playtest (Server)
+no_raw_time@Edit | 1 FAILED: client_has_no_economy_constants | client_has_no_economy_constants fails until phase 5 (9 client scripts copy server constants: JobsView, ShopView, RerollsView, DungeonView, TickLoop, and 4 files with the rebirth cost); the raw time/random check passes
+#
+# --- Server (playtest running) ---  mechanics-fixes and skill-ownership pass here, so they have no entry
+data-integrity@Server | 73 FAILED | same 73 real data problems as Edit
+phase0-receipt@Server | sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:126: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: AssistantCommand:6: attempt to index nil with 'Rerolls' | helper: the playtest player has no loaded state (DataService.getState is nil); Roblox also blocks calling ProcessReceipt
+read-bloodline@Server | sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:126: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: AssistantCommand:1: attempt to index nil with 'PlayerGui' | Client-datamodel UI probe, not a test: the server has no LocalPlayer
+receipt-once@Server | sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:126: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: ProcessReceipt is a callback member of MarketplaceService; you can only set the callback value, get is not available | helper, not a test: Roblox does not allow calling ProcessReceipt
+status-stacking@Server | PROBE ONLY: no pass/fail verdict | probe with random combat traces and no verdict
+no_raw_time@Server | 1 FAILED: client_has_no_economy_constants | same as Edit: client_has_no_economy_constants until phase 5, the raw time/random check passes
+timestep@Server | 6 FAILED: timestep_auto_fish,timestep_auto_upgrade,timestep_bloodline_timer,timestep_gem_tick,timestep_job_pay,timestep_passive_bounty | known time-step defects, fixed in phase 5: job auto-cycle pays at most one cycle per sync (1 of 360), bloodline timer rolls once per sync (1 of 2), gem tick, auto-fish and auto-upgrade count calls, not seconds (1 of 60, 1 of 720, 1 of 184 levels), passive Bounty floors per call (7200 vs 8280 at x1.15); playtime and XP pass

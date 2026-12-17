@@ -1,0 +1,100 @@
+G05-12 | 7 | Y | big numbers, gross spine cool
+G10-28 | 7 | Y | island blinking, creepy cool
+G17-49 | 6 | Y | pick a boss, fun poll
+G15-33 | 6 | Y | spot it, tap pause
+G09-06 | 4 | N | faces funny, meh
+G20-41 | 3 | N | lobby joke, boring
+G15-41 | 5 | N | challenge, no chest
+G08-38 | 5 | N | music ranking, kinda neat
+G16-33 | 7 | Y | crate with eye, creepy fun
+G07-20 | 6 | Y | ghost ship says hi
+G19-44 | 6 | Y | huge thing, tense pull
+G16-04 | 5 | N | funny, but meh
+G09-35 | 4 | N | logo, who cares
+G11-29 | 7 | Y | sea king, big fish
+G08-39 | 5 | N | boot funny, cute
+G15-03 | 6 | Y | eye in storm, lucky
+G20-44 | 5 | N | luck ranking, eh
+G05-09 | 7 | Y | glass crack, fish eye
+G05-17 | 7 | Y | moon eaten, cool
+G19-33 | 7 | Y | black screen then ship breaks
+G17-37 | 4 | N | comment replies, meh
+G07-09 | 4 | N | dev console, boring
+G02-16 | 3 | N | tips, boring
+G03-45 | 6 | Y | fifty chests, satisfying
+G20-13 | 4 | N | pearl loop, boring
+G17-32 | 6 | Y | fast weapons, name quiz
+G19-26 | 4 | N | just a chest, meh
+G10-20 | 7 | Y | cheap rod, giant fish
+G06-29 | 7 | Y | ghost ship behind, scary
+G14-04 | 8 | Y | sea splits, cool
+G20-50 | 4 | N | fake news, eh
+G13-05 | 5 | N | lighthouse story, meh
+G02-48 | 5 | N | sky pauses, dry
+G04-38 | 7 | Y | giant tail, eclipse
+G15-15 | 5 | N | which skill, quiz
+G13-19 | 5 | N | blink challenge, eh
+G18-26 | 7 | Y | giant shadow, ship small
+G08-10 | 5 | N | crew vs captain, eh
+G19-04 | 6 | Y | crew turns, creepy
+G08-31 | 5 | N | number, eh
+G05-23 | 8 | Y | gold fish looks at me
+G14-05 | 6 | Y | sixty pirates nap, funny
+G20-18 | 5 | N | lights out, dark
+G16-47 | 4 | N | sketches, nah
+G09-21 | 5 | N | day one chest, meh
+G20-43 | 2 | N | slow text, boring
+G06-25 | 4 | N | voice switch, eh
+G17-19 | 7 | Y | red eye bait, scary
+G11-43 | 7 | Y | swallows chest, glowing
+G17-05 | 6 | Y | guess the grade, spin
+G15-31 | 5 | N | which kills, eh
+G04-48 | 8 | Y | black hole, huge
+G04-27 | 6 | Y | fish flood, count
+G14-19 | 5 | N | x1.5 fish, eh
+G09-28 | 7 | Y | black hole chest, scary
+G06-06 | 6 | Y | butter sea, funny
+G17-43 | 6 | Y | slow mo hits
+G03-05 | 4 | N | almost, eh
+G04-42 | 3 | N | logo meme, meh
+G13-06 | 5 | N | count pearls, eh
+G20-47 | 2 | N | nothing happens, boring
+G03-16 | 5 | N | luck digits, eh
+G20-34 | 3 | N | logo legend, meh
+G09-03 | 5 | N | boss damage, eh
+G01-41 | 5 | N | boss does nothing
+G14-46 | 5 | N | boarders watch, funny
+G10-08 | 6 | Y | meter at 99, countdown
+G13-02 | 7 | Y | tug, mystery
+G07-29 | 4 | N | shiny glitch, meh
+G01-36 | 4 | N | sea wins, weird
+G08-14 | 6 | Y | scary face vs lure
+G14-12 | 5 | N | weather swings, eh
+G19-12 | 5 | N | fish secret, eh
+G17-12 | 3 | N | barrel joke, cringe
+G12-41 | 6 | Y | reel chest, coins
+G02-23 | 5 | N | ghosts shoot, eh
+G12-28 | 4 | N | chime loop, eh
+G10-49 | 4 | N | tier list, meh
+G13-40 | 6 | Y | boss bows, funny
+G12-19 | 4 | N | number thud, meh
+G16-29 | 6 | Y | fish winks, funny
+G11-45 | 5 | N | cast explosion, eh
+G07-14 | 4 | N | glitch joke, meh
+G20-37 | 5 | N | tiny chest tease
+G12-29 | 6 | Y | bar fills to calamity
+G16-23 | 4 | N | pearls funny, eh
+G16-41 | 4 | N | violet door, weird
+G18-47 | 6 | Y | second sun, weird
+G11-30 | 5 | N | fish winks, eh
+G08-22 | 4 | N | fourth wall reaction, eh
+G16-19 | 5 | N | vortex baby, eh
+G08-09 | 4 | N | rating, eh
+G01-12 | 5 | N | rock cried, funny
+G05-46 | 5 | N | unfinished sprite, eh
+G05-30 | 6 | Y | teeth, unknown fish
+G13-37 | 7 | Y | pearl looking back, creepy
+G07-15 | 6 | Y | sealed skill tease
+G18-19 | 4 | N | fake screenshot, eh
+G17-35 | 6 | Y | door waits, wave polite
+G09-20 | 6 | Y | boss fell upward

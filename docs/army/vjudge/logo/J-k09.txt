@@ -1,0 +1,4 @@
+X1 | look 8 | readable on a phone Y | feels like a Roblox game N | memorable Y | Creepy eye hooks me, feels indie.
+X2 | look 6 | readable on a phone Y | feels like a Roblox game Y | memorable N | Bright anchor is cute, but forgettable.
+PICK | X1 | the red eye is the stronger, scarier hook; it sells the dread.
+FIX | X1 | let the eye blink or the tentacle twitch on the still so it lives.

@@ -1,0 +1,99 @@
+G16-26 | 4 | N | bamboo rod joke, familiar
+G07-03 | 5 | Y | eerie freeze, thin setup
+G16-13 | 5 | N | captain cliche, no hook
+G02-46 | 6 | Y | 99999 gag, crew reaction
+G10-03 | 2 | N | tired testing bit, cringe
+G06-23 | 4 | N | ASMR reel, nothing new
+G08-06 | 3 | N | star system confusing
+G16-09 | 4 | N | rod ladder, listy
+G20-38 | 4 | N | blink joke, small
+G03-25 | 5 | Y | grade flip, mildly satisfying
+G10-12 | 6 | Y | eclipse whale, new monster
+G02-47 | 2 | N | snack gag, dumb
+G02-13 | 6 | Y | eyeless abyss fish, creepy
+G10-32 | 5 | N | chest tiers, fine
+G17-40 | 3 | N | numbers read like weather, dull
+G11-21 | 4 | N | flag meme, mild
+G10-16 | 6 | Y | 1 in 80000 landing on Calamity, tension
+G04-26 | 4 | N | catch list, ending eye helps
+G15-07 | 3 | N | depth guessing, need to know depths
+G09-34 | 2 | N | tester review card, dull
+G02-22 | 2 | N | confusing tea joke
+G07-42 | 3 | N | spreadsheet with hat, meh
+G19-32 | 5 | Y | giant kraken in sky, big image
+G04-08 | 3 | N | junk boot, bland
+G09-11 | 3 | N | pearl bait, confusing
+G01-22 | 3 | N | bamboo again
+G13-20 | 7 | Y | beacon turns to island, intriguing
+G14-17 | 6 | Y | skill shatters lure, good visual, "testing" cringe
+G18-13 | 6 | Y | weapon card from locked door, leak feel
+G07-30 | 3 | N | split screen slow
+G08-30 | 3 | N | sound gag confusing
+G07-07 | 3 | N | asks for comment, dull
+G06-35 | 3 | N | luck math dry
+G01-27 | 6 | Y | rainbow fish breaks water, shimmer
+G17-26 | 5 | N | apologizing fruit, speech bubble only
+G04-50 | 6 | Y | seventh door, red eye, intrigue
+G14-02 | 4 | N | text-only, dull
+G18-44 | 3 | N | withholding, cringe
+G09-33 | 5 | Y | hook to sword transition, neat
+G05-25 | 6 | Y | giant fish beside hull, lantern glint
+G11-02 | 5 | Y | sea panic, luck number flash
+G02-29 | 4 | N | long script, pearl gift
+G09-36 | 7 | Y | sea king fills screen, camera pulls back
+G05-10 | 6 | Y | candle on ghost ship, lights out
+G08-16 | 3 | N | rating joke, plain drop
+G17-31 | 5 | Y | belltoll freezes boarders, cool skill
+G14-20 | 5 | N | golden bubble, glaive, meh
+G13-16 | 4 | N | poll of bosses, talky
+G07-17 | 6 | Y | island with pixel face under waves
+G16-18 | 3 | N | soup teeth, weird
+G03-37 | 4 | N | count to three, chest meh
+G05-41 | 3 | N | staring contest dull
+G01-50 | 3 | N | logo ramble too long
+G04-10 | 6 | Y | silhouette from Wreck, boat tilts
+G06-34 | 3 | N | bait vs rod, dull split
+G19-31 | 4 | N | logo watches, small
+G01-43 | 6 | Y | two bosses clash, split
+G13-30 | 5 | N | sea king on brass rod, kid
+G14-50 | 4 | N | ten boarders count, familiar
+G08-11 | 6 | Y | black hole vortex on Calamity
+G08-08 | 4 | N | fish variants, talky
+G02-12 | 4 | N | devil fruit fish, cringe
+G11-39 | 3 | N | goofy bubble face
+G18-42 | 4 | N | chest with fish tail, cute
+G16-02 | 6 | Y | blue lantern, voice from bucket
+G14-15 | 4 | N | comment ask, versus
+G05-49 | 7 | Y | jump scare in reel, face lunges
+G17-23 | 3 | N | three fish, boring
+G17-33 | 7 | Y | forty ghost ships volley, lit horizon
+G09-40 | 4 | N | perfect hook miss, flat
+G10-40 | 6 | Y | fishfolk over rail, fog
+G10-24 | 5 | Y | damage number nobody hit, hype
+G02-15 | 4 | N | cousin in hat, silly
+G14-33 | 6 | Y | blackout, glowing eyes, flash
+G12-40 | 3 | N | tea and storm, cringe
+G09-29 | 5 | N | 12800 with timer, familiar
+G15-13 | 4 | N | hidden crate, slow zoom
+G07-04 | 4 | N | near miss, one tick
+G20-17 | 7 | Y | sea split clean line, funny line
+G17-47 | 5 | N | patch notes, wordy
+G13-24 | 6 | Y | pearls swivel to camera
+G13-03 | 6 | Y | carved face eyes open at dusk
+G18-15 | 5 | Y | ghost mouthing, black frame, horror
+G06-13 | 4 | N | counter ticks, scroll bait
+G05-29 | 4 | N | blank-faced fish, familiar
+G07-24 | 3 | N | gold vs rainbow, dull
+G15-23 | 3 | N | chest luck test, plain
+G17-29 | 4 | N | crab rarity, cute but flat
+G13-13 | 5 | Y | underwater bell, lantern lore
+G17-28 | 4 | N | tier list, talky
+G02-45 | 4 | N | Kraken vs T, dave
+G07-44 | 5 | N | Great Wave huge, familiar dev-log
+G12-48 | 2 | N | 15s of coins, nothing happens
+G01-06 | 4 | N | 99999 under the mark, wordy
+G07-50 | 3 | N | no rolls, boring
+G09-47 | 4 | N | guess depth, flat
+G07-46 | 3 | N | comment reply, text
+G01-33 | 5 | Y | crate sparkles, ghost fish
+G07-43 | 5 | Y | F to S reveal, crew screaming

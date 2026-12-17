@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUY AUTO? the five finalists (brief 027/028)</title>
+<style>
+@font-face { font-family: 'J'; src: url('../../../shared/jersey25.woff2') format('woff2'); }
+@font-face { font-family: 'Jersey 25'; src: url('../../../shared/jersey25.woff2') format('woff2'); }
+html, body { margin: 0; height: 100%; background: #05070F; overflow: hidden; font-family: 'J', monospace; }
+/* Inside the game shell (LAB toy, brief 028): 1280 x 720 stage, dock at the bottom (stage y 644, tabs up to 636), top strip off.
+   The scene's 1280 x 720 canvas (4 px per art px) is shown at 960 x 540 (3 px per art px, whole pixels) top left; the five takes are big
+   touch buttons with number and name in the right column; price shape and RESTART under the scene. Every control ends at y 628 or above. */
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; overflow: hidden; background: #05070F; }
+#wrap { position: absolute; left: 8px; top: 8px; width: 960px; height: 540px; }
+#st { display: block; width: 960px; height: 540px; image-rendering: pixelated; background: #1B2350; cursor: default; }
+#bar { position: absolute; left: 976px; top: 8px; width: 296px; display: flex; flex-direction: column; gap: 6px; }
+#bar button { position: relative; height: 100px; display: flex; align-items: center; gap: 14px; padding: 0 10px 6px; text-align: left; font-family: 'J', monospace; font-size: 34px; line-height: 32px; letter-spacing: 1px;
+  background: #131C40; color: #DCE6FF; border: 4px solid #05070F; box-shadow: inset 0 -6px #0A1024, inset 0 4px #24336A; cursor: pointer; white-space: normal; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#bar button b { flex: 0 0 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-weight: 400; font-size: 52px; line-height: 52px; padding-bottom: 6px; box-sizing: border-box;
+  background: #24336A; color: #FFE27A; border: 3px solid #05070F; }
+#bar button.on { background: #FFC440; color: #3A1A02; box-shadow: inset 0 -6px #E07A10, inset 0 4px #FFF0A8; }
+#bar button.on b { background: #3A1A02; color: #FFE27A; }
+#bar button:active { transform: translateY(3px); }
+#ctl { position: absolute; left: 8px; top: 556px; width: 1264px; height: 72px; display: flex; gap: 8px; align-items: stretch; }
+#ctl span { display: flex; align-items: center; padding: 0 6px 4px 4px; font-size: 30px; color: #C9D6F0; }
+#ctl button { min-width: 88px; padding: 0 16px 6px; font-family: 'J', monospace; font-size: 34px; line-height: 32px; background: #131C40; color: #DCE6FF; border: 4px solid #05070F;
+  box-shadow: inset 0 -6px #0A1024, inset 0 4px #24336A; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#ctl button.on { background: #FFC440; color: #3A1A02; box-shadow: inset 0 -6px #E07A10, inset 0 4px #FFF0A8; }
+#ctl button.wide { margin-left: auto; min-width: 200px; }
+</style></head><body>
+<div id="stage"><div id="wrap"><canvas id="st" width="1280" height="720"></canvas></div><div id="bar"></div><div id="ctl"></div></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/shell.js"></script><script src="../../../shared/people.js"></script>
+<script src="final.js"></script>
+<script>SHELL.mount({ stage: document.getElementById('stage'), fit: true, top: 'none', persist: true });</script>
+</body></html>

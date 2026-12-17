@@ -1,0 +1,161 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.96)}
+.card{transition:transform .2s cubic-bezier(.2,1.7,.4,1)}.card:hover{transform:translateX(-6px)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
+@keyframes floatUp{0%{transform:translateY(10px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(-70px) scale(1);opacity:0}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate(-46px,64px);opacity:0}}
+@keyframes beam{0%,100%{opacity:.55}50%{opacity:.9}}
+</style>
+</helmet>
+<div onMouseMove="{{move}}" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #060B16; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- ============ the place: a painted training ground. Everything in it moves as one camera ============ -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 652px 560px; {{cam}}">
+    <img src="/_blob/0689c597a0f73f33b9fc5da037dcdab4" alt="" style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 765px">
+    <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; {{tint}}"></div>
+    <sc-for list="{{motes}}" as="m" hint-placeholder-count="20"><div style="{{m.style}}"></div></sc-for>
+
+    <!-- on the floor: the glow of the cracks, the shadow, and the ring that counts the hits -->
+    <div style="position: absolute; {{backGlow}}"></div>
+    <div style="position: absolute; {{ringLine}}"></div>
+    <div style="position: absolute; {{floorGlow}}"></div>
+    <div style="position: absolute; {{shadow}}"></div>
+    <sc-for list="{{ticks}}" as="k" hint-placeholder-count="12"><div style="{{k.style}}"></div></sc-for>
+    <div style="position: absolute; {{aim}}"></div>
+    <div style="position: absolute; {{approach}}"></div>
+    <div style="position: absolute; {{dust}}"></div>
+
+    <!-- Sight Haki: the line on the floor is how far you can see. A ball only shows its path once it is past that line -->
+    <div style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 800px; pointer-events: none; {{dark}}"></div>
+    <div style="position: absolute; {{sightLine}}"></div>
+    <div style="position: absolute; {{sightTag}}">{{sightText}}</div>
+    <div style="position: absolute; {{ballShadow}}"></div>
+    <div style="position: absolute; {{ballPath}}"></div>
+    <div style="position: absolute; {{ballHalo}}"></div>
+    <img src="{{ballSrc}}" alt="" style="position: absolute; {{ballStyle}}">
+    <div style="position: absolute; {{swoosh}}"></div>
+
+    <!-- King's Haki: they drop when you look at them -->
+    <div style="position: absolute; {{roarRing}}"></div>
+    <sc-for list="{{crowd}}" as="e" hint-placeholder-count="0"><img src="{{e.src}}" alt="" style="position: absolute; {{e.style}}"></sc-for>
+    <img src="/_blob/9309680a207e9577aa4764f4287fc7d9" alt="" style="position: absolute; left: -28px; top: 60px; width: 1360px; height: 800px; object-fit: cover; pointer-events: none; mix-blend-mode: screen; {{boltStyle}}">
+
+    <!-- the thing you break: rendered in 3D, six stages of cracks, then a real shatter -->
+    <div style="position: absolute; overflow: hidden; {{objA}}"><img src="{{sheetS}}" alt="" style="position: absolute; max-width: none; {{imgA}}"></div>
+    <div style="position: absolute; overflow: hidden; {{objB}}"><img src="{{sheetS}}" alt="" style="position: absolute; max-width: none; {{imgB}}"></div>
+    <div style="position: absolute; overflow: hidden; {{boom}}"><img src="{{sheetB}}" alt="" style="position: absolute; max-width: none; {{imgBoom}}"></div>
+
+    <!-- your hit -->
+    <div style="position: absolute; {{comet}}"></div>
+    <div style="position: absolute; {{impact}}"></div>
+    <sc-for list="{{sparks}}" as="p" hint-placeholder-count="0"><div style="{{p.style}}"></div></sc-for>
+  </div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 170px; pointer-events: none; background: linear-gradient(180deg, rgba(3,6,14,.82), rgba(3,6,14,0))"></div>
+  <div style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 170px 40px rgba(0,0,0,.6)"></div>
+
+  <!-- header -->
+  <div style="position: absolute; left: 28px; top: 12px; display: flex; flex-direction: column; animation: drop .45s cubic-bezier(.2,1.4,.4,1) both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #A9BBDB">TRAINING</span>
+    <h1 style="margin: 0; font-family: 'Luckiest Guy', cursive; font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: 1px; color: #FFC440; -webkit-text-stroke: 3px #2A1406; paint-order: stroke fill">THE TRAINING GROUND</h1>
+  </div>
+  <div style="position: absolute; right: 28px; top: 14px; display: flex; align-items: center; gap: 7px; animation: drop .45s cubic-bezier(.2,1.4,.4,1) .08s both">
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 4px 12px; border-radius: 11px; background: rgba(8,14,28,.72); border: 1.5px solid rgba(140,165,210,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #A9BBDB">BUILD</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1.1; color: #DCE4F0">×6.20</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 16px; color: #7F92B6">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 4px 12px; border-radius: 11px; background: rgba(44,30,6,.85); border: 1.5px solid #FFC440; {{trainChip}}"><span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #FFE7A0">TRAINING</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1.1; color: #FFC440">×{{trainText}}</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 16px; color: #7F92B6">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 4px 12px; border-radius: 11px; background: rgba(8,14,28,.72); border: 1.5px solid rgba(140,165,210,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #A9BBDB">LEGACY</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1.1; color: #DCE4F0">×1.69</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 16px; color: #7F92B6">=</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 4px 14px; border-radius: 11px; background: linear-gradient(180deg, rgba(255,196,64,.3), rgba(255,196,64,.1)); border: 1.5px solid rgba(255,196,64,.75)"><span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #FFE7A0">YOUR POWER</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.05; color: #FFFFFF; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">×{{powerText}}</span></div>
+  </div>
+
+  <!-- what you are training, said plainly -->
+  <div style="position: absolute; left: 320px; top: 70px; width: 664px; text-align: center; pointer-events: none; animation: up .4s ease-out .15s both">
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1.1; letter-spacing: 1px; color: #FFFFFF; -webkit-text-stroke: 3px #0A1222; paint-order: stroke fill; display: inline-block; {{levelPop}}">{{headText}}</span>
+    <div style="font-size: 15px; font-weight: 800; text-shadow: 0 2px 8px #050A14, 0 0 2px #050A14; {{featStyle}}">{{featText}}</div>
+  </div>
+
+  <!-- left: your own numbers -->
+  <div style="position: absolute; left: 24px; top: 92px; width: 272px; box-sizing: border-box; padding: 14px 16px; border-radius: 18px; background: rgba(8,14,28,.66); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1.5px solid rgba(160,185,230,.32); box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .2s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; line-height: 14px; letter-spacing: 3px; color: #A9BBDB">THIS MAKES YOU</span>
+    <sc-for list="{{stats}}" as="x" hint-placeholder-count="4">
+      <div style="{{x.row}}">
+        <span style="{{x.dot}}"></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-family: Michroma, sans-serif; font-size: 8px; line-height: 11px; letter-spacing: 1.5px; white-space: nowrap; color: #A9BBDB">{{x.label}}</span>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; line-height: 24px; color: #FFFFFF; display: inline-block; transform-origin: 0 50%; {{x.nowStyle}}">{{x.now}}</span>
+        </div>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 16px; color: #7FE9F0; white-space: nowrap">{{x.next}}</span>
+      </div>
+    </sc-for>
+    <span style="font-size: 12px; font-weight: 700; text-align: center; color: #B9C7E0">The lit numbers go up every level.</span>
+  </div>
+  <div style="position: absolute; left: 24px; top: 420px; width: 272px; box-sizing: border-box; padding: 12px 16px; border-radius: 16px; background: rgba(8,14,28,.6); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1px solid rgba(160,185,230,.26); display: flex; flex-direction: column; gap: 7px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .28s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 3px; color: #FFC440">COMING UP</span>
+    <sc-for list="{{goals}}" as="g" hint-placeholder-count="3"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 12.5px; color: #FFE07A; width: 54px; flex: none">{{g.at}}</span><span style="font-size: 13px; font-weight: 800; color: #EEF2F8">{{g.text}}</span></div></sc-for>
+  </div>
+
+  <!-- the plaque under the object -->
+  <div style="position: absolute; left: 502px; top: 612px; width: 300px; height: 30px; box-sizing: border-box; border-radius: 10px; background: rgba(6,10,20,.82); border: 1.5px solid rgba(255,196,64,.55); display: flex; align-items: center; justify-content: center; gap: 10px; pointer-events: none">
+    <span style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; color: #FFE7A0; white-space: nowrap">{{objLabel}}</span>
+    <span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 11.5px; color: #C9D6EC; white-space: nowrap">{{leftText}}</span>
+  </div>
+
+  <!-- pressing anywhere in the scene is a press -->
+  <div role="button" aria-label="Press as the ring closes" onMouseDown="{{press}}" onTouchStart="{{press}}" style="position: absolute; left: 306px; top: 130px; width: 668px; height: 476px; cursor: pointer"></div>
+  <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 532px; top: 377px; width: 240px; height: 240px; border-radius: 50%; border: 4px solid #FFFFFF; box-shadow: 0 0 50px #FFE07A, inset 0 0 30px #FFE07A; pointer-events: none; animation: ring .7s ease-out both"></div>
+  </sc-if>
+  <sc-for list="{{comets}}" as="c" hint-placeholder-count="0"><div style="{{c.style}}"></div></sc-for>
+  <sc-for list="{{toasts}}" as="w" hint-placeholder-count="0"><div style="{{w.style}}">{{w.text}}</div></sc-for>
+  <sc-if value="{{dbgOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 330px; top: 140px; padding: 4px 10px; border-radius: 8px; background: #B00020; color: #fff; font: 700 12px monospace">{{dbgText}}</div></sc-if>
+  <sc-if value="{{awayOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 452px; top: 150px; width: 400px; text-align: center; pointer-events: none; animation: up .3s ease-out both"><span style="display: inline-block; padding: 7px 16px; border-radius: 10px; background: rgba(6,10,20,.85); border: 1.5px solid #FFC440; font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 2px; color: #FFE7A0">{{awayText}}</span></div>
+  </sc-if>
+
+  <!-- right: the four trainings, the scale, and the press -->
+  <div style="position: absolute; left: 984px; top: 92px; width: 272px; display: flex; flex-direction: column; gap: 6px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .3s both">
+    <sc-for list="{{rack}}" as="r" hint-placeholder-count="4">
+      <button class="card" aria-label="{{r.aria}}" onClick="{{r.pick}}" style="{{r.style}}">
+        <img src="{{r.icon}}" alt="" style="width: 42px; height: 40px; object-fit: contain; flex: none; {{r.iconStyle}}">
+        <span style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0">
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 17px; line-height: 1; letter-spacing: .5px; white-space: nowrap; {{r.nameStyle}}">{{r.name}}</span>
+          <span style="font-size: 11px; font-weight: 700; text-align: left; line-height: 1.15; color: #C9D6EC">{{r.what}}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1; white-space: nowrap; {{r.lvStyle}}">{{r.lv}}</span><span style="font-size: 9.5px; font-weight: 900; white-space: nowrap; {{r.subStyle}}">{{r.sub}}</span></span>
+      </button>
+    </sc-for>
+    <div style="margin-top: 2px; padding: 10px 10px 8px; border-radius: 14px; background: rgba(8,14,28,.66); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1px solid rgba(160,185,230,.26); display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2px; color: #FFC440; white-space: nowrap">{{scaleTitle}}</span>
+      <div style="display: flex; gap: 4px">
+        <sc-for list="{{scale}}" as="f" hint-placeholder-count="5">
+          <div style="{{f.box}}">
+            <img src="{{f.thumb}}" alt="" style="width: 42px; height: 42px; object-fit: contain; {{f.thumbStyle}}">
+            <span style="font-size: 8px; font-weight: 900; letter-spacing: .2px; {{f.nameStyle}}">{{f.name}}</span>
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 12px; line-height: 1; {{f.lvStyle}}">{{f.lv}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top: 2px; display: flex; align-items: center; gap: 10px">
+      <button class="buy" aria-label="Press as the ring closes for a perfect hit" onMouseDown="{{press}}" onTouchStart="{{press}}" style="flex: 1; height: 62px; border-radius: 14px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; {{btnGlow}}">
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 26px; letter-spacing: 1.5px; color: #2A1406">{{verb}}</span>
+        <span style="font-size: 10.5px; font-weight: 800; color: #5A3A08">as the ring closes</span>
+      </button>
+      <div style="width: 92px; padding: 6px 0; border-radius: 12px; background: rgba(8,14,28,.66); border: 1px solid rgba(160,185,230,.26); display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.05">
+        <span style="font-family: Michroma, sans-serif; font-size: 7px; letter-spacing: 1.5px; color: #A9BBDB">EACH HIT IS</span>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; {{streakStyle}}">×{{streakText}}</span>
+        <span style="font-size: 9.5px; font-weight: 800; color: #B9C7E0; white-space: nowrap">{{streakNote}}</span>
+      </div>
+    </div>
+  </div>
+

@@ -1,0 +1,100 @@
+G14-03 | 6 | Y | Cap joke, explosion, funny
+G03-35 | 5 | N | Two numbers, meh
+G16-31 | 6 | Y | Weird pulsing fruit, want story
+G19-09 | 6 | Y | Sea King reveal lands, loud
+G14-48 | 5 | N | Mix confusing, chest funny
+G03-48 | 5 | N | Testing format tired, eclipse nice
+G20-40 | 4 | N | Scroll-to-end bait, tired
+G17-38 | 5 | N | Idle stare, slow
+G04-41 | 4 | N | Logo, who cares
+G19-40 | 5 | N | Captain face funny, meh
+G15-27 | 4 | N | Guessing, no pull
+G08-03 | 5 | N | Tier lists everywhere, dull
+G18-14 | 6 | N | Secret initials, curious
+G14-22 | 4 | N | Rod compare, boring
+G12-26 | 5 | N | Satisfying stamp, nothing else
+G02-17 | 6 | Y | Leg in sea, funny
+G02-31 | 7 | Y | Giant face, boat, great image
+G07-35 | 5 | N | Funny twist, slow
+G05-36 | 5 | N | Dark monster, mild
+G19-21 | 6 | Y | Slow blink creepy, funny
+G14-45 | 4 | N | Logo sinking, dull
+G11-33 | 5 | N | Meme format, fish eyes ok
+G18-45 | 5 | N | Map theory, mild
+G10-27 | 6 | N | Teaser, want to see
+G07-13 | 4 | N | Rating joke, meh
+G15-10 | 3 | N | Counting rods, nothing
+G19-18 | 5 | N | Captain sits, meh
+G19-45 | 6 | Y | Bubble says one more, creepy funny
+G11-10 | 7 | Y | Sandwich catches Kraken, lol
+G13-46 | 6 | Y | Eclipse plus lantern, funny
+G08-19 | 5 | N | Boarder list, meh
+G01-23 | 4 | N | Fish paying me, too long
+G18-01 | 7 | Y | Duck leak, want more
+G20-06 | 6 | N | Chest narrator cute, long
+G05-22 | 3 | N | Economy talk, boring
+G15-37 | 4 | N | Eyelids, meh
+G16-48 | 4 | N | Testing format, report card
+G12-01 | 5 | Y | Slow lid slam, nice loop
+G17-11 | 4 | N | Too many bits
+G10-21 | 3 | N | Quest talk, boring
+G12-31 | 5 | N | Quiet eclipse, pretty
+G17-15 | 6 | N | Face blinks, want story
+G13-34 | 6 | Y | Big fight, damage numbers
+G03-50 | 5 | N | Decide, okay
+G16-34 | 5 | N | Kraken pop, rules joke meh
+G04-45 | 6 | Y | Fast montage, Great Wave
+G15-11 | 3 | N | Pause bait, scroll
+G07-34 | 6 | Y | Lightning chest, calm ruby
+G03-34 | 5 | N | Crack, neat
+G13-33 | 5 | N | Winks, test pops
+G13-50 | 3 | N | Lore testing, nobody cares
+G03-30 | 4 | N | Rods tier, boring
+G14-47 | 7 | Y | Vortex, fish flying, big
+G08-34 | 6 | Y | Chest openings, black hole end
+G09-26 | 5 | N | Dev log crack
+G11-37 | 5 | N | Quest in crate, funny quiet
+G16-20 | 6 | Y | Crab explodes, funny
+G05-43 | 4 | N | Guess damage, boring
+G04-11 | 6 | Y | Rainbow fish flash, want
+G12-25 | 4 | N | Ring loop, meh
+G01-15 | 6 | Y | Shell slow, deadpan funny
+G02-43 | 4 | N | Tea shelf, long
+G10-15 | 3 | N | Comment challenge, no
+G09-14 | 5 | N | Before after, fine
+G20-42 | 4 | N | Question, chest blurry
+G01-29 | 4 | N | Fish wonder, too much
+G18-37 | 5 | N | Oil trail, ok
+G16-49 | 4 | N | Testing, fish is bug
+G15-36 | 4 | N | Wheel spin, F joke
+G13-18 | 7 | Y | Lantern with face, creepy good
+G19-22 | 5 | N | Quiet crew, okay
+G18-02 | 6 | Y | Horizon eye, creepy
+G20-33 | 4 | N | Cooler brother, cringe-ish
+G03-20 | 6 | Y | Eleven mythical, slam, hook
+G20-32 | 4 | N | Lawyer joke, sword static
+G04-43 | 5 | N | Black frame, nice, quiet
+G03-29 | 5 | N | Dice chest, pick side
+G09-16 | 5 | N | Sad bubble pop, funny
+G11-05 | 5 | N | Testing again, Maw rising
+G19-50 | 5 | N | Sad laugh, chest float
+G18-22 | 4 | N | Economy joke, meh
+G18-03 | 6 | Y | Don't go below, ominous
+G14-01 | 7 | Y | Sea splits, boarders fall
+G04-07 | 3 | N | Rate it, fine
+G17-45 | 6 | Y | Eye opens, not yet, creepy
+G02-37 | 6 | Y | Timer, lure bites, funny
+G09-13 | 4 | N | Fake-out, tired
+G10-06 | 4 | N | Comment reply, boot
+G16-46 | 4 | N | Testing format again
+G05-03 | 7 | Y | Dark line, red eye, creepy
+G05-35 | 5 | N | Growing rod, skeleton hand
+G06-36 | 3 | N | Weird TTS, cringe
+G17-10 | 5 | N | Long story, golden
+G18-27 | 5 | N | Negative pearls funny
+G12-32 | 5 | N | Shell open, simple
+G11-47 | 6 | Y | Two bosses, hot pearl
+G07-49 | 5 | N | Versus, bad choice joke
+G15-30 | 3 | N | Pause bait, scroll
+G06-37 | 6 | Y | Fast weapons, flash
+G11-18 | 5 | N | Chest story, meh

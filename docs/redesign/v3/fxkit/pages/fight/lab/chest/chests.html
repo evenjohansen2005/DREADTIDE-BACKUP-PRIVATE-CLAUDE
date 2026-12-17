@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE CHEST MODELS (brief 094)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#0B0A14;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#bar{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;gap:6px;align-items:stretch;justify-content:center;padding:0 8px 6px;box-sizing:border-box}
+#bar button{font:inherit;font-size:22px;line-height:1;padding:0 12px 2px;background:#1A1830;color:#F4ECD8;border:3px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer}
+#bar button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -3px #E07A10,inset 0 2px #FFF0A8}
+#bar .sep{width:14px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas>
+<div id="bar"><button class="st on" data-s="closed">CLOSED</button><button class="st" data-s="open">OPEN</button><div class="sep"></div>
+<button class="sz on" data-z="fight">FIGHT SIZE</button><button class="sz" data-z="reveal">REVEAL SIZE</button></div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../art/seaking/sculpt.js"></script><script src="../art/seaking/kit.js"></script>
+<script src="chests.js"></script>
+<script>
+/* dev page (brief 094): all 10 chest models on the deck. FIGHT SIZE: the 640 x 360 art scene at 2x, chests about 70 screen px wide next to the captain.
+   REVEAL SIZE: the baked models at 1:1 (about 220 px wide) over the dimmed deck. ?state=open|closed&size=fight|reveal&labels=0&t=ms (a still for the sheets). */
+(function () {
+  var Q = new URLSearchParams(location.search), state = Q.get('state') || 'closed', size = Q.get('size') || 'fight', labels = Q.get('labels') !== '0', still = Q.has('t') ? +Q.get('t') : null;
+  var V = document.getElementById('view'), g = V.getContext('2d'); g.imageSmoothingEnabled = false;
+  var art = document.createElement('canvas'); art.width = 640; art.height = 360; var a = art.getContext('2d'); a.imageSmoothingEnabled = false;
+  var IMG = {}, n = 0, me = null, ready = false, T = CHESTS.types, NAMES = { regular: 'DECKHAND', gold: 'MERCHANT', diamond: 'GLACIER', ruby: 'BLOOD-SUN', deepsea: 'ABYSS' };
+  ['sky', 'ship', 'us', 'deck'].forEach(function (k) { var im = new Image(); im.onload = function () { n++; }; im.src = 'deck-' + k + '.png'; IMG[k] = im; });
+  var bakeMs = CHESTS.bakeAll();
+  function scene(c) { ['sky', 'ship', 'us', 'deck'].forEach(function (k) { if (IMG[k].complete) c.drawImage(IMG[k], 0, 0); }); }
+  var FIGHT = 70 / 220;   // the chest at fight size: about 70 screen px = 35 art px
+  function frame(t) {
+    var t0 = performance.now();
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+    if (size === 'fight') {
+      a.clearRect(0, 0, 640, 360); scene(a);
+      if (me) PEOPLE.draw(a, me, 58, 318, { size: 'stage', anim: 'idle', tick: 0, noWeapon: true });
+      T.forEach(function (ty, i) { var x = 150 + i * 106; CHESTS.draw(a, ty, 'A', x - 22, 276, FIGHT * 0.5, t, state); CHESTS.draw(a, ty, 'B', x + 22, 322, FIGHT * 0.5, t, state); });
+      g.drawImage(art, 0, 0, 1280, 720);
+    } else {
+      g.drawImage(IMG.sky, 0, 0, 1280, 720); g.drawImage(IMG.ship, 0, 0, 1280, 720); g.drawImage(IMG.us, 0, 0, 1280, 720); g.drawImage(IMG.deck, 0, 0, 1280, 720);
+      g.fillStyle = 'rgba(10,6,20,0.55)'; g.fillRect(0, 0, 1280, 720);
+      T.forEach(function (ty, i) { var x = 128 + i * 256; CHESTS.draw(g, ty, 'A', x, 300, 1, t, state); CHESTS.draw(g, ty, 'B', x, 628, 1, t, state); });
+    }
+    var drawMs = performance.now() - t0;
+    if (labels) { g.font = "22px 'Jersey 25'"; g.textBaseline = 'top'; g.textAlign = 'center';
+      T.forEach(function (ty, i) { var x = size === 'fight' ? (150 + i * 106) * 2 : 128 + i * 256, y = size === 'fight' ? 236 : 8; g.fillStyle = 'rgba(11,10,20,0.75)'; var w = g.measureText(NAMES[ty]).width + 14; g.fillRect(x - w / 2, y, w, 26); g.fillStyle = '#F4ECD8'; g.fillText(NAMES[ty], x, y + 2); });
+      g.textAlign = 'left'; var hint = size === 'fight' ? 'A back row, B front row' : 'A top row, B bottom row', hw = g.measureText(hint).width + 14; g.fillStyle = 'rgba(11,10,20,0.75)'; g.fillRect(8, 682, hw, 26); g.fillStyle = '#F4ECD8'; g.fillText(hint, 15, 684); }
+    return drawMs;
+  }
+  var DRAW = [];
+  function loop(now) { if (ready) DRAW.push(frame(still === null ? now : still)); if (DRAW.length > 240) DRAW.shift(); requestAnimationFrame(loop); }
+  document.querySelectorAll('#bar .st').forEach(function (b) { b.classList.toggle('on', b.dataset.s === state); b.onclick = function () { state = b.dataset.s; document.querySelectorAll('#bar .st').forEach(function (c) { c.classList.toggle('on', c === b); }); }; });
+  document.querySelectorAll('#bar .sz').forEach(function (b) { b.classList.toggle('on', b.dataset.z === size); b.onclick = function () { size = b.dataset.z; document.querySelectorAll('#bar .sz').forEach(function (c) { c.classList.toggle('on', c === b); }); }; });
+  PEOPLE.ready(function () { me = PEOPLE.avatar(); (document.fonts ? document.fonts.load("22px 'Jersey 25'") : Promise.resolve()).then(function () { var w = setInterval(function () { if (n === 4) { clearInterval(w); ready = true; } }, 30); }); });
+  requestAnimationFrame(loop);
+  window.CHESTPAGE = { ready: function () { return ready && DRAW.length > 5; }, bakeMs: bakeMs, times: CHESTS.times, drawMs: function () { var s = DRAW.slice(-60).sort(function (p, q) { return p - q; }); return { median: +s[s.length >> 1].toFixed(2), max: +s[s.length - 1].toFixed(2), n: s.length }; },
+    set: function (st, sz, lb, t) { state = st; size = sz; labels = lb; still = t; } };
+})();
+</script></body></html>

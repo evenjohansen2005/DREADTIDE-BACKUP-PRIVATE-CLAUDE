@@ -1,0 +1,184 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DREADTIDE skill: THE SEVENTH DOOR</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}html,body{margin:0;background:#000;overflow:hidden}#view{display:block;height:100vh;width:auto;margin:0 auto;image-rendering:pixelated}</style></head><body>
+<canvas id="view"></canvas>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script><script src="../../fight/lab/swarm/m1-enemies/m1_cast.js"></script><script src="kit.js"></script>
+<script>
+/* THE SEVENTH DOOR (JOB E2, brief 203 section 7). 4.8 s. ?v=1 = native 9:16 (180 x 320 art px at 6x); default 16:9 (320 x 180 at 6x). ?t=<ms> = one frame.
+   0.00 night on the deck; a great sea-door hangs in the sky on chains, light leaking red-white round its edges, a brass 7 burning on it (the hook frame)
+   0.20 name band THE SEVENTH DOOR! (MYTHICAL)    0.60 the door strains: cracks widen, it shakes; the captain winds up and cuts upward
+   1.00 SLAM OPEN: 2 coral flash frames, shake, hit-stop; the world turns red, rays and wind pour toward the doorway
+   1.25-3.15 seven boarders are torn off the deck one by one, black against the light, and pulled through; each lights one of the seven brass studs on the arch; +1,111 each, the total ticks up
+   3.35 the door SLAMS SHUT (shake, red flash, dust)     3.50 7,777 slams in gold, held; the door rises back into the dark */
+(function () {
+  var K = SKB, R = K.R, DUR = 4800, GOLD = '#FFD23C', GOLDD = '#FF8A2C', MYTH = '#FF2E63', CORAL = '#FF8A7A', HOT = '#FFE0D6', CORE = '#FFF6F0', DEEP = '#7A1030', SILC = '#1A0610';
+  var L = {}, ME, FOES = [], DEB = [], WIND = [];
+  var STOPS = [[1066, 90], [3440, 80]], gt = K.warp(STOPS);
+  var OPEN = 1000, SHUT = 3350, BOOM = 3440, NUM = 3520;
+
+  function boot(W, H, V) {
+    var P = window.PEOPLE; ME = P.avatar();
+    L.GY = V ? 250 : 160; L.M = 12; L.hx = V ? 32 : 58;
+    L.dw = V ? 88 : 76; L.dh = V ? 132 : 112; L.dcx = V ? 98 : 204; L.dtop = V ? 30 : 6;
+    L.dcy = L.dtop + L.dh * 0.58;
+    var ids = ['m1_kelp', 'm1_brawler', 'm1_captain', 'm1_barnacle', 'm1_netter', 'm1_anchor', 'm1_grunt'];
+    var xs = V ? [70, 150, 98, 170, 124, 84, 160] : [132, 288, 176, 252, 214, 152, 232], dys = V ? [-6, -6, -6, 0, 0, 2, 3] : [-5, -6, -6, 0, 0, 2, 2];
+    // one every 250 ms; the 7th is through at 3.24 s, before the door shuts
+    FOES = ids.map(function (id, i) { return { h: P.enemy(id), x: xs[i], dy: dys[i], i: i, tp: 1220 + i * 250, side: i & 1 ? 1 : -1 }; });
+    var r = K.rng(3); for (var k = 0; k < 10; k++) DEB.push({ x: r() * W, y: L.GY - 4 - r() * 16, tp: 1150 + r() * 2000, kind: k % 3, s: r() });
+    for (k = 0; k < 70; k++) WIND.push([r(), r(), r()]);
+  }
+
+  /* ---------------- the door: frame, leaf (open 0..1 = swung away), studs lit n */
+  function arch(cx, top, w, h, inset) { var rr = w / 2 - inset, pts = [], k; for (k = 0; k <= 16; k++) { var a = Math.PI + k / 16 * Math.PI; pts.push([cx + Math.cos(a) * rr, top + w / 2 + Math.sin(a) * rr * 0.8]); } pts.push([cx + rr, top + h]); pts.push([cx - rr, top + h]); return pts; }
+  function door(g, t, gm, cx, top, w, h, open, studs, lit, inv) {
+    cx = R(cx); top = R(top);
+    var DW = '#2E1C14', DWL = '#5A3A24', DWD = '#160C08', BR = '#B07A2C', BRL = '#E8B050', IRON = '#2A2A36', IRONL = '#5A5A6E';
+    if (inv) { K.poly(g, arch(cx, top, w, h, -2), SILC); return; }
+    // chains up into the dark
+    [-1, 1].forEach(function (sd) { var x0 = cx + sd * (w / 2 - 6), sw = R(Math.sin(gm / 140 + sd) * (gm < OPEN ? 1 : 0)); for (var y = top + 6; y > -30; y -= 5) { g.fillStyle = '#1A1A22'; g.fillRect(x0 - 2 + sw, y - 3, 4, 4); g.fillStyle = IRONL; ((y / 5) & 1) ? g.fillRect(x0 - 1 + sw, y - 4, 2, 5) : g.fillRect(x0 - 2 + sw, y - 2, 4, 2); } });
+    // the frame (outer arch), brass trim
+    K.poly(g, arch(cx, top, w, h, -3), '#0A0606');
+    K.poly(g, arch(cx, top, w, h, -2), DWD); K.poly(g, arch(cx, top, w, h, 0), DW);
+    K.poly(g, arch(cx, top, w, h, 3), BR); K.poly(g, arch(cx, top, w, h, 4), DWD);
+    var iw = w - 10, ix = cx - iw / 2, it = top + 5, ih = h - 5;
+    // the doorway: either the leaf, or the light behind it
+    if (open > 0.02) {
+      // the light, in flat bands from the edge to a white core
+      var bands = [DEEP, MYTH, CORAL, HOT, CORE];
+      bands.forEach(function (c, i) { K.poly(g, arch(cx, top, w, h, 5 + i * (iw / 2 - 2) / 5.4), c); });
+      // a swirl turning in the light: 3 arms of hot pixels
+      g.fillStyle = '#FFFFFF'; for (var arm = 0; arm < 3; arm++) for (var q = 0; q < 40; q++) { var an = arm * 2.094 + q * 0.16 - gm / 140, rad = q * (iw / 2) / 40; var sx = cx + Math.cos(an) * rad, sy = top + h * 0.56 + Math.sin(an) * rad * 1.5; g.fillStyle = q < 14 ? '#FFFFFF' : q < 26 ? MYTH : DEEP; var sz = q < 14 ? 2 : 3; g.fillRect(R(sx) - 1, R(sy) - 1, sz, sz); }
+      // the leaf, swung back on its left hinge: a narrowing slab
+      var lw = R(iw * Math.cos(open * Math.PI * 0.47)); if (lw > 0) { g.fillStyle = DWD; g.fillRect(R(ix), it + R(iw / 2 * 0.2), lw, ih - R(iw / 2 * 0.2)); g.fillStyle = DW; for (var px = 0; px < lw; px += 3) g.fillRect(R(ix) + px, it + R(iw * 0.1) + 1, 2, ih - R(iw * 0.1) - 2); g.fillStyle = '#0A0606'; g.fillRect(R(ix) + lw, it + R(iw * 0.1), 2, ih - R(iw * 0.1)); }
+    } else {
+      // the closed leaf: planks, two iron bands, the brass 7 plate, the keyhole
+      K.poly(g, arch(cx, top, w, h, 5), DW);
+      g.save(); g.beginPath(); var A = arch(cx, top, w, h, 5); g.moveTo(A[0][0], A[0][1]); A.forEach(function (p) { g.lineTo(p[0], p[1]); }); g.closePath(); g.clip();
+      for (var x = R(ix); x < ix + iw; x += 6) { g.fillStyle = DWD; g.fillRect(x, it, 1, ih); g.fillStyle = DWL; g.fillRect(x + 1, it, 1, ih); }
+      [0.36, 0.78].forEach(function (f) { var by = R(top + h * f); g.fillStyle = IRON; g.fillRect(R(ix), by, R(iw), 4); g.fillStyle = IRONL; g.fillRect(R(ix), by, R(iw), 1); g.fillStyle = '#8A8AA0'; for (var x2 = R(ix) + 3; x2 < ix + iw; x2 += 7) g.fillRect(x2, by + 2, 1, 1); });
+      g.restore();
+      // the plate and its 7
+      var pw = R(w * 0.42), ph = R(w * 0.48), pxx = cx - R(pw / 2), pyy = R(top + h * 0.42); g.fillStyle = '#0A0606'; g.fillRect(pxx - 1, pyy - 1, pw + 2, ph + 2); g.fillStyle = BR; g.fillRect(pxx, pyy, pw, ph); g.fillStyle = BRL; g.fillRect(pxx, pyy, pw, 1); g.fillRect(pxx, pyy, 1, ph);
+      K.text(g, '7', cx, pyy + ph / 2 - 1, R(ph * 1.25), GOLD, GOLDD, { ow: 1, oc: '#3A1A06' });
+      // keyhole with light
+      var ky = R(top + h * 0.86); g.fillStyle = '#0A0606'; g.fillRect(cx - 2, ky - 2, 4, 4); g.fillRect(cx - 1, ky + 2, 2, 4); g.fillStyle = lit > 0.5 ? CORE : CORAL; g.fillRect(cx - 1, ky - 1, 2, 2); g.fillRect(cx, ky + 2, 1, 3);
+      // light leaking at the seam round the leaf and through the cracks (it grows while the door strains)
+      var leak = lit; if (leak > 0) { var A2 = arch(cx, top, w, h, 5), lw2 = leak > 0.66 ? 2 : 1; g.fillStyle = leak > 0.5 ? HOT : CORAL; for (var k = 0; k < A2.length; k++) { var a1 = A2[k], a2 = A2[(k + 1) % A2.length]; K.line(g, a1[0], a1[1], a2[0], a2[1], lw2); }
+        // cracks: jagged lines of light through the planks
+        var nc = Math.floor(leak * 5); for (var c = 0; c < nc; c++) { var x0 = ix + 4 + c * iw / 5, y0 = it + 10 + (c % 2) * 20, rr = K.rng(c + 5); g.fillStyle = c % 2 ? HOT : CORAL; for (var s = 0; s < 14; s++) { x0 += (rr() - 0.5) * 3; y0 += 2; g.fillRect(R(x0), R(y0), 2, 2); } } }
+    }
+    // the seven brass studs round the arch; each boarder taken lights one
+    for (var sI = 0; sI < 7; sI++) { var an2 = Math.PI + (sI + 0.5) / 7 * Math.PI, sx2 = cx + Math.cos(an2) * (w / 2 - 1.5), sy2 = top + w / 2 + Math.sin(an2) * (w / 2 - 1.5) * 0.8; g.fillStyle = '#0A0606'; g.fillRect(R(sx2) - 2, R(sy2) - 2, 4, 4); g.fillStyle = sI < studs ? GOLD : '#6A4A20'; g.fillRect(R(sx2) - 1, R(sy2) - 1, 2, 2); if (sI < studs) { g.fillStyle = '#FFF6C0'; g.fillRect(R(sx2) - 1, R(sy2) - 1, 1, 1); } }
+    // kelp and barnacles on the sill
+    g.fillStyle = '#2E5A2A'; [[-0.42, 10], [-0.2, 6], [0.15, 12], [0.4, 8]].forEach(function (k2) { var kx = R(cx + k2[0] * w); for (var y = 0; y < k2[1]; y++) g.fillRect(kx + R(Math.sin((y + gm / 120) / 3) * 1.5), top + h + y, 2, 1); });
+    g.fillStyle = '#C8C0A8'; for (var b = 0; b < 9; b++) { var bx = R(cx - w / 2 + 2 + b * (w - 4) / 8); g.fillRect(bx, top + h - 2 + (b & 1), 3, 2); }
+    // drips
+    g.fillStyle = '#6A8AC0'; for (var d = 0; d < 4; d++) { var da = (gm + d * 237) % 600, dx = R(cx - w / 2 + 6 + d * (w - 12) / 3); g.fillRect(dx, top + h + 2 + R(da * 0.06), 1, 2); }
+  }
+
+  /* light rays from the doorway, hard wedges, added */
+  function rays(g, cx, cy, W, H, gm, a) {
+    g.save(); g.globalCompositeOperation = 'lighter'; var n = 12, Lr = Math.max(W, H) * 1.3;
+    for (var k = 0; k < n; k++) { var an = k / n * Math.PI * 2 + gm / 1400, wd = 0.09 + 0.04 * (k % 3); g.globalAlpha = a * (k % 2 ? 0.16 : 0.26);
+      K.poly(g, [[cx, cy], [cx + Math.cos(an - wd) * Lr, cy + Math.sin(an - wd) * Lr], [cx + Math.cos(an + wd) * Lr, cy + Math.sin(an + wd) * Lr]], k % 2 ? MYTH : CORAL); }
+    g.restore();
+  }
+
+  function render(g, t, W, H, V) {
+    var gm = gt(t), GY = L.GY, M = L.M, dcx = L.dcx, dcy = L.dcy;
+    var sh = K.shake([[600, 1, 400], [1000, 7, 560], [1400, 2, 2000], [BOOM, 9, 600], [NUM, 4, 300]].concat(FOES.map(function (f) { return [f.tp, 2, 140]; })), t);
+    var isOpen = gm >= OPEN && gm < BOOM, inv = (t >= OPEN && t < OPEN + 66), redF = t >= BOOM && t < BOOM + 66;
+    var opn = gm < OPEN ? 0 : gm < SHUT ? K.eo(K.seg(gm, OPEN, OPEN + 100)) : 1 - K.ei(K.seg(gm, SHUT, BOOM));
+    var studs = FOES.filter(function (f) { return gm >= f.tp + 520; }).length;
+    g.save(); g.translate(sh[0], sh[1]);
+    if (inv) { g.fillStyle = '#FFD8CC'; g.fillRect(-M, -M, W + 2 * M, H + 2 * M); } else g.drawImage(K.deck(W, H, GY, isOpen ? 'red' : 'dark', M), -M, -M);
+    var p = isOpen ? K.PALS.red : K.PALS.dark;
+    // the door position: it sinks in from above at the start; rises away at the end
+    var dtop = L.dtop - R((1 - K.eo(K.seg(gm, -300, 700))) * 22) - R(K.ei(K.seg(gm, 3650, 4500)) * (L.dtop + L.dh + 30));
+    var dc = dcy + (dtop - L.dtop);
+    // glow round the door (flat lenses)
+    if (!inv) {
+      if (isOpen) { K.eglow(g, dcx, dc, W * 0.9, H * 0.75, CORAL, 0.55, 5); rays(g, dcx, dc, W, H, gm, 1); }
+      else { var lit = gm < OPEN ? 0.35 + 0.65 * K.seg(gm, 500, 980) : 0.3 * (1 - K.seg(gm, BOOM, BOOM + 500)); K.eglow(g, dcx, dc, L.dw * 1.4, L.dh * 0.9, MYTH, 0.3 * lit + 0.05, 4); if (gm < OPEN) rays(g, dcx, dc, W, H, gm * 0.3, 0.25 + 0.35 * lit); }
+    }
+    // mast + lantern (the lantern goes out when the door opens... it is pulled in)
+    var mx = V ? 10 : 18; if (!inv) { K.mast(g, mx, GY, H, p); if (gm < 2200) K.lantern(g, mx + 6, GY - 44, isOpen ? '#FFE0C0' : '#FF6A3C', true); }
+    // wind streaks toward the door
+    if (isOpen && !inv) WIND.forEach(function (w, i) { var a = ((gm / 700 + w[2]) % 1), sx = w[0] * W, sy = w[1] * H, x = K.lerp(sx, dcx, K.ei(a)), y = K.lerp(sy, dc, K.ei(a)), dx = dcx - sx, dy = dc - sy, d = Math.hypot(dx, dy) || 1, ln = 4 + w[2] * 10;
+      g.fillStyle = i % 3 ? '#FFB0A0' : HOT; K.line(g, x, y, x - dx / d * ln, y - dy / d * ln, i % 4 ? 1 : 2); });
+    // the door
+    var leak = gm < OPEN ? K.clamp(0.35 + K.seg(gm, 400, 980) * 0.65, 0, 1) : gm >= BOOM ? 1 - K.seg(gm, BOOM, BOOM + 600) : 1;
+    var trem = gm > 600 && gm < OPEN ? R((K.hash(R(gm / 33), 1, 2) - 0.5) * 2) : 0;
+    door(g, t, gm, dcx + trem, dtop, L.dw, L.dh, opn, studs, leak, inv);
+    // debris pulled in
+    if (isOpen && !inv) DEB.forEach(function (d) { var a = (gm - d.tp) / 600; if (a < 0 || a > 1) return; var x = K.lerp(d.x, dcx, K.ei(a)), y = K.lerp(d.y, dc, K.ei(a)) - Math.sin(a * Math.PI) * 20; g.fillStyle = SILC; if (d.kind === 0) g.fillRect(R(x) - 4, R(y) - 1, 8, 3); else if (d.kind === 1) g.fillRect(R(x) - 2, R(y) - 2, 5, 5); else K.line(g, x - 4, y + 2, x + 4, y - 2, 2); });
+    // the boarders: idle, then each torn off the deck and pulled through
+    var list = FOES.slice().sort(function (a, b) { return a.dy - b.dy; });
+    list.forEach(function (f) {
+      var a = gm - f.tp, fy = GY + f.dy, x = f.x, an = 'idle', tk = Math.floor(gm / 100 + f.i) % 8;
+      if (a > 520) return;
+      if (gm >= OPEN && a < 0) { an = 'hit'; tk = 1; x += R(Math.sin(gm / 40 + f.i) * 1); }           // straining against the pull
+      var rimC = isOpen ? CORAL : MYTH;
+      if (a >= 0) {
+        var lift = K.seg(a, 0, 140), fly = K.ei(K.seg(a, 140, 520)), cxp = (x + dcx) / 2 + f.side * 40, cyp = Math.min(fy - 70, dc + 30);
+        var bx = (1 - fly) * (1 - fly) * x + 2 * (1 - fly) * fly * cxp + fly * fly * dcx, by = (1 - fly) * (1 - fly) * (fy - lift * 12) + 2 * (1 - fly) * fly * cyp + fly * fly * (dc + 26);
+        an = a < 140 ? 'hurt_air' : 'tumble'; tk = a < 140 ? 1 : Math.floor(a / 50);
+        // after-images along the path
+        if (!inv) for (var k = 3; k >= 1; k--) { var fa = K.ei(K.seg(a - k * 40, 140, 520)); if (fa <= 0) continue; var ax = (1 - fa) * (1 - fa) * x + 2 * (1 - fa) * fa * cxp + fa * fa * dcx, ay = (1 - fa) * (1 - fa) * (fy - 12) + 2 * (1 - fa) * fa * cyp + fa * fa * (dc + 26); K.drawFig(g, f.h, ax, ay, { anim: 'tumble', tick: Math.floor((a - k * 40) / 50), flip: true, fill: k === 1 ? DEEP : '#4A0A1E', alpha: 0.5 }); }
+        K.drawFig(g, f.h, bx, by, { anim: an, tick: tk, flip: true, fill: inv ? SILC : SILC, rim: inv ? undefined : HOT, rimDir: [[0, -1], [1, 0]] });
+        return;
+      }
+      if (inv) { K.drawFig(g, f.h, x, fy, { anim: an, tick: tk, flip: true, fill: SILC }); return; }
+      if (isOpen) K.drawFig(g, f.h, x, fy, { anim: an, tick: tk, flip: true, fill: SILC, rim: rimC, rimDir: [[0, -1], [1, 0]] });
+      else K.drawFig(g, f.h, x, fy, { anim: an, tick: tk, flip: true, rim: rimC, rimDir: [[0, -1]] });
+    });
+    // the doorway eats them: the light in front of the arrival point (drawn again over the arriving bodies' tails)
+    FOES.forEach(function (f) { var a = gm - f.tp - 520; if (a >= 0 && a < 220 && !inv) { K.ring(g, dcx, dc + 20, 6 + a * 0.12, 2, a < 110 ? CORE : CORAL); K.disc(g, dcx, dc + 20, Math.max(0, 7 - a * 0.05), CORE); } });
+    // the captain: winds up, cuts upward at the door, braces against the wind, victory after the slam
+    var an = 'windup', tk = Math.min(7, Math.floor(gm / 100));
+    if (gm >= 760 && gm < OPEN) { an = 'attack'; tk = Math.min(5, Math.floor((gm - 760) / 45)); }
+    else if (gm >= OPEN && gm < BOOM) { an = 'crouch'; tk = 2; }
+    else if (gm >= BOOM) { an = 'victory'; tk = Math.min(11, 1 + Math.floor((gm - BOOM) / 90)); }
+    var hxp = L.hx + (gm >= OPEN && gm < BOOM ? R(Math.sin(gm / 30) * 0.6) : 0);
+    if (inv) K.drawFig(g, ME, hxp, GY, { anim: an, tick: tk, fill: SILC });
+    else K.drawFig(g, ME, hxp, GY, { anim: an, tick: tk, rim: isOpen ? HOT : MYTH, rimDir: [[1, 0], [0, -1]] });
+    // the slam: dust burst round the closed door
+    var ba = gm - BOOM; if (ba >= 0 && ba < 500) { var u = ba / 500; for (var k2 = 0; k2 < 16; k2++) { var an2 = k2 / 16 * Math.PI * 2 + K.hash(k2, 1, 9), rr = L.dw * 0.5 + K.eo(u) * (20 + 40 * K.hash(k2, 2, 9)); K.disc(g, dcx + Math.cos(an2) * rr, dc + Math.sin(an2) * rr * 0.9, (1 - u) * 6 + 1, u < 0.3 ? '#8A6A6A' : '#4A3A44'); } }
+    g.restore();
+    // full-screen flashes: 2 coral frames on the open (figures and door black), 2 red-tinted frames on the slam
+    if (redF) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.45; g.fillStyle = MYTH; g.fillRect(0, 0, W, H); g.restore(); }
+    numbers(g, t, gm, W, H, V, sh, dc);
+    band(g, t, W, H, V);
+  }
+
+  function numbers(g, t, gm, W, H, V, sh, dc) {
+    var taken = FOES.filter(function (f) { return gm >= f.tp + 520; });
+    // each one taken: +1,111 rises out of the doorway
+    taken.forEach(function (f, i) { var a = gm - f.tp - 520; if (a > 700 || i < taken.length - 1 || gm >= BOOM) return; var y = dc - 10 - K.eo(a / 400) * 26, sz = a < 60 ? 22 : 18; if (a > 560 && (Math.floor(a / 40) & 1)) return; K.text(g, '+1,111', L.dcx + f.side * (V ? 14 : 22) + sh[0], y + sh[1], sz, CORE, CORAL, { ow: 1 }); });
+    // the running total at the top
+    if (gm >= 1700 && gm < BOOM) { var n = taken.length, la = n ? gm - taken[n - 1].tp - 520 : 999; K.text(g, K.fmt(n * 1111), W / 2 + sh[0], (V ? 18 : 14) + sh[1], la < 70 ? 30 : 24, GOLD, GOLDD, { ow: 2 }); }
+    // the final
+    if (gm >= NUM) { var a2 = t - NUM - 80, big = V ? 52 : 60, sz2 = a2 < 70 ? R(big * 1.3) : a2 < 140 ? R(big * 1.12) : big, cy = (V ? 150 : 96) + sh[1];
+      if (a2 < 0) sz2 = R(big * 0.7);
+      K.text(g, '7,777', W / 2 + sh[0], cy, sz2, GOLD, GOLDD, { ow: 2, drop: 1 });
+      if (a2 >= 0) K.text(g, 'SEVEN TAKEN', W / 2 + sh[0], cy + (V ? 36 : 40), V ? 18 : 20, HOT, CORAL, { ow: 1 });
+      // a shine sweeps the number once
+      var sa = gm - NUM - 500; if (sa > 0 && sa < 300) { var c = K.ptext('7,777', big, GOLD, GOLDD, { ow: 2, drop: 1 }), x0 = R(W / 2 - c.width / 2), sx = x0 + R(sa / 300 * (c.width + 20)) - 10; g.save(); g.beginPath(); g.rect(sx, 0, 6, H); g.clip(); K.text(g, '7,777', W / 2 + sh[0], cy, big, '#FFF6C0', '#FFD8A0', { ow: 2, drop: 1 }); g.restore(); }
+    }
+  }
+
+  function band(g, t, W, H, V) {
+    var a0 = 200, a1 = 940; if (t < a0 || t > a1 + 100) return;
+    var inU = K.eo(K.seg(t, a0, a0 + 90)), outU = K.ei(K.seg(t, a1, a1 + 100)), cy = V ? 284 : 162, bh = V ? 50 : 32, off = R((1 - inU) * W - outU * W);
+    g.save(); g.translate(off, 0);
+    g.fillStyle = '#1A0610'; g.fillRect(-4, cy - bh / 2, W + 8, bh); g.fillStyle = MYTH; g.fillRect(-4, cy - bh / 2, W + 8, 2); g.fillRect(-4, cy + bh / 2 - 2, W + 8, 2);
+    g.fillStyle = '#3A0A1A'; for (var k = 0; k < 6; k++) g.fillRect(R(((k * 61 - t * 0.4) % (W + 40) + W + 40) % (W + 40) - 20), cy - bh / 2 + 6 + k * 5, 18 + k * 3, 1);
+    if (V) { K.text(g, 'THE SEVENTH', W / 2, cy - 7, 26, HOT, CORAL); K.text(g, 'DOOR!', W / 2, cy + 14, 22, HOT, CORAL, { ow: 1 }); }
+    else K.text(g, 'THE SEVENTH DOOR!', W / 2, cy - 1, 26, HOT, CORAL);
+    g.restore();
+    if (inU >= 1 && outU <= 0) K.text(g, 'MYTHICAL SKILL', W / 2, cy - bh / 2 - 8, 12, MYTH, '#B01C44', { ow: 1 });
+  }
+
+  SKB.setup({ dur: DUR, render: render, boot: boot });
+})();
+</script></body></html>

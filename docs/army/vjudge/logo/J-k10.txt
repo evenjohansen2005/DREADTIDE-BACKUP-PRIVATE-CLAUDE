@@ -1,0 +1,4 @@
+X1 | look 6 | readable on a phone N | feels like a Roblox game N | memorable Y | eye looks creepy, but D hidden
+X2 | look 7 | readable on a phone Y | feels like a Roblox game Y | memorable Y | anchor is cool, title reads clean
+PICK | X2 | whole title reads at once, anchor pops, bright on phones
+FIX | X2 | add a splash and camera shake when the anchor drops in

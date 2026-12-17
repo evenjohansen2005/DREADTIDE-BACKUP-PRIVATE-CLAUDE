@@ -1,0 +1,14 @@
+# Brief 017 (seat: toy-maker): THE BOOK toy, one collection for everything
+Read docs/briefs/COMMON.md (rules 6, 13, 14), docs/seats/toy-maker.md, docs/research/2026-12-14-brainstorm-15-the-whole-game.md sections 2 and 4 (the BOOK of enemies and variants), brainstorm-18 section 3 ("Missing pages": the BOOK) and section 8 (mastery kept in the book; fusions as a collection), docs/research/2026-12-14-brainstorm-12-show-off-items.md, docs/DOPAMINE.md. Look at the approved fishing page's Log once via http://127.0.0.1:8765/fxkit/sea/out/index.html?full=1 (read only; the owner liked "???" for unreached zones, entry 50). Source pictures, copy only, edit nothing: the variant enemies in pages/fight/lab/seatoy/toy.js, the weapons in pages/rerolls/lab/toy/.
+WORK ONLY IN /home/user/Ny mappe/docs/redesign/v3/fxkit/pages/book/lab/toy/ (index.html, toy.js, strip.js, strips/, NOTES.md).
+FEEL only: 1280x720, pixel look, about ten words, nothing taken. The book is a PLACE (a big captain's logbook open on a table, or a trophy wall: your pick plus a variant), never a grid of grey boxes.
+WHAT IT SHOWS:
+1. FIVE picture tabs: ENEMIES (each with its variants: normal, gilded, storm, ghost...), FISH (a stand-in set is fine), WEAPONS, FUSIONS (master skills, see brainstorm 18), and one of your choosing.
+2. ROWS that fill: one row per enemy or per weapon family; found items in colour, unknown ones as SILHOUETTES, unreached ones as "???". Rarer entries LOOK rarer (frame, shimmer: only one shimmering thing on screen).
+3. A ROW PRIZE: a chest at the end of each row with a fill bar; the last entry of a row lands, the bar fills, the chest bursts and the prize goes somewhere visible (onto the hero, into the counter).
+4. A "NEW!" moment: `TOY.find(id)` plays the arrival of a new entry from the outside (a card flies in from where it was found, the silhouette fills in, a stamp). Duplicates are never worth nothing: show what a duplicate does (mastery or a finish chance) in a picture.
+5. Touching an entry shows it big, alive (the enemy idles, the weapon turns), with its serial if numbered.
+VARIANTS ON A SWITCH (`TOY.variant(n)`): A = logbook pages that turn; B = a trophy wall in the cabin; C = shelves of jars and frames. "New!" moment: stamp vs flip vs glow drop (a second switch).
+Expose window.TOY = { variant, tab(name), find(id), fillRow(row), state }.
+PROVE: strip.js makes strips/book_A/B/C.png, strips/new.png (the arrival, 10 to 14 frames), strips/rowprize.png, and prints page errors, words on screen, entries per tab, ms of the "new" and row-prize moments. Stranger test: a fresh sub-agent sees strips/book_A.png only: "what is this, and what do you get for a full row?"; quote it. NOTES.md: weakest first, what is hard to port (how many pictures a full book needs). Update your notebook.
+REPORT under 180 words, weakest first.

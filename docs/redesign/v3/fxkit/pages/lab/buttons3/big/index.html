@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUTTONS 3 / BIG: the big button and the big moment</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../../../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:"Jersey 25",monospace}
+#cv{position:absolute;left:50%;top:calc(50% + 17px);width:1280px;height:720px;image-rendering:pixelated;transform-origin:50% 50%}
+#tabs{position:absolute;left:0;right:0;top:0;height:34px;display:flex;gap:3px;justify-content:center;align-items:center;z-index:2;background:#05070F}
+#tabs button{font:20px "Jersey 25",monospace;color:#fff;background:#1b1438;border:2px solid #160d24;padding:0 7px;cursor:pointer;line-height:24px;white-space:nowrap}
+#tabs button.on{background:#4f7bff}#tabs.hide{display:none}</style></head><body>
+<canvas id="cv" width="1280" height="720"></canvas>
+<div id="tabs"></div>
+<script src="../../../shared/state.js"></script>
+<script src="../../../shared/people.js"></script>
+<script src="big.js"></script>
+<script>
+/* Toy: no money, no Roblox calls. Keys 1..7 switch takes, R resets, H hides the switch. NOTES.md says what each take tries to prove. */
+function fit() { var c = document.getElementById('cv'), s = Math.min(innerWidth / 1280, (innerHeight - 34) / 720); c.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+addEventListener('resize', fit); fit();
+var tabs = document.getElementById('tabs');
+BB.TAKES.forEach(function (t, i) { var b = document.createElement('button'); b.textContent = (i + 1) + ' ' + t.name; b.dataset.i = i; b.title = t.size; b.onclick = function () { BB.take(i); }; tabs.appendChild(b); });
+var rb = document.createElement('button'); rb.textContent = 'RESET'; rb.id = 'reset'; rb.onclick = function () { BB.reset(); }; tabs.appendChild(rb);
+addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= BB.TAKES.length) BB.take(n - 1); else if (e.key === 'r') BB.reset(); else if (e.key === 'h') tabs.classList.toggle('hide'); });
+var fontP = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]) : Promise.resolve();
+fontP.then(function () { BB.start(document.getElementById('cv')); });
+</script></body></html>

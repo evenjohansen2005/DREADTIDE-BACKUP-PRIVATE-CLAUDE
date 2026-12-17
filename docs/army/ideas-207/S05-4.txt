@@ -1,0 +1,100 @@
+G05-12 | 6 | Y | keel cracks, big number blast
+G10-28 | 6 | Y | creepy island eye, want more
+G17-49 | 5 | N | poll, I vote and leave
+G15-33 | 7 | Y | golden bubble, pause instinct
+G09-06 | 4 | N | cute testers, not the game
+G20-41 | 3 | N | lobby label, boring hook
+G15-41 | 4 | N | no drops, no reason
+G08-38 | 5 | N | music ranking, eh
+G16-33 | 7 | Y | crate with an eye, creepy drop
+G07-20 | 4 | Y | fake leak, Dave cringe
+G19-44 | 5 | N | shape under rod, meh
+G16-04 | 6 | Y | chest then rod joke
+G09-35 | 3 | N | logo, who cares
+G11-29 | 6 | Y | sea king event, want the king
+G08-39 | 5 | N | junk boot, not rare
+G15-03 | 6 | Y | lucky eye hook
+G20-44 | 4 | N | ranking, scroll
+G05-09 | 6 | Y | glass crack, fish eye
+G05-17 | 6 | Y | eclipse whale, cool
+G19-33 | 5 | N | reaction too big, meh
+G17-37 | 3 | N | guessing game, confusing
+G07-09 | 4 | N | dev console, boring
+G02-16 | 3 | N | tip list, nothing
+G03-45 | 7 | Y | fifty chests, sound I want
+G20-13 | 5 | N | explainer loop, scroll
+G17-32 | 5 | N | flash cards too fast
+G19-26 | 6 | Y | chest opening, luck reaction
+G10-20 | 8 | Y | giant on bamboo, underdog rare
+G06-29 | 6 | Y | ghost galleon, reel reel
+G14-04 | 7 | Y | sea splits, big skill
+G20-50 | 3 | N | news ticker, boring
+G13-05 | 4 | N | lighthouse story, meh
+G02-48 | 5 | N | dry, weird pause
+G04-38 | 6 | Y | one tail flick, eclipse
+G15-15 | 4 | N | quiz, no drop
+G13-19 | 4 | N | challenge, I blink
+G18-26 | 7 | Y | shadow bigger than ship
+G08-10 | 4 | N | versus, meh
+G19-04 | 6 | Y | crack looks back, creepy
+G08-31 | 4 | N | damage numbers, eh
+G05-23 | 8 | Y | gold fish looking at me
+G14-05 | 6 | Y | sixty pirates nap, funny
+G20-18 | 4 | N | blink lights out, slow
+G16-47 | 3 | N | whiteboard, no
+G09-21 | 6 | Y | chest upgrade comparison
+G20-43 | 2 | N | slow text, nothing
+G06-25 | 3 | N | voice test, weird
+G17-19 | 7 | Y | pearl lure, red eye
+G11-43 | 7 | Y | swallows mythical chest
+G17-05 | 7 | Y | guess grade, gamble
+G15-31 | 4 | N | versus, meh
+G04-48 | 8 | Y | black hole chest hype
+G04-27 | 6 | Y | fish flood vs junk
+G14-19 | 5 | N | multiplier joke, meh
+G09-28 | 6 | Y | scared of calamity chest
+G06-06 | 3 | N | TTS cringe
+G17-43 | 5 | N | slowdown hit, meh
+G03-05 | 7 | Y | near miss hurts, watch
+G04-42 | 3 | N | logo meme, nothing
+G13-06 | 6 | Y | count pearls, face pearl
+G20-47 | 4 | N | nothing happens, scroll
+G03-16 | 7 | Y | luck counter, my favorite
+G20-34 | 3 | N | logo legend, cringe
+G09-03 | 5 | N | dev log, meh
+G01-41 | 4 | N | boss idle, not fun
+G14-46 | 4 | N | idle boarders, meh
+G10-08 | 8 | Y | 99 percent luck meter
+G13-02 | 7 | Y | fishing tug, mystery
+G07-29 | 5 | N | rainbow glitch, meh
+G01-36 | 4 | N | test script joke, no
+G08-14 | 6 | Y | two monsters versus
+G14-12 | 4 | N | weather wave, towel joke
+G19-12 | 7 | Y | secret key from crate
+G17-12 | 3 | N | Dave cringe, barrel
+G12-41 | 6 | Y | reel, coins, chest
+G02-23 | 5 | N | ghost story, not rare
+G12-28 | 5 | N | chests loop, text only
+G10-49 | 5 | N | tier list, meh
+G13-40 | 6 | Y | warden bows, lore
+G12-19 | 4 | N | number thud, short
+G16-29 | 8 | Y | rainbow fish wink
+G11-45 | 4 | N | Dave teamwork, cringe
+G07-14 | 4 | N | mum cute, meh
+G20-37 | 6 | Y | leaked drawer chest tease
+G12-29 | 7 | Y | calamity bar, I watch
+G16-23 | 4 | N | swim story, weird
+G16-41 | 4 | N | cabin story, confusing
+G18-47 | 6 | Y | second sun, intriguing
+G11-30 | 6 | Y | fish winks, funny
+G08-22 | 4 | N | montage, same glass
+G16-19 | 6 | Y | calamity first chest, relatable
+G08-09 | 4 | N | rate, sound meh
+G01-12 | 4 | N | talking rock, meh
+G05-46 | 5 | N | unfinished skill, tease
+G05-30 | 7 | Y | teeth fish, need answer
+G13-37 | 8 | Y | pearl looking back, rare
+G07-15 | 5 | N | sealed tease, could be nothing
+G18-19 | 4 | N | admits fake, no hook
+G17-35 | 6 | Y | door on deck, weird wave
+G09-20 | 5 | N | falls upward, dev log

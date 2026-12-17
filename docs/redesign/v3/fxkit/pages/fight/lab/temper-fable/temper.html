@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE GRADE: temper variants (temper-fable)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face { font-family: "Jersey 25"; src: url("art/jersey25.woff2") format("woff2"); font-display: block; }
+html, body { margin: 0; height: 100%; background: #07060C; overflow: hidden; font-family: "Jersey 25", monospace; color: #F4ECD8; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 770px; transform-origin: 0 0; }
+#view { display: block; width: 1280px; height: 720px; image-rendering: pixelated; background: #000; }
+#bar { height: 50px; background: #110E1C; border-top: 4px solid #2A2244; box-sizing: border-box; padding: 6px 8px; font-size: 18px; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.lab { color: #8E86B0; margin: 0 2px 0 8px; }
+button { font: inherit; color: #D8D0F0; background: #221C38; border: 0; border-bottom: 4px solid #0A0812; padding: 5px 8px 3px 8px; cursor: pointer; }
+button.on { background: #F4ECD8; color: #140C1C; border-bottom-color: #8A7A5A; }
+body.film #bar { display: none; } body.film #stage { height: 720px; } body.film #view { cursor: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas><div id="bar"></div></div>
+<script src="core.js"></script><script src="v1.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v4.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), film = q.has('film'), HH = film ? 720 : 770, st = document.getElementById('stage'), T = window.TEMPER;
+  if (film) document.body.className = 'film';
+  function fit() { var k = Math.min(innerWidth / 1280, innerHeight / HH); st.style.transform = 'translate(' + (-640 * k) + 'px,' + (-HH / 2 * k) + 'px) scale(' + k + ')'; } fit(); addEventListener('resize', fit);
+  /* temper.html?v=1..4&rarity=0..6&grade=0..6[&seed=N][&film][&noauto] */
+  var sel = { v: +(q.get('v') || 1), rarity: q.has('rarity') ? +q.get('rarity') : 4, grade: q.has('grade') ? +q.get('grade') : 6, seed: q.has('seed') ? +q.get('seed') : 7 };
+  var bar = document.getElementById('bar'), groups = [['VARIANT', 'v', [1, 2, 3, 4].map(function (n) { return [n + ' ' + (T.names[n] || ''), n]; })], ['RARITY', 'rarity', T.U.RAR.map(function (r, i) { return [r.n.slice(0, 4), i]; })], ['GRADE', 'grade', T.U.GR.map(function (g, i) { return [g, i]; })]], btns = [];
+  function go() { T.play({ v: sel.v, rarity: sel.rarity, grade: sel.grade, seed: sel.seed, clean: film }); btns.forEach(function (b) { b[0].className = sel[b[1]] === b[2] ? 'on' : ''; }); }
+  groups.forEach(function (G) { var s = document.createElement('span'); s.className = 'lab'; s.textContent = G[0]; bar.appendChild(s); G[2].forEach(function (it) { var b = document.createElement('button'); b.textContent = it[0]; b.onclick = function () { sel[G[1]] = it[1]; go(); }; bar.appendChild(b); btns.push([b, G[1], it[1]]); }); });
+  var rp = document.createElement('button'); rp.textContent = 'REPLAY (R)'; rp.style.marginLeft = 'auto'; rp.onclick = go; bar.appendChild(rp);
+  addEventListener('keydown', function (e) { if (e.key === 'r' || e.key === 'R') go(); if (e.key >= '1' && e.key <= '4') { sel.v = +e.key; go(); } });
+  T.init(document.getElementById('view'), function () { if (q.has('noauto')) return; setTimeout(go, film ? 600 : 0); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>DB2 lineup</title><style>body{margin:0;background:#111}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<canvas id="c" width="1280" height="1100"></canvas>
+<script src="px.js"></script><script src="bosses.js"></script>
+<script>
+// lineup: both bosses at rest on the real deck beside the real crew (2x), then 4x zooms. ?p=<json pose overrides>
+const Q=new URLSearchParams(location.search), PO=JSON.parse(Q.get('p')||'{}');
+const L=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;});
+Promise.all(['cap/bg.png','cap/crew-cap.png','cap/crew-wren.png','cap/crew-sorrel.png'].map(L)).then(([bg,cap,wren,sor])=>{
+ const c=document.getElementById('c').getContext('2d'); c.imageSmoothingEnabled=false; c.drawImage(bg,0,0);
+ c.drawImage(sor,0,0,90,178,160,336,90,178); c.drawImage(wren,0,0,92,178,250,336,92,178); c.drawImage(cap,0,0,114,178,342,336,114,178);
+ const a=BOSSES.lamp(Object.assign({open:0.25,sw:0.2},PO.lamp||{})), v=BOSSES.veil(Object.assign({t:0,eye:1,hk:1},PO.veil||{}));
+ c.drawImage(a,700-a.ox*2,498-a.oy*2,a.width*2,a.height*2); c.drawImage(v,1060-v.ox*2,470-v.oy*2,v.width*2,v.height*2);
+ c.fillStyle='#2a2a34';c.fillRect(0,720,1280,380);
+ c.drawImage(a,0,730,a.width*2,a.height*2); c.drawImage(BOSSES.lamp(Object.assign({open:1,glow:1,lanOn:false,eye:1})),400,730,400,380);
+ c.drawImage(v,820,640,v.width*2,v.height*2); c.drawImage(BOSSES.veil({t:300,eye:1,eyes6:1,more:1,arms:1,hk:1.4}),1000,640,300,460);
+ window.READY=1;});
+</script></body></html>

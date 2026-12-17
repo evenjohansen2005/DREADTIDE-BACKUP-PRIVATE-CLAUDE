@@ -1,0 +1,8 @@
+A08: length 12.9 s; loudness I:         -15.0 LUFS Peak:       -2.0 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.22- 1.06 s: The Lantern Maw.
+ 3.58- 4.38 s: It's looking at me.
+ 4.38- 5.52 s: [glass shatters]
+ 5.62- 5.96 s: 10.
+ 7.04- 8.08 s: Please stop looking at me.
+ 8.08-12.86 s: [explosion]

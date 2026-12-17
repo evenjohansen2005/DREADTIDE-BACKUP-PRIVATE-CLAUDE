@@ -1,0 +1,1400 @@
+{
+ "letter": "b",
+ "cfg": {
+  "clock": "s.t/1000",
+  "tf": "t",
+  "hp": "s.hp"
+ },
+ "errors": [],
+ "pics": {
+  "minute": {
+   "8": {
+    "at": 8.099,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/m_t8.png"
+   },
+   "15": {
+    "at": 15.166,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/m_t15.png"
+   },
+   "25": {
+    "at": 25.049,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/m_t25.png"
+   },
+   "bossIn": {
+    "at": 36.498,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/m_bossin.png"
+   },
+   "reward": {
+    "at": 52.898,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/m_reward.png"
+   },
+   "bossLow": {
+    "at": 43.048,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/m_boss_430.png"
+   }
+  },
+  "phone": {
+   "at": 20.065,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/phone.png"
+  }
+ },
+ "startShots": [
+  {
+   "t": 85.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_000.png"
+  },
+  {
+   "t": 230,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_001.png"
+  },
+  {
+   "t": 515,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_002.png"
+  },
+  {
+   "t": 1036,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_003.png"
+  },
+  {
+   "t": 1455,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_004.png"
+  },
+  {
+   "t": 1770,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_005.png"
+  },
+  {
+   "t": 2038,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_006.png"
+  },
+  {
+   "t": 2339.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_007.png"
+  },
+  {
+   "t": 2673.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_008.png"
+  },
+  {
+   "t": 3027,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_009.png"
+  },
+  {
+   "t": 3379,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_010.png"
+  },
+  {
+   "t": 3690.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_011.png"
+  },
+  {
+   "t": 3959,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_012.png"
+  },
+  {
+   "t": 4184,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_013.png"
+  },
+  {
+   "t": 4455,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_014.png"
+  },
+  {
+   "t": 4714,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_015.png"
+  },
+  {
+   "t": 4871.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_016.png"
+  },
+  {
+   "t": 4989.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_017.png"
+  },
+  {
+   "t": 5109.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_018.png"
+  },
+  {
+   "t": 5223.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_019.png"
+  },
+  {
+   "t": 5378.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_020.png"
+  },
+  {
+   "t": 5539.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_021.png"
+  },
+  {
+   "t": 5654,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_022.png"
+  },
+  {
+   "t": 5763,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_023.png"
+  },
+  {
+   "t": 5859,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_024.png"
+  },
+  {
+   "t": 5958.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_025.png"
+  },
+  {
+   "t": 6090,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_026.png"
+  },
+  {
+   "t": 6295.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_027.png"
+  },
+  {
+   "t": 6487.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_028.png"
+  },
+  {
+   "t": 6624,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_029.png"
+  },
+  {
+   "t": 6812,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_030.png"
+  },
+  {
+   "t": 7004.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_031.png"
+  },
+  {
+   "t": 7127.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_032.png"
+  },
+  {
+   "t": 7239,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_033.png"
+  },
+  {
+   "t": 7365,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_034.png"
+  },
+  {
+   "t": 7483.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_035.png"
+  },
+  {
+   "t": 7597.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_036.png"
+  },
+  {
+   "t": 7697.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_037.png"
+  },
+  {
+   "t": 7836.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_038.png"
+  },
+  {
+   "t": 7968.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_039.png"
+  },
+  {
+   "t": 8062,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_040.png"
+  },
+  {
+   "t": 8183,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_041.png"
+  },
+  {
+   "t": 8341.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_042.png"
+  },
+  {
+   "t": 8526.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_043.png"
+  },
+  {
+   "t": 8689.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_044.png"
+  },
+  {
+   "t": 8843.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_045.png"
+  },
+  {
+   "t": 9052,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/b/s_046.png"
+  }
+ ],
+ "readyMsRun1": 790,
+ "readyMsRun2": 374,
+ "autoEndClock": 100.112,
+ "autoWallS": 100.613,
+ "log": [
+  {
+   "t": 0,
+   "e": "wave",
+   "v": 1
+  },
+  {
+   "t": 0.017,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 0.367,
+   "e": "hit",
+   "v": 30
+  },
+  {
+   "t": 0.783,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 1.216,
+   "e": "hit",
+   "v": 28
+  },
+  {
+   "t": 1.216,
+   "e": "kill",
+   "v": "m1_brawler"
+  },
+  {
+   "t": 2.233,
+   "e": "hurt",
+   "v": 66
+  },
+  {
+   "t": 2.666,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 3.083,
+   "e": "hit",
+   "v": 27
+  },
+  {
+   "t": 3.5,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 3.933,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 3.933,
+   "e": "card",
+   "v": "SMOKE"
+  },
+  {
+   "t": 4.383,
+   "e": "hit",
+   "v": "crew"
+  },
+  {
+   "t": 4.866,
+   "e": "kill",
+   "v": "m1_brawler"
+  },
+  {
+   "t": 4.866,
+   "e": "kill",
+   "v": "m1_flounder"
+  },
+  {
+   "t": 4.866,
+   "e": "kill",
+   "v": "m1_puffer"
+  },
+  {
+   "t": 5.649,
+   "e": "wave",
+   "v": 2
+  },
+  {
+   "t": 6.383,
+   "e": "hurt",
+   "v": 69
+  },
+  {
+   "t": 6.799,
+   "e": "hit",
+   "v": 26
+  },
+  {
+   "t": 7.216,
+   "e": "hit",
+   "v": 32
+  },
+  {
+   "t": 7.633,
+   "e": "hit",
+   "v": 32
+  },
+  {
+   "t": 8.216,
+   "e": "hit",
+   "v": 33
+  },
+  {
+   "t": 8.216,
+   "e": "kill",
+   "v": "m1_brawler"
+  },
+  {
+   "t": 9.399,
+   "e": "hurt",
+   "v": 65
+  },
+  {
+   "t": 9.816,
+   "e": "hit",
+   "v": 32
+  },
+  {
+   "t": 10.233,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 10.233,
+   "e": "card",
+   "v": "KEEL"
+  },
+  {
+   "t": 11.833,
+   "e": "kill",
+   "v": "m1_powder"
+  },
+  {
+   "t": 11.833,
+   "e": "kill",
+   "v": "m1_flounder"
+  },
+  {
+   "t": 13.516,
+   "e": "hurt",
+   "v": 58
+  },
+  {
+   "t": 13.932,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 14.016,
+   "e": "hit",
+   "v": "crew"
+  },
+  {
+   "t": 14.366,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 14.366,
+   "e": "kill",
+   "v": "m1_dancer"
+  },
+  {
+   "t": 14.816,
+   "e": "wave",
+   "v": 3
+  },
+  {
+   "t": 15.299,
+   "e": "card",
+   "v": "BEACON"
+  },
+  {
+   "t": 17.716,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 17.716,
+   "e": "kill",
+   "v": "m1_dancer"
+  },
+  {
+   "t": 18.749,
+   "e": "hurt",
+   "v": 83
+  },
+  {
+   "t": 18.799,
+   "e": "hit",
+   "v": "crew"
+  },
+  {
+   "t": 19.182,
+   "e": "hit",
+   "v": 33
+  },
+  {
+   "t": 19.599,
+   "e": "hit",
+   "v": 30
+  },
+  {
+   "t": 20.016,
+   "e": "hit",
+   "v": 32
+  },
+  {
+   "t": 20.599,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 21.016,
+   "e": "hit",
+   "v": 30
+  },
+  {
+   "t": 21.016,
+   "e": "kill",
+   "v": "m1_captain"
+  },
+  {
+   "t": 21.049,
+   "e": "card",
+   "v": "SMOKE"
+  },
+  {
+   "t": 21.982,
+   "e": "kill",
+   "v": "clip"
+  },
+  {
+   "t": 22.765,
+   "e": "wave",
+   "v": 4
+  },
+  {
+   "t": 23.499,
+   "e": "hurt",
+   "v": 58
+  },
+  {
+   "t": 23.915,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 24.332,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 24.749,
+   "e": "hit",
+   "v": 27
+  },
+  {
+   "t": 25.332,
+   "e": "hit",
+   "v": 33
+  },
+  {
+   "t": 25.332,
+   "e": "kill",
+   "v": "m1_eel"
+  },
+  {
+   "t": 26.365,
+   "e": "hurt",
+   "v": 62
+  },
+  {
+   "t": 26.799,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 27.215,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 27.215,
+   "e": "kill",
+   "v": "m1_puffer"
+  },
+  {
+   "t": 28.249,
+   "e": "hurt",
+   "v": 79
+  },
+  {
+   "t": 28.349,
+   "e": "card",
+   "v": "KEEL"
+  },
+  {
+   "t": 28.349,
+   "e": "hit",
+   "v": "crew"
+  },
+  {
+   "t": 31.048,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 31.048,
+   "e": "card",
+   "v": "SKYFIRE"
+  },
+  {
+   "t": 31.048,
+   "e": "special",
+   "v": "pull_out"
+  },
+  {
+   "t": 32.132,
+   "e": "kill",
+   "v": "m1_diver"
+  },
+  {
+   "t": 35.432,
+   "e": "wave",
+   "v": 5
+  },
+  {
+   "t": 35.432,
+   "e": "boss_in",
+   "v": "hourglass"
+  },
+  {
+   "t": 35.432,
+   "e": "special",
+   "v": "pull_out"
+  },
+  {
+   "t": 39.798,
+   "e": "card",
+   "v": "BEACON"
+  },
+  {
+   "t": 39.798,
+   "e": "hit",
+   "v": "boss"
+  },
+  {
+   "t": 40.381,
+   "e": "card",
+   "v": "SMOKE"
+  },
+  {
+   "t": 40.381,
+   "e": "hit",
+   "v": "boss"
+  },
+  {
+   "t": 41.165,
+   "e": "hurt",
+   "v": 380
+  },
+  {
+   "t": 43.465,
+   "e": "boss_dead",
+   "v": "BARON HOURGLASS"
+  },
+  {
+   "t": 43.465,
+   "e": "kill",
+   "v": "hourglass"
+  },
+  {
+   "t": 52.181,
+   "e": "reward",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 52.181,
+   "e": "special",
+   "v": "new_skill"
+  },
+  {
+   "t": 53.698,
+   "e": "special",
+   "v": "sea_2"
+  },
+  {
+   "t": 53.698,
+   "e": "wave",
+   "v": 6
+  },
+  {
+   "t": 54.381,
+   "e": "hurt",
+   "v": 51
+  },
+  {
+   "t": 54.814,
+   "e": "hit",
+   "v": 33
+  },
+  {
+   "t": 55.231,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 55.647,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 56.064,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 56.064,
+   "e": "card",
+   "v": "KEEL"
+  },
+  {
+   "t": 56.314,
+   "e": "hit",
+   "v": "crew"
+  },
+  {
+   "t": 57.681,
+   "e": "kill",
+   "v": "m1_kelp"
+  },
+  {
+   "t": 58.781,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 58.781,
+   "e": "special",
+   "v": "pull_out"
+  },
+  {
+   "t": 62.081,
+   "e": "hurt",
+   "v": 90
+  },
+  {
+   "t": 62.514,
+   "e": "hit",
+   "v": 27
+  },
+  {
+   "t": 62.931,
+   "e": "hit",
+   "v": 29
+  },
+  {
+   "t": 63.347,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 63.347,
+   "e": "kill",
+   "v": "m1_captain"
+  },
+  {
+   "t": 63.797,
+   "e": "wave",
+   "v": 7
+  },
+  {
+   "t": 63.964,
+   "e": "card",
+   "v": "SMOKE"
+  },
+  {
+   "t": 64.364,
+   "e": "hit",
+   "v": "crew"
+  },
+  {
+   "t": 64.914,
+   "e": "kill",
+   "v": "m1_tin"
+  },
+  {
+   "t": 65.93,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 65.93,
+   "e": "kill",
+   "v": "m1_kelp"
+  },
+  {
+   "t": 66.964,
+   "e": "hurt",
+   "v": 67
+  },
+  {
+   "t": 67.397,
+   "e": "hit",
+   "v": 32
+  },
+  {
+   "t": 67.814,
+   "e": "hit",
+   "v": 28
+  },
+  {
+   "t": 67.814,
+   "e": "kill",
+   "v": "m1_grunt"
+  },
+  {
+   "t": 68.264,
+   "e": "wave",
+   "v": 8
+  },
+  {
+   "t": 68.997,
+   "e": "hurt",
+   "v": 74
+  },
+  {
+   "t": 69.414,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 69.83,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 70.247,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 70.83,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 70.83,
+   "e": "kill",
+   "v": "m1_grunt"
+  },
+  {
+   "t": 71.73,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 71.73,
+   "e": "card",
+   "v": "SKYFIRE"
+  },
+  {
+   "t": 71.73,
+   "e": "special",
+   "v": "pull_out"
+  },
+  {
+   "t": 72.797,
+   "e": "kill",
+   "v": "m1_powder"
+  },
+  {
+   "t": 72.797,
+   "e": "kill",
+   "v": "m1_puffer"
+  },
+  {
+   "t": 76.68,
+   "e": "hurt",
+   "v": 74
+  },
+  {
+   "t": 77.097,
+   "e": "hit",
+   "v": 35
+  },
+  {
+   "t": 77.53,
+   "e": "hit",
+   "v": 33
+  },
+  {
+   "t": 77.53,
+   "e": "kill",
+   "v": "m1_diver"
+  },
+  {
+   "t": 77.98,
+   "e": "wave",
+   "v": 9
+  },
+  {
+   "t": 78.663,
+   "e": "hurt",
+   "v": 70
+  },
+  {
+   "t": 79.08,
+   "e": "hit",
+   "v": 33
+  },
+  {
+   "t": 79.113,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 79.113,
+   "e": "card",
+   "v": "KEEL"
+  },
+  {
+   "t": 80.713,
+   "e": "kill",
+   "v": "m1_diver"
+  },
+  {
+   "t": 81.813,
+   "e": "card",
+   "v": "SMOKE"
+  },
+  {
+   "t": 84.13,
+   "e": "hurt",
+   "v": 104
+  },
+  {
+   "t": 84.563,
+   "e": "hit",
+   "v": 34
+  },
+  {
+   "t": 84.98,
+   "e": "hit",
+   "v": 27
+  },
+  {
+   "t": 85.346,
+   "e": "hit",
+   "v": "crew"
+  },
+  {
+   "t": 85.396,
+   "e": "hit",
+   "v": 27
+  },
+  {
+   "t": 85.396,
+   "e": "kill",
+   "v": "m1_captain"
+  },
+  {
+   "t": 85.546,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 85.546,
+   "e": "special",
+   "v": "pull_out"
+  },
+  {
+   "t": 87.263,
+   "e": "kill",
+   "v": "clip"
+  },
+  {
+   "t": 88.246,
+   "e": "wave",
+   "v": 10
+  },
+  {
+   "t": 88.246,
+   "e": "boss_in",
+   "v": "hoard"
+  },
+  {
+   "t": 88.246,
+   "e": "special",
+   "v": "pull_out"
+  },
+  {
+   "t": 93.979,
+   "e": "hurt",
+   "v": 380
+  },
+  {
+   "t": 96.779,
+   "e": "card",
+   "v": "SMOKE"
+  },
+  {
+   "t": 96.779,
+   "e": "hit",
+   "v": "boss"
+  },
+  {
+   "t": 96.979,
+   "e": "boss_dead",
+   "v": "THE HOARD"
+  },
+  {
+   "t": 96.979,
+   "e": "kill",
+   "v": "hoard"
+  },
+  {
+   "t": 97.779,
+   "e": "card",
+   "v": "KEEL"
+  },
+  {
+   "t": 97.779,
+   "e": "hit",
+   "v": "boss"
+  }
+ ],
+ "hp": {
+  "min": 151,
+  "maxSeen": 1000,
+  "maxKnown": null,
+  "samples": 378
+ },
+ "bossSeenAt": 36.498,
+ "manual": {
+  "version": 2,
+  "startClock": 0.017,
+  "taps": [
+   {
+    "card": 1,
+    "at": 2.65,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.168
+   },
+   {
+    "card": 0,
+    "at": 8.95,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.154
+   },
+   {
+    "card": 2,
+    "at": 13.98,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.158
+   },
+   {
+    "card": 1,
+    "at": 18.52,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.155
+   },
+   {
+    "card": 0,
+    "at": 25.8,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.153
+   },
+   {
+    "card": 3,
+    "at": 30.13,
+    "ret": "queued",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.153
+   },
+   {
+    "card": 1,
+    "at": 32.13,
+    "ret": "strike",
+    "mode": "boss",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.165
+   },
+   {
+    "card": 2,
+    "at": 32.76,
+    "ret": "strike",
+    "mode": "boss",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.154
+   },
+   {
+    "card": 0,
+    "at": 38.76,
+    "ret": "strike",
+    "mode": "boss",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.153
+   }
+  ],
+  "autoStateAfter": false,
+  "log": [
+   {
+    "t": 0,
+    "e": "wave",
+    "v": 1
+   },
+   {
+    "t": 0.017,
+    "e": "hit",
+    "v": 31
+   },
+   {
+    "t": 0.367,
+    "e": "hit",
+    "v": 30
+   },
+   {
+    "t": 0.783,
+    "e": "hit",
+    "v": 31
+   },
+   {
+    "t": 1.217,
+    "e": "hit",
+    "v": 28
+   },
+   {
+    "t": 1.217,
+    "e": "kill",
+    "v": "m1_brawler"
+   },
+   {
+    "t": 2.249,
+    "e": "hurt",
+    "v": 66
+   },
+   {
+    "t": 2.716,
+    "e": "hit",
+    "v": 34
+   },
+   {
+    "t": 2.716,
+    "e": "card",
+    "v": "SMOKE"
+   },
+   {
+    "t": 3.666,
+    "e": "kill",
+    "v": "m1_flounder"
+   },
+   {
+    "t": 3.666,
+    "e": "kill",
+    "v": "m1_puffer"
+   },
+   {
+    "t": 4.699,
+    "e": "hit",
+    "v": 35
+   },
+   {
+    "t": 5.116,
+    "e": "hit",
+    "v": 29
+   },
+   {
+    "t": 5.116,
+    "e": "kill",
+    "v": "m1_brawler"
+   },
+   {
+    "t": 5.566,
+    "e": "wave",
+    "v": 2
+   },
+   {
+    "t": 6.299,
+    "e": "hurt",
+    "v": 77
+   },
+   {
+    "t": 6.716,
+    "e": "hit",
+    "v": 36
+   },
+   {
+    "t": 7.133,
+    "e": "hit",
+    "v": 34
+   },
+   {
+    "t": 7.549,
+    "e": "hit",
+    "v": 32
+   },
+   {
+    "t": 7.549,
+    "e": "kill",
+    "v": "m1_dancer"
+   },
+   {
+    "t": 8.716,
+    "e": "hit",
+    "v": "crew"
+   },
+   {
+    "t": 8.732,
+    "e": "hurt",
+    "v": 73
+   },
+   {
+    "t": 8.966,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 8.966,
+    "e": "card",
+    "v": "KEEL"
+   },
+   {
+    "t": 10.582,
+    "e": "kill",
+    "v": "m1_powder"
+   },
+   {
+    "t": 10.582,
+    "e": "kill",
+    "v": "m1_puffer"
+   },
+   {
+    "t": 12.266,
+    "e": "hurt",
+    "v": 58
+   },
+   {
+    "t": 12.682,
+    "e": "hit",
+    "v": 30
+   },
+   {
+    "t": 13.116,
+    "e": "hit",
+    "v": 31
+   },
+   {
+    "t": 13.116,
+    "e": "kill",
+    "v": "m1_swinger"
+   },
+   {
+    "t": 13.566,
+    "e": "wave",
+    "v": 3
+   },
+   {
+    "t": 13.999,
+    "e": "card",
+    "v": "BEACON"
+   },
+   {
+    "t": 16.432,
+    "e": "hit",
+    "v": 33
+   },
+   {
+    "t": 16.432,
+    "e": "kill",
+    "v": "m1_grunt"
+   },
+   {
+    "t": 17.465,
+    "e": "hurt",
+    "v": 87
+   },
+   {
+    "t": 17.899,
+    "e": "hit",
+    "v": 34
+   },
+   {
+    "t": 18.315,
+    "e": "hit",
+    "v": 34
+   },
+   {
+    "t": 18.532,
+    "e": "card",
+    "v": "SMOKE"
+   },
+   {
+    "t": 18.799,
+    "e": "hit",
+    "v": "crew"
+   },
+   {
+    "t": 20.515,
+    "e": "hit",
+    "v": 30
+   },
+   {
+    "t": 20.515,
+    "e": "kill",
+    "v": "m1_quarter"
+   },
+   {
+    "t": 20.965,
+    "e": "wave",
+    "v": 4
+   },
+   {
+    "t": 21.699,
+    "e": "hurt",
+    "v": 59
+   },
+   {
+    "t": 22.115,
+    "e": "hit",
+    "v": 35
+   },
+   {
+    "t": 22.532,
+    "e": "hit",
+    "v": 32
+   },
+   {
+    "t": 22.949,
+    "e": "hit",
+    "v": 36
+   },
+   {
+    "t": 22.949,
+    "e": "kill",
+    "v": "m1_swinger"
+   },
+   {
+    "t": 23.982,
+    "e": "hurt",
+    "v": 62
+   },
+   {
+    "t": 24.415,
+    "e": "hit",
+    "v": 32
+   },
+   {
+    "t": 24.832,
+    "e": "hit",
+    "v": 35
+   },
+   {
+    "t": 24.832,
+    "e": "kill",
+    "v": "m1_tin"
+   },
+   {
+    "t": 25.832,
+    "e": "card",
+    "v": "KEEL"
+   },
+   {
+    "t": 28.798,
+    "e": "hit",
+    "v": 36
+   },
+   {
+    "t": 28.798,
+    "e": "kill",
+    "v": "m1_swinger"
+   },
+   {
+    "t": 29.248,
+    "e": "wave",
+    "v": 5
+   },
+   {
+    "t": 29.248,
+    "e": "boss_in",
+    "v": "hourglass"
+   },
+   {
+    "t": 29.248,
+    "e": "special",
+    "v": "pull_out"
+   },
+   {
+    "t": 32.148,
+    "e": "card",
+    "v": "SMOKE"
+   },
+   {
+    "t": 32.148,
+    "e": "hit",
+    "v": "boss"
+   },
+   {
+    "t": 32.798,
+    "e": "card",
+    "v": "BEACON"
+   },
+   {
+    "t": 32.798,
+    "e": "hit",
+    "v": "boss"
+   },
+   {
+    "t": 34.981,
+    "e": "hurt",
+    "v": 380
+   },
+   {
+    "t": 37.281,
+    "e": "boss_dead",
+    "v": "BARON HOURGLASS"
+   },
+   {
+    "t": 37.281,
+    "e": "kill",
+    "v": "hourglass"
+   },
+   {
+    "t": 38.781,
+    "e": "card",
+    "v": "KEEL"
+   },
+   {
+    "t": 38.781,
+    "e": "hit",
+    "v": "boss"
+   }
+  ],
+  "cardEvents": 8
+ }
+}

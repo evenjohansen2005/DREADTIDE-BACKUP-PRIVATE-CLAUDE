@@ -1,0 +1,22 @@
+PASS model_math
+PASS fight_sim
+PASS fightmodel_math
+PASS itempower_math
+PASS phase3_out
+PASS phase3_parity
+PASS mutate
+PASS model_out
+PASS sim_runtime
+PASS sim_smoke
+PASS servertick
+XFAIL timestep
+PASS parity
+PASS ledger_math
+PASS progression_core
+PASS behavior_rules
+PASS progression_smoke
+PASS metrics_math
+PASS baseline_math
+PASS progression_out
+20 PASS, 0 FAIL
+exit 0

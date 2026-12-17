@@ -1,0 +1,346 @@
+{
+ "figure": "sniper",
+ "size": "hero",
+ "stage_x": 0.0272,
+ "triangles": 18060,
+ "vertices": 10008,
+ "limit": 20000,
+ "max_bones_on_a_vertex": 4,
+ "bones": 43,
+ "deform_bones": 42,
+ "texture": 1024,
+ "texture_islands": 126,
+ "texture_used": 0.563,
+ "texture_overlap": 0.0001,
+ "rays_that_found_the_detailed_figure": {
+  "cabin": 0.995,
+  "studio": 0.995,
+  "neutral": 0.996
+ },
+ "animation_frames_at_30": 97,
+ "animated_channels": {
+  "rotation_quaternion": 20
+ },
+ "files": {
+  "glb": 1810500,
+  "fbx": 2253660
+ },
+ "parts": [
+  {
+   "part": "GEO-body_male_stylized",
+   "before": 8582,
+   "after": 3000
+  },
+  {
+   "part": "head",
+   "before": 5696,
+   "after": 1500
+  },
+  {
+   "part": "nose",
+   "before": 624,
+   "after": 120
+  },
+  {
+   "part": "ear",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "ear.001",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "goatee",
+   "before": 80,
+   "after": 40
+  },
+  {
+   "part": "hair",
+   "before": 72618,
+   "after": 3600
+  },
+  {
+   "part": "hat",
+   "before": 2400,
+   "after": 700
+  },
+  {
+   "part": "hatbrim",
+   "before": 1920,
+   "after": 498
+  },
+  {
+   "part": "hatband",
+   "before": 240,
+   "after": 120
+  },
+  {
+   "part": "gogglerim",
+   "before": 196,
+   "after": 80
+  },
+  {
+   "part": "gogglelens",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "gogglerim.001",
+   "before": 196,
+   "after": 80
+  },
+  {
+   "part": "gogglelens.001",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "shirt",
+   "before": 2312,
+   "after": 1400
+  },
+  {
+   "part": "suspender",
+   "before": 240,
+   "after": 200
+  },
+  {
+   "part": "suspender.001",
+   "before": 240,
+   "after": 200
+  },
+  {
+   "part": "trousers",
+   "before": 4020,
+   "after": 2400
+  },
+  {
+   "part": "trcuff.L",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "trcuff.R",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "belt",
+   "before": 896,
+   "after": 200
+  },
+  {
+   "part": "fur",
+   "before": 1152,
+   "after": 300
+  },
+  {
+   "part": "flap",
+   "before": 196,
+   "after": 80
+  },
+  {
+   "part": "flapedge",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "stud",
+   "before": 196,
+   "after": 24
+  },
+  {
+   "part": "stud.001",
+   "before": 196,
+   "after": 24
+  },
+  {
+   "part": "boot.L",
+   "before": 532,
+   "after": 260
+  },
+  {
+   "part": "cuff.L",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "bootfoot.L",
+   "before": 728,
+   "after": 300
+  },
+  {
+   "part": "sole.L",
+   "before": 140,
+   "after": 70
+  },
+  {
+   "part": "boot.R",
+   "before": 532,
+   "after": 260
+  },
+  {
+   "part": "cuff.R",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "bootfoot.R",
+   "before": 728,
+   "after": 300
+  },
+  {
+   "part": "sole.R",
+   "before": 140,
+   "after": 70
+  },
+  {
+   "part": "band0",
+   "before": 112,
+   "after": 60
+  },
+  {
+   "part": "band1",
+   "before": 112,
+   "after": 60
+  },
+  {
+   "part": "band2",
+   "before": 112,
+   "after": 60
+  },
+  {
+   "part": "band3",
+   "before": 112,
+   "after": 60
+  },
+  {
+   "part": "bagstrap",
+   "before": 192,
+   "after": 160
+  },
+  {
+   "part": "bagstrapb",
+   "before": 192,
+   "after": 160
+  },
+  {
+   "part": "bag",
+   "before": 196,
+   "after": 160
+  },
+  {
+   "part": "bagflap",
+   "before": 196,
+   "after": 80
+  },
+  {
+   "part": "bagbuckle",
+   "before": 196,
+   "after": 24
+  },
+  {
+   "part": "slinghandle",
+   "before": 80,
+   "after": 60
+  },
+  {
+   "part": "slinggrip",
+   "before": 80,
+   "after": 60
+  },
+  {
+   "part": "slingend",
+   "before": 196,
+   "after": 30
+  },
+  {
+   "part": "slingfork",
+   "before": 520,
+   "after": 160
+  },
+  {
+   "part": "slingtip",
+   "before": 196,
+   "after": 30
+  },
+  {
+   "part": "slingband",
+   "before": 60,
+   "after": 30
+  },
+  {
+   "part": "slingfork.001",
+   "before": 520,
+   "after": 160
+  },
+  {
+   "part": "slingtip.001",
+   "before": 196,
+   "after": 30
+  },
+  {
+   "part": "slingband.001",
+   "before": 60,
+   "after": 30
+  },
+  {
+   "part": "slingpad",
+   "before": 196,
+   "after": 40
+  },
+  {
+   "part": "slingyoke",
+   "before": 196,
+   "after": 40
+  }
+ ],
+ "bone_names": [
+  "Root",
+  "LowerTorso",
+  "UpperTorso",
+  "Neck",
+  "Head",
+  "LeftClavicle",
+  "LeftUpperArm",
+  "LeftLowerArm",
+  "LeftHand",
+  "LeftThumb",
+  "LeftThumb2",
+  "LeftIndex",
+  "LeftIndex2",
+  "LeftMiddle",
+  "LeftMiddle2",
+  "LeftRing",
+  "LeftRing2",
+  "LeftPinky",
+  "LeftPinky2",
+  "RightClavicle",
+  "RightUpperArm",
+  "RightLowerArm",
+  "RightHand",
+  "RightThumb",
+  "RightThumb2",
+  "RightIndex",
+  "RightIndex2",
+  "RightMiddle",
+  "RightMiddle2",
+  "RightRing",
+  "RightRing2",
+  "RightPinky",
+  "RightPinky2",
+  "Sling",
+  "LeftUpperLeg",
+  "LeftLowerLeg",
+  "LeftFoot",
+  "LeftToe",
+  "RightUpperLeg",
+  "RightLowerLeg",
+  "RightFoot",
+  "RightToe",
+  "Bag"
+ ],
+ "seconds": 373.6
+}

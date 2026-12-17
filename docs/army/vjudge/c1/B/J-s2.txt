@@ -1,0 +1,60 @@
+JUDGE s2 | persona: professional short-form video editor (viral gaming TikTok) | context: SOME | pack B
+
+B05 (13.4 s, "Testing your Roblox game ideas #1", chest that never stops upgrading)
+Works: the reply-to-comment card plus the title gives a proven format. The climb Common > Rare > Legendary > Mythical > Calamity > Great Wave is clear, and "Okay, stop. / It did not stop." is a real comedic beat. The number ticking up and the spiral transition at 6.75 s give momentum. "26 million?" is a good payoff line.
+Does not work: 0.0-2.0 s is a dense strip of tiny chests with a static comment card, and nothing at 0.1 s reads as an event. The title is small and the comment card is a dead half-screen. 3.0-3.75 s "UPGRADE." with a flat gold background drags: that is a lot of dead air before the first real tier. The word "UPGRADE" repeats with nothing new on screen. Rare/Epic/Uncommon flash by faster than the VO, so the VO "common, rare, legendary, mythical" does not line up with the labels.
+I lose interest at 3.0 s (the UPGRADE hold). Most viewers who survive the first 1.5 s will stay for "Okay, stop."
+Ending: 11.1-12.5 s "COMMENT THE NEXT IDEA" overlaid on the UI is good (series hook), Dread Tide end card is clean.
+Investor: Y, shows a game with a loop, escalating rarity visuals and a series format. Need to see actual player agency (a tap, a decision) and the fight side, not only a chest animation.
+
+B06 (15.3 s, Skyfire Salute 99,999)
+Works: instant motion at 0.0 s (counter racing 69074 to 99999 with fireworks) is the strongest cold-open in the pack: a number climbing in the first 1.0 s is a real thumb-stopper. The white flash at 1.6 s lands on "Ninety-nine thousand". "The fish did not scream. / The fish is just looking at me." is a genuinely funny deadpan joke with good timing.
+Does not work: far too long for the idea. 1.6-4.0 s is the number sitting still at 99999 while the caption repeats it three ways (NINETY-NINE THOUSAND / NINE HUNDRED NINETY-NINE), which is slow. The crew/sky/fish beats are 1 s each and then the fish holds 3.5 s on a still shot. The end card holds about 4.5 s with a static logo.
+Moment I lose interest: 2.0 s (static number after the 1.1 s peak), then again at 6.7 s for anyone not hooked by the fish.
+Investor: weak-Y. Shows fireworks juice and a funny voice, but very little game. Need to see actual gameplay context.
+
+B07 (13.6 s, 10 skills in one turn, boss dies)
+Works: this is the most game-like video. 0.0-1.5 s has hit numbers, flashes, a health bar and a skill counter (1/10, 2/10...) ticking, so it is fast and readable. The damage numbers growing (600, 640, 999, 7200, 11000, 12800, 99999) is a clean escalation. Overkill and "Okay." into "The boss did not survive." is a good beat. The cuts at 4 frames/s through skills 4-9 feel like real editing.
+Does not work: caption "TEN SKILLS. ONE TURN." sits over the character and fights the action. Skills 7/10 to 10/10 flash by too fast to see what they are. The "glass shatters" sound effect for the whole 3.7-6.7 s stretch is odd; I would want distinct hit sounds. 8.0-13.6 s is almost all the end card, so about 40% of the runtime is a logo.
+Moment I lose interest: none before 6.0 s; the end card at 9.0 s is where a viewer leaves.
+Investor: Y. This is the first video that shows a combat system with depth (ten skills, a boss with a health bar, a payoff). Need to see more of the player's choices and what the skills are.
+
+B08 (11.1 s, Black Sun Whale, "Rating every boss #2")
+Works: moody and very atmospheric; the whale silhouette with the black sun is strong art. "It ate the moon." is a great line. The eye reveal at 2.75 s is a good cut. "Can't rate that." / "??/10" is a decent joke structure and a series label (#2).
+Does not work: 0.0-1.4 s is slow: a big dark composition where almost nothing moves, small label text at the top, no number or motion to grab. Title card "THE BLACK SUN WHALE" at 0.1 s is small. Nothing here shows it is a game: no UI, no player, no fight. Reads as a trailer for a horror film. The 4.5-5.25 s tail splash is nice but too quiet. Audio is only glass shatter and an explosion from 5.5 s, so the middle is quiet.
+Moment I lose interest: 1.4 s (the hook line arrives but the picture is static).
+Investor: N for game potential from this one alone (great art, no game). Would need gameplay of the fight.
+
+B09 (8.8 s, "The sea gave me 26 million luck")
+Works: best hook and the best length. Eye opens at 0.1 s with the luck counter already racing, so motion, a number and a creature all land inside the first 0.3 s. "The sea gave me 26 million luck" tells the whole story in 2 s. The glass-shatter run into the chest, then the weapon, then "I was fishing." is a good joke payoff. Tight, no wasted frames.
+Does not work: the LUCK counter flicker at 1.1-1.3 s (x155,928 to x955,929) is hard to read; the x31.6 at 3.75-4.25 s is on a busy chest, and the stat card at 5.75-7.0 s is tiny. "I was fishing" lands but needs a half second more to breathe. End card is clean.
+Moment I lose interest: none. I would watch it twice.
+Investor: Y. A clear hook, a number that means something (luck multiplier), a weapon and a monster. Need to see how a player gets here.
+
+B01 (8.8 s, The calamity chest opened / small black hole)
+Works: the spiral black hole is hypnotic, and the line "A small black hole sat on my deck." is a great deadpan. "Fine." at 5.36 s is a very good tonal button and the cut to the Calamity reveal and Great Wave is fast. Short, good length.
+Does not work: 0.0-0.1 s starts on a chest with no motion cue to a viewer; the first 1.4 s is the same slowly closing spiral with a small caption. Between 2.0 and 5.0 s the screen is a black circle growing with nothing else; I would want a sound hit at each pulse. The 5.25 s cut jumps to a busy UI strip (CALAMITY, x102,859) with the caption "FINE." at the top; it is dense.
+Moment I lose interest: 3.0 s (black circle, nothing new). Mild.
+Investor: weak-Y. Strong juice, little game.
+
+B02 (8.8 s, same cut as B01)
+Visually identical to B01; the audio is nearly identical (VO 0.14 vs 0.20 s, and glass shattering runs to the end instead of the explosion at 6.96 s). Same notes: hypnotic spiral, deadpan line, "Fine." beat. B01 is slightly better because the explosion lands on the logo; in B02 the glass-shatter bed runs on to 8.74 s and the logo arrives with no hit. Tie otherwise.
+
+B03 (8.3 s, The Great Wave weapon, "it looked at me and said my name", Grade S)
+Works: the opening is a weapon reveal with a weapon-flicker montage at 0.5-1.0 s (Maelstrom Edge, Shadowspear, etc.), a rapid fast-cut of other items that shows the loot catalogue in 0.5 s. Nice. The creature eye cut at 2.0 s is a good hard cut.
+Does not work: the weapon sits centered on a static wheel for 5 s with a looping spark; it is a still picture with captions. "And said my name" is 1.5 s of no new information. "Grade S" at 6.0 s is the payoff but it is yellow text over a still sword, not a moment. The voice line is slow (0.24-5.18 s in one sentence) and the idea is not clear: what does the weapon do?
+Moment I lose interest: 2.0 s after the eye cut, when we return to the same still sword.
+Investor: N/maybe. Looks polished but nothing happens; need to see the weapon used.
+
+B04 (8.2 s, Calamity chest, black hole on a ship deck)
+Works: the only one set on the real ship deck, a lantern and rigging, so it feels like a place. The hole is small and sells "small black hole". "Fine." in gold at 4.5 s is good.
+Does not work: weakest hook. The same camera and the same pose for 7 s; black hole barely moves; the captions are the only thing changing. Nothing at 0.1 s to stop a thumb. Audio loudness is the lowest of the pack (-16.4 LUFS) and the explosion comes only at 4.80 s, then runs for 3.4 s over a static frame. The ending cuts to the logo at 7.25 s with no beat.
+Moment I lose interest: 1.0 s (OPENED., nothing changes).
+Investor: N. Needs motion.
+
+OVERALL
+Best three: B09 (instant hook, tight 8.8 s, clear payoff), B07 (the only one that looks like a real combat game with escalation), B05 (the series format, the "Okay, stop. It did not stop." beat). B06 has the strongest first second but loses its own momentum.
+Biggest problems: (1) first-second frames are often static or tiny text (B08, B01/B02, B03, B04) so thumbs do not stop; (2) dead holds of 1.5-3 s where the same picture sits while captions read the VO (B06 2-4 s, B03, B04, B01 3-5 s); (3) end cards eat 30-40% of the runtime and the glass-shatter sound is reused as a bed instead of real hit sounds. Little of this shows what a player does.
+Make next: a B09-length video that opens on a moving number, shows one real player action in the fight page, ends on a short two-second logo; plus a B07-style boss kill with each skill readable.
+
+RANKING: B09 > B07 > B05 > B06 > B01 > B02 > B08 > B03 > B04

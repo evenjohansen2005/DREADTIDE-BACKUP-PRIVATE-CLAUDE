@@ -1,0 +1,9 @@
+C01 videos/loop/c1/E12/its-breathing.mp4
+C02 videos/loop/c1/E12/its-breathing-v2-novoice.mp4
+C03 videos/loop/c1/F1/thats-its-mom.mp4
+C04 videos/loop/c1/E11/gold-fish.mp4
+C05 videos/loop/c1/E11/gold-fish-v2.mp4
+C06 videos/loop/c1/E11/the-crate-was-fishing-me.mp4
+C07 videos/loop/c1/E11/the-pearl.mp4
+C08 videos/loop/sent3/36-behind-the-glass.mp4
+C09 videos/loop/c0/02-the-sea-gave-me.mp4

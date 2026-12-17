@@ -1,0 +1,57 @@
+/* THE FORGE (brief 293). Same rules as armory.css: borders 2 or 4 px, pictures are canvases at 2 screen px per art px, text 22 px or more. */
+/* the forge box on the left, under EQUIP (where the reroll box was) */
+.ar-fbox{position:absolute;left:0;top:478px;width:540px;height:90px;display:flex;gap:6px}
+.ar-fbtn{width:186px;height:90px;font-size:44px;line-height:80px;text-align:center;background:#FF8A3C;color:#3A1204;border:2px solid #3A1204;box-shadow:inset 0 -8px #C8501C,inset 0 4px #FFD0A0;letter-spacing:2px}
+.ar-fbtn.on{background:#FFC440;box-shadow:inset 0 -8px #E07A10,inset 0 4px #FFF0A8}
+.ar-fbtn:active,.fg-go:active,.fg-sure:active,.fg-fight:active{transform:translateY(2px)}
+.ar-fchip{width:112px;height:90px;background:#16204A;border:2px solid #0A1226;box-shadow:inset 0 0 0 2px #2A3870;text-align:center;padding-top:6px;white-space:nowrap;overflow:hidden}
+.ar-fchip u{display:block;text-decoration:none;font-size:22px;line-height:22px;color:#9FB0DC}
+.ar-fchip b{display:block;font-weight:400;font-size:40px;line-height:50px;color:#FFE27A;text-shadow:0 2px #0A1226,2px 0 #0A1226,-2px 0 #0A1226,0 -2px #0A1226}
+.ar-fbox.ar-dim{opacity:.4}
+.ar-plus{position:absolute;right:4px;top:0;height:24px;padding:0 6px;font-size:22px;line-height:20px;background:#FF8A3C;color:#3A1204;border:2px solid #3A1204}
+/* the panel over the rack */
+.ar-forge{position:absolute;left:0;top:0;width:712px;height:568px;z-index:5;background:#10162E}
+.fg{position:absolute;left:0;top:0;width:712px;height:568px}
+.fg canvas{image-rendering:pixelated}
+.fg-tabs{position:absolute;left:0;top:0;width:712px;height:44px;display:flex;gap:6px}
+.fg-tab{height:44px;width:160px;font-size:28px;line-height:38px;text-align:center;background:#16204A;border:2px solid #0A1226;box-shadow:inset 0 0 0 2px #2A3870;color:#DCE6FF}
+.fg-tab.on{background:#FF8A3C;color:#3A1204;border-color:#3A1204;box-shadow:inset 0 -4px #C8501C,inset 0 4px #FFD0A0}
+.fg-x{margin-left:auto;height:44px;padding:0 12px;font-size:26px;line-height:38px;background:#16204A;border:2px solid #0A1226;box-shadow:inset 0 0 0 2px #2A3870;color:#C9D6F0;white-space:nowrap}
+.fg-stage{position:absolute;left:0;top:52px;width:712px;height:332px;border:2px solid #0A1226;background:#0C1630}
+.fg-stage canvas{display:block;width:708px;height:328px}
+.fg-pane{position:absolute;left:0;top:392px;width:712px;height:176px}
+.fg-cost,.fg-ecost{position:absolute;left:0;top:0;width:712px;height:40px;display:flex;gap:6px;align-items:center}
+.fg-chip{height:40px;padding:0 10px 0 6px;display:flex;align-items:center;gap:6px;background:#0C1230;border:2px solid #0A1226;white-space:nowrap}
+.fg-chip canvas{display:block}
+.fg-chip b{font-weight:400;font-size:28px;line-height:28px;color:#F4F8FF}.fg-chip i{font-style:normal;font-size:22px;line-height:22px;color:#7C8AB4}
+.fg-chip.short b{color:#FF6A7E}
+.fg-max{font-size:26px;color:#FFE27A}
+.fg-row{position:absolute;left:0;top:46px;width:712px;height:76px}
+.fg-go{position:absolute;left:0;top:0;width:420px;height:76px;background:#FFC440;color:#3A1A02;border:2px solid #3A1A02;box-shadow:inset 0 -8px #E07A10,inset 0 4px #FFF0A8;white-space:nowrap;padding:0 16px}
+.fg-go u{text-decoration:none;font-size:28px;line-height:70px;float:left}.fg-go b{font-weight:400;font-size:52px;line-height:68px;float:right}
+.fg-go.poor,.fg-sure.poor{background:#4A5680;color:#DCE6FF;border-color:#0A1226;box-shadow:inset 0 -6px #2A3458,inset 0 4px #6A78A8}
+.fg-go.off{background:#16204A;color:#FFE27A;border-color:#0A1226;box-shadow:inset 0 0 0 2px #2A3870;text-align:center;font-size:40px;line-height:70px}
+.fg-go.busy,.fg-sure.busy{opacity:.6}
+.fg-sure{position:absolute;left:428px;top:0;width:284px;height:76px;background:#5CD8FF;color:#06203A;border:2px solid #06203A;box-shadow:inset 0 -8px #1E7AC8,inset 0 4px #E0F8FF;font-size:26px;line-height:30px;text-align:center;white-space:nowrap;padding-top:4px}
+.fg-sure u{display:block;text-decoration:none;font-size:28px;line-height:30px}
+.fg-sure canvas{display:inline-block;vertical-align:-6px;margin-right:2px}
+.fg-sure.off{background:#16204A;color:#9FB0DC;border-color:#0A1226;box-shadow:inset 0 0 0 2px #2A3870;font-size:22px}
+.fg-gem canvas{display:inline-block;vertical-align:-4px;margin:0 4px}
+.fg-fight{position:absolute;left:0;top:0;width:712px;height:76px;background:#3A0A1A;border:2px solid #0A1226;box-shadow:inset 0 0 0 2px #A01838;color:#FFD8E0;font-size:30px;line-height:30px;padding:6px 0 0 16px;white-space:nowrap}
+.fg-fight u{display:block;text-decoration:none;font-size:22px;line-height:24px;color:#FF8AA0}
+.fg-fight b{position:absolute;right:8px;top:8px;width:170px;height:56px;font-weight:400;font-size:36px;line-height:48px;text-align:center;background:#FFC440;color:#3A1A02;border:2px solid #3A1A02;box-shadow:inset 0 -6px #E07A10,inset 0 4px #FFF0A8}
+.fg-line{position:absolute;left:0;top:132px;width:712px;height:40px;font-size:22px;line-height:40px;color:#9FB0DC;white-space:nowrap;text-align:center;background:#0C1230;border:2px solid #0A1226}
+.fg-line.gr{top:100px}
+/* enchant */
+.fg-cards{position:absolute;left:0;top:0;width:712px;height:64px;display:flex;gap:6px}
+.fg-card{position:relative;width:233px;height:64px;background:#16204A;border:2px solid #0A1226;box-shadow:inset 0 0 0 2px #2A3870;padding:4px 0 0 66px;white-space:nowrap;overflow:hidden}
+.fg-card.on{border-color:#FFE27A;box-shadow:inset 0 0 0 2px #FFE27A;background:#1E2A5C}
+.fg-head{position:absolute;left:4px;top:4px}
+.fg-cn{font-size:26px;line-height:26px;color:#F4F8FF}.fg-cb{font-size:22px;line-height:24px;color:#9FB0DC;letter-spacing:0}
+.fg-pips{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:2px}.fg-pips i{display:block;width:12px;height:12px;border:2px solid #0A1226}
+.fg-pane .fg-ecost{position:absolute;left:428px;top:0;width:284px;height:76px;flex-direction:column;align-items:stretch;gap:2px}
+.fg-pane .fg-ecost .fg-chip{height:24px;border-width:0;padding:0 4px;background:transparent}
+.fg-pane .fg-ecost .fg-chip b{font-size:24px;line-height:24px}
+.fg-cards ~ .fg-row{top:72px}
+.fg-pane .ar-rr{left:86px;top:0}
+.fg-go.off b{font-size:40px;line-height:70px}.fg-go.off u{font-size:26px}

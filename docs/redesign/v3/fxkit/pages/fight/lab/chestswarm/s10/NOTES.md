@@ -1,0 +1,9 @@
+# s10 THE OPEN MOMENT (brief 132). Made by an Opus 5.5 helper. Run `python3 make.py`, then `python3 tools/chestswarm/sheet.py <this folder>` from the project root.
+All chests are 64 art px wide, frontal and flat, 1-px dark outline, at most 24 colours. The open PNGs are kept at 89 px tall or less so the deck shows them at 3x: the spray fans out SIDEWAYS, low and close, so it doesn't shrink the chest.
+
+- c1 GOLD GEYSER (best; the ladder is built from it): dark wood and gold bands. The lid is thrown back, so its dark INSIDE frames a tall pointed mountain of coins with a crown on top. Big ruby, emerald, sapphire and diamond sit on the slopes, and coins and gems arc out both sides. Why it rewards: the treasure is the tallest thing in the picture and sits on black, so it breaks the box's silhouette.
+- c2 CLASSIC OVERFLOW: his layout made big. The lid face is raised and foreshortened over a dark mouth. A coin heap carries 5 big gems and a silver chalice, coins slip over the front lip, and a two-sided fountain of coins and gems flies out. Why it rewards: it is his recipe at 2x the size, but the heap sits lower than in c1 and rises less.
+- c3 CASCADE: a red-lacquer coffer. Two gold waterfalls run down the front corners into piles at its feet, and pearl strands drape over the lip. Why it rewards: it says "too full to hold". It is the busiest of the four.
+- c4 JEWEL BURST: navy and gold. The heap is gems over a gold base, with flying gems and pearls. Why it rewards: the jewel colours scream on navy. It reads less "gold" than the others.
+- ladder 1-4 (closed, the same chest climbing): iron bands, then brass with a small ruby, then full gold with a big ruby, then jewelled (an XL ruby, side gems, coins peeking from the seam, sparkles).
+Dropped after looking: stepped light rays (they read as sticks or candles) and a big pale halo disc (it washed out and shrank the chest).

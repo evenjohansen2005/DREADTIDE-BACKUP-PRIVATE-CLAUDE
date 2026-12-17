@@ -1,0 +1,104 @@
+{
+ "len": 10020,
+ "beats": [
+  {
+   "name": "RARE word",
+   "ms": 120
+  },
+  {
+   "name": "storm gathers",
+   "ms": 150
+  },
+  {
+   "name": "strike 1",
+   "ms": 1100
+  },
+  {
+   "name": "strike 2",
+   "ms": 2080
+  },
+  {
+   "name": "strike 3 + crack bursts",
+   "ms": 2860
+  },
+  {
+   "name": "EPIC flood",
+   "ms": 2926
+  },
+  {
+   "name": "EPIC word",
+   "ms": 3540
+  },
+  {
+   "name": "strike 4",
+   "ms": 5040
+  },
+  {
+   "name": "strike 5",
+   "ms": 5630
+  },
+  {
+   "name": "strike 6",
+   "ms": 6070
+  },
+  {
+   "name": "strike 7",
+   "ms": 6460
+  },
+  {
+   "name": "wind-up (levitates)",
+   "ms": 6460
+  },
+  {
+   "name": "MEGA bolt",
+   "ms": 7050
+  },
+  {
+   "name": "planks burst, LEGENDARY flood",
+   "ms": 7116
+  },
+  {
+   "name": "LEGENDARY word",
+   "ms": 7870
+  }
+ ],
+ "freezes": [
+  {
+   "at": 1166,
+   "ms": 80
+  },
+  {
+   "at": 2146,
+   "ms": 80
+  },
+  {
+   "at": 2926,
+   "ms": 80
+  },
+  {
+   "at": 5106,
+   "ms": 90
+  },
+  {
+   "at": 5696,
+   "ms": 90
+  },
+  {
+   "at": 6136,
+   "ms": 90
+  },
+  {
+   "at": 6526,
+   "ms": 90
+  },
+  {
+   "at": 7150,
+   "ms": 120
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 302
+}

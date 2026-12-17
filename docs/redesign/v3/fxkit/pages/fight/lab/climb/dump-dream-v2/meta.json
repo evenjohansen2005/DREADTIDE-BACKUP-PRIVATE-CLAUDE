@@ -1,0 +1,152 @@
+{
+ "len": 19661,
+ "beats": [
+  {
+   "name": "the chest lands",
+   "ms": 420
+  },
+  {
+   "name": "DEEP-SEA CHEST x1,000 flies into LUCK",
+   "ms": 700
+  },
+  {
+   "name": "COMMON (start) word",
+   "ms": 1340
+  },
+  {
+   "name": "charge -> UNCOMMON (CERTAIN)",
+   "ms": 1890
+  },
+  {
+   "name": "PULSE UNCOMMON (certain)",
+   "ms": 2310
+  },
+  {
+   "name": "UNCOMMON word",
+   "ms": 2672
+  },
+  {
+   "name": "charge -> RARE (CERTAIN)",
+   "ms": 3272
+  },
+  {
+   "name": "PULSE RARE (certain)",
+   "ms": 3622
+  },
+  {
+   "name": "RARE word",
+   "ms": 3984
+  },
+  {
+   "name": "charge -> EPIC (CERTAIN)",
+   "ms": 4544
+  },
+  {
+   "name": "PULSE EPIC (certain)",
+   "ms": 4824
+  },
+  {
+   "name": "EPIC word",
+   "ms": 5186
+  },
+  {
+   "name": "thunder strike (LUCK x2,000)",
+   "ms": 5956
+  },
+  {
+   "name": "charge -> LEGENDARY (4 in 5)",
+   "ms": 6476
+  },
+  {
+   "name": "PULSE LEGENDARY",
+   "ms": 7876
+  },
+  {
+   "name": "LEGENDARY word",
+   "ms": 8572
+  },
+  {
+   "name": "thunder strike (LUCK x4,000)",
+   "ms": 10272
+  },
+  {
+   "name": "thunder strike (LUCK x8,000)",
+   "ms": 11042
+  },
+  {
+   "name": "charge -> MYTHICAL (1 in 2)",
+   "ms": 11562
+  },
+  {
+   "name": "PULSE MYTHICAL",
+   "ms": 13262
+  },
+  {
+   "name": "MYTHICAL word",
+   "ms": 14056
+  },
+  {
+   "name": "last charge -> CALAMITY (1 in 13)",
+   "ms": 15706
+  },
+  {
+   "name": "no step: the light sinks back",
+   "ms": 16981
+  },
+  {
+   "name": "the lid opens, MYTHICAL light rises",
+   "ms": 17401
+  }
+ ],
+ "freezes": [
+  {
+   "at": 453,
+   "ms": 60
+  },
+  {
+   "at": 2343,
+   "ms": 40
+  },
+  {
+   "at": 3655,
+   "ms": 40
+  },
+  {
+   "at": 4857,
+   "ms": 40
+  },
+  {
+   "at": 5989,
+   "ms": 70
+  },
+  {
+   "at": 7643,
+   "ms": 200
+  },
+  {
+   "at": 7909,
+   "ms": 110
+  },
+  {
+   "at": 10305,
+   "ms": 70
+  },
+  {
+   "at": 11075,
+   "ms": 70
+  },
+  {
+   "at": 13029,
+   "ms": 200
+  },
+  {
+   "at": 13295,
+   "ms": 120
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 591
+}

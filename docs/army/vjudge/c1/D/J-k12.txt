@@ -1,0 +1,11 @@
+D03 | END | 7 | 7 | 7 | Y | Y | Y | 5.0 the numbers count down and the hits pop x4 | 1.0-1.5 the two guys shuffle and nothing happens | -
+D04 | 1.5 | 3 | 4 | 3 | N | N | N | 2.5 "IT BREATHES" text shows up | 0.0-2.0 the chest just sits there and does nothing | -
+D05 | 1.4 | 3 | 4 | 3 | N | N | N | 2.5 "IT BREATHES" text shows up | 0.0-2.0 same chest, same nothing, the big title is the only moving thing | -
+D06 | END | 5 | 6 | 6 | Y | N | N | 6.2 the eyeball flickers inside the chest | 2.0-3.4 same fish floating, "it looks back" text drags | lol the fish is looking at me
+D07 | END | 6 | 5 | 6 | Y | Y | N | 3.3 "YOU CAN STAND" and the ring pulses | 0.9-2.0 the black hole barely moves | lol you can stand next to a black hole
+D08 | END | 8 | 7 | 7 | Y | Y | Y | 1.1 "YES, YOU." and the eye changes color | 4.5-5.8 "not the problem" sits on the same frame | wait what is the Lantern Maw
+D09 | END | 8 | 8 | 8 | Y | Y | Y | 1.1 the luck number jumps to 155,928 | 6.0-7.0 "I was fishing" over a still picture | 26 MILLION LUCK WHAT
+D01 | END | 6 | 6 | 6 | Y | Y | Y | 3.6 the CUT slash flashes white | 0.0-0.4 rain and nothing else, then 2.0-2.8 slow text | -
+D02 | 3.0 | 5 | 4 | 4 | N | N | N | 3.6 the CUT slash flashes white | 0.0-2.0 same look as D01 but silent, nothing to hear | -
+TOP | D09 | the luck number climbs fast and the chest reveal feels like a payoff
+FIX | D04 | Make the chest move in the first second, and cut the wait before the text

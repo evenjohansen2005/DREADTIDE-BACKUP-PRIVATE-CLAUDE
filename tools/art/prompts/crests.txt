@@ -1,0 +1,29 @@
+CCivilian|a bronze medallion crest with a small house emblem
+CPirateBlood|a bronze medallion crest with a skull emblem
+CMarineBlood|a bronze medallion crest with an anchor emblem
+CIslandFolk|a bronze medallion crest with a palm tree emblem
+CMerchant|a silver medallion crest with a coin bag emblem
+CShipwright|a silver medallion crest with a hammer and saw emblem
+CHunter|a silver medallion crest with a crossed spear and arrow emblem
+CAmazon|a silver medallion crest with a coiled snake emblem
+CSkyfolk|a blue enamel medallion crest with small feathered wings
+CFishfolk|a blue enamel medallion crest with a fish scale pattern
+CBeastborn|a blue enamel medallion crest with three claw marks
+CGiantblood|a blue enamel medallion crest with a huge fist emblem
+CBuccaneer|a purple enamel medallion crest with crossed pistols
+CSkyflame|a purple enamel medallion crest with a winged flame
+CWarborn|a purple enamel medallion crest with crossed swords
+CShogun|a purple enamel medallion crest with a katana and a rising sun
+CSweetTyrant|a gold medallion crest with a candy and cake emblem
+CStringTyrant|a gold medallion crest with crossed strings forming a cage
+CDesertRoyal|a gold medallion crest with a sun over sand dunes
+CWillOfFate|a gold medallion crest with an ancient compass rose
+CCipher|a gold medallion crest with a white mask emblem
+CShadowLineage|a gold medallion crest with a bat wing emblem
+CUndying|a gold medallion crest with a phoenix emblem
+CNavyAdmiral|a gold medallion crest with an anchor and a star
+CDarkAge|a red and gold medallion crest with a broken crown
+CDawnborn|a red and gold medallion crest with a sunrise
+CSunborn|a red and gold medallion crest with a blazing sun
+CDivineRuler|a prismatic rainbow crystal medallion crest with a halo crown
+CConquerorsFlame|a prismatic rainbow crystal medallion crest with a crowned flame

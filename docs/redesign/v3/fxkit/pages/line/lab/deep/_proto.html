@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="lab" width="1280" height="720"></canvas><canvas id="o" width="900" height="400" style="image-rendering:pixelated"></canvas>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../../../fight/lab/dojo/engine.js"></script><script src="../../../fight/lab/dojo/clips.js"></script><script src="../../../fight/lab/dojo/clips2.js"></script><script src="../../../fight/lab/dojo/skills.js"></script>
+<script>
+PEOPLE.ready(function(){
+  var o=document.getElementById('o').getContext('2d');o.imageSmoothingEnabled=false;
+  var ids=['seasnake','eel','seaking','urchin','carapace','skeleton','wraith','reaper'];
+  ids.forEach(function(id,i){var h=PEOPLE.enemy(id);PEOPLE.draw(o,h,50+i*105,120,{anim:'idle',tick:0,flip:true});PEOPLE.draw(o,h,50+i*105,200,{anim:'hit',tick:1,flip:true});});
+  var b=PEOPLE.boss('leviathan');PEOPLE.draw(o,b,200,395,{anim:'idle',tick:0,flip:true});
+  var me=PEOPLE.avatar();PEOPLE.draw(o,me,500,300,{size:'small',anim:'fish',tick:1});PEOPLE.draw(o,me,550,300,{anim:'dash',tick:0});PEOPLE.draw(o,me,600,300,{anim:'jump',tick:0});
+  PEOPLE.draw(o,PEOPLE.random(3),650,300,{anim:'idle',tick:0});PEOPLE.draw(o,PEOPLE.random(3),700,260,{size:'bust'});
+  DJ.boot(function(){ var L=SKILL_LIB; var save=L.frostbloom; L.frostbloom=Object.assign({},save,{foe:'seasnake'}); var c=DJ.DEFS.skill.frostbloom(); L.frostbloom=save; DJ.DEFS.mk={a:function(){return c;}}; DJ.seek('mk/a',500); DJ.S.clip=null; window.DONE=1;});
+});
+</script></body></html>

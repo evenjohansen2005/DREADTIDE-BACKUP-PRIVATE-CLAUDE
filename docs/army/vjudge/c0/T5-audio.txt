@@ -1,0 +1,8 @@
+T5: length 10.5 s; loudness I:         -15.4 LUFS Peak:       -1.1 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.08- 1.84 s: Guess the rarity before it stops.
+ 1.84- 4.44 s: [continuous upbeat music]
+ 4.54- 5.48 s: Comment your guess.
+ 5.48- 7.10 s: [gasps]
+ 7.18- 7.86 s: Calamity?
+ 8.70 s: DreadTime coming

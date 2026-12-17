@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium: the shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Figtree:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.1)}.buy:active{transform:translateY(2px) scale(.96)}
+.soft{transition:filter .14s}.soft:hover{filter:brightness(1.2)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.num{font-family:'Luckiest Guy',cursive;line-height:1;white-space:nowrap}
+.cap{font-family:Michroma,sans-serif;font-weight:700;line-height:1;white-space:nowrap}
+.card{position:absolute;box-sizing:border-box;border-radius:16px;background:linear-gradient(180deg,rgba(16,26,56,.96),rgba(8,13,30,.97));border:1px solid rgba(255,214,130,.28);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.art{position:absolute;background-size:contain;background-repeat:no-repeat;background-position:center}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 900px 560px at 26% 30%, #1A2A58, #0B1330 58%, #050814); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the shop: one bundle put forward, two more beside it, then everything that can be bought on its own. All art is drawn; no 3D canvas -->
+  <div class="num" style="position: absolute; left: 28px; top: 22px; font-size: 34px; letter-spacing: 1.5px; color: #FFC440; text-shadow: 0 3px 0 #3A2206">PREMIUM SHOP</div>
+  <sc-for list="{{pays}}" as="py" hint-placeholder-count="2">
+    <button class="soft num" aria-label="Choose how to pay" onClick="{{py.tap}}" style="position: absolute; top: 18px; height: 40px; border-radius: 12px; padding: 0 16px; font-size: 14.5px; letter-spacing: .8px; {{py.style}}">{{py.name}}</button>
+  </sc-for>
+  <div style="position: absolute; left: 842px; top: 16px; width: 410px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1.5px dashed rgba(255,214,130,.7); background: rgba(255,196,64,.08); {{giftBox}}">
+    <div class="art" style="left: 10px; top: 6px; width: 30px; height: 30px; {{giftIcon}}"></div>
+    <div class="num" style="position: absolute; left: 50px; top: 7px; font-size: 13.5px; letter-spacing: .6px; {{giftHeadStyle}}">{{giftHead}}</div>
+    <div style="position: absolute; left: 50px; top: 25px; font-size: 11.5px; font-weight: 700; white-space: nowrap; color: #C9D6EC">{{giftSay}}</div>
+  </div>
+
+  <!-- the bundle put forward -->
+  <button class="soft" aria-label="See what is in this bundle" onClick="{{b0Tap}}" style="position: absolute; left: 28px; top: 70px; width: 520px; height: 230px; box-sizing: border-box; border-radius: 18px; padding: 0; text-align: left; color: #EEF2F8; background: linear-gradient(135deg, #5A3A0A, #2A1A06 55%, #1A1004); {{b0Box}}">
+    <div style="position: absolute; left: 276px; top: 2px; width: 240px; height: 230px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,102,.5), rgba(255,214,102,0) 66%); {{b0Glow}}"></div>
+    <div class="art" style="left: 286px; top: 22px; width: 220px; height: 190px; {{b0Art}}"></div>
+    <div class="num" style="position: absolute; left: 20px; top: 18px; height: 22px; line-height: 23px; padding: 0 10px; border-radius: 6px; font-size: 12px; letter-spacing: .6px; background: #FFC440; color: #2A1406">BEST VALUE</div>
+    <div class="num" style="position: absolute; left: 124px; top: 18px; height: 22px; line-height: 23px; padding: 0 10px; border-radius: 6px; font-size: 12px; letter-spacing: .6px; background: #2FAE62; color: #062010">{{b0Save}}</div>
+    <div class="num" style="position: absolute; left: 20px; top: 52px; font-size: 30px; letter-spacing: 1px; color: #fff; text-shadow: 0 3px 0 #1A1004">{{b0Name}}</div>
+    <sc-for list="{{b0Lines}}" as="bl" hint-placeholder-count="3">
+      <div style="position: absolute; left: 20px; height: 26px; {{bl.box}}">
+        <div class="art" style="left: 0; top: 0; width: 26px; height: 26px; {{bl.icon}}"></div>
+        <div style="position: absolute; left: 36px; top: 4px; font-size: 15px; font-weight: 800; white-space: nowrap; color: #FFF3D0">{{bl.text}}</div>
+      </div>
+    </sc-for>
+  </button>
+  <button class="buy num" aria-label="Buy this bundle (demo)" onClick="{{b0Buy}}" style="position: absolute; left: 48px; top: 232px; width: 214px; height: 56px; border-radius: 14px; padding: 0; {{b0BuyStyle}}">
+    <div style="font-size: 22px; letter-spacing: 1px; {{b0PriceStyle}}">{{b0Price}}</div>
+    <div style="font-family: Figtree, sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 0; margin-top: 3px; {{bonusNote}}">+ first purchase bonus</div>
+  </button>
+
+  <!-- the two beside it -->
+  <sc-for list="{{sides}}" as="sd" hint-placeholder-count="2">
+    <button class="soft card" aria-label="See what is in this bundle" onClick="{{sd.tap}}" style="left: 564px; width: 688px; height: 109px; padding: 0; text-align: left; color: #EEF2F8; {{sd.box}}">
+      <div class="art" style="left: 16px; top: 8px; width: 112px; height: 96px; {{sd.art}}"></div>
+      <div class="num" style="position: absolute; left: 146px; top: 20px; font-size: 22px; letter-spacing: .8px; color: #fff">{{sd.name}}</div>
+      <div style="position: absolute; left: 146px; top: 50px; font-size: 13.5px; font-weight: 700; white-space: nowrap; color: #C9D6EC">{{sd.say}}</div>
+      <div class="num" style="position: absolute; left: 146px; top: 76px; height: 20px; line-height: 21px; padding: 0 9px; border-radius: 6px; font-size: 11.5px; letter-spacing: .6px; background: #2FAE62; color: #062010">{{sd.save}}</div>
+    </button>
+    <button class="buy num" aria-label="Buy this bundle (demo)" onClick="{{sd.buy}}" style="position: absolute; left: 1084px; width: 148px; height: 46px; border-radius: 13px; font-size: 19px; letter-spacing: 1px; {{sd.buyStyle}}">{{sd.price}}</button>
+  </sc-for>
+
+  <!-- the passes: always on the page -->
+  <div class="num" style="position: absolute; left: 28px; top: 311px; font-size: 15px; letter-spacing: 1px; color: #FFC440">GAME PASSES</div>
+  <div style="position: absolute; left: 150px; top: 312px; font-size: 12.5px; font-weight: 700; color: #A9BBDB; white-space: nowrap">{{passSay}}</div>
+  <sc-for list="{{goods}}" as="gd" hint-placeholder-count="8">
+    <div class="card" style="width: 297px; height: 100px; {{gd.box}}">
+      <div style="position: absolute; left: 12px; top: 12px; width: 50px; height: 50px; border-radius: 50%; box-sizing: border-box; {{gd.coin}}">
+        <div style="position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #24345E, #0A1028 75%)"></div>
+        <div class="art" style="inset: 11px; {{gd.icon}}"></div>
+      </div>
+      <div class="num" style="position: absolute; left: 74px; top: 11px; font-size: 15px; letter-spacing: .6px; color: #fff">{{gd.name}}</div>
+      <div style="position: absolute; left: 74px; top: 30px; width: 212px; font-size: 12px; font-weight: 700; line-height: 1.28; color: #C9D6EC">{{gd.say}}</div>
+      <button class="buy num" aria-label="Buy this (demo)" onClick="{{gd.buy}}" style="position: absolute; left: 74px; top: 66px; width: 140px; height: 25px; border-radius: 8px; font-size: 12px; letter-spacing: .8px; {{gd.buyStyle}}">{{gd.price}}</button>
+    </div>
+  </sc-for>
+
+  <!-- the things you use up: always on the page too -->
+  <div class="num" style="position: absolute; left: 28px; top: 553px; font-size: 15px; letter-spacing: 1px; color: #FFC440">REROLLS AND BELI</div>
+  <div style="position: absolute; left: 198px; top: 554px; font-size: 12.5px; font-weight: 700; color: #A9BBDB; white-space: nowrap">{{itemSay}}</div>
+  <sc-for list="{{items}}" as="it" hint-placeholder-count="7">
+    <div class="card" style="top: 574px; width: 168px; height: 74px; border-radius: 13px; {{it.box}}">
+      <div style="position: absolute; left: 8px; top: 9px; width: 38px; height: 38px; border-radius: 50%; box-sizing: border-box; {{it.coin}}">
+        <div style="position: absolute; inset: 3px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #24345E, #0A1028 75%)"></div>
+        <div class="art" style="inset: 9px; {{it.icon}}"></div>
+      </div>
+      <div class="num" style="position: absolute; left: 54px; top: 9px; width: 108px; font-size: 11.5px; letter-spacing: .4px; white-space: normal; line-height: 1.08; color: #fff">{{it.name}}</div>
+      <button class="buy num" aria-label="Buy this (demo)" onClick="{{it.buy}}" style="position: absolute; left: 54px; top: 42px; width: 104px; height: 23px; border-radius: 7px; font-size: 11px; letter-spacing: .6px; {{it.buyStyle}}">{{it.price}}</button>
+    </div>
+  </sc-for>
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.A = {"glyphs": {"hook": {"f": "M66 9 C66 13.4 62.4 17 58 17 C53.6 17 50 13.4 50 9 C50 4.6 53.6 1 58 1 C62.4 1 66 4.6 66 9 Z M61.5 9 C61.5 10.9 59.9 12.5 58 12.5 C56.1 12.5 54.5 10.9 54.5 9 C54.5 7.1 56.1 5.5 58 5.5 C59.9 5.5 61.5 7.1 61.5 9 Z", "s": "M58 14 L58 58 C58 80 42 92 28 86 C18 82 14 70 18 60 L32 66", "w": 9}, "crew": {"f": "M63 28 C63 35.2 57.2 41 50 41 C42.8 41 37 35.2 37 28 C37 20.8 42.8 15 50 15 C57.2 15 63 20.8 63 28 Z M28 80 C28 58 38 46 50 46 C62 46 72 58 72 80 Z M28 40 C28 45.5 23.5 50 18 50 C12.5 50 8 45.5 8 40 C8 34.5 12.5 30 18 30 C23.5 30 28 34.5 28 40 Z M2 82 C2 66 9 56 18 56 C22 56 25 58 28 61 C22 68 20 76 20 82 Z M92 40 C92 45.5 87.5 50 82 50 C76.5 50 72 45.5 72 40 C72 34.5 76.5 30 82 30 C87.5 30 92 34.5 92 40 Z M98 82 C98 66 91 56 82 56 C78 56 75 58 72 61 C78 68 80 76 80 82 Z", "s": "", "w": 0}, "coins": {"f": "M80 22 C80 27.5 66.6 32 50 32 C33.4 32 20 27.5 20 22 C20 16.5 33.4 12 50 12 C66.6 12 80 16.5 80 22 Z M20 22 L20 34 C20 40 34 44 50 44 C66 44 80 40 80 34 L80 22 C80 28 66 32 50 32 C34 32 20 28 20 22 Z M20 40 L20 52 C20 58 34 62 50 62 C66 62 80 58 80 52 L80 40 C80 46 66 50 50 50 C34 50 20 46 20 40 Z M20 58 L20 70 C20 76 34 80 50 80 C66 80 80 76 80 70 L80 58 C80 64 66 68 50 68 C34 68 20 64 20 58 Z M20 76 L20 86 C20 92 34 96 50 96 C66 96 80 92 80 86 L80 76 C80 82 66 86 50 86 C34 86 20 82 20 76 Z", "s": "", "w": 0}, "clock": {"f": "M88 56 C88 77 71 94 50 94 C29 94 12 77 12 56 C12 35 29 18 50 18 C71 18 88 35 88 56 Z M79 56 C79 72 66 85 50 85 C34 85 21 72 21 56 C21 40 34 27 50 27 C66 27 79 40 79 56 Z M46 30 L54 30 L54 58 L46 58 Z M50 52 L70 52 L70 60 L50 60 Z M42 6 L58 6 L58 16 L42 16 Z", "s": "", "w": 0}, "shield": {"f": "M50 4 L88 16 L88 46 C88 70 72 86 50 96 C28 86 12 70 12 46 L12 16 Z", "s": "", "w": 0}, "crown": {"f": "M10 76 L14 28 L34 52 L50 20 L66 52 L86 28 L90 76 Z M10 82 L90 82 L90 92 L10 92 Z", "s": "", "w": 0}, "book": {"f": "M47 22 C35 14 20 14 6 20 L6 80 C20 74 35 74 47 82 Z M53 22 C65 14 80 14 94 20 L94 80 C80 74 65 74 53 82 Z", "s": "", "w": 0}, "fruit": {"f": "M84 60 C84 78.8 68.8 94 50 94 C31.2 94 16 78.8 16 60 C16 41.2 31.2 26 50 26 C68.8 26 84 41.2 84 60 Z M58 40 C64 46 66 54 64 62 L60 60 C62 54 60 48 55 43 Z M50 24 C36 22 28 14 26 6 C38 6 48 12 50 24 Z", "s": "M50 28 C50 16 56 8 66 6", "w": 7}, "sword": {"f": "M50 3 L58 16 L56 66 L44 66 L42 16 Z M24 66 L76 66 L76 74 L24 74 Z M46 74 L54 74 L54 90 L46 90 Z M45 90 L55 90 L57 96 L50 99 L43 96 Z", "s": "", "w": 0}, "flame": {"f": "M50 4 C57 24 78 36 78 62 C78 82 65 96 50 96 C35 96 22 82 22 62 C22 48 30 40 37 29 C39 41 45 45 48 39 C51 31 46 16 50 4 Z", "s": "", "w": 0}, "burst": {"f": "M50 2 L58.4 29.7 L83.9 16.1 L70.3 41.6 L98 50 L70.3 58.4 L83.9 83.9 L58.4 70.3 L50 98 L41.6 70.3 L16.1 83.9 L29.7 58.4 L2 50 L29.7 41.6 L16.1 16.1 L41.6 29.7 Z", "s": "", "w": 0}, "chev": {"f": "M10 14 L44 50 L10 86 L28 86 L62 50 L28 14 Z M46 14 L80 50 L46 86 L64 86 L98 50 L64 14 Z", "s": "", "w": 0}, "heart": {"f": "M50 92 C20 68 6 50 6 31 C6 15 18 6 30 6 C40 6 47 12 50 21 C53 12 60 6 70 6 C82 6 94 15 94 31 C94 50 80 68 50 92 Z", "s": "", "w": 0}, "fish": {"f": "M6 50 C22 22 60 22 76 50 C60 78 22 78 6 50 Z M72 50 L96 28 L96 72 Z M31 44 C31 46.8 28.8 49 26 49 C23.2 49 21 46.8 21 44 C21 41.2 23.2 39 26 39 C28.8 39 31 41.2 31 44 Z", "s": "", "w": 0}}, "sfx": {"ui_tap": "/_blob/1ce2b38cf6ba9aa4d316697ae69d1506", "roll_start": "/_blob/baf9b9db33f2ca6cec6f0d68632b568c", "ring_lock": "/_blob/19c0841721af5a66946ddfa4a68c110a", "hum": "/_blob/056e52f72cf1fe20faf1d516ed577901", "reveal_low": "/_blob/14705d687f15988be0969ec1569402db", "ding": "/_blob/453bac4e804963f7dfab8c897b6f4f38", "reveal_rare": "/_blob/f9ae34ff0b201cb7f09998491b7d7579", "reveal_epic": "/_blob/288e281cdb64355c546a5e8f139d47ce", "reveal_legend": "/_blob/fd1c7003b07ea1b4bf6ffbe25e432974", "reveal_mythic": "/_blob/82a17d9ea473e30f67d25e691c9968d8", "heartbeat": "/_blob/e5694d457665304990e481f90dc13419", "cut": "/_blob/109d65033d55efddd508afac789c53b5", "morph": "/_blob/a92f05cc1f5cd299fd8910bf92b2b3bc", "ignite": "/_blob/40a4bd79c1891753441012c654666497", "drum": "/_blob/ef3de6587636a210467fc978b1b9c66b", "hit": "/_blob/a815fcae6123424c7a4be92853f7abfd", "glory": "/_blob/32776c6c6b6c96808744ca93243b4e25", "el_bomb": "/_blob/c9983841b68bd73b4f2d660db26509fe", "el_flower": "/_blob/15a57d470a8b0e69b533e8eef711defe", "el_ice": "/_blob/b733e8bc225f786d3bad4c983803b966", "el_fire": "/_blob/55af862b49462bb37e90f60ec98629e5", "el_dark": "/_blob/4c0eb281f1afc523893f70f754f0f9f2", "el_bolt": "/_blob/6d3ba0d840c3e9830a9fd12e88a05c9f", "stash": "/_blob/6b106dad710eb77f584c082080c92661", "eat": "/_blob/c0c31991eb671834379c2f21d3e1515c", "power": "/_blob/48ba821a1f19502f5afad0b64625741a", "letgo": "/_blob/415caa1e26ae302b8d9c88b70d0476b5", "unlock": "/_blob/fbdfac9df0440b0785bf552aebe831ce", "coins": "/_blob/6838592b39a281fc57ac078c104dcf11", "luck_on": "/_blob/3b9cacf1e61941fa3be21c5dca1f574f", "slam": "/_blob/051db2db4dbd300d92311e7986107b51", "horn": "/_blob/4ddce63459683a1c630ee3cf141c4494", "music": "/_blob/87c6add741a2d5185c1d5cb78ac78cfd", "fanfare": "/_blob/aa56bee6cee687bb2303c230f8602f69", "plop": "/_blob/c2ced6a455e55b03c671ca1d59e2a27d", "splash": "/_blob/331db5bfe2e0a67d085fd2e92a500f5c", "reel": "/_blob/0212d80df011e89ea62dbd9abda3ea00", "cast": "/_blob/4c3060098281ce6c85df9f101e3668f5"}};
+    // the game's shop (docs/game/11-shop-live.md 11.1 to 11.3). Robux prices live on Roblox, not in the game's data:
+    // the bundle prices below are the ones the old page showed, the single things carry no number here.
+    // rate, away, night: the demo player's income, what a night away pays without and with VIP, how long that night is
+    this.K = { rate: 1240, away: { free: [0.5, 4], vip: [0.6, 8], vipp: [0.75, 12] }, night: 10, gems: 412, gift: [5, 50000] };
+    // a pass: [name, its sign]
+    this.PASS = [['Auto Fish', 'hook'], ['+1 Crew Slot', 'crew'], ['2x Beli', 'coins'], ['Fast Bloodline Timer', 'clock'], ['Extra Stash Slot', 'shield'], ['VIP', 'crown'], ['VIP+', 'crown'], ['Battle Pass Premium', 'book']];
+    // a bundle: [name, what it saves in %, price as the old page showed it, its lines [sign, text], the passes inside, how rich its chest is]. The first is the one put forward
+    this.BUNDLE = [["Captain's Bundle", 63, 'R$ 560', [['fruit', '10 of every reroll'], ['coins', '2x Beli forever'], ['crew', 'A 4th crew slot']], [2, 1], 1],
+      ['Starter Bundle', 37, 'R$ 560', [['flame', '5 Bloodline rerolls, 5,000 Beli and the Auto Fish pass']], [0], 0],
+      ['Open Waters Bundle', 62, 'R$ 1,200', [['crown', '25 of every reroll and all 7 game passes']], [0, 1, 2, 3, 4, 5, 6], 2]];
+    // a thing used up when used: [name, sign, its price in gems, what it is]
+    this.ITEM = [['5 Bloodline rerolls', 'flame', 50, 'Five more pulls at a Bloodline.'], ['5 Style rerolls', 'burst', 50, 'Five more pulls at a fighting Style.'], ['5 Weapon rerolls', 'sword', 50, 'Five more pulls at a Weapon.'], ['5 Fruit rerolls', 'fruit', 50, 'Five more pulls at a Devil Fruit.'], ['50M Beli', 'coins', 100, 'Fifty million Beli, at once.'], ['Skip a pass tier', 'chev', 50, 'One Battle Pass tier, with its rewards.']];
+    this.TIP = [['Small thanks', 'heart', 'A tip for the crew. It changes nothing in the game.'], ['Big thanks', 'heart', 'A bigger tip. You are a legend.']];
+    this.pay = 0; this.kind = 0; this.selB = 0; this.own = {}; this.gift = false; this.gems = this.K.gems; this.popAt = {}; this.flashAt = {};
+    this.urls = {};
+    this.clock = 0; this.lastReal = 0; this.stage = 'idle'; this.MUSIC = 0.34; this.musicBackAt = -1; this.cues = []; this.gp = [];
+    var self = this;
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 5 ? '#FFC440' : '#A8B8D2') }; });
+    this.onPay = [0, 1].map(function (p) { return function (e) { self.grab(e); self.pay = p; self.snd('ui_tap', 0.35, p ? 1.15 : 1); }; });
+    this.onKind = [0, 1, 2].map(function (k) { return function (e) { self.grab(e); self.kind = k; self.snd('ui_tap', 0.35); }; });
+    this.onBundle = [0, 1, 2].map(function (i) { return function (e) { self.grab(e); self.selB = i; self.kind = 0; self.snd('ui_tap', 0.35, 1.1); }; });
+    this.onBuyBundle = [0, 1, 2].map(function (i) { return function (e) { self.grab(e); self.buyBundle(i); }; });
+    this.onBuy = function (k, i) { return function (e) { self.grab(e); self.buy(k, i); }; };
+  }
+  grab(e) { if (e) this.auInit(); }      // no 3D canvas on this board
+    // (no stage engine: the Premium board is plain interface, it draws nothing in 3D)
+
+    // ---- sound. Recorded effects and music (ElevenLabs; cut and levelled by sfx_make.py), played through WebAudio so they can be layered, pitched and ducked.
+  // In Roblox: one Sound per cue with Volume and PlaybackSpeed, the music and the hum as looped Sounds, the ducking as a tween on a SoundGroup's Volume.
+  auInit() {                       // runs when the page opens, so every sound is loaded before the first roll; a browser only lets a click START audio, so each click calls it again to wake it
+    if (this.au) { if (this.au.state === 'suspended') this.au.resume(); return; }
+    if (this.auOff || this.props.sound === false) return;
+    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+    if (!AC || typeof fetch === 'undefined' || !this.A.sfx) { this.auOff = true; return; }
+    var ac = new AC(), self = this, out = ac.createGain(), clip = ac.createWaveShaper(), names = Object.keys(this.A.sfx), curve = new Float32Array(1025);
+    for (var i = 0; i < 1025; i++) { var x = (i - 512) / 512; curve[i] = Math.tanh(x * 1.4) / Math.tanh(1.4); }
+    // no compressor: the browser's one adds make-up gain, which made every quiet sound loud. A plain gain, and a soft clip only for the moment many layers land on one frame.
+    out.gain.value = 0.7; clip.curve = curve; clip.oversample = '2x'; out.connect(clip); clip.connect(ac.destination);
+    this.au = ac; this.auBuf = {}; this.auLoops = {};
+    this.auFx = ac.createGain(); this.auFx.gain.value = 0.85; this.auFx.connect(out);
+    this.auBed = ac.createGain(); this.auBed.gain.value = 1; this.auBed.connect(out);
+    this.auDbg = { want: names.length, got: 0, err: null, played: 0, peak: 0, now: 0 }; try { window.__rollsAudio = this.auDbg; } catch (e) {}
+    this.auAn = ac.createAnalyser(); this.auAn.fftSize = 2048; clip.connect(this.auAn); this.auArr = new Float32Array(2048);      // a meter on what really leaves the page: I cannot hear it, so I measure it
+    names.forEach(function (k) {
+      fetch(self.A.sfx[k]).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+        .then(function (buf) { self.auBuf[k] = buf; self.auDbg.got++; if (k === 'music' && self.stage !== 'hush' && self.musicBackAt < 0) self.loop('music', self.MUSIC, 1, 2.5); })
+        .catch(function (e) { self.auDbg.err = k + ': ' + e; });
+    });
+  }
+  auMeter() { var d = this.auDbg, a = this.auArr, pk = 0; this.auAn.getFloatTimeDomainData(a); for (var i = 0; i < a.length; i++) { var v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; } d.now = pk; if (pk > d.peak) d.peak = pk; d.state = this.au.state; d.stage = this.stage; }
+  snd(k, vol, rate, delay) {       // one shot: which sound, how loud, how fast (speed is also pitch), seconds from now
+    if (!this.A.sfx || !this.A.sfx[k]) return;                    // an element with no sound of its own is simply silent
+    if (this.cues.length < 900) this.cues.push([Math.round(this.clock + (delay || 0) * 1000), k]);
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    if (ac.state === 'suspended') ac.resume();
+    var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.playbackRate.value = rate || 1; g.gain.value = vol === undefined ? 1 : vol;
+    s.connect(g); g.connect(this.auFx); s.start(ac.currentTime + (delay || 0)); this.auDbg.played++;
+  }
+  loop(k, vol, rate, fade) {       // a bed (the music, the hum of the climb): starts it, or glides its volume and speed
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    var L = this.auLoops[k], t = ac.currentTime;
+    if (!L) { if (!(vol > 0)) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.loop = true; g.gain.value = 0.0001; s.connect(g); g.connect(this.auBed); s.start(); L = this.auLoops[k] = { s: s, g: g }; }
+    L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(Math.max(0.0001, vol), t, Math.max(0.01, (fade === undefined ? 0.15 : fade) / 3));
+    L.s.playbackRate.cancelScheduledValues(t); L.s.playbackRate.setTargetAtTime(rate || 1, t, 0.08);
+  }
+
+  fmt(v) { return Math.round(v).toLocaleString('en-US'); }
+  short(v) { return v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.round(v).toLocaleString('en-US'); }
+  night(key) { var a = this.K.away[key]; return this.K.rate * a[0] * Math.min(this.K.night, a[1]) * 3600; }
+  // a sign from the star chart's set, in one colour
+  sign(name, col) {
+    var key = name + col; if (this.urls[key]) return this.urls[key]; var g = this.A.glyphs[name];
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + (g.f ? '<path fill-rule="evenodd" d="' + g.f + '" fill="' + col + '"/>' : '') + (g.s ? '<path d="' + g.s + '" fill="none" stroke="' + col + '" stroke-width="' + g.w + '" stroke-linecap="round"/>' : '') + '</svg>';
+    return (this.urls[key] = "background-image:url('data:image/svg+xml;utf8," + encodeURIComponent(svg).replace(/'/g, '%27') + "')");
+  }
+  // a chest, drawn: 0 a plain crate with a little in it, 1 iron-bound and full, 2 gold and overflowing
+  chest(t) {
+    var key = 'chest' + t; if (this.urls[key]) return this.urls[key];
+    var wood = [['#A6733C', '#5E3A18'], ['#8E5C2C', '#472A10'], ['#F2C352', '#9A6408']][t], band = ['#7A6650', '#A7B2C2', '#FFF3C4'][t], dark = ['#2E1C0C', '#24160A', '#5A3A06'][t], s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 172"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + wood[0] + '"/><stop offset="1" stop-color="' + wood[1] + '"/></linearGradient><radialGradient id="c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".5" stop-color="#FFC440"/><stop offset="1" stop-color="#A86C08"/></radialGradient></defs>';
+    s += '<ellipse cx="100" cy="158" rx="78" ry="9" fill="#000" opacity=".45"/>';
+    s += '<path d="M34 86 L47 24 Q100 8 153 24 L166 86 Z" fill="' + dark + '" stroke="' + wood[1] + '" stroke-width="5" stroke-linejoin="round"/><path d="M47 24 Q100 8 153 24" fill="none" stroke="' + band + '" stroke-width="7" stroke-linecap="round"/>';
+    var n = [5, 11, 17][t], seed = 7 + t * 13, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (var i = 0; i < n; i++) { var row = i % 3, cx = 58 + rnd() * 84, cy = 82 - row * 9 - rnd() * (4 + t * 5); s += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="13" ry="6.5" fill="url(#c)" stroke="#8A5E0C" stroke-width="1.5"/>'; }
+    var gems = [[], ['#6FD8FF', '#FF7A9A'], ['#6FD8FF', '#FF7A9A', '#B58BFF', '#7BF0A4']][t];
+    gems.forEach(function (col, k) { var gx = 66 + k * 24 + rnd() * 6, gy = 60 - (k % 2) * 12 - t * 4; s += '<path d="M' + gx + ' ' + (gy - 11) + ' L' + (gx + 9) + ' ' + gy + ' L' + gx + ' ' + (gy + 12) + ' L' + (gx - 9) + ' ' + gy + ' Z" fill="' + col + '" stroke="#fff" stroke-width="1.2" stroke-opacity=".7"/>'; });
+    s += '<rect x="26" y="82" width="148" height="72" rx="9" fill="url(#w)" stroke="' + dark + '" stroke-width="5"/><path d="M30 106 H170 M30 130 H170" stroke="' + dark + '" stroke-width="2" opacity=".4"/>';
+    s += '<rect x="50" y="82" width="14" height="72" fill="' + band + '"/><rect x="136" y="82" width="14" height="72" fill="' + band + '"/><rect x="26" y="82" width="148" height="11" rx="4" fill="' + band + '"/>';
+    s += '<rect x="88" y="90" width="24" height="28" rx="5" fill="url(#c)" stroke="#6E4A08" stroke-width="2.5"/><circle cx="100" cy="101" r="4" fill="#3A2206"/><rect x="98.5" y="102" width="3" height="9" fill="#3A2206"/>';
+    if (t > 0) s += '<path d="M150 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill="#FFF6CC"/><path d="M44 50 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#FFF6CC"/>';
+    return (this.urls[key] = "background-image:url('data:image/svg+xml;utf8," + encodeURIComponent(s + '</svg>').replace(/'/g, '%27') + "')");
+  }
+  claim() { if (this.gift) return; this.gift = true; this.popAt.gift = this.clock + 350; this.snd('fanfare', 0.45, 1, 0.35); }
+  buyBundle(i) { var self = this, B = this.BUNDLE[i]; if (this.own['b' + i]) { this.snd('ui_tap', 0.4, 0.7); return; } this.own['b' + i] = 1; this.selB = i; this.kind = 0; B[4].forEach(function (p, n) { if (!self.own[p]) { self.own[p] = 1; self.popAt['p' + p] = self.clock + 200 + n * 120; } }); this.popAt['b' + i] = this.clock; this.snd('coins', 0.5); this.snd('reveal_epic', 0.45, 1, 0.1); this.claim(); }
+  buy(k, i) {   // DEMO: nothing is charged. In the game a Robux press opens Roblox's own purchase prompt
+    if (k === 0) { if (this.own[i] || this.pay === 1) { this.snd('ui_tap', 0.4, 0.7); return; } this.own[i] = 1; this.popAt['p' + i] = this.clock; this.snd('coins', 0.5); this.snd('unlock', 0.45, 1.1, 0.08); this.claim(); return; }
+    if (k === 1 && this.pay === 1) { var cost = this.ITEM[i][2]; if (this.gems < cost) { this.snd('ui_tap', 0.4, 0.7); return; } this.gems -= cost; this.popAt.gems = this.clock; }
+    this.flashAt[k + '_' + i] = this.clock; this.snd('coins', 0.45); this.snd('ding', 0.4, 1.15, 0.08); if (this.pay === 0) this.claim();
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.lastReal = performance.now();
+    this.iv = setInterval(function () { self.tick(); }, 16); this.auInit();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.au) { try { this.au.close(); } catch (e) {} this.au = null; } }
+  tick() {
+    var real = performance.now(), dtm = Math.min(60, real - this.lastReal); this.lastReal = real; this.clock += dtm;
+    if (this.musicBackAt >= 0 && this.clock >= this.musicBackAt) { this.musicBackAt = -1; this.loop('music', this.MUSIC, 1, 3); }
+    if (this.au) this.auMeter();
+    this.setState({ t: this.clock });
+  }
+  state3d() { return { fx: [] }; }      // nothing is drawn in 3D on this board
+  renderVals() {
+    this.setup();
+    var self = this, c = this.clock, t = c / 1000, K = this.K, none = 'display:none', cl = function (x) { return Math.max(0, Math.min(1, x)); };
+    var pop = function (key, ms) { var a = self.popAt[key]; if (a === undefined || c < a) return 0; return cl(1 - (c - a) / (ms || 450)); };
+    var green = 'background:linear-gradient(180deg,#5BE08A,#2FAE62 60%,#1E7C44);color:#062010;border:2.5px solid #062010;box-shadow:0 4px 0 #0E4A26', owned = 'background:rgba(47,174,98,.12);color:#7BF0A4;border:2px solid #2FAE62', off = 'background:rgba(255,255,255,.05);color:#7F8FB4;border:1.5px solid rgba(127,143,180,.4)', blue = 'background:linear-gradient(180deg,#8FE3FF,#3FB4E8 60%,#1C7AB0);color:#04202E;border:2.5px solid #04202E;box-shadow:0 4px 0 #0C4A6E';
+    var goldRing = 'background:conic-gradient(from 30deg,#FFF3C8,#C9962A,#FFE9A8,#7A5410,#FFF3C8,#C9962A,#FFF3C8)', greenRing = 'background:conic-gradient(from 30deg,#D8FFE6,#2FAE62,#B8FFD0,#145A30,#D8FFE6,#2FAE62,#D8FFE6)';
+    var says = ['Casts for you whenever the rod is ready.', 'Bring a 4th crew member: one more passive, one more mission.', 'You earn ' + this.fmt(K.rate) + ' Beli a second. With this: ' + this.fmt(K.rate * 2) + '.', 'A free Bloodline roll every 15 minutes, not every 30.', 'Keep a second item safe when you reroll.',
+      'Ten hours away pays ' + this.short(this.night('vip')) + ', not ' + this.short(this.night('free')) + '.', 'Ten hours away pays ' + this.short(this.night('vipp')) + ', not ' + this.short(this.night('free')) + '.', "Every tier's gold reward, and 25% more pass XP."];
+    var inB = this.BUNDLE[this.selB][4], B0 = this.BUNDLE[0], own0 = this.own.b0, gemsPay = this.pay === 1;
+    // one voice per kind of button: plain green for an ordinary buy, shimmering gold for the best offer, a turning rainbow for the biggest
+    var calm = 'background:#2FAE62;color:#062010;border:2px solid #062010', sh = (t * 55) % 160 - 30, hue = (t * 60) % 200;
+    var gold = 'background:linear-gradient(105deg,#FFE27A 0%,#FFB428 ' + sh.toFixed(0) + '%,#FFFBE6 ' + (sh + 7).toFixed(0) + '%,#FFB428 ' + (sh + 14).toFixed(0) + '%,#E09A14 100%);color:#2A1406;border:3px solid #2A1406;box-shadow:0 5px 0 #7A4A08,0 0 ' + (22 + 10 * Math.sin(t * 4)).toFixed(0) + 'px rgba(255,196,64,.85)';
+    var bow = 'linear-gradient(90deg,#FF6A6A,#FFC440,#7BF0A4,#6FD8FF,#B58BFF,#FF6A6A,#FFC440,#7BF0A4)', rainbow = 'background:' + bow + ';background-size:200% 100%;background-position:' + hue.toFixed(0) + '% 0;color:#12081C;border:3px solid #12081C;box-shadow:0 5px 0 #2A1A4A,0 0 ' + (18 + 8 * Math.sin(t * 3)).toFixed(0) + 'px rgba(180,140,255,.8)';
+    var goods = this.PASS.map(function (x, i) { var col = i % 4, row = Math.floor(i / 4), mine = self.own[i], p = pop('p' + i, 520), inIt = !mine && inB.indexOf(i) >= 0;
+      return { box: 'left:' + (28 + col * 309) + 'px;top:' + (332 + row * 110) + 'px;' + (inIt ? 'border:2px solid #FFC440;box-shadow:0 0 18px rgba(255,196,64,.35)' : mine ? 'border:1.5px solid rgba(47,174,98,.7)' : '') + (p > 0 ? ';transform:scale(' + (1 + 0.06 * p).toFixed(3) + ')' : ''),
+        coin: (mine ? greenRing : goldRing) + ';box-shadow:0 4px 10px rgba(0,0,0,.5)' + (p > 0 ? ',0 0 ' + (30 * p).toFixed(0) + 'px #7BF0A4' : ''), icon: self.sign(x[1], mine ? '#B8FFD0' : '#FFE27A'), name: x[0].toUpperCase(), say: says[i], buy: self.onBuy(0, i), price: mine ? 'OWNED' : gemsPay ? 'ROBUX ONLY' : 'BUY WITH R$', buyStyle: mine ? owned : gemsPay ? off : calm }; });
+    var items = this.ITEM.concat([this.TIP[0]]).map(function (x, i) { var tip = i >= self.ITEM.length, k = tip ? 2 : 1, n = tip ? 0 : i, fl = cl(1 - (c - (self.flashAt[k + '_' + n] || -9999)) / 1400), can = !tip && self.gems >= x[2];
+      return { box: 'left:' + (28 + i * 176) + 'px' + (fl > 0 ? ';border:1.5px solid rgba(47,174,98,.8)' : ''), coin: goldRing + ';box-shadow:0 3px 8px rgba(0,0,0,.5)', icon: self.sign(x[1], '#FFE27A'), name: x[0].toUpperCase(), buy: self.onBuy(k, n),
+        price: fl > 0 ? (tip ? 'THANK YOU' : 'YOURS') : gemsPay ? (tip ? 'ROBUX ONLY' : x[2] + ' GEMS') : tip ? 'TIP WITH R$' : 'BUY WITH R$', buyStyle: fl > 0 ? owned : gemsPay ? (tip || !can ? off : blue) : calm }; });
+    var sides = [1, 2].map(function (bi, n) { var B = self.BUNDLE[bi], mine = self.own['b' + bi], sel = self.selB === bi, big = bi === 2;
+      return { tap: self.onBundle[bi], box: 'top:' + (70 + n * 121) + 'px;' + (big ? 'border:2.5px solid transparent;background:linear-gradient(135deg,#2E1A56,#100C2A) padding-box,' + bow + ' border-box;background-size:auto,200% 100%;background-position:0 0,' + hue.toFixed(0) + '% 0' + (sel ? ';box-shadow:0 0 24px rgba(180,140,255,.5)' : '') : sel ? 'border:2px solid #FFC440;box-shadow:0 0 20px rgba(255,196,64,.3)' : ''), art: self.chest(B[5]), name: B[0].toUpperCase(), say: B[3][0][1], save: 'SAVE ' + B[1] + '%', buy: self.onBuyBundle[bi], price: mine ? 'OWNED' : gemsPay ? 'ROBUX ONLY' : B[2], buyStyle: 'top:' + (70 + n * 121 + 32) + 'px;' + (mine ? owned : gemsPay ? off : big ? rainbow : green) }; });
+    var gp = pop('gift', 700);
+    return {
+      tabs: this.tabs, goods: goods, sides: sides, items: items,
+      pays: [['ROBUX', ''], ['GEMS', '  ' + this.fmt(this.gems)]].map(function (x, p) { var on = self.pay === p; return { tap: self.onPay[p], name: x[0] + x[1], style: 'left:' + [296, 406][p] + 'px;' + (on ? (p === 0 ? green : blue) : 'background:rgba(13,20,44,.9);color:#FFE7A0;border:1.5px solid rgba(255,214,130,.4)') + (p === 1 ? ';transform:scale(' + (1 + 0.1 * pop('gems')).toFixed(3) + ')' : '') }; }),
+      giftBox: this.gift ? 'border:1.5px solid #2FAE62;background:rgba(47,174,98,.12);transform:scale(' + (1 + 0.06 * gp).toFixed(3) + ')' : 'box-shadow:0 0 ' + (10 + 6 * Math.sin(t * 3)).toFixed(0) + 'px rgba(255,196,64,.25)', giftIcon: this.sign('heart', this.gift ? '#7BF0A4' : '#FFC440'), giftHead: this.gift ? 'BONUS CLAIMED' : 'FIRST PURCHASE BONUS', giftHeadStyle: 'color:' + (this.gift ? '#7BF0A4' : '#FFE27A'), giftSay: this.gift ? 'You got ' + K.gift[0] + ' of every reroll and ' + this.fmt(K.gift[1]) + ' Beli on top.' : '+' + K.gift[0] + ' of every reroll and ' + this.fmt(K.gift[1]) + ' Beli on top of whatever you buy first.',
+      b0Tap: this.onBundle[0], b0Box: 'border:2.5px solid #FFC440;box-shadow:0 0 ' + (26 + 12 * Math.sin(t * 2.5)).toFixed(0) + 'px rgba(255,196,64,' + (this.selB === 0 ? '.55' : '.3') + ')', b0Glow: 'opacity:' + (0.75 + 0.25 * Math.sin(t * 2)).toFixed(2), b0Art: this.chest(B0[5]) + ';transform:translateY(' + (3 * Math.sin(t * 1.5)).toFixed(1) + 'px) scale(' + (1 + 0.08 * pop('b0', 500)).toFixed(3) + ')', b0Save: 'SAVE ' + B0[1] + '%', b0Name: B0[0].toUpperCase(),
+      b0Lines: B0[3].map(function (ln, i) { return { box: 'top:' + (82 + i * 26) + 'px', icon: self.sign(ln[0], '#FFE27A'), text: ln[1] }; }), b0Buy: this.onBuyBundle[0], b0Price: own0 ? 'OWNED' : gemsPay ? 'ROBUX ONLY' : B0[2], b0BuyStyle: own0 ? owned : gemsPay ? off : gold, bonusNote: this.gift || own0 || gemsPay ? none : '', b0PriceStyle: this.gift || own0 || gemsPay ? 'margin-top:2px' : '',
+      passSay: gemsPay ? 'Passes are bought with Robux.' : 'Yours for good. A gold edge means it is inside the bundle you tapped.', itemSay: gemsPay ? 'Gems buy these. You earn one gem for every minute you play.' : 'Used up when you use them.'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>deepsets lab</title>
+<style>body{margin:0;background:#111;color:#fff;font:14px monospace}.g{display:grid;gap:0}.c{position:relative}.c canvas{display:block;image-rendering:pixelated}.c b{position:absolute;left:6px;top:4px;background:#000a;padding:2px 6px}</style>
+<div id="g" class="g"></div>
+<script src="kit.js"></script><script src="../../deepsets.js"></script><script>window.DSVARS={}</script><script src="v4.js"></script><script src="v5.js"></script><script src="v6.js"></script><script src="v7.js"></script><script src="v8.js"></script><script src="v9.js"></script>
+<script>
+var q = new URLSearchParams(location.search), Z = +(q.get('z') || 4), V = q.get('v'), FINAL = q.get('final'), T0 = +(q.get('t') || 4000), STILL = q.get('still'), CAM = q.get('cam');
+var W = 1280, H = 720, ZY = [0, 540, 1080, 1620, 2160, 2700, 3240, 3780, 4360, 4960, 5640];
+var BG = { 4: 'rgb(9,52,106)', 5: 'rgb(6,34,76)', 6: 'rgb(3,14,38)', 7: 'rgb(26,7,14)', 8: 'rgb(4,14,22)', 9: 'rgb(2,2,9)' };
+var hs = DSKIT.hs, q4 = DSKIT.q4, GL = {};
+function glowIm(col) { if (GL[col]) return GL[col]; var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, col); gr.addColorStop(.35, col + '88'); gr.addColorStop(1, col + '00'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return (GL[col] = c); }
+function glow(x, px, py, size, color, a) { if (a <= 0) return; x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = Math.min(1, a) * .8; x.drawImage(glowIm(color), px - size / 2, py - size / 2, size, size); x.restore(); }
+function ledge(x, side, y, w, h, seed, c0, c1, c2) { var r, rows = Math.ceil(h / 8), yy = q4(y); for (r = 0; r < rows; r++) { var k = r / rows, ww = Math.round(w * (1 - k * k * .82) * (.84 + .16 * hs(seed, r)) / 8) * 8, xx = side < 0 ? 0 : W - ww; x.fillStyle = r === 0 ? c2 : r < 3 ? c1 : c0; x.fillRect(xx, yy + r * 8, ww, 8); } }
+function context(x, z, sy) { var y7 = sy(ZY[7]), yv = sy(ZY[8]), yg = sy(ZY[9]); var R0 = '#22100F', R1 = '#4C2218', R2 = '#8A3E22', G0 = '#13242A', G1 = '#2C4A4E', G2 = '#5E8A82';
+  if (z == 7 || z == 8) { ledge(x, 1, y7 + 190, 300, 110, 3, R0, R1, R2); ledge(x, -1, y7 + 330, 250, 100, 4, R0, R1, R2); ledge(x, -1, yv - 150, 450, 190, 1, R0, R1, R2); ledge(x, 1, yv - 90, 420, 170, 2, R0, R1, R2); }
+  if (z == 8 || z == 9) { ledge(x, -1, yg - 120, 440, 170, 21, G0, G1, G2); ledge(x, 1, yg - 160, 420, 200, 22, G0, G1, G2); }
+  x.globalAlpha = .35; x.fillStyle = '#fff'; x.fillRect(638, 0, 2, 360); x.fillRect(632, 356, 14, 10); x.globalAlpha = 1; }
+var cells = [];
+function add(label, fn, scale) { var d = document.createElement('div'); d.className = 'c'; var c = document.createElement('canvas'); c.width = W; c.height = H; c.style.width = W * scale + 'px'; c.style.height = H * scale + 'px'; d.appendChild(c); var b = document.createElement('b'); b.textContent = label; d.appendChild(b); document.getElementById('g').appendChild(d); var x = c.getContext('2d'), n = { r: 0 }, fr = x.fillRect.bind(x), di = x.drawImage.bind(x); x.fillRect = function (a, b2, c2, d2) { n.r++; fr(a, b2, c2, d2); }; x.drawImage = function () { n.r++; di.apply(null, arguments); }; cells.push({ x: x, fn: fn, n: n, b: b, label: label }); }
+function mkEnv(cam) { return { sy: function (wy) { return wy - cam; }, ZY: ZY, W: W, H: H, glow: glow, hookX: 640, hookY: 360, hsh: hs }; }
+var ANCH = (window.DEEPSETS && DEEPSETS.anchors) || {};
+if (FINAL) { document.getElementById('g').style.gridTemplateColumns = 'repeat(' + (FINAL == 1 ? 2 : 1) + ',auto)'; (FINAL == 1 ? [4, 5, 6, 7, 8, 9] : [+FINAL]).forEach(function (z) { var cam = (CAM ? +CAM : (ANCH[z] || ZY[z] + 440)) - 360, env = mkEnv(cam); add('ZONE ' + z, function (x, t) { x.fillStyle = BG[z]; x.fillRect(0, 0, W, H); DEEPSETS.draw(x, t, env); context(x, z, env.sy); }, FINAL == 1 ? .5 : 1); }); }
+else { var vs = DSVARS[Z], sc = V == null ? .5 : 1; document.getElementById('g').style.gridTemplateColumns = 'repeat(' + (V == null ? 2 : 1) + ',auto)'; vs.forEach(function (v, i) { if (V != null && +V !== i) return; var cam = ZY[Z] + 440 - 360, env = mkEnv(cam); add('Z' + Z + ' ' + 'ABCDEF'[i] + ' ' + v.n, function (x, t) { x.fillStyle = BG[Z]; x.fillRect(0, 0, W, H); v.f(x, t, env, 360); context(x, Z, env.sy); }, sc); }); }
+var st = performance.now();
+function frame() { var t = STILL ? T0 : T0 + performance.now() - st; cells.forEach(function (c) { c.n.r = 0; c.x.globalAlpha = 1; c.fn(c.x, t); c.b.textContent = c.label + '  [' + c.n.r + ' rects]'; }); window.READY = 1; requestAnimationFrame(frame); }
+frame();
+</script>

@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>STORYBOARDS 2: SEA CALAMITY, CLIMBING NUMBER, WEAPONS, AURAS (brief 102)</title>
+<meta name="viewport" content="width=1400">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#0B0A14;color:#F4ECD8;font-family:'Jersey 25',monospace}
+#tabs{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:6px 8px;background:#0B0A14}
+#tabs button{font:inherit;font-size:22px;padding:2px 12px;background:#1A1830;color:#F4ECD8;border:3px solid #05030A;cursor:pointer}
+#tabs button.on{background:#19D3C5;color:#0B1026}
+#tabs span{font-size:18px;color:#8A84A6;align-self:center;margin-left:12px}
+#sheets canvas{display:block;margin:0 auto 16px;cursor:zoom-in}
+#full{position:fixed;inset:0;background:rgba(5,3,10,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:5}
+#full canvas{width:1280px;height:720px;image-rendering:pixelated}
+#full div{font-size:24px;margin-top:6px}
+</style></head><body>
+<div id="tabs"><button data-s="calamity" class="on">CALAMITY</button><button data-s="number">NUMBER</button><button data-s="weapons">WEAPONS</button><button data-s="auras">AURAS</button><button data-s="all">ALL</button><span>stills only. Click a frame to see it at 1280 x 720. Esc closes.</span></div>
+<div id="sheets"></div>
+<div id="full"><canvas id="fullc" width="1280" height="720"></canvas><div id="fullcap"></div></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script>
+<script src="../swarm/m4-weapons/base.js"></script><script src="../swarm/m4-weapons/weapons.js"></script><script src="../swarm/m4-weapons/arts.js"></script>
+<script src="../art/seaking/sculpt.js"></script><script src="../art/seaking/kit.js"></script>
+<script src="chests.js"></script><script src="kraken.js"></script>
+<script src="boards2.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('sheets'), full = document.getElementById('full'), fc = document.getElementById('fullc'), cache = {};
+  function show(s) { document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.s === s); }); box.innerHTML = '';
+    (s === 'all' ? ['calamity', 'number', 'weapons', 'auras'] : [s]).forEach(function (n) { var c = cache[n] || (cache[n] = B2.sheet(n)); c.dataset.n = n; box.appendChild(c); }); }
+  box.addEventListener('click', function (e) { var c = e.target; if (!c.dataset || !c.dataset.n) return; var r = c.getBoundingClientRect(), x = (e.clientX - r.left) * c.width / r.width, y = (e.clientY - r.top) * c.height / r.height;
+    (B2.sections[c.dataset.n].hits || []).forEach(function (h) { if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) { var S = B2.renderFrame(h.fr); fc.getContext('2d').drawImage(S, 0, 0); document.getElementById('fullcap').textContent = h.fr.cap; full.style.display = 'flex'; } }); });
+  full.addEventListener('click', function () { full.style.display = 'none'; }); addEventListener('keydown', function (e) { if (e.key === 'Escape') full.style.display = 'none'; });
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { show(b.dataset.s); }; });
+  window.B2onready = function () { show('calamity'); };
+  if (B2.ready) show('calamity');
+})();
+</script>
+</body></html>

@@ -1,0 +1,142 @@
+{
+ "rustcut": {
+  "w": 13,
+  "h": 54
+ },
+ "belaypin": {
+  "w": 14,
+  "h": 55
+ },
+ "boathook": {
+  "w": 11,
+  "h": 57
+ },
+ "cleaver": {
+  "w": 26,
+  "h": 56
+ },
+ "oar": {
+  "w": 10,
+  "h": 56
+ },
+ "mop": {
+  "w": 17,
+  "h": 56
+ },
+ "spyglass": {
+  "w": 8,
+  "h": 56
+ },
+ "lantern": {
+  "w": 14,
+  "h": 53
+ },
+ "tideglass": {
+  "w": 14,
+  "h": 57
+ },
+ "compass": {
+  "w": 16,
+  "h": 55
+ },
+ "coral": {
+  "w": 32,
+  "h": 56
+ },
+ "boardaxe": {
+  "w": 25,
+  "h": 56
+ },
+ "fanfold": {
+  "w": 37,
+  "h": 56
+ },
+ "piston": {
+  "w": 15,
+  "h": 56
+ },
+ "lodestone": {
+  "w": 31,
+  "h": 57
+ },
+ "clamshell": {
+  "w": 40,
+  "h": 55
+ },
+ "skysail": {
+  "w": 24,
+  "h": 56
+ },
+ "quill": {
+  "w": 12,
+  "h": 56
+ },
+ "lighthouse": {
+  "w": 14,
+  "h": 56
+ },
+ "starglass": {
+  "w": 16,
+  "h": 57
+ },
+ "belltoll": {
+  "w": 22,
+  "h": 56
+ },
+ "helm": {
+  "w": 44,
+  "h": 47
+ },
+ "figurehead": {
+  "w": 14,
+  "h": 56
+ },
+ "hourglass": {
+  "w": 14,
+  "h": 55
+ },
+ "watcher": {
+  "w": 13,
+  "h": 57
+ },
+ "serpent": {
+  "w": 16,
+  "h": 53
+ },
+ "comet": {
+  "w": 14,
+  "h": 52
+ },
+ "shadowspear": {
+  "w": 10,
+  "h": 56
+ },
+ "aurora": {
+  "w": 16,
+  "h": 56
+ },
+ "starforge": {
+  "w": 14,
+  "h": 56
+ },
+ "mainmast": {
+  "w": 30,
+  "h": 57
+ },
+ "worldanchor": {
+  "w": 42,
+  "h": 53
+ },
+ "whale": {
+  "w": 24,
+  "h": 56
+ },
+ "mimic": {
+  "w": 18,
+  "h": 57
+ },
+ "framebar": {
+  "w": 4,
+  "h": 57
+ }
+}

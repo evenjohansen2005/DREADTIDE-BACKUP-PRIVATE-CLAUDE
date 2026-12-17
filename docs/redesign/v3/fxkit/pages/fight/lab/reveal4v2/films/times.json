@@ -1,0 +1,278 @@
+{
+ "regular-common": {
+  "opts": {
+   "event": "none",
+   "variantKind": "none",
+   "stage": 15,
+   "seed": 7,
+   "clean": true,
+   "type": 0,
+   "rarity": 0,
+   "grade": 2
+  },
+  "frames": 449,
+  "seconds": 14.97,
+  "kill": 400,
+  "card": 9895.12,
+  "luckLand": 10955.12,
+  "killToCard": 9.5,
+  "killToLuckLanded": 10.56,
+  "dur": 12945.12,
+  "luck": 97.9224284174843,
+  "oneIn": 19,
+  "power": 60,
+  "weapon": "THE BILGE CUTLASS",
+  "marks": {
+   "rung": {
+    "0": 4280
+   },
+   "type": {
+    "0": 3180
+   },
+   "grade": {
+    "1": 7843.2,
+    "2": 8171.8
+   },
+   "resolve": {
+    "1": 4940
+   },
+   "gresolve": {
+    "1": 7623.2,
+    "2": 7951.8,
+    "3": 8315.12
+   },
+   "kill": 400,
+   "open": 5180,
+   "weapon": 6760,
+   "seal": 9115.12,
+   "end0": 9275.12,
+   "card": 9895.12,
+   "luckLand": 10955.12,
+   "end": 12795.12
+  },
+  "holds": []
+ },
+ "gold-rare": {
+  "opts": {
+   "event": "none",
+   "variantKind": "none",
+   "stage": 15,
+   "seed": 7,
+   "clean": true,
+   "type": 1,
+   "rarity": 2,
+   "grade": 3
+  },
+  "frames": 624,
+  "seconds": 20.8,
+  "kill": 400,
+  "card": 15726.24,
+  "luckLand": 16786.239999999998,
+  "killToCard": 15.33,
+  "killToLuckLanded": 16.39,
+  "dur": 18776.239999999998,
+  "luck": 970.2213034835072,
+  "oneIn": 89,
+  "power": 176,
+  "weapon": "THE WHALER'S HARPOON",
+  "marks": {
+   "rung": {
+    "0": 5520,
+    "1": 6882,
+    "2": 8806
+   },
+   "type": {
+    "0": 3180,
+    "1": 4540
+   },
+   "grade": {
+    "1": 13110.8,
+    "2": 13471.199999999999,
+    "3": 13869.68
+   },
+   "resolve": {
+    "1": 6180,
+    "2": 8062,
+    "3": 10066
+   },
+   "gresolve": {
+    "1": 12890.8,
+    "2": 13251.199999999999,
+    "3": 13649.68,
+    "4": 14086.24
+   },
+   "kill": 400,
+   "open": 10306,
+   "weapon": 11886,
+   "seal": 14886.24,
+   "end0": 15106.24,
+   "card": 15726.24,
+   "luckLand": 16786.239999999998,
+   "end": 18626.239999999998
+  },
+  "holds": []
+ },
+ "kraken-mythical": {
+  "opts": {
+   "event": "none",
+   "variantKind": "none",
+   "stage": 15,
+   "seed": 7,
+   "clean": true,
+   "type": 5,
+   "rarity": 5,
+   "grade": 5
+  },
+  "frames": 1065,
+  "seconds": 35.5,
+  "kill": 400,
+  "card": 30438.9,
+  "luckLand": 31498.9,
+  "killToCard": 30.04,
+  "killToLuckLanded": 31.1,
+  "dur": 33488.9,
+  "luck": 1511714.2587142584,
+  "oneIn": 12000,
+  "power": 4060,
+  "weapon": "THE KRAKEN'S FANG",
+  "marks": {
+   "rung": {
+    "0": 8080,
+    "1": 9196,
+    "2": 10656,
+    "3": 12076,
+    "4": 13930,
+    "5": 18370
+   },
+   "type": {
+    "5": 6680
+   },
+   "grade": {
+    "1": 26227.2,
+    "2": 26635.3,
+    "3": 27086.519999999997,
+    "4": 27580.859999999997,
+    "5": 28118.32
+   },
+   "resolve": {
+    "5": 16880,
+    "6": 22590
+   },
+   "gresolve": {
+    "1": 26007.2,
+    "2": 26415.3,
+    "3": 26866.519999999997,
+    "4": 27360.859999999997,
+    "5": 27898.32,
+    "6": 28478.9
+   },
+   "kill": 400,
+   "open": 22830,
+   "weapon": 24410,
+   "seal": 29278.9,
+   "end0": 29818.9,
+   "card": 30438.9,
+   "luckLand": 31498.9,
+   "end": 33338.9
+  },
+  "holds": [
+   {
+    "t0": 12680,
+    "t1": 13080,
+    "name": "LEGENDARY: the face (a full-screen cut-in, 0.4 s)"
+   },
+   {
+    "t0": 16880,
+    "t1": 17080,
+    "name": "MYTHICAL: the impact frame (the picture freezes in two tones of crimson)"
+   }
+  ]
+ },
+ "kraken-calamity": {
+  "opts": {
+   "event": "none",
+   "variantKind": "none",
+   "stage": 15,
+   "seed": 7,
+   "clean": true,
+   "type": 5,
+   "rarity": 6,
+   "grade": 5
+  },
+  "frames": 1342,
+  "seconds": 44.73,
+  "kill": 400,
+  "card": 39676,
+  "luckLand": 40736,
+  "killToCard": 39.28,
+  "killToLuckLanded": 40.34,
+  "dur": 42726,
+  "luck": 26021529.547664944,
+  "oneIn": 80000,
+  "power": 11760,
+  "weapon": "THE GREAT WAVE",
+  "marks": {
+   "rung": {
+    "0": 8080,
+    "1": 9196,
+    "2": 10656,
+    "3": 12076,
+    "4": 13930,
+    "5": 18370,
+    "6": 30910
+   },
+   "type": {
+    "5": 6680
+   },
+   "grade": {
+    "1": 35368,
+    "2": 35792,
+    "3": 36260.8,
+    "4": 36774.4,
+    "5": 37332.8
+   },
+   "resolve": {
+    "5": 16880,
+    "6": 22590
+   },
+   "gresolve": {
+    "1": 35148,
+    "2": 35572,
+    "3": 36040.8,
+    "4": 36554.4,
+    "5": 37112.8,
+    "6": 37716
+   },
+   "kill": 400,
+   "calBreak": 24100,
+   "calBlack": 23320,
+   "calCrack": 24000,
+   "calDive": 25600,
+   "calWide": 27410,
+   "open": 31900,
+   "weapon": 33480,
+   "seal": 38516,
+   "end0": 39056,
+   "card": 39676,
+   "luckLand": 40736,
+   "end": 42576
+  },
+  "holds": [
+   {
+    "t0": 12680,
+    "t1": 13080,
+    "name": "LEGENDARY: the face (a full-screen cut-in, 0.4 s)"
+   },
+   {
+    "t0": 16880,
+    "t1": 17080,
+    "name": "MYTHICAL: the impact frame (the picture freezes in two tones of crimson)"
+   },
+   {
+    "t0": 22820,
+    "t1": 23580,
+    "name": "CALAMITY: the black screen (0.76 s; only the heart of the chest, beating twice)"
+   }
+  ]
+ }
+}

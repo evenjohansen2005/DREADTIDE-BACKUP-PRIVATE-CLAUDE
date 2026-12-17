@@ -1,0 +1,4 @@
+X1 | look 6 | readable on a phone Y | feels like a Roblox game Y | memorable Y | Creepy eye is cool, but dark.
+X2 | look 8 | readable on a phone Y | feels like a Roblox game Y | memorable Y | Orange pops! Anchor T looks awesome.
+PICK | X2 | Bolder orange colors and the anchor-T pop instantly on phones.
+FIX | X2 | Make the anchor's pixel glow pulse, so the T shines.

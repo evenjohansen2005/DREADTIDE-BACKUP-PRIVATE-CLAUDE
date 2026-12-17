@@ -1,0 +1,100 @@
+G14-18 | 4 | N | testing, no drop yet
+G15-18 | 4 | N | spot it, meh
+G06-38 | 3 | N | comment bait, vague
+G13-01 | 6 | Y | never beaten boss, want it
+G01-20 | 5 | Y | grade flicker, rarity tease
+G04-16 | 2 | N | nothing happens
+G14-08 | 4 | Y | damage numbers, boring boss
+G05-05 | 4 | N | creepy but slow
+G05-04 | 4 | N | story, too slow
+G19-49 | 7 | Y | luck number, my obsession
+G19-16 | 4 | N | shock faces, no drop
+G07-37 | 4 | N | too wordy for a glance
+G07-21 | 5 | Y | eclipse whale looks rare
+G12-50 | 5 | N | satisfying reel, no hook
+G11-17 | 3 | N | menu joke, unclear
+G11-42 | 3 | N | crew no jokes, meh
+G06-41 | 3 | N | text cards, no reward
+G11-26 | 5 | N | eclipse story, fine
+G16-25 | 7 | Y | fish remembers captains, rare
+G11-25 | 5 | Y | mirrored crew, funny
+G06-04 | 6 | Y | chat vote, multiplier loot
+G05-34 | 3 | N | asmr, boring
+G14-37 | 4 | N | face on atoll, meh
+G19-24 | 5 | Y | black screen, mystery drop
+G05-14 | 6 | Y | seabed reveal, something there
+G16-15 | 4 | N | story, no loot
+G20-04 | 4 | N | rod reviews, mild
+G15-09 | 7 | Y | gold fish spot, 3 seconds
+G20-46 | 3 | N | confusing lore
+G08-29 | 5 | N | tier list, rod gear
+G19-11 | 6 | Y | perfect hook, shaking hands
+G17-03 | 3 | N | testing, no rare
+G09-44 | 8 | Y | devil fruit, rare drop
+G19-42 | 7 | Y | mythical scream, reward
+G15-35 | 3 | N | Dave again, no
+G08-27 | 4 | N | boss mistake list, meh
+G08-21 | 4 | N | rod rating, no drop
+G13-45 | 7 | Y | odd coin hunt, rare item
+G08-28 | 6 | Y | luck number climbing
+G20-23 | 3 | N | eclipse day, boring
+G13-11 | 4 | N | whale story, no loot
+G08-24 | 5 | N | rod math, pearls, fair
+G02-10 | 5 | Y | giant fish, funny
+G06-49 | 2 | N | tts, cringe
+G08-47 | 6 | Y | golden junk boot, funny
+G03-31 | 6 | Y | luck ticking, wait
+G16-24 | 6 | Y | fish with my name
+G14-21 | 6 | Y | perfect hook, Maw rises
+G11-11 | 7 | Y | rainbow turns grey, rarity lie
+G06-11 | 3 | N | comments, no reward
+G14-38 | 4 | N | boss loud, meh
+G19-47 | 6 | Y | rare fin in bucket
+G18-18 | 4 | N | hidden boss, too still
+G16-28 | 4 | N | pearls story, sad
+G18-29 | 4 | N | sea floor, unclear
+G08-02 | 4 | N | boss ranking, standard
+G03-04 | 5 | N | luck joke, funny
+G15-06 | 2 | N | pause page, nothing
+G04-31 | 6 | Y | hidden chest, secret find
+G17-08 | 8 | Y | 1 in 80k, counting luck
+G11-23 | 2 | N | sandwich grudge, dumb
+G01-44 | 3 | N | glass joke, confusing
+G07-47 | 3 | N | sad crew, no watch
+G03-08 | 5 | N | rod math, fair
+G18-10 | 5 | N | secret mechanic, mild
+G04-04 | 7 | Y | golden bubble, pull or wait
+G12-10 | 4 | N | perfect hook, no new
+G04-46 | 6 | Y | weapon sweep, rarity glows
+G17-41 | 6 | Y | kraken receipt, pearls
+G09-04 | 3 | N | mistakes, boring
+G08-48 | 7 | Y | calamity top of chest tiers
+G05-08 | 8 | Y | calamity breathing, too quiet
+G10-22 | 7 | Y | luck bonus, chest tiers
+G20-05 | 4 | N | cutlass monologue, meh
+G12-34 | 3 | N | sand loop, nothing
+G07-33 | 5 | Y | kraken through glass
+G02-18 | 3 | N | keel breaker, no rare
+G04-36 | 4 | N | skill and fish, mixed
+G03-32 | 6 | Y | calamity near-miss
+G08-26 | 3 | N | Dave tier list, meh
+G07-23 | 6 | N | pearl tips, useful
+G02-11 | 4 | N | asmr perfect hook, slow
+G02-38 | 3 | N | crew costs, weird
+G18-20 | 6 | Y | leaked prism rod
+G10-47 | 3 | N | which boss, I dont care
+G15-12 | 5 | Y | guess boss from eye
+G04-06 | 4 | N | sea king fish, meh
+G08-05 | 5 | N | rod versus, fair
+G20-26 | 4 | N | atoll face, meh
+G14-40 | 3 | N | murk eats skill, silly
+G01-25 | 6 | Y | sea king, line tight
+G04-14 | 5 | Y | prism coins spiral
+G16-10 | 3 | N | mate in bucket, meh
+G05-28 | 7 | Y | crates with my name
+G20-16 | 4 | N | tide breaker, unclear
+G18-24 | 7 | Y | rainbow rule, rare
+G13-22 | 5 | Y | boss refills forever
+G14-36 | 3 | N | whale dim, boring
+G14-25 | 5 | Y | giant fish plus skill
+G11-19 | 5 | N | calamity sandwich, funny

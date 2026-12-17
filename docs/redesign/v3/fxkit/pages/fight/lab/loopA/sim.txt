@@ -1,0 +1,48 @@
+LOOP A "THE CREW FIGHTS": 30 minutes, mean of 6 seeds (11, 12, 13, 14, 15, 16), rules = core.js
+
+                                  AUTO            KID             ATTENTIVE       
+Kills                             359             350             266             
+Kills / min                       12.0            11.6            8.9             
+Beli total                        219,564         212,907         295,632         
+Beli / min                        7,319           7,097           9,854           
+Island reached (1 = first)        4.0             3.7             4.0             
+Bosses won                        3.0             2.7             3.0             
+Bosses lost (soft)                0.2             1.7             1.0             
+Mean boss fight, s (wins)         43.5            38.5            48.4            
+Washed back in farm               0.0             0.2             0.8             
+Taps / min (call + defeat card)   0.0             1.1             1.6             
+Captain's calls fired             65.2            60.7            47.2            
+Line-up changes                   0.0             1.7             9.0             
+Crew moves / min                  41.3            35.5            28.3            
+Crew share of damage              48%             36%             27%             
+Mates knocked down                33.5            22.0            8.0             
+Beats / min (not blows or hits)   93.7            97.0            88.3            
+Longest stretch, nothing new, s   20.9            24.0            23.6            
+Upgrade levels bought             27.2            26.7            28.8            
+Bond levels gained                12.0            11.2            10.0            
+Drops: NUMBERED WEAPON (1/300 kill)0.7             1.2             2.0             
+Drops: golden poster (1/200 kill) 2.5             2.3             2.7             
+Drops: move scroll (1/25 wave)    4.0             6.2             5.3             
+Drops: boss chest                 3.0             2.7             3.0             
+Drops: legendary (1/200 chest)    0.0             0.0             0.0             
+Stowaway captain seen (1/200 wave)0.8             0.5             0.3             
+
+Auto as a share of Attentive: Beli 74%, kills 135%, islands 4.0 of 4.0
+Kid as a share of Attentive:  Beli 72%, kills 132%
+
+Per seed (Beli / island / bosses won-lost / final line-up):
+ auto      204,625 / 4 / 3-0 / quill oro hale   |   227,233 / 4 / 3-1 / quill oro hale   |   215,427 / 4 / 3-0 / quill oro hale   |   213,071 / 4 / 3-0 / quill oro hale   |   251,796 / 4 / 3-0 / quill oro hale   |   205,232 / 4 / 3-0 / quill oro hale
+ kid       194,396 / 4 / 3-2 / pim brakka tide   |   177,526 / 4 / 3-1 / tide hale quill   |   210,609 / 3 / 2-1 / wren oro tide   |   309,168 / 3 / 2-2 / pim wren quill   |   226,676 / 4 / 3-1 / oro brakka pim   |   159,068 / 4 / 3-3 / hale brakka quill
+ attentive 260,317 / 4 / 3-1 / tide pim wren   |   309,819 / 4 / 3-1 / tide pim wren   |   270,485 / 4 / 3-2 / tide pim wren   |   280,602 / 4 / 3-1 / tide pim wren   |   343,558 / 4 / 3-0 / tide pim wren   |   309,011 / 4 / 3-1 / tide pim wren
+
+Gold carriers caught / seen: auto 11/12 8/8 14/18 5/6 6/7 7/12   kid 6/14 7/8 7/7 13/14 14/15 7/12   attentive 6/7 12/14 12/14 7/9 6/9 12/13
+
+First boss loss and the defeat card (seed 11):
+ auto      no loss
+ kid       at 186 s, island 2, boss had 51% left (down)  ->  card: "PUT PIM IN THE FRONT SLOT"
+ attentive at 368 s, island 3, boss had 78% left (down)  ->  went early at 85% ready, by choice; he picks his own boss line-up
+
+LINE-UP ALONE, farm only, 5 min x 4 seeds, Beli/min and kills/min:
+ BRASSGATE DOCK  default quill oro hale: 3,031 Beli, 20.7 kills        answers quill oro wren:       3,762 Beli, 21.4 kills        no answers hale tide brakka: 1,262 Beli, 11.0 kills
+ TUMBLEDOWN FAIR default quill oro hale: 4,750 Beli, 28.4 kills        answers pim sorrel wren:      5,331 Beli, 26.5 kills        no answers hale tide brakka: 2,763 Beli, 18.8 kills
+ IRON ARMADA     default quill oro hale: 9,815 Beli, 14.8 kills        answers tide oro wren:        7,912 Beli, 11.7 kills        no answers hale tide brakka: 3,633 Beli, 8.9 kills

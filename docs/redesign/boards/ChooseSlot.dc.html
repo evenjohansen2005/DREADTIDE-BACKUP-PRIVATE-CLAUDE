@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose a slot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070E}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.b-gold{background:linear-gradient(180deg,#FFE7A0 0%,#FFC93F 48%,#F0A21E 100%);border:3px solid #4A2C04;border-radius:12px;box-shadow:0 6px 0 #4A2C04,inset 0 3px 0 rgba(255,255,255,.55);color:#3A2205;text-decoration:none}
+.b-dark{background:linear-gradient(180deg,#2A3F64 0%,#1A2A46 100%);border:3px solid #060B16;border-radius:10px;box-shadow:0 4px 0 #060B16,inset 0 2px 0 rgba(255,255,255,.12);color:#EEF2F8}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.flip{background-repeat:no-repeat;animation:fx .5s steps(4) infinite,fy 2s steps(4) infinite}
+@keyframes fx{from{background-position-x:0}to{background-position-x:-720px}}
+@keyframes fy{from{background-position-y:0}to{background-position-y:-720px}}
+@keyframes speed{from{background-position:0 0}to{background-position:-160px 160px}}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070E; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <!-- The reveal stays behind, dimmed -->
+  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(175,90,255,.45) 0%, #05070E 70%)"></div>
+  <div style="position: absolute; inset: -40px; background: repeating-linear-gradient(135deg, rgba(255,255,255,0) 0 22px, rgba(175,90,255,.4) 22px 26px, rgba(255,255,255,0) 26px 60px); animation: speed .6s linear infinite; opacity: .35"></div>
+  <div style="position: absolute; inset: 0; background: rgba(5,7,14,.6)"></div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 40px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <span class="lg" style="font-size: 44px; color: #FFFFFF">WHERE DOES IT GO?</span>
+    <span style="font-size: 16px; font-weight: 700; color: #C9D6EC">The fruit you replace is gone for good.</span>
+  </div>
+
+  <!-- New item -->
+  <section aria-label="New: Flame Fruit" style="position: absolute; left: 64px; top: 150px; width: 300px; height: 430px; border-radius: 18px; border: 3px solid #04070F; background: linear-gradient(180deg, #3E1E6E, #1A0E34); box-shadow: 0 0 0 3px #AF5AFF, 0 0 40px rgba(175,90,255,.55), 0 8px 0 #04070F; display: flex; flex-direction: column; align-items: center; padding: 16px; box-sizing: border-box; animation: rise .35s ease-out both">
+    <span style="font-size: 12px; font-weight: 900; letter-spacing: 2px; color: #0B1020; background: #FFC93F; border: 2px solid #4A2C04; border-radius: 6px; padding: 1px 8px">NEW</span>
+    <div class="flip" role="img" aria-label="Flame Fruit" style="width: 180px; height: 180px; margin-top: 8px; background-image: url(/_blob/0f922ef639dfad700663ec28010967a4); background-size: 720px 720px; filter: drop-shadow(0 10px 8px rgba(0,0,0,.6))"></div>
+    <span class="lg" style="font-size: 34px; color: #FFFFFF; margin-top: 4px">FLAME FRUIT</span>
+    <span class="lg2" style="font-size: 20px; color: #C99BFF">EPIC</span>
+    <div style="width: 100%; height: 2px; background: rgba(175,90,255,.4); margin: 12px 0"></div>
+    <div style="display: flex; flex-direction: column; gap: 4px; align-self: stretch">
+      <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800"><span style="color: #C9D6EC">Damage</span><span>+58%</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800"><span style="color: #C9D6EC">Crit</span><span>+10%</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800"><span style="color: #C9D6EC">Skills</span><span>4 (Burn)</span></div>
+    </div>
+  </section>
+
+  <svg width="60" height="40" viewBox="0 0 60 40" style="position: absolute; left: 382px; top: 345px" aria-hidden="true"><path d="M4 20h40M32 6l16 14-16 14" stroke="#FFC93F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+  <!-- Slots -->
+  <div role="radiogroup" aria-label="Slot to replace" style="position: absolute; left: 460px; top: 150px; width: 756px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+    <sc-for list="{{slots}}" as="s" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" disabled="{{s.locked}}" style="{{s.cardStyle}}">
+        <span style="{{s.tagStyle}}">{{s.tag}}</span>
+        <div style="{{s.iconBox}}">
+          <sc-if value="{{s.hasItem}}" hint-placeholder-val="{{ true }}">
+            <img src="/_blob/d876ebe83522e3a6d2e6159ad782d069" alt="" style="{{s.imgStyle}}">
+          </sc-if>
+          <sc-if value="{{s.locked}}" hint-placeholder-val="{{ false }}">
+            <svg width="34" height="40" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#6E82A6"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#6E82A6" stroke-width="1.8" fill="none"></path></svg>
+          </sc-if>
+        </div>
+        <span style="font-size: 19px; font-weight: 900; color: #FFFFFF">{{s.name}}</span>
+        <span style="{{s.rarStyle}}">{{s.rarity}}</span>
+        <span style="font-size: 13px; font-weight: 700; color: #A8B8D2; min-height: 18px">{{s.stats}}</span>
+        <div style="align-self: stretch; height: 2px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+        <span class="cap" style="align-self: flex-start">IF YOU REPLACE IT</span>
+        <sc-for list="{{s.deltas}}" as="d" hint-placeholder-count="2">
+          <div style="align-self: stretch; display: flex; justify-content: space-between; font-size: 15px; font-weight: 900"><span style="color: #C9D6EC; font-weight: 700">{{d.k}}</span><span style="{{d.style}}">{{d.v}}</span></div>
+        </sc-for>
+        <sc-if value="{{s.best}}" hint-placeholder-val="{{ false }}">
+          <span style="margin-top: auto; font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #06240F; background: #4CD67E; border: 2px solid #0A3A1C; border-radius: 6px; padding: 2px 8px">BEST PICK</span>
+        </sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- Confirm -->
+  <div style="position: absolute; left: 460px; right: 64px; top: 600px; display: flex; align-items: center; gap: 14px">
+    <a href="Rerolls.dc.html" class="b-gold" style="height: 62px; padding: 0 26px; display: flex; align-items: center; gap: 10px">
+      <span class="lg2" style="font-size: 24px; color: #FFFFFF; -webkit-text-stroke: 3px #4A2C04; text-shadow: 0 3px 0 #4A2C04">{{confirmLabel}}</span>
+    </a>
+    <span style="font-size: 14px; font-weight: 700; color: #A8B8D2; max-width: 260px">{{confirmNote}}</span>
+    <div style="flex: 1"></div>
+    <button class="b-dark" style="height: 48px; padding: 0 16px; font-size: 14px; font-weight: 900; color: #FF8A8E">DISCARD NEW</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: 0 }; }
+  renderVals() {
+    const base = [
+      { tag: 'EQUIPPED', name: 'Bomb Fruit', rarity: 'COMMON', rc: '#B4BCC8', ring: '#AAB2BE', bg: 'radial-gradient(circle at 50% 40%, #4A5262, #1E2430)', f: 'grayscale(.7) brightness(.95)', stats: '+12% DMG',
+        deltas: [['Damage', '+46%', 1], ['Crit', '+10%', 1]], note: 'Flame Fruit is equipped right away.', best: true },
+      { tag: 'STASH', name: 'Ice Fruit', rarity: 'RARE', rc: '#5AA6FF', ring: '#3C96FF', bg: 'radial-gradient(circle at 50% 40%, #1E4E9A, #0E2040)', f: 'hue-rotate(185deg) saturate(.9) brightness(1.1)', stats: '+36% DMG, +10% Dodge',
+        deltas: [['Damage', '+22%', 1], ['Crit', '+10%', 1], ['Dodge', '-10%', -1]], note: 'Goes to your stash. Equip it any time.', best: false },
+      { tag: 'BATTLE PASS', name: 'Third slot', rarity: 'LOCKED', rc: '#6E82A6', ring: '#2C4570', bg: 'rgba(9,15,30,.6)', f: 'none', stats: 'Battle Pass tier 10', deltas: [], note: '', best: false, locked: true },
+    ];
+    const pick = this.state.pick;
+    const slots = base.map((b, i) => {
+      const sel = i === pick && !b.locked;
+      return {
+        tag: b.tag, name: b.name, rarity: b.rarity, stats: b.stats, best: b.best, locked: !!b.locked, hasItem: !b.locked, checked: sel ? 'true' : 'false',
+        pick: () => { if (!b.locked) this.setState({ pick: i }); },
+        cardStyle: `position:relative;height:420px;border-radius:16px;border:3px solid #04070F;background:linear-gradient(180deg,rgba(30,48,80,.96),rgba(16,27,48,.96));display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;color:#EEF2F8;text-align:center;opacity:${b.locked ? .6 : 1};box-shadow:${sel ? '0 0 0 4px #FFC93F,0 0 30px rgba(255,196,64,.45),0 8px 0 #04070F' : '0 0 0 2px ' + b.ring + ',0 8px 0 #04070F'};transform:${sel ? 'translateY(-6px)' : 'none'};transition:transform .15s,box-shadow .15s;cursor:${b.locked ? 'default' : 'pointer'}`,
+        tagStyle: `font-size:11px;font-weight:900;letter-spacing:1.5px;border-radius:5px;padding:1px 8px;${b.tag === 'EQUIPPED' ? 'background:#4CD67E;color:#06240F' : 'background:#2C4570;color:#C9D6EC'}`,
+        iconBox: `width:110px;height:110px;margin:8px 0 4px;border-radius:14px;border:2px solid ${b.ring};background:${b.bg};display:flex;align-items:center;justify-content:center`,
+        imgStyle: `width:92px;filter:${b.f}`,
+        rarStyle: `font-size:14px;font-weight:900;letter-spacing:1px;color:${b.rc}`,
+        deltas: b.deltas.map(([k, v, s]) => ({ k, v, style: `color:${s > 0 ? '#7BEA9F' : '#FF8A8E'}` })),
+      };
+    });
+    const chosen = base[pick];
+    return { slots, confirmLabel: 'REPLACE ' + chosen.name.toUpperCase(), confirmNote: chosen.note };
+  }
+}
+</script>
+</body>
+</html>

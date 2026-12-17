@@ -1,0 +1,100 @@
+G16-14 | 6 | Y | chest says good morning
+G10-48 | 5 | N | dev stuff, boring
+G01-35 | 6 | Y | toast boss is funny
+G02-42 | 5 | N | boot again, mid joke
+G19-27 | 3 | N | just a face, meh
+G14-27 | 6 | Y | black hole chest, want it
+G18-11 | 4 | N | kid rambling about pearls
+G09-45 | 5 | Y | snap moment is tense
+G05-44 | 6 | Y | cracked glass fish, cool
+G14-34 | 6 | Y | crowned fish, mysterious
+G01-39 | 5 | N | slow setup
+G13-04 | 6 | Y | countdown boss, tense
+G07-18 | 4 | N | wordy, no action
+G12-14 | 5 | Y | coin pop satisfying, dull
+G09-37 | 5 | Y | creepy face island
+G01-19 | 7 | Y | holding black hole is wild
+G07-02 | 4 | N | relatable, no visual
+G16-08 | 4 | N | counting, unclear
+G08-37 | 5 | N | tier lists everywhere
+G11-14 | 5 | Y | screen black, creepy
+G01-08 | 6 | Y | red eye in dark
+G06-07 | 4 | N | money spent, meh
+G02-14 | 3 | N | shop review, boring
+G15-17 | 4 | N | vague
+G03-38 | 5 | N | odds joke, unclear
+G20-08 | 4 | N | ASMR ok, slow
+G04-37 | 4 | N | just a fish, no hook
+G12-43 | 4 | N | unclear
+G10-50 | 4 | N | text only, meh
+G01-47 | 5 | N | pick a fish, fine question
+G18-50 | 6 | Y | inverted sea, trippy
+G12-46 | 5 | N | satisfying count
+G12-21 | 5 | Y | silent then boom
+G15-45 | 5 | Y | fake leak glitch intrigues
+G09-18 | 4 | N | boot again
+G20-20 | 4 | N | numbers, meh
+G04-18 | 5 | Y | sea split, nice skill
+G20-14 | 3 | N | boot again
+G13-21 | 4 | N | random
+G19-46 | 3 | N | meh
+G12-09 | 3 | N | boring ASMR
+G14-11 | 4 | N | weird calm sea
+G08-40 | 4 | N | leak style, dull
+G18-46 | 3 | N | Dave is cringe
+G18-09 | 4 | N | weird
+G18-41 | 6 | Y | fish face through glass
+G08-15 | 6 | Y | versus, want to see
+G19-41 | 5 | N | staring reaction
+G06-48 | 6 | Y | boss versus poll
+G01-49 | 3 | N | logo, boring
+G05-48 | 5 | N | lure fish meh
+G11-08 | 4 | N | junk fish meh
+G04-34 | 5 | N | mix, decent
+G06-15 | 4 | N | cringe, begs comments
+G12-07 | 5 | Y | rare roll tension
+G13-17 | 4 | N | guess sound, low
+G10-42 | 5 | Y | line snap funny
+G15-42 | 4 | N | guess game, ok
+G01-42 | 4 | N | too long, stare
+G14-07 | 5 | Y | cracked screen funny
+G19-20 | 3 | N | meh
+G19-37 | 5 | Y | scream reaction, meh
+G14-32 | 4 | N | confusing
+G04-15 | 3 | N | boring
+G06-31 | 5 | Y | double crack cool
+G04-12 | 4 | N | list
+G10-26 | 4 | N | boring
+G10-41 | 5 | Y | fake glitch intrigues
+G15-39 | 5 | N | challenge, sinking
+G04-44 | 6 | Y | shards and fish, cool
+G09-39 | 3 | N | sad
+G11-48 | 3 | N | cringe
+G03-18 | 4 | N | frozen counter, confusing
+G01-09 | 5 | Y | calm eating, funny
+G19-13 | 6 | Y | eclipse, everyone looks up
+G19-43 | 4 | N | screaming, meh
+G13-42 | 5 | N | bobber lighthouse funny
+G05-42 | 6 | Y | chill crew under boss
+G07-40 | 5 | Y | two things at once
+G17-25 | 3 | N | boot again
+G12-39 | 2 | N | nothing shown
+G15-25 | 4 | N | burning deck, meh
+G02-33 | 6 | Y | creepy name callout
+G02-08 | 5 | Y | face bait creepy
+G04-21 | 4 | N | calm fish ok
+G06-39 | 5 | N | basic chest reveal
+G05-50 | 6 | Y | whisper from chest
+G02-50 | 4 | N | confusing
+G18-48 | 5 | N | testing, frame three
+G03-22 | 3 | N | boring
+G08-04 | 6 | Y | versus, two skills
+G06-44 | 2 | N | bad voice
+G11-13 | 6 | Y | boss yawns, funny
+G17-46 | 4 | N | text overlay meh
+G07-32 | 5 | N | chests burst, funny
+G11-15 | 5 | N | eyes turn, meh
+G10-45 | 5 | Y | lightning reveal
+G07-27 | 6 | Y | giant fish cool
+G18-39 | 3 | N | lore, dull
+G03-36 | 4 | N | numbers, meh

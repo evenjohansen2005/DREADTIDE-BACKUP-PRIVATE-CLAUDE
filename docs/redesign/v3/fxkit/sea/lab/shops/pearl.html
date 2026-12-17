@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PEARLSHOP harness</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#02040C;color:#fff;font-family:'Jersey 25',sans-serif}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#060A1C url(../log/bg.png) 0 0/1280px 720px}#host{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+#obtn{position:absolute;left:20px;top:330px;height:56px;padding:0 18px;background:#1B2A5A;border:4px solid #05070F;font-size:30px;display:flex;align-items:center;cursor:pointer}
+#tools{padding:10px;display:flex;flex-wrap:wrap;gap:8px}#tools button{font:24px 'Jersey 25';padding:4px 10px}</style></head><body>
+<div id="stage"><div id="obtn">PEARLS</div><div id="host"></div></div><div id="tools"></div>
+<script src="../../pearlshop.js"></script>
+<script>
+// A fake page: the same state keys and the same PUP array as sea.js. ?s=mid (default) | new (0 pearls, all level 0) | poor | rich | max (all finished) | almost (one step from all finished). ?closed: do not open.
+var q=/[?&]s=(\w+)/.exec(location.search),mode=q?q[1]:'mid';
+window.LOG=[];window.SNDS=[];window.CLOSED=0;
+var PUP=window.PUP=[['pbMore','MORE BUBBLES','+1 bubble on every cast, a level',6,3],['pbSlow','SLOW BUBBLES','bubbles stay 20% longer, a level',4,5],['pbGold','GOLDEN FOAM','+6% of bubbles are golden (LUCK x2), a level',10,5],['pbFat','FAT PEARLS','+1 pearl from every bubble, a level',25,3],['pbNet','PEARL NET','Auto pops 25% of the bubbles itself, a level',15,4]];
+var S={pearls:60,pbMore:1,pbSlow:2,pbGold:1,pbFat:0,pbNet:2,wallet:999};
+if(mode==='new')S={pearls:0,pbMore:0,pbSlow:0,pbGold:0,pbFat:0,pbNet:0};
+if(mode==='poor')S={pearls:5,pbMore:0,pbSlow:0,pbGold:0,pbFat:0,pbNet:0};
+if(mode==='rich')S={pearls:99999,pbMore:0,pbSlow:1,pbGold:0,pbFat:1,pbNet:0};
+if(mode==='max')S={pearls:321,pbMore:3,pbSlow:5,pbGold:5,pbFat:3,pbNet:4};
+if(mode==='almost')S={pearls:99999,pbMore:2,pbSlow:4,pbGold:4,pbFat:2,pbNet:3};
+window.S=S;
+function price(id){var u=PUP.filter(function(u){return u[0]===id})[0];return Math.round(u[3]*Math.pow(1.8,S[id]))}
+function max(id){return PUP.filter(function(u){return u[0]===id})[0][4]}
+var host=document.getElementById('host');
+var api=window.API={pearls:function(){return S.pearls},levels:S,list:PUP,price:price,max:max,
+ fmt:function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',')},snd:function(n){SNDS.push(n)},onClose:function(){CLOSED++;host.style.pointerEvents='none'},
+ onBuy:function(id){var p=price(id);if(S[id]>=max(id)||S.pearls<p){LOG.push(['refused',id]);return false}S.pearls-=p;S[id]++;LOG.push(['buy',id,p,S[id]]);return true}};
+function open_(){host.style.pointerEvents='auto';PEARLSHOP.open(host,api)}
+document.getElementById('obtn').onclick=open_;
+[['+50 pearls',function(){S.pearls+=50}],['0 pearls',function(){S.pearls=0}],['reset levels',function(){PUP.forEach(function(u){S[u[0]]=0})}],['freeze 0',function(){PEARLSHOP.test.seek(0)}],['run',function(){PEARLSHOP.test.seek(null)}]].forEach(function(a){var b=document.createElement('button');b.textContent=a[0];b.onclick=a[1];document.getElementById('tools').appendChild(b)});
+document.fonts.ready.then(function(){if(!/[?&]closed/.test(location.search))open_();window.READY=1});
+</script></body></html>

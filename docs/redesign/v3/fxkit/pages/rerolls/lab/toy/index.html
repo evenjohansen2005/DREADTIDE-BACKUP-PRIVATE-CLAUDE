@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>REROLL TOY</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace}
+/* Inside the game shell (LAB, brief 001 follow-up): dock at the bottom, top strip off (top:'none'). The toy's 1280 x 720 canvas (4 screen px per art
+   pixel) is shown at 960 x 540 (3 px per art pixel, whole pixels) inside SHELL.safe (y 82 to 622), so the dock covers none of it. Logic unchanged. */
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;background:#05070F}
+#wrap{position:absolute;left:160px;top:82px;width:960px;height:540px}
+#c{display:block;width:960px;height:540px;image-rendering:pixelated;background:#0a0e2a;cursor:pointer}
+</style></head><body>
+<div id="stage"><div id="wrap"><canvas id="c" width="1280" height="720"></canvas></div></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/shell.js"></script><script src="../../../shared/people.js"></script><script src="toy.js"></script>
+<script>SHELL.mount({ stage: document.getElementById('stage'), fit: true, top: 'none', persist: true });</script>
+</body></html>

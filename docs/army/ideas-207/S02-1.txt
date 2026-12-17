@@ -1,0 +1,100 @@
+G12-03 | 4 | N | coins sorting is oddly satisfying
+G11-24 | 6 | Y | crab is funny
+G19-03 | 5 | Y | splitting sea looks cool
+G15-21 | 3 | N | who is pirate, confusing
+G09-41 | 4 | N | guessing a bug, meh
+G10-39 | 5 | N | creepy but slow
+G13-28 | 6 | N | something below, want more
+G03-41 | 6 | Y | big number, rating is fun
+G11-34 | 4 | N | bet with sea, wordy
+G05-32 | 6 | Y | backwards counter is weird
+G03-14 | 3 | N | boring pearl economy talk
+G12-27 | 4 | N | logo drop, meh
+G08-01 | 6 | Y | ugly eye fish, cool
+G01-46 | 5 | Y | storm chest cool but wordy
+G16-17 | 3 | N | panic joke doesn't land
+G13-38 | 8 | Y | black hole chest, big numbers
+G18-21 | 6 | Y | rule about Sea King is intriguing
+G17-48 | 5 | N | creepy asmr, slow
+G15-19 | 7 | Y | guessing tiers, my favourite
+G12-22 | 3 | N | glass crack, nothing happens
+G02-19 | 4 | N | rope talk, no hook
+G10-35 | 7 | Y | fire and zero chance
+G03-24 | 8 | Y | legendary then calamity, big numbers
+G17-21 | 6 | Y | giant fish, boat tilts
+G18-05 | 7 | Y | mystery chest, want to see it
+G02-39 | 4 | N | sad guy, slow
+G09-23 | 3 | N | sea sad, boring
+G02-44 | 2 | N | accountant, no idea
+G20-03 | 5 | Y | ranking, want my number
+G01-21 | 5 | Y | sword pick, wave looks cool
+G18-49 | 5 | N | confusing luck bonus
+G07-10 | 6 | Y | creepy eye opening
+G04-32 | 6 | Y | speed ramp, rod spin
+G10-38 | 4 | N | timing ring, meh
+G13-14 | 4 | N | warm shell, no payoff
+G06-21 | 4 | N | talking island, bad voice
+G19-17 | 7 | Y | rainbow fish, I want one
+G03-02 | 6 | Y | guess which chest, numbers
+G05-20 | 5 | N | 1.5 is boring math
+G14-44 | 5 | Y | blinking logo is creepy
+G12-18 | 4 | N | ASMR, nothing new
+G16-45 | 5 | Y | screen breaking is wild
+G15-34 | 6 | Y | fish then black hole chest
+G05-31 | 5 | N | devil fruit, meh
+G18-07 | 4 | N | menu joke, not exciting
+G10-09 | 7 | Y | luck maxes out
+G02-41 | 5 | N | long story, Dave again
+G07-36 | 6 | Y | logo as boss, weird cool
+G04-02 | 7 | Y | red eye in black, scary
+G04-49 | 4 | N | UI rating, boring
+G01-48 | 6 | Y | nine ships fire, cool
+G03-07 | 5 | N | rarity bar, numbers only
+G12-11 | 5 | N | bells, ok but slow
+G12-36 | 5 | N | peek loop, small
+G15-32 | 7 | Y | giant fish vs tiny boat
+G19-29 | 4 | N | new players, no hook
+G02-02 | 7 | Y | guess the number
+G16-42 | 5 | N | friendly fire, meh
+G16-06 | 4 | N | riddle, confusing
+G01-30 | 5 | N | boot joke, too long
+G06-32 | 3 | N | comments boss, confusing
+G02-34 | 6 | Y | black hole eats tea, haha
+G07-12 | 5 | N | weapon ranking, ok
+G16-07 | 4 | N | coins, no fun
+G03-28 | 7 | Y | chest from wave, nice
+G03-06 | 7 | Y | hidden luck, I'd guess
+G01-07 | 3 | N | dead crewman, sad
+G15-02 | 3 | N | pause, no payoff
+G09-32 | 3 | N | napkin math, boring
+G08-46 | 5 | N | fish number explodes, funny
+G06-10 | 3 | N | bad TTS voice
+G18-34 | 6 | Y | my name on chest, scary
+G20-10 | 7 | Y | giant shadow, suspense
+G16-35 | 3 | N | non-swimmer joke, dull
+G20-01 | 6 | Y | eye fills frame, scary
+G05-40 | 5 | N | lighthouse, slow
+G02-27 | 5 | N | waving ghost, funny but slow
+G16-40 | 4 | N | key story, no action
+G13-35 | 5 | N | hourglass, unclear
+G19-06 | 6 | Y | seven million, big numbers
+G19-08 | 7 | Y | fish looks back, creepy
+G14-42 | 6 | Y | all weapons fast, cool
+G08-17 | 5 | N | fruit choice, meh
+G04-35 | 5 | N | chest to rod, meh
+G10-10 | 4 | N | seventh door, meh
+G06-46 | 3 | N | anchor tired, odd
+G09-09 | 5 | N | scary eye, meh
+G05-27 | 5 | N | timing game, meh
+G06-05 | 4 | N | comments boss, meh
+G10-29 | 3 | N | discord begging
+G13-49 | 4 | N | crew lineup, meh
+G16-44 | 3 | N | black frame, nothing
+G16-16 | 5 | N | beacon swims, ok
+G13-48 | 4 | N | testing game talk, meh
+G18-40 | 5 | N | boss vs fisher, meh
+G06-16 | 2 | N | ping, nothing
+G18-23 | 6 | Y | gold fish looks at me
+G13-29 | 6 | Y | coin on hook, want it
+G11-07 | 6 | Y | fish swap is funny
+G01-37 | 5 | N | long, wordy

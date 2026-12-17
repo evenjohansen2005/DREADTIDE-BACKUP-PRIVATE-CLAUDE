@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SKILLS: the captain's loadout</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}</style>
+<link rel="stylesheet" href="skills.css"></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/people.js"></script>
+<!-- the crew page's mates (read only): their move lines and shouts -->
+<script src="../crew/art/pix.js"></script><script src="../crew/art/rigs.js"></script><script src="../crew/art/busts.js"></script><script src="../crew/art/mates.js"></script><script src="icons.js"></script>
+<script src="skills.js"></script>
+<script>
+/* SKILLS v2 in the game shell (pages/shared/SHELL-NOTES.md). ?fresh = the demo player   ?sel=<id> = open on a skill   ?alt=1 = the alternative main screen
+   ?many=1 = 60 more mock skills (the shelf at 100+)   ?mute=1   ?dev=1 = the shell's dev flag (a DEV: OWN ALL button) */
+var q = location.search;
+function go() {
+  if (/fresh/.test(q) && SHELL.forget) SHELL.forget();
+  SHELL.mount({ page: 'skills', stage: document.getElementById('stage'), fit: true, persist: !/fresh/.test(q) });
+  PAGE_SKILLS.open(document.getElementById('stage'), { sel: (/sel=([a-z0-9-]+)/.exec(q) || [])[1], mute: /mute=1/.test(q), fresh: /fresh/.test(q), alt: /alt=1/.test(q), many: /many=1/.test(q) });
+  window.SK_READY = 1;
+}
+if (document.fonts && document.fonts.load) document.fonts.load('24px "Jersey 25"').then(go, go); else go();
+</script></body></html>

@@ -1,0 +1,23 @@
+{"bad":[{"i":11,"st":[true,"show",true,"block"],"x":[[1206,62,"iv-friv-xiv-tap",true]],"last":["logB","tap","bagB","tap","bagB","logB","pearl","bagB"]},{"i":24,"st":[true,"show",true,"block"],"x":[[1184,-364.79998779296875,"qb-btnqb-tapqb-x",false]],"last":["wx","autoB","pearl","tap","logB","pearl","tap","questB"]},{"i":76,"st":[true,"show",true,"block"],"x":[[1206,62,"iv-friv-xiv-tap",true]],"last":["pearl","bagB","tap","pearl","baitB","bagB","wx","questB"]}],"errs":[],"stillCasting":[6,7],"state":["show",false,true]}
+
+{"bad":[{"i":79,"st":[true,"fly",true,"block"],"x":[[1184,-219.20001220703125,"qb-btnqb-tapqb-x",false]],"last":["baitB","tap","logB","bagB","cast","baitB","tap","questB"]},{"i":89,"st":[true,"haul",true,"block"],"x":[[1209.974609375,57.01523971557617,"lg-frlg-abslg-tap",false],[1208.1516723632812,619.0202941894531,"lg-ladlg-taplg-c",false]],"last":["wx","questB","pearl","bagB","questB","bagB","logB","tap"]},{"i":138,"st":[true,"fly",true,"block"],"x":[[1184,-510.4000244140625,"qb-btnqb-tapqb-x",false]],"last":["tap","autoB","autoB","autoB","baitB","logB","baitB","questB"]}],"errs":[],"stillCasting":[14,15],"state":["fly",false,true]}
+
+{"out":{"afterBuy":{"pearls":140,"owned":{"sinker":10},"on":"sinker"},"btn":"x10 LEFT","afterCasts":[[9,5],[8,5],[7,5]]},"errs":[]}
+buy buttons 1 before {"w":50000,"eye":0,"hook":0} after {"w":43000,"eye":0,"hook":1}
+errors []
+{"card":"SUMMONED BY ApplePicker FOR THE WHOLE SERVER","chip":"BLOOD MOON · LUCK x2 · 12 CASTS LEFT","secs":72,"st":{"casts":8,"auto":false,"got":52041512.76531411,"label":"GAME PASS","sheet":"AUTO FISHXGAME PASSAUTO CAUGHT 52.0M BELI FOR YOUIN 5 CASTS, WHILE YOU DID NOTHING.AUTO HI"},"own":{"own":true,"auto":true,"label":"ON","sell":false},"errs":[]}
+
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/bag.js:8:84 {
+  log: []
+}
+
+Node.js v22.23.5
+{"out":{"bag":{"n":5,"worth":44760679,"wallet":0},"afterOne":{"n":4,"wallet":53557},"oneWorth":53557,"afterAll":{"n":0,"wallet":44760679},"closed":["idle","EMPTY","44.8M"]},"errs":[]}
+{"sinkMs":7911,"pullMs":2347,"errs":[]}
+
+{"closeMs":[["#rodB",25],["#pearl",28],["#baitB",3],["#wx",32],["#bagB",46],["#questB",21],["#logB",20],["#rodB",36],["#pearl",27],["#baitB",2],["#wx",25],["#bagB",30],["#questB",27],["#logB",23],["#rodB",24],["#pearl",2],["#baitB",27],["#wx",2],["#bagB",2],["#questB",26],["#logB",24]],"errs":[]}

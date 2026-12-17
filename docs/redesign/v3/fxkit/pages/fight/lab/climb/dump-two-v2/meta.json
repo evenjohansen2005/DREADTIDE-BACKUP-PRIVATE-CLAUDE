@@ -1,0 +1,96 @@
+{
+ "len": 12220,
+ "beats": [
+  {
+   "name": "the chest lands",
+   "ms": 420
+  },
+  {
+   "name": "GOLD CHEST x4 flies into LUCK",
+   "ms": 700
+  },
+  {
+   "name": "COMMON (start) word",
+   "ms": 1340
+  },
+  {
+   "name": "thunder strike (LUCK x8)",
+   "ms": 2140
+  },
+  {
+   "name": "charge -> UNCOMMON (9 in 10)",
+   "ms": 2660
+  },
+  {
+   "name": "PULSE UNCOMMON",
+   "ms": 3260
+  },
+  {
+   "name": "UNCOMMON word",
+   "ms": 3722
+  },
+  {
+   "name": "thunder strike (LUCK x16)",
+   "ms": 5022
+  },
+  {
+   "name": "thunder strike (LUCK x32)",
+   "ms": 5792
+  },
+  {
+   "name": "charge -> RARE (9 in 10)",
+   "ms": 6312
+  },
+  {
+   "name": "PULSE RARE",
+   "ms": 7062
+  },
+  {
+   "name": "RARE word",
+   "ms": 7582
+  },
+  {
+   "name": "last charge -> EPIC (3 in 5)",
+   "ms": 8732
+  },
+  {
+   "name": "no step: the light sinks back",
+   "ms": 9540
+  },
+  {
+   "name": "the lid opens, RARE light rises",
+   "ms": 9960
+  }
+ ],
+ "freezes": [
+  {
+   "at": 453,
+   "ms": 60
+  },
+  {
+   "at": 2173,
+   "ms": 70
+  },
+  {
+   "at": 3293,
+   "ms": 60
+  },
+  {
+   "at": 5055,
+   "ms": 70
+  },
+  {
+   "at": 5825,
+   "ms": 70
+  },
+  {
+   "at": 7095,
+   "ms": 70
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 368
+}

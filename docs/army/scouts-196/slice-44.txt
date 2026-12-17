@@ -1,0 +1,10 @@
+SLICE 44: daily + other pages
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/concepts.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/final.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/pics/buyauto.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/pics/deck.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/pics/dojo.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/pics/fight12.png

@@ -1,0 +1,1085 @@
+{
+ "_about": "brief 286, 2026-12-17. The exact rewards of the DAILY and the BATTLE PASS. No weapons and no weapon chests (DECISIONS 04:04, his 287). Every reward is a FIXED item. A hoard is a fixed list (daily.hoards). Values in minutes: run python3 docs/atlas/economy/runs/sim.py --values. All numbers are knobs.",
+ "units": {
+  "gain_hours": "1 HOUR OF YOUR GAIN = the doubloons one hour of AFK pays you at your sea (15% of an hour of fighting, DECISIONS 03:53 #10); shown on the card as the player's own number",
+  "luck": "LUCK xN for M minutes: runs only while you fight, waits otherwise; the strongest runs first, the others wait (DECISIONS 03:53 #3)",
+  "grade_reroll": "one THE TIDE reroll at the whetstone (= 50 gems)",
+  "fruit_reroll": "one fruit roll (= 75 gems)",
+  "crew_reroll": "one crew roll (= 100 gems)",
+  "lock": "one LOCK charm (= 120 gems)",
+  "sure_hammer": "one sure upgrade try from +6 (gems in B: 60-400)",
+  "black_pearl": "one BLACK PEARL (enchant ranks, awaken)",
+  "gems_by_week": "daily.week[n].gems = [road week 1, road week 2, road week 3 and every later week]",
+  "bought": "premium cells are BOUGHT: bound, spend after EARNED, odds shown where used; region_swap = the fixed cell in restricted regions"
+ },
+ "daily": {
+  "hoards": {
+   "REGULAR": {
+    "items": [
+     {
+      "kind": "gain_hours",
+      "h": 2
+     }
+    ],
+    "line": "2 HOURS OF YOUR GAIN"
+   },
+   "GOLD": {
+    "items": [
+     {
+      "kind": "gain_hours",
+      "h": 8
+     }
+    ],
+    "line": "8 HOURS OF YOUR GAIN (a whole night in one chest)"
+   },
+   "DIAMOND": {
+    "items": [
+     {
+      "kind": "grade_reroll",
+      "n": 1
+     },
+     {
+      "kind": "lock",
+      "n": 1
+     }
+    ],
+    "line": "1 GRADE REROLL + 1 LOCK"
+   },
+   "RUBY": {
+    "items": [
+     {
+      "kind": "luck",
+      "x": 5,
+      "min": 30
+     },
+     {
+      "kind": "crew_reroll",
+      "n": 1
+     }
+    ],
+    "line": "LUCK x5 FOR 30 MIN + 1 CREW REROLL"
+   },
+   "DEEP-SEA": {
+    "items": [
+     {
+      "kind": "black_pearl",
+      "n": 1
+     },
+     {
+      "kind": "fruit_reroll",
+      "n": 2
+     },
+     {
+      "kind": "gain_hours",
+      "h": 4
+     }
+    ],
+    "line": "1 BLACK PEARL + 2 FRUIT REROLLS + 4 HOURS OF YOUR GAIN"
+   },
+   "KRAKEN'S": {
+    "items": [
+     {
+      "kind": "luck",
+      "x": 10,
+      "min": 60
+     },
+     {
+      "kind": "black_pearl",
+      "n": 2
+     },
+     {
+      "kind": "crew_reroll",
+      "n": 3
+     },
+     {
+      "kind": "sure_hammer",
+      "n": 1
+     },
+     {
+      "kind": "gain_hours",
+      "h": 12
+     }
+    ],
+    "line": "LUCK x10 FOR 60 MIN + 2 BLACK PEARLS + 3 CREW REROLLS + 1 SURE HAMMER + 12 HOURS OF YOUR GAIN"
+   }
+  },
+  "week": {
+   "1": {
+    "prize": "REGULAR CHEST",
+    "items": [
+     {
+      "kind": "hoard",
+      "chest": "REGULAR"
+     }
+    ],
+    "gems": [
+     5,
+     10,
+     15
+    ]
+   },
+   "2": {
+    "prize": "LUCK",
+    "items": [
+     {
+      "kind": "luck",
+      "x": 2,
+      "min": 15
+     }
+    ],
+    "gems": [
+     5,
+     10,
+     15
+    ]
+   },
+   "3": {
+    "prize": "GOLD CHEST",
+    "items": [
+     {
+      "kind": "hoard",
+      "chest": "GOLD"
+     }
+    ],
+    "gems": [
+     10,
+     15,
+     20
+    ]
+   },
+   "4": {
+    "prize": "LUCK",
+    "items": [
+     {
+      "kind": "luck",
+      "x": 2,
+      "min": 30
+     }
+    ],
+    "gems": [
+     10,
+     15,
+     20
+    ]
+   },
+   "5": {
+    "prize": "DIAMOND CHEST",
+    "items": [
+     {
+      "kind": "hoard",
+      "chest": "DIAMOND"
+     }
+    ],
+    "gems": [
+     10,
+     15,
+     20
+    ]
+   },
+   "6": {
+    "prize": "LUCK",
+    "items": [
+     {
+      "kind": "luck",
+      "x": 3,
+      "min": 30
+     }
+    ],
+    "gems": [
+     10,
+     15,
+     20
+    ]
+   },
+   "7": {
+    "prize": "RUBY CHEST",
+    "items": [
+     {
+      "kind": "hoard",
+      "chest": "RUBY"
+     }
+    ],
+    "gems": [
+     30,
+     40,
+     50
+    ],
+    "extra_from_week3": [
+     {
+      "kind": "sure_hammer",
+      "n": 1
+     }
+    ]
+   }
+  },
+  "month": {
+   "15": {
+    "prize": "DEEP-SEA CHEST",
+    "items": [
+     {
+      "kind": "hoard",
+      "chest": "DEEP-SEA"
+     },
+     {
+      "kind": "gems",
+      "n": 50
+     }
+    ],
+    "note": "hauled after the day's own prize"
+   },
+   "30": {
+    "prize": "KRAKEN'S CHEST",
+    "items": [
+     {
+      "kind": "hoard",
+      "chest": "KRAKEN'S"
+     },
+     {
+      "kind": "gems",
+      "n": 100
+     }
+    ],
+    "note": "hauled after the day's own prize; THE KRAKEN'S HOUR"
+   }
+  },
+  "streak": {
+   "road": "claims ever, never reset: the 15th and 30th claim add the month prize; after claim 30 the road starts again at 1",
+   "week_position": "each claim moves the week one day on (DAY 1..7, then DAY 1 again)",
+   "saves_per_week": 1,
+   "save_refill": "every Monday 00:00 UTC, never more than 1 held",
+   "missed_day_with_save": "the week waits; the save is used",
+   "missed_day_without_save": "the week goes back to DAY 1; the road (15 / 30) and everything claimed are kept",
+   "gem_week": "gems follow the ROAD week: claims 1-7 week 1, 8-14 week 2, 15+ week 3 size; from the second road on, always week 3 size",
+   "sold": false
+  },
+  "free_gems": {
+   "daily_avg_per_day": {
+    "week1": 11.428571428571429,
+    "week2": 15.714285714285714,
+    "week3_on": 20.0
+   },
+   "quests_per_day": 30,
+   "target_total_per_day": 50
+  }
+ },
+ "pass": {
+  "season_days": 28,
+  "tiers_n": 30,
+  "xp_per_tier": 1000,
+  "tiers": {
+   "1": {
+    "xp": 0,
+    "xp_total": 0,
+    "free": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 2
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "name",
+       "name": "GHOSTLIGHT NAME"
+      },
+      {
+       "kind": "gems",
+       "n": 300
+      }
+     ],
+     "bought": true
+    }
+   },
+   "2": {
+    "xp": 1000,
+    "xp_total": 1000,
+    "free": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 2,
+       "min": 15
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 2
+      }
+     ],
+     "bought": true
+    }
+   },
+   "3": {
+    "xp": 1000,
+    "xp_total": 2000,
+    "free": {
+     "items": [
+      {
+       "kind": "hoard",
+       "chest": "REGULAR"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 3,
+       "min": 15
+      }
+     ],
+     "bought": true,
+     "region_swap": {
+      "kind": "gems",
+      "n": 60,
+      "bucket": "BOUGHT",
+      "spend": "fixed items only (fruit shop, LOCK, storage, looks)"
+     }
+    }
+   },
+   "4": {
+    "xp": 1000,
+    "xp_total": 3000,
+    "free": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 25
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "emote",
+       "name": "GHOST SALUTE"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "5": {
+    "xp": 1000,
+    "xp_total": 4000,
+    "free": {
+     "items": [
+      {
+       "kind": "hoard",
+       "chest": "GOLD"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "deck",
+       "name": "GHOST LANTERNS",
+       "set": "1/7"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "6": {
+    "xp": 1000,
+    "xp_total": 5000,
+    "free": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 4
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 8
+      }
+     ],
+     "bought": true
+    }
+   },
+   "7": {
+    "xp": 1000,
+    "xp_total": 6000,
+    "free": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "emote",
+       "name": "GRIN"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "grade_reroll",
+       "n": 2
+      }
+     ],
+     "bought": true,
+     "region_swap": {
+      "kind": "gems",
+      "n": 100,
+      "bucket": "BOUGHT",
+      "spend": "fixed items only (fruit shop, LOCK, storage, looks)"
+     }
+    }
+   },
+   "8": {
+    "xp": 1000,
+    "xp_total": 7000,
+    "free": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 2,
+       "min": 30
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "effect",
+       "name": "GHOSTFIRE HIT SPARKS"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "9": {
+    "xp": 1000,
+    "xp_total": 8000,
+    "free": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 25
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 100
+      }
+     ],
+     "bought": true
+    }
+   },
+   "10": {
+    "xp": 1000,
+    "xp_total": 9000,
+    "free": {
+     "items": [
+      {
+       "kind": "hoard",
+       "chest": "DIAMOND"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "outfit",
+       "name": "DROWNED ADMIRAL",
+       "set": "2/7"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "11": {
+    "xp": 1000,
+    "xp_total": 10000,
+    "free": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 4
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "title",
+       "name": "FOG WALKER"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "12": {
+    "xp": 1000,
+    "xp_total": 11000,
+    "free": {
+     "items": [
+      {
+       "kind": "fruit_reroll",
+       "n": 1
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "pet",
+       "name": "GHOST CRAB"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "13": {
+    "xp": 1000,
+    "xp_total": 12000,
+    "free": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 30
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 5,
+       "min": 30
+      }
+     ],
+     "bought": true,
+     "region_swap": {
+      "kind": "gems",
+      "n": 240,
+      "bucket": "BOUGHT",
+      "spend": "fixed items only (fruit shop, LOCK, storage, looks)"
+     }
+    }
+   },
+   "14": {
+    "xp": 1000,
+    "xp_total": 13000,
+    "free": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "title",
+       "name": "DECKHAND"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 10,
+       "min": 30
+      }
+     ],
+     "bought": true,
+     "region_swap": {
+      "kind": "gems",
+      "n": 540,
+      "bucket": "BOUGHT",
+      "spend": "fixed items only (fruit shop, LOCK, storage, looks)"
+     }
+    }
+   },
+   "15": {
+    "xp": 1000,
+    "xp_total": 14000,
+    "free": {
+     "items": [
+      {
+       "kind": "hoard",
+       "chest": "RUBY"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "effect",
+       "name": "SPECTRAL TRAIL",
+       "set": "3/7"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "16": {
+    "xp": 1000,
+    "xp_total": 15000,
+    "free": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 6
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "hull",
+       "name": "DROWNED HULL",
+       "set": "4/7"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "17": {
+    "xp": 1000,
+    "xp_total": 16000,
+    "free": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 3,
+       "min": 30
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 12
+      }
+     ],
+     "bought": true
+    }
+   },
+   "18": {
+    "xp": 1000,
+    "xp_total": 17000,
+    "free": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 30
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "server",
+       "name": "THE FOG BELL",
+       "what": "once a day: everyone in the server gets 10 MIN OF THEIR OWN GAIN, your name on the fog"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "19": {
+    "xp": 1000,
+    "xp_total": 18000,
+    "free": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "emote",
+       "name": "SHOCKED"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "effect",
+       "name": "GRAVE LIGHT CHEST AURA"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "20": {
+    "xp": 1000,
+    "xp_total": 19000,
+    "free": {
+     "items": [
+      {
+       "kind": "skill",
+       "id": "beacon",
+       "name": "LIGHTHOUSE",
+       "rarity": "RARE"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "sails",
+       "name": "GHOSTLIGHT SAILS",
+       "set": "5/7"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "21": {
+    "xp": 1000,
+    "xp_total": 20000,
+    "free": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 6
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "grade_reroll",
+       "n": 3
+      }
+     ],
+     "bought": true,
+     "region_swap": {
+      "kind": "gems",
+      "n": 150,
+      "bucket": "BOUGHT",
+      "spend": "fixed items only (fruit shop, LOCK, storage, looks)"
+     }
+    }
+   },
+   "22": {
+    "xp": 1000,
+    "xp_total": 21000,
+    "free": {
+     "items": [
+      {
+       "kind": "crew_reroll",
+       "n": 1
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "crew",
+       "name": "GHOST CREW"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "23": {
+    "xp": 1000,
+    "xp_total": 22000,
+    "free": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 40
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 250
+      }
+     ],
+     "bought": true
+    }
+   },
+   "24": {
+    "xp": 1000,
+    "xp_total": 23000,
+    "free": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "pet",
+       "name": "DECK CRAB"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "rod",
+       "name": "BONE ROD"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "25": {
+    "xp": 1000,
+    "xp_total": 24000,
+    "free": {
+     "items": [
+      {
+       "kind": "hoard",
+       "chest": "DIAMOND"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "effect",
+       "name": "SOUL WISP KILL EFFECT",
+       "set": "6/7"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "26": {
+    "xp": 1000,
+    "xp_total": 25000,
+    "free": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 8
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 25,
+       "min": 10
+      }
+     ],
+     "bought": true,
+     "region_swap": {
+      "kind": "gems",
+      "n": 480,
+      "bucket": "BOUGHT",
+      "spend": "fixed items only (fruit shop, LOCK, storage, looks)"
+     }
+    }
+   },
+   "27": {
+    "xp": 1000,
+    "xp_total": 26000,
+    "free": {
+     "items": [
+      {
+       "kind": "luck",
+       "x": 5,
+       "min": 15
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "gain_hours",
+       "h": 24
+      }
+     ],
+     "bought": true
+    }
+   },
+   "28": {
+    "xp": 1000,
+    "xp_total": 27000,
+    "free": {
+     "items": [
+      {
+       "kind": "gems",
+       "n": 50
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "title",
+       "name": "GHOST ADMIRAL (animated) + CARD FRAME"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "29": {
+    "xp": 1000,
+    "xp_total": 28000,
+    "free": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "title",
+       "name": "TIDECALLER"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "look",
+       "slot": "flag",
+       "name": "SEASON FLAG 1",
+       "set": "7/7",
+       "also": "FOG WAKE turns on"
+      }
+     ],
+     "bought": true
+    }
+   },
+   "30": {
+    "xp": 1000,
+    "xp_total": 29000,
+    "free": {
+     "items": [
+      {
+       "kind": "hoard",
+       "chest": "DEEP-SEA"
+      }
+     ],
+     "bought": false
+    },
+    "premium": {
+     "items": [
+      {
+       "kind": "skill",
+       "id": "fleet",
+       "name": "GHOST FLEET",
+       "rarity": "MYTHICAL"
+      },
+      {
+       "kind": "server",
+       "name": "FLEET ROLL CALL",
+       "what": "your ship sails through the server feed with your name"
+      }
+     ],
+     "bought": true
+    }
+   }
+  },
+  "quests": {
+   "daily": [
+    {
+     "id": "haul",
+     "label": "HAUL TODAY'S CHEST",
+     "go": "daily",
+     "xp": 200,
+     "gems": 10,
+     "needs": "the daily claim (0 min)"
+    },
+    {
+     "id": "chests",
+     "label": "OPEN 18 BOSS CHESTS",
+     "go": "fight",
+     "xp": 400,
+     "gems": 10,
+     "needs": "about 30 min of fighting"
+    },
+    {
+     "id": "rotating",
+     "label": "ONE OF: FISH 15 TIMES / FIRE 20 SKILLS / BEAT A BOSS ON THE FIRST TRY",
+     "go": "fight|fishing",
+     "xp": 300,
+     "gems": 10,
+     "needs": "about 15 min of play"
+    }
+   ],
+   "weekly": [
+    {
+     "id": "haul5",
+     "label": "HAUL THE DAILY 5 TIMES",
+     "go": "daily",
+     "xp": 600,
+     "needs": "5 claims in the week"
+    },
+    {
+     "id": "chests150",
+     "label": "OPEN 150 BOSS CHESTS",
+     "go": "fight",
+     "xp": 1000,
+     "needs": "about 4 h 10 min of fighting in the week"
+    },
+    {
+     "id": "newsea",
+     "label": "BEAT A BOSS IN A NEW SEA",
+     "go": "fight",
+     "xp": 600,
+     "needs": "one new sea in the week"
+    },
+    {
+     "id": "fish50",
+     "label": "CATCH 50 FISH",
+     "go": "fishing",
+     "xp": 800,
+     "needs": "about 1 h of fishing in the week"
+    },
+    {
+     "id": "roll3",
+     "label": "USE 3 ROLLS OR REROLLS (free ones count)",
+     "go": "rolls",
+     "xp": 500,
+     "needs": "3 rolls; the free tickets and gems cover it"
+    }
+   ]
+  },
+  "price_robux": 449
+ }
+}

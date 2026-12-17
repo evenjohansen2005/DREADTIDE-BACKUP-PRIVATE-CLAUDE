@@ -1,0 +1,419 @@
+{
+ "starter": {
+  "hat": "straw",
+  "coat": "vest",
+  "boots": "sandals",
+  "trinket": null,
+  "weapon": "brasscut",
+  "aura": null
+ },
+ "top": {
+  "hat": "kraken",
+  "coat": "flags",
+  "boots": "wake",
+  "trinket": "shadow",
+  "weapon": "fang",
+  "aura": "quake"
+ },
+ "leg": {
+  "hat": "cloud",
+  "coat": "tide",
+  "boots": "chain",
+  "trinket": "compass",
+  "weapon": "kingsbane",
+  "aura": "gloomtide"
+ },
+ "list": {
+  "hat": [
+   {
+    "id": "bandana",
+    "rar": 0
+   },
+   {
+    "id": "straw",
+    "rar": 0
+   },
+   {
+    "id": "kepi",
+    "rar": 1
+   },
+   {
+    "id": "tricorn",
+    "rar": 2
+   },
+   {
+    "id": "lure",
+    "rar": 3
+   },
+   {
+    "id": "cloud",
+    "rar": 4
+   },
+   {
+    "id": "kraken",
+    "rar": 5
+   }
+  ],
+  "coat": [
+   {
+    "id": "vest",
+    "rar": 0
+   },
+   {
+    "id": "cuirass",
+    "rar": 0
+   },
+   {
+    "id": "peacoat",
+    "rar": 1
+   },
+   {
+    "id": "privateer",
+    "rar": 2
+   },
+   {
+    "id": "coral",
+    "rar": 3
+   },
+   {
+    "id": "tide",
+    "rar": 4
+   },
+   {
+    "id": "furnace",
+    "rar": 4
+   },
+   {
+    "id": "flags",
+    "rar": 5
+   }
+  ],
+  "boots": [
+   {
+    "id": "sandals",
+    "rar": 0
+   },
+   {
+    "id": "waders",
+    "rar": 0
+   },
+   {
+    "id": "hobnails",
+    "rar": 1
+   },
+   {
+    "id": "skimmers",
+    "rar": 2
+   },
+   {
+    "id": "crampons",
+    "rar": 3
+   },
+   {
+    "id": "chain",
+    "rar": 4
+   },
+   {
+    "id": "wake",
+    "rar": 5
+   }
+  ],
+  "trinket": [
+   {
+    "id": "fishhook",
+    "rar": 0
+   },
+   {
+    "id": "spyglass",
+    "rar": 0
+   },
+   {
+    "id": "cleaver",
+    "rar": 1
+   },
+   {
+    "id": "bottles",
+    "rar": 2
+   },
+   {
+    "id": "lantern",
+    "rar": 2
+   },
+   {
+    "id": "parrot",
+    "rar": 3
+   },
+   {
+    "id": "sharkjaw",
+    "rar": 3
+   },
+   {
+    "id": "compass",
+    "rar": 4
+   },
+   {
+    "id": "harpoon",
+    "rar": 4
+   },
+   {
+    "id": "shadow",
+    "rar": 5
+   }
+  ],
+  "weapon": [
+   {
+    "id": "rusty",
+    "rar": 0
+   },
+   {
+    "id": "pipe",
+    "rar": 0
+   },
+   {
+    "id": "brasscut",
+    "rar": 1
+   },
+   {
+    "id": "pistol",
+    "rar": 1
+   },
+   {
+    "id": "longblade",
+    "rar": 2
+   },
+   {
+    "id": "twin",
+    "rar": 2
+   },
+   {
+    "id": "trident",
+    "rar": 2
+   },
+   {
+    "id": "gauntlets",
+    "rar": 2
+   },
+   {
+    "id": "cannon",
+    "rar": 3
+   },
+   {
+    "id": "heavy",
+    "rar": 3
+   },
+   {
+    "id": "kingsbane",
+    "rar": 4
+   },
+   {
+    "id": "fang",
+    "rar": 5
+   }
+  ],
+  "aura": [
+   {
+    "id": "emberwake",
+    "rar": 2
+   },
+   {
+    "id": "rimeveil",
+    "rar": 2
+   },
+   {
+    "id": "stormlash",
+    "rar": 3
+   },
+   {
+    "id": "dunesong",
+    "rar": 3
+   },
+   {
+    "id": "gloomtide",
+    "rar": 4
+   },
+   {
+    "id": "cinder",
+    "rar": 4
+   },
+   {
+    "id": "quake",
+    "rar": 5
+   },
+   {
+    "id": "kindle",
+    "rar": 5
+   }
+  ]
+ },
+ "g": {
+  "hero": [
+   130,
+   190
+  ],
+  "best": [
+   130,
+   190
+  ],
+  "best3": [
+   130,
+   190
+  ],
+  "leg": [
+   130,
+   190
+  ],
+  "foe_grunt": [
+   260,
+   320
+  ],
+  "foe_brute": [
+   260,
+   320
+  ],
+  "foe_beast": [
+   260,
+   320
+  ],
+  "foe_fish": [
+   260,
+   320
+  ],
+  "foe_boss": [
+   260,
+   320
+  ],
+  "foe_boss2": [
+   260,
+   320
+  ],
+  "foe_bossB": [
+   260,
+   320
+  ],
+  "small": [
+   130,
+   190
+  ],
+  "smallbest": [
+   130,
+   190
+  ]
+ },
+ "errs": [],
+ "clicks": 29,
+ "attackLen": 8,
+ "attackLenBest": 8,
+ "castLen": 10,
+ "hitLen": 5,
+ "victoryLen": 11,
+ "defeatedLen": 12,
+ "idleLen": 8,
+ "foes": {
+  "grunt": 8,
+  "brute": 8,
+  "beast": 8,
+  "fish": 8,
+  "boss": 8,
+  "boss2": 8,
+  "bossB": 8
+ },
+ "outfits": [
+  {
+   "hat": "lure",
+   "coat": "tide",
+   "boots": "waders",
+   "trinket": null,
+   "weapon": "kingsbane",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "tide",
+   "boots": "waders",
+   "trinket": "compass",
+   "weapon": "gauntlets",
+   "aura": null
+  },
+  {
+   "hat": "cloud",
+   "coat": "furnace",
+   "boots": "sandals",
+   "trinket": "fishhook",
+   "weapon": "longblade",
+   "aura": "dunesong"
+  },
+  {
+   "hat": null,
+   "coat": "tide",
+   "boots": "wake",
+   "trinket": "lantern",
+   "weapon": "gauntlets",
+   "aura": "gloomtide"
+  },
+  {
+   "hat": "lure",
+   "coat": "tide",
+   "boots": "waders",
+   "trinket": null,
+   "weapon": "fang",
+   "aura": null
+  },
+  {
+   "hat": "cloud",
+   "coat": "flags",
+   "boots": "crampons",
+   "trinket": "harpoon",
+   "weapon": "kingsbane",
+   "aura": "cinder"
+  },
+  {
+   "hat": null,
+   "coat": "peacoat",
+   "boots": "waders",
+   "trinket": null,
+   "weapon": "trident",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "tide",
+   "boots": "skimmers",
+   "trinket": "sharkjaw",
+   "weapon": "trident",
+   "aura": null
+  },
+  {
+   "hat": "straw",
+   "coat": "tide",
+   "boots": "hobnails",
+   "trinket": "bottles",
+   "weapon": "gauntlets",
+   "aura": "emberwake"
+  },
+  {
+   "hat": "kepi",
+   "coat": "coral",
+   "boots": "waders",
+   "trinket": "fishhook",
+   "weapon": "gauntlets",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "vest",
+   "boots": "crampons",
+   "trinket": "parrot",
+   "weapon": "fang",
+   "aura": "gloomtide"
+  },
+  {
+   "hat": "straw",
+   "coat": "privateer",
+   "boots": "crampons",
+   "trinket": "compass",
+   "weapon": "cannon",
+   "aura": "dunesong"
+  }
+ ],
+ "ms": 0.18999999994412065
+}

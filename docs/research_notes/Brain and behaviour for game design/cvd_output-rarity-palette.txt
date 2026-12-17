@@ -1,0 +1,127 @@
+/usr/local/lib/python3.13/site-packages/colour/utilities/verbose.py:340: ColourUsageWarning: "SciPy" related API features are not available: "No module named 'scipy'".
+See the installation guide for more information: https://www.colour-science.org/installation-guide/
+  warn(*args, **kwargs)
+/usr/local/lib/python3.13/site-packages/colour/utilities/verbose.py:340: ColourUsageWarning: "Matplotlib" related API features are not available: "No module named 'matplotlib'".
+See the installation guide for more information: https://www.colour-science.org/installation-guide/
+  warn(*args, **kwargs)
+CIEDE2000 implementation matches colour-science.
+
+=== normal (unsimulated) ===
+  COMMON     #C8D0DC -> #C8D0DC  L*= 83.2  contrast vs navy 12.10:1
+  UNCOMMON   #5CE06A -> #5CE06A  L*= 80.0  contrast vs navy 11.04:1
+  RARE       #4AA0FF -> #4AA0FF  L*= 64.8  contrast vs navy  6.95:1
+  EPIC       #B060FF -> #B060FF  L*= 56.9  contrast vs navy  5.34:1
+  LEGENDARY  #FFD23C -> #FFD23C  L*= 85.8  contrast vs navy 13.02:1
+  MYTHICAL   #FF2E63 -> #FF2E63  L*= 56.2  contrast vs navy  5.22:1
+  CALAMITY   #19D3C5 -> #19D3C5  L*= 76.6  contrast vs navy 10.00:1
+  Closest pairs (CIEDE2000):
+    UNCOMMON   vs CALAMITY   dE00= 22.9  dL*= 3.4
+    COMMON     vs RARE       dE00= 22.9  dL*=18.4
+    COMMON     vs CALAMITY   dE00= 24.7  dL*= 6.6
+    COMMON     vs EPIC       dE00= 28.1  dL*=26.3
+    RARE       vs EPIC       dE00= 29.1  dL*= 7.9
+    EPIC       vs MYTHICAL   dE00= 32.0  dL*= 0.7
+    UNCOMMON   vs LEGENDARY  dE00= 32.1  dL*= 5.9
+
+=== protanopia (machado) ===
+  COMMON     #C8D0DC -> #CCD0DD  L*= 83.6  contrast vs navy 12.11:1
+  UNCOMMON   #5CE06A -> #E3CD5F  L*= 82.4  contrast vs navy 11.70:1
+  RARE       #4AA0FF -> #74A6FF  L*= 68.3  contrast vs navy  7.69:1
+  EPIC       #B060FF -> #0087FF  L*= 56.5  contrast vs navy  5.22:1
+  LEGENDARY  #FFD23C -> #EACF1E  L*= 83.1  contrast vs navy 11.93:1
+  MYTHICAL   #FF2E63 -> #6E6B63  L*= 45.4  contrast vs navy  3.51:1
+  CALAMITY   #19D3C5 -> #C7C7C5  L*= 80.1  contrast vs navy 10.96:1
+  Closest pairs (CIEDE2000):
+    UNCOMMON   vs LEGENDARY  dE00=  5.8  dL*= 0.7
+    COMMON     vs CALAMITY   dE00=  7.4  dL*= 3.5
+    RARE       vs EPIC       dE00= 10.7  dL*=11.8
+    COMMON     vs RARE       dE00= 21.8  dL*=15.3
+    UNCOMMON   vs CALAMITY   dE00= 24.2  dL*= 2.3
+    RARE       vs CALAMITY   dE00= 26.4  dL*=11.8
+    LEGENDARY  vs CALAMITY   dE00= 28.0  dL*= 3.0
+
+=== deuteranopia (machado) ===
+  COMMON     #C8D0DC -> #CACEDC  L*= 83.0  contrast vs navy 12.09:1
+  UNCOMMON   #5CE06A -> #D3C273  L*= 78.2  contrast vs navy 10.55:1
+  RARE       #4AA0FF -> #5996FD  L*= 62.4  contrast vs navy  6.47:1
+  EPIC       #B060FF -> #3288FB  L*= 57.5  contrast vs navy  5.48:1
+  LEGENDARY  #FFD23C -> #F5DC45  L*= 87.5  contrast vs navy 13.70:1
+  MYTHICAL   #FF2E63 -> #A2965D  L*= 61.9  contrast vs navy  6.36:1
+  CALAMITY   #19D3C5 -> #B1B6C7  L*= 74.1  contrast vs navy  9.34:1
+  Closest pairs (CIEDE2000):
+    RARE       vs EPIC       dE00=  4.6  dL*= 5.0
+    COMMON     vs CALAMITY   dE00=  6.4  dL*= 8.9
+    UNCOMMON   vs LEGENDARY  dE00= 10.7  dL*= 9.3
+    UNCOMMON   vs MYTHICAL   dE00= 13.2  dL*=16.3
+    RARE       vs CALAMITY   dE00= 20.9  dL*=11.7
+    LEGENDARY  vs MYTHICAL   dE00= 22.5  dL*=25.6
+    EPIC       vs CALAMITY   dE00= 24.2  dL*=16.6
+
+=== tritanopia (machado) ===
+  COMMON     #C8D0DC -> #C3D2D4  L*= 83.3  contrast vs navy 12.08:1
+  UNCOMMON   #5CE06A -> #40DBC5  L*= 79.4  contrast vs navy 10.82:1
+  RARE       #4AA0FF -> #00B6C3  L*= 67.7  contrast vs navy  7.59:1
+  EPIC       #B060FF -> #A182A7  L*= 58.3  contrast vs navy  5.58:1
+  LEGENDARY  #FFD23C -> #FFC0B5  L*= 83.1  contrast vs navy 12.02:1
+  MYTHICAL   #FF2E63 -> #FF0046  L*= 53.7  contrast vs navy  4.76:1
+  CALAMITY   #19D3C5 -> #00D8CE  L*= 78.3  contrast vs navy 10.47:1
+  Closest pairs (CIEDE2000):
+    UNCOMMON   vs CALAMITY   dE00=  4.1  dL*= 1.2
+    RARE       vs CALAMITY   dE00= 11.6  dL*=10.6
+    UNCOMMON   vs RARE       dE00= 14.8  dL*=11.8
+    COMMON     vs CALAMITY   dE00= 20.5  dL*= 5.0
+    COMMON     vs UNCOMMON   dE00= 20.5  dL*= 3.9
+    COMMON     vs RARE       dE00= 21.2  dL*=15.6
+    EPIC       vs LEGENDARY  dE00= 26.9  dL*=24.8
+
+=== protanopia (brettel) ===
+  COMMON     #C8D0DC -> #CBD0DC  L*= 83.3  contrast vs navy 12.22:1
+  UNCOMMON   #5CE06A -> #EED369  L*= 84.9  contrast vs navy 12.75:1
+  RARE       #4AA0FF -> #5E9FFF  L*= 65.2  contrast vs navy  7.09:1
+  EPIC       #B060FF -> #0077FF  L*= 52.4  contrast vs navy  4.60:1
+  LEGENDARY  #FFD23C -> #F4D43C  L*= 85.3  contrast vs navy 12.89:1
+  MYTHICAL   #FF2E63 -> #686764  L*= 43.7  contrast vs navy  3.36:1
+  CALAMITY   #19D3C5 -> #CAC8C5  L*= 80.7  contrast vs navy 11.33:1
+  Closest pairs (CIEDE2000):
+    UNCOMMON   vs LEGENDARY  dE00=  4.8  dL*= 0.4
+    COMMON     vs CALAMITY   dE00=  8.0  dL*= 2.7
+    RARE       vs EPIC       dE00= 12.3  dL*=12.8
+    UNCOMMON   vs CALAMITY   dE00= 23.5  dL*= 4.2
+    COMMON     vs RARE       dE00= 23.8  dL*=18.1
+    LEGENDARY  vs CALAMITY   dE00= 26.8  dL*= 4.6
+    RARE       vs CALAMITY   dE00= 29.3  dL*=15.4
+
+=== deuteranopia (brettel) ===
+  COMMON     #C8D0DC -> #CACFDC  L*= 83.1  contrast vs navy 12.05:1
+  UNCOMMON   #5CE06A -> #D4BE70  L*= 77.4  contrast vs navy 10.21:1
+  RARE       #4AA0FF -> #599DFF  L*= 64.6  contrast vs navy  6.89:1
+  EPIC       #B060FF -> #3191FE  L*= 60.0  contrast vs navy  5.91:1
+  LEGENDARY  #FFD23C -> #F7D63A  L*= 86.1  contrast vs navy 13.08:1
+  MYTHICAL   #FF2E63 -> #A3935B  L*= 61.0  contrast vs navy  6.12:1
+  CALAMITY   #19D3C5 -> #B1B7C7  L*= 74.4  contrast vs navy  9.35:1
+  Closest pairs (CIEDE2000):
+    RARE       vs EPIC       dE00=  4.2  dL*= 4.6
+    COMMON     vs CALAMITY   dE00=  6.3  dL*= 8.7
+    UNCOMMON   vs LEGENDARY  dE00= 10.9  dL*= 8.8
+    UNCOMMON   vs MYTHICAL   dE00= 13.4  dL*=16.3
+    RARE       vs CALAMITY   dE00= 20.0  dL*= 9.8
+    LEGENDARY  vs MYTHICAL   dE00= 22.7  dL*=25.1
+    EPIC       vs CALAMITY   dE00= 22.9  dL*=14.4
+
+=== tritanopia (brettel) ===
+  COMMON     #C8D0DC -> #C7D1D6  L*= 83.2  contrast vs navy 12.09:1
+  UNCOMMON   #5CE06A -> #82D0EC  L*= 79.6  contrast vs navy 10.91:1
+  RARE       #4AA0FF -> #0EACCE  L*= 65.1  contrast vs navy  7.01:1
+  EPIC       #B060FF -> #978788  L*= 57.6  contrast vs navy  5.46:1
+  LEGENDARY  #FFD23C -> #FFC4CB  L*= 84.6  contrast vs navy 12.55:1
+  MYTHICAL   #FF2E63 -> #FF305F  L*= 56.2  contrast vs navy  5.21:1
+  CALAMITY   #19D3C5 -> #46CBF0  L*= 76.4  contrast vs navy  9.93:1
+  Closest pairs (CIEDE2000):
+    UNCOMMON   vs CALAMITY   dE00=  4.9  dL*= 3.2
+    RARE       vs CALAMITY   dE00=  8.7  dL*=11.3
+    UNCOMMON   vs RARE       dE00= 11.7  dL*=14.5
+    COMMON     vs UNCOMMON   dE00= 14.8  dL*= 3.6
+    COMMON     vs CALAMITY   dE00= 18.7  dL*= 6.8
+    COMMON     vs RARE       dE00= 22.4  dL*=18.1
+    EPIC       vs LEGENDARY  dE00= 23.8  dL*=27.0
+

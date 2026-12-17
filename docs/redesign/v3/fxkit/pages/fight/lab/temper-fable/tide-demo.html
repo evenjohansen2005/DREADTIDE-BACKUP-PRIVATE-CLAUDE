@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TIDE module demo</title><style>html,body{margin:0;background:#07060C;color:#F4ECD8;font-family:monospace}#host{width:1280px;height:720px;background:#000}</style></head>
+<body><div id="host"></div><pre id="log">tide-demo.html?rarity=4&grade=2 : calls TIDE.play(host, {rarity, grade}, onDone)</pre>
+<script src="tide.js"></script>
+<script>var q = new URLSearchParams(location.search); window.H = TIDE.play(document.getElementById('host'), { rarity: +(q.get('rarity') || 4), grade: +(q.get('grade') || 2), power: q.has('power') ? +q.get('power') : undefined }, function (r) { window.DONE = r; document.getElementById('log').textContent = 'onDone ' + JSON.stringify(r); });</script></body></html>

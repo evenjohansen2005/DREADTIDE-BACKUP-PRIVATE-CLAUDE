@@ -1,0 +1,100 @@
+G14-18 | 3 | N | testing, boring, confusing
+G15-18 | 5 | N | spot game, too dark
+G06-38 | 4 | N | kid reply, meh
+G13-01 | 6 | Y | never beaten, creepy eye
+G01-20 | 4 | N | confusing grade joke
+G04-16 | 2 | N | sleepy, boring
+G14-08 | 7 | Y | big numbers, angry boss
+G05-05 | 5 | N | creepy, slow
+G05-04 | 5 | N | slow waiting story
+G19-49 | 7 | Y | huge luck number, funny
+G19-16 | 4 | N | faces only, no action
+G07-37 | 4 | N | text heavy, confusing
+G07-21 | 5 | N | whale cool, talky
+G12-50 | 5 | N | fish splash fine, no hook
+G11-17 | 3 | N | menu joke, nope
+G11-42 | 3 | N | same no-joke loop
+G06-41 | 3 | N | text cards, boring
+G11-26 | 6 | Y | sun eaten, dark sea cool
+G16-25 | 5 | N | forty captains, story
+G11-25 | 6 | Y | creepy and funny turn-around
+G06-04 | 5 | N | rainbow fish nice, voting boring
+G05-34 | 3 | N | ASMR, nothing happens
+G14-37 | 5 | N | creepy face, meh
+G19-24 | 4 | N | black screen, confusing
+G05-14 | 7 | Y | sea splits, mystery shape
+G16-15 | 4 | N | dull whisper
+G20-04 | 6 | Y | fish reviews are funny
+G15-09 | 6 | Y | quick spot, gold fish
+G20-46 | 4 | N | wordy, weird
+G08-29 | 5 | N | tier list, prism glow
+G19-11 | 6 | Y | shaking hands, golden pop
+G17-03 | 3 | N | testing, meh
+G09-44 | 6 | Y | devil fruit mystery
+G19-42 | 6 | Y | mythical reaction funny
+G15-35 | 3 | N | Dave voice, boring
+G08-27 | 4 | N | ranked mistake, ok
+G08-21 | 4 | N | rating numbers, testing boring
+G13-45 | 6 | Y | find the odd coin
+G08-28 | 6 | Y | 26 million number
+G20-23 | 5 | N | funny line, dark
+G13-11 | 5 | N | eclipse count, meh
+G08-24 | 4 | N | math talk, boring
+G02-10 | 7 | Y | huge fish, teacup joke
+G06-49 | 3 | N | bad voice, glass shatter
+G08-47 | 4 | N | boot joke, random
+G03-31 | 5 | N | logo eye, meh
+G16-24 | 6 | Y | name on fish, funny
+G14-21 | 7 | Y | monster rising, action
+G11-11 | 6 | Y | rainbow turns grey, funny
+G06-11 | 4 | N | comments hit, ok
+G14-38 | 5 | N | scream bars, meh
+G19-47 | 5 | N | glowing fish, talky
+G18-18 | 4 | N | tiny hidden boss, testing
+G16-28 | 3 | N | pearls and pride, dull
+G18-29 | 6 | Y | secret sea floor cool
+G08-02 | 5 | N | boss ranking, meh
+G03-04 | 6 | Y | big number joke
+G15-06 | 3 | N | idle pirate, nothing happens
+G04-31 | 5 | N | reef cove chest, slow
+G17-08 | 8 | Y | black hole, huge number
+G11-23 | 3 | N | sandwich grudge, dull
+G01-44 | 5 | N | busy mix, confusing
+G07-47 | 3 | N | sad meme, no action
+G03-08 | 3 | N | math, boring
+G18-10 | 5 | N | eye cracks, slow
+G04-04 | 6 | Y | would you pull it, golden
+G12-10 | 4 | N | reel click, boring
+G04-46 | 5 | N | weapon montage ok
+G17-41 | 6 | Y | Kraken receipt, funny
+G09-04 | 4 | N | mistakes montage, meh
+G08-48 | 6 | Y | black hole chest tiers
+G05-08 | 7 | Y | scary quiet, breathing vortex
+G10-22 | 6 | Y | fast chest tiers
+G20-05 | 5 | N | cute cutlass talk
+G12-34 | 3 | N | sand loop, nothing
+G07-33 | 6 | Y | kraken through glass, creepy
+G02-18 | 4 | N | testing, ok number
+G04-36 | 4 | N | two things, no story
+G03-32 | 5 | N | near-miss tension
+G08-26 | 3 | N | Dave voice, boring
+G07-23 | 2 | N | tips, boring
+G02-11 | 4 | N | calm, nothing shown
+G02-38 | 5 | N | creepy ending, slow
+G18-20 | 5 | N | fake leak, meh
+G10-47 | 3 | N | begging for comments
+G15-12 | 6 | Y | guess the eye
+G04-06 | 6 | Y | forty teeth monster
+G08-05 | 4 | N | rod choice, meh
+G20-26 | 4 | N | atoll face guess, slow
+G14-40 | 5 | N | Murk eats skill, funny-ish
+G01-25 | 6 | Y | sea king, rod bends
+G04-14 | 4 | N | prism rod, flat
+G16-10 | 4 | N | mate in bucket, weird
+G05-28 | 5 | N | name crates, mystery
+G20-16 | 4 | N | question, mixed
+G18-24 | 5 | N | rainbow rule, meh
+G13-22 | 6 | Y | never dies, refilling bar
+G14-36 | 5 | N | sun out, slow
+G14-25 | 5 | N | fish on deck, ok
+G11-19 | 5 | N | sandwich chest, funny-ish

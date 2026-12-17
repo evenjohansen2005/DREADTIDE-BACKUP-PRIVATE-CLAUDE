@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>pixel creatures</title><body style="margin:0;background:#123"><canvas id="c"></canvas>
+<script src="../creatures.js"></script><script src="../looks.js"></script><script src="../pix.js"></script>
+<script>
+// every kind as pixel art: at its size in the water (PX screen pixels per art pixel) and as a trophy (twice that). ?k=ids&px=4&cols=4&t=2
+var Q = new URLSearchParams(location.search), all = CREATURES.list || Object.keys(CREATURES.by).map(function (k) { return CREATURES.by[k]; }), ids = Q.get('k') ? Q.get('k').split(',') : all.map(function (s) { return s.id; });
+var PX = +(Q.get('px') || 4), cols = +(Q.get('cols') || 4), T = +(Q.get('t') || 2), CW = +(Q.get('w') || 470), CH = +(Q.get('h') || 330), c = document.getElementById('c'), x; c.width = cols * CW; c.height = Math.ceil(ids.length / cols) * CH; x = c.getContext('2d');
+var g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, '#2ab3c4'); g.addColorStop(.5, '#1a6f96'); g.addColorStop(1, '#0d2c5c'); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false;
+ids.forEach(function (id, i) {
+  var sp = CREATURES.by[id], X = (i % cols) * CW, Y = Math.floor(i / cols) * CH, u = sp.px / PX, f = PIX.frame(sp, .13, u, 1), f2 = PIX.frame(sp, .63, u, 1);
+  x.fillStyle = '#fff'; x.font = '15px sans-serif'; x.fillText(sp.name + '  ' + f.w + 'x' + f.h, X + 10, Y + 20);
+  var k = Math.max(2, Math.min(PX * T, Math.floor((CW - 20) / f.w), Math.floor((CH - 60 - f.h * 2) / f.h)));
+  x.drawImage(f.c, X + 10, Y + 30, f.w * k, f.h * k);
+  x.drawImage(f.c, X + 10, Y + CH - f.h * 2 - 8, f.w * 2, f.h * 2); x.drawImage(f2.c, X + 20 + f.w * 2, Y + CH - f.h * 2 - 8, f.w * 2, f.h * 2);
+});
+window.DONE = 1;
+</script>

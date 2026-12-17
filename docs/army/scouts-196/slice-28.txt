@@ -1,0 +1,10 @@
+SLICE 28: bosses: the Harbour Warden (the real boss)
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/rest.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/silhouette.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-death.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-reach.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-slam.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-swing.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-throw.png

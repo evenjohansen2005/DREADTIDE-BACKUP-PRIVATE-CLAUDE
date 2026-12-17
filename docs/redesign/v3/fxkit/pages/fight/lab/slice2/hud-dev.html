@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SLICE HUD (dev, mock fight)</title>
+<style>html,body{margin:0;height:100%;background:#05070F;overflow:hidden;touch-action:manipulation}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#fight{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;background:#0C1030}</style>
+<link rel="stylesheet" href="hud.css"></head><body>
+<div id="stage"><canvas id="fight" width="1280" height="720"></canvas><div id="hud"></div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="mock-slice.js"></script><script src="hud-icons.js"></script><script src="hud.js"></script>
+</body></html>

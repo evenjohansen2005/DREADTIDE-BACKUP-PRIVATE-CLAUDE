@@ -1,0 +1,257 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&amp;family=Special+Elite&amp;family=Luckiest+Guy&amp;family=Michroma&amp;family=Figtree:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.1)}.buy:active{transform:translateY(3px) scale(.96)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.print{font-family:Merriweather,Georgia,serif;font-weight:900;line-height:1;white-space:nowrap;color:#2A1A10}
+.type{font-family:'Special Elite',monospace;line-height:1;white-space:nowrap;color:#2A1A10}
+.inst{font-family:Michroma,sans-serif;line-height:1;white-space:nowrap}
+.key{border:1px solid rgba(233,196,106,.55);background:rgba(233,196,106,.06);color:#E9C46A;font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;height:30px;padding:0 13px;transition:background .15s,color .15s}
+.key:hover{background:#E9C46A;color:#070B1C}
+.tab{border:0;background:transparent;padding:0 0 9px 0;font-family:Figtree,sans-serif;font-weight:800;font-size:15px;transition:color .15s}
+</style>
+</head><body style="margin:0;background:#000">
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 820px 560px at 50% 44%, #15224A, #0A1128 55%, #04060F); color: #EAD9B0; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the vault: a dark room, one wire, a hundred posters. The paper and the sketches are drawn for this page; nothing is a photograph. No 3D canvas -->
+  <div style="position: absolute; left: 140px; top: 96px; width: 1000px; height: 1000px; transform: scaleY(.22); pointer-events: none; opacity: .9">
+    <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(233,196,106,.5); box-shadow: 0 0 60px rgba(233,196,106,.25), inset 0 0 90px rgba(233,196,106,.10)"></div>
+    <div style="position: absolute; inset: 120px; border-radius: 50%; border: 2px dashed rgba(233,196,106,.28)"></div>
+    <div style="position: absolute; inset: 150px; clip-path: polygon(50% 0, 56% 36%, 85% 15%, 64% 44%, 100% 50%, 64% 56%, 85% 85%, 56% 64%, 50% 100%, 44% 64%, 15% 85%, 36% 56%, 0 50%, 36% 44%, 15% 15%, 44% 36%); background: radial-gradient(circle, rgba(233,196,106,.34), rgba(233,196,106,.05) 62%)"></div>
+  </div>
+  <div class="inst" style="position: absolute; left: 0; top: 146px; width: 1280px; text-align: center; font-size: 330px; letter-spacing: -8px; color: transparent; -webkit-text-stroke: 2px rgba(233,196,106,.30); pointer-events: none; opacity:1.00;-webkit-text-stroke:2px rgba(233,196,106,.55)">1</div>
+  <div style="position: absolute; left: 480px; top: 0; width: 320px; height: 560px; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255,232,170,.20), rgba(255,232,170,.02)); pointer-events: none"></div>
+
+  <!-- the wire, and what hangs on it. One poster design, 292 x 412, scaled; each one swings from its clip -->
+  <div id="wire" style="position: absolute; left: 0; top: 96px; width: 1280px; height: 444px; touch-action: none; cursor: grab">
+    <div style="position: absolute; left: -40px; top: -42px; width: 1360px; height: 100px; border-radius: 50%; border-bottom: 2px solid rgba(233,196,106,.85); box-shadow: 0 3px 8px rgba(233,196,106,.35); pointer-events: none"></div>
+    
+      <button aria-label="Bring this poster under the light" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 0; left:494.0px;top:64.0px;z-index:96;transform:rotate(-0.50deg) scale(0.8600)">
+        <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+        <div style="position: absolute; inset: 0; background-size: 100% 100%; background-image:url(up/paper.png);transform:scaleX(-1)"></div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+        <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background:linear-gradient(180deg,#8FA9AC,#C6C2A4 68%,#B4A782)">
+          <div style="position: absolute; background-repeat: no-repeat; background-image:url(up/faces.png);background-size:729px 163px;background-position:0px 0;left:0;top:0;width:243px;height:163px"></div>
+          <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; font-size:27.7px">APPLEPICKER</div>
+        <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+          <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; ">B</div>
+          <div class="print" style="font-size:26.3px;letter-spacing:.3px">6,200,000,000</div>
+        </div>
+        <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+        <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">PIRATE KING</div>
+        <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">No. 1</div>
+        <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; background:radial-gradient(circle at 35% 30%,#FFF0B8,#E0AE38 52%,#8A5E0C);border:2px solid #6E4A08;box-shadow:0 3px 5px rgba(0,0,0,.5)">
+          <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+          <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 38px; top: 150px; height: 44px; line-height: 44px; padding: 0 16px; font-size: 25px; letter-spacing: 3px; color: #A3271C; border: 4px solid #A3271C; border-radius: 6px; pointer-events: none; display:none"></div>
+        <div style="position: absolute; inset: 0; pointer-events: none; background:rgba(5,8,20,0.000)"></div>
+        <div style="position: absolute; left: 132px; top: -12px; width: 28px; height: 26px; border-radius: 5px 5px 3px 3px; box-sizing: border-box; pointer-events: none; background:linear-gradient(180deg,#F4DC9A,#C9A14A 55%,#7A5A18);border:1.5px solid #4A340C;box-shadow:0 2px 3px rgba(0,0,0,.5)"></div>
+        <div style="position: absolute; left: 0; right: 0; top: -40px; text-align: center; pointer-events: none; display:none"><span class="inst" style="display: inline-block; height: 22px; line-height: 22px; padding: 0 10px; font-size: 11px; letter-spacing: 3px; background: #B3261E; color: #FFF1DA">YOU</span></div>
+      </button>
+    
+      <button aria-label="Bring this poster under the light" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 0; left:730.1px;top:60.9px;z-index:69;transform:rotate(-0.09deg) scale(0.5853)">
+        <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+        <div style="position: absolute; inset: 0; background-size: 100% 100%; background-image:url(up/paper.png)"></div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+        <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background:linear-gradient(180deg,#8FA9AC,#C6C2A4 68%,#B4A782)">
+          <div style="position: absolute; background-repeat: no-repeat; background-image:url(up/faces.png);background-size:729px 163px;background-position:-243px 0;left:0;top:0;width:243px;height:163px"></div>
+          <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; font-size:33.0px">STERKVIN</div>
+        <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+          <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; ">B</div>
+          <div class="print" style="font-size:26.3px;letter-spacing:.3px">5,100,000,000</div>
+        </div>
+        <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+        <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">EMPEROR</div>
+        <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">No. 2</div>
+        <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; background:radial-gradient(circle at 35% 30%,#F2F2EE,#A9ABA6 52%,#5C5E5A);border:2px solid #4A4C48;box-shadow:0 3px 5px rgba(0,0,0,.5);transform:scale(.86)">
+          <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+          <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 38px; top: 150px; height: 44px; line-height: 44px; padding: 0 16px; font-size: 25px; letter-spacing: 3px; color: #A3271C; border: 4px solid #A3271C; border-radius: 6px; pointer-events: none; display:none"></div>
+        <div style="position: absolute; inset: 0; pointer-events: none; background:rgba(5,8,20,0.363)"></div>
+        <div style="position: absolute; left: 132px; top: -12px; width: 28px; height: 26px; border-radius: 5px 5px 3px 3px; box-sizing: border-box; pointer-events: none; background:linear-gradient(180deg,#F4DC9A,#C9A14A 55%,#7A5A18);border:1.5px solid #4A340C;box-shadow:0 2px 3px rgba(0,0,0,.5)"></div>
+        <div style="position: absolute; left: 0; right: 0; top: -40px; text-align: center; pointer-events: none; display:none"><span class="inst" style="display: inline-block; height: 22px; line-height: 22px; padding: 0 10px; font-size: 11px; letter-spacing: 3px; background: #B3261E; color: #FFF1DA">YOU</span></div>
+      </button>
+    
+      <button aria-label="Bring this poster under the light" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 0; left:879.5px;top:55.2px;z-index:48;transform:rotate(0.45deg) scale(0.3806)">
+        <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+        <div style="position: absolute; inset: 0; background-size: 100% 100%; background-image:url(up/paper.png);transform:scaleX(-1)"></div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+        <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background:linear-gradient(180deg,#8FA9AC,#C6C2A4 68%,#B4A782)">
+          <div style="position: absolute; background-repeat: no-repeat; background-image:url(up/faces.png);background-size:729px 163px;background-position:-486px 0;left:0;top:0;width:243px;height:163px"></div>
+          <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; font-size:25.4px">PARTIALVENUS</div>
+        <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+          <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; ">B</div>
+          <div class="print" style="font-size:26.3px;letter-spacing:.3px">4,400,000,000</div>
+        </div>
+        <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+        <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">EMPEROR</div>
+        <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">No. 3</div>
+        <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; background:radial-gradient(circle at 35% 30%,#F2F2EE,#A9ABA6 52%,#5C5E5A);border:2px solid #4A4C48;box-shadow:0 3px 5px rgba(0,0,0,.5);transform:scale(.86)">
+          <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+          <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 38px; top: 150px; height: 44px; line-height: 44px; padding: 0 16px; font-size: 25px; letter-spacing: 3px; color: #A3271C; border: 4px solid #A3271C; border-radius: 6px; pointer-events: none; display:none"></div>
+        <div style="position: absolute; inset: 0; pointer-events: none; background:rgba(5,8,20,0.633)"></div>
+        <div style="position: absolute; left: 132px; top: -12px; width: 28px; height: 26px; border-radius: 5px 5px 3px 3px; box-sizing: border-box; pointer-events: none; background:linear-gradient(180deg,#F4DC9A,#C9A14A 55%,#7A5A18);border:1.5px solid #4A340C;box-shadow:0 2px 3px rgba(0,0,0,.5)"></div>
+        <div style="position: absolute; left: 0; right: 0; top: -40px; text-align: center; pointer-events: none; display:none"><span class="inst" style="display: inline-block; height: 22px; line-height: 22px; padding: 0 10px; font-size: 11px; letter-spacing: 3px; background: #B3261E; color: #FFF1DA">YOU</span></div>
+      </button>
+    
+      <button aria-label="Bring this poster under the light" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 0; left:1002.3px;top:47.2px;z-index:46;transform:rotate(0.33deg) scale(0.3604)">
+        <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+        <div style="position: absolute; inset: 0; background-size: 100% 100%; background-image:url(up/paper.png)"></div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+        <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background:rgba(255,250,235,.22)">
+          <div style="position: absolute; background-repeat: no-repeat; background-image:url(up/sketches.png);background-size:2640px 220px;background-position:0px 0;left:11px;top:-12px;width:220px;height:220px"></div>
+          <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; font-size:30.5px">GOLDENKEEL</div>
+        <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+          <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; ">B</div>
+          <div class="print" style="font-size:26.3px;letter-spacing:.3px">3,860,913,600</div>
+        </div>
+        <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+        <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">WARLORD</div>
+        <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">No. 4</div>
+        <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; background:radial-gradient(circle at 35% 30%,#F0C8A0,#B4723A 52%,#6A3A14);border:2px solid #5A300E;box-shadow:0 3px 5px rgba(0,0,0,.5);transform:scale(.86)">
+          <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+          <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 38px; top: 150px; height: 44px; line-height: 44px; padding: 0 16px; font-size: 25px; letter-spacing: 3px; color: #A3271C; border: 4px solid #A3271C; border-radius: 6px; pointer-events: none; display:none"></div>
+        <div style="position: absolute; inset: 0; pointer-events: none; background:rgba(5,8,20,0.659)"></div>
+        <div style="position: absolute; left: 132px; top: -12px; width: 28px; height: 26px; border-radius: 5px 5px 3px 3px; box-sizing: border-box; pointer-events: none; background:linear-gradient(180deg,#F4DC9A,#C9A14A 55%,#7A5A18);border:1.5px solid #4A340C;box-shadow:0 2px 3px rgba(0,0,0,.5)"></div>
+        <div style="position: absolute; left: 0; right: 0; top: -40px; text-align: center; pointer-events: none; display:none"><span class="inst" style="display: inline-block; height: 22px; line-height: 22px; padding: 0 10px; font-size: 11px; letter-spacing: 3px; background: #B3261E; color: #FFF1DA">YOU</span></div>
+      </button>
+    
+      <button aria-label="Bring this poster under the light" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 0; left:1123.4px;top:32.9px;z-index:46;transform:rotate(-0.27deg) scale(0.3600)">
+        <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+        <div style="position: absolute; inset: 0; background-size: 100% 100%; background-image:url(up/paper.png);transform:scaleX(-1)"></div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+        <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background:rgba(255,250,235,.22)">
+          <div style="position: absolute; background-repeat: no-repeat; background-image:url(up/sketches.png);background-size:2640px 220px;background-position:-2200px 0;left:11px;top:-12px;width:220px;height:220px"></div>
+          <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; font-size:33.0px">WILDTIDE</div>
+        <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+          <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; ">B</div>
+          <div class="print" style="font-size:26.3px;letter-spacing:.3px">3,590,649,648</div>
+        </div>
+        <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+        <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">WARLORD</div>
+        <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">No. 5</div>
+        <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; background:radial-gradient(circle at 35% 30%,#F0C8A0,#B4723A 52%,#6A3A14);border:2px solid #5A300E;box-shadow:0 3px 5px rgba(0,0,0,.5);transform:scale(.86)">
+          <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+          <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 38px; top: 150px; height: 44px; line-height: 44px; padding: 0 16px; font-size: 25px; letter-spacing: 3px; color: #A3271C; border: 4px solid #A3271C; border-radius: 6px; pointer-events: none; display:none"></div>
+        <div style="position: absolute; inset: 0; pointer-events: none; background:rgba(5,8,20,0.660)"></div>
+        <div style="position: absolute; left: 132px; top: -12px; width: 28px; height: 26px; border-radius: 5px 5px 3px 3px; box-sizing: border-box; pointer-events: none; background:linear-gradient(180deg,#F4DC9A,#C9A14A 55%,#7A5A18);border:1.5px solid #4A340C;box-shadow:0 2px 3px rgba(0,0,0,.5)"></div>
+        <div style="position: absolute; left: 0; right: 0; top: -40px; text-align: center; pointer-events: none; display:none"><span class="inst" style="display: inline-block; height: 22px; line-height: 22px; padding: 0 10px; font-size: 11px; letter-spacing: 3px; background: #B3261E; color: #FFF1DA">YOU</span></div>
+      </button>
+    
+      <button aria-label="Bring this poster under the light" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 0; left:1244.5px;top:14.0px;z-index:46;transform:rotate(-0.48deg) scale(0.3600)">
+        <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+        <div style="position: absolute; inset: 0; background-size: 100% 100%; background-image:url(up/paper.png)"></div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+        <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background:rgba(255,250,235,.22)">
+          <div style="position: absolute; background-repeat: no-repeat; background-image:url(up/sketches.png);background-size:2640px 220px;background-position:-2200px 0;left:11px;top:-12px;width:220px;height:220px"></div>
+          <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; font-size:27.7px">WILDHARPOON</div>
+        <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+          <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; ">B</div>
+          <div class="print" style="font-size:26.3px;letter-spacing:.3px">3,339,304,173</div>
+        </div>
+        <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+        <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">WARLORD</div>
+        <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">No. 6</div>
+        <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; background:radial-gradient(circle at 35% 30%,#F0C8A0,#B4723A 52%,#6A3A14);border:2px solid #5A300E;box-shadow:0 3px 5px rgba(0,0,0,.5);transform:scale(.86)">
+          <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+          <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+        </div>
+        <div class="print" style="position: absolute; left: 38px; top: 150px; height: 44px; line-height: 44px; padding: 0 16px; font-size: 25px; letter-spacing: 3px; color: #A3271C; border: 4px solid #A3271C; border-radius: 6px; pointer-events: none; display:none"></div>
+        <div style="position: absolute; inset: 0; pointer-events: none; background:rgba(5,8,20,0.660)"></div>
+        <div style="position: absolute; left: 132px; top: -12px; width: 28px; height: 26px; border-radius: 5px 5px 3px 3px; box-sizing: border-box; pointer-events: none; background:linear-gradient(180deg,#F4DC9A,#C9A14A 55%,#7A5A18);border:1.5px solid #4A340C;box-shadow:0 2px 3px rgba(0,0,0,.5)"></div>
+        <div style="position: absolute; left: 0; right: 0; top: -40px; text-align: center; pointer-events: none; display:none"><span class="inst" style="display: inline-block; height: 22px; line-height: 22px; padding: 0 10px; font-size: 11px; letter-spacing: 3px; background: #B3261E; color: #FFF1DA">YOU</span></div>
+      </button>
+    
+  </div>
+
+  <!-- the board's name, the week, the three things that are counted -->
+  <div class="print" style="position: absolute; left: 44px; top: 30px; font-size: 34px; letter-spacing: 1.5px; color: #EAD9B0">MOST WANTED</div>
+  <div style="position: absolute; left: 46px; top: 73px; font-size: 13.5px; font-weight: 700; color: rgba(234,217,176,.72); white-space: nowrap">The hundred highest bounties on the sea. The week ends in 3d 14h, and its prizes stay sealed until then.</div>
+  
+    <button class="tab" aria-label="Show this ranking" style="position: absolute; top: 36px; left:958px;color:#FFF3D6;border-bottom:2px solid #E9C46A">Bounty</button>
+  
+    <button class="tab" aria-label="Show this ranking" style="position: absolute; top: 36px; left:1042px;color:rgba(234,217,176,.5);border-bottom:2px solid rgba(234,217,176,0)">Arcs cleared</button>
+  
+    <button class="tab" aria-label="Show this ranking" style="position: absolute; top: 36px; left:1166px;color:rgba(234,217,176,.5);border-bottom:2px solid rgba(234,217,176,0)">Rebirths</button>
+  
+
+  <!-- the label under the light: who this is, and what the place is worth -->
+  <div style="position: absolute; left: 340px; top: 548px; width: 600px; height: 0; border-top: 1px solid rgba(233,196,106,.6); pointer-events: none"></div>
+  <div style="position: absolute; left: 340px; top: 558px; width: 600px; text-align: center; font-size: 19px; font-weight: 800; color: #FFF3D6; white-space: nowrap; pointer-events: none">ApplePicker is No. 1 of 100.</div>
+  <div style="position: absolute; left: 340px; top: 584px; width: 600px; text-align: center; font-size: 13.5px; font-weight: 700; white-space: nowrap; pointer-events: none; color:rgba(234,217,176,.8)">3.71B ahead of you. Weekly prize for the Pirate King: sealed.</div>
+  <button class="key" aria-label="Go to the first place" style="position: absolute; left: 44px; top: 556px; opacity:.4">THE KING</button>
+  <button class="key" aria-label="Go back to my own poster" style="position: absolute; left: 152px; top: 556px; ">ME</button>
+  <button class="buy" aria-label="Demo: add to your number" style="position: absolute; left: 1004px; top: 546px; width: 232px; height: 52px; border-radius: 15px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 3px solid #2A1406; box-shadow: 0 5px 0 #7A4A08, 0 10px 18px rgba(0,0,0,.5); padding: 0">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 21px; line-height: 1; letter-spacing: 1px">WIN A FIGHT</div>
+    <div style="font-size: 10.5px; font-weight: 800; margin-top: 3px; color: #4A2A06">Demo: +1.5M bounty a press</div>
+  </button>
+
+  <!-- the rule: all hundred places. The scale is stretched at the top, where a place is worth more -->
+  <button aria-label="Jump to a place" style="position: absolute; left: 44px; top: 610px; width: 1192px; height: 46px; border: 0; padding: 0; background: transparent; cursor: pointer">
+    
+      <div style="position: absolute; top: 0; height: 15px; box-sizing: border-box; left:0.0px;width:117.8px;border-top:2px solid #E9C46A;background:#E9C46A3A">
+        <div class="inst" style="position: absolute; left: 6px; top: 3px; font-size: 8px; letter-spacing: 1.8px; color:#FFF3D6">KING</div>
+        <div style="position: absolute; right: 5px; top: 2px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 30%, #F29A8C, #B3261E 60%, #6A120C); "></div>
+      </div>
+    
+      <div style="position: absolute; top: 0; height: 15px; box-sizing: border-box; left:119.8px;width:85.7px;border-top:2px solid #E58A76;background:#E58A7616">
+        <div class="inst" style="position: absolute; left: 6px; top: 3px; font-size: 8px; letter-spacing: 1.8px; color:#E58A76">EMPERORS</div>
+        <div style="position: absolute; right: 5px; top: 2px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 30%, #F29A8C, #B3261E 60%, #6A120C); "></div>
+      </div>
+    
+      <div style="position: absolute; top: 0; height: 15px; box-sizing: border-box; left:207.5px;width:169.3px;border-top:2px solid #BFA0EE;background:#BFA0EE16">
+        <div class="inst" style="position: absolute; left: 6px; top: 3px; font-size: 8px; letter-spacing: 1.8px; color:#BFA0EE">WARLORDS</div>
+        <div style="position: absolute; right: 5px; top: 2px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 30%, #F29A8C, #B3261E 60%, #6A120C); "></div>
+      </div>
+    
+      <div style="position: absolute; top: 0; height: 15px; box-sizing: border-box; left:378.8px;width:218.2px;border-top:2px solid #86BBF2;background:#86BBF216">
+        <div class="inst" style="position: absolute; left: 6px; top: 3px; font-size: 8px; letter-spacing: 1.8px; color:#86BBF2">SUPERNOVAS</div>
+        <div style="position: absolute; right: 5px; top: 2px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 30%, #F29A8C, #B3261E 60%, #6A120C); "></div>
+      </div>
+    
+      <div style="position: absolute; top: 0; height: 15px; box-sizing: border-box; left:599.0px;width:246.1px;border-top:2px solid #A9B8D2;background:#A9B8D216">
+        <div class="inst" style="position: absolute; left: 6px; top: 3px; font-size: 8px; letter-spacing: 1.8px; color:#A9B8D2">ROOKIES</div>
+        <div style="position: absolute; right: 5px; top: 2px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 30%, #F29A8C, #B3261E 60%, #6A120C); "></div>
+      </div>
+    
+      <div style="position: absolute; top: 0; height: 15px; box-sizing: border-box; left:847.1px;width:342.9px;border-top:2px solid #7C8AA8;background:#7C8AA816">
+        <div class="inst" style="position: absolute; left: 6px; top: 3px; font-size: 8px; letter-spacing: 1.8px; color:#7C8AA8">SMALL FRY</div>
+        <div style="position: absolute; right: 5px; top: 2px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 30%, #F29A8C, #B3261E 60%, #6A120C); "></div>
+      </div>
+    
+    <div style="position: absolute; left: 0; top: 16px; width: 1192px; height: 0; border-top: 1px solid rgba(233,196,106,.7)"></div>
+    <div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:0.0px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:119.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:169.4px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:207.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:239.6px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:267.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:293.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:317.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:338.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:359.4px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:378.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:397.3px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:415.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:431.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:448.3px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:464.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:479.2px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:494.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:508.3px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:522.2px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:535.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:549.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:561.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:574.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:586.9px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:599.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:610.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:622.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:633.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:645.1px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:656.2px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:667.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:677.7px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:688.2px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:698.6px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:708.7px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:718.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:728.7px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:738.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:748.2px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:757.7px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:767.1px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:776.4px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:785.6px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:794.7px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:803.6px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:812.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:821.3px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:830.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:838.6px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:847.1px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:855.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:863.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:872.2px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:880.4px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:888.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:896.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:904.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:912.4px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:920.2px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:928.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:935.7px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:943.3px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:950.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:958.4px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:965.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:973.3px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:980.6px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:987.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:995.1px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1002.3px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1009.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1016.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1023.6px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1030.6px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1037.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1044.4px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1051.2px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1058.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1064.8px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1071.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1078.2px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1084.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1091.4px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1098.0px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1104.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1111.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1117.4px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1123.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1130.2px;height:13px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1136.5px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1142.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1149.1px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1155.3px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1161.5px;height:9px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1167.7px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1173.8px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1179.9px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1186.0px;height:6px"></div><div style="position: absolute; top: 16px; width: 0; border-left: 1px solid rgba(233,196,106,.6); left:1192.0px;height:13px"></div>
+    <div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:8.0px">1</div><div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:127.8px">2</div><div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:215.5px">4</div><div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:386.8px">11</div><div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:607.0px">26</div><div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:855.1px">51</div><div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:1038.6px">75</div><div class="inst" style="position: absolute; top: 34px; width: 30px; margin-left: -15px; text-align: center; font-size: 8px; letter-spacing: 1px; color: rgba(233,196,106,.85); left:1182.0px">100</div>
+    <div style="position: absolute; top: 8px; width: 0; height: 0; margin-left: -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid #FFF3D6; left:59.9px"></div>
+    <div style="position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FF9C8A, #B3261E 55%, #5A0F0A); box-shadow: 0 0 8px #B3261E; left:406.2px"></div>
+  </button>
+<div style="position:absolute;left:0;top:664px;width:1280px;height:56px;background:#0A0F22;border-top:1px solid rgba(255,214,130,.25)"></div></div></body></html>

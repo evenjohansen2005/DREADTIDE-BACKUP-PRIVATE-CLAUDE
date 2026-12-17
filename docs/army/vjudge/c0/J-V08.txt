@@ -1,0 +1,9 @@
+R7 | 3.0 | 7 | 5 | N | N | what is luck, how do i get it | pretty eye hook; numbers too fast to read
+M8 | 10.0 | 7 | 6 | N | N | which boss is a 10 | boss ratings fun; unfinished ending annoys
+T5 | 8.7 | 7 | 6 | N | N | ok im going epic | chest guessing hooks me; rarity ramble too long
+B2 | END | 7 | 6 | Y | N | wait what happens if you look down | creepy hook; the too-late tease pays off
+W6 | 12.0 | 6 | 5 | N | N | what is the number | too long; same number repeats, bored
+K3 | END | 8 | 7 | Y | Y | the coral club is mine | pixel weapons are gorgeous; too many names
+Q4 | END | 8 | 8 | Y | Y | ok which skill was the best | anime skill montage hits hard; text is quick
+BEST | Q4 | Fast anime skill montage with pixel art, perfect for fighter fans
+FIX | W6 | Cut it to 12 seconds and show one skill, not many numbers.

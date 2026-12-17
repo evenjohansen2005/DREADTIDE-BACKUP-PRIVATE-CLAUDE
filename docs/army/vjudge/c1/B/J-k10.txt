@@ -1,0 +1,11 @@
+B01 | 3.8 | 6 | 4 | 4 | N | N | N | 0.3 the chest pops with THE CALAMITY text | 2.0-3.8 the chest shrinks into the black hole and nothing new happens | -
+B02 | 3.9 | 5 | 4 | 4 | N | N | N | 0.3 the money counter is the hook | 2.0-3.9 same black hole frames as B01, nothing new | -
+B03 | 6.0 | 6 | 7 | 6 | N | Y | N | 2.2 the red eye opens and stares at me | 3.2-5.8 the sword sits still while the same caption repeats | its a sword that stares, what happens next
+B04 | 1.6 | 3 | 4 | 3 | N | N | N | 0.0 a black hole on a brown deck, that is all | 0.0-1.9 nothing moves, the text and the chest are tiny | -
+B05 | END | 7 | 8 | 7 | Y | Y | N | 6.6 the numbers climb past 26 million | 11.1-12.0 the comment text sits on screen with no change | make the next one a fish
+B06 | 8.0 | 7 | 6 | 6 | N | Y | Y | 0.0-0.6 the numbers tick up over the pixel captain | 7.4-10.3 a fish sits still under a caption for three seconds | bro what is the fish
+B07 | END | 7 | 8 | 7 | Y | Y | Y | 1.3 the 999 hit flashes and the boss bar drops | 6.8-8.5 the boss death is a row of dead crew under text | the 999 hits are so satisfying
+B08 | 4.5 | 4 | 6 | 5 | N | Y | N | 1.4-1.6 the whale teeth and IT ATE THE MOON text | 2.8-5.2 the same eye under CAN'T RATE THAT for 2.4 seconds | rate it then
+B09 | 6.2 | 7 | 6 | 6 | N | Y | N | 0.0-0.7 the red eye opens while the multiplier climbs | 2.3-5.8 the chest loop repeats with no new beat | the eye is crazy but whats the game
+TOP | B07 | damage numbers escalate and the boss bar drops, feels like anime tower defense
+FIX | B05 | cut the chest loop and show a real game moment within 2 seconds

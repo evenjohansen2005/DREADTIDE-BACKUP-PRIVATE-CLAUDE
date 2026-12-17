@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#222}canvas{image-rendering:pixelated}</style></head><body>
+<canvas id="lab" width="1280" height="720" style="display:none"></canvas><canvas id="out"></canvas>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="base.js"></script><script src="weapons.js"></script>
+<script>
+var TESTW = { id: 'tcut', len: 22, parts: function () { return [
+  { t: 'cap', u0: -6, v0: 0, u1: 1, v1: 0, r: 1.2, m: 'leather' }, { t: 'ell', u: -7, v: 0, ru: 1.6, rv: 1.6, m: 'brass' },
+  { t: 'poly', pts: [[1, -3.5], [3, -3.5], [3, 3.5], [1, 3.5]], m: 'brass' },
+  { t: 'poly', pts: [[3, -1.2], [16, -1.4], [22, -3.5], [20, 0.5], [12, 2.2], [3, 1.8]], m: 'steel', shine: 1 } ]; } };
+window.addEventListener('DOMContentLoaded', function () { PEOPLE.ready(function () { DJ.boot(function () { M4.warm(function () {
+  var A = ['idle','crouch','dash','jump','fall','land','downslash','flurry_a','flurry_b','flurry_c','victory','tumble','cast','attack','hit'], rows = [];
+  A.forEach(function (an) { var n = PEOPLE.len(DJ.hero, an); for (var t = 0; t < n; t++) rows.push([an, t]); });
+  var out = document.getElementById('out'), cols = 10, cw = 90, ch = 90; out.width = cols * cw; out.height = Math.ceil(rows.length / cols) * ch; var X = out.getContext('2d'); X.imageSmoothingEnabled = false;
+  X.fillStyle = '#1B2350'; X.fillRect(0, 0, out.width, out.height);
+  rows.forEach(function (r, i) { var x0 = (i % cols) * cw, y0 = Math.floor(i / cols) * ch, h = M4.heroWith(null), img = DJ.spr(h, r[0], r[1], false, '', '', 1);
+    X.drawImage(img, 55, 40, 90, 90, x0, y0, 90, 90); var gr = M4.grip(r[0], r[1], false);
+    if (gr) { M4.drawW(X, TESTW, x0 + 45 + gr.dx, y0 + 90 + gr.dy, gr.ang); X.fillStyle = '#FF2E63'; X.fillRect(Math.round(x0 + 45 + gr.dx), Math.round(y0 + 90 + gr.dy), 1, 1); }
+    X.fillStyle = '#FFD23C'; X.font = '8px monospace'; X.fillText(r[0] + r[1] + (gr ? ' ' + Math.round(gr.ang) : ' -'), x0 + 2, y0 + 8); });
+  window.DONE = 1; }); }); }); });
+</script></body></html>

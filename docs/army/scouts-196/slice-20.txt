@@ -1,0 +1,11 @@
+SLICE 20: skills: lane s4-strange part 2
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/glassF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/glassS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/inkwellF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/inkwellS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/pageF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/pageS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/portholeF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/portholeS.png

@@ -1,0 +1,143 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.96)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.25)}.soft:active{transform:scale(.97)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.glass{position:absolute;box-sizing:border-box;border-radius:18px;background:linear-gradient(180deg,rgba(13,20,44,.90),rgba(6,10,24,.94));border:1px solid rgba(255,214,130,.30);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.cap{font-family:Michroma,sans-serif;font-size:8.5px;letter-spacing:2.6px;font-weight:700;color:#E9C46A;white-space:nowrap}
+.num{font-family:'Luckiest Guy',cursive;line-height:1;white-space:nowrap}
+.say{font-size:12.5px;font-weight:700;line-height:1.35;color:#C9D6EC}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the throne room. The three at the top are real players; everyone else is a step on the way up. No 3D canvas on this board -->
+  <div style="position: absolute; left: 64px; top: -58px; width: 1152px; height: 648px; background-size: 100% 100%; {{bgStyle}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: radial-gradient(ellipse 640px 420px at 50% 34%, rgba(5,7,15,0) 52%, rgba(5,7,15,.82) 82%, #05070F 100%); pointer-events: none"></div>
+  <div style="position: absolute; left: 0; top: 380px; width: 1280px; height: 340px; background: linear-gradient(180deg, rgba(5,7,15,0), #05070F 62%); pointer-events: none"></div>
+  <div style="position: absolute; left: 440px; top: 10px; width: 400px; height: 340px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,214,120,.55), rgba(255,190,80,0) 66%); mix-blend-mode: screen; pointer-events: none; {{haloStyle}}"></div>
+  <sc-for list="{{motes}}" as="mo" hint-placeholder-count="14"><div style="position: absolute; border-radius: 50%; pointer-events: none; background: #FFE9A8; box-shadow: 0 0 8px #FFC440; {{mo.style}}"></div></sc-for>
+
+  <!-- the three on the dais -->
+  <sc-for list="{{top}}" as="h" hint-placeholder-count="3">
+    <button class="soft" aria-label="Who is this" onClick="{{h.tap}}" style="position: absolute; border: 0; padding: 0; background: transparent; {{h.style}}">
+      <div style="position: absolute; left: 12%; right: 12%; bottom: -7px; height: 16px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.75), rgba(0,0,0,0) 70%)"></div>
+      <div style="position: absolute; inset: 0; background-repeat: no-repeat; {{h.fig}}"></div>
+    </button>
+  </sc-for>
+  <sc-for list="{{plates}}" as="pl" hint-placeholder-count="3">
+    <div style="position: absolute; box-sizing: border-box; border-radius: 12px; text-align: center; background: linear-gradient(180deg, rgba(10,14,32,.94), rgba(5,7,18,.96)); pointer-events: none; {{pl.style}}">
+      <div class="cap" style="margin-top: 6px; font-size: 7.5px; {{pl.capStyle}}">{{pl.cap}}</div>
+      <div class="num" style="font-size: 16px; letter-spacing: .6px; margin-top: 4px; color: #fff">{{pl.name}}</div>
+      <div class="num" style="font-size: 13px; letter-spacing: .5px; margin-top: 3px; color: #FFE7A0">{{pl.val}}</div>
+    </div>
+  </sc-for>
+
+  <!-- the stairs: one step for every place below the Emperors, seen from the step you stand on -->
+  <div style="position: absolute; left: 290px; top: 432px; width: 700px; height: 226px; overflow: hidden; border-radius: 0 0 6px 6px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="12">
+      <div style="position: absolute; box-sizing: border-box; overflow: hidden; {{s.style}}">
+        <div style="position: absolute; top: 0; bottom: 0; {{s.carpet}}"></div>
+        <div class="num" style="position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; {{s.rankStyle}}">{{s.rank}}</div>
+        <div style="position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; {{s.nameWrap}}">
+          <div class="num" style="flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; {{s.medal}}">{{s.initial}}</div>
+          <div style="flex: none; text-align: left">
+            <div class="num" style="letter-spacing: .6px; {{s.nameStyle}}">{{s.name}}</div>
+            <div class="cap" style="{{s.tierStyle}}">{{s.tier}}</div>
+          </div>
+        </div>
+        <div class="num" style="position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; {{s.valStyle}}">{{s.val}}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div class="num" style="position: absolute; width: 200px; text-align: center; pointer-events: none; z-index: 4; {{gapStyle}}"><span style="display: inline-block; height: 22px; line-height: 23px; padding: 0 11px; border-radius: 11px; font-size: 12.5px; letter-spacing: .6px; background: #FFC440; color: #2A1406; border: 2px solid #2A1406; box-shadow: 0 0 14px rgba(255,196,64,.9)">{{gapChip}}</span></div>
+  <button class="soft num" aria-label="Look further up the stairs" onClick="{{upTap}}" style="position: absolute; left: 276px; top: 548px; width: 30px; height: 30px; border-radius: 50%; background: rgba(8,12,28,.92); border: 1.5px solid rgba(255,214,130,.5); color: #FFE7A0; font-size: 13px; padding: 0; {{upStyle}}">&#9650;</button>
+  <button class="soft num" aria-label="Look further down the stairs" onClick="{{downTap}}" style="position: absolute; left: 276px; top: 586px; width: 30px; height: 30px; border-radius: 50%; background: rgba(8,12,28,.92); border: 1.5px solid rgba(255,214,130,.5); color: #FFE7A0; font-size: 13px; padding: 0; {{downStyle}}">&#9660;</button>
+  <button class="soft num" aria-label="Back to my step" onClick="{{backTap}}" style="position: absolute; left: 560px; top: 436px; width: 160px; height: 24px; border-radius: 12px; background: #FFC440; color: #2A1406; border: 2px solid #2A1406; font-size: 12px; letter-spacing: .6px; padding: 0; {{backStyle}}">BACK TO MY STEP</button>
+
+  <!-- the page's name -->
+  <div style="position: absolute; left: 26px; top: 14px; pointer-events: none">
+    <div class="cap" style="font-size: 9px; letter-spacing: 3px">RANKINGS</div>
+    <div class="num" style="font-size: 31px; letter-spacing: 1.5px; margin-top: 4px; color: #FFC440; text-shadow: 0 3px 0 #3A2206, 0 0 22px rgba(255,180,50,.35)">THE STAIRS TO THE THRONE</div>
+  </div>
+
+  <!-- left: what is counted, and the order of the sea -->
+  <div class="glass" style="left: 20px; top: 84px; width: 250px; height: 566px">
+    <div class="cap" style="position: absolute; left: 16px; top: 14px">WHAT IS COUNTED</div>
+    <sc-for list="{{boards}}" as="bd" hint-placeholder-count="3">
+      <button class="soft" aria-label="Show this ranking" onClick="{{bd.tap}}" style="position: absolute; left: 12px; width: 226px; height: 46px; border-radius: 11px; text-align: left; padding: 0; color: #EEF2F8; {{bd.style}}">
+        <div style="position: absolute; left: 12px; top: 7px">
+          <div class="num" style="font-size: 14.5px; letter-spacing: .7px; {{bd.nameStyle}}">{{bd.name}}</div>
+          <div style="font-size: 11px; font-weight: 700; margin-top: 3px; white-space: nowrap; {{bd.sayStyle}}">{{bd.say}}</div>
+        </div>
+        <div class="num" style="position: absolute; right: 11px; top: 13px; font-size: 19px; {{bd.placeStyle}}">{{bd.place}}</div>
+      </button>
+    </sc-for>
+    <div class="cap" style="position: absolute; left: 16px; top: 196px">THE ORDER OF THE SEA</div>
+    <sc-for list="{{tiers}}" as="tr" hint-placeholder-count="5">
+      <button class="soft" aria-label="Look at these places" onClick="{{tr.tap}}" style="position: absolute; left: 12px; height: 44px; border: 0; border-radius: 4px 10px 10px 4px; text-align: left; padding: 0; color: #EEF2F8; {{tr.style}}">
+        <div style="position: absolute; left: 11px; top: 7px">
+          <div class="num" style="font-size: 13px; letter-spacing: .6px; {{tr.nameStyle}}">{{tr.name}}</div>
+          <div class="cap" style="font-size: 7px; margin-top: 4px; color: #A9BBDB">{{tr.places}}</div>
+        </div>
+      </button>
+    </sc-for>
+    <sc-for list="{{heads}}" as="hd" hint-placeholder-count="3"><div style="position: absolute; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; background-color: #0C1228; background-repeat: no-repeat; pointer-events: none; {{hd.style}}"></div></sc-for>
+    <div class="num" style="position: absolute; height: 20px; line-height: 21px; padding: 0 9px; border-radius: 10px; font-size: 11.5px; letter-spacing: .6px; background: #FFC440; color: #2A1406; border: 2px solid #2A1406; pointer-events: none; {{youTag}}">&#9664; YOU</div>
+    <div class="say" style="position: absolute; left: 16px; top: 478px; width: 218px">{{orderSay}}</div>
+    <div class="cap" style="position: absolute; left: 16px; top: 530px">{{countCap}}</div>
+    <div style="position: absolute; left: 16px; top: 546px; width: 218px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.10); overflow: hidden"><div style="height: 100%; background: linear-gradient(90deg,#B8860B,#FFE27A); {{countBar}}"></div></div>
+  </div>
+
+  <!-- right: your own climb -->
+  <div class="glass" style="left: 1010px; top: 84px; width: 250px; height: 566px">
+    <div class="cap" style="position: absolute; left: 16px; top: 14px">YOUR CLIMB</div>
+    <div class="num" style="position: absolute; left: 14px; top: 34px; font-size: 62px; letter-spacing: 1px; color: #FFE7A0; text-shadow: 0 4px 0 #3A2206; transform-origin: 0 60%; {{meStyle}}">{{meRank}}</div>
+    <div style="position: absolute; right: 16px; top: 40px; text-align: right">
+      <div class="num" style="display: inline-block; height: 22px; line-height: 23px; padding: 0 10px; border-radius: 11px; font-size: 12.5px; letter-spacing: .6px; {{meTierStyle}}">{{meTier}}</div>
+      <div class="num" style="font-size: 20px; letter-spacing: .5px; margin-top: 8px; color: #fff">{{meVal}}</div>
+      <div class="cap" style="font-size: 7px; margin-top: 4px; color: #A9BBDB">{{meUnit}}</div>
+    </div>
+    <div style="position: absolute; left: 12px; top: 116px; width: 226px; height: 150px; box-sizing: border-box; border-radius: 13px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,214,130,.22)">
+      <div class="cap" style="position: absolute; left: 12px; top: 11px">THE STEP ABOVE YOU</div>
+      <div class="num" style="position: absolute; left: 12px; top: 32px; width: 40px; height: 40px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 18px; background-repeat: no-repeat; {{rivalMedal}}">{{rivalInitial}}</div>
+      <div class="num" style="position: absolute; left: 62px; top: 35px; font-size: 16.5px; letter-spacing: .6px; color: #fff">{{rivalName}}</div>
+      <div style="position: absolute; left: 62px; top: 56px; font-size: 12px; font-weight: 800; white-space: nowrap; color: #FF9A8A">{{rivalGap}}</div>
+      <div style="position: absolute; left: 12px; right: 12px; top: 86px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.10); overflow: hidden"><div style="height: 100%; border-radius: 5px; background: linear-gradient(90deg,#B8860B,#FFE27A); box-shadow: 0 0 10px #FFC440; {{gapBar}}"></div></div>
+      <div class="say" style="position: absolute; left: 12px; right: 12px; top: 106px; color: #FFF3D0">{{rivalSay}}</div>
+    </div>
+    <div style="position: absolute; left: 16px; top: 280px; width: 218px">
+      <div class="cap">YOUR NEXT TITLE</div>
+      <div class="num" style="font-size: 17px; letter-spacing: .6px; margin-top: 7px; {{nextStyle}}">{{nextTitle}}</div>
+      <div class="say" style="margin-top: 4px">{{nextSay}}</div>
+    </div>
+    <div style="position: absolute; left: 16px; top: 366px; width: 218px">
+      <div class="cap">RIGHT BEHIND YOU</div>
+      <div class="num" style="font-size: 15px; letter-spacing: .6px; margin-top: 7px; color: #fff">{{behindName}}</div>
+      <div style="font-size: 12px; font-weight: 800; margin-top: 3px; white-space: nowrap; color: #7BF0A4">{{behindGap}}</div>
+    </div>
+    <button class="buy" aria-label="Demo: add to your number" onClick="{{demoTap}}" style="position: absolute; left: 14px; top: 470px; width: 222px; height: 62px; border-radius: 16px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 3px solid #2A1406; box-shadow: 0 6px 0 #7A4A08, 0 0 22px rgba(255,180,40,.5); padding: 0">
+      <div class="num" style="font-size: 23px; letter-spacing: 1px">{{demoText}}</div>
+      <div class="cap" style="font-size: 7.5px; margin-top: 5px; color: #4A2A06">{{demoSub}}</div>
+    </button>
+    <div style="position: absolute; left: 0; right: 0; top: 540px; text-align: center; font-size: 10.5px; font-weight: 700; color: #8FA3C8">In the game this button opens the fight.</div>
+  </div>
+
+  <!-- the moments -->
+  <div style="position: absolute; left: 270px; top: 434px; width: 740px; height: 92px; text-align: center; pointer-events: none; z-index: 5; background: linear-gradient(90deg, rgba(5,7,15,0), rgba(5,7,15,.88) 22%, rgba(5,7,15,.88) 78%, rgba(5,7,15,0)); border-top: 2px solid rgba(255,196,64,.7); border-bottom: 2px solid rgba(255,196,64,.7); {{passStyle}}">
+    <div class="num" style="font-size: 40px; letter-spacing: 2px; margin-top: 13px; color: #FFE27A; text-shadow: 0 3px 0 #3A2206, 0 0 26px rgba(255,170,40,.8)">{{passTitle}}</div>
+    <div class="cap" style="font-size: 10px; letter-spacing: 4px; margin-top: 8px; color: #fff">{{passSub}}</div>
+  </div>
+  <div style="position: absolute; left: 0; top: 150px; width: 1280px; height: 170px; pointer-events: none; z-index: 6; {{promoStyle}}">
+    <div style="position: absolute; inset: 0; {{promoBand}}"></div>
+    <div class="cap" style="position: absolute; left: 0; right: 0; top: 26px; text-align: center; font-size: 11px; letter-spacing: 6px; color: #fff">A NEW TITLE</div>
+    <div class="num" style="position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 64px; letter-spacing: 4px; color: #fff; -webkit-text-stroke: 7px #12081C; paint-order: stroke fill">{{promoTitle}}</div>
+    <div class="num" style="position: absolute; left: 0; right: 0; top: 122px; text-align: center; font-size: 19px; letter-spacing: 1px; color: #FFF3D0; -webkit-text-stroke: 4px #12081C; paint-order: stroke fill">{{promoSub}}</div>
+  </div>
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 16px; width: 1280px; text-align: center; pointer-events: none; z-index: 7"><span style="display: inline-block; padding: 7px 16px; border-radius: 16px; font-size: 13.5px; font-weight: 800; color: #FFF3D0; background: rgba(5,7,15,.92); border: 1px solid rgba(255,214,130,.5)">{{tipText}}</span></div>
+  </sc-if>

@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><title>PICK SHEETS</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace;color:#DCE6FF}
+button{font:inherit;font-size:22px;line-height:22px;background:#131C40;color:#DCE6FF;border:3px solid #05070F;box-shadow:inset 0 -4px #0A1024,inset 0 3px #24336A;cursor:pointer;padding:0 12px 4px;min-height:44px}
+button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -4px #E07A10,inset 0 3px #FFF0A8}
+#tabs{position:absolute;left:0;right:0;top:0;height:56px;display:flex;gap:6px;padding:6px 8px 0;box-sizing:border-box;background:#0A1024;border-bottom:3px solid #24336A}
+#tabs button{flex:1;font-size:21px;white-space:nowrap}
+#tabs button small{font-size:16px;opacity:.75}
+#grid{position:absolute;left:0;right:0;top:59px;bottom:62px;overflow-y:auto;overflow-x:hidden}
+#tiles{position:relative;display:grid;grid-template-columns:repeat(4,301px);gap:12px;padding:12px 12px 16px;box-sizing:border-box}
+.tile{position:relative;background:#0E1530;border:3px solid #24336A;cursor:pointer}
+.tile:hover{border-color:#FFD23C}
+.tile.starred{border-color:#FFC440}
+.tile .hd{display:flex;align-items:flex-start;gap:4px;height:58px;padding:4px 4px 0 8px;box-sizing:border-box}
+.tile .nm{flex:1;font-size:26px;line-height:25px;color:#FFD23C;text-shadow:0 3px #140C1C;overflow:hidden;max-height:52px}
+.tile .nm i{font-style:normal;color:#8E9CBC;font-size:20px}
+.star{font-size:30px;line-height:30px;min-width:46px;padding:0 0 4px;color:#8E9CBC}
+.star.on{color:#3A1A02}
+.pv{width:295px;height:166px;background-color:#1B2350;background-repeat:no-repeat;image-rendering:pixelated}
+.live{position:absolute;width:295px;height:166px;border:0;pointer-events:none;visibility:hidden;background:#1B2350}
+.live.show{visibility:visible}
+.tag{position:absolute;right:6px;bottom:6px;font-size:16px;line-height:16px;padding:2px 5px 3px;background:rgba(5,7,15,.8);color:#8E9CBC;pointer-events:none}
+.tag.on{color:#5BFF8A}
+#bar{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;gap:10px;padding:0 10px;box-sizing:border-box;background:#0A1024;border-top:3px solid #24336A}
+#pcount{font-size:28px;color:#FFD23C;white-space:nowrap}
+#plist{flex:1;font-size:18px;line-height:19px;color:#C9D6F0;overflow:hidden;max-height:40px}
+#big{position:absolute;inset:0;background:rgba(5,7,15,.94);display:none}
+#big.open{display:block}
+#bighd{position:absolute;left:192px;top:28px;width:896px;display:flex;align-items:center;gap:10px}
+#bignm{flex:1;font-size:44px;line-height:44px;color:#FFD23C;text-shadow:0 4px #140C1C}
+#biglane{font-size:20px;color:#9FE8FF}
+#bigwrap{position:absolute;left:192px;top:100px;width:896px;height:504px;background:#1B2350;border:3px solid #24336A}
+#bigwrap iframe{position:absolute;inset:0;width:896px;height:504px;border:0;visibility:hidden}
+#bigwrap iframe.show{visibility:visible}
+#bigload{position:absolute;left:0;right:0;top:230px;text-align:center;font-size:28px;color:#8E9CBC}
+#bighint{position:absolute;left:192px;top:618px;font-size:18px;color:#8E9CBC}
+</style></head><body>
+<div id="tabs"></div>
+<div id="grid"><div id="tiles"></div></div>
+<div id="bar"><div id="pcount">YOUR PICKS: 0</div><div id="plist">Star a tile to pick it.</div><button id="copy">COPY</button></div>
+<div id="big"><div id="bighd"><button id="back">&#9664; BACK</button><div><div id="bignm"></div><div id="biglane"></div></div><button id="bigstar" class="star">&#9733;</button></div>
+<div id="bigwrap"><div id="bigload">LOADING</div></div><div id="bighint">ESC or BACK returns to the grid</div></div>
+<script src="items.js"></script><script src="picks.js"></script>
+</body></html>

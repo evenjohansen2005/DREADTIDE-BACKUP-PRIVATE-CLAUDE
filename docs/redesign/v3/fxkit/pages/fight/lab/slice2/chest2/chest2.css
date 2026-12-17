@@ -1,0 +1,42 @@
+/* brief 246: the HUD's part of the chest reveal (only with ?chest=2). Stage px (#hud is 1280 x 720). */
+/* the stage plate is the announcer: BOSS DEFEATED -> SEA n CLEARED -> REWARD! -> the chest's name */
+#c2-plate{left:456px;top:4px;width:368px;height:74px;display:none;z-index:6;text-align:center;border-image-source:var(--h-cast);pointer-events:none}
+#c2-plate.on{display:block}
+#c2-plate b{position:absolute;left:0;right:0;top:16px;font:400 42px/40px 'Jersey 25',sans-serif;letter-spacing:1px;color:#3A1A02;white-space:nowrap}
+#c2-plate.sub b{top:6px;font-size:38px;line-height:36px}
+#c2-plate i{position:absolute;left:0;right:0;top:44px;font:400 22px/22px 'Jersey 25',sans-serif;font-style:normal;color:#7A4206;letter-spacing:2px;display:none}
+#c2-plate.sub i{display:block}
+#c2-plate.big b{font-size:46px}
+#c2-plate.pop{animation:c2pop .34s steps(7)}
+@keyframes c2pop{0%{transform:scale(1.15,.3);filter:brightness(3)}45%{transform:scale(.94,1.12);filter:brightness(1.6)}75%{transform:scale(1.03,.97)}100%{transform:none;filter:none}}
+#hud.c2-ann>.h-plate{visibility:hidden!important}
+#hud.c2-ann>.h-rib{visibility:hidden}
+/* FIGHT becomes CLAIM (the door): a tap, or it opens by itself when the bar runs out */
+#c2-claim{position:absolute;left:214px;top:618px;width:216px;height:102px;display:none;z-index:8;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#c2-claim.on,#c2-claim.count{display:block}
+#c2-claim .c2-cf{position:absolute;left:0;right:0;bottom:4px;height:88px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid transparent;border-image:var(--h-buy) 6 fill / 18px;image-rendering:pixelated;padding-bottom:10px;box-sizing:border-box;animation:c2claim .7s steps(6) infinite}
+#c2-claim .c2-cf span{font:400 46px/40px 'Jersey 25',sans-serif;color:#06381A;letter-spacing:2px}
+#c2-claim canvas{width:60px;height:57px;image-rendering:pixelated;margin-top:-4px}
+#c2-claim u{position:absolute;left:14px;bottom:12px;height:8px;width:188px;background:#06381A;transform-origin:0 50%}
+#c2-claim.count u{animation:c2bar var(--c2auto,5000ms) linear forwards}
+#c2-claim:active .c2-cf{transform:translateY(3px)}
+@keyframes c2claim{0%{transform:translateY(0)}50%{transform:translateY(-6px);filter:brightness(1.18)}100%{transform:translateY(0)}}
+@keyframes c2bar{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+#hud.c2-claimon .h-tab[data-k="nav-fight"]{visibility:hidden}
+/* the HUD leaves on CLAIM and comes back on EQUIP NOW / KEEP; the WEAPON card leaves last and comes back first */
+#hud.c2-on>.c2-t,#hud.c2-on>.c2-b{transition:transform .32s steps(8),opacity .32s steps(8)}
+#hud.c2-out>.c2-t{transform:translateY(-170px)!important;opacity:0;pointer-events:none!important}
+#hud.c2-out>.c2-b{transform:translateY(250px)!important;opacity:0;pointer-events:none!important}
+#hud.c2-out>.c2-b[data-k="card0"]{transition-delay:.14s}
+#hud.c2-in>.c2-t,#hud.c2-in>.c2-b{transition-delay:.16s}
+#hud.c2-in>.c2-b[data-k="card0"]{transition-delay:0s}
+#hud.c2-out *{pointer-events:none!important}
+.h-card.c2-got{animation:c2got .6s steps(10)}
+@keyframes c2got{0%{transform:scale(1.22);filter:brightness(3)}30%{transform:scale(.95);filter:brightness(1.8)}60%{transform:scale(1.05);filter:brightness(1.2)}100%{transform:none;filter:none}}
+
+/* brief 266: the first blow with a better weapon: "+X% DAMAGE" pops over the foe (stage px) */
+#c2-pct{position:absolute;top:300px;width:0;height:0;z-index:7;pointer-events:none;display:none;text-align:center}
+#c2-pct.on{display:block;animation:c2pct 1.5s steps(30) forwards}
+#c2-pct b{position:absolute;left:-200px;width:400px;top:0;font:400 76px/70px 'Jersey 25',sans-serif;color:var(--c2h,#fff);-webkit-text-stroke:0;text-shadow:-4px 0 #0A0612,4px 0 #0A0612,0 -4px #0A0612,0 4px #0A0612,-4px -4px #0A0612,4px -4px #0A0612,-4px 4px #0A0612,4px 4px #0A0612,0 9px var(--c2c,#FFD23C)}
+#c2-pct i{position:absolute;left:-200px;width:400px;top:70px;font:400 30px/28px 'Jersey 25',sans-serif;font-style:normal;letter-spacing:3px;color:#fff;text-shadow:-3px 0 #0A0612,3px 0 #0A0612,0 -3px #0A0612,0 3px #0A0612}
+@keyframes c2pct{0%{transform:scale(2.6);opacity:0}8%{transform:scale(.9);opacity:1}14%{transform:scale(1.08)}20%{transform:scale(1)}80%{transform:translateY(-26px);opacity:1}100%{transform:translateY(-44px);opacity:0}}

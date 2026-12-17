@@ -1,0 +1,4 @@
+X1 | look 7 | readable on a phone Y | feels like a Roblox game Y | memorable Y | eye is sick, tentacle is cool
+X2 | look 6 | readable on a phone Y | feels like a Roblox game Y | memorable Y | anchor in the I, pirate vibes
+PICK | X1 | Eye and tentacle feel like a monster game; more memorable hook.
+FIX | X1 | Make the eye blink or glow in the first 0.3s so the hook hits sooner.

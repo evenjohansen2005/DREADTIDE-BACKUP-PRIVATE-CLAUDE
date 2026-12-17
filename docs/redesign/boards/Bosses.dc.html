@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wanted board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2A1A0E}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.p{position:relative;background:#EFDDB2;border:2px solid #3A2A18;box-shadow:inset 0 0 18px rgba(110,70,20,.5),0 5px 0 rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;color:#2A1E14;padding:5px 6px 6px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #3A2412; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/671d8663162932a419a7e38378d4e5e2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(0) brightness(.45) sepia(.35)">
+  <div style="position: absolute; left: 24px; right: 24px; top: 16px; bottom: 16px; border-radius: 10px; background: repeating-linear-gradient(90deg, #6A4426 0 118px, #5E3C20 118px 120px); border: 6px solid #3A2412; box-shadow: inset 0 0 40px rgba(0,0,0,.5)"></div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: center; align-items: baseline; gap: 14px">
+    <span class="lg" style="font-size: 40px; color: #FFE7A0">WANTED BOARD</span>
+    <span style="font-size: 14px; font-weight: 800; color: #F4E8CC">18 arc bosses · {{caption}}</span>
+  </div>
+
+  <div style="position: absolute; left: 44px; right: 44px; top: 82px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px 10px">
+    <sc-for list="{{bosses}}" as="b" hint-placeholder-count="18">
+      <div class="p" style="{{b.tilt}}">
+        <span style="position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F26A6E, #8A1418); border: 2px solid #0B1020"></span>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1">WANTED</span>
+        <div style="width: 100%; height: 150px; margin: 3px 0; background: linear-gradient(180deg,#CBB384,#B39563); border: 2px solid #2A1E14; display: flex; align-items: flex-end; justify-content: center; overflow: hidden">
+          <sc-if value="{{b.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{b.img}}" alt="{{b.name}}" style="{{b.imgStyle}}"></sc-if>
+          <sc-if value="{{b.noImg}}" hint-placeholder-val="{{ false }}"><span style="align-self: center; font-size: 11px; font-weight: 800; color: #5A4630; text-align: center; padding: 0 4px">render coming</span></sc-if>
+        </div>
+        <span style="font-size: 11px; font-weight: 900; text-align: center; line-height: 1.1; min-height: 24px; display: flex; align-items: center">{{b.name}}</span>
+        <span style="font-size: 10px; font-weight: 800; color: #5A4630">ARC {{b.n}}</span>
+        <sc-if value="{{b.beaten}}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; left: 6px; top: 60px; transform: rotate(-18deg); font-family: 'Luckiest Guy', cursive; font-size: 20px; color: #C8202A; border: 3px solid #C8202A; border-radius: 6px; padding: 0 6px; opacity: .9">DEFEATED</span>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"gallery":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // gallery mode shows every boss; off = what an arc-4 player sees (beaten stamped, later ones in shadow)
+    const gallery = this.props.gallery ?? true;
+    const B = [
+      ['Captain Ironaxe', '871d0a233243b1f595c529b3aa54ba25'], ['The Clown', '2b76b4986d5c2beb9bc71eb964abed75'], ['The Black Cat', '663e9af73d4b4db1fa577e213e5a3bce'],
+      ['The Armored Pirate', '0013331a0db5b0b38fd0e3b54e49b006'], ['Shark Captain', '279c4823352bbf9364e9384b597c614a'], ['The Smoke Marine', 'fa4efdc485583c1355d05a36b217a7c7'],
+      ['The Tin King', '116a8d416141755d03d3c57407369710'], ['The Sand Warlord', '2e0781a74b44524ea89184f6bc2a757d'], ['The Thunder God', 'd1936ca44daf644d8511827afdd1b174'],
+      ['The Leopard Assassin', '9d2cb8ab1cfa24fee4a4196373e8cdcb'], ['The Shadow Warlord', 'ab085aaf8a3dd042eaed31b6d00475a4'], ['The Light Admiral', 'fa39373eaa82ec686ffc554d86921578'],
+      ['The Magma Admiral', '24ebb17f04799baf31b3893c55eba8be'], ['The Steroid Shark', '1447d9c944f9800d314292275ae39641'], ['The Gas Scientist', ''],
+      ['The String Warlord', 'ae997ee01d1ce1d35efb953ea4c588de'], ['The Soul Empress', 'c6ebe6a015e0c235fa5493232d012df5'], ['The Dragon Emperor', ''],
+    ];
+    const bosses = B.map(([name, id], i) => {
+      const n = i + 1, beaten = !gallery && n <= 3, hidden = !gallery && n > 4;
+      return {
+        n, name: hidden ? '???' : name, img: id ? '/_blob/' + id : '', hasImg: !!id, noImg: !id, beaten,
+        imgStyle: 'height:148px;object-fit:contain;filter:sepia(.55) contrast(1.1) brightness(.95)' + (hidden ? ' brightness(0)' : '') + (beaten ? ' grayscale(.4)' : ''),
+        tilt: 'transform:rotate(' + [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.5, -1][i % 9] + 'deg)',
+      };
+    });
+    return { bosses, caption: gallery ? 'gallery view (Tweaks: turn off for the in-game view)' : 'in-game view for an arc 4 player' };
+  }
+}
+</script>
+</body>
+</html>

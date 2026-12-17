@@ -1,0 +1,52 @@
+JUDGE J-o2 | PERSONA: close friend of the developer | CONTEXT: SOME (small team, 2D pixel pirate game for Roblox, not out yet)
+Order watched: C06 C07 C08 C09 C01 C02 C03 C04 C05
+
+C06 (8.0 s, the crate with an eye)
+Works: the eye opening in the crate at 3.75 and glancing around from 4.0 to 5.0 is cute-creepy, and the little gasp at 5.5 is a nice touch.
+Doesn't: the first 1.1 s is a thin line in dark, empty water, so a stranger has nothing to look at. Then the crate just hangs there ("pulled up a crate", 2.3-3.4). "The eye blinked" is a weak payoff: it blinks once and the logo comes. The explosion is only a sound over the logo; nothing on screen blows up. There's no pirate and no game in it.
+Lost me: 2.5 (crate hanging, waiting for something to happen).
+
+C07 (6.8 s, the pearl that looks back)
+Works: short and tight. The pearl rises out of the chest, rolls across the floor and turns to show its pupil (2.5-3.0). That's real motion with a real surprise, the best small reveal in the set.
+Doesn't: frame 0.0 is a washed-out beige flash, which is a bad first frame. The chest is small and the top half of the screen is empty dark wall. It says "gold, rubies" but I can't see any rubies. "Pull it anyway" at 4.8 confused me: pull what? If it's a gacha joke, put a lever or a button on screen.
+Lost me: I didn't drift off, but at 4.8 I lost what it meant.
+
+C08 (12.5 s, the screen cracks)
+Works: the first one that shows the actual game: the deck, the hero against the brute, damage numbers, and it looks polished. A crack in the screen with a giant sea eye behind the glass (5.5-7.75) is the coolest concept here.
+Doesn't: the crack is already on screen at 0.0, so "the screen cracks" describes something that already happened. It should break ON the 151 hit. The fight is tiny and busy behind the web, hard to read on a phone. Then the logo sits still from 8.0 to 12.5: 4.5 s of nothing.
+Lost me: 8.4 (static logo).
+
+C09 (8.8 s, 26 million luck)
+Works: the best hook. A huge red eye opens at 0.1 and a number climbs every frame, exactly what Roblox RNG kids stare at. "Calamity / beyond mythical / 1 in 80,000" is their language, and "I was fishing." is a good deadpan ending. It also shows a real loot system.
+Doesn't: from 1.1 to 3.25 the cuts come so fast (black, silhouette, anglerfish, orange flash, red gem) that I couldn't tell what I was seeing. The voice says "26 million" at 0.1-1.9, so the climb has no suspense. x31.6, x9,200,000 and LUCK are three numbers on screen at once. The item card (5.75-7.0) is too small to read, and the Great Wave weapon is on screen for barely a second.
+Lost me: I didn't drift off, but I was confused at 3.0.
+
+C01 (8.8 s, the breathing chest)
+Works: the best script and voice. "Don't touch it. Don't touch it." and "Okay, it is definitely breathing." sound like a real person reacting, and it's funny. The mimic chest with tentacles and coral is my favourite design, and the eyes in the lid gap at 5.75 are a good scare.
+Doesn't: it's dark and muddy, the chest is small, and the breathing is too subtle to see on a phone. Nothing moves from 0.0 to 1.0, and it's the same shot from 1.7 to 5.5. The ending doesn't pay off: a glass-shatter sound, a blur, the logo, and the chest never does anything. No "coming soon" appears before it ends.
+Lost me: 2.9 (the second "don't touch it" on the same frame).
+
+C02 (8.9 s, C01 without the voice)
+Works: the same nice chest.
+Doesn't: without the voice it's a dark slideshow with captions and a rumble. It proves the voice was carrying C01. Nothing here makes me want to post it over C01.
+Lost me: 1.7.
+
+C03 (11.6 s, the goldfish and its mom)
+Works: the only real joke here, with a setup, a twist and a punchline: I caught a fish, it's looking past me, that's its mom, I put it back. The wide shot of the tiny boat with the giant mom rising behind it (7.0-9.25) is the best shot of all nine. The bright colours stand out after all the dark ones, and "1 in 80,000" at 0.5 tells me it's rare.
+Doesn't: the one-eyed fish with the hook on its head looks odd at first. 2.6-3.4 is a dead beat (no voice, same zoom). The mom is murky green under the water at 5.0-5.25, so the reveal takes a moment to read. Still no ship, crew or gameplay.
+Lost me: I didn't (slight sag at 3.0).
+
+C04 (6.3 s, goldfish don't look at people)
+Works: a clean, bright pixel fish, nicer than C03's, and it's short.
+Doesn't: it's a setup with no punchline: "goldfish don't look at people", then the logo. The fish just hangs on the line for 1.5 s, and the squint at 3.5 is the only acting. The explosion goes off on the logo, not on the fish. It feels like it was cut before the end.
+Lost me: 1.2.
+
+C05 (6.8 s, C04 with an eye close-up first)
+Works: opening on the big eye is a better first-frame idea than C04's wide fish.
+Doesn't: frame 0.0 is washed out and there's no voice until 0.7. At 0.5 it cuts away from the eye to the same wide fish, then zooms back to the eye at 2.25, so the cold open gets used twice. It has the same missing payoff as C04.
+Lost me: 1.5.
+
+OVERALL
+Best: C09 (eye and climbing number from 0.1 s, shows the loot game), C03 (a real joke with a punchline, and the tiny boat against the giant mom is the best shot), C08 (real combat on screen; the cracked screen is the coolest idea).
+Problems: 1) Seven of nine never show the game. I know it's a pirate game and barely saw a pirate, ship or crew. 2) The payoff lands on the logo: the explosion or shatter is a sound over a title card, C08 holds the logo for 4.5 s, and there are two different logos. 3) It's the same "something looks back" joke nine times, and most open on a still, dark or washed-out frame.
+Next: C03's story inside the game: catch the 1-in-80,000 fish, its mom hits the ship, you fight her, and the loot counts up like C09. Motion at 0.0, payoff on screen, logo for 1.5 s.

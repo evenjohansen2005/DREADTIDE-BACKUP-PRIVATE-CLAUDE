@@ -1,0 +1,11 @@
+{
+ "fails": [],
+ "dead": [],
+ "clicks": 188,
+ "errors": {
+  "pageerror": [],
+  "console": [],
+  "failed": []
+ },
+ "fps": 62
+}

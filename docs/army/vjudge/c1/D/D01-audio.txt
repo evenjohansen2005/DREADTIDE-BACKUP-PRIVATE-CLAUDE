@@ -1,0 +1,7 @@
+D01: length 8.1 s; loudness I:         -15.3 LUFS Peak:       -2.0 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.22- 1.22 s: The sea has a neck.
+ 2.12- 3.10 s: Today it is cut.
+ 3.12- 4.72 s: [water splashing]
+ 4.78- 6.70 s: Please do not discuss this with the sea.
+ 6.70- 8.04 s: [water splashing]

@@ -1,0 +1,100 @@
+G14-03 | 6 | Y | big number, funny line
+G03-35 | 5 | N | numbers with no context
+G16-31 | 6 | Y | creepy pulsing fruit, want more
+G19-09 | 4 | N | loud fishing bit, boring
+G14-48 | 4 | N | random mashup, no reason
+G03-48 | 6 | Y | eclipse whale looks scary
+G20-40 | 2 | N | testing-your-games cringe
+G17-38 | 7 | Y | slow stare, horror build
+G04-41 | 3 | N | just a logo
+G19-40 | 6 | Y | captain face funny
+G15-27 | 3 | N | guess game, dull
+G08-03 | 5 | N | tier list, seen it
+G18-14 | 6 | Y | creepy initials on blade
+G14-22 | 3 | N | rods, dull
+G12-26 | 3 | N | stamp, nothing happens
+G02-17 | 5 | N | funny but testing cringe
+G02-31 | 8 | Y | giant face, boat tiny
+G07-35 | 7 | Y | door horror, crew warns
+G05-36 | 7 | Y | monster in dark, scary
+G19-21 | 7 | Y | slow blink is creepy
+G14-45 | 3 | N | logo again, boring
+G11-33 | 6 | Y | staring fish in dark
+G18-45 | 4 | N | logo puzzle, meh
+G10-27 | 6 | Y | wants to know her secret
+G07-13 | 4 | N | rate my thing, eh
+G15-10 | 3 | N | rods, boring
+G19-18 | 5 | N | rod reaction, mild
+G19-45 | 6 | Y | creepy talking bubble, funny
+G11-10 | 6 | Y | sandwich lol, funny
+G13-46 | 5 | N | "me when" meme cringe
+G08-19 | 4 | N | boarder list, meh
+G01-23 | 4 | N | rod stats, boring
+G18-01 | 7 | Y | duck under red eye, weird
+G20-06 | 5 | N | chest talking, confusing
+G05-22 | 5 | N | sea king shadow ok
+G15-37 | 4 | N | asks my luck, eh
+G16-48 | 2 | N | testing cringe, crew bad
+G12-01 | 4 | N | chest lid, no scare
+G17-11 | 4 | N | boarders talk, dumb
+G10-21 | 3 | N | shop bait, nah
+G12-31 | 7 | Y | eclipse hum, spooky
+G17-15 | 7 | Y | eyes open at night
+G13-34 | 6 | Y | face does not flinch, fight
+G03-50 | 4 | N | confusing logos and numbers
+G16-34 | 6 | Y | kraken tentacle from reef
+G04-45 | 5 | N | too fast to see
+G15-11 | 3 | N | pause gimmick, cringe
+G07-34 | 6 | Y | frozen rain, cool
+G03-34 | 5 | N | crack effect, confusing
+G13-33 | 4 | N | "try it yourself" cringe
+G13-50 | 2 | N | lore testing, text only
+G03-30 | 3 | N | rod tier list, no
+G14-47 | 6 | Y | vortex and fish flying out
+G08-34 | 6 | Y | black one scary
+G09-26 | 4 | N | crack effect, eh
+G11-37 | 4 | N | quest in crate, dumb
+G16-20 | 4 | N | crab boom, dumb
+G05-43 | 4 | N | guess damage, no
+G04-11 | 5 | N | rainbow fish meh
+G12-25 | 3 | N | bell loop, boring
+G01-15 | 7 | Y | slow shell opening, tense
+G02-43 | 3 | N | tea shelf, no
+G10-15 | 2 | N | begging for comments
+G09-14 | 4 | N | before/after, meh
+G20-42 | 3 | N | question cringe, nothing
+G01-29 | 4 | N | whisper, ok
+G18-37 | 6 | Y | oil trail, secret leads somewhere
+G16-49 | 3 | N | testing, confusing
+G15-36 | 3 | N | game show, cringe
+G13-18 | 8 | Y | lantern face, creepy
+G19-22 | 6 | Y | face watches crew, creepy
+G18-02 | 7 | Y | horizon eye, creepy
+G20-33 | 3 | N | logo talking, cringe
+G03-20 | 5 | N | lucky guy, eh
+G20-32 | 4 | N | oath story, nah
+G04-43 | 7 | Y | lights out, lure glows
+G03-29 | 4 | N | dice, confusing
+G09-16 | 6 | Y | sad fish, funny
+G11-05 | 4 | N | testing line ruins sea king
+G19-50 | 5 | N | sad ending, meh
+G18-22 | 4 | N | pearl trick, meh
+G18-03 | 7 | Y | "don't go below" creepy rule
+G14-01 | 8 | Y | skill looks big, 52 boarders
+G04-07 | 3 | N | rate fish, boring
+G17-45 | 6 | Y | logo eye opens, creepy
+G02-37 | 4 | N | speedrun, lure dumb
+G09-13 | 5 | N | fake-out, mild
+G10-06 | 3 | N | comment bait, begging
+G16-46 | 2 | N | testing cringe
+G05-03 | 8 | Y | red eye deep in trench
+G05-35 | 6 | Y | skeleton hand, creepy
+G06-36 | 3 | N | testing, nothing shown
+G17-10 | 4 | N | long junk story, boring
+G18-27 | 5 | N | negative pearls, meh
+G12-32 | 5 | Y | shell opens, pearl glows
+G11-47 | 5 | N | talking about me, eh
+G07-49 | 5 | N | fight, dull
+G15-30 | 4 | N | pause gimmick, meh
+G06-37 | 5 | N | montage too fast
+G11-18 | 5 | N | chest talking, cute

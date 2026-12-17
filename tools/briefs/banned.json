@@ -1,0 +1,7 @@
+{
+  "_why": "Ideas he REJECTED that keep coming back. A line that names one is allowed only if it also says it is rejected (see 'ok'). Add new rows from DISLIKES.md. Written 2026-12-17 after his 272: 'WHY IS WANTED POSTER IN YOUR FILES?'",
+  "banned": [
+    {"name": "wanted poster", "re": "wanted[ -]?posters?|wanted[ -]wall|wanted[ -]deck|wanted[ -]board|bounty[ -]bills?|wanted[ -]sign|dead or alive", "entry": 32, "his": "Definitively move away frm the wanted poster, wanted poster is ass."}
+  ],
+  "ok": "reject|rejected|is ass|not a wanted|no wanted|never a wanted|banned|DISLIKE|\\(32\\)|entry 32|his 32|HIS 32"
+}

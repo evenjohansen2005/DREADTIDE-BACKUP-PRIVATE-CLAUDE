@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>look tournament</title><body style="margin:0;background:#123"><canvas id="c"></canvas>
+<script src="../creatures.js"></script><script src="../looks.js"></script>
+<script>
+// rows = kinds, columns = looks; under each a game-size copy and the black shape. ?k=shark,koi&l=flat,cel&w=330
+var P = new URLSearchParams(location.search), ids = (P.get('k') || 'shark,koi,sardine,angler,puffer,kraken').split(','), looks = (P.get('l') || 'flat,cel,celbold,chunky,soft,softnoline,sticker,pixel').split(','), CW = +(P.get('w') || 330), CH = Math.round(CW * .78);
+var c = document.getElementById('c'), x; c.width = 90 + looks.length * CW; c.height = 40 + ids.length * CH; x = c.getContext('2d');
+var g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, '#2ab3c4'); g.addColorStop(.5, '#1a6f96'); g.addColorStop(1, '#0d2c5c'); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+x.fillStyle = '#fff'; x.font = 'bold 20px sans-serif'; looks.forEach(function (l, j) { x.fillText(l, 90 + j * CW + 10, 26); });
+var T0 = performance.now(), cost = {};
+ids.forEach(function (id, i) {
+  var sp = CREATURES.by[id], b = CREATURES.box(sp, 1.3), u = Math.min((CW - 70) / (b.x1 - b.x0), (CH * .62) / (b.y1 - b.y0));
+  x.fillStyle = '#fff'; x.font = '15px sans-serif'; x.save(); x.translate(22, 40 + i * CH + CH * .5); x.rotate(-Math.PI / 2); x.textAlign = 'center'; x.fillText(sp.name, 0, 0); x.restore();
+  looks.forEach(function (l, j) {
+    var t = performance.now(), im = LOOKS.LOOKS[l](sp, .13, u, 1.3), X = 90 + j * CW, Y = 40 + i * CH; cost[l] = (cost[l] || 0) + performance.now() - t;
+    x.drawImage(im, X + (CW - im.width) / 2, Y + (CH * .68 - im.height) / 2);
+    var s = Math.min(1, (sp.px * 1.0) / (im.width)) ; s = Math.min(s, .42); x.imageSmoothingQuality = 'high'; x.drawImage(im, X + 20, Y + CH * .70, im.width * s, im.height * s);          // about the size it has in the water
+    var bl = document.createElement('canvas'); bl.width = im.width; bl.height = im.height; var bx = bl.getContext('2d'); bx.drawImage(im, 0, 0); bx.globalCompositeOperation = 'source-in'; bx.fillStyle = '#061426'; bx.fillRect(0, 0, bl.width, bl.height);
+    x.drawImage(bl, X + CW * .58, Y + CH * .70, im.width * .3, im.height * .3);
+  });
+});
+window.DONE = { ms: Math.round(performance.now() - T0), cost: cost };
+</script>

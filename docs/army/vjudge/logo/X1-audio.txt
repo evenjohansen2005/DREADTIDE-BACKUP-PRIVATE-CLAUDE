@@ -1,0 +1,3 @@
+X1: length 4.6 s; loudness I:         -20.2 LUFS Peak:       -3.6 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.10- 2.34 s: [Musik]

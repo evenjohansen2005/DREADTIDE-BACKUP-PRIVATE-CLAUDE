@@ -1,0 +1,15 @@
+/* brief 090: the bag and its strip (only with ?loot=1). Stage px (the #stage is 1280 x 720). */
+#pl-bag{position:absolute;width:64px;height:64px;z-index:40;cursor:pointer;touch-action:manipulation}
+#pl-bag canvas{width:64px;height:64px;image-rendering:pixelated;display:block;filter:drop-shadow(0 3px 0 rgba(5,3,10,.55))}
+#pl-bag .pl-n{position:absolute;right:-6px;bottom:-4px;min-width:30px;height:28px;padding:0 5px;box-sizing:border-box;background:#140C1C;border:2px solid #FFD23C;color:#FFF4D8;font:24px/24px 'Jersey 25',monospace;text-align:center;display:none}
+#pl-bag.has .pl-n{display:block}
+#pl-bag.bump canvas{animation:plbump .45s steps(6)}
+@keyframes plbump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-6px) scale(1.12,.92)}60%{transform:translateY(2px) scale(.94,1.06)}100%{transform:none}}
+#pl-strip{position:absolute;right:14px;top:190px;z-index:40;display:none;gap:6px;padding:8px;background:#141A44;border:3px solid #FFD23C;box-shadow:0 0 0 3px #05030A}
+#pl-strip.open{display:flex}
+.pl-slot{position:relative;width:64px;height:64px;background:var(--rd);border:3px solid var(--rc);box-sizing:content-box;cursor:pointer}
+.pl-slot canvas{width:64px;height:64px;image-rendering:pixelated;display:block}
+.pl-slot.on{box-shadow:0 0 0 3px #FFD23C,0 0 14px 4px rgba(255,210,60,.6)}
+.pl-slot.pick{animation:plpick .3s steps(4)}
+@keyframes plpick{50%{transform:translateY(-6px)}}
+.pl-gr{position:absolute;left:2px;top:-2px;font:22px/22px 'Jersey 25',monospace;color:#FFF4D8;text-shadow:2px 2px 0 #05030A}

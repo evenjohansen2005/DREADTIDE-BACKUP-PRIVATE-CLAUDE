@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battle Pass</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+@keyframes shine{0%{transform:translateX(-120px) rotate(20deg)}60%,100%{transform:translateX(520px) rotate(20deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #46D278,0 0 18px rgba(70,210,120,.5)}50%{box-shadow:0 0 0 3px #46D278,0 0 30px rgba(70,210,120,.2)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/7f4a390fd2c2020234b62ef832e3e8dc" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: hue-rotate(-20deg) saturate(1.2)">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,28,.35) 0%, rgba(10,12,28,.6) 30%, rgba(8,12,24,.94) 48%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div role="tablist" aria-label="Rewards" style="position: absolute; left: 40px; top: 78px; display: flex; gap: 6px">
+    <a href="Daily.dc.html" role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 4px 0 #060B16; color: #EEF2F8; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center">DAILY</a>
+    <a href="BattlePass.dc.html" role="tab" aria-selected="true" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #4A2C04; background: linear-gradient(180deg,#FFE7A0,#F0A21E); box-shadow: 0 4px 0 #4A2C04; color: #3A2205; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center">BATTLE PASS</a>
+  </div>
+
+  <!-- Season banner -->
+  <section aria-label="Season 1: Rookie Voyage" style="position: absolute; left: 40px; right: 40px; top: 130px; height: 150px; display: flex; align-items: center; gap: 20px">
+    <img src="/_blob/e7a3dd8f0fc4f59273c81305d641d1d8" alt="" style="width: 130px; filter: drop-shadow(0 6px 6px rgba(0,0,0,.6))">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span class="cap" style="color: #FFE7A0">SEASON 1 · 7 DAYS LEFT</span>
+      <span class="lg" style="font-size: 56px; line-height: .95; color: #FFFFFF">ROOKIE VOYAGE</span>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px">
+        <span class="lg2" style="font-size: 22px; color: #FFC93F">TIER 7</span>
+        <div style="width: 300px; height: 14px; border-radius: 999px; background: #0A1222; border: 2px solid #04070F; overflow: hidden"><div style="width: 70%; height: 100%; background: linear-gradient(180deg,#FFE07A,#E89A1C)"></div></div>
+        <span style="font-size: 13px; font-weight: 800; color: #DCE4F0">8,400 / 12,000 XP</span>
+      </div>
+    </div>
+    <div style="flex: 1"></div>
+    <div style="display: flex; flex-direction: column; gap: 8px; align-items: stretch">
+      <button style="position: relative; overflow: hidden; height: 60px; padding: 0 22px; border-radius: 12px; border: 3px solid #4A2C04; background: linear-gradient(180deg,#FFE7A0,#FFC93F 48%,#F0A21E); box-shadow: 0 6px 0 #4A2C04, inset 0 3px 0 rgba(255,255,255,.55); display: flex; align-items: center; gap: 10px">
+        <img src="/_blob/419621449c7430cb8816b3ec4c838381" alt="" style="width: 40px">
+        <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05">
+          <span class="lg2" style="font-size: 22px; color: #FFFFFF; -webkit-text-stroke: 3px #4A2C04; text-shadow: 0 3px 0 #4A2C04">GO PREMIUM</span>
+          <span style="font-size: 12px; font-weight: 900; color: #3A2205">Every tier's gold reward · +25% pass XP</span>
+        </span>
+        <span style="position: absolute; top: -20px; left: 0; width: 40px; height: 110px; background: rgba(255,255,255,.35); animation: shine 2.6s ease-in-out infinite"></span>
+      </button>
+      <button style="height: 38px; border-radius: 10px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 4px 0 #060B16; color: #EEF2F8; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 6px">SKIP A TIER <img src="/_blob/d0f6cc0b47f8e85766466e57ab4bf72f" alt="" style="width: 20px">50</button>
+    </div>
+  </section>
+
+  <!-- Track -->
+  <section aria-label="Tiers 5 to 12" style="position: absolute; left: 40px; right: 40px; top: 296px; height: 300px">
+    <div style="position: absolute; left: 0; top: 0; width: 92px; height: 300px; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 0 22px">
+      <span class="lg2" style="font-size: 18px; color: #DCE4F0">FREE</span>
+      <span class="lg2" style="font-size: 18px; color: #FFC93F">PREMIUM</span>
+    </div>
+    <div style="position: absolute; left: 100px; right: 0; top: 140px; height: 8px; border-radius: 999px; background: #0A1222; border: 2px solid #04070F"><div style="width: 34%; height: 100%; background: linear-gradient(90deg,#FFE07A,#F0A21E)"></div></div>
+    <div style="position: absolute; left: 100px; right: 0; top: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{tiers}}" as="t" hint-placeholder-count="8">
+        <div style="display: flex; flex-direction: column; align-items: stretch; gap: 8px">
+          <div style="{{t.freeStyle}}">
+            <img src="{{t.fIcon}}" alt="" style="width: 50px; height: 46px; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,.5))">
+            <span style="font-size: 12px; font-weight: 900; text-align: center; line-height: 1.2">{{t.free}}</span>
+            <span style="{{t.fTag}}">{{t.fLabel}}</span>
+          </div>
+          <div style="height: 26px; display: flex; align-items: center; justify-content: center"><span style="{{t.numStyle}}">{{t.n}}</span></div>
+          <div style="{{t.premStyle}}">
+            <img src="{{t.pIcon}}" alt="" style="width: 50px; height: 46px; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,.5))">
+            <span style="font-size: 12px; font-weight: 900; text-align: center; line-height: 1.2">{{t.prem}}</span>
+            <svg width="14" height="16" viewBox="0 0 12 14" style="position: absolute; right: 6px; top: 6px" aria-label="Premium only" role="img"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#FFC93F"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#FFC93F" stroke-width="1.8" fill="none"></path></svg>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- How to earn XP -->
+  <div style="position: absolute; left: 40px; right: 40px; top: 604px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; color: #C9D6EC">
+    <span class="cap">PASS XP</span>
+    <span>Daily task 150-400</span><span style="color: #46648F">·</span><span>Dungeon floor 150</span><span style="color: #46648F">·</span><span>Fight win 120</span><span style="color: #46648F">·</span><span>Job cycle 75</span><span style="color: #46648F">·</span><span>Reroll 25</span>
+    <div style="flex: 1"></div>
+    <button style="height: 30px; padding: 0 12px; border-radius: 8px; border: 2px solid #0A3A1C; background: linear-gradient(180deg,#9BF2B6,#25A85A); box-shadow: 0 2px 0 #0A3A1C; color: #06240F; font-size: 13px; font-weight: 900">CLAIM ALL (1)</button>
+  </div>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const coin = '/_blob/0806f85d47696dd822ff387f42d6f49b', dice = '/_blob/4e457654b0d4c283809e9190df467ba6', gift = '/_blob/e0dc105761403faef81913e689ad0e0a', chest = '/_blob/6fd91faa489a348f2b8587faf22464ab';
+    // real tiers 5-12 (LiveContent.BattlePass, season 1)
+    const T = [
+      [5, '1M + all 2', chest, '3M + all 3', chest], [6, '2 Weapon', dice, '4 Fruit', dice], [7, '750K Beli', coin, '3M Beli', coin],
+      [8, '2 Style + 1 Bloodline', dice, '4 Bloodline + 3 Weapon', dice], [9, '1M Beli', coin, '4M + 2 Style', coin], [10, '2M + all 3', gift, '10M + all 5', chest],
+      [11, '2 Bloodline', dice, '4 Weapon', dice], [12, '1.5M Beli', coin, '5M Beli', coin],
+    ];
+    const cur = 7;
+    const box = 'position:relative;height:122px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;box-sizing:border-box;';
+    const tiers = T.map(([n, free, fIcon, prem, pIcon]) => {
+      const claimed = n < cur, ready = n === cur, big = n === 10;
+      return {
+        n, free, prem, fIcon, pIcon,
+        fLabel: claimed ? 'CLAIMED' : ready ? 'CLAIM' : '',
+        fTag: claimed ? 'font-size:10px;font-weight:900;color:#7BEA9F' : ready ? 'font-size:11px;font-weight:900;color:#06240F;background:#4CD67E;border-radius:5px;padding:0 6px' : 'display:none',
+        freeStyle: box + (ready ? 'border:2px solid #0A3A1C;background:rgba(70,210,120,.15);animation:pulse 1.6s ease-in-out infinite' : claimed ? 'border:2px solid #1F6E3C;background:rgba(9,15,30,.6);opacity:.7' : big ? 'border:2px solid #6A2AB8;background:rgba(175,90,255,.14)' : 'border:2px solid #22324F;background:rgba(9,15,30,.7)'),
+        premStyle: box + 'border:2px solid ' + (big ? '#FFC93F' : '#6A4A10') + ';background:linear-gradient(180deg,rgba(255,196,64,.18),rgba(60,40,10,.7))',
+        numStyle: "font-family:'Luckiest Guy',cursive;font-size:18px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;color:" + (n <= cur ? '#FFC93F' : '#8A98B0') + ';' + (n === cur ? 'background:#0A1222;border:2px solid #FFC93F;border-radius:999px;padding:0 10px' : ''),
+      };
+    });
+    return { tiers };
+  }
+}
+</script>
+</body>
+</html>

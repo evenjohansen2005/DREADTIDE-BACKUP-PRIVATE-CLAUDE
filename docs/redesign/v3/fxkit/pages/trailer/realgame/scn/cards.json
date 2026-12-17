@@ -1,0 +1,1 @@
+{"url":"http://127.0.0.1:8765/fxkit/pages/fight/lab/slice2/index.html?loot=1","seed":7,"pre":21000,"dur":21000,"fps":30,"preActs":[[0,"SLICE.setAuto(false);"]],"acts":[[1200,"SLICE.tap(0)"],[1300,"SLICE.tap(1)"],[1400,"SLICE.tap(2)"],[1500,"SLICE.tap(3)"]]}

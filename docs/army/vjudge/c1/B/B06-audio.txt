@@ -1,0 +1,8 @@
+B06: length 15.3 s; loudness I:         -15.0 LUFS Peak:       -1.9 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.14- 1.58 s: I pressed Skyfire Salute.
+ 1.68- 3.78 s: 99,999.
+ 4.20- 4.94 s: My crew screamed.
+ 5.52- 6.46 s: The sky screamed.
+ 7.36- 8.44 s: The fish did not scream.
+ 9.02-10.26 s: The fish is just looking at me.

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skills: the dojo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.tok{transition:filter .16s}.tok:hover{filter:brightness(1.22) drop-shadow(0 0 8px rgba(255,255,255,.5))}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: 100% 100%; {{bgStyle}}"></div>      <!-- the painting as a plain picture: seen until the live stage has started, and if it cannot start -->
+  <!-- the dojo: the seal on the floor holds your moves, the dummy takes them -->
+  <canvas id="gx" width="1280" height="720" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px"></canvas>
+  <div style="position: absolute; left: 0; top: 0; width: 470px; height: 720px; background: linear-gradient(90deg, rgba(6,5,18,.86), rgba(6,5,18,.74) 72%, rgba(6,5,18,0)); pointer-events: none"></div>
+
+  <!-- the seal, lit: two rings of light turning over the carved one -->
+  <div style="position: absolute; left: 450px; top: 262px; width: 480px; height: 480px; transform: scaleY(.40); pointer-events: none">
+    <div style="position: absolute; inset: 0; border-radius: 50%; border: 3px dashed rgba(217,184,255,.75); box-shadow: 0 0 26px rgba(175,90,255,.8), inset 0 0 26px rgba(175,90,255,.45); {{ringA}}"></div>
+    <div style="position: absolute; inset: 62px; border-radius: 50%; border: 2px dotted rgba(255,231,160,.7); {{ringB}}"></div>
+  </div>
+
+  <div style="position: absolute; left: 24px; top: 12px; pointer-events: none">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 36px; line-height: 1; letter-spacing: 2px; color: #fff; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill">THE DOJO</div>
+    <div style="font-size: 13.5px; font-weight: 800; color: #F3E8FF; margin-top: 2px">Rehearse the fight before it happens.</div>
+  </div>
+
+  <!-- what you can choose from: every move of the three things you have equipped, and the ones that are always yours -->
+  <div style="position: absolute; left: 24px; top: 76px; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2.2px; font-weight: 700; color: #FFE7A0; pointer-events: none">CHOOSE FROM THESE  ·  TAP A MOVE TO ADD IT</div>
+  <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+    <div style="position: absolute; left: 16px; width: 430px; height: 100px; border-radius: 14px; box-sizing: border-box; pointer-events: none; {{r.style}}">
+      <div style="position: absolute; left: 8px; top: 12px; width: 62px; height: 62px; border-radius: 50%; {{r.halo}}"></div>
+      <div style="position: absolute; left: 11px; top: 15px; width: 56px; height: 56px; background-repeat: no-repeat; {{r.icon}}"></div>
+      <div style="position: absolute; left: 0; top: 78px; width: 80px; text-align: center; font-family: Michroma, sans-serif; font-size: 6.5px; letter-spacing: 1.2px; font-weight: 700; color: #C9D6EC; white-space: nowrap">{{r.kind}}</div>
+      <div style="position: absolute; left: 92px; top: 6px; font-family: 'Luckiest Guy', cursive; font-size: 11.5px; line-height: 1; letter-spacing: .6px; white-space: nowrap; {{r.nameStyle}}">{{r.name}}</div>
+    </div>
+  </sc-for>
+  <sc-for list="{{ars}}" as="m" hint-placeholder-count="14">
+    <button class="tok" aria-label="Add this move, or read it" onClick="{{m.tap}}" style="position: absolute; width: 60px; height: 76px; border: 0; padding: 0; background: transparent; {{m.style}}">
+      <div style="position: absolute; left: 3px; top: 0; width: 54px; height: 54px; border-radius: 50%; pointer-events: none; {{m.ring}}"></div>
+      <div style="position: absolute; left: 8px; top: 5px; width: 44px; height: 44px; border-radius: 50%; pointer-events: none; {{m.gem}}"></div>
+      <div style="position: absolute; left: 17px; top: 12px; width: 26px; height: 26px; background-repeat: no-repeat; background-size: 26px 26px; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); {{m.icon}}"></div>
+      <div style="position: absolute; left: 4px; top: 41px; width: 52px; height: 17px; border-radius: 9px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 11px; letter-spacing: .3px; background: #0B0F22; color: #fff; pointer-events: none; {{m.plate}}">{{m.num}}</div>
+      <div style="position: absolute; left: -11px; right: -11px; top: 60px; height: 20px; overflow: hidden; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 9.5px; line-height: 1; letter-spacing: .2px; pointer-events: none; {{m.nameStyle}}">{{m.name}}</div>
+      <div style="position: absolute; left: 36px; top: -3px; height: 15px; padding: 0 5px; border-radius: 6px; display: flex; align-items: center; font-family: 'Luckiest Guy', cursive; font-size: 9px; letter-spacing: .3px; white-space: nowrap; pointer-events: none; {{m.tagStyle}}">{{m.tag}}</div>
+    </button>
+  </sc-for>
+
+  <!-- the seal: the moves you bring, and the light between two that work together -->
+  <sc-for list="{{links}}" as="l" hint-placeholder-count="2"><div style="position: absolute; border-radius: 3px; transform-origin: 0 50%; pointer-events: none; {{l.style}}"></div></sc-for>
+  <sc-for list="{{socks}}" as="k" hint-placeholder-count="6">
+    <button class="tok" aria-label="A move on the seal" onClick="{{k.tap}}" style="position: absolute; width: 76px; height: 100px; border: 0; padding: 0; background: transparent; {{k.style}}">
+      <div style="position: absolute; left: 3px; top: 0; width: 70px; height: 70px; border-radius: 50%; pointer-events: none; {{k.ring}}"></div>
+      <div style="position: absolute; left: 9px; top: 6px; width: 58px; height: 58px; border-radius: 50%; pointer-events: none; {{k.gem}}"></div>
+      <div style="position: absolute; left: 21px; top: 14px; width: 34px; height: 34px; background-repeat: no-repeat; background-size: 34px 34px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); {{k.icon}}"></div>
+      <div style="position: absolute; left: 7px; top: 53px; width: 62px; height: 20px; border-radius: 10px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: .3px; background: #0B0F22; color: #fff; pointer-events: none; {{k.plate}}">{{k.num}}</div>
+      <div style="position: absolute; left: -22px; right: -22px; top: 77px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 12px; line-height: 1; letter-spacing: .3px; white-space: nowrap; text-shadow: 0 1px 5px #05060E, 0 0 3px #05060E; pointer-events: none; {{k.nameStyle}}">{{k.name}}</div>
+      <div style="position: absolute; left: 50px; top: -7px; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 700; pointer-events: none; {{k.cdStyle}}">{{k.cd}}</div>
+    </button>
+  </sc-for>
+
+  <!-- the rehearsal, read at a glance: the ten turns, what the dummy suffers, the blows, the count -->
+  <div style="position: absolute; left: 480px; top: 14px; width: 370px; pointer-events: none">
+    <div style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2.5px; font-weight: 700; color: #F3E8FF; text-shadow: 0 1px 6px #05060E, 0 0 3px #05060E">{{turnText}}</div>
+    <sc-for list="{{pips}}" as="p" hint-placeholder-count="10"><div style="position: absolute; top: 16px; width: 31px; height: 9px; border-radius: 5px; box-sizing: border-box; {{p.style}}"></div></sc-for>
+  </div>
+  <sc-for list="{{stats}}" as="a" hint-placeholder-count="2"><div style="position: absolute; height: 28px; padding: 0 12px 0 34px; border-radius: 14px; display: flex; align-items: center; gap: 8px; font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: .6px; white-space: nowrap; pointer-events: none; {{a.style}}"><div style="position: absolute; left: 9px; top: 5px; width: 18px; height: 18px; background-repeat: no-repeat; background-size: 18px 18px; {{a.icon}}"></div>{{a.t}}<span style="font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 700; opacity: .9">{{a.n}}</span></div></sc-for>
+  <sc-for list="{{nums}}" as="n" hint-placeholder-count="3"><div style="position: absolute; font-family: 'Luckiest Guy', cursive; line-height: 1; letter-spacing: 1px; white-space: nowrap; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; pointer-events: none; {{n.style}}">{{n.text}}</div></sc-for>
+  <div style="position: absolute; left: 960px; top: 10px; width: 302px; text-align: right; pointer-events: none">
+    <div style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2.5px; font-weight: 700; color: #D9B8FF; text-shadow: 0 1px 6px #05060E">DAMAGE DEALT</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 52px; line-height: 1; letter-spacing: 1px; margin-top: 2px; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill; transform-origin: 100% 50%; {{totalStyle}}">{{totalText}}</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 15px; letter-spacing: .5px; margin-top: 1px; text-shadow: 0 1px 6px #05060E, 0 0 3px #05060E; {{bestStyle}}">{{bestText}}</div>
+  </div>
+
+  <!-- one thing at a time, in words: the move you tapped, or the one change worth making -->
+  <div style="position: absolute; left: 16px; top: 512px; width: 430px; height: 124px; border-radius: 6px 16px 16px 6px; box-sizing: border-box; background: linear-gradient(180deg, rgba(246,232,200,.98), rgba(226,206,164,.98)); border-left: 7px solid #7A4A08; box-shadow: 0 12px 30px rgba(0,0,0,.6); color: #2A1406">
+    <div style="position: absolute; left: 14px; top: 10px; right: 96px; font-family: 'Luckiest Guy', cursive; font-size: 19px; line-height: 1; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dName}}</div>
+    <div style="position: absolute; right: 12px; top: 10px; height: 20px; padding: 0 9px; border-radius: 10px; display: flex; align-items: center; font-family: 'Luckiest Guy', cursive; font-size: 11.5px; letter-spacing: .5px; color: #0A0E1E; white-space: nowrap; {{dRoleStyle}}">{{dRole}}</div>
+    <div style="position: absolute; left: 14px; top: 33px; right: 12px; font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 700; color: #7A4A08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dMeta}}</div>
+    <div style="position: absolute; left: 14px; top: 50px; height: 66px; overflow: hidden; font-size: 13px; font-weight: 800; line-height: 1.28; {{dLineStyle}}">{{dLine}}</div>
+    <button class="buy" aria-label="Do what the scroll says" onClick="{{dTap}}" style="position: absolute; right: 10px; bottom: 10px; width: 128px; height: 44px; border-radius: 12px; font-family: 'Luckiest Guy', cursive; font-size: 14px; line-height: 1.05; letter-spacing: .5px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 2.5px solid #2A1406; box-shadow: 0 4px 0 #7A4A08; {{dBtnStyle}}">{{dBtn}}</button>
+  </div>
+
+  <button class="buy" aria-label="Play the rehearsal again" onClick="{{againTap}}" style="position: absolute; left: 1024px; top: 594px; width: 110px; height: 40px; border-radius: 12px; background: rgba(10,14,30,.92); color: #F3E8FF; border: 1.5px solid rgba(175,90,255,.7); font-family: 'Luckiest Guy', cursive; font-size: 14px; letter-spacing: .5px">PLAY AGAIN</button>
+  <button class="buy" aria-label="Pick the strongest moves for me" onClick="{{bestTap}}" style="position: absolute; left: 1142px; top: 594px; width: 120px; height: 40px; border-radius: 12px; font-family: 'Luckiest Guy', cursive; font-size: 13.5px; letter-spacing: .5px; {{pickStyle}}">{{pickText}}</button>
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.A = {"moves": [["Flame Fist", "Fruit", "Flame Fruit", "Epic", "PRESSURE", 320, 4, "Burn 3T.", [["Burn", 3, 0]], null], ["Flame Pillar", "Fruit", "Flame Fruit", "Epic", "PRESSURE", 0, 5, "Burn 5T.", [["Burn", 5, 0]], null], ["Inferno", "Fruit", "Flame Fruit", "Epic", "BURST", 385, 6, "Burn 3T; Exposed 3T.", [["Burn", 3, 0], ["Exposed", 3, 0]], null], ["Burning Will", "Fruit", "Flame Fruit", "Epic", "BURST", 450, 4, "450% ATK but costs 12% of your HP. High risk.", [["_SelfDamage", 0, 0.12]], null], ["Twin Slash", "Style", "Triple Blade Art", "Common", "BASIC", 115, 0, "No extra effect.", [], null], ["Cross Cut", "Style", "Triple Blade Art", "Common", "PRESSURE", 135, 3, "Exposed 3T.", [["Exposed", 3, 0]], null], ["Lion Draw", "Style", "Triple Blade Art", "Common", "BURST", 190, 5, "+30% vs Exposed.", [], ["targetExposed", 30]], ["Demon Finish", "Style", "Triple Blade Art", "Common", "FINISHER", 235, 6, "+45% vs target below 40% HP.", [], ["targetBelow40", 45]], ["Black Blade Slash", "Weapon", "Black Blade", "Legendary", "BURST", 475, 5, "Bleed 4T.", [["Bleed", 4, 0]], null], ["Cursed Edge", "Weapon", "Black Blade", "Legendary", "BURST", 515, 6, "Bleed 4T; Weakened 4T.", [["Bleed", 4, 0], ["Weakened", 4, 0]], null], ["Berserk Slash", "Weapon", "Black Blade", "Legendary", "FINISHER", 550, 5, "550% ATK, lose 10% HP. +40% below 40% HP.", [["_SelfDamage", 0, 0.1]], ["selfBelow40", 40]], ["Punch", "Basic", "Starter", "", "BASIC", 100, 0, "No extra effect.", [], null], ["Armament Guard", "Haki", "Armament", "", "UTILITY", 0, 5, "Guarded + DMG boost. Scales with Armament Haki level.", [["Guarded", 4, 0]], null], ["Observation Read", "Haki", "Observation", "", "UTILITY", 0, 5, "Dodge + Anti-Dodge boost. Scales with Observation Haki level.", [["DodgeUp", 4, 12], ["Focused", 4, 0]], null]], "dojo": "/_blob/c9db082eb63eccb75f8d096848f17a30", "fruit": "/_blob/465e669d276e6488e83fdf8a0c63b384", "icons": "/_blob/8b41b742cfc9a71c2ba5ff0c95ea950c", "sfx": {"ui_tap": "/_blob/1ce2b38cf6ba9aa4d316697ae69d1506", "roll_start": "/_blob/baf9b9db33f2ca6cec6f0d68632b568c", "ring_lock": "/_blob/19c0841721af5a66946ddfa4a68c110a", "hum": "/_blob/056e52f72cf1fe20faf1d516ed577901", "reveal_low": "/_blob/14705d687f15988be0969ec1569402db", "ding": "/_blob/453bac4e804963f7dfab8c897b6f4f38", "reveal_rare": "/_blob/f9ae34ff0b201cb7f09998491b7d7579", "reveal_epic": "/_blob/288e281cdb64355c546a5e8f139d47ce", "reveal_legend": "/_blob/fd1c7003b07ea1b4bf6ffbe25e432974", "reveal_mythic": "/_blob/82a17d9ea473e30f67d25e691c9968d8", "heartbeat": "/_blob/e5694d457665304990e481f90dc13419", "cut": "/_blob/109d65033d55efddd508afac789c53b5", "morph": "/_blob/a92f05cc1f5cd299fd8910bf92b2b3bc", "ignite": "/_blob/40a4bd79c1891753441012c654666497", "drum": "/_blob/ef3de6587636a210467fc978b1b9c66b", "hit": "/_blob/a815fcae6123424c7a4be92853f7abfd", "glory": "/_blob/32776c6c6b6c96808744ca93243b4e25", "el_bomb": "/_blob/c9983841b68bd73b4f2d660db26509fe", "el_flower": "/_blob/15a57d470a8b0e69b533e8eef711defe", "el_ice": "/_blob/b733e8bc225f786d3bad4c983803b966", "el_fire": "/_blob/55af862b49462bb37e90f60ec98629e5", "el_dark": "/_blob/4c0eb281f1afc523893f70f754f0f9f2", "el_bolt": "/_blob/6d3ba0d840c3e9830a9fd12e88a05c9f", "stash": "/_blob/6b106dad710eb77f584c082080c92661", "eat": "/_blob/c0c31991eb671834379c2f21d3e1515c", "power": "/_blob/48ba821a1f19502f5afad0b64625741a", "letgo": "/_blob/415caa1e26ae302b8d9c88b70d0476b5", "unlock": "/_blob/fbdfac9df0440b0785bf552aebe831ce", "coins": "/_blob/6838592b39a281fc57ac078c104dcf11", "luck_on": "/_blob/3b9cacf1e61941fa3be21c5dca1f574f", "slam": "/_blob/051db2db4dbd300d92311e7986107b51", "horn": "/_blob/4ddce63459683a1c630ee3cf141c4494", "music": "/_blob/87c6add741a2d5185c1d5cb78ac78cfd", "fanfare": "/_blob/aa56bee6cee687bb2303c230f8602f69", "plop": "/_blob/c2ced6a455e55b03c671ca1d59e2a27d", "splash": "/_blob/331db5bfe2e0a67d085fd2e92a500f5c", "reel": "/_blob/0212d80df011e89ea62dbd9abda3ea00", "cast": "/_blob/4c3060098281ce6c85df9f101e3668f5"}};
+    // the moves of the build this player has EQUIPPED (never the stash): one fruit, one style, one weapon, plus what is always yours. Read from the game's catalog by build.py:
+    // [name, source type, item, the item's rarity, role tag, damage %, cooldown, the game's short text, effects [[type, turns, value]], condition [what, bonus %] or null]
+    this.M = this.A.moves;
+    // the game's rules this page reads (docs/game/05-skills.md). lowTurns: how many of the ten rehearsed turns count as "the enemy is under 40% HP"
+    this.K = { slots: 6, open: 5, synergy: [[4, 20], [3, 10]], turns: 10, burn: 35, bleed: 30, exposed: 20, weak: 18, lowTurns: 3, punch: 100, turnMs: 820, holdMs: 3400, stopMs: 430 };
+    this.ROLE = { BASIC: ['JAB', '#B9C7E0', 0], PRESSURE: ['OPENER', '#FF9A3C', 1], BURST: ['HEAVY', '#FF4D5E', 2], FINISHER: ['FINISHER', '#FF4D5E', 2], UTILITY: ['GUARD', '#4DB8FF', 3] };
+    this.RAR = { Common: '#B8C2D6', Uncommon: '#7BF0A4', Rare: '#5AB4FF', Epic: '#AF5AFF', Legendary: '#FFC440', Mythical: '#FF5A5A', Secret: '#FFFFFF', '': '#D9B8FF' };
+    this.ASK = { targetExposed: 'Exposed', targetBurning: 'Burn', targetBleeding: 'Bleed', targetWeakened: 'Weakened', targetBroken: 'Break' };
+    // a status: how it reads on the dummy, its colour, what a move waits for, what the move that causes it does (long, short), its picture
+    this.ST = { Exposed: ['GUARD OPEN', '#FF9A3C', 'a cracked guard', 'cracks the guard', 'cracks it', 'crack'], Burn: ['BURNING', '#FF7A2A', 'a burning enemy', 'sets them alight', 'lights that fire', 'flame'], Bleed: ['BLEEDING', '#FF4D5E', 'an open wound', 'opens a wound', 'opens one', 'drop'],
+      Weakened: ['WEAKENED', '#9AA8C8', 'a tired arm', 'tires their arm', 'tires it', 'down'], Break: ['ARMOUR BROKEN', '#D9B8FF', 'broken armour', 'breaks their armour', 'breaks it', 'crack'] };
+    // the pictures on the tokens: drawn here as vector shapes, one per thing a move does
+    var P = { flame: '<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-10z"/>', drop: '<path d="M12 2c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/>', shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',
+      crack: '<path fill-rule="evenodd" d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM13.5 5l-4 6.5 3 1-2.5 6.5 5-8-3-1 2.5-5z"/>', down: '<path d="M12 22l-8-9h5V2h6v11h5z"/>',
+      burst: '<path d="M12 1l2.2 6.3 5.9-3-3 5.9L23 12l-5.9 1.8 3 5.9-5.9-3L12 23l-2.2-6.3-5.9 3 3-5.9L1 12l5.9-1.8-3-5.9 5.9 3z"/>', sword: '<path d="M21 2l1 1-1 4-9.5 9.5 1.5 1.5-1.5 1.5-2-2L6 21l-3 0 0-3 3.500-3.500-2-2L6 11l1.500 1.500L17 3z"/>',
+      cross: '<path d="M3 2l3 0 6 6 6-6 3 0 0 3-6 6 4 4 1.500-1.500 1.500 1.500-2 2 2 2-2 2-2-2-2 2-1.500-1.500L14 17l-2-2-2 2 1.500 1.500L10 20l-2-2-2 2-2-2 2-2-2-2L5.500 12.500 7 14l4-4-6-6-2 0z"/>', eye: '<path fill-rule="evenodd" d="M12 5c5 0 9 4 11 7-2 3-6 7-11 7S3 15 1 12c2-3 6-7 11-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.200a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600z"/>', lock: '<path fill-rule="evenodd" d="M7 10V7a5 5 0 0 1 10 0v3h1.500v11h-13V10zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/>', plus: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>' };
+    this.ICON = {}; for (var key in P) this.ICON[key] = "background-image:url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">' + P[key] + '</svg>') + "')";
+    this.SOCK = [[512, 492], [566, 566], [690, 590], [814, 566], [868, 492], [690, 408]];      // the five places on the seal, left to right, and the locked sixth at the back
+    this.DUMMY = [1005, 250]; this.SEAL = [690, 500];
+    // the four shelves you choose from: [source type, what it is, its picture]
+    var M = this.M, by = {}, nav = 'background-image:url(' + this.A.icons + ');background-size:336px 168px;background-position:', self = this;
+    M.forEach(function (m, i) { by[m[0]] = i; });
+    var item = function (t) { for (var i = 0; i < M.length; i++) if (M[i][1] === t) return M[i]; return null; };
+    this.SRC = [['Fruit', 'YOUR FRUIT', 'background-image:url(' + this.A.fruit + ');background-size:56px 56px'], ['Style', 'YOUR STYLE', nav + '-112px -56px'], ['Weapon', 'YOUR WEAPON', nav + '-56px 0'], ['Own', 'ALWAYS YOURS', nav + '-168px -56px']]
+      .map(function (s) { var it = item(s[0]); return { type: s[0], kind: s[1], icon: s[2], name: it ? it[2] : 'Punch and Haki', rar: it ? it[3] : '', moves: [] }; });
+    M.forEach(function (m, i) { var t = m[1] === 'Basic' || m[1] === 'Haki' ? 'Own' : m[1]; self.SRC.forEach(function (s, n) { if (s.type === t) { m.src = n; m.pos = s.moves.length; s.moves.push(i); } }); });
+    this.load = [by['Punch'], by['Twin Slash'], by['Flame Fist'], by['Lion Draw'], by['Armament Guard'], -1];      // what a new player ends up with: a heavy hit with nothing to open the guard for it
+    this.sel = -1; this.held = -1; this.focus = -1; this.popAt = {}; this.numList = []; this.fxs = []; this.gp = []; this.bestSeen = 0; this.lastDelta = 0; this.stopUntil = -1;
+    this.clock = 0; this.lastReal = 0; this.stage = 'idle'; this.MUSIC = 0.34; this.musicBackAt = -1; this.cues = []; this.shake = 0; this.seed = 3131; this.emit = 0; this.hitAt = -9999; this.hitCol = [1, 0.8, 0.4];
+    this.bestLoad = this.findBest(); this.rehearse(false);
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 5 ? '#FFC440' : '#A8B8D2') }; });
+    this.onMove = M.map(function (m, i) { return function (e) { self.grab(e); self.tapMove(i); }; });
+    this.onSock = [0, 1, 2, 3, 4, 5].map(function (k) { return function (e) { self.grab(e); self.tapSock(k); }; });
+    this.onScroll = function (e) { self.grab(e); self.scrollDo(); };
+    this.onAgain = function (e) { self.grab(e); self.rehearse(true); self.lastDelta = 0; self.snd('ui_tap', 0.4); };
+    this.onBest = function (e) { self.grab(e); self.useBest(); };
+  }
+  rand() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
+  grab(e) {
+    if (e) this.auInit();
+    if (this.cv && this.cv.isConnected) return;
+    var root = e && e.target && e.target.getRootNode ? e.target.getRootNode() : null, cv = null;
+    if (root && root.querySelector) cv = root.querySelector('#gx');
+    if (!cv && typeof document !== 'undefined') cv = document.getElementById('gx') || document.querySelector('#gx');
+    if (!cv || !cv.getContext) return;
+    this.cv = cv; this.glOk = this.glInit(cv);
+    if (cv.addEventListener && !cv.__safe) { cv.__safe = 1; var me = this; cv.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); me.glOk = false; cv.style.visibility = 'hidden'; }); cv.addEventListener('webglcontextrestored', function () { try { me.glOk = me.glInit(cv); } catch (x) { me.glOk = false; } cv.style.visibility = me.glOk ? '' : 'hidden'; }); }
+    if (!this.glOk && cv.style) cv.style.visibility = 'hidden';
+  }
+    // =====================================================================================================
+  // THE DOJO STAGE (methods of the board's Component class; build.py pastes this file into it)
+  // The painted dojo, with the light of the rehearsal over it: the stream out of the seal, the blow in flight,
+  // sparks and rings on the dummy, and a shockwave that makes the dummy jolt. The runes themselves are interface.
+  // In Roblox: the painting as an image, each item as an ImageLabel with a tint and a shadow image under it.
+  // =====================================================================================================
+  glInit(cv) {
+    var gl = cv.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+    if (!gl) { this.glErr = 'no webgl'; return false; }
+    this.gl = gl; this.gw = cv.width; this.gh = cv.height; var self = this;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) self.glErr = (self.glErr || '') + ' | ' + gl.getShaderInfoLog(s) + ' @@ ' + src.slice(0, 50); return s; };
+    var prog = function (vs, fs) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision highp float;' + fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) self.glErr = (self.glErr || '') + ' | link ' + gl.getProgramInfoLog(p); var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; for (var i = 0; i < n; i++) { var nm = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[nm] = gl.getUniformLocation(p, nm); } return { p: p, u: u }; };
+    var buf = function (d, target) { var b = gl.createBuffer(), tg = target || gl.ARRAY_BUFFER; gl.bindBuffer(tg, b); gl.bufferData(tg, d, gl.STATIC_DRAW); return b; };
+    var fbo = function (w, h, depth) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      if (depth) { var r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, r); } return { f: f, t: t, w: w, h: h }; };
+    var Q = 'attribute vec2 aP;varying vec2 vUv;void main(){vUv=aP*.5+.5;gl_Position=vec4(aP,0.,1.);}';
+    this.pImg = prog(Q, 'uniform sampler2D uTex;uniform float uDim;varying vec2 vUv;void main(){gl_FragColor=vec4(texture2D(uTex,vec2(vUv.x,1.-vUv.y)).rgb*uDim,1.);}');
+    // one thing in the room. uR: middle and size in pixels. uUV: its cell of the sheet. uTint: the room's light on it. uRimCol: light on its edge. uSil: 1 = only its shape, in uSilCol
+    this.pSpr = prog('attribute vec2 aP;uniform mat4 uO;uniform vec4 uR,uUV;uniform float uRot;varying vec2 vT;void main(){vT=uUV.xy+(aP*.5+.5)*uUV.zw;vec2 q=aP*uR.zw*.5;float c=cos(uRot),s=sin(uRot);gl_Position=uO*vec4(uR.xy+vec2(q.x*c-q.y*s,q.x*s+q.y*c),0.,1.);}',
+      'uniform sampler2D uTex;uniform vec3 uTint,uRimCol,uSilCol;uniform float uA,uSil,uLit;uniform vec2 uPx;varying vec2 vT;void main(){vec4 t=texture2D(uTex,vT);float a=t.a;' +
+      'float rim=clamp(a-texture2D(uTex,vT+vec2(-uPx.x*5.,-uPx.y*2.5)).a,0.,1.);vec3 c=t.rgb*uTint+uRimCol*rim*.85;c=mix(c,uSilCol*(.7+.9*dot(t.rgb,vec3(.33)))+uRimCol*rim*.55,uSil);c+=uLit*vec3(.30,.22,.10);gl_FragColor=vec4(c*a*uA,a*uA);}');
+    this.pShad = prog('attribute vec2 aP;uniform vec2 uC,uS;varying vec2 vP;void main(){vP=aP;gl_Position=vec4(uC+aP*uS,0.,1.);}', 'uniform float uA;varying vec2 vP;void main(){gl_FragColor=vec4(0.,0.,0.,uA*(1.-smoothstep(.25,1.,length(vP))));}');
+    // soft shapes: 0 glow, 1 ring, 3 four-point star
+    this.pFx = prog('attribute vec2 aP;uniform vec2 uC,uS;uniform float uRot;varying vec2 vP;void main(){vP=aP;float c=cos(uRot),s=sin(uRot);gl_Position=vec4(uC+vec2(aP.x*c-aP.y*s,aP.x*s+aP.y*c)*uS,0.,1.);}',
+      'uniform vec3 uCol;uniform float uKind,uA,uK;varying vec2 vP;void main(){float r=length(vP),a=0.;if(uKind<.5)a=pow(max(0.,1.-r),2.2);else if(uKind<1.5)a=(1.-smoothstep(0.,.10,abs(r-uK)))*(1.-smoothstep(.9,1.,r));' +
+      'else a=pow(max(0.,1.-abs(vP.x)),10.)*(1.-smoothstep(0.,.10,abs(vP.y)))+pow(max(0.,1.-abs(vP.y)),10.)*(1.-smoothstep(0.,.10,abs(vP.x)))+pow(max(0.,1.-r*2.2),2.);gl_FragColor=vec4(uCol*a*uA,1.);}');
+    this.pPart = prog('attribute vec4 aA,aB;uniform mat4 uO;varying vec4 vC;void main(){vC=aB;gl_Position=uO*vec4(aA.xy,300.,1.);gl_PointSize=aA.w;}', 'varying vec4 vC;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vC.rgb*vC.a*pow(max(0.,1.-d),1.5),1.);}');
+    this.pBright = prog(Q, 'uniform sampler2D uTex;varying vec2 vUv;void main(){vec3 c=texture2D(uTex,vUv).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.78,1.,l),1.);}');
+    this.pBlur = prog(Q, 'uniform sampler2D uTex;uniform vec2 uDir;varying vec2 vUv;void main(){vec3 c=texture2D(uTex,vUv).rgb*.227;c+=(texture2D(uTex,vUv+uDir*1.385).rgb+texture2D(uTex,vUv-uDir*1.385).rgb)*.316;c+=(texture2D(uTex,vUv+uDir*3.231).rgb+texture2D(uTex,vUv-uDir*3.231).rgb)*.070;gl_FragColor=vec4(c,1.);}');
+    this.pOut = prog(Q, 'uniform sampler2D uScene,uBloom;uniform vec2 uFocus,uShake,uShC;uniform vec3 uFlashCol;uniform float uZoom,uFlash,uVig,uShR,uShA,uBl,uAsp;varying vec2 vUv;' +
+      'void main(){vec2 uv=(vUv-uFocus)/uZoom+uFocus+uShake;vec2 d=uv-uShC;d.x*=uAsp;float r=length(d);uv+=normalize(d+1e-5)*uShA*(1.-smoothstep(0.,.09,abs(r-uShR)))*.04*vec2(1./uAsp,1.);' +
+      'vec3 col=texture2D(uScene,uv).rgb+texture2D(uBloom,uv).rgb*uBl;col*=1.-uVig*smoothstep(.45,1.,length((vUv-.5)*vec2(1.1,1.)));gl_FragColor=vec4(mix(col,uFlashCol,uFlash),1.);}');
+    this.bQuad = buf(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
+    this.MAXP = 900; this.pArr = new Float32Array(this.MAXP * 8); this.bPart = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.bPart); gl.bufferData(gl.ARRAY_BUFFER, this.pArr, gl.DYNAMIC_DRAW);
+    this.fScene = fbo(this.gw, this.gh, true); this.fA = fbo(this.gw >> 1, this.gh >> 1); this.fB = fbo(this.gw >> 1, this.gh >> 1);
+    this.tBg = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tBg); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([8, 12, 30, 255]));
+    if (typeof Image !== 'undefined') { var im = new Image(); im.onload = function () { gl.bindTexture(gl.TEXTURE_2D, self.tBg); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }; im.src = this.A.dojo; }
+    this.tCrew = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tCrew); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+    if (typeof Image !== 'undefined') { var ic = new Image(); ic.onload = function () { gl.bindTexture(gl.TEXTURE_2D, self.tCrew); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ic); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }; ic.src = this.A.icons; }
+    this.O = new Float32Array([2 / 1280, 0, 0, 0, 0, -2 / 720, 0, 0, 0, 0, -1 / 400, 0, -1, 1, 0, 1]);      // board pixels to the screen; a bigger z is nearer
+    return !this.glErr;
+  }
+  mm() { var a = arguments[0]; for (var n = 1; n < arguments.length; n++) { var b = arguments[n], o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; a = o; } return a; }
+  mT(x, y, z) { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]); }
+  mS(x, y, z) { return new Float32Array([x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1]); }
+  mRx(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
+  mRy(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); }
+  mRz(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); }
+  glFrame(S) {
+    var gl = this.gl, W = this.gw, H = this.gh, self = this, asp = W / H, u;
+    var use = function (pr) { gl.useProgram(pr.p); return pr.u; };
+    var attr = function (pr, name, b, n, stride, offs) { var l = gl.getAttribLocation(pr.p, name); if (l < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, stride || 0, offs || 0); };
+    var quad = function (pr) { attr(pr, 'aP', self.bQuad, 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+    var tex = function (loc, unit, t) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(loc, unit); };
+    for (var i = 0; i < 8; i++) gl.disableVertexAttribArray(i);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fScene.f); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    u = use(this.pImg); tex(u.uTex, 0, this.tBg); gl.uniform1f(u.uDim, S.dim); quad(this.pImg);
+    // the things in the room: a shadow under each, then the things themselves, in the order given
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); u = use(this.pShad);
+    for (var h = 0; h < S.crew.length; h++) { var sh = S.crew[h]; if (sh.a <= 0.01) continue; gl.uniform2f(u.uC, sh.x / 640 - 1, 1 - (sh.y - 3) / 360); gl.uniform2f(u.uS, sh.w * 0.46 / 640, sh.w * 0.11 / 360); gl.uniform1f(u.uA, 0.55 * sh.a); quad(this.pShad); }
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = use(this.pSpr); gl.uniformMatrix4fv(u.uO, false, this.O); tex(u.uTex, 0, this.tCrew); gl.uniform2f(u.uPx, S.px[0], S.px[1]);
+    for (var k = 0; k < S.crew.length; k++) { var c = S.crew[k]; if (c.a <= 0.01) continue; gl.uniform4f(u.uR, c.x, c.y - c.h / 2, c.w, c.h); gl.uniform4f(u.uUV, c.uv[0], c.uv[1], c.uv[2], c.uv[3]); gl.uniform1f(u.uRot, c.rot); gl.uniform3fv(u.uTint, c.tint); gl.uniform3fv(u.uRimCol, c.rim); gl.uniform1f(u.uA, c.a); gl.uniform1f(u.uSil, c.sil); gl.uniform3fv(u.uSilCol, c.silCol); gl.uniform1f(u.uLit, c.lit); quad(this.pSpr); }
+    gl.disable(gl.BLEND);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    if (S.fx.length) { u = use(this.pFx); for (var x = 0; x < S.fx.length; x++) { var e = S.fx[x]; gl.uniform2f(u.uC, e.x / 640 - 1, 1 - e.y / 360); gl.uniform2f(u.uS, e.s / 640, e.s / 360); gl.uniform1f(u.uRot, e.rot || 0); gl.uniform3fv(u.uCol, e.col); gl.uniform1f(u.uKind, e.kind); gl.uniform1f(u.uA, e.a); gl.uniform1f(u.uK, e.k || 0); quad(this.pFx); } }
+    var n = Math.min(this.MAXP, this.gp ? this.gp.length : 0);
+    if (n > 0) { var A = this.pArr; for (var j = 0; j < n; j++) { var p = this.gp[j], fl = 1 - p.l / p.m, o = j * 8; A[o] = p.x; A[o + 1] = p.y; A[o + 2] = 0; A[o + 3] = p.s * (0.4 + 0.6 * fl); A[o + 4] = p.c[0]; A[o + 5] = p.c[1]; A[o + 6] = p.c[2]; A[o + 7] = Math.min(1, fl * 2) * p.a; }
+      u = use(this.pPart); gl.uniformMatrix4fv(u.uO, false, this.O); gl.bindBuffer(gl.ARRAY_BUFFER, this.bPart); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.subarray(0, n * 8));
+      attr(this.pPart, 'aA', this.bPart, 4, 32, 0); attr(this.pPart, 'aB', this.bPart, 4, 32, 16); gl.drawArrays(gl.POINTS, 0, n); for (var k3 = 0; k3 < 8; k3++) gl.disableVertexAttribArray(k3); }
+    gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fA.f); gl.viewport(0, 0, this.fA.w, this.fA.h); u = use(this.pBright); tex(u.uTex, 0, this.fScene.t); quad(this.pBright);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fB.f); u = use(this.pBlur); tex(u.uTex, 0, this.fA.t); gl.uniform2f(u.uDir, 2 / this.fA.w, 0); quad(this.pBlur);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fA.f); tex(u.uTex, 0, this.fB.t); gl.uniform2f(u.uDir, 0, 2 / this.fA.h); quad(this.pBlur);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); u = use(this.pOut); tex(u.uScene, 0, this.fScene.t); tex(u.uBloom, 1, this.fA.t);
+    gl.uniform2f(u.uFocus, S.focus[0] / 1280, 1 - S.focus[1] / 720); gl.uniform2f(u.uShake, S.shake[0] / 1280, S.shake[1] / 720); gl.uniform2f(u.uShC, S.shock[0] / 1280, 1 - S.shock[1] / 720); gl.uniform3fv(u.uFlashCol, S.flashCol);
+    gl.uniform1f(u.uZoom, S.zoom); gl.uniform1f(u.uFlash, S.flash); gl.uniform1f(u.uVig, S.vig); gl.uniform1f(u.uShR, S.shock[2]); gl.uniform1f(u.uShA, S.shock[3]); gl.uniform1f(u.uBl, S.bloom); gl.uniform1f(u.uAsp, asp);
+    quad(this.pOut);
+  }
+
+    // ---- sound. Recorded effects and music (ElevenLabs; cut and levelled by sfx_make.py), played through WebAudio so they can be layered, pitched and ducked.
+  // In Roblox: one Sound per cue with Volume and PlaybackSpeed, the music and the hum as looped Sounds, the ducking as a tween on a SoundGroup's Volume.
+  auInit() {                       // runs when the page opens, so every sound is loaded before the first roll; a browser only lets a click START audio, so each click calls it again to wake it
+    if (this.au) { if (this.au.state === 'suspended') this.au.resume(); return; }
+    if (this.auOff || this.props.sound === false) return;
+    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+    if (!AC || typeof fetch === 'undefined' || !this.A.sfx) { this.auOff = true; return; }
+    var ac = new AC(), self = this, out = ac.createGain(), clip = ac.createWaveShaper(), names = Object.keys(this.A.sfx), curve = new Float32Array(1025);
+    for (var i = 0; i < 1025; i++) { var x = (i - 512) / 512; curve[i] = Math.tanh(x * 1.4) / Math.tanh(1.4); }
+    // no compressor: the browser's one adds make-up gain, which made every quiet sound loud. A plain gain, and a soft clip only for the moment many layers land on one frame.
+    out.gain.value = 0.7; clip.curve = curve; clip.oversample = '2x'; out.connect(clip); clip.connect(ac.destination);
+    this.au = ac; this.auBuf = {}; this.auLoops = {};
+    this.auFx = ac.createGain(); this.auFx.gain.value = 0.85; this.auFx.connect(out);
+    this.auBed = ac.createGain(); this.auBed.gain.value = 1; this.auBed.connect(out);
+    this.auDbg = { want: names.length, got: 0, err: null, played: 0, peak: 0, now: 0 }; try { window.__rollsAudio = this.auDbg; } catch (e) {}
+    this.auAn = ac.createAnalyser(); this.auAn.fftSize = 2048; clip.connect(this.auAn); this.auArr = new Float32Array(2048);      // a meter on what really leaves the page: I cannot hear it, so I measure it
+    names.forEach(function (k) {
+      fetch(self.A.sfx[k]).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+        .then(function (buf) { self.auBuf[k] = buf; self.auDbg.got++; if (k === 'music' && self.stage !== 'hush' && self.musicBackAt < 0) self.loop('music', self.MUSIC, 1, 2.5); })
+        .catch(function (e) { self.auDbg.err = k + ': ' + e; });
+    });
+  }
+  auMeter() { var d = this.auDbg, a = this.auArr, pk = 0; this.auAn.getFloatTimeDomainData(a); for (var i = 0; i < a.length; i++) { var v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; } d.now = pk; if (pk > d.peak) d.peak = pk; d.state = this.au.state; d.stage = this.stage; }
+  snd(k, vol, rate, delay) {       // one shot: which sound, how loud, how fast (speed is also pitch), seconds from now
+    if (!this.A.sfx || !this.A.sfx[k]) return;                    // an element with no sound of its own is simply silent
+    if (this.cues.length < 900) this.cues.push([Math.round(this.clock + (delay || 0) * 1000), k]);
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    if (ac.state === 'suspended') ac.resume();
+    var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.playbackRate.value = rate || 1; g.gain.value = vol === undefined ? 1 : vol;
+    s.connect(g); g.connect(this.auFx); s.start(ac.currentTime + (delay || 0)); this.auDbg.played++;
+  }
+  loop(k, vol, rate, fade) {       // a bed (the music, the hum of the climb): starts it, or glides its volume and speed
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    var L = this.auLoops[k], t = ac.currentTime;
+    if (!L) { if (!(vol > 0)) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.loop = true; g.gain.value = 0.0001; s.connect(g); g.connect(this.auBed); s.start(); L = this.auLoops[k] = { s: s, g: g }; }
+    L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(Math.max(0.0001, vol), t, Math.max(0.01, (fade === undefined ? 0.15 : fade) / 3));
+    L.s.playbackRate.cancelScheduledValues(t); L.s.playbackRate.setTargetAtTime(rate || 1, t, 0.08);
+  }
+
+  has(m, type) { for (var i = 0; i < m[8].length; i++) if (m[8][i][0] === type) return m[8][i][1] || 1; return 0; }
+  rgb(hex) { return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]; }
+  tone(hex, k) { var c = this.rgb(hex), f = function (v) { return Math.round(k >= 0 ? v + (255 - v) * k : v * (1 + k)); }; return 'rgb(' + f(c[0]) + ',' + f(c[1]) + ',' + f(c[2]) + ')'; }
+  synergy(load) { var n = {}, M = this.M, best = '', bn = 0; load.forEach(function (i) { if (i >= 0 && M[i][1] !== 'Basic' && M[i][1] !== 'Haki') n[M[i][1]] = (n[M[i][1]] || 0) + 1; }); for (var s in n) if (n[s] > bn) { bn = n[s]; best = s; } for (var j = 0; j < this.K.synergy.length; j++) if (bn >= this.K.synergy[j][0]) return [best, this.K.synergy[j][1], bn]; return [best, 0, bn]; }
+  // ten turns against the dummy, played the simple way: each turn the ready move worth the most. This is the board's rehearsal, not the game's fight code
+  play(load) {
+    var M = this.M, K = this.K, cd = {}, st = { Exposed: 0, Burn: 0, Bleed: 0, Weakened: 0, Break: 0 }, total = 0, ev = [], syn = this.synergy(load)[1], self = this, copy = function (o) { var r = {}; for (var k in o) if (o[k] > 0) r[k] = o[k]; return r; };
+    var value = function (m, low) { var ex = st.Exposed > 0 || self.has(m, 'Exposed') > 0, c = m[9], met = '', dot = 0;
+      if (c) { var ask = self.ASK[c[0]]; if (ask ? (st[ask] > 0 || self.has(m, ask) > 0) : c[0] === 'targetBelow40' && low) met = ask || 'LOW'; }
+      var bt = self.has(m, 'Burn'), bl = self.has(m, 'Bleed'); if (bt) dot += Math.max(0, Math.min(bt, K.turns) - st.Burn) * K.burn; if (bl) dot += Math.max(0, Math.min(bl, K.turns) - st.Bleed) * K.bleed;
+      return [m[5] * (1 + (met ? c[1] / 100 : 0)) * (ex ? 1 + K.exposed / 100 : 1) * (1 + syn / 100), dot, met, ex && m[5] > 0]; };
+    for (var t = 0; t < K.turns; t++) {
+      var best = -1, bv = 0, br = null, low = t >= K.turns - K.lowTurns, e = { i: -1, k: -1, dmg: 0, met: '', pct: 0, ex: false, ticks: [] };
+      for (var k = 0; k < load.length; k++) { var i = load[k]; if (i < 0 || (cd[i] || 0) > 0) continue; var v = value(M[i], low); if (v[0] + v[1] > bv) { bv = v[0] + v[1]; br = v; best = i; e.k = k; } }
+      if (best < 0) { e.k = -1; e.dmg = Math.round(K.punch * (st.Exposed > 0 ? 1 + K.exposed / 100 : 1)); e.ex = st.Exposed > 0; }      // nothing ready: a bare punch
+      else { var m = M[best]; e.i = best; for (var q = 0; q < m[8].length; q++) { var f = m[8][q]; if (st[f[0]] !== undefined) st[f[0]] = Math.max(st[f[0]], f[1]); } e.dmg = Math.round(br[0]); e.met = br[2]; e.pct = br[2] ? m[9][1] : 0; e.ex = br[3]; cd[best] = m[6] + 1; }
+      total += e.dmg; e.show = copy(st);
+      if (st.Burn > 0) { e.ticks.push(['Burn', K.burn]); total += K.burn; } if (st.Bleed > 0) { e.ticks.push(['Bleed', K.bleed]); total += K.bleed; }
+      for (var s in st) if (st[s] > 0) st[s]--; for (var c2 in cd) if (cd[c2] > 0) cd[c2]--;
+      e.after = copy(st); e.cd = copy(cd); e.sum = total; ev.push(e);
+    }
+    return { total: total, ev: ev };
+  }
+  findBest() { var n = this.M.length, k = this.K.open, best = null, bt = -1, self = this, cur = []; var rec = function (from) { if (cur.length === k) { var r = self.play(cur).total; if (r > bt) { bt = r; best = cur.slice(); } return; } for (var i = from; i < n; i++) { cur.push(i); rec(i + 1); cur.pop(); } }; rec(0); var R = this.ROLE, M = this.M; best.sort(function (a, b) { return R[M[a][4]][2] - R[M[b][4]][2] || M[a][5] - M[b][5]; }); return { load: best, total: bt }; }
+  combos(load) { var M = this.M, out = [], self = this; load.forEach(function (a, ka) { if (a < 0) return; load.forEach(function (b, kb) { if (b < 0 || a === b || !M[b][9]) return; var ask = self.ASK[M[b][9][0]]; if (ask && self.has(M[a], ask)) out.push([a, b, ask, M[b][9][1], ka, kb]); }); }); return out; }
+  suggest(load) { var M = this.M, self = this; for (var q = 0; q < load.length; q++) { var b = load[q]; if (b < 0 || !M[b][9]) continue; var ask = this.ASK[M[b][9][0]]; if (!ask) continue; if (load.some(function (a) { return a >= 0 && self.has(M[a], ask); })) continue; for (var i = 0; i < M.length; i++) if (load.indexOf(i) < 0 && this.has(M[i], ask) && M[i][5] > 0) return [i, b, ask, M[b][9][1]]; } return null; }
+  rehearse(loud) { var p = this.play(this.load); this.lastDelta = loud && this.rh ? p.total - this.rh.total : 0; this.rh = { ev: p.ev, total: p.total, at: this.clock + (loud ? 350 : 900), fired: {}, loud: !!loud, ended: false }; this.numList = []; this.stopUntil = -1; }
+  place(i, k) { var was = this.load.indexOf(i); if (was >= 0) this.load[was] = this.load[k]; this.load[k] = i; this.sel = k; this.held = -1; this.focus = i; this.popAt['k' + k] = this.clock; this.snd('stash', 0.5); this.snd('ding', 0.35, 1.1, 0.1); this.rehearse(true); }
+  pull(k) { if (this.load[k] < 0) return; this.load[k] = -1; this.sel = -1; this.focus = -1; this.snd('letgo', 0.45); this.rehearse(true); }
+  tapMove(i) {
+    var k = this.load.indexOf(i), j; this.focus = i;
+    if (k >= 0) { this.sel = k; this.held = -1; this.snd('ui_tap', 0.4); return; }
+    if (this.sel >= 0 && this.sel < this.K.open && this.load[this.sel] < 0) { this.place(i, this.sel); return; }
+    for (j = 0; j < this.K.open; j++) if (this.load[j] < 0) { this.place(i, j); return; }
+    this.held = i; this.sel = -1; this.snd('ui_tap', 0.4, 1.2);
+  }
+  tapSock(k) {
+    if (k >= this.K.open) { this.focus = -2; this.sel = -1; this.held = -1; this.snd('ui_tap', 0.45, 0.6); return; }
+    if (this.held >= 0) { this.place(this.held, k); return; }
+    if (this.load[k] < 0) { this.sel = k; this.focus = -3; this.snd('ui_tap', 0.4); return; }
+    this.sel = k; this.focus = this.load[k]; this.snd('ui_tap', 0.4);
+  }
+  scrollDo() { var f = this.focus, a = this.advice(); if (f >= 0) { var k = this.load.indexOf(f); if (k >= 0) this.pull(k); else if (this.held === f) { this.held = -1; this.focus = -1; this.snd('ui_tap', 0.4, 0.8); } else { this.sel = -1; this.tapMove(f); } } else if (f === -1 && a[2] >= 0) { this.sel = -1; this.held = -1; this.tapMove(a[2]); } }
+  useBest() { if (this.rh.total >= this.bestLoad.total) { this.snd('ui_tap', 0.4, 0.7); return; } this.load = this.bestLoad.load.concat([-1]).slice(0, this.K.slots); for (var k = 0; k < this.K.open; k++) this.popAt['k' + k] = this.clock + k * 70; this.sel = -1; this.held = -1; this.focus = -1; this.snd('unlock', 0.5); this.rehearse(true); }
+  pic(m) { var map = { Burn: 'flame', Bleed: 'drop', Exposed: 'crack', Break: 'crack', Weakened: 'down', Guarded: 'shield', DodgeUp: 'eye', Focused: 'eye' }; for (var i = 0; i < m[8].length; i++) if (map[m[8][i][0]]) return map[m[8][i][0]]; return m[4] === 'FINISHER' ? 'cross' : m[4] === 'BURST' ? 'sword' : m[4] === 'UTILITY' ? 'shield' : m[4] === 'PRESSURE' ? 'crack' : 'burst'; }
+  face(m) { return m[5] ? m[5] + '%' : m[8].length ? (m[8][0][0] === 'Guarded' ? 'GUARD' : m[8][0][0] === 'DodgeUp' ? 'DODGE' : m[8][0][0].toUpperCase()) : '-'; }
+  // a move as a token: a ring in the colour of the item it comes from, a cut gem in the colour of what it is for, a picture of what it does, its damage on a plate
+  tok(m, turn) {
+    var col = this.ROLE[m[4]][1], rc = this.RAR[m[3]], L = this.tone(rc, 0.62), D = this.tone(rc, -0.55);
+    return { ring: 'background:conic-gradient(from ' + Math.round(turn) + 'deg,' + L + ',' + rc + ',' + D + ',' + rc + ',' + L + ',' + rc + ',' + D + ',' + rc + ',' + L + ');box-shadow:0 4px 10px rgba(0,0,0,.65),0 0 12px ' + rc + '88',
+      gem: 'background:conic-gradient(from 20deg,rgba(255,255,255,.26) 0 12%,rgba(0,0,0,0) 12% 25%,rgba(0,0,0,.2) 25% 38%,rgba(0,0,0,0) 38% 50%,rgba(255,255,255,.18) 50% 62%,rgba(0,0,0,0) 62% 75%,rgba(0,0,0,.24) 75% 88%,rgba(0,0,0,0) 88%),radial-gradient(circle at 34% 24%,' + this.tone(col, 0.7) + ',' + col + ' 46%,' + this.tone(col, -0.62) + ' 100%);box-shadow:inset 0 -5px 9px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.55)',
+      icon: this.ICON[this.pic(m)], plate: 'border:1.5px solid ' + col + (m[5] ? '' : ';font-size:8.5px;letter-spacing:.6px'), num: this.face(m) };
+  }
+  // one move, in words. Built from the move's own data, so it reads right for any move the game has or gets
+  words(m) {
+    var L = [], K = this.K, n = function (t) { return t + (t === 1 ? ' turn' : ' turns'); };
+    m[8].forEach(function (f) { var t = f[1];
+      L.push(f[0] === 'Exposed' ? 'Cracks their guard: every hit lands ' + K.exposed + '% harder for ' + n(t) + '.' : f[0] === 'Burn' ? 'Sets them alight: ' + K.burn + '% a turn for ' + n(t) + '.' : f[0] === 'Bleed' ? 'Opens a wound that takes ' + K.bleed + '% a turn for ' + n(t) + '.'
+        : f[0] === 'Weakened' ? 'Tires their arm: they hit ' + K.weak + '% softer for ' + n(t) + '.' : f[0] === 'Guarded' ? 'You brace. Blows land softer for ' + n(t) + '.' : f[0] === 'DodgeUp' ? 'You read the next move: dodge +' + f[2] + ' for ' + n(t) + '.' : f[0] === 'Focused' ? 'Eyes sharp: +15 crit for ' + n(t) + '.'
+        : f[0] === '_SelfDamage' ? 'It bites back: ' + Math.round(f[2] * 100) + '% of your own HP.' : f[0] + ' for ' + n(t) + '.'); });
+    if (m[9]) { var ask = this.ASK[m[9][0]]; L.push(ask ? 'On ' + this.ST[ask][2] + ' it hits ' + m[9][1] + '% harder.' : m[9][0] === 'targetBelow40' ? 'A finisher: ' + m[9][1] + '% harder once they are under 40% HP.' : m[9][0] === 'selfBelow40' ? 'Cornered, under 40% HP, you hit ' + m[9][1] + '% harder.' : '+' + m[9][1] + '% when the moment is right.'); }
+    return L.length ? L.join(' ') : m[5] ? 'No tricks. It is always ready.' : 'It does what it says.';
+  }
+  // the one change worth making, said plainly: [the words, the button, the move the button adds]
+  advice() {
+    var M = this.M, sg = this.suggest(this.load), co = this.combos(this.load), guard = this.load.some(function (i) { return i >= 0 && M[i][4] === 'UTILITY'; });
+    if (this.held >= 0) return ['Your seal is full. Tap the move that ' + M[this.held][0] + ' should replace.', '', -1];
+    if (sg) return [M[sg[1]][0] + ' hits ' + sg[3] + '% harder on ' + this.ST[sg[2]][2] + ', and nothing on your seal ' + this.ST[sg[2]][4] + '. ' + M[sg[0]][0] + ' does.', 'ADD ' + M[sg[0]][0].toUpperCase(), sg[0]];
+    if (co.length) return [M[co[0][0]][0] + ' ' + this.ST[co[0][2]][3] + ', and ' + M[co[0][1]][0] + ' goes through it for ' + co[0][3] + '% more. ' + (guard ? 'That is the whole art.' : 'Good. But nothing here protects you, and bosses hit back.'), '', -1];
+    if (!guard) return ['All blade, no shield. Nothing on your seal protects you, and bosses hit back.', '', -1];
+    return ['Change one move and watch the dummy tell you if it was wise.', '', -1];
+  }
+  hit(n) {   // turn n lands on the dummy
+    var e = this.rh.ev[n], m = e.i >= 0 ? this.M[e.i] : null, col = m ? this.ROLE[m[4]][1] : '#B9C7E0', D = this.DUMMY, big = e.met || e.dmg >= 400, c8 = this.rgb(col), rgb = [c8[0] / 255, c8[1] / 255, c8[2] / 255], q, a, v;
+    if (e.dmg > 0) { this.numList.push({ x: D[0] - (n % 2 ? 20 : 150), y: D[1] - 76 - (n % 2 ? 0 : 14), text: e.dmg + '%', size: big ? 48 : 32, col: e.met ? '#FFE7A0' : '#FFFFFF', at: this.clock, life: 1050 }); this.shake = big ? 12 : 5; this.hitAt = this.clock; this.hitCol = rgb;
+      for (q = 0; q < (big ? 40 : 16); q++) { a = this.rand() * 6.283; v = 120 + this.rand() * (big ? 460 : 260); this.gp.push({ x: D[0], y: D[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, g: 500, s: 4 + this.rand() * 6, c: rgb, a: 1, l: 0, m: 0.4 + this.rand() * 0.5 }); }
+      this.fxs.push({ x: D[0], y: D[1], s: big ? 440 : 260, kind: 1, col: rgb, at: this.clock, life: 520 }, { x: D[0], y: D[1], s: big ? 520 : 240, kind: 3, col: [1, 0.95, 0.8], at: this.clock, life: big ? 420 : 260, rot: 0.6 + this.rand() }); }
+    if (e.met) { this.stopUntil = this.clock + this.K.stopMs; this.numList.push({ x: D[0] - 190, y: D[1] - 150, text: 'COMBO  +' + e.pct + '%', size: 30, col: '#FFC440', at: this.clock + 60, life: 1100 }); }
+    else if (e.ex && e.dmg > 0) this.numList.push({ x: D[0] - 140, y: D[1] - 122, text: '+' + this.K.exposed + '%  GUARD OPEN', size: 16, col: '#FF9A3C', at: this.clock + 90, life: 700 });
+    if (this.numList.length > 9) this.numList.splice(0, this.numList.length - 9);
+    if (e.k >= 0) this.popAt['k' + e.k] = this.clock - 110;
+    if (this.rh.loud) { this.snd(m && m[4] !== 'BASIC' ? (e.dmg >= 300 ? 'hit' : m[8].length && m[8][0][0] === 'Burn' ? 'ignite' : 'cut') : 'cut', big ? 0.5 : 0.3, 1 + (this.rand() - 0.5) * 0.12); if (e.met) { this.snd('slam', 0.45); this.snd('ding', 0.4, 1.3, 0.05); } }
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.lastReal = performance.now();
+    this.iv = setInterval(function () { self.tick(); }, 16); this.auInit();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.au) { try { this.au.close(); } catch (e) {} this.au = null; } }
+  tick() {
+    var real = performance.now(), dtm = Math.min(60, real - this.lastReal), dt = dtm / 1000; this.lastReal = real;
+    this.clock += dtm; this.grab(null);
+    var c = this.clock, K = this.K, rh = this.rh, T = K.turnMs, i, D = this.DUMMY;
+    if (c < this.stopUntil) rh.at += dtm * 0.85;      // a combo landed: the rehearsal holds its breath
+    var tau = c - rh.at;
+    this.shake *= Math.pow(0.02, dt);
+    if (tau >= 0) {
+      var n = Math.min(K.turns - 1, Math.floor(tau / T));
+      for (var q = 0; q <= n; q++) { var ph = (tau - q * T) / T, e = rh.ev[q];
+        if (ph >= 0.30 && !rh.fired['h' + q]) { rh.fired['h' + q] = 1; this.hit(q); }
+        if (ph >= 0.66 && !rh.fired['t' + q]) { rh.fired['t' + q] = 1; for (var j = 0; j < e.ticks.length; j++) this.numList.push({ x: D[0] + 46 + j * 50, y: D[1] + 30, text: String(e.ticks[j][1]), size: 20, col: this.ST[e.ticks[j][0]][1], at: c + j * 80, life: 900 }); } }
+      if (tau >= K.turns * T + 250 && !rh.ended) { rh.ended = true; this.endAt = c; if (rh.total > this.bestSeen) this.bestSeen = rh.total; if (rh.loud) { this.snd('power', 0.4); if (this.lastDelta > 0) this.snd('glory', 0.45, 1, 0.15); } }
+      if (tau >= K.turns * T + K.holdMs) { this.rehearse(false); this.lastDelta = 0; }
+    }
+    // the stream that rises out of the seal, and what the dummy is suffering
+    this.emit += dt * 26; while (this.emit >= 1) { this.emit -= 1; this.gp.push({ x: this.SEAL[0] + (this.rand() - 0.5) * 46, y: this.SEAL[1] - 20 - this.rand() * 30, vx: 14 + this.rand() * 34, vy: -(70 + this.rand() * 110), g: -30, s: 2 + this.rand() * 3.5, c: [0.75, 0.5, 1], a: 1, l: 0, m: 1.6 + this.rand() * 1.6 }); }
+    var st = this.statusNow();
+    if (st.Burn) for (i = 0; i < 2; i++) this.gp.push({ x: D[0] + (this.rand() - 0.5) * 70, y: D[1] + 150 - this.rand() * 200, vx: (this.rand() - 0.5) * 20, vy: -(60 + this.rand() * 110), g: -40, s: 4 + this.rand() * 6, c: [1, 0.45 + this.rand() * 0.3, 0.1], a: 1, l: 0, m: 0.5 + this.rand() * 0.5 });
+    if (st.Bleed && this.rand() < 0.4) this.gp.push({ x: D[0] + (this.rand() - 0.5) * 50, y: D[1] + this.rand() * 60, vx: (this.rand() - 0.5) * 16, vy: 20, g: 520, s: 3.5 + this.rand() * 3, c: [1, 0.2, 0.25], a: 1, l: 0, m: 0.7 });
+    var out = []; for (i = 0; i < this.gp.length; i++) { var p = this.gp[i]; p.l += dt; if (p.l >= p.m) continue; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; out.push(p); } this.gp = out;
+    this.fxs = this.fxs.filter(function (x) { return c - x.at < x.life; });
+    this.numList = this.numList.filter(function (m) { return c - m.at < m.life; });
+    if (this.musicBackAt >= 0 && c >= this.musicBackAt) { this.musicBackAt = -1; this.loop('music', this.MUSIC, 1, 3); }
+    if (this.au) this.auMeter();
+    if (this.glOk) { try { this.glFrame(this.state3d()); } catch (x) { this.glErr = String(x); this.glOk = false; } }
+    this.setState({ t: c });
+  }
+  turnNow() { var tau = this.clock - this.rh.at, T = this.K.turnMs; if (tau < 0) return [-1, 0]; var n = Math.floor(tau / T); return n >= this.K.turns ? [this.K.turns, 1] : [n, (tau - n * T) / T]; }
+  statusNow() { var tn = this.turnNow(), n = tn[0], ev = this.rh.ev; if (n < 0) return {}; if (n >= this.K.turns) return ev[this.K.turns - 1].after; return tn[1] >= 0.30 ? ev[n].show : n > 0 ? ev[n - 1].after : {}; }
+  state3d() {
+    var c = this.clock, t = c / 1000, cl = function (x) { return Math.max(0, Math.min(1, x)); }, tn = this.turnNow(), n = tn[0], ph = tn[1], D = this.DUMMY, hk = cl(1 - (c - this.hitAt) / 420), st = this.statusNow(), stop = c < this.stopUntil ? 1 : 0, i;
+    var S = { dim: 1 - 0.25 * stop, px: [1 / 768, 1 / 384], crew: [], fx: [], zoom: 1 + 0.012 * hk + 0.05 * stop, focus: D, shake: [(Math.random() - 0.5) * this.shake, (Math.random() - 0.5) * this.shake], flash: 0.10 * hk * hk + 0.12 * stop, flashCol: stop ? [1, 0.8, 0.35] : this.hitCol, vig: 0.3 + 0.25 * stop, shock: [D[0], D[1], hk > 0 ? (1 - hk) * 0.32 : 9, hk > 0 ? hk * 0.9 : 0], bloom: 0.5 + 0.25 * hk + 0.3 * stop };
+    S.fx.push({ x: this.SEAL[0], y: this.SEAL[1] - 20, s: 230, kind: 0, col: [0.7, 0.4, 1], a: 0.26 + 0.06 * Math.sin(t * 2.3) });
+    for (i = 0; i < this.K.open; i++) if (this.load[i] >= 0) { var rc = this.rgb(this.ROLE[this.M[this.load[i]][4]][1]); S.fx.push({ x: this.SOCK[i][0], y: this.SOCK[i][1] + 26, s: 120, kind: 0, col: [rc[0] / 255, rc[1] / 255, rc[2] / 255], a: 0.30 }); }      // each token lights the stone under it
+    if (st.Exposed) S.fx.push({ x: D[0], y: D[1] + 30, s: 250, kind: 1, col: [1, 0.6, 0.2], a: 0.55 + 0.2 * Math.sin(t * 7), k: 0.62 + 0.03 * Math.sin(t * 7) });
+    if (st.Burn) S.fx.push({ x: D[0], y: D[1] + 80, s: 300, kind: 0, col: [1, 0.45, 0.1], a: 0.4 + 0.1 * Math.sin(t * 11) });
+    if (n >= 0 && n < this.K.turns && ph < 0.30) { var e = this.rh.ev[n], from = e.k >= 0 ? this.SOCK[e.k] : [this.SEAL[0], this.SEAL[1] - 40], m = e.i >= 0 ? this.M[e.i] : null, c8 = this.rgb(m ? this.ROLE[m[4]][1] : '#B9C7E0'), k = ph / 0.30, kk = k * k, rgb = [c8[0] / 255, c8[1] / 255, c8[2] / 255];
+      if (!m || m[5] > 0) { var x = from[0] + (D[0] - from[0]) * kk, y = from[1] + (D[1] - from[1]) * kk - 150 * Math.sin(k * 3.1416) * (1 - k * 0.4); S.fx.push({ x: x, y: y, s: 130, kind: 0, col: rgb, a: 1 }, { x: x, y: y, s: 70, kind: 3, col: [1, 1, 1], a: 0.9, rot: t * 9 });
+        for (i = 0; i < 3; i++) this.gp.push({ x: x + (Math.random() - 0.5) * 12, y: y + (Math.random() - 0.5) * 12, vx: (Math.random() - 0.5) * 40, vy: (Math.random() - 0.5) * 40, g: 0, s: 5 + Math.random() * 6, c: rgb, a: 1, l: 0, m: 0.3 }); }
+      else S.fx.push({ x: from[0], y: from[1], s: 280 * k, kind: 1, col: rgb, a: 1 - k, k: 0.8 }); }
+    for (i = 0; i < this.fxs.length; i++) { var f = this.fxs[i], fk = (c - f.at) / f.life; if (fk < 0) continue; S.fx.push({ x: f.x, y: f.y, s: f.s, kind: f.kind, col: f.col, a: (1 - fk) * 0.85, k: fk * 0.95, rot: f.rot || fk }); }
+    return S;
+  }
+  renderVals() {
+    this.setup();
+    var self = this, c = this.clock, t = c / 1000, M = this.M, K = this.K, R = this.ROLE, none = 'display:none', cl = function (x) { return Math.max(0, Math.min(1, x)); };
+    var tn = this.turnNow(), n = tn[0], ph = tn[1], rh = this.rh, st = this.statusNow(), co = this.combos(this.load), syn = this.synergy(this.load), adv = this.advice(), sg = adv[2], f = this.focus, fm = f >= 0 ? M[f] : null;
+    var cdBefore = n > 0 && n <= K.turns ? rh.ev[Math.min(n, K.turns) - 1].cd : {}, firing = n >= 0 && n < K.turns ? rh.ev[n] : null;
+    var gold = ';outline:3px solid #FFC440;outline-offset:2px;border-radius:50%', dash = function (s) { return ';outline:2.5px dashed rgba(255,196,64,' + (0.55 + 0.4 * Math.sin(t * 6 + s)).toFixed(2) + ');outline-offset:2px;border-radius:50%'; };
+    var socks = this.SOCK.map(function (p, k) { var i = self.load[k], locked = k >= K.open, sel = self.sel === k, aim = self.held >= 0 && !locked, pp = self.popAt['k' + k], pk = pp ? cl(1 - Math.abs(c - pp - 110) / 260) : 0, fire = firing && firing.k === k && ph < 0.34 ? 1 - ph / 0.34 : 0, base = 'left:' + (p[0] - 38) + 'px;top:' + (p[1] - 35) + 'px;transform:scale(' + (1 + 0.22 * pk + 0.18 * fire).toFixed(3) + ') translateY(' + (-12 * fire).toFixed(1) + 'px);';
+      if (locked || i < 0) { var hot = !locked && (sel || aim); return { tap: self.onSock[k], style: base, ring: 'background:rgba(12,10,28,.62);border:2.5px dashed ' + (hot ? '#FFC440' : locked ? 'rgba(217,184,255,.6)' : 'rgba(255,255,255,.55)') + ';box-sizing:border-box' + (hot ? ';box-shadow:0 0 ' + (16 + 7 * Math.sin(t * 5)).toFixed(0) + 'px rgba(255,190,50,.85)' : ''), gem: none, icon: self.ICON[locked ? 'lock' : 'plus'] + ';opacity:' + (locked ? '.8' : '.7') + ';top:18px', plate: none, num: '', name: locked ? 'LOCKED' : 'EMPTY', nameStyle: 'color:' + (locked ? '#D9B8FF' : '#C9D6EC') + (k === 0 || k === 4 || k === 5 ? ';top:-15px' : ';top:74px'), cd: '', cdStyle: none }; }
+      var m = M[i], left = cdBefore[i] || 0, wait = left > 0 && !fire, tk = self.tok(m, t * (fire ? 420 : 24) + k * 60);
+      return { tap: self.onSock[k], style: base + (wait ? 'filter:brightness(.6) saturate(.55);' : ''), ring: tk.ring + (sel ? gold : aim ? dash(k) : ''), gem: tk.gem, icon: tk.icon, plate: tk.plate, num: tk.num, name: m[0].toUpperCase(), nameStyle: 'color:#fff' + (k === 0 || k === 4 ? ';top:-15px' : ''), cd: wait ? String(left) : '', cdStyle: wait ? 'background:#0A0E1E;color:#fff;border:1.5px solid rgba(255,255,255,.7)' : none }; });
+    var rows = this.SRC.map(function (s, k) { var col = self.RAR[s.rar], on = fm && fm.src === k;
+      return { style: 'top:' + (92 + k * 104) + 'px;background:linear-gradient(90deg,' + col + (on ? '30' : '18') + ',rgba(255,255,255,.02));border:1px solid ' + col + (on ? '88' : '33'), halo: 'background:radial-gradient(circle,' + col + '77,rgba(0,0,0,0) 70%)', icon: s.icon + ';filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));transform:translateY(' + (2.5 * Math.sin(t * 1.4 + k * 1.7)).toFixed(1) + 'px)', kind: s.kind, name: s.name.toUpperCase() + '   ·   ' + s.moves.length + (s.moves.length === 1 ? ' MOVE' : ' MOVES'), nameStyle: 'color:' + col }; });
+    var ars = M.map(function (m, i) { var k = self.load.indexOf(i), hint = sg === i, held = self.held === i, foc = self.focus === i, tk = self.tok(m, i * 47);
+      return { tap: self.onMove[i], style: 'left:' + (112 + m.pos * 84) + 'px;top:' + (92 + m.src * 104 + 24) + 'px', ring: tk.ring + (held || foc ? gold : hint ? dash(0) : '') + (k >= 0 ? ';opacity:.45' : ''), gem: tk.gem + (k >= 0 ? ';opacity:.4' : ''), icon: tk.icon + (k >= 0 ? ';opacity:.45' : ''), plate: tk.plate + (k >= 0 ? ';opacity:.55' : ''), num: tk.num, name: m[0], nameStyle: 'color:' + (k >= 0 ? '#8FA0C2' : '#fff') + ';white-space:nowrap;overflow:visible;transform-origin:50% 0;transform:scaleX(' + Math.min(1, 80 / (m[0].length * 6.4)).toFixed(3) + ')',      // one line always: a long name is narrowed to fit under its orb instead of wrapping onto the row's edge
+        tag: k >= 0 ? 'IN USE' : hint ? 'ADD' : '', tagStyle: k >= 0 ? 'background:#0B2A10;color:#7BF0A4;border:1px solid rgba(123,240,164,.7)' : hint ? 'background:#FFC440;color:#2A1406;border:1px solid #2A1406' : none }; });
+    var line = function (a, b, col, w, alpha) { var dx = b[0] - a[0], dy = b[1] - a[1]; return { style: 'left:' + a[0] + 'px;top:' + a[1] + 'px;width:' + Math.sqrt(dx * dx + dy * dy).toFixed(1) + 'px;height:' + w + 'px;transform:rotate(' + (Math.atan2(dy, dx) * 57.2958).toFixed(2) + 'deg);background:' + col + ';box-shadow:0 0 12px ' + col + ';opacity:' + alpha.toFixed(2) }; };
+    var links = co.map(function (x) { return line(self.SOCK[x[4]], self.SOCK[x[5]], '#FFC440', 4, 0.6 + 0.3 * Math.sin(t * 5)); });
+    if (syn[1]) { var ks = []; this.load.forEach(function (i, k) { if (i >= 0 && M[i][1] === syn[0]) ks.push(k); }); var colS = this.RAR[M[this.load[ks[0]]][3]]; for (var q = 0; q < ks.length; q++) links.push(line(this.SOCK[ks[q]], this.SOCK[ks[(q + 1) % ks.length]], colS, 2, 0.55)); }
+    var stats = Object.keys(st).map(function (key, j) { var d = self.ST[key]; return { t: d[0], n: st[key] + (st[key] === 1 ? ' turn' : ' turns'), icon: self.ICON[d[5]], style: 'left:1090px;top:' + (150 + j * 34) + 'px;background:rgba(10,8,20,.92);color:' + d[1] + ';border:1.5px solid ' + d[1] + ';box-shadow:0 0 12px ' + d[1] + '77' }; });
+    if (syn[1]) stats.push({ t: syn[2] + ' MOVES FROM ONE ITEM', n: '+' + syn[1] + '%', icon: this.ICON.burst, style: 'left:486px;top:646px;background:rgba(10,8,20,.92);color:#D9B8FF;border:1.5px solid rgba(217,184,255,.7);display:none' });
+    var done = n >= K.turns, sum = n < 0 ? 0 : done ? rh.total : (n > 0 ? rh.ev[n - 1].sum : 0) + (ph >= 0.30 ? rh.ev[n].dmg : 0) + (ph >= 0.66 ? rh.ev[n].sum - (n > 0 ? rh.ev[n - 1].sum : 0) - rh.ev[n].dmg : 0), ek = done ? cl(1 - (c - (this.endAt || 0)) / 500) : 0, on = fm ? this.load.indexOf(f) >= 0 : false;
+    var btn = fm ? (on ? 'TAKE IT OFF' : this.held === f ? 'NEVER MIND' : 'ADD TO THE SEAL') : f === -1 ? adv[1] : '';
+    return {
+      tabs: this.tabs, socks: socks, rows: rows, ars: ars, links: links, stats: stats, bgStyle: 'background-image:url(' + this.A.dojo + ')',
+      ringA: 'transform:rotate(' + (t * 14 % 360).toFixed(1) + 'deg);opacity:' + (0.75 + 0.2 * Math.sin(t * 2)).toFixed(2), ringB: 'transform:rotate(' + (-t * 22 % 360).toFixed(1) + 'deg)',
+      pips: rh.ev.map(function (e, i) { var played = n > i || (n === i && ph >= 0.30), col = e.i >= 0 ? R[M[e.i][4]][1] : '#B9C7E0'; return { style: 'left:' + (i * 37.5) + 'px;' + (played ? 'background:' + col + ';box-shadow:0 0 8px ' + col : n === i ? 'background:rgba(255,255,255,.35);border:1.5px solid #fff' : 'background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)') + (e.met && played ? ';outline:2px solid #FFC440;outline-offset:1px' : '') }; }),
+      nums: this.numList.map(function (m) { var kk = (c - m.at) / m.life; if (kk < 0) return { text: '', style: none }; var pp = cl(kk / 0.08); return { text: m.text, style: 'left:' + m.x.toFixed(0) + 'px;top:' + (m.y - 46 * kk).toFixed(1) + 'px;font-size:' + m.size + 'px;color:' + m.col + ';opacity:' + cl((1 - kk) / 0.3).toFixed(2) + ';transform:scale(' + (0.5 + 0.5 * pp + 0.4 * Math.max(0, 1 - kk / 0.12)).toFixed(2) + ')' }; }),
+      turnText: n < 0 ? 'THE REHEARSAL  ·  TEN TURNS' : done ? 'TEN TURNS, ALL TOLD' : 'TURN ' + (n + 1) + ' OF ' + K.turns + (firing && firing.i >= 0 ? '  ·  ' + M[firing.i][0].toUpperCase() : firing ? '  ·  A BARE PUNCH' : ''), totalText: Math.round(sum).toLocaleString('en-US') + '%', totalStyle: 'color:' + (done ? '#FFE7A0' : '#fff') + ';transform:scale(' + (1 + 0.22 * ek).toFixed(3) + ')',
+      bestText: done ? (this.lastDelta > 0 ? '+' + this.lastDelta.toLocaleString('en-US') + ' BETTER THAN BEFORE' : this.lastDelta < 0 ? Math.abs(this.lastDelta).toLocaleString('en-US') + ' WORSE THAN BEFORE' : this.bestSeen > rh.total ? 'YOUR BEST: ' + this.bestSeen.toLocaleString('en-US') + '%' : 'OF YOUR DAMAGE, IN TEN TURNS') : this.bestSeen ? 'YOUR BEST: ' + this.bestSeen.toLocaleString('en-US') + '%' : 'OF YOUR DAMAGE', bestStyle: 'color:' + (done && this.lastDelta > 0 ? '#7BF0A4' : done && this.lastDelta < 0 ? '#FF9A8A' : '#D9B8FF'),
+      dName: f === -2 ? 'A SIXTH MOVE' : f === -3 ? 'AN EMPTY PLACE' : fm ? fm[0].toUpperCase() : 'THE OLD MASTER', dRole: fm ? R[fm[4]][0] : '', dRoleStyle: fm ? 'background:' + R[fm[4]][1] : none,
+      dMeta: fm ? (fm[5] ? fm[5] + '% of your damage' : 'no blow') + '  ·  ' + (fm[6] ? 'ready every ' + (fm[6] + 1) + ' turns' : 'always ready') : f === -2 ? 'locked' : f === -3 ? 'on your seal' : 'on your five moves',
+      dLine: f === -2 ? 'Locked. Skill Scroll III opens it. So does an Archaeologist in your crew.' : f === -3 ? 'Tap any move on the shelves above and it lands here.' : fm && this.held === f ? 'Your seal is full. Tap the move on the seal that ' + fm[0] + ' should replace.' : fm ? this.words(fm) : adv[0], dLineStyle: 'right:' + (btn ? 150 : 14) + 'px',
+      dTap: this.onScroll, dBtn: btn, dBtnStyle: btn ? (fm && (on || this.held === f) ? 'background:linear-gradient(180deg,#F1E3C4,#CDB489);box-shadow:0 4px 0 #7A5A28' : '') : none,
+      againTap: this.onAgain, bestTap: this.onBest, pickText: rh.total >= this.bestLoad.total ? 'AT ITS BEST' : 'PICK FOR ME', pickStyle: rh.total >= this.bestLoad.total ? 'background:rgba(123,240,164,.14);color:#7BF0A4;border:1.5px solid rgba(123,240,164,.6)' : 'background:linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10);color:#2A1406;border:2px solid #2A1406;box-shadow:0 4px 0 #7A4A08'
+    };
+  }
+}
+</script>
+</body>
+</html>

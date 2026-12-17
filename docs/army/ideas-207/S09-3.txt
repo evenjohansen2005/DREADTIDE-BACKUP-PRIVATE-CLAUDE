@@ -1,0 +1,100 @@
+G16-39 | 6 | Y | funny setup, boring visual
+G12-47 | 3 | N | confusing text, nothing happens
+G08-20 | 3 | N | testing hook, seen it before
+G03-47 | 4 | N | testing again, dull
+G04-09 | 6 | Y | silence grabs me, shiny
+G11-41 | 6 | Y | dry joke, boss looks idle
+G06-40 | 5 | Y | colour flash, mild
+G13-41 | 5 | N | lore hook, slow start
+G03-09 | 4 | N | "ask me how" is bait
+G13-25 | 5 | N | eclipse cool, nothing shown
+G20-12 | 6 | Y | cute fish with attitude
+G13-36 | 6 | Y | black frame stops thumb
+G03-12 | 3 | N | missing is boring
+G09-08 | 4 | N | upgrade, no payoff
+G07-39 | 5 | N | funny but slow
+G05-01 | 7 | Y | creepy, want the rest
+G07-11 | 4 | N | black screen, weak
+G02-03 | 4 | N | grim, dave voice grates
+G15-22 | 3 | N | flat testing, no hook
+G01-05 | 7 | Y | cracked screen is new
+G04-17 | 4 | N | chests repeat, boring
+G18-32 | 6 | Y | odd sound, curious
+G09-10 | 4 | N | testing again, vortex quick
+G19-25 | 5 | Y | big number, mild
+G05-45 | 5 | N | testing, but eye is good
+G04-33 | 5 | N | chimes, nice, meh
+G20-11 | 5 | Y | big fish, tiny ship
+G06-45 | 3 | N | begging for comments
+G04-28 | 6 | Y | countdown builds, sea mystery
+G15-01 | 5 | N | guess game, pause is begging
+G16-38 | 4 | N | story too short
+G20-28 | 6 | Y | dark and dry, funny
+G03-21 | 4 | N | quiz, asks me to decide
+G01-11 | 6 | Y | absurd, made me laugh
+G04-47 | 5 | Y | luck flicker, same as before
+G18-36 | 3 | N | nothing happens
+G12-02 | 4 | N | counter, boring tick
+G07-38 | 4 | N | bell joke, no visual
+G12-42 | 5 | Y | dark then counting, odd
+G17-16 | 5 | N | pearl story, slow
+G05-26 | 5 | N | bubble rises, slow
+G05-38 | 6 | Y | pearls rolling, neat
+G03-19 | 4 | N | testing hook, UI glitch
+G07-19 | 5 | N | hourglass, empty deck, slow
+G09-19 | 3 | N | honest update, nothing to see
+G09-01 | 4 | N | before/after chest, meh
+G13-12 | 6 | Y | mystery eye, wants more
+G17-50 | 6 | Y | crack and crew, busy but weird
+G06-47 | 6 | Y | vortex fisherman, hooks me
+G04-05 | 3 | N | pearl card, slow
+G18-25 | 4 | N | same crate twice, meh
+G10-36 | 5 | N | sound on, meh
+G10-25 | 4 | N | vague teaser
+G12-33 | 6 | Y | eye opens, slow loop
+G05-13 | 5 | N | pun, meh
+G07-05 | 6 | Y | rarity climb, watch it
+G08-07 | 5 | N | list format, slow
+G02-26 | 5 | N | tea is weird, eclipse nice
+G09-46 | 3 | N | "one good room", boring
+G02-36 | 3 | N | ranking, begging for attention
+G18-04 | 5 | N | rule hook, count, meh
+G19-28 | 3 | N | testing, face reaction dull
+G04-30 | 3 | N | quest list, dull
+G03-03 | 7 | Y | black hole eats screen
+G01-04 | 6 | Y | black screen, dry, funny
+G20-39 | 4 | N | testing, versus joke weak
+G14-10 | 6 | Y | fork joke, pixel dust
+G16-11 | 5 | N | fish nice, slow
+G12-17 | 4 | N | coins loop, boring
+G09-02 | 4 | N | dev log, nothing shown
+G08-41 | 4 | N | ranking, meh
+G08-44 | 4 | N | eye opening, rating joke weak
+G19-07 | 6 | Y | mythical reaction, loud
+G07-06 | 5 | Y | luck spike, cat joke
+G11-22 | 5 | N | clockwork fight, meh
+G05-39 | 4 | N | hourglass, slow
+G09-15 | 3 | N | rods list, dull
+G01-24 | 4 | N | bait joke, dull
+G19-34 | 7 | Y | breathing chest, weird
+G04-40 | 5 | Y | big damage number
+G06-42 | 4 | N | comments, nothing to see
+G02-20 | 4 | N | long narration
+G13-44 | 5 | Y | POV inside clam, odd
+G17-24 | 6 | Y | creepy hat, curious
+G10-11 | 5 | N | TTS, fog only
+G12-15 | 6 | Y | maw breaks water, big
+G14-41 | 3 | N | tier list, boring
+G15-05 | 4 | N | spot it, too tiny
+G14-13 | 5 | Y | lightning on boarders
+G09-43 | 3 | N | greedy, nothing shown
+G20-49 | 4 | N | quiz, too much asking
+G11-04 | 4 | N | brag, no visual
+G02-35 | 5 | Y | surreal fish-boat, odd
+G12-08 | 4 | N | reel ASMR, quiet
+G11-32 | 4 | N | comments joke, meh
+G07-25 | 6 | Y | rod pulled off frame
+G17-20 | 4 | N | try-hard shake
+G03-10 | 4 | N | versus, meh
+G08-12 | 4 | N | logo rating, dull
+G13-31 | 5 | N | weird, text-only dull

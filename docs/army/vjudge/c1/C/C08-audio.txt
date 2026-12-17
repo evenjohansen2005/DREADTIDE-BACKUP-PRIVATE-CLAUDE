@@ -1,0 +1,5 @@
+C08: length 12.5 s; loudness I:         -15.0 LUFS Peak:       -1.5 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.22- 2.48 s: The screen cracks like glass.
+ 2.80- 6.78 s: Behind the crack, the sea is looking back at you.
+ 6.82-11.52 s: [explosion]

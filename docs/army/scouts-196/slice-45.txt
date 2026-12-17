@@ -1,0 +1,8 @@
+SLICE 45: the fishing page (approved; we only film it)
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/our-pages/fishing-desk.png
+/home/user/Ny mappe/docs/redesign/v3/fishing/up/catches.png
+/home/user/Ny mappe/docs/redesign/v3/fishing/up/pier.jpg
+/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/fisher_closeup.png

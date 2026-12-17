@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GEAR CHECK</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#0B0E18;font-family:'Jersey 25',monospace}canvas{display:block;image-rendering:pixelated}
+</style></head><body><canvas id="c"></canvas>
+<script src="../../state.js"></script><script src="../../people.js"></script>
+<script>
+/* GEAR CHECK (Opus 5.5, 2026-12-15, entry 139: "does it look cool, can I still see / understand the person, does it look good whilst using skills still").
+   Every gear item on the captain at FIGHT SIZE (stage figure x2 = 116 px, as the fight page draws him), at rest (idle) and mid-skill (flurry_a, cast),
+   over the fight page's two backdrop tones. Three measured numbers per item:
+   FACE = % of the captain's face SKIN pixels (found by drawing him with another skin tone: the pixels that change) left unchanged by the item (a hood, mask or hat brim over the eyes lowers it; hair changes do not count);
+   CONTRAST = change, against the plain captain, of the mean luminance difference between ALL figure pixels and the nearer backdrop tone (deck / sky); negative = the item makes him blend in;
+   SIZE = % growth of the figure's pixel area at rest (capes, auras, big hats: they can hide neighbours).
+   Flags: FACE < 85, CONTRAST < -8, SIZE > 60. (First version measured only the outline: every item read 31, the ink outline vs the dark sky; useless, replaced 2026-12-15.) Dev page; nothing here is published. ?slot=hat|coat|boots|trinket|weapon|aura narrows it. */
+PEOPLE.ready(function (P) { document.fonts.load('22px "Jersey 25"').then(function () { run(P); }, function () { run(P); }); });
+function run(P) {
+  var R = window.RIG, I = R.ITEMS, look = window.PLAYER.look, base = Object.assign({}, window.PLAYER.gear || {});
+  var slotQ = (location.search.match(/slot=(\w+)/) || [0, ''])[1];
+  var ids = Object.keys(I).filter(function (id) { return !slotQ || I[id].slot === slotQ; });
+  var order = ['hat', 'coat', 'boots', 'trinket', 'weapon', 'aura'], rk = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythical', 'calamity'];
+  ids.sort(function (a, b) { return order.indexOf(I[a].slot) - order.indexOf(I[b].slot) || rk.indexOf(I[a].r) - rk.indexOf(I[b].r); });
+  var DECK = [107, 68, 40], SKY = [58, 42, 90];
+  function L(r, g, b) { return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+  function fig(h, anim, tick) { var c = document.createElement('canvas'); c.width = 160; c.height = 90; var g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false; P.draw(g, h, 70, 80, { size: 'stage', anim: anim, tick: tick }); return c; }
+  function px(c) { return c.getContext('2d').getImageData(0, 0, c.width, c.height).data; }
+  function top(d, w, h) { for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 0) return y; return 0; }
+  var baseH = P.avatar(look, base), b0 = fig(baseH, 'idle', 0), B = px(b0), bt = top(B, 160, 90), bArea = 0, i, BODY0 = null;
+  for (i = 3; i < B.length; i += 4) if (B[i] > 0) bArea++;
+  /* the FACE mask: draw him with another skin tone; the pixels that change are his skin. Keep those in the head (rows bt .. bt+26) */
+  var look2 = Object.assign({}, look, { skin: look.skin === 'skin1' ? 'skin4' : 'skin1' }), S2 = px(fig(P.avatar(look2, base), 'idle', 0)), FM = new Uint8Array(160 * 90), fmN = 0;
+  /* skin pixels in the top 30 rows; the face = the first skin row r0 down 12 rows, only inside the columns the face has in its first 5 rows (+-2): sleeves over the arm do not count */
+  function isSkin(q) { return B[q + 3] > 0 && Math.abs(S2[q] - B[q]) + Math.abs(S2[q + 1] - B[q + 1]) + Math.abs(S2[q + 2] - B[q + 2]) > 20; }
+  var r0 = -1, cx0 = 999, cx1 = -1, yy, xx, q;
+  for (yy = bt; yy < Math.min(90, bt + 30) && r0 < 0; yy++) for (xx = 0; xx < 160; xx++) if (isSkin((yy * 160 + xx) * 4)) { r0 = yy; break; }
+  for (yy = r0; yy < r0 + 5; yy++) for (xx = 0; xx < 160; xx++) if (isSkin((yy * 160 + xx) * 4)) { cx0 = Math.min(cx0, xx); cx1 = Math.max(cx1, xx); }
+  /* the front arm touches the face: any skin pixel that some COAT changes (its sleeve) is arm, not face. So coats are not judged on FACE. */
+  var ARM = new Uint8Array(160 * 90); Object.keys(I).filter(function (id) { return I[id].slot === 'coat'; }).forEach(function (id) { var g2 = Object.assign({}, base); g2.coat = id; var Dc = px(fig(P.avatar(look, g2), 'idle', 0));
+    for (var k = 0; k < 160 * 90; k++) { var o4 = k * 4; if (Math.abs(Dc[o4] - B[o4]) + Math.abs(Dc[o4 + 1] - B[o4 + 1]) + Math.abs(Dc[o4 + 2] - B[o4 + 2]) + Math.abs(Dc[o4 + 3] - B[o4 + 3]) >= 12) ARM[k] = 1; } });
+  for (yy = r0; yy <= r0 + 12; yy++) for (xx = cx0 - 2; xx <= cx1 + 2; xx++) { q = (yy * 160 + xx) * 4; if (isSkin(q) && !ARM[yy * 160 + xx]) { FM[yy * 160 + xx] = 1; fmN++; } }
+  window.FACEBOX = [cx0 - 2, r0, cx1 + 2, r0 + 12];
+  window.FACEPX = fmN;
+  function metrics(h) {
+    var c = fig(h, 'idle', 0), D = px(c), keep = 0, tot = 0, area = 0, eS = 0, eN = 0;
+    for (var y = 0; y < 90; y++) for (var x = 0; x < 160; x++) { var o = (y * 160 + x) * 4; if (!FM[y * 160 + x]) continue; tot++; if (D[o + 3] > 0 && Math.abs(D[o] - B[o]) + Math.abs(D[o + 1] - B[o + 1]) + Math.abs(D[o + 2] - B[o + 2]) < 12) keep++; }
+    for (y = 1; y < 89; y++) for (x = 1; x < 159; x++) { o = (y * 160 + x) * 4; if (D[o + 3] === 0) continue; area++;
+      var l = L(D[o], D[o + 1], D[o + 2]); eS += Math.min(Math.abs(l - L.apply(null, DECK)), Math.abs(l - L.apply(null, SKY))); eN++; }
+    var body = eS / Math.max(1, eN); if (BODY0 === null) BODY0 = body;
+    return { face: Math.round(100 * keep / Math.max(1, tot)), edge: Math.round(body - BODY0), size: Math.round(100 * (area - bArea) / bArea) };
+  }
+  var COLS = 5, CW = 360, CH = 280, rows = Math.ceil((ids.length + 1) / COLS), cv = document.getElementById('c');
+  cv.width = COLS * CW; cv.height = 70 + rows * CH; var G = cv.getContext('2d'); G.imageSmoothingEnabled = false;
+  G.fillStyle = '#0B0E18'; G.fillRect(0, 0, cv.width, cv.height);
+  G.fillStyle = '#F2E6C8'; G.font = '34px "Jersey 25"'; G.fillText('GEAR CHECK: every item on the captain at fight size (rest | mid-swing | cast). Numbers measured.', 14, 40);
+  G.font = '20px "Jersey 25"'; G.fillStyle = '#9AA3B8'; G.fillText('FACE % of his face skin kept (not judged for coats)   CONTRAST change vs plain captain (body vs backdrop, 0-255)   SIZE % bigger at rest.   RED = FACE<85, CONTRAST<-8 or SIZE>60', 14, 62);
+  var RC = { common: '#B8B8B8', uncommon: '#6FD06F', rare: '#5AA8FF', epic: '#C070FF', legendary: '#FFB030', mythical: '#FF5A6A', calamity: '#FFFFFF' }, out = [];
+  function cell(n, h, title, sub, col, m) {
+    var cx = (n % COLS) * CW, cy = 70 + Math.floor(n / COLS) * CH;
+    G.fillStyle = 'rgb(' + SKY + ')'; G.fillRect(cx + 6, cy + 30, CW - 12, 148); G.fillStyle = 'rgb(' + DECK + ')'; G.fillRect(cx + 6, cy + 178, CW - 12, 50);
+    [['idle', 0], ['flurry_a', 1], ['cast', 4]].forEach(function (a, k) { G.drawImage(fig(h, a[0], a[1]), 0, 0, 160, 90, cx - 104 + k * 108, cy + 20, 320, 180); });
+    G.font = '22px "Jersey 25"'; G.fillStyle = col; G.fillText(title, cx + 8, cy + 22);
+    if (m) { var bad = m.face < 85 || m.edge < -8 || m.size > 60; G.fillStyle = bad ? '#FF5A5A' : '#9AE0A0';
+      G.fillText('FACE ' + m.face + '  CONTRAST ' + (m.edge >= 0 ? '+' : '') + m.edge + '  SIZE ' + (m.size >= 0 ? '+' : '') + m.size + (bad ? '  !' : ''), cx + 8, cy + 266); }
+    G.font = '18px "Jersey 25"'; G.fillStyle = '#9AA3B8'; G.fillText(sub, cx + 8, cy + 246);
+  }
+  cell(0, baseH, 'BASE CAPTAIN (today)', 'no extra item', '#F2E6C8', metrics(baseH));
+  ids.forEach(function (id, n) { var it = I[id], gear = Object.assign({}, base); gear[it.slot] = id; var h = P.avatar(look, gear), m = metrics(h);
+    out.push({ id: id, slot: it.slot, r: it.r, name: it.name, face: m.face, edge: m.edge, size: m.size });
+    cell(n + 1, h, (it.name || id).slice(0, 30), it.slot.toUpperCase() + ' / ' + (it.r || '').toUpperCase(), RC[it.r] || '#FFF', m); });
+  window.GEARCHECK = out; window.DONE = true; document.title = 'GEAR CHECK ' + out.length;
+}
+</script></body></html>

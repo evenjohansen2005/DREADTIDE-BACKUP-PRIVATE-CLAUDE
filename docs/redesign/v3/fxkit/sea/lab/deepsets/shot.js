@@ -1,0 +1,3 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+(async () => { const [url, out, w, h] = process.argv.slice(2); const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +(w || 1280), height: +(h || 720) } }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('CON', m.text()); });
+  await p.goto('http://127.0.0.1:8765/fxkit/sea/lab/deepsets/' + url); await p.waitForFunction('window.READY', null, { timeout: 8000 }).catch(e => console.log('not ready')); await p.waitForTimeout(300); await p.screenshot({ path: out }); console.log(await p.evaluate(() => [...document.querySelectorAll('b')].map(b => b.textContent).join(' | '))); await b.close(); })();

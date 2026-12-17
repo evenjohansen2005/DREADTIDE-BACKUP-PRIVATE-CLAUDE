@@ -1,0 +1,11 @@
+C04 | 3.4 | 4 | 6 | 6 | Y | Y | Y | 1.6 the giant eye fish face fills the whole screen | 0.0-1.0 static fish, same words, nothing moves | wait the eye is creepy
+C05 | 4.4 | 7 | 6 | 6 | Y | Y | Y | 0.0-0.4 huge eye close up with no text, instant creepy | 0.5-1.6 back to the cute fish saying I caught a goldfish | the eye is staring right at me
+C06 | END | 3 | 6 | 7 | Y | Y | Y | 3.5 the crate has an eye and it blinks | 0.0-1.1 dark water and text only, nothing moves | the crate has an EYE what
+C07 | END | 6 | 7 | 7 | Y | Y | N | 2.6 the pearl rolls out and looks back at me | 0.0-1.2 opened the chest text repeats while the chest sits still | pull it anyway lol
+C08 | 8.0 | 7 | 6 | 7 | Y | Y | Y | 6.3 giant teal eye fills screen, AT YOU | 2.8-5.0 tiny fighters and numbers, slow behind the crack text | the eye at you is so scary
+C09 | 4.8 | 8 | 6 | 7 | Y | Y | Y | 0.0-0.4 giant red eye with counting numbers, very loud | 3.0-4.5 loot screens and words flash too fast to read | wait what is calamity
+C01 | END | 6 | 8 | 8 | Y | Y | Y | 1.0 the chest moves, just move? | 2.2-3.7 don't touch it held on the same frame for ages | wait the chest is breathing omg
+C02 | END | 6 | 8 | 7 | Y | Y | Y | 6.0-7.0 tentacle chest with DEFINITELY BREATHING | 2.9-7.0 no voice, just a rumble, flatter than C01 | is it breathing or is it the wind
+C03 | END | 6 | 7 | 6 | Y | Y | N | 1.8-2.2 the giant single eye stares, it's looking at me | 0.0-1.1 bright cute cartoon fish, feels babyish | the mom eye is creepy wait
+TOP | C01 | the chest breathing builds dread through text, strong horror tension
+FIX | C04 | cut the I caught a goldfish line and open straight on the giant eye

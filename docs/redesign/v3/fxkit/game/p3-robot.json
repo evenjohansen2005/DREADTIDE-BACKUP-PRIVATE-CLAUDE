@@ -1,0 +1,239 @@
+{
+ "fresh": {
+  "s": {
+   "d": 19,
+   "beli": 19,
+   "gems": 50,
+   "pearls": 0,
+   "level": 1,
+   "weapons": [
+    "rustcut:0"
+   ],
+   "eq": "rustcut",
+   "lo": null,
+   "from": ""
+  },
+  "f": {
+   "wpn": "rustcut",
+   "br": {
+    "up": false,
+    "out": false,
+    "claim": false,
+    "pausedByUs": false,
+    "muted": false,
+    "weapon": "rustcut",
+    "cards": {},
+    "got": 0,
+    "power": 48
+   },
+   "cards": [
+    "wpn/RUSTED CUTLASS",
+    "smoke/SMOKE FAN",
+    "moon/MOONWELL",
+    "sky/SKYFIRE SALUTE"
+   ],
+   "plate": "19",
+   "sliceErr": 0,
+   "mul": 1
+  }
+ },
+ "chest": {
+  "s": {
+   "d": 209,
+   "beli": 209,
+   "gems": 50,
+   "pearls": 0,
+   "level": 1,
+   "weapons": [
+    "rustcut:0",
+    "c2_legendary:0"
+   ],
+   "eq": "c2_legendary",
+   "lo": null,
+   "from": ""
+  },
+  "f": {
+   "wpn": "rustcut",
+   "br": {
+    "up": false,
+    "out": false,
+    "claim": false,
+    "pausedByUs": false,
+    "muted": false,
+    "weapon": "rustcut",
+    "cards": {},
+    "got": 1,
+    "last": "c2_legendary",
+    "power": 48
+   },
+   "cards": [
+    "wpn/THE NOONBLADE",
+    "smoke/SMOKE FAN",
+    "moon/MOONWELL",
+    "sky/SKYFIRE SALUTE"
+   ],
+   "plate": "209",
+   "sliceErr": 0,
+   "mul": 4.7871355387816905
+  },
+  "script": {
+   "hook": {
+    "chest": 0,
+    "boss": 1,
+    "bossMs": 7223
+   },
+   "first": [
+    "DEEP-SEA CHEST",
+    "LEGENDARY",
+    8
+   ]
+  }
+ },
+ "armory": {
+  "s": {
+   "d": 209,
+   "beli": 209,
+   "gems": 50,
+   "pearls": 0,
+   "level": 1,
+   "weapons": [
+    "rustcut:0",
+    "c2_legendary:0"
+   ],
+   "eq": "c2_legendary",
+   "lo": {
+    "weapon": "keel",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "from": "sessionStorage"
+  },
+  "title": "DOUBLOONS",
+  "text": false
+ },
+ "back": {
+  "wpn": null,
+  "br": {
+   "up": false,
+   "out": false,
+   "claim": false,
+   "pausedByUs": false,
+   "muted": false,
+   "weapon": "c2_legendary",
+   "cards": {
+    "weapon": "keel:true",
+    "fruit": "gulls:false",
+    "ultimate": "sky:true"
+   },
+   "got": 0,
+   "power": 1100
+  },
+  "cards": [
+   "wpn/THE NOONBLADE",
+   "smoke/SMOKE FAN",
+   "moon/MOONWELL",
+   "sky/SKYFIRE SALUTE"
+  ],
+  "plate": "228",
+  "sliceErr": 0,
+  "mul": 4.7871355387816905
+ },
+ "loadout": {
+  "wpn": "lighthouse",
+  "br": {
+   "up": false,
+   "out": false,
+   "claim": false,
+   "pausedByUs": false,
+   "muted": false,
+   "weapon": "lighthouse",
+   "cards": {
+    "weapon": "snuff:false",
+    "fruit": "wire:true",
+    "ultimate": "sky:true"
+   },
+   "got": 0,
+   "power": 1375
+  },
+  "cards": [
+   "wpn/LIGHTHOUSE LANCE",
+   "smoke/SMOKE FAN",
+   "wire/LIVE WIRE",
+   "sky/SKYFIRE SALUTE"
+  ],
+  "plate": "253",
+  "sliceErr": 0,
+  "mul": 5.35218024111047
+ },
+ "loadout2": {
+  "wpn": null,
+  "br": {
+   "up": false,
+   "out": false,
+   "claim": false,
+   "pausedByUs": false,
+   "muted": false,
+   "weapon": null,
+   "cards": {
+    "weapon": "snuff:true",
+    "fruit": "gulls:false",
+    "ultimate": "fleet:false"
+   },
+   "got": 0
+  },
+  "cards": [
+   "snuff/LANTERN SNUFF",
+   "smoke/SMOKE FAN",
+   "moon/MOONWELL",
+   "sky/SKYFIRE SALUTE"
+  ],
+  "plate": "272",
+  "sliceErr": 0,
+  "mul": 1
+ },
+ "newGame": {
+  "s": {
+   "d": 19,
+   "beli": 19,
+   "gems": 50,
+   "pearls": 0,
+   "level": 1,
+   "weapons": [
+    "rustcut:0"
+   ],
+   "eq": "rustcut",
+   "lo": null,
+   "from": ""
+  },
+  "f": {
+   "wpn": "rustcut",
+   "br": {
+    "up": false,
+    "out": false,
+    "claim": false,
+    "pausedByUs": false,
+    "muted": false,
+    "weapon": "rustcut",
+    "cards": {},
+    "got": 0,
+    "power": 48
+   },
+   "cards": [
+    "wpn/RUSTED CUTLASS",
+    "smoke/SMOKE FAN",
+    "moon/MOONWELL",
+    "sky/SKYFIRE SALUTE"
+   ],
+   "plate": "19",
+   "sliceErr": 0,
+   "mul": 1
+  },
+  "hook": {
+   "chest": 0,
+   "boss": 0
+  }
+ },
+ "errors": [],
+ "fails": []
+}

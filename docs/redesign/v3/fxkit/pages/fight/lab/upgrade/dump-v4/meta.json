@@ -1,0 +1,76 @@
+{
+ "len": 9380,
+ "beats": [
+  {
+   "name": "RARE word",
+   "ms": 120
+  },
+  {
+   "name": "the sea swells",
+   "ms": 400
+  },
+  {
+   "name": "a wave laps the rail",
+   "ms": 1300
+  },
+  {
+   "name": "the sea inhales",
+   "ms": 2000
+  },
+  {
+   "name": "wave rises + curls",
+   "ms": 2150
+  },
+  {
+   "name": "CRASH (chest hidden)",
+   "ms": 2400
+  },
+  {
+   "name": "drains: coral, EPIC flood",
+   "ms": 2570
+  },
+  {
+   "name": "EPIC word",
+   "ms": 3120
+  },
+  {
+   "name": "the sea pulls back",
+   "ms": 4370
+  },
+  {
+   "name": "GIANT wave rises",
+   "ms": 5270
+  },
+  {
+   "name": "the crest hangs (held breath)",
+   "ms": 5960
+  },
+  {
+   "name": "GIANT CRASH",
+   "ms": 6320
+  },
+  {
+   "name": "drains: pearls, LEGENDARY flood",
+   "ms": 6563
+  },
+  {
+   "name": "LEGENDARY word",
+   "ms": 7280
+  }
+ ],
+ "freezes": [
+  {
+   "at": 2433,
+   "ms": 70
+  },
+  {
+   "at": 6386,
+   "ms": 110
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 283
+}

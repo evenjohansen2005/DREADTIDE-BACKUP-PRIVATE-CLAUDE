@@ -1,0 +1,11 @@
+SLICE 38: skill labs: dojo part 3
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_all.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_bounce.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_kinds.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_pop.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_shatter.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_split.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_star.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/farm_w.png

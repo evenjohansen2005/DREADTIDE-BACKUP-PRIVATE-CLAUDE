@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LAB: toys, not the game</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden}</style></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="lab.js"></script>
+<script>
+/* The LAB page inside the game shell (pages/shared/SHELL-NOTES.md). The toy list is TOYS in lab.js (one line a toy). Robots: PAGE_LAB.shown(), window.LAB_READY. */
+function go() { SHELL.mount({ page: 'lab', stage: document.getElementById('stage'), fit: true, body: true, persist: true }); PAGE_LAB.open(SHELL.body); }
+if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go();
+</script></body></html>

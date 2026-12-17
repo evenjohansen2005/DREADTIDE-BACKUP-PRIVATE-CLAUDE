@@ -1,0 +1,1397 @@
+[
+ {
+  "name": "captain_grin",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "RARE: the small happy beat (a quick cut-in after a RARE climb)"
+ },
+ {
+  "name": "captain_wow",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "EPIC / LEGENDARY: eyes wide with star highlights"
+ },
+ {
+  "name": "captain_tears",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY: tears of joy, cheering (Brakka throws up his wrench)"
+ },
+ {
+  "name": "captain_terror",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 3,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: pupils tiny, sweat flying, gripping the rail (Tide hides behind the mast)"
+ },
+ {
+  "name": "captain_det",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "the temper / the last seal: set brows, a smirk"
+ },
+ {
+  "name": "captain_wow_goldlow",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY reaction-first tell: the face lit GOLD FROM BELOW before we see the chest go gold"
+ },
+ {
+  "name": "captain_tears_goldlow",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY comic page, gold light from the chest below"
+ },
+ {
+  "name": "captain_grin_goldlow",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY / the open: a gold-lit grin"
+ },
+ {
+  "name": "captain_terror_redhigh",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: lit RED FROM ABOVE (the red moon, the kraken eye)"
+ },
+ {
+  "name": "captain_det_redhigh",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL -> CALAMITY: the captain sets his jaw under the red sky"
+ },
+ {
+  "name": "captain_wind_redhigh_0",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "captain_wind_redhigh_1",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "captain_wind_redhigh_2",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "captain_wind_0",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "captain_wind_1",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "captain_wind_2",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "captain_wind_redhigh",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the MYTHICAL wind cycle as one 3-frame strip (red from above)"
+ },
+ {
+  "name": "captain_wind",
+  "file": "busts_captain.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the wind cycle unlit (tint it yourself)"
+ },
+ {
+  "name": "brakka_grin",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "RARE: the small happy beat (a quick cut-in after a RARE climb)"
+ },
+ {
+  "name": "brakka_wow",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "EPIC / LEGENDARY: eyes wide with star highlights"
+ },
+ {
+  "name": "brakka_tears",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY: tears of joy, cheering (Brakka throws up his wrench)"
+ },
+ {
+  "name": "brakka_terror",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 3,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: pupils tiny, sweat flying, gripping the rail (Tide hides behind the mast)"
+ },
+ {
+  "name": "brakka_det",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "the temper / the last seal: set brows, a smirk"
+ },
+ {
+  "name": "brakka_wow_goldlow",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY reaction-first tell: the face lit GOLD FROM BELOW before we see the chest go gold"
+ },
+ {
+  "name": "brakka_tears_goldlow",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY comic page, gold light from the chest below"
+ },
+ {
+  "name": "brakka_grin_goldlow",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY / the open: a gold-lit grin"
+ },
+ {
+  "name": "brakka_terror_redhigh",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: lit RED FROM ABOVE (the red moon, the kraken eye)"
+ },
+ {
+  "name": "brakka_det_redhigh",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL -> CALAMITY: the captain sets his jaw under the red sky"
+ },
+ {
+  "name": "brakka_wind_redhigh_0",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "brakka_wind_redhigh_1",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "brakka_wind_redhigh_2",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "brakka_wind_0",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "brakka_wind_1",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "brakka_wind_2",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "brakka_wind_redhigh",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the MYTHICAL wind cycle as one 3-frame strip (red from above)"
+ },
+ {
+  "name": "brakka_wind",
+  "file": "busts_brakka.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the wind cycle unlit (tint it yourself)"
+ },
+ {
+  "name": "tide_grin",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "RARE: the small happy beat (a quick cut-in after a RARE climb)"
+ },
+ {
+  "name": "tide_wow",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "EPIC / LEGENDARY: eyes wide with star highlights"
+ },
+ {
+  "name": "tide_tears",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY: tears of joy, cheering (Brakka throws up his wrench)"
+ },
+ {
+  "name": "tide_terror",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 3,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: pupils tiny, sweat flying, gripping the rail (Tide hides behind the mast)"
+ },
+ {
+  "name": "tide_det",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "the temper / the last seal: set brows, a smirk"
+ },
+ {
+  "name": "tide_wow_goldlow",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY reaction-first tell: the face lit GOLD FROM BELOW before we see the chest go gold"
+ },
+ {
+  "name": "tide_tears_goldlow",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY comic page, gold light from the chest below"
+ },
+ {
+  "name": "tide_grin_goldlow",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY / the open: a gold-lit grin"
+ },
+ {
+  "name": "tide_terror_redhigh",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: lit RED FROM ABOVE (the red moon, the kraken eye)"
+ },
+ {
+  "name": "tide_det_redhigh",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL -> CALAMITY: the captain sets his jaw under the red sky"
+ },
+ {
+  "name": "tide_wind_redhigh_0",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "tide_wind_redhigh_1",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "tide_wind_redhigh_2",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "tide_wind_0",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "tide_wind_1",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "tide_wind_2",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "tide_wind_redhigh",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the MYTHICAL wind cycle as one 3-frame strip (red from above)"
+ },
+ {
+  "name": "tide_wind",
+  "file": "busts_tide.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the wind cycle unlit (tint it yourself)"
+ },
+ {
+  "name": "wren_grin",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "RARE: the small happy beat (a quick cut-in after a RARE climb)"
+ },
+ {
+  "name": "wren_wow",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "EPIC / LEGENDARY: eyes wide with star highlights"
+ },
+ {
+  "name": "wren_tears",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY: tears of joy, cheering (Brakka throws up his wrench)"
+ },
+ {
+  "name": "wren_terror",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 3,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: pupils tiny, sweat flying, gripping the rail (Tide hides behind the mast)"
+ },
+ {
+  "name": "wren_det",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "the temper / the last seal: set brows, a smirk"
+ },
+ {
+  "name": "wren_wow_goldlow",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY reaction-first tell: the face lit GOLD FROM BELOW before we see the chest go gold"
+ },
+ {
+  "name": "wren_tears_goldlow",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY comic page, gold light from the chest below"
+ },
+ {
+  "name": "wren_grin_goldlow",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 1,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "LEGENDARY / the open: a gold-lit grin"
+ },
+ {
+  "name": "wren_terror_redhigh",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL: lit RED FROM ABOVE (the red moon, the kraken eye)"
+ },
+ {
+  "name": "wren_det_redhigh",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 2,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL -> CALAMITY: the captain sets his jaw under the red sky"
+ },
+ {
+  "name": "wren_wind_redhigh_0",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "wren_wind_redhigh_1",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "wren_wind_redhigh_2",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 3,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "wren_wind_0",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 0 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "wren_wind_1",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 1 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "wren_wind_2",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 4,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "MYTHICAL wind cycle frame 2 (hair, scarf/beard/tail/crest blown; loop 0-1-2 at 8 fps)"
+ },
+ {
+  "name": "wren_wind_redhigh",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 3,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the MYTHICAL wind cycle as one 3-frame strip (red from above)"
+ },
+ {
+  "name": "wren_wind",
+  "file": "busts_wren.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 3,
+  "row": 4,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 8,
+  "note": "the wind cycle unlit (tint it yourself)"
+ },
+ {
+  "name": "panel1_calm_border",
+  "file": "panel1.png",
+  "frameW": 164,
+  "frameH": 124,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   82,
+   62
+  ],
+  "fps": 0,
+  "note": "the black diagonal border with a white keyline; draw it LAST, over the bust; calm shape (LEGENDARY); 1-panel layout: one big panel"
+ },
+ {
+  "name": "panel1_calm_speed",
+  "file": "panel1.png",
+  "frameW": 164,
+  "frameH": 124,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   82,
+   62
+  ],
+  "fps": 0,
+  "note": "white speed lines (tint to the tier colour) over a fill; draw it first, clipped by the mask; calm shape (LEGENDARY); 1-panel layout: one big panel"
+ },
+ {
+  "name": "panel1_calm_mask",
+  "file": "panel1.png",
+  "frameW": 164,
+  "frameH": 124,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   82,
+   62
+  ],
+  "fps": 0,
+  "note": "the interior: clip the fill, speed lines and bust to this; calm shape (LEGENDARY); 1-panel layout: one big panel"
+ },
+ {
+  "name": "panel1_tilt_border",
+  "file": "panel1.png",
+  "frameW": 164,
+  "frameH": 124,
+  "frames": 1,
+  "row": 0,
+  "col": 3,
+  "anchor": [
+   82,
+   62
+  ],
+  "fps": 0,
+  "note": "the black diagonal border with a white keyline; draw it LAST, over the bust; tilted, torn shape (MYTHICAL: shake it 1-2 px); 1-panel layout: one big panel"
+ },
+ {
+  "name": "panel1_tilt_speed",
+  "file": "panel1.png",
+  "frameW": 164,
+  "frameH": 124,
+  "frames": 1,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   82,
+   62
+  ],
+  "fps": 0,
+  "note": "white speed lines (tint to the tier colour) over a fill; draw it first, clipped by the mask; tilted, torn shape (MYTHICAL: shake it 1-2 px); 1-panel layout: one big panel"
+ },
+ {
+  "name": "panel1_tilt_mask",
+  "file": "panel1.png",
+  "frameW": 164,
+  "frameH": 124,
+  "frames": 1,
+  "row": 0,
+  "col": 5,
+  "anchor": [
+   82,
+   62
+  ],
+  "fps": 0,
+  "note": "the interior: clip the fill, speed lines and bust to this; tilted, torn shape (MYTHICAL: shake it 1-2 px); 1-panel layout: one big panel"
+ },
+ {
+  "name": "panel2_calm_border",
+  "file": "panel2.png",
+  "frameW": 134,
+  "frameH": 118,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   67,
+   59
+  ],
+  "fps": 0,
+  "note": "the black diagonal border with a white keyline; draw it LAST, over the bust; calm shape (LEGENDARY); 2-panel layout"
+ },
+ {
+  "name": "panel2_calm_speed",
+  "file": "panel2.png",
+  "frameW": 134,
+  "frameH": 118,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   67,
+   59
+  ],
+  "fps": 0,
+  "note": "white speed lines (tint to the tier colour) over a fill; draw it first, clipped by the mask; calm shape (LEGENDARY); 2-panel layout"
+ },
+ {
+  "name": "panel2_calm_mask",
+  "file": "panel2.png",
+  "frameW": 134,
+  "frameH": 118,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   67,
+   59
+  ],
+  "fps": 0,
+  "note": "the interior: clip the fill, speed lines and bust to this; calm shape (LEGENDARY); 2-panel layout"
+ },
+ {
+  "name": "panel2_tilt_border",
+  "file": "panel2.png",
+  "frameW": 134,
+  "frameH": 118,
+  "frames": 1,
+  "row": 0,
+  "col": 3,
+  "anchor": [
+   67,
+   59
+  ],
+  "fps": 0,
+  "note": "the black diagonal border with a white keyline; draw it LAST, over the bust; tilted, torn shape (MYTHICAL: shake it 1-2 px); 2-panel layout"
+ },
+ {
+  "name": "panel2_tilt_speed",
+  "file": "panel2.png",
+  "frameW": 134,
+  "frameH": 118,
+  "frames": 1,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   67,
+   59
+  ],
+  "fps": 0,
+  "note": "white speed lines (tint to the tier colour) over a fill; draw it first, clipped by the mask; tilted, torn shape (MYTHICAL: shake it 1-2 px); 2-panel layout"
+ },
+ {
+  "name": "panel2_tilt_mask",
+  "file": "panel2.png",
+  "frameW": 134,
+  "frameH": 118,
+  "frames": 1,
+  "row": 0,
+  "col": 5,
+  "anchor": [
+   67,
+   59
+  ],
+  "fps": 0,
+  "note": "the interior: clip the fill, speed lines and bust to this; tilted, torn shape (MYTHICAL: shake it 1-2 px); 2-panel layout"
+ },
+ {
+  "name": "panel3_calm_border",
+  "file": "panel3.png",
+  "frameW": 116,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   58,
+   56
+  ],
+  "fps": 0,
+  "note": "the black diagonal border with a white keyline; draw it LAST, over the bust; calm shape (LEGENDARY); 3-panel layout (the comic page)"
+ },
+ {
+  "name": "panel3_calm_speed",
+  "file": "panel3.png",
+  "frameW": 116,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   58,
+   56
+  ],
+  "fps": 0,
+  "note": "white speed lines (tint to the tier colour) over a fill; draw it first, clipped by the mask; calm shape (LEGENDARY); 3-panel layout (the comic page)"
+ },
+ {
+  "name": "panel3_calm_mask",
+  "file": "panel3.png",
+  "frameW": 116,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   58,
+   56
+  ],
+  "fps": 0,
+  "note": "the interior: clip the fill, speed lines and bust to this; calm shape (LEGENDARY); 3-panel layout (the comic page)"
+ },
+ {
+  "name": "panel3_tilt_border",
+  "file": "panel3.png",
+  "frameW": 116,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 3,
+  "anchor": [
+   58,
+   56
+  ],
+  "fps": 0,
+  "note": "the black diagonal border with a white keyline; draw it LAST, over the bust; tilted, torn shape (MYTHICAL: shake it 1-2 px); 3-panel layout (the comic page)"
+ },
+ {
+  "name": "panel3_tilt_speed",
+  "file": "panel3.png",
+  "frameW": 116,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   58,
+   56
+  ],
+  "fps": 0,
+  "note": "white speed lines (tint to the tier colour) over a fill; draw it first, clipped by the mask; tilted, torn shape (MYTHICAL: shake it 1-2 px); 3-panel layout (the comic page)"
+ },
+ {
+  "name": "panel3_tilt_mask",
+  "file": "panel3.png",
+  "frameW": 116,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 5,
+  "anchor": [
+   58,
+   56
+  ],
+  "fps": 0,
+  "note": "the interior: clip the fill, speed lines and bust to this; tilted, torn shape (MYTHICAL: shake it 1-2 px); 3-panel layout (the comic page)"
+ },
+ {
+  "name": "captain_wow_goldlow_A",
+  "file": "busts_captain_var.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "VARIATION A = the same as captain_wow_goldlow: banded, lower half lit, hard terminator"
+ },
+ {
+  "name": "captain_wow_goldlow_B",
+  "file": "busts_captain_var.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 1,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "VARIATION B: night-dark face, a hard gold rim on every lower edge, gold in the eyes (the most dramatic; best on black)"
+ },
+ {
+  "name": "captain_wow_goldlow_C",
+  "file": "busts_captain_var.png",
+  "frameW": 96,
+  "frameH": 112,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   48,
+   112
+  ],
+  "fps": 0,
+  "note": "VARIATION C: a warm gold flood, only the crown in shadow (the happiest; best on the gold sunburst)"
+ }
+]

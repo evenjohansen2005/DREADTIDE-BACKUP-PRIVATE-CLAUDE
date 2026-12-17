@@ -1,0 +1,4 @@
+X1 | 8 | readable on a phone Y | feels like a Roblox game Y | memorable Y | the eye is kinda creepy ngl
+X2 | 6 | readable on a phone Y | feels like a Roblox game N | memorable N | anchor is cute but kinda generic
+PICK | X1 | Eye and tentacle are creepy and stick; anchor looks generic.
+FIX | X1 | Make the eye blink or glow before the title lands.

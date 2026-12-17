@@ -1,0 +1,100 @@
+G14-18 | 4 | N | testing format, tired
+G15-18 | 5 | Y | hidden boss, find it
+G06-38 | 3 | N | dull comment-reply, no hook
+G13-01 | 6 | Y | red eye, never beaten
+G01-20 | 4 | N | confusing gag, weak visual
+G04-16 | 2 | N | boring cast, nothing happens
+G14-08 | 5 | Y | big number, bar cracks
+G05-05 | 7 | Y | creepy extra sailor twist
+G05-04 | 6 | Y | eye opening, cliffhanger
+G19-49 | 4 | N | squinting captain, meh
+G19-16 | 4 | N | faces only, weak
+G07-37 | 6 | Y | dead shoot first, good line
+G07-21 | 6 | Y | sky turns black, strange
+G12-50 | 3 | N | sound only, nothing shown
+G11-17 | 3 | N | menu joke, confusing
+G11-42 | 3 | N | testing format, flat joke
+G06-41 | 2 | N | text cards, nothing shown
+G11-26 | 6 | Y | eclipse whale, upset fish
+G16-25 | 7 | Y | ghost captains on the reel
+G11-25 | 7 | Y | mirrored crew waving, creepy
+G06-04 | 4 | N | vote gimmick, rod meh
+G05-34 | 4 | N | bell sound, not visual
+G14-37 | 6 | Y | rotating island with face
+G19-24 | 5 | Y | black frame, intriguing voices
+G05-14 | 8 | Y | sea splits, seabed shape
+G16-15 | 6 | Y | whale eclipses moon
+G20-04 | 5 | N | fish reviews, cute but slow
+G15-09 | 5 | Y | gold fish flash, fast
+G20-46 | 5 | N | lobby to tentacles, odd
+G08-29 | 3 | N | tier list, boring
+G19-11 | 4 | Y | shaking hands gag
+G17-03 | 5 | Y | boss sits down, funny
+G09-44 | 7 | Y | devil fruit mystery teaser
+G19-42 | 5 | N | screaming stranger, meh
+G15-35 | 3 | N | Dave tier list, dull
+G08-27 | 4 | N | cute but same old
+G08-21 | 2 | N | testing rods, boring
+G13-45 | 5 | Y | spot odd coin challenge
+G08-28 | 4 | N | number ticking, meh
+G20-23 | 4 | N | dark frame, weak pun
+G13-11 | 5 | N | lanterns out, count dims
+G08-24 | 3 | N | math talk, boring
+G02-10 | 6 | Y | giant fish breaks water
+G06-49 | 4 | N | cracked glass, generic
+G08-47 | 4 | N | random gag, no hook
+G03-31 | 5 | Y | logo eye blinks, odd
+G16-24 | 5 | N | name on belly, text only
+G14-21 | 7 | Y | perfect hook plus Maw rising
+G11-11 | 4 | N | joke, flat visual
+G06-11 | 3 | N | testing format, dull
+G14-38 | 4 | N | sound bars, meh
+G19-47 | 4 | N | staring at fish, shrug
+G18-18 | 5 | Y | hidden boss in corner
+G16-28 | 3 | N | pearls talk, dull
+G18-29 | 6 | Y | cannonball through second seafloor
+G08-02 | 4 | N | boss ranking, familiar
+G03-04 | 3 | N | luck gag, no visual
+G15-06 | 3 | N | idle pirate, nothing happens
+G04-31 | 4 | N | cove secret, slow
+G17-08 | 6 | Y | black hole vortex, big number
+G11-23 | 3 | N | sandwich grudge, dull
+G01-44 | 6 | Y | glass goes dark, whale
+G07-47 | 2 | N | sad meme, no hook
+G03-08 | 3 | N | rod vs sword, dull
+G18-10 | 6 | Y | eye cracks open
+G04-04 | 5 | N | golden bubble, slow
+G12-10 | 3 | N | text only, no visual
+G04-46 | 5 | Y | quick weapon glimpses
+G17-41 | 6 | Y | kraken as receipt, funny
+G09-04 | 4 | N | mistakes gag, flat
+G08-48 | 5 | N | ranked chests, familiar
+G05-08 | 6 | Y | quiet then vortex breathing
+G10-22 | 5 | N | chest tiers, ok
+G20-05 | 5 | Y | sad weapon with face
+G12-34 | 3 | N | sand loop, nothing
+G07-33 | 7 | Y | kraken eye through crack
+G02-18 | 5 | Y | huge hit splits hull
+G04-36 | 4 | N | unrelated skill and fish
+G03-32 | 5 | Y | near miss tease
+G08-26 | 3 | N | Dave tier list, dull
+G07-23 | 2 | N | pearls tips, boring
+G02-11 | 5 | Y | perfect hook ASMR close-up
+G02-38 | 6 | Y | smiling crew in sea, creepy
+G18-20 | 4 | N | fake leak, same rod
+G10-47 | 2 | N | begging for replies
+G15-12 | 6 | Y | red eye guess
+G04-06 | 5 | N | TTS, Maw idle
+G08-05 | 3 | N | rod vs rod, flat
+G20-26 | 5 | N | riddle, rotating boss slow
+G14-40 | 5 | N | gag, mouth visual
+G01-25 | 6 | Y | rod bends fully
+G04-14 | 5 | Y | aura flare, coins spiral
+G16-10 | 3 | N | bait bucket, nothing
+G05-28 | 4 | N | crate, weak
+G20-16 | 5 | Y | skill then split screen
+G18-24 | 4 | N | rule explanation, slow
+G13-22 | 5 | N | refilling bar, eh
+G14-36 | 5 | N | dark moon, idle
+G14-25 | 5 | N | fish on deck, flat
+G11-19 | 5 | Y | black hole spits sandwich

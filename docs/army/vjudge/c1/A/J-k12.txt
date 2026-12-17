@@ -1,0 +1,11 @@
+A03 | 4.4 | 4 | 5 | 5 | N | N | N | 5.9 the explosion after "the whale is the moon now" | 2.0-4.4 the same whale sits there while the text repeats | -
+A04 | 7.2 | 3 | 5 | 6 | Y | N | N | 6.8 the turned-around reveal of the skull grid | 0.0-1.9 dark, slow start, same text over and over | wait what
+A05 | 4.3 | 6 | 5 | 6 | Y | N | N | 6.5 HERE IT IS, the monsters pour out of the door | 1.0-4.2 same door, same text, nothing moves | what is behind the door
+A06 | 4.3 | 6 | 5 | 5 | N | N | N | 6.5 the monsters burst out of the door | identical to A05 for 4 seconds, I have seen this | -
+A07 | 8.0 | 4 | 6 | 6 | N | N | N | 3.5 green fire lasers shoot at the boat | 2.0-2.8 grey flash and BIG BOAT text just sits there | the fire is cool
+A08 | 8.1 | 3 | 7 | 7 | Y | N | N | 5.5 the glowing 10/10 eye, then "please stop looking at me" | 8.1-12.9 the Dread Tide logo sits there for 5 seconds | lol 10/10
+A09 | 6.6 | 7 | 6 | 7 | Y | N | N | 0.1-1.9 the luck numbers fly up, very satisfying | 6.0-6.6 "I was fishing" over a still eye | how many luck
+A01 | END | 6 | 6 | 7 | Y | Y | N | 5.4 "TOO LATE" as the moon gets swallowed | 0.5-2.9 "the eclipse whale just showed up" sits still for ages | wait the whale ate the moon?
+A02 | END | 6 | 6 | 6 | N | N | N | 5.4 "TOO LATE" as the moon gets swallowed | almost the same as A01, the ship is already in frame so it feels slower | -
+TOP | A08 | the eye stare escalates to "please stop looking at me", funny and creepy
+FIX | A06 | cut it, it is A05 again with a different door sound, keep one of them

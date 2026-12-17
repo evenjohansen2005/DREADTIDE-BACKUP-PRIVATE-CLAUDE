@@ -1,0 +1,14 @@
+PERSONA: 17-year-old boy, plays gacha and RPGs (Genshin, Anime Pixel Legends), asks if a game is worth his time long-term. CONTEXT: FULL.
+
+D07 | 6.2 | 5 | 5 | 5 | N | N | N | 5.9 explosion cuts into the DREAD TIDE title | 0.0-0.5 the black hole just sits there with a faint ring | -
+D08 | 9.0 | 7 | 7 | 7 | Y | Y | Y | 0.0-1.9 the giant eye talks straight at you, HELLO / YES, YOU | 9.0-13.4 the DREAD TIDE logo sits still for four seconds | the eye is staring at me lol
+D09 | 7.2 | 9 | 8 | 8 | Y | Y | Y | 0.0-0.3 the x multiplier ticks up fast while the eye opens | 6.0-7.2 the "I was fishing" frame just hangs there | x26 MILLION LMAO
+D01 | 6.8 | 6 | 7 | 6 | N | N | Y | 3.5-4.0 the CUT slash flash with 77,777 CRITICAL | 0.0-0.4 tiny sprites in dark rain, murky opening | -
+D02 | 6.9 | 6 | 6 | 5 | N | N | Y | 3.5-3.7 the white slash flash on the cut | 2.0-3.0 TODAY IT IS sits on a still scene, slow | -
+D03 | 7.8 | 7 | 8 | 7 | Y | Y | Y | 4.7-5.6 the boarder counter drops 52, 38, 3 with x4 hits | 6.0-7.2 ZERO LEFT pose drags on with little motion | 52 boarders zero left??? how
+D04 | 1.6 | 3 | 4 | 4 | N | N | N | 2.5 IT BREATHES text lands | 0.0-1.9 chest barely moves, nothing happens | -
+D05 | 1.6 | 3 | 4 | 4 | N | N | N | 0.0-0.4 the TESTING YOUR ROBLOX GAME IDEAS title slides in | 0.0-1.9 same still chest, no payoff for a while | -
+D06 | 8.0 | 5 | 6 | 6 | Y | N | Y | 5.5-6.9 the eyeball rolls out of the chest, EVERYTHING LOOKS BACK | 0.0-0.5 static fish, the text is late | the eyes are so creepy lol
+
+TOP | D09 | the counter ticks up on the first frame and the eye opens, instant hook
+FIX | D04 | the chest must move or open inside the first 0.5 s, text alone does not hook

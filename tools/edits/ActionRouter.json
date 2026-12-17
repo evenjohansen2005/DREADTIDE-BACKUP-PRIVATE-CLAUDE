@@ -1,0 +1,1 @@
+{"datamodel_type":"Edit","file_path":"game.ServerScriptService.Server.ActionRouter","edits":[{"old_string":"function ActionRouter.registerAll(actionModule)","new_string":"-- Every function on an action module becomes a client-callable action. Keep internal helpers local.\nfunction ActionRouter.registerAll(actionModule)"}]}

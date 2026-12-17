@@ -1,0 +1,100 @@
+G05-12 | 6 | Y | spine under the hull, weird
+G10-28 | 7 | Y | creepy face blinking, wants more
+G17-49 | 6 | Y | two bosses, clear pick
+G15-33 | 5 | N | pause game, slow start
+G09-06 | 3 | N | reaction face, nothing new
+G20-41 | 3 | N | lobby vs sea label, cringe
+G15-41 | 5 | Y | ghost ship challenge, decent
+G08-38 | 5 | N | ranked list, sounds only
+G16-33 | 7 | Y | crate with a blinking eye
+G07-20 | 5 | Y | ghost ship "good evening", funny
+G19-44 | 6 | N | suspense, needs a bigger moment
+G16-04 | 5 | N | chest reveal, expected
+G09-35 | 3 | N | logo vote, boring
+G11-29 | 5 | Y | giant fish rises, but a banner
+G08-39 | 4 | N | junk jokes, flat
+G15-03 | 6 | Y | giant eye in storm, creepy
+G20-44 | 3 | N | leaderboard, too much text
+G05-09 | 7 | Y | screen cracks, eye behind glass
+G05-17 | 7 | Y | eclipse rising, looks epic
+G19-33 | 6 | Y | black frame then smash
+G17-37 | 3 | N | guessing game, confusing
+G07-09 | 2 | N | dev console, nothing to see
+G02-16 | 2 | N | tip list, dull
+G03-45 | 5 | Y | chest latches satisfying
+G20-13 | 3 | N | pearl loop explained, dull
+G17-32 | 6 | Y | fast weapon flash cards
+G19-26 | 3 | N | face only, nothing happens
+G10-20 | 5 | N | bamboo rod bend, okay
+G06-29 | 6 | Y | ghost behind boat, good tension
+G14-04 | 7 | Y | sea splitting into walls, wow
+G20-50 | 4 | N | fake news, cute but thin
+G13-05 | 4 | N | lighthouse, slow
+G02-48 | 4 | N | sky falls, slow joke
+G04-38 | 6 | Y | tail across black sun
+G15-15 | 3 | N | quiz, I scroll
+G13-19 | 4 | N | staring challenge, dull
+G18-26 | 7 | Y | giant shadow bigger than ship
+G08-10 | 3 | N | who wins, no hook
+G19-04 | 6 | Y | crew turns to camera, creepy
+G08-31 | 3 | N | damage numbers, nothing new
+G05-23 | 7 | Y | gold fish eye tracks me
+G14-05 | 6 | Y | sky caption, boarders fall
+G20-18 | 5 | N | black frame, okay
+G16-47 | 3 | N | sketches, confusing
+G09-21 | 4 | N | chest then-now, meh
+G20-43 | 2 | N | text on black, boring
+G06-25 | 3 | N | voices, cringe
+G17-19 | 6 | Y | red eye opens in dark
+G11-43 | 6 | Y | fish swallows chest, glow leaks
+G17-05 | 4 | N | grade spin, nothing visual
+G15-31 | 3 | N | depth versus, no payoff
+G04-48 | 7 | Y | black hole on deck, wild
+G04-27 | 3 | N | fish count, bland
+G14-19 | 4 | N | rod aura, confusing
+G09-28 | 4 | N | dev log, fine
+G06-06 | 4 | N | butter sea, silly
+G17-43 | 5 | N | slow motion hit, ok
+G03-05 | 3 | N | near miss, small
+G04-42 | 3 | N | logo meme, not a hook
+G13-06 | 5 | Y | pearl face, odd
+G20-47 | 2 | N | sleepy ASMR
+G03-16 | 3 | N | luck counter, boring
+G20-34 | 3 | N | anchor talks, cringe
+G09-03 | 4 | N | warden hit, numbers only
+G01-41 | 3 | N | boss idle, nothing happens
+G14-46 | 4 | N | watching boss, no action
+G10-08 | 5 | Y | meter countdown, ok
+G13-02 | 6 | Y | fishing tug, mystery
+G07-29 | 3 | N | glitchy, unclear
+G01-36 | 2 | N | test script joke, confusing
+G08-14 | 4 | N | versus, no clear winner
+G14-12 | 6 | Y | huge wave, cool
+G19-12 | 3 | N | fish secret, vague
+G17-12 | 2 | N | barrel joke, cringe
+G12-41 | 3 | N | reel and chest, bland
+G02-23 | 5 | Y | ghost volley, cool sky
+G12-28 | 3 | N | chest loop, no hook
+G10-49 | 3 | N | tier list, low
+G13-40 | 5 | N | bow is funny, small
+G12-19 | 3 | N | number thud, nothing
+G16-29 | 6 | Y | rainbow fish wink
+G11-45 | 4 | N | cast explosion, meh
+G07-14 | 4 | N | mum joke, mild
+G20-37 | 5 | N | drawer glow, tease
+G12-29 | 4 | N | rarity bar, slow
+G16-23 | 3 | N | sinking captain, weak
+G16-41 | 4 | N | cabin door, odd
+G18-47 | 6 | Y | second sun in sky
+G11-30 | 4 | N | winking fish, silly
+G08-22 | 4 | N | skill montage, ok
+G16-19 | 4 | N | vortex baby, weird
+G08-09 | 3 | N | rating, no visual
+G01-12 | 4 | N | talking island, funny but static
+G05-46 | 4 | N | unfinished door flash
+G05-30 | 5 | N | teeth in lantern, nice frame
+G13-37 | 6 | Y | pearl with pupil, creepy
+G07-15 | 4 | N | sealed scroll, tease
+G18-19 | 3 | N | fake leak, meh
+G17-35 | 6 | Y | door on deck, wave pours out
+G09-20 | 5 | N | boss falls upward, funny

@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>CORE2 G BOARDING</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#07060C;overflow:hidden;font-family:'Jersey 25',monospace;touch-action:manipulation;user-select:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#07060C}
+#stage canvas{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#lab{visibility:hidden}
+.plate{position:absolute;left:50%;top:10px;transform:translateX(-50%);height:58px;padding:0 26px;display:flex;align-items:center;gap:26px;font-size:40px;color:#FFE6B8;background:#1A1230;border:4px solid #C98A1C;box-shadow:inset 0 -5px #0E0A1C,0 4px #07060C;text-shadow:0 3px #07060C;white-space:nowrap}
+.plate b{font-weight:400;color:#FFD23C}.plate .bi{color:#FF8A70}.plate .bi.hot{color:#FF4A3A}
+.btn{position:absolute;height:50px;min-width:60px;padding:0 12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:30px;color:#F4F0FF;background:#22305C;border:3px solid #0B0E22;box-shadow:inset 0 -5px #141C3C,inset 0 3px #3A4C8A;cursor:pointer;text-shadow:0 2px #07060C}
+.btn.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -5px #E07A10,inset 0 3px #FFF0A8;text-shadow:none}
+.btn.man{background:#FF8A2C;color:#2A0E02;box-shadow:inset 0 -5px #B8501A,inset 0 3px #FFD0A0;text-shadow:none}
+#coins{position:absolute;right:18px;top:12px;height:54px;display:flex;align-items:center;gap:10px;font-size:46px;color:#FFE27A;text-shadow:0 3px #07060C,3px 0 #07060C,-3px 0 #07060C,0 -3px #07060C}
+#coins i{display:block;width:34px;height:34px;background:#FFD23C;border:3px solid #7A4A08;border-radius:50%;box-shadow:inset -5px -5px #C98A1C,inset 4px 4px #FFF4B0}
+#coins.bump{transform:scale(1.12)}
+#boss{position:absolute;left:50%;top:80px;width:560px;transform:translateX(-50%);display:none}
+#boss .nm{font-size:30px;color:#FFE8D0;text-shadow:0 3px #07060C;text-align:center;line-height:30px}
+#boss .bar{height:22px;background:#3A0A12;border:3px solid #07060C;box-shadow:0 0 0 3px #8A1622}
+#boss .bar div{height:100%;background:#E8343C;box-shadow:inset 0 4px #FF8A70}
+#hpw{position:absolute;left:24px;top:668px;width:300px;height:24px;display:flex;align-items:center;gap:10px}
+#hpw .hl{font-size:30px;color:#FF8A9A;text-shadow:0 3px #07060C;width:44px}
+#hpw .bar{flex:1;height:18px;background:#2A0A14;border:3px solid #07060C;box-shadow:0 0 0 2px #5A1626}
+#hpw .bar div{height:100%;background:#3FD46A;box-shadow:inset 0 4px #B8F07C}
+#hpw.low .bar div{background:#E8402C;box-shadow:inset 0 4px #FF9A80}
+#hpw.flash .bar{box-shadow:0 0 0 4px #FFF4D8}
+#cards{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:12px}
+.card{position:relative;width:142px;height:112px;box-sizing:border-box;background:#14204A;border:4px solid #8C6A2C;box-shadow:0 4px #07060C;cursor:pointer;overflow:hidden}
+#stage .card canvas{position:absolute;left:0;top:0;width:134px;height:72px;image-rendering:pixelated}
+.card .w{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:28px;line-height:28px;color:#F4F8FF;text-shadow:0 3px #07060C}
+.card .ch{position:absolute;left:4px;right:4px;bottom:4px;height:8px;background:#0A0F26}
+.card .ch div{height:100%;background:#5FD4FF}
+.card .veil{position:absolute;left:0;right:0;top:0;background:rgba(10,14,40,0.32)}
+.card.full{border-color:#FFD23C;box-shadow:0 4px #07060C,0 0 0 3px #FFE27A}
+.card.full .ch div{background:#FFD23C}
+.card.pulse{animation:pu .5s steps(2) infinite}
+@keyframes pu{50%{border-color:#FFF4B0}}
+.card .tap{position:absolute;left:0;right:0;top:18px;text-align:center;font-size:40px;color:#FFE27A;text-shadow:0 3px #07060C,3px 0 #07060C,-3px 0 #07060C;display:none}
+.card.full.showtap .tap{display:block}
+.card.nope{animation:no .25s steps(4)}
+@keyframes no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.card.newc{animation:nw .4s steps(2) 6}
+@keyframes nw{50%{border-color:#FF6FA8;box-shadow:0 0 0 6px #FF6FA8}}
+#hand{position:absolute;width:44px;height:52px;display:none;pointer-events:none}
+#hand i{position:absolute;left:12px;top:0;width:14px;height:30px;background:#FFE0C0;border:3px solid #07060C}
+#hand b{position:absolute;left:0;top:24px;width:38px;height:24px;background:#FFE0C0;border:3px solid #07060C}
+#fly{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+#loadw{position:absolute;left:440px;top:350px;width:400px;height:14px;border:3px solid #2A2E5A;background:#131C40}#load{height:100%;width:0;background:#FFD23C}
+</style></head><body>
+<div id="stage">
+<canvas id="live" width="1280" height="720"></canvas>
+<canvas id="lab" width="1280" height="720"></canvas>
+<canvas id="fly" width="1280" height="720"></canvas>
+<div class="plate" id="plate"><span id="pSea">SEA 1</span><span id="pWave">WAVE 1</span><span class="bi" id="pBoss">BOSS IN 4</span></div>
+<div id="boss"><div class="nm" id="bossNm">THE HOARD</div><div class="bar"><div id="bossBar"></div></div></div>
+<div class="btn on" id="bAuto" style="left:878px;top:14px;width:150px">AUTO</div>
+<div class="btn" id="bSpeed" style="left:1036px;top:14px;width:70px">2x</div>
+<div class="btn" id="bSize" style="left:18px;top:14px;width:118px;font-size:26px">SIZE 2</div>
+<div id="coins"><span id="coinN">0</span><i></i></div>
+<div id="hpw"><span class="hl">HP</span><div class="bar"><div id="hpBar"></div></div></div>
+<div id="cards"></div>
+<div id="hand"><i></i><b></b></div>
+<div id="loadw"><div id="load"></div></div>
+</div>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="../../swarm/s1-blades/kit.js"></script><script src="../../swarm/s1-blades/blades_a.js"></script><script src="../../swarm/s1-blades/blades_b.js"></script>
+<script src="../../swarm/s2-body-powder/kit.js"></script><script src="../../swarm/s2-body-powder/items1.js"></script><script src="../../swarm/s2-body-powder/items2.js"></script><script src="../../swarm/s2-body-powder/items3.js"></script>
+<script src="../../swarm/s3-element/kit.js"></script><script src="../../swarm/s3-element/elements_a.js"></script><script src="../../swarm/s3-element/elements_b.js"></script>
+<script src="../../swarm/m1-enemies/m1_cast.js"></script><script src="../../swarm/m1-enemies/m1kit.js"></script>
+<script src="../../swarm/m6-rewards/m6base.js"></script><script src="../../swarm/m6-rewards/m6crew.js"></script><script src="../../swarm/m6-rewards/m6kit.js"></script><script src="../../swarm/m6-rewards/m6_myth_a.js"></script>
+<script src="../../swarm/m2-bosses/kit.js"></script><script src="../../swarm/m2-bosses/bosses_a.js"></script><script src="../../swarm/m2-bosses/bosses_b.js"></script><script src="../../swarm/m2-bosses/bosses_c.js"></script>
+<script src="fight.js"></script>
+</body></html>

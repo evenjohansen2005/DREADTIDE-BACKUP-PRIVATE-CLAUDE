@@ -1,0 +1,2178 @@
+{
+ "letter": "h",
+ "cfg": {
+  "clock": "performance.now()/1000 - (lg.length ? lg[0].t : 0)",
+  "tf": "t",
+  "hp": "s.hp",
+  "rel": true
+ },
+ "errors": [],
+ "pics": {
+  "minute": {
+   "8": {
+    "at": 8.102500000000001,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/m_t8.png"
+   },
+   "15": {
+    "at": 15.194800000000745,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/m_t15.png"
+   },
+   "25": {
+    "at": 25.247999999999998,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/m_t25.png"
+   },
+   "bossIn": {
+    "at": 26.956800000000744,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/m_bossin.png"
+   },
+   "reward": {
+    "at": 50.604699999999255,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/m_reward.png"
+   },
+   "bossLow": {
+    "at": 40.67440000000224,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/m_boss_407.png"
+   }
+  },
+  "phone": {
+   "at": 20.112899999998508,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/phone.png"
+  }
+ },
+ "startShots": [
+  {
+   "t": 83,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_000.png"
+  },
+  {
+   "t": 355,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_001.png"
+  },
+  {
+   "t": 825,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_002.png"
+  },
+  {
+   "t": 1161.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_003.png"
+  },
+  {
+   "t": 1449,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_004.png"
+  },
+  {
+   "t": 1683,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_005.png"
+  },
+  {
+   "t": 1925,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_006.png"
+  },
+  {
+   "t": 2183.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_007.png"
+  },
+  {
+   "t": 2408.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_008.png"
+  },
+  {
+   "t": 2720.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_009.png"
+  },
+  {
+   "t": 3039.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_010.png"
+  },
+  {
+   "t": 3272,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_011.png"
+  },
+  {
+   "t": 3505,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_012.png"
+  },
+  {
+   "t": 3694.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_013.png"
+  },
+  {
+   "t": 3826.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_014.png"
+  },
+  {
+   "t": 3960.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_015.png"
+  },
+  {
+   "t": 4084.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_016.png"
+  },
+  {
+   "t": 4224.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_017.png"
+  },
+  {
+   "t": 4393,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_018.png"
+  },
+  {
+   "t": 4571,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_019.png"
+  },
+  {
+   "t": 4724.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_020.png"
+  },
+  {
+   "t": 4863,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_021.png"
+  },
+  {
+   "t": 5005,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_022.png"
+  },
+  {
+   "t": 5137.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_023.png"
+  },
+  {
+   "t": 5302,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_024.png"
+  },
+  {
+   "t": 5455.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_025.png"
+  },
+  {
+   "t": 5570.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_026.png"
+  },
+  {
+   "t": 5679,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_027.png"
+  },
+  {
+   "t": 5802,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_028.png"
+  },
+  {
+   "t": 5929,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_029.png"
+  },
+  {
+   "t": 6067.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_030.png"
+  },
+  {
+   "t": 6226,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_031.png"
+  },
+  {
+   "t": 6376.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_032.png"
+  },
+  {
+   "t": 6534.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_033.png"
+  },
+  {
+   "t": 6691,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_034.png"
+  },
+  {
+   "t": 6847.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_035.png"
+  },
+  {
+   "t": 6980,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_036.png"
+  },
+  {
+   "t": 7143,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_037.png"
+  },
+  {
+   "t": 7327,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_038.png"
+  },
+  {
+   "t": 7457,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_039.png"
+  },
+  {
+   "t": 7604.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_040.png"
+  },
+  {
+   "t": 7760.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_041.png"
+  },
+  {
+   "t": 7902,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_042.png"
+  },
+  {
+   "t": 8028.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_043.png"
+  },
+  {
+   "t": 8155,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_044.png"
+  },
+  {
+   "t": 8296,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_045.png"
+  },
+  {
+   "t": 8479.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_046.png"
+  },
+  {
+   "t": 8684,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_047.png"
+  },
+  {
+   "t": 8870,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_048.png"
+  },
+  {
+   "t": 9086,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/h/s_049.png"
+  }
+ ],
+ "readyMsRun1": 634,
+ "readyMsRun2": 765,
+ "autoEndClock": 100.26960000000149,
+ "autoWallS": 100.683,
+ "log": [
+  {
+   "t": 0.37,
+   "e": "wave",
+   "v": 1
+  },
+  {
+   "t": 0.8,
+   "e": "hit",
+   "v": 101
+  },
+  {
+   "t": 1.35,
+   "e": "hit",
+   "v": 120
+  },
+  {
+   "t": 1.35,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 1.35,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 1.77,
+   "e": "hit",
+   "v": 130
+  },
+  {
+   "t": 2.18,
+   "e": "hit",
+   "v": 118
+  },
+  {
+   "t": 2.18,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 2.18,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 2.62,
+   "e": "hit",
+   "v": 129
+  },
+  {
+   "t": 3.05,
+   "e": "hit",
+   "v": 132
+  },
+  {
+   "t": 3.39,
+   "e": "hurt",
+   "v": 39
+  },
+  {
+   "t": 3.45,
+   "e": "hit",
+   "v": 134
+  },
+  {
+   "t": 3.45,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 3.45,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 4.22,
+   "e": "wave",
+   "v": 2
+  },
+  {
+   "t": 4.52,
+   "e": "card",
+   "v": "BILGE FLOOD"
+  },
+  {
+   "t": 5.77,
+   "e": "hit",
+   "v": 260
+  },
+  {
+   "t": 5.77,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 5.77,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 5.77,
+   "e": "special",
+   "v": "set:SOAKED"
+  },
+  {
+   "t": 7.05,
+   "e": "hit",
+   "v": 113
+  },
+  {
+   "t": 7.46,
+   "e": "hit",
+   "v": 116
+  },
+  {
+   "t": 7.87,
+   "e": "hit",
+   "v": 110
+  },
+  {
+   "t": 8.15,
+   "e": "hurt",
+   "v": 48
+  },
+  {
+   "t": 8.51,
+   "e": "hit",
+   "v": 107
+  },
+  {
+   "t": 8.51,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 8.51,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 8.86,
+   "e": "hurt",
+   "v": 39
+  },
+  {
+   "t": 8.94,
+   "e": "hit",
+   "v": 124
+  },
+  {
+   "t": 9.36,
+   "e": "hit",
+   "v": 111
+  },
+  {
+   "t": 9.36,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 9.36,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 9.71,
+   "e": "hurt",
+   "v": 45
+  },
+  {
+   "t": 10.03,
+   "e": "hit",
+   "v": 125
+  },
+  {
+   "t": 10.06,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 11.66,
+   "e": "hit",
+   "v": 560
+  },
+  {
+   "t": 11.66,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 11.66,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 13.44,
+   "e": "wave",
+   "v": 3
+  },
+  {
+   "t": 13.77,
+   "e": "hit",
+   "v": 134
+  },
+  {
+   "t": 14.19,
+   "e": "hit",
+   "v": 101
+  },
+  {
+   "t": 14.61,
+   "e": "hit",
+   "v": 128
+  },
+  {
+   "t": 14.61,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 14.61,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 14.71,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 15.67,
+   "e": "hit",
+   "v": 300
+  },
+  {
+   "t": 15.67,
+   "e": "special",
+   "v": "steam"
+  },
+  {
+   "t": 16.49,
+   "e": "card",
+   "v": "LIVE WIRE"
+  },
+  {
+   "t": 17.64,
+   "e": "hit",
+   "v": 960
+  },
+  {
+   "t": 17.64,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 17.64,
+   "e": "reward_coins",
+   "v": 18
+  },
+  {
+   "t": 17.64,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 17.64,
+   "e": "hit",
+   "v": 195
+  },
+  {
+   "t": 18.47,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 18.47,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 18.99,
+   "e": "hit",
+   "v": 116
+  },
+  {
+   "t": 19.36,
+   "e": "wave",
+   "v": 4
+  },
+  {
+   "t": 19.41,
+   "e": "hit",
+   "v": 122
+  },
+  {
+   "t": 19.82,
+   "e": "hit",
+   "v": 216
+  },
+  {
+   "t": 19.82,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 19.82,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 20.27,
+   "e": "hit",
+   "v": 132
+  },
+  {
+   "t": 20.69,
+   "e": "hit",
+   "v": 123
+  },
+  {
+   "t": 20.69,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 20.69,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 21.14,
+   "e": "hit",
+   "v": 127
+  },
+  {
+   "t": 21.56,
+   "e": "hit",
+   "v": 115
+  },
+  {
+   "t": 21.6,
+   "e": "hurt",
+   "v": 118
+  },
+  {
+   "t": 21.82,
+   "e": "hurt",
+   "v": 42
+  },
+  {
+   "t": 22.14,
+   "e": "hit",
+   "v": 109
+  },
+  {
+   "t": 22.57,
+   "e": "hit",
+   "v": 110
+  },
+  {
+   "t": 22.97,
+   "e": "hit",
+   "v": 129
+  },
+  {
+   "t": 23.4,
+   "e": "hit",
+   "v": 128
+  },
+  {
+   "t": 23.8,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 24.22,
+   "e": "hit",
+   "v": 129
+  },
+  {
+   "t": 24.34,
+   "e": "hurt",
+   "v": 90
+  },
+  {
+   "t": 24.66,
+   "e": "hit",
+   "v": 105
+  },
+  {
+   "t": 24.66,
+   "e": "kill",
+   "v": "elite"
+  },
+  {
+   "t": 24.66,
+   "e": "reward_coins",
+   "v": 8
+  },
+  {
+   "t": 24.75,
+   "e": "hurt",
+   "v": 48
+  },
+  {
+   "t": 25.11,
+   "e": "hit",
+   "v": 105
+  },
+  {
+   "t": 25.53,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 25.81,
+   "e": "hurt",
+   "v": 39
+  },
+  {
+   "t": 26.12,
+   "e": "hit",
+   "v": 220
+  },
+  {
+   "t": 26.12,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 26.12,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 26.58,
+   "e": "hit",
+   "v": 204
+  },
+  {
+   "t": 26.58,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 26.58,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 27.3,
+   "e": "wave",
+   "v": 5
+  },
+  {
+   "t": 27.31,
+   "e": "boss_in",
+   "v": "THE HOARD"
+  },
+  {
+   "t": 27.49,
+   "e": "hit",
+   "v": 100
+  },
+  {
+   "t": 27.9,
+   "e": "hit",
+   "v": 126
+  },
+  {
+   "t": 28.32,
+   "e": "hit",
+   "v": 113
+  },
+  {
+   "t": 28.74,
+   "e": "hit",
+   "v": 107
+  },
+  {
+   "t": 29.12,
+   "e": "card",
+   "v": "BILGE FLOOD"
+  },
+  {
+   "t": 30.4,
+   "e": "hit",
+   "v": 260
+  },
+  {
+   "t": 30.4,
+   "e": "special",
+   "v": "set:SOAKED"
+  },
+  {
+   "t": 31.19,
+   "e": "hit",
+   "v": 116
+  },
+  {
+   "t": 31.61,
+   "e": "hit",
+   "v": 110
+  },
+  {
+   "t": 32.03,
+   "e": "hit",
+   "v": 127
+  },
+  {
+   "t": 32.07,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 33.69,
+   "e": "hit",
+   "v": 560
+  },
+  {
+   "t": 33.69,
+   "e": "special",
+   "v": "set:WEAK"
+  },
+  {
+   "t": 35.16,
+   "e": "hit",
+   "v": 153
+  },
+  {
+   "t": 35.57,
+   "e": "hit",
+   "v": 168
+  },
+  {
+   "t": 35.64,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 36.59,
+   "e": "hit",
+   "v": 450
+  },
+  {
+   "t": 36.59,
+   "e": "special",
+   "v": "steam"
+  },
+  {
+   "t": 37.72,
+   "e": "hit",
+   "v": 156
+  },
+  {
+   "t": 38.14,
+   "e": "hit",
+   "v": 180
+  },
+  {
+   "t": 38.55,
+   "e": "hit",
+   "v": 195
+  },
+  {
+   "t": 38.75,
+   "e": "hurt",
+   "v": 153
+  },
+  {
+   "t": 39.07,
+   "e": "hit",
+   "v": 164
+  },
+  {
+   "t": 39.49,
+   "e": "hit",
+   "v": 194
+  },
+  {
+   "t": 39.91,
+   "e": "hit",
+   "v": 158
+  },
+  {
+   "t": 40.34,
+   "e": "hit",
+   "v": 197
+  },
+  {
+   "t": 40.76,
+   "e": "hit",
+   "v": 164
+  },
+  {
+   "t": 41.19,
+   "e": "hit",
+   "v": 198
+  },
+  {
+   "t": 41.59,
+   "e": "hit",
+   "v": 372
+  },
+  {
+   "t": 42.04,
+   "e": "hit",
+   "v": 171
+  },
+  {
+   "t": 42.04,
+   "e": "kill",
+   "v": "boss"
+  },
+  {
+   "t": 42.04,
+   "e": "boss_dead",
+   "v": "THE HOARD"
+  },
+  {
+   "t": 42.04,
+   "e": "reward_coins",
+   "v": 30
+  },
+  {
+   "t": 50.09,
+   "e": "reward",
+   "v": "SKY TEAR"
+  },
+  {
+   "t": 50.09,
+   "e": "special",
+   "v": "new_skill"
+  },
+  {
+   "t": 50.09,
+   "e": "wave",
+   "v": 6
+  },
+  {
+   "t": 50.36,
+   "e": "card",
+   "v": "LIVE WIRE"
+  },
+  {
+   "t": 51.5,
+   "e": "hit",
+   "v": 1920
+  },
+  {
+   "t": 51.5,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 51.5,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 51.51,
+   "e": "special",
+   "v": "chain"
+  },
+  {
+   "t": 52.85,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 53.27,
+   "e": "hit",
+   "v": 112
+  },
+  {
+   "t": 53.27,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 53.27,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 53.72,
+   "e": "hit",
+   "v": 102
+  },
+  {
+   "t": 54.14,
+   "e": "hit",
+   "v": 109
+  },
+  {
+   "t": 54.55,
+   "e": "hit",
+   "v": 122
+  },
+  {
+   "t": 54.69,
+   "e": "hurt",
+   "v": 45
+  },
+  {
+   "t": 55.01,
+   "e": "hit",
+   "v": 111
+  },
+  {
+   "t": 55.01,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 55.01,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 55.74,
+   "e": "wave",
+   "v": 7
+  },
+  {
+   "t": 56.07,
+   "e": "hit",
+   "v": 110
+  },
+  {
+   "t": 56.49,
+   "e": "hit",
+   "v": 220
+  },
+  {
+   "t": 56.49,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 56.49,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 56.96,
+   "e": "hit",
+   "v": 131
+  },
+  {
+   "t": 57.37,
+   "e": "hit",
+   "v": 108
+  },
+  {
+   "t": 57.51,
+   "e": "card",
+   "v": "BLACK ICE"
+  },
+  {
+   "t": 58.67,
+   "e": "hit",
+   "v": 280
+  },
+  {
+   "t": 58.67,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 58.67,
+   "e": "reward_coins",
+   "v": 18
+  },
+  {
+   "t": 58.67,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 58.67,
+   "e": "hit",
+   "v": 160
+  },
+  {
+   "t": 58.67,
+   "e": "hit",
+   "v": 160
+  },
+  {
+   "t": 58.67,
+   "e": "special",
+   "v": "set:FROZEN"
+  },
+  {
+   "t": 59.76,
+   "e": "hit",
+   "v": 101
+  },
+  {
+   "t": 59.76,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 59.76,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 59.97,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 61.57,
+   "e": "hit",
+   "v": 1680
+  },
+  {
+   "t": 61.57,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 61.57,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 61.57,
+   "e": "special",
+   "v": "shatter"
+  },
+  {
+   "t": 63.37,
+   "e": "wave",
+   "v": 8
+  },
+  {
+   "t": 63.62,
+   "e": "card",
+   "v": "BILGE FLOOD"
+  },
+  {
+   "t": 64.9,
+   "e": "hit",
+   "v": 260
+  },
+  {
+   "t": 64.9,
+   "e": "special",
+   "v": "set:SOAKED"
+  },
+  {
+   "t": 65.75,
+   "e": "hit",
+   "v": 204
+  },
+  {
+   "t": 65.75,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 65.75,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 66.29,
+   "e": "hit",
+   "v": 242
+  },
+  {
+   "t": 66.74,
+   "e": "hit",
+   "v": 105
+  },
+  {
+   "t": 66.74,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 66.74,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 67.17,
+   "e": "hit",
+   "v": 128
+  },
+  {
+   "t": 67.59,
+   "e": "hit",
+   "v": 101
+  },
+  {
+   "t": 67.59,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 67.59,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 68.04,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 68.46,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 68.7,
+   "e": "hurt",
+   "v": 50
+  },
+  {
+   "t": 69.02,
+   "e": "hit",
+   "v": 107
+  },
+  {
+   "t": 69.44,
+   "e": "hit",
+   "v": 121
+  },
+  {
+   "t": 69.44,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 69.44,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 70.17,
+   "e": "wave",
+   "v": 9
+  },
+  {
+   "t": 70.5,
+   "e": "hit",
+   "v": 123
+  },
+  {
+   "t": 70.92,
+   "e": "hit",
+   "v": 122
+  },
+  {
+   "t": 70.92,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 70.92,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 71.37,
+   "e": "hit",
+   "v": 118
+  },
+  {
+   "t": 71.79,
+   "e": "hit",
+   "v": 240
+  },
+  {
+   "t": 72.09,
+   "e": "hurt",
+   "v": 118
+  },
+  {
+   "t": 72.41,
+   "e": "hit",
+   "v": 130
+  },
+  {
+   "t": 72.82,
+   "e": "hit",
+   "v": 129
+  },
+  {
+   "t": 73.17,
+   "e": "hurt",
+   "v": 62
+  },
+  {
+   "t": 73.24,
+   "e": "hit",
+   "v": 106
+  },
+  {
+   "t": 73.66,
+   "e": "hit",
+   "v": 124
+  },
+  {
+   "t": 74.07,
+   "e": "hit",
+   "v": 102
+  },
+  {
+   "t": 74.49,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 74.49,
+   "e": "kill",
+   "v": "elite"
+  },
+  {
+   "t": 74.49,
+   "e": "reward_coins",
+   "v": 8
+  },
+  {
+   "t": 74.94,
+   "e": "hit",
+   "v": 123
+  },
+  {
+   "t": 75.35,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 75.64,
+   "e": "hurt",
+   "v": 58
+  },
+  {
+   "t": 75.96,
+   "e": "hit",
+   "v": 108
+  },
+  {
+   "t": 76.13,
+   "e": "hurt",
+   "v": 52
+  },
+  {
+   "t": 76.44,
+   "e": "hit",
+   "v": 113
+  },
+  {
+   "t": 76.44,
+   "e": "kill",
+   "v": "normal"
+  },
+  {
+   "t": 76.44,
+   "e": "reward_coins",
+   "v": 3
+  },
+  {
+   "t": 76.91,
+   "e": "hit",
+   "v": 126
+  },
+  {
+   "t": 77.33,
+   "e": "hit",
+   "v": 262
+  },
+  {
+   "t": 77.33,
+   "e": "kill",
+   "v": "fodder"
+  },
+  {
+   "t": 77.33,
+   "e": "reward_coins",
+   "v": 2
+  },
+  {
+   "t": 78.06,
+   "e": "wave",
+   "v": 10
+  },
+  {
+   "t": 78.06,
+   "e": "boss_in",
+   "v": "THE HOARD"
+  },
+  {
+   "t": 78.26,
+   "e": "hit",
+   "v": 118
+  },
+  {
+   "t": 78.66,
+   "e": "hit",
+   "v": 131
+  },
+  {
+   "t": 79.09,
+   "e": "hit",
+   "v": 119
+  },
+  {
+   "t": 79.53,
+   "e": "hit",
+   "v": 109
+  },
+  {
+   "t": 79.89,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 81.5,
+   "e": "hit",
+   "v": 560
+  },
+  {
+   "t": 81.5,
+   "e": "special",
+   "v": "set:WEAK"
+  },
+  {
+   "t": 82.61,
+   "e": "card",
+   "v": "BLACK ICE"
+  },
+  {
+   "t": 83.76,
+   "e": "hit",
+   "v": 420
+  },
+  {
+   "t": 83.76,
+   "e": "special",
+   "v": "set:FROZEN"
+  },
+  {
+   "t": 84.57,
+   "e": "card",
+   "v": "LIVE WIRE"
+  },
+  {
+   "t": 85.74,
+   "e": "hit",
+   "v": 960
+  },
+  {
+   "t": 86.59,
+   "e": "hit",
+   "v": 194
+  },
+  {
+   "t": 87.02,
+   "e": "hit",
+   "v": 188
+  },
+  {
+   "t": 87.08,
+   "e": "card",
+   "v": "BILGE FLOOD"
+  },
+  {
+   "t": 88.35,
+   "e": "hit",
+   "v": 390
+  },
+  {
+   "t": 88.35,
+   "e": "special",
+   "v": "set:SOAKED"
+  },
+  {
+   "t": 89.47,
+   "e": "hit",
+   "v": 155
+  },
+  {
+   "t": 89.89,
+   "e": "hit",
+   "v": 200
+  },
+  {
+   "t": 90.3,
+   "e": "hit",
+   "v": 315
+  },
+  {
+   "t": 90.74,
+   "e": "hit",
+   "v": 179
+  },
+  {
+   "t": 91.15,
+   "e": "hit",
+   "v": 167
+  },
+  {
+   "t": 91.57,
+   "e": "hit",
+   "v": 173
+  },
+  {
+   "t": 91.99,
+   "e": "hit",
+   "v": 158
+  },
+  {
+   "t": 91.99,
+   "e": "kill",
+   "v": "boss"
+  },
+  {
+   "t": 91.99,
+   "e": "boss_dead",
+   "v": "THE HOARD"
+  },
+  {
+   "t": 91.99,
+   "e": "reward_coins",
+   "v": 30
+  },
+  {
+   "t": 100.03,
+   "e": "reward",
+   "v": "SKY TEAR"
+  },
+  {
+   "t": 100.04,
+   "e": "wave",
+   "v": 11
+  },
+  {
+   "t": 100.37,
+   "e": "hit",
+   "v": 260
+  }
+ ],
+ "hp": {
+  "min": 663,
+  "maxSeen": 1000,
+  "maxKnown": 1000,
+  "samples": 344
+ },
+ "bossSeenAt": 26.956800000000744,
+ "manual": {
+  "version": 2,
+  "startClock": 0.20180000000074505,
+  "taps": [
+   {
+    "card": 2,
+    "at": 1.96,
+    "ret": "undefined",
+    "mode": "live",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.164
+   },
+   {
+    "card": 0,
+    "at": 7.91,
+    "ret": "undefined",
+    "mode": "live",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.153
+   },
+   {
+    "card": 1,
+    "at": 12.51,
+    "ret": "undefined",
+    "mode": "live",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.184
+   },
+   {
+    "card": 3,
+    "at": 12.51,
+    "ret": "undefined",
+    "mode": "live",
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 13.65,
+    "ret": "undefined",
+    "mode": "clip",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.627
+   },
+   {
+    "card": 2,
+    "at": 23.69,
+    "ret": "undefined",
+    "mode": "live",
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.16
+   },
+   {
+    "card": 0,
+    "at": 28.55,
+    "ret": "undefined",
+    "mode": "live",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.311
+   },
+   {
+    "card": 1,
+    "at": 32.06,
+    "ret": "undefined",
+    "mode": "live",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.17
+   }
+  ],
+  "autoStateAfter": false,
+  "log": [
+   {
+    "t": 0.27,
+    "e": "wave",
+    "v": 1
+   },
+   {
+    "t": 0.52,
+    "e": "hit",
+    "v": 109
+   },
+   {
+    "t": 0.86,
+    "e": "hit",
+    "v": 103
+   },
+   {
+    "t": 0.86,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 0.86,
+    "e": "reward_coins",
+    "v": 3
+   },
+   {
+    "t": 1.31,
+    "e": "hit",
+    "v": 102
+   },
+   {
+    "t": 1.77,
+    "e": "hit",
+    "v": 121
+   },
+   {
+    "t": 1.77,
+    "e": "kill",
+    "v": "fodder"
+   },
+   {
+    "t": 1.77,
+    "e": "reward_coins",
+    "v": 2
+   },
+   {
+    "t": 2.21,
+    "e": "hit",
+    "v": 118
+   },
+   {
+    "t": 2.48,
+    "e": "card",
+    "v": "BILGE FLOOD"
+   },
+   {
+    "t": 3.71,
+    "e": "hit",
+    "v": 260
+   },
+   {
+    "t": 3.71,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 3.71,
+    "e": "reward_coins",
+    "v": 3
+   },
+   {
+    "t": 3.71,
+    "e": "special",
+    "v": "set:SOAKED"
+   },
+   {
+    "t": 5.14,
+    "e": "wave",
+    "v": 2
+   },
+   {
+    "t": 5.47,
+    "e": "hit",
+    "v": 130
+   },
+   {
+    "t": 5.89,
+    "e": "hit",
+    "v": 122
+   },
+   {
+    "t": 5.89,
+    "e": "kill",
+    "v": "fodder"
+   },
+   {
+    "t": 5.89,
+    "e": "reward_coins",
+    "v": 2
+   },
+   {
+    "t": 6.34,
+    "e": "hit",
+    "v": 122
+   },
+   {
+    "t": 6.76,
+    "e": "hit",
+    "v": 120
+   },
+   {
+    "t": 7.17,
+    "e": "hit",
+    "v": 104
+   },
+   {
+    "t": 7.17,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 7.17,
+    "e": "reward_coins",
+    "v": 3
+   },
+   {
+    "t": 7.64,
+    "e": "hit",
+    "v": 262
+   },
+   {
+    "t": 7.64,
+    "e": "kill",
+    "v": "fodder"
+   },
+   {
+    "t": 7.64,
+    "e": "reward_coins",
+    "v": 2
+   },
+   {
+    "t": 8.09,
+    "e": "hit",
+    "v": 107
+   },
+   {
+    "t": 8.39,
+    "e": "card",
+    "v": "KEEL BREAKER"
+   },
+   {
+    "t": 9.99,
+    "e": "hit",
+    "v": 560
+   },
+   {
+    "t": 9.99,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 9.99,
+    "e": "reward_coins",
+    "v": 3
+   },
+   {
+    "t": 11.76,
+    "e": "wave",
+    "v": 3
+   },
+   {
+    "t": 12.09,
+    "e": "hit",
+    "v": 108
+   },
+   {
+    "t": 12.51,
+    "e": "hit",
+    "v": 126
+   },
+   {
+    "t": 12.92,
+    "e": "hit",
+    "v": 108
+   },
+   {
+    "t": 12.92,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 12.92,
+    "e": "reward_coins",
+    "v": 3
+   },
+   {
+    "t": 12.99,
+    "e": "card",
+    "v": "SMOKE FAN"
+   },
+   {
+    "t": 13.92,
+    "e": "hit",
+    "v": 300
+   },
+   {
+    "t": 13.92,
+    "e": "special",
+    "v": "steam"
+   },
+   {
+    "t": 14.71,
+    "e": "card",
+    "v": "LIVE WIRE"
+   },
+   {
+    "t": 15.86,
+    "e": "hit",
+    "v": 960
+   },
+   {
+    "t": 15.86,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 15.86,
+    "e": "reward_coins",
+    "v": 18
+   },
+   {
+    "t": 15.86,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 17.09,
+    "e": "hit",
+    "v": 156
+   },
+   {
+    "t": 17.51,
+    "e": "hit",
+    "v": 110
+   },
+   {
+    "t": 17.92,
+    "e": "hit",
+    "v": 258
+   },
+   {
+    "t": 17.92,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 17.92,
+    "e": "reward_coins",
+    "v": 3
+   },
+   {
+    "t": 18.37,
+    "e": "hit",
+    "v": 174
+   },
+   {
+    "t": 18.37,
+    "e": "kill",
+    "v": "fodder"
+   },
+   {
+    "t": 18.37,
+    "e": "reward_coins",
+    "v": 2
+   },
+   {
+    "t": 19.11,
+    "e": "wave",
+    "v": 4
+   },
+   {
+    "t": 19.44,
+    "e": "hit",
+    "v": 107
+   },
+   {
+    "t": 19.86,
+    "e": "hit",
+    "v": 114
+   },
+   {
+    "t": 19.86,
+    "e": "kill",
+    "v": "fodder"
+   },
+   {
+    "t": 19.86,
+    "e": "reward_coins",
+    "v": 2
+   },
+   {
+    "t": 20.31,
+    "e": "hit",
+    "v": 129
+   },
+   {
+    "t": 20.72,
+    "e": "hit",
+    "v": 114
+   },
+   {
+    "t": 21.11,
+    "e": "hurt",
+    "v": 108
+   },
+   {
+    "t": 21.16,
+    "e": "hit",
+    "v": 103
+   },
+   {
+    "t": 21.58,
+    "e": "hit",
+    "v": 248
+   },
+   {
+    "t": 22.01,
+    "e": "hit",
+    "v": 133
+   },
+   {
+    "t": 22.17,
+    "e": "hurt",
+    "v": 58
+   },
+   {
+    "t": 22.49,
+    "e": "hit",
+    "v": 108
+   },
+   {
+    "t": 22.91,
+    "e": "hit",
+    "v": 114
+   },
+   {
+    "t": 23.33,
+    "e": "hit",
+    "v": 102
+   },
+   {
+    "t": 23.33,
+    "e": "kill",
+    "v": "elite"
+   },
+   {
+    "t": 23.33,
+    "e": "reward_coins",
+    "v": 8
+   },
+   {
+    "t": 23.77,
+    "e": "hit",
+    "v": 131
+   },
+   {
+    "t": 24.17,
+    "e": "card",
+    "v": "BILGE FLOOD"
+   },
+   {
+    "t": 25.44,
+    "e": "hit",
+    "v": 260
+   },
+   {
+    "t": 25.44,
+    "e": "kill",
+    "v": "normal"
+   },
+   {
+    "t": 25.44,
+    "e": "reward_coins",
+    "v": 3
+   },
+   {
+    "t": 25.44,
+    "e": "hit",
+    "v": 160
+   },
+   {
+    "t": 25.44,
+    "e": "special",
+    "v": "set:SOAKED"
+   },
+   {
+    "t": 26.46,
+    "e": "hurt",
+    "v": 45
+   },
+   {
+    "t": 26.77,
+    "e": "hit",
+    "v": 116
+   },
+   {
+    "t": 26.77,
+    "e": "kill",
+    "v": "fodder"
+   },
+   {
+    "t": 26.77,
+    "e": "reward_coins",
+    "v": 2
+   },
+   {
+    "t": 27.51,
+    "e": "wave",
+    "v": 5
+   },
+   {
+    "t": 27.51,
+    "e": "boss_in",
+    "v": "THE HOARD"
+   },
+   {
+    "t": 27.72,
+    "e": "hit",
+    "v": 112
+   },
+   {
+    "t": 28.12,
+    "e": "hit",
+    "v": 113
+   },
+   {
+    "t": 28.54,
+    "e": "hit",
+    "v": 103
+   },
+   {
+    "t": 28.96,
+    "e": "hit",
+    "v": 125
+   },
+   {
+    "t": 29.32,
+    "e": "card",
+    "v": "KEEL BREAKER"
+   },
+   {
+    "t": 30.92,
+    "e": "hit",
+    "v": 560
+   },
+   {
+    "t": 30.92,
+    "e": "special",
+    "v": "set:WEAK"
+   },
+   {
+    "t": 32.09,
+    "e": "hit",
+    "v": 158
+   },
+   {
+    "t": 32.51,
+    "e": "hit",
+    "v": 158
+   },
+   {
+    "t": 32.53,
+    "e": "card",
+    "v": "SMOKE FAN"
+   },
+   {
+    "t": 33.48,
+    "e": "hit",
+    "v": 450
+   },
+   {
+    "t": 33.48,
+    "e": "special",
+    "v": "steam"
+   },
+   {
+    "t": 34.66,
+    "e": "hit",
+    "v": 176
+   },
+   {
+    "t": 35.07,
+    "e": "hit",
+    "v": 167
+   },
+   {
+    "t": 35.49,
+    "e": "hit",
+    "v": 167
+   },
+   {
+    "t": 35.91,
+    "e": "hit",
+    "v": 162
+   },
+   {
+    "t": 36.32,
+    "e": "hit",
+    "v": 174
+   },
+   {
+    "t": 36.74,
+    "e": "hit",
+    "v": 156
+   },
+   {
+    "t": 36.93,
+    "e": "hurt",
+    "v": 153
+   },
+   {
+    "t": 37.24,
+    "e": "hit",
+    "v": 156
+   },
+   {
+    "t": 37.66,
+    "e": "hit",
+    "v": 152
+   },
+   {
+    "t": 38.09,
+    "e": "hit",
+    "v": 179
+   },
+   {
+    "t": 38.49,
+    "e": "hit",
+    "v": 158
+   },
+   {
+    "t": 38.91,
+    "e": "hit",
+    "v": 161
+   },
+   {
+    "t": 39.33,
+    "e": "hit",
+    "v": 159
+   },
+   {
+    "t": 39.74,
+    "e": "hit",
+    "v": 194
+   },
+   {
+    "t": 40.16,
+    "e": "hit",
+    "v": 152
+   },
+   {
+    "t": 40.57,
+    "e": "hit",
+    "v": 159
+   },
+   {
+    "t": 40.99,
+    "e": "hit",
+    "v": 185
+   },
+   {
+    "t": 41.41,
+    "e": "hit",
+    "v": 173
+   },
+   {
+    "t": 41.41,
+    "e": "kill",
+    "v": "boss"
+   },
+   {
+    "t": 41.41,
+    "e": "boss_dead",
+    "v": "THE HOARD"
+   },
+   {
+    "t": 41.41,
+    "e": "reward_coins",
+    "v": 30
+   }
+  ],
+  "cardEvents": 7
+ }
+}

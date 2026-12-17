@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FIGHT CORE H: STATES</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace;user-select:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;background:#05070F}
+#lab{display:none}
+#view,#ov{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#ov{pointer-events:none}
+.plate{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:26px;align-items:center;padding:4px 26px 8px;background:#140C1C;border:4px solid #C98A1C;box-shadow:inset 0 -5px #0A0612;color:#FFE9B0;font-size:38px;letter-spacing:2px;white-space:nowrap}
+.plate b{color:#FFD23C;font-weight:normal}
+.plate .boss{color:#FF8070}
+#btns{position:absolute;left:916px;top:12px;display:flex;gap:8px}
+#btns button,#sizeb{font:inherit;font-size:28px;height:50px;min-width:64px;padding:0 12px 4px;background:#131C40;color:#DCE6FF;border:3px solid #05070F;box-shadow:inset 0 -4px #0A1024,inset 0 3px #24336A;cursor:pointer}
+#btns button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -4px #E07A10,inset 0 3px #FFF0A8}
+#coins{position:absolute;right:14px;top:12px;display:flex;align-items:center;gap:10px;padding:2px 16px 6px 12px;background:#140C1C;border:4px solid #C98A1C;color:#FFD23C;font-size:40px;min-width:120px;justify-content:flex-end}
+#coins i{display:inline-block;width:26px;height:26px;background:#FFD23C;box-shadow:inset -4px -4px #C98A1C,0 0 0 3px #6A3A10}
+#coins.bump{transform:scale(1.12)}
+#bossbar{position:absolute;left:50%;top:78px;transform:translateX(-50%);width:520px;display:none;align-items:center;gap:10px}
+#bossbar canvas{width:48px;height:48px;image-rendering:pixelated;border:3px solid #FF5A4A;background:#140C1C}
+#bossbar .bb{flex:1}
+#bossbar .nm{color:#FFB0A0;font-size:28px;line-height:26px;text-shadow:3px 3px #140C1C}
+#bossbar .bar{height:18px;background:#140C1C;border:3px solid #140C1C;box-shadow:0 0 0 2px #7A1622}
+#bossbar .fill{height:100%;background:#E8402C;box-shadow:inset 0 4px #FF8A6A}
+#cards{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:12px}
+.card{position:relative;width:128px;height:150px;background:#1B2350;border:4px solid #C98A1C;box-shadow:inset 0 -6px #0E1430;cursor:pointer;display:flex;flex-direction:column;align-items:center;overflow:visible}
+.card canvas{width:96px;height:96px;image-rendering:pixelated;margin-top:4px}
+.card .w{color:#FFF4D8;font-size:30px;line-height:24px;text-shadow:3px 3px #05070F;letter-spacing:1px}
+.card .ch{position:absolute;left:6px;right:6px;bottom:6px;height:10px;background:#0A1024}
+.card .ch div{height:100%;background:#5FD4FF;width:0}
+.card .veil{position:absolute;left:0;right:0;top:0;background:rgba(10,16,40,.55);pointer-events:none}
+.card .sets{position:absolute;right:-8px;top:-10px;width:26px;height:26px;border:3px solid #05070F;transform:rotate(45deg)}
+.card .cash{position:absolute;left:50%;top:-46px;transform:translateX(-50%);font-size:40px;padding:0 10px 4px;background:#140C1C;border:3px solid currentColor;display:none;white-space:nowrap}
+.card.ready{background:#3A3010;border-color:#FFD23C;animation:pulse .5s steps(2) infinite}
+.card.ready .ch div{background:#FFD23C}
+.card.cashon .cash{display:block;animation:pulse .35s steps(2) infinite}
+.card .tap{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:44px;color:#FFD23C;text-shadow:4px 4px #140C1C,-3px -3px #140C1C;display:none}
+.card.ready.manual .tap{display:block}
+@keyframes pulse{0%{filter:brightness(1)}100%{filter:brightness(1.35)}}
+.card.fired{transform:translateY(-14px)}
+#hand{position:absolute;display:none;pointer-events:none;font-size:44px;line-height:40px;padding:0 10px 6px;background:#FFD23C;color:#3A1A02;border:3px solid #140C1C}#hand:after{content:'';position:absolute;left:50%;bottom:-17px;margin-left:-10px;border:10px solid transparent;border-top:10px solid #FFD23C}
+#hp{position:absolute;left:50%;bottom:30px;margin-left:-560px;width:250px}
+#hp .lbl{color:#7CFF8A;font-size:30px;text-shadow:3px 3px #05070F;display:flex;justify-content:space-between}
+#hp .bar{height:26px;background:#140C1C;border:4px solid #140C1C;box-shadow:0 0 0 3px #2E6E3A}
+#hp .fill{height:100%;background:#3FBF5F;box-shadow:inset 0 5px #B8F07C;width:100%}
+#hp.low .fill{background:#E8402C;box-shadow:inset 0 5px #FF8A6A}
+#sizeb{position:absolute;left:14px;top:12px;font-size:26px}
+</style></head><body>
+<div id="stage">
+  <canvas id="lab" width="1280" height="720"></canvas>
+  <canvas id="view" width="1280" height="720"></canvas>
+  <canvas id="ov" width="1280" height="720"></canvas>
+  <div class="plate" id="plate"><span>SEA <b id="pSea">1</b></span><span>WAVE <b id="pWave">1</b></span><span class="boss" id="pBoss">BOSS IN 4</span></div>
+  <div id="coins"><i></i><span id="cnum">0</span></div>
+  <div id="btns"><button id="bAuto" class="on">AUTO</button><button id="bSpd">2x</button></div>
+  <button id="sizeb">SIZE</button>
+  <div id="bossbar"><canvas id="bface" width="20" height="20"></canvas><div class="bb"><div class="nm" id="bname">THE HOARD</div><div class="bar"><div class="fill" id="bfill"></div></div></div></div>
+  <div id="hp"><div class="lbl"><span>HP</span><span id="hpn">1000</span></div><div class="bar"><div class="fill" id="hpf"></div></div></div>
+  <div id="cards"></div>
+  <div id="hand">TAP</div>
+</div>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/clips.js"></script>
+<script src="../../swarm/s1-blades/kit.js"></script><script src="../../swarm/s1-blades/blades_a.js"></script>
+<script src="../../swarm/s2-body-powder/kit.js"></script><script src="../../swarm/s2-body-powder/items2.js"></script>
+<script src="../../swarm/s3-element/kit.js"></script><script src="../../swarm/s3-element/elements_a.js"></script>
+<script src="../../swarm/m1-enemies/m1_cast.js"></script>
+<script src="../../swarm/m6-rewards/m6base.js"></script><script src="../../swarm/m6-rewards/m6crew.js"></script><script src="../../swarm/m6-rewards/m6kit.js"></script><script src="../../swarm/m6-rewards/m6_myth_a.js"></script>
+<script src="../../swarm/m2-bosses/kit.js"></script><script src="../../swarm/m2-bosses/bosses_c.js"></script>
+<script src="toy.js"></script>
+</body></html>

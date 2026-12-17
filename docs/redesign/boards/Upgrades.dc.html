@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upgrades</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.col{border-radius:16px;border:2px solid #04070F;background:linear-gradient(180deg,rgba(26,42,70,.94),rgba(14,24,44,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 0 rgba(0,0,0,.4);padding:12px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/cdc55fcd085378e509d62a30eb958cc0" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.3) 0%, rgba(6,10,20,.7) 38%, rgba(6,10,20,.9) 100%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <!-- Title, tiers, buy amount -->
+  <div style="position: absolute; left: 40px; right: 40px; top: 74px; height: 56px; display: flex; align-items: center; gap: 14px">
+    <img src="/_blob/84cad2cce633fc91bca1dbbfee3c1295" alt="" style="width: 58px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.6))">
+    <span class="lg" style="font-size: 40px; line-height: 1; color: #FFC93F">UPGRADES</span>
+    <div role="tablist" aria-label="Upgrade tier" style="display: flex; gap: 6px; margin-left: 12px">
+      <button role="tab" aria-selected="true" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 3px solid #4A2C04; background: linear-gradient(180deg,#FFE7A0,#F0A21E); box-shadow: 0 4px 0 #4A2C04; color: #3A2205; font-size: 14px; font-weight: 900">FOUNDATION <span style="font-weight: 800; opacity: .75">3/15 max</span></button>
+      <button role="tab" aria-selected="false" disabled style="height: 40px; padding: 0 14px; border-radius: 10px; border: 3px solid #060B16; background: #16243E; color: #8A98B0; font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 6px"><svg width="10" height="12" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#8A98B0"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#8A98B0" stroke-width="1.8" fill="none"></path></svg>ADVANCEMENT <span style="font-weight: 700">· clear 6 arcs (4/6)</span></button>
+      <button role="tab" aria-selected="false" disabled style="height: 40px; padding: 0 14px; border-radius: 10px; border: 3px solid #060B16; background: #16243E; color: #8A98B0; font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 6px"><svg width="10" height="12" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#8A98B0"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#8A98B0" stroke-width="1.8" fill="none"></path></svg>MASTERY</button>
+    </div>
+    <div style="flex: 1"></div>
+    <span class="cap">BUY</span>
+    <div role="radiogroup" aria-label="Amount to buy" style="display: flex; background: rgba(9,15,30,.9); border: 2px solid #04070F; border-radius: 10px; padding: 3px; gap: 3px">
+      <button role="radio" aria-checked="true" style="height: 30px; width: 46px; border-radius: 7px; border: 2px solid #4A2C04; background: #FFC93F; color: #3A2205; font-size: 13px; font-weight: 900">1x</button>
+      <button role="radio" aria-checked="false" style="height: 30px; width: 46px; border-radius: 7px; border: 0; background: transparent; color: #C9D6EC; font-size: 13px; font-weight: 900">5x</button>
+      <button role="radio" aria-checked="false" style="height: 30px; width: 46px; border-radius: 7px; border: 0; background: transparent; color: #C9D6EC; font-size: 13px; font-weight: 900">MAX</button>
+    </div>
+  </div>
+
+  <!-- Three columns -->
+  <div style="position: absolute; left: 40px; right: 40px; top: 142px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="3">
+      <section class="col" aria-label="{{c.name}}">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px 2px">
+          <span class="lg2" style="font-size: 20px; color: #FFFFFF">{{c.name}}</span>
+          <span style="font-size: 13px; font-weight: 800; color: #A8B8D2">{{c.done}}</span>
+        </div>
+        <sc-for list="{{c.rows}}" as="r" hint-placeholder-count="5">
+          <div style="{{r.rowStyle}}">
+            <span style="{{r.tagStyle}}">{{r.tag}}</span>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+              <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 15px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="font-size: 12px; font-weight: 800; color: #A8B8D2">{{r.lvl}}</span></div>
+              <div style="height: 6px; border-radius: 999px; background: #0A1222; overflow: hidden"><div style="{{r.barStyle}}"></div></div>
+              <span style="font-size: 12px; font-weight: 700; color: #C9D6EC">{{r.effect}}</span>
+            </div>
+            <sc-if value="{{r.maxed}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #7BEA9F; padding: 0 6px">MAXED</span>
+            </sc-if>
+            <sc-if value="{{r.buyable}}" hint-placeholder-val="{{ true }}">
+              <button style="{{r.btnStyle}}"><img src="/_blob/0806f85d47696dd822ff387f42d6f49b" alt="" style="width: 20px; margin: -4px 0"><span>{{r.cost}}</span></button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // real Tier 1 data (Progression.Upgrades); sample levels; cost = base x growth^level
+    const T = { DMG: '#FF6A6E', HP: '#46D278', DODGE: '#5AC8FF', CRIT: '#FFC93F', SPD: '#B983FF', DEF: '#9DB4D6', XP: '#7BEA9F', HAKI: '#C08AFF', BELI: '#FFD45C', FISH: '#2CC9D3', BNTY: '#FF8A8E', SLOT: '#FFFFFF' };
+    const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.0+$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
+    const U = (name, tag, per, unit, base, g, max, lvl) => ({ name, tag, per, unit, base, g, max, lvl });
+    const cols = [
+      { name: 'COMBAT', list: [U('Combat Manual', 'DMG', 4, '% DMG', 5000, 1.45, 40, 18), U('Iron Will', 'HP', 4, '% HP', 4000, 1.43, 40, 15), U('Defense Training', 'DEF', 2, ' Defense', 8000, 1.46, 40, 10), U('Evasion Steps', 'DODGE', 2, ' Dodge', 9000, 1.48, 40, 8), U('Precision Training', 'CRIT', 1, ' Crit', 10000, 1.48, 40, 8), U('Sprint Practice', 'SPD', 3, ' Speed', 12000, 1.48, 40, 5)] },
+      { name: 'TRAINING', list: [U('Pushup Routine', 'XP', 12, '% XP', 6000, 1.45, 40, 20), U('Training Manual', 'XP', 10, '% XP', 9000, 1.48, 40, 12), U('Haki Focus', 'HAKI', 10, '% Haki XP', 15000, 1.48, 40, 6)] },
+      { name: 'ECONOMY', list: [U('Dock Ledger', 'BELI', 10, '% Beli', 5500, 1.45, 40, 22), U('Bounty Poster Printer', 'BNTY', 12, '% Bounty', 20000, 1.48, 40, 9), U('Lucky Hook', 'FISH', 10, '% Fish Beli', 7000, 1.45, 15, 15), U("Fisherman's Eye", 'FISH', 1, ' Fish Luck', 8000, 1.48, 10, 10), U('Quick Reel', 'FISH', 1, 's faster cast', 12000, 1.8, 2, 2), U('Skill Scroll I', 'SLOT', 1, ' skill slot', 50000, 1, 1, 1)] },
+    ];
+    const beli = 48.2e6;
+    // cheapest next level gets the BEST tag
+    let cheapest = null;
+    cols.forEach(c => c.list.forEach(u => { if (u.lvl < u.max) { const cost = u.base * Math.pow(u.g, u.lvl); if (!cheapest || cost < cheapest.cost) cheapest = { u, cost }; } }));
+    return {
+      cols: cols.map(c => {
+        const done = c.list.filter(u => u.lvl >= u.max).length;
+        return {
+          name: c.name, done: done + '/' + c.list.length + ' maxed',
+          rows: c.list.map(u => {
+            const maxed = u.lvl >= u.max, cost = u.base * Math.pow(u.g, u.lvl), can = cost <= beli, best = cheapest && cheapest.u === u;
+            const total = (u.per * u.lvl) + u.unit;
+            return {
+              name: u.name, tag: u.tag, lvl: 'Lv ' + u.lvl + '/' + u.max, maxed, buyable: !maxed, cost: fmt(Math.round(cost)),
+              effect: maxed ? 'Total +' + total : '+' + u.per + u.unit + ' each · now +' + total,
+              rowStyle: 'display:flex;align-items:center;gap:10px;height:58px;padding:0 10px;border-radius:10px;background:' + (best ? 'rgba(255,196,64,.12)' : 'rgba(9,15,30,.55)') + ';border:2px solid ' + (best ? '#C88A1A' : (maxed ? '#1F6E3C' : '#22324F')),
+              tagStyle: 'width:46px;flex-shrink:0;text-align:center;font-size:11px;font-weight:900;letter-spacing:.5px;color:#0B1020;background:' + T[u.tag] + ';border-radius:6px;padding:3px 0',
+              barStyle: 'height:100%;width:' + Math.round(u.lvl / u.max * 100) + '%;background:' + (maxed ? '#46D278' : T[u.tag]),
+              btnStyle: 'height:38px;min-width:86px;padding:0 10px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:900;' +
+                (can ? 'border:2px solid #4A2C04;background:linear-gradient(180deg,#FFE7A0,#F0A21E);box-shadow:0 3px 0 #4A2C04;color:#3A2205' : 'border:2px solid #060B16;background:#1A2A46;color:#6E82A6'),
+            };
+          }),
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

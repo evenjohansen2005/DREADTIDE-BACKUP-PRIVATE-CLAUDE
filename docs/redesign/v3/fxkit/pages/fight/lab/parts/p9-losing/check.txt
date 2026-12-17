@@ -1,0 +1,44 @@
+sheet.png 19
+sheet_phone.png
+1 laststand: 30 s waves-reached 7 kills 4 blows 21 taken 1963 downs 1 firstDown 13.27s firstSave 5.97s revive 16.21s pushedBack 14.69s hpEnd 128 downNow false best 0
+2 breath: 30 s waves-reached 9 kills 6 blows 10 taken 1393 downs 0 firstDown -s firstSave 6.95s revive -s pushedBack -s hpEnd 497 downNow false best 0
+3 drag: 30 s waves-reached 8 kills 4 blows 16 taken 1997 downs 2 firstDown 3.33s firstSave -s revive 5.83s pushedBack 5.63s hpEnd 536 downNow false best 0
+4 kept: 30 s waves-reached 7 kills 5 blows 14 taken 1638 downs 2 firstDown 5.58s firstSave -s revive 8.5s pushedBack 8.18s hpEnd 1000 downNow false best 0
+5 hint: 30 s waves-reached 8 kills 7 blows 17 taken 1728 downs 2 firstDown 5.3s firstSave -s revive 7.8s pushedBack 7.2s hpEnd 1000 downNow false best 0
+6 close: 30 s waves-reached 8 kills 4 blows 16 taken 1005 downs 1 firstDown 6.63s firstSave -s revive 8.53s pushedBack -s hpEnd 271 downNow false best 0
+7 revenge: 30 s waves-reached 10 kills 9 blows 12 taken 984 downs 1 firstDown 9.65s firstSave -s revive 12.68s pushedBack 11.17s hpEnd 840 downNow false best 0
+8 endless: 30 s waves-reached 8 kills 24 blows 18 taken 1291 downs 1 firstDown 15.43s firstSave -s revive 19.53s pushedBack -s hpEnd 878 downNow false best 8
+9 grog: 30 s waves-reached 8 kills 10 blows 24 taken 2620 downs 1 firstDown 22.83s firstSave -s revive 25.83s pushedBack 24.33s hpEnd 621 downNow false best 0
+10 rope: 30 s waves-reached 8 kills 6 blows 14 taken 1724 downs 1 firstDown 6.12s firstSave 3.92s revive 9.03s pushedBack 7.52s hpEnd 332 downNow false best 0
+11 mist: 30 s waves-reached 7 kills 12 blows 21 taken 1453 downs 1 firstDown 15.18s firstSave -s revive 18.1s pushedBack 16.6s hpEnd 469 downNow false best 0
+12 crewfights: 30 s waves-reached 10 kills 13 blows 21 taken 1555 downs 1 firstDown 5.22s firstSave -s revive 7.18s pushedBack -s hpEnd 38 downNow false best 0
+13 bargain: 30 s waves-reached 8 kills 3 blows 18 taken 1899 downs 3 firstDown 3.85s firstSave -s revive 5.35s pushedBack -s hpEnd 541 downNow false best 0
+14 sea: 30 s waves-reached 8 kills 13 blows 19 taken 1543 downs 1 firstDown 18.1s firstSave 5.77s revive 21s pushedBack 19.5s hpEnd 462 downNow false best 0
+15 wall: 30 s waves-reached 8 kills 10 blows 14 taken 1033 downs 1 firstDown 13.9s firstSave -s revive 16.92s pushedBack 15.42s hpEnd 828 downNow false best 0
+16 silly: 30 s waves-reached 7 kills 5 blows 18 taken 1890 downs 2 firstDown 3.28s firstSave -s revive 5.98s pushedBack 5.78s hpEnd 708 downNow false best 0
+17 ember: 30 s waves-reached 8 kills 14 blows 17 taken 1489 downs 2 firstDown 5.7s firstSave -s revive 6.75s pushedBack 23.55s hpEnd 694 downNow false best 0
+18 snap: 30 s waves-reached 7 kills 7 blows 21 taken 2377 downs 2 firstDown 3.57s firstSave -s revive 4.53s pushedBack 3.83s hpEnd 268 downNow false best 0
+19 scars: 30 s waves-reached 5 kills 6 blows 8 taken 696 downs 1 firstDown 13.75s firstSave -s revive 17.27s pushedBack 15.77s hpEnd 1000 downNow false best 0
+1 laststand: kills 3 hurt 5 downs 0 specials ["saved_lethal"] heroHp 420
+2 breath: kills 1 hurt 4 downs 0 specials ["finish_open","saved_lethal"] heroHp 501
+3 drag: kills 0 hurt 5 downs 1 specials ["down","pushed_back","revive","finish_open"] heroHp 796
+4 kept: kills 0 hurt 4 downs 1 specials ["finish_open","down","pushed_back","revive"] heroHp 1000
+5 hint: kills 0 hurt 5 downs 1 specials ["finish_open","down","pushed_back","revive"] heroHp 1000
+6 close: kills 0 hurt 2 downs 1 specials ["finish_open","down","revive"] heroHp 1000
+7 revenge: kills 2 hurt 4 downs 0 specials [] heroHp 164
+8 endless: kills 7 hurt 5 downs 0 specials ["finish_open"] heroHp 479
+9 grog: kills 2 hurt 10 downs 0 specials ["finish_open"] heroHp 345
+10 rope: kills 0 hurt 4 downs 1 specials ["saved_lethal","finish_open","down","pushed_back"] heroHp 0
+11 mist: kills 5 hurt 9 downs 0 specials ["finish_open","finish_open"] heroHp 211
+12 crewfights: kills 4 hurt 5 downs 1 specials ["down","finish_open","revive"] heroHp 1000
+13 bargain: kills 0 hurt 6 downs 1 specials ["down","revive","finish_open"] heroHp 244
+14 sea: kills 5 hurt 4 downs 0 specials ["finish_open","saved_lethal"] heroHp 371
+15 wall: kills 0 hurt 5 downs 0 specials [] heroHp 223
+16 silly: kills 0 hurt 5 downs 1 specials ["down","pushed_back","revive"] heroHp 860
+17 ember: kills 5 hurt 5 downs 1 specials ["finish_open","down","revive"] heroHp 520
+18 snap: kills 0 hurt 7 downs 1 specials ["down","pushed_back","revive","finish_open"] heroHp 629
+19 scars: kills 0 hurt 3 downs 0 specials ["slam"] heroHp 81
+viewport 1280x720 fps 61.5
+viewport 844x390 fps 61
+people errors []
+pageerror 0 console-error 0 failed-request 0 []

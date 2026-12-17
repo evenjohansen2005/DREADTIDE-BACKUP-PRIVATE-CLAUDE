@@ -1,0 +1,1802 @@
+[
+ {
+  "score": 10.0,
+  "scout": 27,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/art/seaking/strips/m2.png",
+  "cell": "m2.png",
+  "where": "single frame, full 1600x900 view, title \"THE LANTERN MAW\" printed bottom",
+  "what": "Giant anglerfish-like sea king, glowing red-gold eye, cyan lure orb arcing over a tiny ship and hero",
+  "why": "Dark sea, huge eye and cyan light against a small hero; reads instantly at any size",
+  "use": "BOSS TEASER / LOGO"
+ },
+ {
+  "score": 10.0,
+  "scout": 33,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/aurora.png",
+  "cell": "strips/aurora.png (/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/aurora.png)",
+  "where": "1322 ms frame, then the text \"THE SKY FALLS.\"",
+  "what": "AURORA GLAIVE (mythical): teal, purple and pink sky bands wave across the whole screen, the frame goes black, and one caption lands",
+  "why": "Full-screen sky painting plus a one-line caption reads at a glance and looks like nothing else in Roblox",
+  "use": "ENDING or SKILL MONTAGE"
+ },
+ {
+  "score": 10.0,
+  "scout": 35,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/sheet.png",
+  "cell": "sheet.png",
+  "where": "row 1, col 2 (tile \"2. SKY TEAR (DAWNSPLITTER)\")",
+  "what": "Huge crimson sword rising out of a red radial burst, MYTHICAL! banner above, sword name under it",
+  "why": "Biggest single frame in the set: one sword, one burst, one word, readable at a glance",
+  "use": "HOOK or LOGO-style title card"
+ },
+ {
+  "score": 9.5,
+  "scout": 35,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/card_flip.png",
+  "cell": "strips/card_flip.png",
+  "where": "2900 ms and 3160 ms (frames in row 2 and 3)",
+  "what": "Full-screen crimson sunburst panel with the Undertow Trident planted in the center, gold frame, then MYTHICAL! and UNDERTOW TRIDENT slam in",
+  "why": "Looks like a movie title card, and the sword is a shape a stranger understands at once",
+  "use": "CHEST REVEAL or ENDING"
+ },
+ {
+  "score": 9.0,
+  "scout": 1,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a01/watch.png",
+  "cell": "a01/watch.png",
+  "where": "10267 ms (row 6, col 2)",
+  "what": "The black-hole chest sits in a teal spiral while the word CALAMITY assembles over it",
+  "why": "Big, instantly readable rarity-reveal frame with the brand word on screen",
+  "use": "LOGO / ENDING"
+ },
+ {
+  "score": 9.0,
+  "scout": 1,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a02/watch.png",
+  "cell": "a02/watch.png",
+  "where": "5267 ms (row 3, col 6)",
+  "what": "The red MYTHICAL wall cracks and shatters into black shards around the chest",
+  "why": "Violent, shows the world breaking to make room for the reward",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 9.0,
+  "scout": 1,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a05/watch.png",
+  "cell": "a05/watch.png",
+  "where": "7267 ms (row 3, col 6)",
+  "what": "A giant red eye with a sea tentacle whipping across the horizon behind the chest",
+  "why": "Monster arrives in one frame, zero explanation needed",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 2,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a10/watch.png",
+  "cell": "a10/watch.png",
+  "where": "25267-27500 ms (row 7 onward)",
+  "what": "A cyan galaxy vortex fills the frame, then \"x311,040\" lands over it with \"COLAMITY\" under the chest",
+  "why": "Rarest tier looks like a different game, and the big number reads at a glance",
+  "use": "ENDING"
+ },
+ {
+  "score": 9.0,
+  "scout": 3,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a13/watch.png",
+  "cell": "a13/watch.png",
+  "where": "17000-18500 ms",
+  "what": "Starforge Blade odds counter ticks \"1 in 1\" > \"1 in 2\" > \"1 in 8\" > \"1 in 125\" > \"1 in 1,108\" > \"1 in 4,720\" > \"1 in 6,742\" while the sword turns beside the hero",
+  "why": "Rarity shown as a number climbing in real time makes the luck meter visible in one shot",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 9.0,
+  "scout": 3,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a13/watch.png",
+  "cell": "a13/watch.png",
+  "where": "2000-3767 ms",
+  "what": "Red pillar of light, a dark sword spears up out of the chest, spinning blade silhouette",
+  "why": "Reads in one second: something legendary just came out of that box",
+  "use": "HOOK"
+ },
+ {
+  "score": 9.0,
+  "scout": 4,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b05/watch.png",
+  "cell": "b05/watch.png",
+  "where": "5500 ms",
+  "what": "Huge black sea silhouette in the dark with two glowing red eyes opening",
+  "why": "Scary reveal that reads in one frame with no words",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 4,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b06/watch.png",
+  "cell": "b06/watch.png",
+  "where": "9267\u201312000 ms",
+  "what": "Cyan whirlpool spins inward and a black hole opens in its centre, swallowing the frame",
+  "why": "Hypnotic tunnel that looks like nothing else in Roblox, reads as \"vortex\" instantly",
+  "use": "ENDING or SKILL MONTAGE"
+ },
+ {
+  "score": 9.0,
+  "scout": 5,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b07/watch.png",
+  "cell": "b07/watch.png",
+  "where": "11500 ms (frame 6 of row 3)",
+  "what": "Black ring-void: a spiral of teal light collapses into a dark circle with a white rim, then the chest rises out of it into CALAMITY at 13767 ms",
+  "why": "Pure silence and contrast; the chest emerging from nothing reads in one second",
+  "use": "ENDING / CHEST REVEAL"
+ },
+ {
+  "score": 9.0,
+  "scout": 6,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b12/watch.png",
+  "cell": "b12/watch.png",
+  "where": "24000-25767 ms (row 6 of the sheet)",
+  "what": "Multiplier counts up to x311,040 inside a spinning teal vortex, then the chest lands",
+  "why": "Huge number in a glowing spiral reads instantly and promises a jackpot",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 9.0,
+  "scout": 6,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b15/watch.png",
+  "cell": "b15/watch.png",
+  "where": "27000-27767 ms (row 9)",
+  "what": "A purple tentacle rises out of the sea under a full moon, with a kraken shape in the moon",
+  "why": "Scary, one image, no text needed, sets up the next boss",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 6,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b13/watch.png",
+  "cell": "b13/watch.png",
+  "where": "2000-4000 ms (row 2-3)",
+  "what": "A pink light column blasts from the chest and the sword shoots up through it",
+  "why": "Dramatic, the beam colour is unique to DREADTIDE",
+  "use": "HOOK (opening 2 seconds)"
+ },
+ {
+  "score": 9.0,
+  "scout": 7,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f2/STORYBOARD.png",
+  "cell": "f2/STORYBOARD.png",
+  "where": "tile 15, 60.5 s",
+  "what": "MYTHICAL card: \"KRAKEN'S FANG\", POWER 4,930, +212% vs yours, \"1 in 6,742\", EQUIP NOW",
+  "why": "A giant number on a red card, after a chest the viewer already watched climb, is the payoff a stranger can read in one second",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 9.0,
+  "scout": 7,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f3/STORYBOARD.png",
+  "cell": "f3/STORYBOARD.png",
+  "where": "tile 14, 71.3 s",
+  "what": "\"CALAMITY\" title over a frozen sea, dark throne silhouettes, \"LUCK x20,000\"",
+  "why": "The biggest number in the game as a title card, with silhouettes: a logo and a dare in one frame",
+  "use": "ENDING / LOGO"
+ },
+ {
+  "score": 9.0,
+  "scout": 8,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/reveal4/reveal4-ladder.png",
+  "cell": "reveal4-ladder.png",
+  "where": "tile row/col: whole sheet, 8 cards, labels COMMON 12600 ms, UNCOMMON 13670, RARE 15110, EPIC 16510, LEGENDARY 18030, MYTHICAL 23060, CALAMITY 33270",
+  "what": "Same Kraken chest recoloured through all seven tiers, each with its own tier word and x10,000 luck badge",
+  "why": "Each tier is readable as a colour change alone, so it works with no voiceover; the CALAMITY card in cyan is the payoff",
+  "use": "CHEST REVEAL / TIKTOK IDEA"
+ },
+ {
+  "score": 9.0,
+  "scout": 9,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/revealkit-art/creatures/preview-scene.png",
+  "cell": "creatures/preview-scene.png",
+  "where": "bottom frame of 3 stacked scenes",
+  "what": "Kraken eye opening under a lightning strike, tentacle curling over the deck, red moon above",
+  "why": "Full-screen dread payoff, reads with zero text, the most \"DREADTIDE\" image in the slice",
+  "use": "BOSS TEASER / ENDING"
+ },
+ {
+  "score": 9.0,
+  "scout": 10,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/round2-bold.png",
+  "cell": "round2-bold.png",
+  "where": "left-most-second frame, bottom row of sheet, label \"r2dc2-open\"",
+  "what": "teal-and-gold chest with two purple tentacles curling up around it, a crown and a silver trident floating above",
+  "why": "strongest silhouette in the slice; reads as \"a kraken is claiming this\" with no text",
+  "use": "BOSS TEASER / CHEST REVEAL"
+ },
+ {
+  "score": 9.0,
+  "scout": 12,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/swarmbest/stills.png",
+  "cell": "stills.png",
+  "where": "row 12, col 8 (of 13 rows, 12 cols, each tile about 192x108 px)",
+  "what": "\"MYTHICAL! UNDERTOW TRIDENT\" card: a trident over a crimson sunburst",
+  "why": "Strongest rarity moment on the sheet; it reads as a legendary drop with no text needed",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 9.0,
+  "scout": 13,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/strips/keelF.png",
+  "cell": "strips/keelF.png",
+  "where": "time 1600-1700 ms (row 3 col 1-2 of the strip)",
+  "what": "KEEL BREAKER FULL: a huge gold crescent slash hits the old bald boss, number 12800 fills the top of the frame",
+  "why": "Biggest number and biggest slash in the slice, reads in one second with no text needed",
+  "use": "FIGHT / CHEST REVEAL (the 12800 number is the payoff)"
+ },
+ {
+  "score": 9.0,
+  "scout": 13,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/strips/lanternF.png",
+  "cell": "strips/lanternF.png",
+  "where": "350 ms (row 1 col 4 region, the black frame)",
+  "what": "LANTERN SNUFF short: the screen goes almost black, one white laser line cuts across, and a glowing outline of a sea monster shows in the dark",
+  "why": "Pure dread and mystery, the strongest \"this is DREADTIDE\" frame here, and it looks like nothing else on Roblox",
+  "use": "HOOK (first 0.5 s of the trailer)"
+ },
+ {
+  "score": 9.0,
+  "scout": 15,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/sheet.png",
+  "cell": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/sheet.png (also strips/skyfire)",
+  "where": "sheet row 6, col 2 (item 17); strip frame 1-2 of 17",
+  "what": "SKYFIRE SALUTE (mythical): powder uppercut, foe becomes a firework, pink and blue dither bursts, 99996 number",
+  "why": "Dark frame, pixel burst, huge number, reads at a glance with no text",
+  "use": "ENDING"
+ },
+ {
+  "score": 9.0,
+  "scout": 17,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/strips/forgeF.png",
+  "cell": "strips/forgeF.png",
+  "where": "frame 1500 ms (last frame of the 7200 sequence)",
+  "what": "Full-screen flat orange card with \"7200\" in huge yellow pixel numerals, two black silhouettes of the fighters facing a spark between them",
+  "why": "Reads as a title card with no explanation; the number and silhouettes make a poster shot",
+  "use": "CHEST REVEAL / LOGO-style hook"
+ },
+ {
+  "score": 9.0,
+  "scout": 17,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/strips/hourglassF.png",
+  "cell": "strips/hourglassF.png",
+  "where": "1110 ms to 1480 ms (sand pouring through the glass, boss tumbling inside it)",
+  "what": "Giant hourglass hangs over the arena and the boss is trapped under the sand, then the glass snaps into a shattered hourglass with a 4800 hit",
+  "why": "Time-as-weapon is a new visual idea nobody else has; the boss-in-glass shot is a clean teaser",
+  "use": "BOSS TEASER / FIGHT"
+ },
+ {
+  "score": 9.0,
+  "scout": 18,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/strips/lighthouseF.png",
+  "cell": "lighthouseF.png",
+  "where": "row 3 col 4, 1370 ms",
+  "what": "Lighthouse beam pillar of light drops on the enemy under a huge halo moon, \"1100\" number above",
+  "why": "Biggest silhouette in the slice, reads at a glance, dark sky with gold light",
+  "use": "CHEST REVEAL / BOSS TEASER (cut the pillar straight to black)"
+ },
+ {
+  "score": 9.0,
+  "scout": 19,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/sheet.png",
+  "cell": "sheet.png (also sheet_phone.png \"shade F\")",
+  "where": "sheet.png item 14, LANTERN SHADE FULL, 1320 ms",
+  "what": "a huge purple-outlined shadow beast fills the deck while the hero stands small in front of it",
+  "why": "instant monster-dread read with no text needed, very phone-friendly",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 22,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/serpentS.png",
+  "cell": "serpentS.png",
+  "where": "1285 ms (row 2, col 3)",
+  "what": "Teal sea serpent rears off the deck over the sailor, jaws open, huge against the moon",
+  "why": "Giant silhouette reads instantly at phone size, no explanation needed",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 23,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/sheet.png",
+  "cell": "sheet.png",
+  "where": "row 2, col 1 (tile 5, \"FOURTH WALL short\")",
+  "what": "Hero punches a green brute while white cracks shatter across the frame and a huge \"2500\" hits",
+  "why": "Cracked-glass web plus a huge number reads as impact in one glance",
+  "use": "FIGHT / HOOK"
+ },
+ {
+  "score": 9.0,
+  "scout": 24,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/glassS.png",
+  "cell": "glassS.png",
+  "where": "800 ms (row 1, col 3)",
+  "what": "\"FOURTH WALL!\" card: the orange-haired hero's portrait is split by cracks that spread across the whole frame, like the screen itself broke",
+  "why": "Breaking the screen reads in one second and is unlike anything in other Roblox games",
+  "use": "HOOK"
+ },
+ {
+  "score": 9.0,
+  "scout": 25,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/atoll.png",
+  "cell": "strips/atoll.png",
+  "where": "frame \"1800 ms\" (top row, 2nd frame; also \"3000 ms\" for the full reveal)",
+  "what": "Grandfather Atoll: a huge purple island-face rises out of the sea behind the swordsman, with a white wave-crest sweeping across the deck",
+  "why": "Mountain-sized face on the horizon reads as a boss instantly and feels like a legend",
+  "use": "BOSS TEASER / HOOK"
+ },
+ {
+  "score": 9.0,
+  "scout": 26,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/hourglass.png",
+  "cell": "hourglass.png",
+  "where": "tile 1 (606 ms) and tile 6 (6669 ms, BREAK!)",
+  "what": "Sun-glint light beam drops, then a tall purple-cloaked hourglass boss with a clock face and sand",
+  "why": "Silhouette reads instantly, and the beam-to-giant reveal is a real drop",
+  "use": "BOSS TEASER / HOOK"
+ },
+ {
+  "score": 9.0,
+  "scout": 27,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/art/seaking/strips/zoom.png",
+  "cell": "zoom.png",
+  "where": "top-left 2x2 tile \"844x390 deck fight\"",
+  "what": "Hero's blue sword arc hitting pirates, crit-style yellow numbers \"81\" and \"31\"",
+  "why": "Motion and damage numbers in one frame; reads as action immediately",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 9.0,
+  "scout": 33,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/belltoll.png",
+  "cell": "strips/belltoll.png",
+  "where": "790 ms and 990 ms frames, \"DONNNG\"",
+  "what": "BELLTOLL HAMMER (legendary): a giant gold shockwave ring expands past the screen edges",
+  "why": "Pure impact with no words needed, and the ring fills a phone screen",
+  "use": "HOOK or BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 33,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/sheet.png",
+  "cell": "sheet.png, row 6 col 6 (tile 36, THE FRAME, calamity)",
+  "where": "still frame, no time printed",
+  "what": "The screen's own brass border tears off and becomes a sword that slashes the foe",
+  "why": "A meta, cinematic moment that makes the UI itself the weapon",
+  "use": "LOGO or ENDING"
+ },
+ {
+  "score": 9.0,
+  "scout": 34,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/comet.png",
+  "cell": "comet.png",
+  "where": "908 ms frame (letterbox card)",
+  "what": "Red sky card with a comet streak and the text \"CAUGHT A COMET.\", a fishing line hanging below",
+  "why": "Full-width cinematic card that reads with no explanation and fits the fishing page",
+  "use": "HOOK"
+ },
+ {
+  "score": 9.0,
+  "scout": 34,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/comet.png",
+  "cell": "comet.png",
+  "where": "1950 ms and 2220 ms frames",
+  "what": "Gold \"999\" damage number over a fire pillar and starburst, with a flame ring on the ground",
+  "why": "Huge number plus fire at phone size",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 9.0,
+  "scout": 34,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/frameblade.png",
+  "cell": "frame.png",
+  "where": "1050 ms frame (sepia) and 1524 ms frame (\"50968\")",
+  "what": "Sepia shift to a dusty colour, then a giant pole swinging across the screen and a 50968 damage number",
+  "why": "Colour change plus a big number signals calamity rarity",
+  "use": "BOSS TEASER / CALAMITY ENDING"
+ },
+ {
+  "score": 9.0,
+  "scout": 35,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/egg_hatch.png",
+  "cell": "strips/egg_hatch.png",
+  "where": "3890 ms and 4110 ms (row 2, right side)",
+  "what": "A Tide Wyrmling coiling out of its egg inside a pink radial burst, MYTHICAL! and TIDE WYRMLING under it",
+  "why": "A creature reveal with a big burst behind it, a boss-teaser feel",
+  "use": "BOSS TEASER or SKILL MONTAGE"
+ },
+ {
+  "score": 9.0,
+  "scout": 36,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_all.png",
+  "cell": "boss_all.png",
+  "where": "row A col 5, 985 ms",
+  "what": "Captain's 900 hit with a \"BREAK!\" stamp over an orange screen flash",
+  "why": "Screen-wide flash, giant number and stamp all read in one frame",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 38,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/farm_w.png",
+  "cell": "farm_w.png",
+  "where": "row 3, col 3 (11424 ms)",
+  "what": "Cream-coloured screen, black silhouette of the hero mid-strike, a huge gold \"4812\" over the word \"OVERKILL\"",
+  "why": "Full-screen colour inversion with the biggest number in the slice; reads at phone size with zero explanation",
+  "use": "HOOK or BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 40,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/concept_5.png",
+  "cell": "concept_5.png",
+  "where": "whole image (STAGE 37 header, \"5 CUTS\" caption)",
+  "what": "Black silhouettes of five enemies on a sunset, one white slash line cutting through all of them, giant silhouette boss on the right",
+  "why": "Reads instantly with no UI explanation, pure silhouette drama, the \"5 CUTS\" caption makes the skill legible",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 9.0,
+  "scout": 41,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/wild/stills/3_seaking.png",
+  "cell": "lab/wild/stills/3_seaking.png",
+  "where": "full frame",
+  "what": "Green sea king's back with a crew member on it, golden blade over the boss, \"THE EYE!\" label, 4,810 damage popup, \"SEA KING - 3 PARTS LEFT\"",
+  "why": "A giant creature as the arena reads instantly at phone size",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 9.0,
+  "scout": 41,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/concepts.png",
+  "cell": "lab/spectacle/concepts.png",
+  "where": "bottom-right tile, \"5 CUTS\"",
+  "what": "Crew arms raised in black silhouette against an orange sunset, one white slash row across them",
+  "why": "Pure silhouette with no text needed, very cinematic",
+  "use": "HOOK"
+ },
+ {
+  "score": 9.0,
+  "scout": 44,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/sheet.png",
+  "cell": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/sheet.png",
+  "where": "row 4 col 2, \"day 30 5.5s\" (night frame; the teal sea beast sits beside the day-30 chest)",
+  "what": "A huge teal sea creature surfacing in dark water beside the big chest, with the sunny daily page gone night-blue.",
+  "why": "Scale and the night colour shift read instantly and promise something bigger.",
+  "use": "BOSS TEASER / ENDING"
+ },
+ {
+  "score": 8.5,
+  "scout": 5,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b08/watch.png",
+  "cell": "b08/watch.png",
+  "where": "4500 ms",
+  "what": "Giant pixel CALAMITY title over a black silhouette crowd with raised arms and a beam of light on the chest",
+  "why": "Huge word, huge crowd, instant \"this is an event\"",
+  "use": "LOGO / ENDING"
+ },
+ {
+  "score": 8.5,
+  "scout": 7,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f2/STORYBOARD.png",
+  "cell": "f2/STORYBOARD.png",
+  "where": "tile 14, 45.0 s",
+  "what": "The chest alone in colour inside a black sun, \"MYTHICAL\" under it",
+  "why": "Strong single-colour image on a dark background, reads without any HUD",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 8.5,
+  "scout": 7,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f3/STORYBOARD.png",
+  "cell": "f3/STORYBOARD.png",
+  "where": "tile 13, 57.5 s",
+  "what": "\"THE BREAK\": the sea goes to cracked glass, luck shatters, one teal pixel left",
+  "why": "A world-breaking moment that works as a cut with no explanation needed",
+  "use": "HOOK (or mid-trailer break)"
+ },
+ {
+  "score": 8.5,
+  "scout": 19,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/sheet.png",
+  "cell": "sheet.png",
+  "where": "item 24, SEAM RIPPER FULL, 2000 ms",
+  "what": "the deck tears open into a starry black rift with a bat inside",
+  "why": "reads as \"reality splitting\", a logo-able image",
+  "use": "ENDING / LOGO"
+ },
+ {
+  "score": 8.5,
+  "scout": 24,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/horizonF.png",
+  "cell": "horizonF.png",
+  "where": "380 ms (row 1, col 2)",
+  "what": "\"HORIZON CUT!\" card: a red laser line bisects the hero's face, then the next frames show the enemy split open with a red slash",
+  "why": "Clean, graphic, instantly readable as a finisher",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.5,
+  "scout": 26,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/murk.png",
+  "cell": "murk.png",
+  "where": "tile 2 (1763 ms) and tile 3 (2938 ms, MISTER MURK title)",
+  "what": "Grey storm cloud fills the sky, then a grinning face with glowing eyes",
+  "why": "Scale and dread in about 2 seconds",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 8.5,
+  "scout": 35,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/h_keg.png",
+  "cell": "strips/h_keg.png",
+  "where": "2550 ms to 3700 ms (row 1 right, row 2 left)",
+  "what": "A golden chain arcs up from the keg and the coin counter climbs 120 to 130",
+  "why": "A live rising number reads as \"getting luckier\", which fits the luck-meter idea",
+  "use": "TIKTOK IDEA (counter tension)"
+ },
+ {
+  "score": 8.0,
+  "scout": 1,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a01/watch.png",
+  "cell": "a01/watch.png",
+  "where": "5500 ms (row 3, col 7)",
+  "what": "Full-screen turquoise flash that snaps into a spiral",
+  "why": "A hard white-teal cut that works as a whip-pan transition",
+  "use": "HOOK / transition"
+ },
+ {
+  "score": 8.0,
+  "scout": 2,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a10/watch.png",
+  "cell": "a10/watch.png",
+  "where": "22000-22500 ms",
+  "what": "Slot-style digits roll \"x026422 -> x914199 -> x311,040\" beside the chest with a red orb",
+  "why": "A rolling number is instantly a luck moment",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 2,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a09/watch.png",
+  "cell": "a09/watch.png",
+  "where": "3000 ms (row 2, col 5)",
+  "what": "Gold light beam punches through purple clouds onto the chest, sparks rising",
+  "why": "Cinematic god-ray says \"something big\" with no text",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 8.0,
+  "scout": 3,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b01/watch.png",
+  "cell": "b01/watch.png",
+  "where": "22000-23767 ms",
+  "what": "Pink tentacle arches up out of dark water, curls over the dock and drops a glowing Kraken chest",
+  "why": "Monster reveal in one gesture, nothing like it in other Roblox games",
+  "use": "BOSS TEASER / ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 3,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a12/watch.png",
+  "cell": "a12/watch.png",
+  "where": "18500-19267 ms",
+  "what": "Black tentacles under the waves, one red eye glowing in the dark sea",
+  "why": "Pure dread with an eye that stares back; says DREADTIDE faster than any title card",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 8.0,
+  "scout": 4,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b02/watch.png",
+  "cell": "b02/watch.png",
+  "where": "2267\u20132767 ms",
+  "what": "Golden blast blooms out of purple storm clouds, sparks rain down",
+  "why": "Instant explosion at phone size, a strong first second",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 4,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b03/watch.png",
+  "cell": "b03/watch.png",
+  "where": "4000\u20135767 ms",
+  "what": "Black eclipse disc with a red corona ring forms over the chest",
+  "why": "Dark sun over a treasure chest, works as a logo",
+  "use": "LOGO or CHEST REVEAL"
+ },
+ {
+  "score": 8.0,
+  "scout": 5,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b11/watch.png",
+  "cell": "b11/watch.png",
+  "where": "13000 ms to 14000 ms (\"RARE DOUBLE!\" stamp), then 18500 to 19500 ms (EPIC, purple burst, chest with rising claws)",
+  "what": "Grade ladder: grey, green UNCOMMON, blue RARE, purple EPIC escalating in one clip",
+  "why": "Rarity colour climbs on screen, so the stranger gets the ladder without words",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 8.0,
+  "scout": 6,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b14/watch.png",
+  "cell": "b14/watch.png",
+  "where": "17767-19000 ms (rows 17-18)",
+  "what": "Cyan CALAMITY title glows over a chest on a dark deck",
+  "why": "Clear rarity word plus a strong logo-like end card",
+  "use": "ENDING / LOGO"
+ },
+ {
+  "score": 8.0,
+  "scout": 8,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/reveal4/reveal4-watch-kraken-calamity.png",
+  "cell": "reveal4-watch-kraken-calamity.png",
+  "where": "sheet of 250 ms frames, times printed under each: 7000 x1, 7250 x4, 7500 x20, 7750 x100, 8000 x1,000, 8250 x10,000, 29060 black screen, 30000 CALAMITY",
+  "what": "The luck multiplier climbs visibly in stages, then the screen goes black before the tier reveal",
+  "why": "The number climbing and then going dark is the dread beat in one shot",
+  "use": "HOOK / CHEST REVEAL"
+ },
+ {
+  "score": 8.0,
+  "scout": 8,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/reveal5/d1/reveal5-watch-path6.png",
+  "cell": "reveal5/d1 reveal5-watch-path6.png",
+  "where": "11000-11750 ms sun frames; 28750 ms calamity seal; 39250 ms erupt; 46000 ms temper",
+  "what": "A huge sun and a red-black seal in a long timed sequence",
+  "why": "Ideal for a boss teaser cut: sun, seal, eruption, then the anvil",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 8.0,
+  "scout": 9,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/revealkit-art/creatures/preview-scene.png",
+  "cell": "creatures/preview-scene.png",
+  "where": "middle frame (dusk to crimson)",
+  "what": "Same ship, sky turning blood-red, moon glowing, sea full of red-lit eyes",
+  "why": "A one-second color-escalation cut: calm sea to dread",
+  "use": "HOOK (use as a 2-frame transition into the kraken)"
+ },
+ {
+  "score": 8.0,
+  "scout": 9,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/w1/sheet.png",
+  "cell": "w1/sheet.png",
+  "where": "top row, rightmost column (Calamity art)",
+  "what": "Teal coiled blade with white-tipped curls, glowing cyan veins",
+  "why": "The top rarity reads as a different species of weapon, instantly",
+  "use": "CHEST REVEAL / LOGO"
+ },
+ {
+  "score": 8.0,
+  "scout": 10,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/round2-bold.png",
+  "cell": "round2-bold.png",
+  "where": "far right, label \"r2cc2-open\"",
+  "what": "gold chest spilling coins, gems, a crown and sparkles over the lid",
+  "why": "the pure \"you got loot\" money shot, reads at phone size",
+  "use": "CHEST REVEAL / ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 10,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/contact-open-b.png",
+  "cell": "contact-open-b.png",
+  "where": "row 11, first frame, label \"s11 c1 116x101\"",
+  "what": "open chest wrapped by a purple tentacle with a pearl bubble over the lid",
+  "why": "a sea-monster chest that is also the hook image",
+  "use": "HOOK / TIKTOK IDEA"
+ },
+ {
+  "score": 8.0,
+  "scout": 11,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/luck/luck-eye-v1-mid.png",
+  "cell": "luck-eye-v1-mid.png",
+  "where": "full frame, chest centre, badge top, caption bottom",
+  "what": "Dim blue night deck, a closed chest under a sunburst, gold \"LUCK x120\" badge, caption \"NEXT: EPIC 1 in 2\"",
+  "why": "Reads as a loot reveal in one glance; the gold badge pops hard against the blue",
+  "use": "CHEST REVEAL / HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 11,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/grade/grade-FvsS.png",
+  "cell": "grade-FvsS.png",
+  "where": "row 5 (v5 THE TEMPER), right cell",
+  "what": "Long sword lit up to S, \"AT F: 2,320\" ghost label, S medallion with \"1 in 40\", \"4,930 +113% vs F\"",
+  "why": "A before/after power stamp: the same blade, F versus S, in one frame",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 12,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/swarmbest/stills.png",
+  "cell": "stills.png",
+  "where": "row 12, col 7",
+  "what": "\"MYTHICAL! DAWNSPLITTER\" card: a red glowing pillar of light under a MYTHICAL banner",
+  "why": "Same rarity language as the trident, but the glow column is taller and more cinematic",
+  "use": "CHEST REVEAL or SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 12,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/swarmbest/stills.png",
+  "cell": "stills.png",
+  "where": "row 1, col 9",
+  "what": "Damage number \"99996\" in big yellow pixel type, blue and pink burst behind it, a hero in the corner",
+  "why": "A huge number in one frame; \"who wants to sit through 1 minute\" energy, and it reads at phone size",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 13,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/sheet.png",
+  "cell": "sheet.png",
+  "where": "tile row 4 col 4, 1690 ms (MOONWELL FULL, mythical)",
+  "what": "a red-hatted pirate captain in front of a giant pale moon, sword drawn, the hero crouched below",
+  "why": "Legend-level image: a silhouette against a moon is an instant poster shot",
+  "use": "BOSS TEASER / ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 14,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/strips/needleF.png",
+  "cell": "needleF.png",
+  "where": "1705 ms (row 3, col 1)",
+  "what": "Near-black frame: two white silhouettes of the fighters with a huge gold \"24000\" above",
+  "why": "Hits like a freeze-frame, reads at a glance, looks like a movie cut",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 14,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/strips/moonwellF.png",
+  "cell": "moonwellF.png",
+  "where": "2120 ms (row 3, col 2)",
+  "what": "Giant white ring sweeps the screen edge to edge, debris spray, \"9877\" slams in",
+  "why": "Biggest scale-up in the slice, pure impact",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 15,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/sheet.png",
+  "cell": "sheet.png",
+  "where": "sheet row 5, col 3 (item 15) and strips/barrelbowl_f.png at 2107 ms",
+  "what": "BARREL BOWL (rare): three foes fly off one after another, numbers 88/96/104 pop up",
+  "why": "Chained hits with climbing numbers feel like a combo",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 16,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/deadeye_s.png",
+  "cell": "deadeye_s.png",
+  "where": "SHORT, 1264 ms (also 1459 ms)",
+  "what": "Gunslinger hit: a red starburst \"999\" over a flash, the enemy knocked back mid-air with sparks",
+  "why": "Biggest number and clearest impact in the slice, reads in one glance",
+  "use": "SKILL MONTAGE / HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 16,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/harpoon_f.png",
+  "cell": "harpoon_f.png",
+  "where": "FULL, 290 ms",
+  "what": "A huge white silhouette of a creature, the harpoon line running out to it",
+  "why": "Pure dread: the monster is hidden as a shape before the reveal",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 8.0,
+  "scout": 16,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/bombjuggle_f.png",
+  "cell": "bombjuggle_f.png",
+  "where": "FULL, 2570 ms",
+  "what": "A fire column erupts inside a gold ring under a \"2400\" number on a blood-red screen",
+  "why": "Huge, hot, unmistakable payoff with the number on top",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 17,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/strips/bilgeF.png",
+  "cell": "strips/bilgeF.png",
+  "where": "1270 ms and 1345 ms (1440 number over a flood geyser, boss flying into a splash)",
+  "what": "Blue water column erupts beside the hero while the boss is thrown across the frame",
+  "why": "Strong colour contrast (cold blue against dark night) and a big number on screen",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 17,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/sheet.png",
+  "cell": "sheet.png tile 4 (FORGE FLOOR FULL, legendary) or tile 2 (LIVE WIRE FULL, epic, 1260 number)",
+  "where": "Lightning bolt striking a shadowy boss silhouette; the legendary hits a black column of fire-shaped lightning",
+  "what": "Simple, readable, dark",
+  "why": "FIGHT",
+  "use": ""
+ },
+ {
+  "score": 8.0,
+  "scout": 18,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/strips/lodestoneF.png",
+  "cell": "lodestoneF.png",
+  "where": "row 3 col 4, 1255 ms",
+  "what": "Giant grey anchor smashes the enemy into the deck, \"1680\" over it, dust and debris",
+  "why": "Weight and impact read without any explanation",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 18,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/strips/lodestoneF.png",
+  "cell": "lodestoneF.png",
+  "where": "row 2 col 3, 970 ms",
+  "what": "Anchor drops out of the moon itself, a frame before it lands",
+  "why": "Looks like the sky is falling on the enemy",
+  "use": "HOOK (3-frame sequence: moon, anchor, crush)"
+ },
+ {
+  "score": 8.0,
+  "scout": 19,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/diceF.png",
+  "cell": "strips/diceF.png",
+  "where": "frame 2890 ms (the \"5500\" frame)",
+  "what": "a giant gold 5500 number slams in over tumbling dice with a gold coin burst",
+  "why": "the big number is the dopamine hit people share",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 20,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/portholeF.png",
+  "cell": "portholeF.png",
+  "where": "tile 2010 ms (row 4, col 1)",
+  "what": "Golden ring shockwave slams the ground, scattering debris while a 1280 damage number pops above the hero",
+  "why": "Big impact with no text needed; the ring-and-debris burst reads as a finisher",
+  "use": "SKILL MONTAGE / ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 20,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/glassF.png",
+  "cell": "glassF.png",
+  "where": "tile 470 ms (row 1, col 3)",
+  "what": "Cinematic close-up: a framed glass panel with light shafts, the hero and enemy locked in a clash, \"LOOKING GLASS!\" tag in the corner",
+  "why": "The zoom and blue light feel like a movie still, and the name card sells the skill",
+  "use": "HOOK / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 21,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/chimeraF.png",
+  "cell": "strips/chimeraF.png",
+  "where": "2895 ms frame (row 3, col 4)",
+  "what": "Huge \"99999\" damage number over a whale splash with the hero in the water",
+  "why": "Biggest number in the slice, reads as \"too much\" at once",
+  "use": "ENDING / CHEST REVEAL"
+ },
+ {
+  "score": 8.0,
+  "scout": 21,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/chimeraF.png",
+  "cell": "strips/chimeraF.png",
+  "where": "610 ms frame (row 1, col 4)",
+  "what": "\"CHIMERA SHIFT!\" title card: crab, thunderbird and whale in red discs, hero portrait slamming into the centre bar",
+  "why": "Three monsters and a title in one frame, nothing like it in Roblox",
+  "use": "HOOK / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 22,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/krakenS.png",
+  "cell": "krakenS.png",
+  "where": "1015 ms (row 2, col 4)",
+  "what": "Sailor flung up into the coil of a red kraken tentacle, sword raised, dust puffing off the deck",
+  "why": "Clear danger and a strong pose; the KRAKEN GRIP! tag reads as a name",
+  "use": "FIGHT"
+ },
+ {
+  "score": 8.0,
+  "scout": 23,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/bitsS.png",
+  "cell": "strips/bitsS.png",
+  "where": "320 ms and 500 ms frames",
+  "what": "Pixelated hero head resolves into the full-res portrait under a \"BIT CRUSH!\" card, then pixel blocks burst out",
+  "why": "A glitch-to-HD morph is unlike anything in a Roblox game",
+  "use": "SKILL MONTAGE / TIKTOK IDEA"
+ },
+ {
+  "score": 8.0,
+  "scout": 23,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/comicF.png",
+  "cell": "strips/comicF.png",
+  "where": "470 ms frame",
+  "what": "Comic splash panel of the hero with \"SPLASH PAGE!\" and a reaction \"!\" in a second panel",
+  "why": "A comic-book page cut into a 2D game is a distinctive, scroll-stopping style",
+  "use": "HOOK / TIKTOK IDEA"
+ },
+ {
+  "score": 8.0,
+  "scout": 24,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/orbitF.png",
+  "cell": "orbitF.png",
+  "where": "1460 ms (row 2, col 3)",
+  "what": "Red arc of energy sweeps over a planet in space with a crosshair, a ship-to-planet scale shot",
+  "why": "Epic scale that no other game in the set has, and it reads as legend",
+  "use": "BOSS TEASER / ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 25,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/sheet.png",
+  "cell": "sheet.png",
+  "where": "row 1, col 3 \"OLD BEACON: TRICK\"",
+  "what": "Old Beacon: a lighthouse eye fires an orange laser beam diagonally down to the swordsman",
+  "why": "One-second read: a lighthouse that watches you and shoots",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 25,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/hoard.png",
+  "cell": "strips/hoard.png",
+  "where": "frame \"2969 ms\" (the \"THE HOARD\" title card)",
+  "what": "The Hoard: a giant gold-brick coin golem with two eyes on top, title slams in over it",
+  "why": "Gold-brick monster is a rare, memorable silhouette and ties to the chest/coin theme",
+  "use": "CHEST REVEAL / BOSS TEASER"
+ },
+ {
+  "score": 8.0,
+  "scout": 26,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/nacre.png",
+  "cell": "nacre.png",
+  "where": "tile 3 (2844 ms, MOTHER NACRE title) and tile 4 (3981 ms)",
+  "what": "Giant clam opens with a glowing pearl and blue sparkles",
+  "why": "Iconic silhouette and a glowing reward object",
+  "use": "ENDING / BOSS"
+ },
+ {
+  "score": 8.0,
+  "scout": 26,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/tattersail.png",
+  "cell": "tattersail.png",
+  "where": "tile 4 (4069 ms) and tile 6 (6394 ms)",
+  "what": "Torn ghost sail with ropes, LADY TATTERSAIL title, then sail pieces scatter on BREAK!",
+  "why": "Ghostly, eerie, and the tearing is satisfying",
+  "use": "FIGHT"
+ },
+ {
+  "score": 8.0,
+  "scout": 27,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/art/seaking/strips/m3.png",
+  "cell": "m3.png",
+  "where": "single frame, title \"THE DROWNED FORT\"",
+  "what": "Turtle-like titan with mossy back, stone fort walls, cannons, hero on a ship in the foreground",
+  "why": "Scale contrast and a fortress on a monster's back, a clear \"legend\" image",
+  "use": "BOSS TEASER / ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 27,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/art/seaking/strips/beats.png",
+  "cell": "beats.png",
+  "where": "row 1, col 5 \"serpent death: last hit\"",
+  "what": "Yellow damage \"5925\" with a white crosshair reticle on the serpent's head",
+  "why": "Big number plus reticle is a clean hit-confirm beat for a chest or crit reveal",
+  "use": "FIGHT / CHEST REVEAL"
+ },
+ {
+  "score": 8.0,
+  "scout": 28,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-death.png",
+  "cell": "strip-death.png",
+  "where": "tiles 0 ms to 2200 ms, 2 rows of 6",
+  "what": "Warden swings, then shatters into dozens of dark pieces with dust, the anchor landing last",
+  "why": "Biggest payoff in the set: a huge boss breaking apart in under a second, reads instantly on a phone",
+  "use": "ENDING / BOSS KILL"
+ },
+ {
+  "score": 8.0,
+  "scout": 29,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/angler.png",
+  "cell": "strips/angler.png",
+  "where": "900 ms to 2135 ms (rows 1-2)",
+  "what": "Lamp Angler: its glowing lantern lights a round bubble in a pitch-dark sea, then a cyan crescent hit and a 48 crit",
+  "why": "Dark ocean plus a light bubble reads as \"a prize in the dark\" with no words",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 29,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/boiler.png",
+  "cell": "strips/boiler.png",
+  "where": "2775 ms (row 3, left) and 3415 ms (row 3, middle)",
+  "what": "Boiler Golem: a huge orange \"88\" damage number inside a gold tick ring, gears spilling out",
+  "why": "Giant number plus spinning ring is instantly legible at phone size",
+  "use": "FIGHT"
+ },
+ {
+  "score": 8.0,
+  "scout": 30,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/domino.png",
+  "cell": "domino.png",
+  "where": "row 3, col 2 (2785 ms)",
+  "what": "Ice spikes burst up from the deck, a bandit gets flung off-screen, \"63\" floats above",
+  "why": "A pile of pirates cut into one ice eruption reads instantly",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 31,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m5-crew/strips/crew_wave.png",
+  "cell": "strips/crew_wave.png",
+  "where": "frame 1330 ms (second row of the \"WHAT A HIT\" run, 1040 to 2830 ms)",
+  "what": "Gold \"250\" burst with a dust cloud and the crew lined up behind Tide's hero",
+  "why": "Big number, dust and a full crew in one still",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 32,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m3-hero-looks/sheet.png",
+  "cell": "sheet.png",
+  "where": "tile 11 \"MIRRORSCALE MAIL\" (row 3, col 1)",
+  "what": "Hero slashes a huge white-cyan blade streak across the screen, \"31\" damage burst at the impact",
+  "why": "Biggest, cleanest slash silhouette in the set, reads at a glance",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 32,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m3-hero-looks/sheet.png",
+  "cell": "sheet.png",
+  "where": "tile 27 \"PRISM SHATTER [ROBUX]\" (row 7, col 2)",
+  "what": "Hero's ice-blue clone with a rainbow slash cutting through it, \"14\" hit",
+  "why": "Colour clash (cold blue vs rainbow) makes a stranger stop",
+  "use": "SKILL MONTAGE / HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 32,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m3-hero-looks/strips/bell.png",
+  "cell": "strips/bell.png",
+  "where": "frame 1290 ms (top row, col 4)",
+  "what": "A giant golden bell drops from the top edge of the screen onto the hero, then a gold shockwave ring at 1650 ms",
+  "why": "Scale and impact in one frame, with a clear before/after",
+  "use": "BOSS TEASER / SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 34,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/figurehead.png",
+  "cell": "figurehead.png",
+  "where": "620 ms (\"ROAAR\") and 1410 ms (\"260\")",
+  "what": "Legendary spear with a roar label, then the spear lunging at a pirate with a 260 hit",
+  "why": "A readable roar and a big hit, with no text needed",
+  "use": "FIGHT"
+ },
+ {
+  "score": 8.0,
+  "scout": 36,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_e.png",
+  "cell": "assist_e.png",
+  "where": "row 1 cols 2-3, 60 ms and 150 ms",
+  "what": "Yellow \"TAG!\" band splitting hero portrait from bald partner portrait",
+  "why": "Instant character-swap language, works as a transition",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 36,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_e.png",
+  "cell": "assist_e.png",
+  "where": "row 2 col 4, 690 ms",
+  "what": "Three fighters in a freeze-frame of blue crossing blade slashes, 160 damage",
+  "why": "Reads like a movie poster without explanation",
+  "use": "FIGHT"
+ },
+ {
+  "score": 8.0,
+  "scout": 37,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_d.png",
+  "cell": "boss_d.png",
+  "where": "985 ms and 1075 ms (top labels)",
+  "what": "Cyan \"BREAK!\" slammed over a giant close-up of the boss, with a cyan star-burst hit",
+  "why": "Scale plus a one-word payoff, readable with zero explanation",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 8.0,
+  "scout": 37,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/crit_d.png",
+  "cell": "crit_d.png",
+  "where": "420 ms",
+  "what": "Peach flash, black boss silhouette, yellow \"CRIT!\" and a gold 88",
+  "why": "Colour inversion plus silhouette reads in one second; the crit is the reward",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 38,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/farm_w.png",
+  "cell": "farm_w.png",
+  "where": "row 2, col 1 (2550 ms)",
+  "what": "Pure black screen, a white explosion smear, and an \"88\" number inside a red starburst",
+  "why": "A near-blank frame with a crit burst is an instant scroll-stopper and a clean cut point",
+  "use": "HOOK / FIGHT"
+ },
+ {
+  "score": 8.0,
+  "scout": 39,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_5.png",
+  "cell": "concept_5.png (also concepts.png, row 2 col 2)",
+  "where": "single frame, the stopped moment",
+  "what": "The Sea King at 5200 HP. A teal shot freezes mid-hit and three marks (HELM, PLATE, HAND) light up on the boss",
+  "why": "A freeze-frame that asks the viewer to choose, which is a natural hook and comment bait",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 8.0,
+  "scout": 39,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_3.png",
+  "cell": "concept_3.png (also concepts.png, row 1 col 3)",
+  "where": "single frame",
+  "what": "A swinging lantern beam lights half the deck, \"IN THE LIGHT!\" pops over a 450 hit",
+  "why": "Dread and timing in one shot: the light is the clock and the boss walks into it",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 40,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/strip_a.png",
+  "cell": "strip_a.png",
+  "where": "row 2, col 4",
+  "what": "Finisher frame: huge pixel \"1299\" damage number over a white slash beam hitting the captain",
+  "why": "Biggest number on screen plus a clean beam, the number is the reward moment",
+  "use": "HOOK or ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 40,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/concept_6.png",
+  "cell": "concept_6.png",
+  "where": "whole image",
+  "what": "\"<< REWIND\" banner over a clapperboard reading \"TAKE 2 / 1 LEFT\" during a fight",
+  "why": "Instant time-reversal joke, works as a thumbnail and as a \"I can redo this\" twist",
+  "use": "TIKTOK IDEA (a \"rewind\" hook for the opening second)"
+ },
+ {
+  "score": 8.0,
+  "scout": 41,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/concepts.png",
+  "cell": "lab/spectacle/concepts.png",
+  "where": "top-left tile row 2 col 3 (\"6 CUT! TAKE TWO\")",
+  "what": "Film-style \"REWIND\" with a clapper \"TAKE 2 / 1 LEFT\" over a sea fight",
+  "why": "A rewind gimmick nobody else in Roblox has, and it reads as a movie",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 41,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/shots/a_end.png",
+  "cell": "lab/spectacle/shots/a_end.png",
+  "where": "full frame",
+  "what": "\"TO BE CONTINUED\" over a dusk duel, boss with a big grey blade",
+  "why": "A cliffhanger title card is an instant ending beat",
+  "use": "ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 42,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/a-strip-skill.png",
+  "cell": "a-strip-skill.png",
+  "where": "row 3 col 3 to row 4 col 2 (printed +1150 to +1300 ms)",
+  "what": "Captain mid-air under a giant gold crescent slash, boss flashed white, gold \"150\" ring under the feet",
+  "why": "Huge readable arc with a colour pop against the dark purple dock, and it reads with no text",
+  "use": "SKILL MONTAGE, HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 43,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-strip-swing.png",
+  "cell": "b1-strip-swing.png",
+  "where": "bottom row, frames 6-8 (no time printed; frame positions only)",
+  "what": "Boss in a dark coat swings a long chain whip across the deck, hitting the white creature; red \"303\" hit numbers pop up",
+  "why": "Big, readable damage number plus a chain that spans the whole stage, reads as a monster hit in one second",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 8.0,
+  "scout": 43,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-strip-death.png",
+  "cell": "b1-strip-death.png",
+  "where": "bottom row, frames 5-8",
+  "what": "Boss collapses into a heap of debris and sparks on the deck while the anchor drops out of the sky",
+  "why": "The boss breaks apart and falls, with the anchor as the last thing in frame",
+  "use": "ENDING"
+ },
+ {
+  "score": 8.0,
+  "scout": 44,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/sheet.png",
+  "cell": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/sheet.png",
+  "where": "row 3 col 3, \"whale 1.5s\" (then row 4 col 1, \"whale 5s\")",
+  "what": "A giant blue whale leaping across the sunset above the reward row, captioned \"THE WHALE!\"",
+  "why": "Huge silhouette plus a title-card caption, no explanation needed.",
+  "use": "HOOK"
+ },
+ {
+  "score": 8.0,
+  "scout": 44,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/sheet.png",
+  "cell": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/daily/sheet.png",
+  "where": "row 4 col 1, \"whale 5s\"",
+  "what": "Purple beam from the chest, gold coins bursting, \"EPIC HAUL x3\" text.",
+  "why": "A tier-up reveal with colour and text that reads at phone size.",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 8.0,
+  "scout": 45,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png",
+  "cell": "newfish_round1.png",
+  "where": "bottom row, 3rd-4th tiles (Eclipse Sunfish 11x?, two dark ring-mouthed sprites with spikes)",
+  "what": "black ring-mouth fish with fin spikes, dark navy and gold rim",
+  "why": "reads as a predator from a silhouette alone, the dread the game is built on",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 8.0,
+  "scout": 45,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png",
+  "cell": "newfish_round1.png",
+  "where": "bottom row, 3rd tile (Galleon Whale 174x160)",
+  "what": "a whale with a full sailing ship with red flags on its back",
+  "why": "instantly \"that is a legend\", a ship and a monster in one image, no words needed",
+  "use": "BOSS TEASER / ENDING"
+ },
+ {
+  "score": 7.5,
+  "scout": 19,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/sheet.png",
+  "cell": "sheet.png",
+  "where": "item 22, BACKSPRING FULL, 3250 ms",
+  "what": "a black sun over a cream sky with a fighter silhouette hanging in the air",
+  "why": "eerie, slow, cinematic breathing room",
+  "use": "HOOK or END CARD"
+ },
+ {
+  "score": 7.5,
+  "scout": 22,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/serpentF.png",
+  "cell": "serpentF.png",
+  "where": "1485 ms (row 2, col 4)",
+  "what": "Serpent head rears into frame over the moon, sailor pinned below in the coil",
+  "why": "Vertical shot with a readable silhouette, good for a tall phone frame",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 7.5,
+  "scout": 24,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/glassF.png",
+  "cell": "glassF.png",
+  "where": "1160 ms (row 1, col 4)",
+  "what": "The enemy is launched through the frame at the camera, shards and slash trails everywhere",
+  "why": "Big, violent impact frame, great as a mid-trailer punch",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 2,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/a07/watch.png",
+  "cell": "a07/watch.png",
+  "where": "2500 ms, then 5000-5767 ms",
+  "what": "Black eclipse over the chest, then the letters M-Y-T-H-I-C-A-L fly in and orbit a ring",
+  "why": "Dread first, then a name reveal",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 5,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b10/watch.png",
+  "cell": "b10/watch.png",
+  "where": "767 ms",
+  "what": "Black screen cracked by white light lines radiating from one point, then a chest shaft at 1267 ms",
+  "why": "Shatter-open hook, one frame of tension",
+  "use": "HOOK"
+ },
+ {
+  "score": 7.0,
+  "scout": 8,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/reveal4/reveal4-end.png",
+  "cell": "reveal4-end.png",
+  "where": "whole frame",
+  "what": "LEGENDARY card: Figurehead Spear, 1 in 471 chests, Grade A, Power 1,540, +141% vs Brass Cutlass",
+  "why": "Clean stats card with big gold type that reads at once",
+  "use": "ENDING"
+ },
+ {
+  "score": 7.0,
+  "scout": 9,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/w2/poses.png",
+  "cell": "w2/poses.png",
+  "where": "bottom row, Calamity/Mythical columns, held by Tide",
+  "what": "Crew member raising a glowing weapon in a rarity-tinted halo of rays",
+  "why": "Weapon plus character plus rarity glow in one frame",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 10,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/peek-reveal4-chestlab-1705.png",
+  "cell": "peek-reveal4-chestlab-1705.png",
+  "where": "top and bottom strips, chests left to right",
+  "what": "a row of chests escalating from grey to iron, ice, crowned gold, teal and tentacled purple, with gem glints",
+  "why": "a visible rarity ladder in one frame, perfect for a climb montage",
+  "use": "SKILL MONTAGE / CHEST REVEAL"
+ },
+ {
+  "score": 7.0,
+  "scout": 11,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/luck/luck-eye-v1-rest.png",
+  "cell": "luck-eye-v1-rest.png",
+  "where": "top badge and bottom caption",
+  "what": "Same chest, badge now \"LUCK x120\" compact, caption flips to orange \"NEXT: LEGENDARY 1 in 3\"",
+  "why": "The tier ladder reads as escalation (EPIC to LEGENDARY) in a single cut",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 7.0,
+  "scout": 11,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/grade/grade-sheet.png",
+  "cell": "grade-sheet.png",
+  "where": "row 5 (v5 THE TEMPER), frames at 3167 ms and 5300 ms",
+  "what": "Sword grows grade by grade under the F to S ruler, an S medallion pops, power climbs to 4,930",
+  "why": "A satisfying charge-up that ends on a stamp",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 12,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/swarmbest/stills.png",
+  "cell": "stills.png",
+  "where": "row 3, col 6",
+  "what": "A large black creature silhouette with a grey moon orb, no UI text (the monster's identity is not clear from the still)",
+  "why": "Silhouette teases something huge without showing it",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 13,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/sheet.png",
+  "cell": "sheet.png",
+  "where": "tile row 2 col 2, 1700 ms (KEEL BREAKER FULL, same moment as the strip)",
+  "what": "the same crescent slash as frame 6 with the 12800 number overhead",
+  "why": "Use as the still that freezes right before the number lands",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 7.0,
+  "scout": 14,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/strips/ribbonF.png",
+  "cell": "ribbonF.png",
+  "where": "1476 ms (row 3, col 3)",
+  "what": "Blue geyser pillar erupts from a ring under a boss, \"920\" above, cracked-ground splash",
+  "why": "Strong colour and height contrast against the night sky",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 14,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s1-blades/strips/scissorS.png",
+  "cell": "scissorS.png",
+  "where": "380 ms (row 1, col 4)",
+  "what": "Huge white smoke burst with a purple scissor slash crossing the frame",
+  "why": "Dense shape and colour, feels like a special move landing",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 15,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/sheet.png",
+  "cell": "sheet.png",
+  "where": "sheet row 3, col 2 (item 8)",
+  "what": "DEADEYE (epic): reticle closes in three ticks, screen dims, red crit",
+  "why": "The wait before the shot is the hook",
+  "use": "BOSS TEASER / HOOK"
+ },
+ {
+  "score": 7.0,
+  "scout": 15,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/anchorheel_f.png",
+  "cell": "strips/anchorheel_f.png",
+  "where": "row 2, col 5, time 1330 ms",
+  "what": "ANCHOR HEEL (rare): white smoke burst under a 336 number after the foe flips",
+  "why": "Clean impact frame with a big number",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 16,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/drumroll_f.png",
+  "cell": "drumroll_f.png",
+  "where": "FULL, 2004 ms",
+  "what": "A lone hero on a dark sea, a blue water geyser rising under a \"512\" number",
+  "why": "Quiet, lonely, very DREADTIDE; works as a logo or ending frame",
+  "use": "ENDING"
+ },
+ {
+  "score": 7.0,
+  "scout": 18,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s3-element/strips/iceF.png",
+  "cell": "iceF.png",
+  "where": "row 3 col 4, 1450 ms",
+  "what": "Black Ice shatter: a huge ring of ice shards bursts over the deck, \"560\"",
+  "why": "Clean shatter circle, instantly \"frozen\"",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 20,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/inkwellS.png",
+  "cell": "inkwellS.png",
+  "where": "tile 650 ms (row 1, col 4) or 920 ms (row 2, col 2)",
+  "what": "A black ink silhouette rises behind the hero as a 420 damage number pops; the enemy staggers",
+  "why": "Dark, eerie and unlike anything Roblox has; the ink shape reads as dread at phone size",
+  "use": "FIGHT / BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 21,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/anglerF.png",
+  "cell": "strips/anglerF.png",
+  "where": "1645 ms frame (row 3, col 2)",
+  "what": "Dark night sea, glowing lure ball, gold \"3200\" over a gaping anglerfish",
+  "why": "Dread plus a big number in one shot, the lure ball is the light source",
+  "use": "FIGHT / BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 21,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/sheet.png",
+  "cell": "sheet.png tile 24 (INK SQUID FULL, 2227 ms)",
+  "where": "Black squid silhouette with eyes on cream parchment, a red harpoon-like weapon in the foreground",
+  "what": "Silhouette is readable at phone size and looks like a legend",
+  "why": "BOSS TEASER / LOGO-style card",
+  "use": ""
+ },
+ {
+  "score": 7.0,
+  "scout": 22,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/krakenS.png",
+  "cell": "krakenS.png",
+  "where": "1415 ms (row 3, col 2)",
+  "what": "Kraken coil wraps the sailor, big 640 damage number floats above",
+  "why": "Big number plus a tight wrap, a clean hit beat",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 23,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/sheet.png",
+  "cell": "sheet.png",
+  "where": "row 4, col 1 (tile 15, \"LAST REEL short\")",
+  "what": "Hero inside a jagged black-and-gold void hole with a crescent moon behind",
+  "why": "Dark, dramatic, and it shows the DREADTIDE mood",
+  "use": "ENDING / SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 25,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/sheet.png",
+  "cell": "sheet.png",
+  "where": "row 10, col 3 \"BARON HOURGLASS: TRICK\"",
+  "what": "Baron Hourglass: sepia time-rewind screen with \"REWIND\" text and damage numbers running backwards",
+  "why": "A visible time-rewind mechanic is a strong dread beat in one frame",
+  "use": "SKILL MONTAGE / ENDING"
+ },
+ {
+  "score": 7.0,
+  "scout": 28,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-reach.png",
+  "cell": "strip-reach.png",
+  "where": "223 ms and 445 ms tiles",
+  "what": "Anchor flies out on a chain, the chain stretches across the whole screen toward the hero",
+  "why": "Long, dramatic, clearly a weapon, shows scale in one shot",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 28,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/strip-slam.png",
+  "cell": "strip-slam.png",
+  "where": "400 ms to 1200 ms tiles",
+  "what": "Red telegraph ellipse grows under the hero, then a white shockwave ring blasts out",
+  "why": "Built-in warning: the viewer sees the danger coming and wants to see if the hero dodges",
+  "use": "BOSS TEASER / HOOK"
+ },
+ {
+  "score": 7.0,
+  "scout": 28,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/boss1/silhouette.png",
+  "cell": "silhouette.png",
+  "where": "single frame",
+  "what": "Black silhouette of the Warden with hat and anchor, against the dusk sea",
+  "why": "Instantly readable as a pirate captain, a perfect \"who is this?\" opener that cuts to rest.png",
+  "use": "HOOK"
+ },
+ {
+  "score": 7.0,
+  "scout": 29,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/anchor.png",
+  "cell": "strips/anchor.png",
+  "where": "2505 ms (row 2, right)",
+  "what": "Anchor Widow: a 38 crit with a cyan crescent slash and yellow star burst on a teal ghost",
+  "why": "Clean impact frame with a big number",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 29,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/sheet.png",
+  "cell": "sheet.png",
+  "where": "tile 22, COURT REGULATOR (ELITE), row 4 col 2",
+  "what": "Purple courtroom stage with floating gavels and a hatted judge, 14 damage at top right",
+  "why": "Different palette from the sea, so it breaks the pattern",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 30,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/captain.png",
+  "cell": "captain.png",
+  "where": "row 3, col 3 (4560 ms)",
+  "what": "A \"128\" crit with a green pixel-shatter death burst and a purple orb",
+  "why": "The number and the shatter read in one glance",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 30,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/chief.png",
+  "cell": "chief.png",
+  "where": "row 2, col 4 (2994 ms)",
+  "what": "Cyan crescent slash across a blue crowned brute, \"140\" over it",
+  "why": "The biggest, cleanest hit in the slice",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 31,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m5-crew/strips/crew_night.png",
+  "cell": "strips/crew_night.png",
+  "where": "frame 2300 ms (\"GOOD MORNING!\", 131 gold)",
+  "what": "Dawn sun glowing over a gold pile with a chest, crew asleep behind it",
+  "why": "Reads as \"the crew worked while you slept\" with no text needed",
+  "use": "ENDING"
+ },
+ {
+  "score": 7.0,
+  "scout": 31,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m5-crew/sheet.png",
+  "cell": "sheet.png tile 15 (POWDER BREAK, also strips/oro_break.png at phone size)",
+  "where": "tile row 4 col 3",
+  "what": "Gunner's orange ring blasting a treasure chest open",
+  "why": "Chest reveal with an explosion ring you can read at a glance",
+  "use": "CHEST REVEAL"
+ },
+ {
+  "score": 7.0,
+  "scout": 31,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m5-crew/sheet.png",
+  "cell": "sheet.png tile 1 (MID-AIR SHOT, strips/oro_shot.png)",
+  "where": "tile row 1 col 1",
+  "what": "Purple shuriken in mid-air, then a gold beam to the enemy",
+  "why": "Two colours and a clear line of fire, instantly a \"skill\"",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 32,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m3-hero-looks/sheet.png",
+  "cell": "sheet.png",
+  "where": "tile 30 \"SKY FIREWORK [ROBUX]\" (row 6, col 4)",
+  "what": "Fireworks burst over the hero at night",
+  "why": "Pure spectacle, works as a celebration or closing beat",
+  "use": "ENDING / LOGO"
+ },
+ {
+  "score": 7.0,
+  "scout": 36,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_c.png",
+  "cell": "assist_c.png",
+  "where": "row 2 col 4, 565 ms",
+  "what": "Purple-coat assist fires a long white beam inside an orange lock-on ring, 152",
+  "why": "Beam plus lock-on ring reads as a finisher",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 37,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/crit_a.png",
+  "cell": "crit_a.png",
+  "where": "420 ms",
+  "what": "Black frame, cream cloud silhouette, red-ringed 88",
+  "why": "Pure dark-flash moment with dread colouring",
+  "use": "HOOK / CHEST REVEAL"
+ },
+ {
+  "score": 7.0,
+  "scout": 37,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_b.png",
+  "cell": "boss_b.png",
+  "where": "1245 ms and 1365 ms",
+  "what": "Gold \"BREAK!\" over a huge gold ring burst on the boss",
+  "why": "Ring shockwave looks like a movie shot",
+  "use": "FIGHT / SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 38,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_kinds.png",
+  "cell": "death_kinds.png",
+  "where": "row 4 (1060 ms) and row 5 (1270-1430 ms)",
+  "what": "Purple shockwave on the enemy, \"58\" damage number, then a pink particle spray",
+  "why": "Escalating number plus colour burst; the crit reticle at 550-600 ms adds a \"targeted\" beat",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 39,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_4.png",
+  "cell": "concept_4.png (also concepts.png, row 2 col 1)",
+  "where": "single frame",
+  "what": "\"RALLY 2\": the damage number 2400 is a physical object knocked into the air, Captain Ironaxe stands in front of a burning orange town",
+  "why": "Damage as a ball you smack back is unlike anything in Roblox games",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 7.0,
+  "scout": 39,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_2.png",
+  "cell": "concept_2.png (also concepts.png, row 1 col 2)",
+  "where": "single frame",
+  "what": "\"PARRY!\" over a white starburst on the glint, with a blue ghost silhouette looming behind the Mace Captain",
+  "why": "The ghost silhouette plus the flash gives pure dread",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 40,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/concept_3.png",
+  "cell": "concept_3.png",
+  "where": "whole image",
+  "what": "\"BLADE LOCK / TAP ON THE WHITE GATE\" with a white starburst clash and a two-colour tension bar",
+  "why": "Clash sparks plus a visible timing bar tells the mechanic in one glance",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 42,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-stage1.png",
+  "cell": "b1-stage1.png",
+  "where": "full frame",
+  "what": "The Harbour Warden in rain, dark blue coat, anchor, a red \"CRIT 200\" over his hat, crew lined up on the left",
+  "why": "Moody silhouette plus a crit number makes the threat instant",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 42,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/a-strip-dash.png",
+  "cell": "a-strip-dash.png",
+  "where": "row 2 col 2 (+250 ms)",
+  "what": "Captain dashes in with a sword trail, boss in white flash, yellow \"74\"",
+  "why": "Speed and impact in one frame",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 43,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-strip-reach.png",
+  "cell": "b1-strip-reach.png",
+  "where": "top row, frames 7-8",
+  "what": "Boss stretches a chain from the far right across the whole stage toward the crew",
+  "why": "Long chain silhouette reaching across the screen, a threat you read at a glance",
+  "use": "BOSS TEASER"
+ },
+ {
+  "score": 7.0,
+  "scout": 43,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/picks/large.png",
+  "cell": "picks/large.png",
+  "where": "full frame",
+  "what": "\"KEEL BREAKER!\" finisher card with the crew member's sword and a big amber \"FINISH\" word, wave 4, 12,480 gold, moonlit sea behind",
+  "why": "Huge title plate and a clean hit-moment, strong for a title-card or finisher beat",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 44,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/pics/deck.png",
+  "cell": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/pics/deck.png",
+  "where": "whole thumbnail",
+  "what": "A big \"937\" damage number over a green sea serpent, \"x1\" combo badge at left.",
+  "why": "The number pops and the monster is instantly readable.",
+  "use": "FIGHT"
+ },
+ {
+  "score": 7.0,
+  "scout": 45,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fishing/up/pier.jpg",
+  "cell": "pier.jpg",
+  "where": "whole frame, 1600x900",
+  "what": "painterly sunset pier, lantern, fish bucket, rod, boat, calm sea",
+  "why": "calm before the storm: pretty enough to make people stop, and it sets up the contrast with the dark sea",
+  "use": "HOOK (calm open) / ENDING logo backdrop"
+ },
+ {
+  "score": 6.0,
+  "scout": 20,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/pageF.png",
+  "cell": "pageF.png",
+  "where": "tile 1700 ms (row 3, col 2)",
+  "what": "A huge 7200 damage number over a white paper plane dropping out of the sky",
+  "why": "The number is the hook; the paper plane gives an odd, playful contrast",
+  "use": "CHEST REVEAL (number reveal) / HOOK"
+ },
+ {
+  "score": 6.0,
+  "scout": 30,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/eel.png",
+  "cell": "eel.png",
+  "where": "row 1, cols 3-4 (1300 ms, 1470 ms)",
+  "what": "Golden chain whip tethers the hero to a green fishman",
+  "why": "A skill effect no other slice shows",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 6.0,
+  "scout": 33,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/boardaxe.png",
+  "cell": "strips/boardaxe.png",
+  "where": "980 ms frame (\"54\" with \"26\" under it)",
+  "what": "BOARDING AXE (rare): a thrown axe on a rope rips out and the foe flips through the air",
+  "why": "Clear damage number and a rope-whip action",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 6.0,
+  "scout": 38,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/death_bounce.png",
+  "cell": "death_bounce.png",
+  "where": "row 2, col 3 (300 ms)",
+  "what": "Enemy flung into the sky in a tumble, \"28\" damage number below",
+  "why": "Strong silhouette and motion, easy to read",
+  "use": "SKILL MONTAGE"
+ },
+ {
+  "score": 6.0,
+  "scout": 42,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/a-strip-heavy.png",
+  "cell": "a-strip-heavy.png",
+  "where": "row 4 col 4 (+750 ms)",
+  "what": "White-red starburst with \"150\" and the enemy knocked back in dust",
+  "why": "Clean, punchy impact frame",
+  "use": "FIGHT"
+ },
+ {
+  "score": 6.0,
+  "scout": 45,
+  "file": "/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/fisher_closeup.png",
+  "cell": "fisher_closeup.png",
+  "where": "whole frame, crop of the rod arc and dropping line",
+  "what": "rod bent over the water, line falling into teal water with dark fish shapes beneath",
+  "why": "the tension shot: the line is the thing the viewer follows",
+  "use": "HOOK / CHEST REVEAL lead-in"
+ }
+]

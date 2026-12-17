@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE TEMPER: five ways to land the grade (temper-opus)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face { font-family: "Jersey 25"; src: url("../reveal4v2/jersey25.woff2") format("woff2"); font-display: block; }
+html, body { margin: 0; height: 100%; background: #07060C; overflow: hidden; font-family: "Jersey 25", monospace; color: #F4ECD8; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 806px; transform-origin: 0 0; }
+#view { display: block; width: 1280px; height: 720px; image-rendering: pixelated; background: #000; }
+#bar { height: 86px; background: #110E1C; border-top: 4px solid #2A2244; box-sizing: border-box; padding: 5px 8px 0 8px; font-size: 18px; line-height: 1; white-space: nowrap; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 4px; height: 37px; }
+.lab { color: #8E86B0; margin: 0 2px 0 6px; }
+button { font: inherit; color: #D8D0F0; background: #221C38; border: 0; border-bottom: 4px solid #0A0812; padding: 6px 7px 4px 7px; cursor: pointer; }
+button:hover { background: #2E2650; }
+button.on { background: #F4ECD8; color: #140C1C; border-bottom-color: #8A7A5A; }
+button.big { background: #FFC440; color: #3A1A02; border-bottom-color: #C96A0A; padding: 6px 14px 4px 14px; }
+body.film #bar { display: none; } body.film #stage { height: 720px; } body.film #view { cursor: none; }
+#info { margin-left: auto; color: #8E86B0; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" width="1280" height="720"></canvas>
+  <div id="bar">
+    <div class="row"><span class="lab">VARIANT</span><span id="bV"></span><span id="info"></span></div>
+    <div class="row"><span class="lab">RARITY</span><span id="bR"></span><span class="lab">GRADE</span><span id="bG"></span><span style="flex:1"></span><button id="roll">HONEST ROLL</button><button id="replay" class="big">REPLAY</button></div>
+  </div>
+</div>
+<script>(function(){var s=document.getElementById('stage'),film=/[?&]film\b/.test(location.search),H=film?720:806;if(film)document.body.className='film';function fit(){var k=Math.min(innerWidth/1280,innerHeight/H);s.style.transform='translate('+(-640*k)+'px,'+(-H/2*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../reveal4v2/fx.js"></script><script src="../reveal4v2/model.js"></script><script src="temper.js"></script>
+<script>
+(function () {
+  var TP = window.TEMPER, M = window.MODEL4, q = new URLSearchParams(location.search), film = q.has('film'), view = document.getElementById('view');
+  var sel = { v: q.has('v') ? +q.get('v') : 1, rarity: q.has('rarity') ? +q.get('rarity') : 4, grade: q.has('grade') ? +q.get('grade') : 6 };
+  var groups = { bV: { key: 'v', items: TP.VARIANTS.map(function (v, i) { return [(i + 1) + ' ' + v, i + 1]; }) }, bR: { key: 'rarity', items: M.RAR.map(function (r, i) { return [r.n, i]; }) }, bG: { key: 'grade', items: M.GRADES.map(function (g, i) { return [g, i]; }) } };
+  function paint() { Object.keys(groups).forEach(function (id) { var g = groups[id]; Array.prototype.forEach.call(document.getElementById(id).children, function (b, i) { b.className = g.items[i][1] === sel[g.key] ? 'on' : ''; }); }); }
+  var t0 = 0, raf = 0;
+  function go() { TP.play({ v: sel.v, rarity: sel.rarity, grade: sel.grade }); paint(); document.getElementById('info').textContent = (TP.dur() / 1000).toFixed(2) + ' s  POWER ' + TP.plan().power; t0 = performance.now(); cancelAnimationFrame(raf); loop(); }
+  function loop() { var t = performance.now() - t0; TP.seek(Math.min(t, TP.dur())); if (t < TP.dur() + 50) raf = requestAnimationFrame(loop); }
+  Object.keys(groups).forEach(function (id) { var g = groups[id], host = document.getElementById(id); g.items.forEach(function (it) { var b = document.createElement('button'); b.textContent = it[0]; b.onclick = function () { sel[g.key] = it[1]; go(); }; host.appendChild(b); host.appendChild(document.createTextNode(' ')); }); });
+  document.getElementById('replay').onclick = go;
+  document.getElementById('roll').onclick = function () { var x = Math.random(), a = 0; for (var i = 0; i < 7; i++) { a += M.GODDS[i]; if (x < a || i === 6) { sel.grade = i; break; } } go(); };
+  addEventListener('keydown', function (e) { if (e.key === 'r' || e.key === 'R') go(); });
+  TP.init(view).then(function () { if (q.has('noauto')) { TP.play({ v: sel.v, rarity: sel.rarity, grade: sel.grade }); TP.seek(0); paint(); return; } setTimeout(go, film ? (q.has('delay') ? +q.get('delay') : 800) : 0); });
+})();
+</script>
+</body>
+</html>

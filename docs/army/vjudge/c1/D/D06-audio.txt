@@ -1,0 +1,7 @@
+D06: length 11.7 s; loudness I:         -15.0 LUFS Peak:       -2.5 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.58- 2.44 s: You asked for a fish that looks back.
+ 2.66- 3.44 s: It looks back.
+ 4.16- 5.10 s: So we went further.
+ 5.78- 6.98 s: Now everything looks back.
+ 7.00- 9.64 s: [explosion]

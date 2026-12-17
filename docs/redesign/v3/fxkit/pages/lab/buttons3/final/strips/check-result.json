@@ -1,0 +1,509 @@
+{
+ "pageErrors": [],
+ "runs": [
+  {
+   "vp": "1600x900",
+   "size": "S",
+   "takes": [
+    {
+     "take": 1,
+     "fails": [],
+     "handCatches": 14,
+     "pace": 15,
+     "priceScreenH": 76,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 307,
+     "slow": 0
+    },
+    {
+     "take": 2,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 76,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 475,
+     "slow": 0
+    },
+    {
+     "take": 3,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 76,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 474,
+     "slow": 0
+    },
+    {
+     "take": 4,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 76,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 474,
+     "slow": 0
+    },
+    {
+     "take": 5,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 90,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    }
+   ],
+   "more": [
+    "take 1 NOT NOW click true, he stops fishing true, crate stays at 8 -> 8, price still there true",
+    "take 4 moon opens true, X visible true (67 px), X closes true, try from the night true, back on the pier true"
+   ],
+   "minFontStage": 24,
+   "minFontScreen": 28.5,
+   "drawErrors": []
+  },
+  {
+   "vp": "1600x900",
+   "size": "M",
+   "takes": [
+    {
+     "take": 1,
+     "fails": [],
+     "handCatches": 14,
+     "pace": 15,
+     "priceScreenH": 114,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 307,
+     "slow": 0
+    },
+    {
+     "take": 2,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 114,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 474,
+     "slow": 0
+    },
+    {
+     "take": 3,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 114,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 476,
+     "slow": 0
+    },
+    {
+     "take": 4,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 114,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 474,
+     "slow": 0
+    },
+    {
+     "take": 5,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 136,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 474,
+     "slow": 0
+    }
+   ],
+   "more": [
+    "take 1 NOT NOW click true, he stops fishing true, crate stays at 8 -> 8, price still there true",
+    "take 4 moon opens true, X visible true (67 px), X closes true, try from the night true, back on the pier true"
+   ],
+   "minFontStage": 24,
+   "minFontScreen": 28.5,
+   "drawErrors": []
+  },
+  {
+   "vp": "1600x900",
+   "size": "L",
+   "takes": [
+    {
+     "take": 1,
+     "fails": [],
+     "handCatches": 14,
+     "pace": 15,
+     "priceScreenH": 145,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 0,
+     "frames": 303,
+     "slow": 0
+    },
+    {
+     "take": 2,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 145,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 475,
+     "slow": 0
+    },
+    {
+     "take": 3,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 145,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    },
+    {
+     "take": 4,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 145,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    },
+    {
+     "take": 5,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 171,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    }
+   ],
+   "more": [
+    "take 1 NOT NOW click true, he stops fishing true, crate stays at 8 -> 8, price still there true",
+    "take 4 moon opens true, X visible true (67 px), X closes true, try from the night true, back on the pier true"
+   ],
+   "minFontStage": 24,
+   "minFontScreen": 28.5,
+   "drawErrors": []
+  },
+  {
+   "vp": "1100x700",
+   "size": "S",
+   "takes": [
+    {
+     "take": 1,
+     "fails": [],
+     "handCatches": 14,
+     "pace": 15,
+     "priceScreenH": 55,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 0,
+     "frames": 305,
+     "slow": 0
+    },
+    {
+     "take": 2,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 55,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    },
+    {
+     "take": 3,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 55,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    },
+    {
+     "take": 4,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 55,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 472,
+     "slow": 0
+    },
+    {
+     "take": 5,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 65,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 469,
+     "slow": 0
+    }
+   ],
+   "more": [
+    "take 1 NOT NOW click true, he stops fishing true, crate stays at 8 -> 8, price still there true",
+    "take 4 moon opens true, X visible true (48 px), X closes true, try from the night true, back on the pier true"
+   ],
+   "minFontStage": 24,
+   "minFontScreen": 20.6,
+   "drawErrors": []
+  },
+  {
+   "vp": "1100x700",
+   "size": "M",
+   "takes": [
+    {
+     "take": 1,
+     "fails": [],
+     "handCatches": 14,
+     "pace": 15,
+     "priceScreenH": 83,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 307,
+     "slow": 0
+    },
+    {
+     "take": 2,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 83,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    },
+    {
+     "take": 3,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 83,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 471,
+     "slow": 0
+    },
+    {
+     "take": 4,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 83,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 471,
+     "slow": 0
+    },
+    {
+     "take": 5,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 98,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 472,
+     "slow": 0
+    }
+   ],
+   "more": [
+    "take 1 NOT NOW click true, he stops fishing true, crate stays at 8 -> 8, price still there true",
+    "take 4 moon opens true, X visible true (48 px), X closes true, try from the night true, back on the pier true"
+   ],
+   "minFontStage": 24,
+   "minFontScreen": 20.6,
+   "drawErrors": []
+  },
+  {
+   "vp": "1100x700",
+   "size": "L",
+   "takes": [
+    {
+     "take": 1,
+     "fails": [],
+     "handCatches": 14,
+     "pace": 15,
+     "priceScreenH": 105,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 0,
+     "frames": 302,
+     "slow": 0
+    },
+    {
+     "take": 2,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 105,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 472,
+     "slow": 0
+    },
+    {
+     "take": 3,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 105,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 473,
+     "slow": 0
+    },
+    {
+     "take": 4,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 105,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 470,
+     "slow": 0
+    },
+    {
+     "take": 5,
+     "fails": [],
+     "handCatches": 6,
+     "pace": 15,
+     "priceScreenH": 124,
+     "hover": "buy",
+     "rareInBag": true,
+     "owned": true,
+     "autoOn": true,
+     "fishDuring4s": 1,
+     "frames": 470,
+     "slow": 0
+    }
+   ],
+   "more": [
+    "take 1 NOT NOW click true, he stops fishing true, crate stays at 8 -> 8, price still there true",
+    "take 4 moon opens true, X visible true (48 px), X closes true, try from the night true, back on the pier true"
+   ],
+   "minFontStage": 24,
+   "minFontScreen": 20.6,
+   "drawErrors": []
+  }
+ ],
+ "summary": {
+  "pageErrors": 0,
+  "fails": 0,
+  "minFontScreenPx": 20.6,
+  "minFontStagePx": 24
+ }
+}

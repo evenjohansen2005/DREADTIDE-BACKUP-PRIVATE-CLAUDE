@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE HERO CHEST, LIT: M2 HAND (brief 131)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#0B0A14;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#view{position:fixed;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#lab{position:fixed;left:12px;top:10px;font-size:22px;background:rgba(11,10,20,.8);padding:2px 8px}
+</style></head><body>
+<canvas id="view" width="1280" height="720"></canvas><div id="lab"></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="chestart2.js"></script>
+<script>
+/* brief 131 M2 page. ?rar=common..calamity&lid=0|8|35|100 (or closed|cracked|half|open)&fin=reg|gold&cap=1 (the captain beside it).
+   The chest on the dusk deck at 2 screen px per art px, centred, its feet ~70% down. Robot hooks: window.CA2PAGE. */
+(function () {
+  var Q = new URLSearchParams(location.search), rar = Q.get('rar') || 'legendary', lidQ = Q.get('lid') || 'closed', fin = Q.get('fin') || 'gold', cap = Q.get('cap') === '1';
+  var LN = { '0': 'closed', '8': 'cracked', '35': 'half', '100': 'open' }; var lid = LN[lidQ] || lidQ;
+  var V = document.getElementById('view'), g = V.getContext('2d'); g.imageSmoothingEnabled = false;
+  var IMG = {}, n = 0, me = null, ready = false, C = window.CHESTART2;
+  ['sky', 'ship', 'us', 'deck'].forEach(function (k) { var im = new Image(); im.onload = function () { n++; }; im.src = '../chest/deck-' + k + '.png'; IMG[k] = im; });
+  function art(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').imageSmoothingEnabled = false; return c; }
+  function up(c, m) { var o = art(c.width * m, c.height * m); var q = o.getContext('2d'); q.imageSmoothingEnabled = false; q.drawImage(c, 0, 0, o.width, o.height); return o; }
+  function label(c, txt, x, y, size, align, color) { c.font = (size || 22) + "px 'Jersey 25'"; c.textBaseline = 'top'; c.textAlign = align || 'left'; var w = c.measureText(txt).width + 14, x0 = align === 'center' ? x - w / 2 : x; c.fillStyle = 'rgba(11,10,20,0.82)'; c.fillRect(x0, y, w, size + 4); c.fillStyle = color || '#F4ECD8'; c.fillText(txt, align === 'center' ? x : x + 7, y + 2); }
+  /* the deck at 640 x 360 art, the chest's floor point at (320, 252) = 70% down */
+  function deckArt(r, l, f, withCap) { var a = art(640, 360), c = a.getContext('2d'); ['sky', 'ship', 'us', 'deck'].forEach(function (k) { c.drawImage(IMG[k], 0, 0); });
+    if (withCap && me) PEOPLE.draw(c, me, 170, 252, { size: 'stage', anim: 'idle', tick: 0, noWeapon: true });
+    C.draw(c, r, l, f, 320, 252); return a; }
+  function sheet(f) { var cw = 236, ch = 214, L = Object.keys(C.LIDS), a = art(cw * 4 + 90, ch * 7), c = a.getContext('2d');
+    C.RAR.forEach(function (r, i) { L.forEach(function (l, j) { var x0 = 90 + j * cw, y0 = i * ch; c.save(); c.beginPath(); c.rect(x0, y0, cw, ch); c.clip(); c.drawImage(IMG.sky, x0 - 200, y0 - 120); c.drawImage(IMG.ship, x0 - 200, y0 - 120); c.drawImage(IMG.deck, x0 - 200, y0 - 120); c.drawImage(IMG.us, x0 - 200, y0 - 120); c.fillStyle = 'rgba(10,6,20,0.35)'; c.fillRect(x0, y0, cw, ch);
+      C.draw(c, r, l, f, x0 + cw / 2 - 4, y0 + ch - 34); c.restore(); }); });
+    var s = up(a, 2), q = s.getContext('2d'); q.fillStyle = '#0B0A14'; q.fillRect(0, 0, 180, s.height);
+    C.RAR.forEach(function (r, i) { label(q, r.toUpperCase(), 8, i * ch * 2 + ch - 12, 22, 'left', r === 'calamity' ? '#19D3C5' : ({ common: '#C8D0DC', uncommon: '#5CE06A', rare: '#4AA0FF', epic: '#B060FF', legendary: '#FFD23C', mythical: '#FF2E63' })[r]); });
+    L.forEach(function (l, j) { label(q, l.toUpperCase() + ' (' + C.LIDS[l] + ' deg)', 180 + j * cw * 2 + 10, 8, 22); });
+    label(q, f === 'gold' ? 'GOLD' : 'REGULAR', 8, 8, 22); return s; }
+  function render() { g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(deckArt(rar, lid, fin, cap), 0, 0, 1280, 720);
+    document.getElementById('lab').textContent = 'M2 HAND: ' + rar.toUpperCase() + ' / ' + lid.toUpperCase() + ' / ' + (fin === 'gold' ? 'GOLD' : 'REGULAR'); }
+  var bakeMs = null;
+  PEOPLE.ready(function () { me = PEOPLE.avatar(); (document.fonts ? document.fonts.load("22px 'Jersey 25'") : Promise.resolve()).then(function () { var w = setInterval(function () { if (n === 4) { clearInterval(w); var t0 = performance.now(); bakeMs = C.bake(); render(); ready = true; } }, 30); }); });
+  window.CA2PAGE = { ready: function () { return ready; }, bakeMs: function () { return { total: bakeMs, cast: C.info.castMs, paint: Math.round(C.info.paintMs) }; },
+    sheet: function (f) { return sheet(f).toDataURL(); }, deck: function (r, l, f, withCap) { return up(deckArt(r, l, f, withCap), 2).toDataURL(); },
+    sprite: function (r, l, f) { return C.frame(r, l, f).toDataURL(); }, set: function (r, l, f, c2) { rar = r; lid = l; fin = f; cap = !!c2; render(); }, errors: function () { return PEOPLE.errors; } };
+  window.HEROCHEST2 = window.CHESTART2;
+})();
+</script></body></html>

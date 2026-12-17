@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICONS: chunky / sticker (brief 041)</title>
+<style>
+  body { margin: 0; background: #14121C; color: #F4E8D0; font: 16px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: #0C0A12; padding: 8px 12px; display: flex; gap: 10px; align-items: center; border-bottom: 3px solid #2A347A; }
+  header b { font-size: 18px; margin-right: 8px; }
+  #sw button { font: bold 16px system-ui; padding: 10px 16px; min-height: 44px; background: #2A347A; color: #fff; border: 2px solid #1A0E08; border-radius: 6px; margin-right: 6px; cursor: pointer; }
+  #sw button.on { background: #FFD23A; color: #1A0E08; }
+  section { padding: 10px 14px; }
+  h2 { font-size: 18px; margin: 14px 0 6px; color: #FFE9B0; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+  #live { display: flex; flex-wrap: wrap; gap: 6px; background: #5C3418; padding: 10px; max-width: 980px; }
+  #live canvas { width: 64px; height: 68px; cursor: pointer; display: inline-block; }
+  #look { background: #0C0A12; padding: 8px; font: 14px monospace; white-space: pre; }
+  .wrap { overflow-x: auto; }
+  small { color: #9AA0C0; }
+</style></head>
+<body>
+<div id="app">
+<header><b>ICONS 041 / chunky</b><span id="sw"></span><small>switch the direction; everything below redraws</small></header>
+<section><h2>Live buttons (tap = pressed; double-click = disabled; SOUND and AUTO toggle)</h2><div id="live"></div></section>
+<section><h2>Skill slots: READY / COOLING / LOCKED / TAP NOW (click to start an 8 s cooldown)</h2><div id="slots" class="wrap"></div></section>
+<section><h2>Sheet (labels below)</h2><div id="sheet" class="wrap"></div></section>
+<section><h2>Test 1: 24 / 32 / 44 px, on the deck and on the nav bar (1 art px = 1 screen px, no scaling)</h2><div id="sizes" class="wrap"></div></section>
+<section><h2>Test 2: squint (blur + grey)</h2><div id="squint" class="wrap"></div></section>
+<section><h2>Test 3: closest look-alike pairs in this set (blurred grey 24 px, correlation; 1 = identical)</h2><div id="look"></div></section>
+</div>
+<script src="icons.js"></script>
+<script src="page.js"></script>
+</body></html>

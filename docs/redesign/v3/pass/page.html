@@ -1,0 +1,96 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.3)}.soft:active{transform:scale(.94)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <div style="position: absolute; left: -40px; top: -20px; width: 1360px; height: 765px; background-size: 125% 125%; background-position: 50% 0; transform-origin: 50% 20%; {{bgStyle}}"></div>      <!-- the painting, drifting slowly. This page needs no 3D canvas -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; {{flashStyle}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: linear-gradient(180deg, rgba(5,7,15,.30), rgba(5,7,15,.05) 22%, rgba(5,7,15,.78) 38%, rgba(5,7,15,.88)); pointer-events: none"></div>
+
+  <!-- the season, your tier, and what you hold -->
+  <div style="position: absolute; left: 22px; top: 12px; display: flex; align-items: center; gap: 10px; pointer-events: none">
+    <div style="width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF1B0, #FFC440 45%, #B8780E); border: 2.5px solid #5A3606; box-shadow: 0 0 16px rgba(255,196,64,.6)"></div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; letter-spacing: 1px; color: #FFE7A0; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; transform-origin: 0 50%; {{walStyle}}">{{walText}}</div>
+    <div style="margin-left: 14px; height: 30px; padding: 0 12px; border-radius: 15px; display: flex; align-items: center; background: rgba(6,10,24,.85); border: 1.5px solid rgba(160,185,230,.45); font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 700; color: #EEF2F8; {{rollStyle}}">{{rollText}}</div>
+  </div>
+  <div style="position: absolute; left: 10px; top: 58px; width: 468px; height: 140px; border-radius: 16px; background: rgba(6,10,24,.66); border: 1.5px solid rgba(175,90,255,.35); backdrop-filter: blur(6px); pointer-events: none"></div>
+  <div style="position: absolute; left: 22px; top: 66px; width: 560px; pointer-events: none">
+    <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; font-weight: 700; color: #FFE7A0; text-shadow: 0 1px 6px #05060E">{{seasonText}}</div>
+    <div style="display: flex; align-items: baseline; gap: 14px; margin-top: 4px">
+      <div style="font-family: 'Luckiest Guy', cursive; font-size: 64px; line-height: 1; letter-spacing: 2px; color: #fff; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill; transform-origin: 0 60%; {{tierStyle}}">{{tierText}}</div>
+      <div style="font-family: 'Luckiest Guy', cursive; font-size: 24px; color: #C9D6EC; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill">OF 30</div>
+    </div>
+    <div style="width: 430px; height: 16px; border-radius: 8px; margin-top: 6px; background: rgba(6,10,24,.85); border: 1.5px solid rgba(175,90,255,.6); overflow: hidden"><div style="height: 100%; background: linear-gradient(90deg, #7B3BFF, #D9B8FF); {{xpBar}}"></div></div>
+    <div style="font-family: 'Roboto Mono', monospace; font-size: 12.5px; font-weight: 700; color: #D9B8FF; margin-top: 5px; text-shadow: 0 1px 6px #05060E">{{xpText}}</div>
+  </div>
+
+  <!-- the gold row for sale -->
+  <div style="position: absolute; left: 820px; top: 60px; width: 442px; height: 176px; border-radius: 18px; box-sizing: border-box; backdrop-filter: blur(6px); {{premBox}}">
+    <div style="position: absolute; left: 18px; top: 16px; width: 70px; height: 70px; background-repeat: no-repeat; background-size: 560px 70px; background-position: -280px 0; {{iconUrl}}"></div>
+    <div style="position: absolute; left: 100px; top: 14px; font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1; letter-spacing: 1px; color: #FFE7A0; white-space: nowrap">{{premTitle}}</div>
+    <div style="position: absolute; left: 100px; top: 46px; font-size: 12.5px; font-weight: 800; color: #EEF2F8; white-space: nowrap">{{premLine1}}</div>
+    <div style="position: absolute; left: 100px; top: 64px; font-size: 12.5px; font-weight: 800; color: #C9D6EC; white-space: nowrap">{{premLine2}}</div>
+    <div style="position: absolute; left: 18px; top: 100px; width: 250px; font-family: 'Luckiest Guy', cursive; font-size: 17px; line-height: 1.15; letter-spacing: .5px; {{premHookStyle}}">{{premHook}}</div>
+    <sc-if value="{{showBuy}}" hint-placeholder-val="{{ true }}">
+      <button class="buy" aria-label="Go premium" onClick="{{buyTap}}" style="position: absolute; right: 16px; top: 100px; width: 150px; height: 60px; border-radius: 15px; border: 3px solid #0B2A10; background: linear-gradient(180deg, #B8FF8A, #4FD060); color: #0B2A10; font-family: 'Luckiest Guy', cursive; font-size: 21px; line-height: 1; letter-spacing: .5px; box-shadow: 0 6px 0 #1E6A2A; {{buyStyle}}">GO PREMIUM<div style="font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 700; margin-top: 3px">ROBUX</div></button>
+    </sc-if>
+    <button class="soft" aria-label="Skip a tier" onClick="{{skipTap}}" style="position: absolute; right: 16px; top: 14px; height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.85); color: #B8FF8A; border: 1.5px solid rgba(123,240,164,.55); font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: .5px">SKIP A TIER</button>
+  </div>
+
+  <!-- the voyage: thirty tiers, the free row above the rail, the gold row under it. Drag it, or use the arrows -->
+  <div style="position: absolute; left: 0; top: 244px; width: 1280px; height: 354px; background: rgba(5,7,15,.74); border-top: 1px solid rgba(160,185,230,.18); border-bottom: 1px solid rgba(160,185,230,.18); pointer-events: none"></div>
+  <div id="track" style="position: absolute; left: 0; top: 250px; width: 1280px; height: 344px; overflow: hidden; cursor: grab; touch-action: none">
+    <div style="position: absolute; left: 16px; top: 0; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; font-weight: 700; color: #EEF2F8; text-shadow: 0 1px 6px #05060E">FREE</div>
+    <div style="position: absolute; left: 16px; top: 334px; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; font-weight: 700; color: #FFC440; text-shadow: 0 1px 6px #05060E">GOLD  ·  PREMIUM</div>
+    <div style="position: absolute; top: 166px; height: 8px; border-radius: 4px; background: rgba(160,185,230,.22); {{railStyle}}"></div>
+    <div style="position: absolute; top: 166px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #7B3BFF, #D9B8FF); box-shadow: 0 0 12px rgba(175,90,255,.8); {{railFill}}"></div>
+    <div style="position: absolute; top: 180px; width: 0; height: 0; pointer-events: none; z-index: 2; {{youStyle}}"><div style="position: absolute; left: -30px; top: 9px; width: 60px; height: 20px; border-radius: 11px; background: #FFC440; color: #2A1406; border: 2px solid #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 12px; letter-spacing: .5px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">YOU</div><div style="position: absolute; left: -6px; top: 0; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid #FFC440"></div></div>
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="11">
+      <div style="position: absolute; top: 0; width: 124px; height: 344px; {{c.style}}">
+        <button class="buy" aria-label="Free reward" onClick="{{c.fTap}}" style="position: absolute; left: 0; top: 14px; width: 124px; height: 118px; border-radius: 14px; box-sizing: border-box; padding: 0; text-align: center; {{c.fStyle}}">
+          <div style="position: absolute; left: 0; right: 0; top: 0; pointer-events: none">
+          <div style="width: 40px; height: 40px; margin: 8px auto 0; background-repeat: no-repeat; background-size: 320px 40px; {{c.fIcon}}"></div>
+          <div style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1; letter-spacing: .5px; margin-top: 5px; color: #FFE7A0; white-space: nowrap">{{c.fMain}}</div>
+          <div style="font-size: 10.5px; font-weight: 800; margin-top: 2px; color: #EEF2F8; white-space: nowrap">{{c.fSub}}</div>
+          </div>
+          <div style="position: absolute; left: 8px; right: 8px; bottom: 6px; height: 20px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 11.5px; letter-spacing: .5px; {{c.fTagStyle}}">{{c.fTag}}</div>
+        </button>
+        <div style="position: absolute; left: 44px; top: 152px; width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 16px; {{c.nodeStyle}}">{{c.tier}}</div>
+        <button class="buy" aria-label="Gold reward" onClick="{{c.pTap}}" style="position: absolute; left: 0; top: 212px; width: 124px; height: 118px; border-radius: 14px; box-sizing: border-box; padding: 0; text-align: center; {{c.pStyle}}">
+          <div style="position: absolute; left: 0; right: 0; top: 0; pointer-events: none">
+          <div style="width: 40px; height: 40px; margin: 8px auto 0; background-repeat: no-repeat; background-size: 320px 40px; {{c.pIcon}}"></div>
+          <div style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1; letter-spacing: .5px; margin-top: 5px; color: #FFE7A0; white-space: nowrap">{{c.pMain}}</div>
+          <div style="font-size: 10.5px; font-weight: 800; margin-top: 2px; color: #EEF2F8; white-space: nowrap">{{c.pSub}}</div>
+          </div>
+          <div style="position: absolute; left: 8px; right: 8px; bottom: 6px; height: 20px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 11.5px; letter-spacing: .5px; {{c.pTagStyle}}">{{c.pTag}}</div>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+  <button class="soft" aria-label="Earlier tiers" onClick="{{leftTap}}" style="position: absolute; left: 6px; top: 397px; width: 34px; height: 46px; z-index: 4; border-radius: 10px; background: rgba(6,10,24,.92); color: #FFE7A0; border: 1.5px solid rgba(255,196,64,.6); font-family: 'Luckiest Guy', cursive; font-size: 20px">&#9664;</button>
+  <button class="soft" aria-label="Later tiers" onClick="{{rightTap}}" style="position: absolute; left: 1240px; top: 397px; width: 34px; height: 46px; z-index: 4; border-radius: 10px; background: rgba(6,10,24,.92); color: #FFE7A0; border: 1.5px solid rgba(255,196,64,.6); font-family: 'Luckiest Guy', cursive; font-size: 20px">&#9654;</button>
+  <sc-for list="{{nums}}" as="n" hint-placeholder-count="3"><div style="position: absolute; font-family: 'Luckiest Guy', cursive; line-height: 1; letter-spacing: 1px; white-space: nowrap; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; pointer-events: none; {{n.style}}">{{n.text}}</div></sc-for>
+
+  <!-- how pass XP is earned, and everything that is ready in one press -->
+  <div style="position: absolute; left: 22px; top: 604px; width: 900px; display: flex; align-items: center; gap: 7px; white-space: nowrap">
+    <div style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2px; font-weight: 700; color: #D9B8FF; margin-right: 4px">PASS XP</div>
+    <sc-for list="{{earn}}" as="e" hint-placeholder-count="6"><div style="height: 26px; padding: 0 9px; border-radius: 8px; display: flex; align-items: center; background: rgba(6,10,24,.85); border: 1px solid rgba(175,90,255,.4); font-size: 11px; font-weight: 800; color: #EEF2F8">{{e.t}}</div></sc-for>
+  </div>
+  <button class="buy" aria-label="Claim everything that is ready" onClick="{{allTap}}" style="position: absolute; left: 1010px; top: 598px; width: 252px; height: 40px; border-radius: 12px; font-family: 'Luckiest Guy', cursive; font-size: 18px; letter-spacing: 1px; {{allStyle}}">{{allText}}</button>
+
+  <!-- demo control: this is for the board only, the game has no such button -->
+  <div style="position: absolute; left: 560px; top: 14px; display: flex; align-items: center; gap: 8px">
+    <div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; color: #C9D6EC; text-shadow: 0 1px 6px #05060E">DEMO</div>
+    <button class="soft" aria-label="Demo: earn pass XP" onClick="{{demoXp}}" style="height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.85); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.5); font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700">+5,000 PASS XP</button>
+  </div>
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 22px; top: 208px; width: 780px; font-size: 14px; font-weight: 800; color: #FFF3D0; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E; pointer-events: none">{{tipText}}</div>
+  </sc-if>

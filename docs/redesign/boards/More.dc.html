@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>More drawer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#EEF2F8;text-decoration:none}a:hover{color:#FFFFFF}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/7f4a390fd2c2020234b62ef832e3e8dc" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+  <div style="position: absolute; inset: 0; background: rgba(4,8,16,.72)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <!-- Drawer sheet -->
+  <section aria-label="More pages" style="position: absolute; left: 40px; right: 40px; bottom: 92px; height: 520px; border-radius: 20px 20px 16px 16px; border: 3px solid #04070F; background: linear-gradient(180deg,#1A2A46,#0E1830); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 0 rgba(0,0,0,.4); padding: 16px 20px; box-sizing: border-box; animation: up .3s cubic-bezier(.2,1.2,.4,1) both">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span class="lg" style="font-size: 32px; line-height: 1; color: #FFC93F">MORE</span>
+      <span style="font-size: 13px; font-weight: 700; color: #A8B8D2">Press M to open, Esc to close</span>
+      <div style="flex: 1"></div>
+      <button aria-label="Close" style="width: 40px; height: 40px; border-radius: 10px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 3px 0 #060B16; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#EEF2F8" stroke-width="3" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span class="cap">{{g.name}}</span>
+          <sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+            <a href="{{i.href}}" aria-disabled="{{i.soon}}" style="{{i.tileStyle}}">
+              <img src="{{i.icon}}" alt="" style="{{i.iconStyle}}">
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                <span class="lg2" style="font-size: 18px; color: #FFFFFF">{{i.name}}</span>
+                <span style="font-size: 12px; font-weight: 700; color: #A8B8D2">{{i.sub}}</span>
+              </div>
+              <sc-if value="{{i.soon}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 10px; font-weight: 900; letter-spacing: 1px; color: #0B1020; background: #FFC93F; border-radius: 5px; padding: 2px 6px">SOON</span>
+              </sc-if>
+              <sc-if value="{{i.hasKey}}" hint-placeholder-val="{{ true }}">
+                <span style="position: absolute; right: 8px; top: 8px; font-size: 12px; font-weight: 900; color: #C9D6EC; background: #0A1222; border: 2px solid #2C4570; border-radius: 6px; padding: 0 5px; line-height: 16px">{{i.key}}</span>
+              </sc-if>
+              <sc-if value="{{i.hasBadge}}" hint-placeholder-val="{{ false }}">
+                <span style="{{i.badgeStyle}}">{{i.badge}}</span>
+              </sc-if>
+            </a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // real groups and hotkeys: UIMain DRAWER_ITEMS
+    const red = 'position:absolute;right:8px;bottom:8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#E83A40;border:2px solid #04070F;color:#FFFFFF;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center';
+    const gold = red.replace('#E83A40', '#FFC93F').replace('color:#FFFFFF', 'color:#2A1E14');
+    const G = [
+      ['REWARDS', [['Daily', 'Streak and challenges', '6', '/_blob/e0dc105761403faef81913e689ad0e0a', 'Daily.dc.html', '3', red], ['Battle Pass', 'Season tiers', '7', '/_blob/e7a3dd8f0fc4f59273c81305d641d1d8', 'BattlePass.dc.html', '1', gold]]],
+      ['YOUR BUILD', [['Upgrades', 'Spend Beli on power', '8', '/_blob/84cad2cce633fc91bca1dbbfee3c1295', 'Upgrades.dc.html', '!', gold], ['Gear', 'Hats, coats, boots', '9', '/_blob/1c3838872f6e29d9a039b4170cad91f1', 'Equipment.dc.html'], ['Skills', 'Your fight loadout', '0', '/_blob/f54d77a8f29f6c8abce8d991d3860097', 'Skills.dc.html'], ['Crew', 'Recruits and missions', 'Q', '/_blob/b6fef1cd27e70591041b0849c373e4ad', 'Crew.dc.html']]],
+      ['ACTIVITIES', [['Dungeon', 'Endless floors', 'E', '/_blob/b091ec9a940b3a5ee3a5968bb5081076', 'Dungeon.dc.html'], ['Gear Shop', 'Restocks every 5 min', 'G', '/_blob/42a04332baf611d31640a970afc94389', 'GearShop.dc.html'], ['Fishing', 'Catch Beli and fruit', 'F', '/_blob/b61685069de52d7f3ebfe1f51a6e34f9', 'Fishing.dc.html'], ['Rebirth', 'Start over, stronger', 'B', '/_blob/b956afb244e0de968b3f31b06a427202', 'Rebirth.dc.html']]],
+      ['OTHER', [['Rankings', 'Top 50 pirates', 'L', '/_blob/cc6649c4fe2ec2b7205bbace460d2e69', 'Leaderboard.dc.html'], ['Shop', 'Passes and bundles', 'X', '/_blob/419621449c7430cb8816b3ec4c838381', 'Store.dc.html'],
+        ['Achievements', 'Coming soon', '', '/_blob/cc6649c4fe2ec2b7205bbace460d2e69', '#', '', '', true], ['Events', 'Coming soon', '', '/_blob/e0dc105761403faef81913e689ad0e0a', '#', '', '', true]]],
+    ];
+    const groups = G.map(([name, items]) => ({
+      name,
+      items: items.map(([n, sub, key, icon, href, badge, bs, soon]) => ({
+        name: n, sub, key, icon, href, hasKey: !!key, soon: !!soon,
+        hasBadge: !!badge, badge: badge || '', badgeStyle: bs || '',
+        tileStyle: 'position:relative;height:' + (soon ? 64 : 92) + 'px;border-radius:14px;display:flex;align-items:center;gap:10px;padding:0 12px;' +
+          (soon ? 'border:2px dashed #46648F;background:rgba(9,15,30,.55);cursor:default' : 'border:2px solid #04070F;background:linear-gradient(180deg,rgba(40,62,100,.95),rgba(20,32,56,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 0 rgba(0,0,0,.4)'),
+        iconStyle: 'width:' + (soon ? 42 : 58) + 'px;height:' + (soon ? 42 : 58) + 'px;object-fit:contain;flex-shrink:0;' +
+          (soon ? 'filter:brightness(0) drop-shadow(0 0 1px rgba(255,255,255,.5));opacity:.8' : 'filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))') +
+          (n === 'Crew' ? ';object-fit:cover;object-position:top;border-radius:12px;background:#1E3256' : ''),
+      })),
+    }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

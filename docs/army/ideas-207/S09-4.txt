@@ -1,0 +1,100 @@
+G16-39 | 6 | Y | ship being blamed, funny
+G12-47 | 6 | Y | satisfying size jump, no story
+G08-20 | 3 | N | testing format, boring entrance
+G03-47 | 6 | N | luck proof, wants numbers
+G04-09 | 4 | N | pretty but nothing happens
+G11-41 | 5 | N | funny but slow
+G06-40 | 7 | Y | variants, want that rainbow
+G13-41 | 5 | N | lore hook, unclear payoff
+G03-09 | 6 | N | multiplier, I want the how
+G13-25 | 4 | N | testing again, meh
+G20-12 | 3 | N | talking fish, cringe voice
+G13-36 | 6 | Y | black frame, skill looks cool
+G03-12 | 4 | N | missed bubble, nothing rare
+G09-08 | 6 | N | upgrade glow, want the rod
+G07-39 | 3 | N | random, no loot
+G05-01 | 5 | Y | creepy, nothing to grind
+G07-11 | 4 | N | confusing, testing label
+G02-03 | 5 | N | weapon stats, meh
+G15-22 | 3 | N | stranger testing, boring
+G01-05 | 6 | Y | screen crack is wild
+G04-17 | 5 | N | chest stack, tests boring
+G18-32 | 5 | N | sound reveal interesting
+G09-10 | 7 | Y | calamity vortex, rare drop
+G19-25 | 6 | Y | big damage, want that
+G05-45 | 5 | N | jumpscare, testing label
+G04-33 | 4 | N | sounds fine, nothing new
+G20-11 | 5 | N | big fish, wants to see
+G06-45 | 3 | N | begging for comments
+G04-28 | 7 | Y | Sea King countdown, hype
+G15-01 | 8 | Y | guess rarity, I'm hooked
+G16-38 | 5 | N | Tide Breaker story, meh
+G20-28 | 5 | N | cute, not my thing
+G03-21 | 8 | Y | pick rarity, I'm in
+G01-11 | 4 | N | random bath, no loot
+G04-47 | 9 | Y | 1 in 80k, dream drop
+G18-36 | 3 | N | sleeping crew, boring
+G12-02 | 7 | Y | counter ticking, I'm waiting
+G07-38 | 4 | N | clockwork men, meh
+G12-42 | 7 | Y | dark then counter, tension
+G17-16 | 5 | N | pearls, no drop shown
+G05-26 | 6 | N | rising gold, maybe rare
+G05-38 | 5 | N | pearls roll, no payoff
+G03-19 | 7 | Y | UI broke, big luck
+G07-19 | 4 | N | empty deck, no hook
+G09-19 | 2 | N | dev update, no game
+G09-01 | 5 | N | same chest, slow
+G13-12 | 6 | N | mystery eye, want to see
+G17-50 | 6 | Y | crew out of screen, funny
+G06-47 | 6 | N | caught Calamity, want proof
+G04-05 | 7 | N | relatable grind, I'm in
+G18-25 | 6 | N | same drop twice, want luck
+G10-36 | 5 | N | ring sound, nothing new
+G10-25 | 4 | N | coming soon, begging
+G12-33 | 4 | Y | blink loop, creepy only
+G05-13 | 5 | N | jumpscare or boarder, cute
+G07-05 | 9 | Y | six tiers climbing, dream
+G08-07 | 6 | N | depth list, grind-ok
+G02-26 | 4 | N | whale lore, tea jokes
+G09-46 | 3 | N | one good room, boring
+G02-36 | 4 | N | weapon ratings, meh
+G18-04 | 7 | Y | rod warning, rare fish
+G19-28 | 3 | N | testing with face, meh
+G04-30 | 5 | N | quest skull, nothing rare
+G03-03 | 8 | Y | rarest thing, show me
+G01-04 | 5 | N | black frame, plot unclear
+G20-39 | 5 | N | versus, testing again
+G14-10 | 5 | Y | fork joke, funny
+G16-11 | 6 | N | gold and diamond, ok
+G12-17 | 5 | N | chest coins, boring
+G09-02 | 6 | N | three days, 26 million
+G08-41 | 4 | N | crew ranking, meh
+G08-44 | 3 | N | eye rating, boring
+G19-07 | 8 | Y | mythical reaction, yes
+G07-06 | 6 | N | cat joke, relatable luck
+G11-22 | 4 | N | clockwork fight, meh
+G05-39 | 4 | N | sand race, no loot
+G09-15 | 6 | N | rod list, want Prism
+G01-24 | 6 | N | pearl economy, relatable
+G19-34 | 6 | Y | chest breathing, weird fun
+G04-40 | 5 | N | damage number, ok
+G06-42 | 2 | N | comments, not for me
+G02-20 | 5 | N | water bill, meh
+G13-44 | 5 | N | POV clam, testing again
+G17-24 | 5 | N | hat story, no drop
+G10-11 | 5 | N | galleon coming, meh
+G12-15 | 7 | Y | Sea King instant hype
+G14-41 | 6 | N | tier list, want Great Wave
+G15-05 | 7 | Y | spot game, I'd try
+G14-13 | 4 | N | storm captain, meh
+G09-43 | 4 | N | greedy Hoard, meh
+G20-49 | 6 | N | cursed rod quiz, fun
+G11-04 | 5 | N | mythical tease, meh
+G02-35 | 3 | N | fish-boat, confusing
+G12-08 | 6 | N | reel sound satisfying
+G11-32 | 4 | N | comments joke, meh
+G07-25 | 7 | Y | rod gone, big stakes
+G17-20 | 6 | N | perfect hook shake, good
+G03-10 | 6 | N | which variant pulls, fun
+G08-12 | 2 | N | logo ranking, boring
+G13-31 | 6 | N | rainbow in Maw, does it count

@@ -1,0 +1,73 @@
+plain n=1: t=2600 hits=3 kills=1 heroHp=978 pops=4 maxPopsOnScreen=3 dealt=537 taken=22
+plain n=10: t=2483 hits=12 kills=7 heroHp=992 pops=13 maxPopsOnScreen=9 dealt=2772 taken=8
+ladder n=1: t=2583 hits=3 kills=0 heroHp=977 pops=4 maxPopsOnScreen=2 dealt=147 taken=23
+ladder n=10: t=2517 hits=8 kills=2 heroHp=984 pops=10 maxPopsOnScreen=4 dealt=332 taken=16
+crit n=1: t=2517 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=3 dealt=470 taken=23
+crit n=10: t=2517 hits=13 kills=8 heroHp=992 pops=14 maxPopsOnScreen=8 dealt=2685 taken=8
+card n=1: t=2550 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=3 dealt=414 taken=23
+card n=10: t=2500 hits=13 kills=6 heroHp=984 pops=16 maxPopsOnScreen=10 dealt=2601 taken=16
+finish n=1: t=2500 hits=3 kills=0 heroHp=944 pops=4 maxPopsOnScreen=2 dealt=151 taken=56
+finish n=10: t=2517 hits=8 kills=0 heroHp=952 pops=10 maxPopsOnScreen=4 dealt=347 taken=48
+overkill n=1: t=2550 hits=2 kills=1 heroHp=993 pops=3 maxPopsOnScreen=2 dealt=110 taken=7
+overkill n=10: t=2500 hits=13 kills=7 heroHp=984 pops=15 maxPopsOnScreen=9 dealt=2562 taken=16
+counter n=1: t=2517 hits=11 kills=1 heroHp=974 pops=2 maxPopsOnScreen=2 dealt=225 taken=26
+counter n=10: t=2517 hits=24 kills=8 heroHp=984 pops=17 maxPopsOnScreen=10 dealt=2988 taken=16
+column n=1: t=2567 hits=7 kills=1 heroHp=974 pops=2 maxPopsOnScreen=2 dealt=243 taken=26
+column n=10: t=2517 hits=18 kills=10 heroHp=992 pops=14 maxPopsOnScreen=11 dealt=2486 taken=8
+hurt n=1: t=2500 hits=3 kills=1 heroHp=968 pops=4 maxPopsOnScreen=3 dealt=396 taken=32
+hurt n=10: t=2517 hits=13 kills=6 heroHp=965 pops=14 maxPopsOnScreen=8 dealt=2805 taken=35
+heal n=1: t=2483 hits=3 kills=1 heroHp=974 pops=6 maxPopsOnScreen=4 dealt=414 taken=35
+heal n=10: t=2517 hits=13 kills=6 heroHp=1000 pops=20 maxPopsOnScreen=11 dealt=2598 taken=23
+words n=1: t=2533 hits=3 kills=1 heroHp=1000 pops=4 maxPopsOnScreen=3 dealt=418 taken=0
+words n=10: t=2467 hits=10 kills=6 heroHp=987 pops=13 maxPopsOnScreen=9 dealt=2540 taken=13
+element n=1: t=2567 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=3 dealt=414 taken=23
+element n=10: t=2533 hits=13 kills=6 heroHp=984 pops=15 maxPopsOnScreen=9 dealt=2386 taken=16
+roll n=1: t=2383 hits=3 kills=0 heroHp=100000 pops=3 maxPopsOnScreen=2 dealt=164700 taken=0
+roll n=10: t=2483 hits=11 kills=6 heroHp=98370 pops=14 maxPopsOnScreen=10 dealt=739360 taken=1630
+streak n=1: t=2483 hits=2 kills=1 heroHp=993 pops=3 maxPopsOnScreen=2 dealt=110 taken=7
+streak n=10: t=2517 hits=17 kills=9 heroHp=985 pops=23 maxPopsOnScreen=13 dealt=3221 taken=15
+tally n=1: t=2500 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=3 dealt=414 taken=23
+tally n=10: t=2500 hits=13 kills=6 heroHp=984 pops=15 maxPopsOnScreen=9 dealt=2598 taken=16
+merge n=1: t=2483 hits=3 kills=1 heroHp=973 pops=2 maxPopsOnScreen=2 dealt=413 taken=27
+merge n=10: t=2600 hits=16 kills=6 heroHp=984 pops=15 maxPopsOnScreen=8 dealt=2420 taken=16
+pct n=1: t=2483 hits=2 kills=1 heroHp=993 pops=3 maxPopsOnScreen=3 dealt=110 taken=7
+pct n=10: t=2483 hits=12 kills=4 heroHp=924 pops=14 maxPopsOnScreen=10 dealt=3418 taken=76
+chip n=1: t=2633 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=4 dealt=414 taken=23
+chip n=10: t=2450 hits=11 kills=6 heroHp=984 pops=13 maxPopsOnScreen=11 dealt=2512 taken=16
+toss n=1: t=2517 hits=3 kills=1 heroHp=978 pops=4 maxPopsOnScreen=4 dealt=537 taken=22
+toss n=10: t=2500 hits=14 kills=7 heroHp=992 pops=15 maxPopsOnScreen=11 dealt=2840 taken=8
+comic n=1: t=2500 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=3 dealt=414 taken=23
+comic n=10: t=2517 hits=13 kills=6 heroHp=984 pops=16 maxPopsOnScreen=10 dealt=2363 taken=16
+shatter n=1: t=2533 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=4 dealt=588 taken=23
+shatter n=10: t=2433 hits=11 kills=6 heroHp=985 pops=13 maxPopsOnScreen=11 dealt=2354 taken=15
+quiet n=1: t=2517 hits=3 kills=1 heroHp=977 pops=4 maxPopsOnScreen=3 dealt=414 taken=23
+quiet n=10: t=2483 hits=14 kills=6 heroHp=985 pops=16 maxPopsOnScreen=10 dealt=2939 taken=15
+SIM60 plain: {"kills":153,"minHp":150,"maxPops":10,"pops":369,"dealt":48073,"taken":1079}
+SIM60 ladder: {"kills":99,"minHp":172,"maxPops":12,"pops":328,"dealt":24827,"taken":1273}
+SIM60 crit: {"kills":149,"minHp":155,"maxPops":11,"pops":361,"dealt":47226,"taken":1179}
+SIM60 card: {"kills":200,"minHp":161,"maxPops":11,"pops":425,"dealt":69718,"taken":864}
+SIM60 finish: {"kills":35,"minHp":192,"maxPops":14,"pops":396,"dealt":16662,"taken":2676}
+SIM60 overkill: {"kills":185,"minHp":153,"maxPops":33,"pops":879,"dealt":66477,"taken":1063}
+SIM60 counter: {"kills":174,"minHp":163,"maxPops":12,"pops":305,"dealt":50946,"taken":959}
+SIM60 column: {"kills":189,"minHp":410,"maxPops":12,"pops":294,"dealt":47059,"taken":590}
+SIM60 hurt: {"kills":156,"minHp":156,"maxPops":10,"pops":329,"dealt":52240,"taken":2101}
+SIM60 heal: {"kills":144,"minHp":179,"maxPops":14,"pops":580,"dealt":46667,"taken":2232}
+SIM60 words: {"kills":146,"minHp":163,"maxPops":11,"pops":408,"dealt":48072,"taken":957}
+SIM60 element: {"kills":201,"minHp":241,"maxPops":11,"pops":392,"dealt":72920,"taken":759}
+SIM60 roll: {"kills":153,"minHp":15468,"maxPops":12,"pops":385,"dealt":13887480,"taken":108844}
+SIM60 streak: {"kills":221,"minHp":545,"maxPops":13,"pops":426,"dealt":66901,"taken":455}
+SIM60 tally: {"kills":141,"minHp":150,"maxPops":12,"pops":366,"dealt":43267,"taken":1189}
+SIM60 merge: {"kills":144,"minHp":153,"maxPops":11,"pops":279,"dealt":38965,"taken":1386}
+SIM60 pct: {"kills":96,"minHp":160,"maxPops":13,"pops":372,"dealt":50077,"taken":2611}
+SIM60 chip: {"kills":141,"minHp":150,"maxPops":14,"pops":366,"dealt":43267,"taken":1189}
+SIM60 toss: {"kills":153,"minHp":150,"maxPops":13,"pops":369,"dealt":48073,"taken":1079}
+SIM60 comic: {"kills":176,"minHp":171,"maxPops":12,"pops":415,"dealt":58687,"taken":1052}
+SIM60 shatter: {"kills":153,"minHp":169,"maxPops":15,"pops":376,"dealt":50880,"taken":1079}
+SIM60 quiet: {"kills":157,"minHp":162,"maxPops":11,"pops":429,"dealt":46948,"taken":1125}
+fps (merge, 10 foes, 1600x900): 58.3
+ERRORS pageerror=0 console=0 failed=0 PEOPLE=0
+{
+ "pageerror": [],
+ "console": [],
+ "failed": []
+}

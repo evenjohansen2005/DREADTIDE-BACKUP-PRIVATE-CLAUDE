@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+C07 | 3.4 | 6 | 6 | 6 | N | Y | Y | 1.8-2.4 the pearl eye rolls into the frame and looks back | 0.0-1.2 "OPENED THE CHEST" text over a still chest, nothing moves | -
+C08 | 6.0 | 7 | 6 | 6 | N | Y | Y | 0.0-0.4 damage numbers and a web-cracked screen, fight already running | 6.8-12.2 the Dread Tide logo sits static for about five seconds | wait is that the boss
+C09 | 7.3 | 8 | 8 | 8 | Y | Y | Y | 0.0-1.5 the counter climbs x3,518 to x1.4M while the red eye opens | 7.3-8.8 logo and COMING SOON, no motion left | how is it x26 million lol
+C01 | 2.2 | 5 | 4 | 5 | N | N | Y | 5.3-5.8 OKAY in red as the chest slams shut, the first real beat | 0.0-2.6 same text over the same static chest, "DON'T TOUCH IT" repeated | -
+C02 | 2.2 | 4 | 4 | 4 | N | N | N | 5.8-6.5 the tentacle shake and DEFINITELY BREATHING | 0.0-2.6 near copy of C01 with no spoken line, so the sound gives no hook | -
+C03 | 9.5 | 7 | 7 | 8 | Y | Y | Y | 5.7-6.7 the giant fish under the water: "That's its mom" | 1.0-1.7 "I caught a gold fish" held still while the rarity tag sits there | the mom is HUGE lol
+C04 | 3.5 | 5 | 5 | 5 | N | N | N | 1.8-2.0 the eye zooms in on the fish | 3.2-4.7 the fish turns away and GOLD FISH DON'T LOOK AT PEOPLE repeats | -
+C05 | 4.0 | 6 | 5 | 5 | N | N | N | 0.0-0.4 the huge staring eye fills the frame | 4.0-5.3 the same caption repeats while the fish turns away | -
+C06 | 7.2 | 4 | 6 | 7 | Y | Y | Y | 3.5-5.5 "the crate has an eye" and the eye grows on the crate | 0.0-1.1 dark underwater line with nothing moving for a second | the crate blinked
+TOP | C09 | the counter escalates and the red eye hooks in the first second
+FIX | C01 | Cut the repeated "DON'T TOUCH IT" to one beat and show the breathing by 1.0 s.

@@ -1,0 +1,100 @@
+G12-03 | 4 | N | coins sorting is calm, boring
+G11-24 | 6 | Y | devil fruit eats a crab, funny
+G19-03 | 5 | Y | cool split, weak line
+G15-21 | 3 | N | pick-your-crew joke too thin
+G09-41 | 4 | N | bug guess, no payoff
+G10-39 | 5 | N | creepy but slow to start
+G13-28 | 5 | N | pearl bait lore, meh
+G03-41 | 6 | Y | big luck number hooks me
+G11-34 | 4 | N | bet joke, no visual hook
+G05-32 | 6 | Y | backwards counter is weird, need more
+G03-14 | 4 | N | pearl talk, boring
+G12-27 | 3 | N | logo drop, nothing happens
+G08-01 | 7 | Y | rating the Maw is funny
+G01-46 | 4 | N | too wordy for a hurricane
+G16-17 | 5 | N | small joke, dull setup
+G13-38 | 7 | Y | calamity chest drama, real rare drop
+G18-21 | 6 | Y | rod eaten, rule is clear
+G17-48 | 5 | N | ASMR too quiet for feed
+G15-19 | 7 | Y | tier guess keeps me waiting
+G12-22 | 3 | N | pretty crack, no point
+G02-19 | 3 | N | dave rope bit is dull
+G10-35 | 6 | Y | zero chance and fire, fun
+G03-24 | 7 | Y | two chest tiers in one frame
+G17-21 | 6 | Y | giant fish in shallows, funny
+G18-05 | 6 | Y | fake save file, could be real
+G02-39 | 4 | N | sad warden, confusing lines
+G09-23 | 4 | N | cute but slow filling
+G02-44 | 3 | N | accountant joke, no hook
+G20-03 | 5 | N | ranking text, slow to land
+G01-21 | 6 | Y | sword pick, wave blade looks good
+G18-49 | 5 | N | secret bonus too vague
+G07-10 | 5 | N | eye opens, seen it before
+G04-32 | 6 | Y | reel ramp is satisfying
+G10-38 | 5 | N | clockwork men, unclear point
+G13-14 | 5 | N | warm shell, slow build
+G06-21 | 3 | N | bad TTS, cringe
+G19-17 | 7 | Y | rainbow fish flop, rare drop
+G03-02 | 5 | N | quiz feels like homework
+G05-20 | 6 | Y | fish turning heads, rod looks rare
+G14-44 | 6 | Y | blinking kraken logo is creepy
+G12-18 | 4 | N | sound loop, nothing to see
+G16-45 | 4 | N | wink is cute, flat
+G15-34 | 5 | N | mix is hard to follow
+G05-31 | 5 | N | good line, plain visual
+G18-07 | 4 | N | menu joke, unclear
+G10-09 | 6 | Y | calamity is rare, teasing works
+G02-41 | 4 | N | long cause chain, too much text
+G07-36 | 6 | Y | kraken logo as boss, funny
+G04-02 | 6 | Y | bubbles going up, creepy trench
+G04-49 | 4 | N | layout slide, boring
+G01-48 | 5 | N | long line, wordy
+G03-07 | 5 | N | dev-log, rarity step too quick
+G12-11 | 5 | N | pretty bells, nothing happens
+G12-36 | 4 | N | cute peek, low stakes
+G15-32 | 7 | Y | tiny boat vs giant fish, guess
+G19-29 | 5 | N | faces are fine, meh
+G02-02 | 6 | Y | regular to mythical, tier jump
+G16-42 | 5 | N | friendly fire joke, plain
+G16-06 | 5 | N | long setup for a riddle
+G01-30 | 6 | Y | legendary boot, funny loot
+G06-32 | 4 | N | comment boss, cringe meta
+G02-34 | 6 | Y | black hole eats the tea
+G07-12 | 6 | Y | hot takes on weapons
+G16-07 | 4 | N | coin joke, weak
+G03-28 | 7 | Y | chest out of a wave, two things
+G03-06 | 7 | Y | hidden luck, I want to guess
+G01-07 | 4 | N | sad joke, weird
+G15-02 | 4 | N | pause prompt, text only
+G09-32 | 4 | N | napkin math is boring
+G08-46 | 6 | Y | fish gets rated, funny
+G06-10 | 4 | N | bad voice, fine idea
+G18-34 | 6 | Y | name on the chest is creepy
+G20-10 | 7 | Y | sea king suspense, I want more
+G16-35 | 4 | N | joke too weak
+G20-01 | 7 | Y | talks to me, eye fills frame
+G05-40 | 6 | Y | something rises from the waves
+G02-27 | 5 | N | wave joke, meh
+G16-40 | 4 | N | slow key story, no hook
+G13-35 | 6 | Y | fourth wall plus boss drop
+G19-06 | 5 | N | dry eyes gag, meh
+G19-08 | 7 | Y | giant eye locks onto my rod
+G14-42 | 7 | Y | weapon montage, I want that
+G08-17 | 5 | N | fruit choice, nothing strong
+G04-35 | 6 | Y | boss chest becomes a rod, funny
+G10-10 | 5 | N | secret door, unclear
+G06-46 | 3 | N | logo takes damage, dull
+G09-09 | 5 | N | dev-log, scary but flat
+G05-27 | 6 | Y | timing game, wants me to try
+G06-05 | 5 | N | whale boss, ok
+G10-29 | 3 | N | begging for discord
+G13-49 | 6 | Y | portraits falling, funny
+G16-44 | 4 | N | black frame joke, weak
+G16-16 | 6 | Y | giant beacon swimming, scary
+G13-48 | 5 | N | roblox insult, meh
+G18-40 | 5 | N | split bar, dull
+G06-16 | 3 | N | chat asked, nothing shown
+G18-23 | 7 | Y | rare gold fish looks at me
+G13-29 | 6 | Y | mythical on hook, cute hook
+G11-07 | 4 | N | fish swap, confusing
+G01-37 | 6 | Y | deck into black hole, funny

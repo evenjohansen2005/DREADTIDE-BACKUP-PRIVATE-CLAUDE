@@ -1,0 +1,39 @@
+{
+ "pics": {
+  "x-strip-arrive": 2,
+  "x-strip-death-launch": "ok",
+  "x-strip-death-bones": "ok",
+  "x-lineup": [
+   "c2_shield",
+   "c2_runner",
+   "c2_bomber"
+  ],
+  "x-night": "ok",
+  "x-strip-sail": "ok"
+ },
+ "auto90": {
+  "rareDeaths": 5,
+  "deathByCause": {
+   "m1_hatch last": 1,
+   "c2_shield last": 2,
+   "m1_chief overkill": 1,
+   "m1_swinger crit": 1
+  },
+  "arrivals": {
+   "jump": 5,
+   "rope": 5,
+   "plank": 5
+  },
+  "sails": 1,
+  "blocks": 1,
+  "heavy": 4,
+  "kills": 17,
+  "wave": 7,
+  "extErrors": [],
+  "loopErrors": 0,
+  "pageErrors": 0
+ },
+ "loopErrors": [],
+ "extErrors": [],
+ "pageErrors": []
+}

@@ -1,0 +1,36 @@
+{
+ "shrine": {
+  "fruit": "/_blob/e1e251adeae14e3e833b50da44a0ca1c",
+  "style": "/_blob/107e0b93be97790bd736069ab1c92e08",
+  "weapon": "/_blob/eba1ef50af7301a2a8d59ffd47830ea6",
+  "blood": "/_blob/bb367b70d21700d85cc5b20bfe960a00"
+ },
+ "reveal": {
+  "mythical": "/_blob/485d9abe9dec1dba7d58e5f036e4c1f3",
+  "secret": "/_blob/cac176337e4f2a368008052e2fdc5ea5"
+ },
+ "fruit": {
+  "bomb": "/_blob/b6be0db75256c5a7891540ca2e3e1c63",
+  "slip": "/_blob/211a5c999a9b966796daaf04edbe1b3d",
+  "bubble": "/_blob/f3560912209ae88387c3b99638556dfa",
+  "ice": "/_blob/9bf52778fb01f270c4c76263e77f31d9",
+  "lightning": "/_blob/b62abea2fa9f5225f38775f9d0be72a0",
+  "phoenix": "/_blob/7db19757d985c43f5e5c29a890b7b375",
+  "gravity": "/_blob/b89e2c57e251384f8115c5d8e2f5fd58",
+  "shadow": "/_blob/bf4a76cde285970e1e44d4175fc8a39a",
+  "heaven": "/_blob/06b09a551c03eb68694931e53f40492a",
+  "mochi": "/_blob/976295b783d1e76fe9e730112f2b2ede",
+  "sand": "/_blob/32bc8b5dffa0bf443d6c48d58b3e51cd",
+  "smoke": "/_blob/5ac8c48bf08368bec4f19912ee75a0c1",
+  "flame": "/_blob/5e0a054445e3c989b5fcd7ab9433ede4"
+ },
+ "icon": {
+  "style": "/_blob/fe772220ab44759b372fc22204472a57",
+  "weapon": "/_blob/22eb8cc0d8744f6597cdaeda7934b5a5",
+  "blood": "/_blob/d47cb88df8368fb91966198c790c3ee2"
+ },
+ "chest": {
+  "s": "/_blob/17d44ef15d0fcb1abc5a8f617ad4bff5",
+  "m": "/_blob/37325cce108acea29f4136acede3dfc2"
+ }
+}

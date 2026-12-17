@@ -1,0 +1,1 @@
+T.swell = 160; T.thr = 460; T.last = T.thr + (Nv - 1) * gap + dur; T.chomp = T.last + 90; T.slurp = T.chomp + 300 + L * 40; T.gulp = T.slurp + 190; T.burp = T.gulp + 240; T.lick = T.burp + 560 + L * 80; T.end = T.lick + 460;

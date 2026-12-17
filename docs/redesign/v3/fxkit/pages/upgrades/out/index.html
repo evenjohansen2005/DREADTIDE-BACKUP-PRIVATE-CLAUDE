@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>UPGRADES: the dry dock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#0A0608;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}</style></head><body>
+<div id="stage"></div>
+<script src="state.js"></script>
+<script src="upgrades.js"></script>
+<script>
+/* the stage is scaled by WHOLE numbers when it fits (so art pixels stay square), else by the largest fit */
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720),k=s>=1?Math.floor(s):s,e=document.getElementById('stage');e.style.transform='translate(-50%,-50%) scale('+k+')';e.style.transformOrigin='50% 50%';e.style.left='50%';e.style.top='50%';e.style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);fit();
+var q=location.search;if(/fresh/.test(q)){PLAYER.upgrades={};}
+PAGE_UPGRADES.open(document.getElementById('stage'),{});
+if(/fresh/.test(q))PAGE_UPGRADES.test.fresh();
+window.UP_READY=1;
+</script></body></html>

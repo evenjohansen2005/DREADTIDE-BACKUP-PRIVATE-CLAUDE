@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>special versions</title><body style="margin:0;background:#123"><canvas id="c"></canvas>
+<script src="../creatures.js"></script><script src="../pix.js"></script>
+<script>
+// rows = kinds, columns = special versions (two moments each). ?k=shark,koi,puffer
+var Q = new URLSearchParams(location.search), ids = (Q.get('k') || 'shark,koi,puffer,angler').split(','), V = (Q.get('v') || 'plain,gold,diamond,rainbow,molten,frozen,charged,ghost,starlit,wanted,king').split(','), CW = 300, CH = 250, c = document.getElementById('c'), x; c.width = 60 + V.length * CW; c.height = 30 + ids.length * CH; x = c.getContext('2d');
+var g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, '#1a6f96'); g.addColorStop(1, '#0d2c5c'); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false; x.fillStyle = '#fff'; x.font = 'bold 18px sans-serif'; V.forEach(function (v, j) { x.fillText(v, 60 + j * CW + 8, 22); });
+ids.forEach(function (id, i) {
+  var sp = CREATURES.by[id], b = CREATURES.box(sp, 1.3), u = Math.min(270 / (b.x1 - b.x0), 100 / (b.y1 - b.y0)), fr = PIX.frames(sp, 'col', u, 1.3, 0, 4);
+  V.forEach(function (v, j) {
+    var X = 60 + j * CW, Y = 30 + i * CH, F = fr; if (v === 'wanted') F = PIX.wear(fr, sp, 1.3, { patch: 1 }); if (v === 'king') F = PIX.wear(fr, sp, 1.3, { crown: 1 });
+    [0, 5].forEach(function (st, k) { var f = F.f[k * 3 % F.f.length], im = v === 'plain' || v === 'wanted' || v === 'king' ? f : PIX.special(f, v, st); x.drawImage(im, X + 10, Y + 6 + k * 120, F.w, F.h); });
+  });
+});
+window.DONE = 1;
+</script>

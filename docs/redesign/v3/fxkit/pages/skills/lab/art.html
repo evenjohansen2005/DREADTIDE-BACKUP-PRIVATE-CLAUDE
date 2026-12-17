@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>skills art export (lab)</title></head><body>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script>
+<script src="../../crew/art/pix.js"></script><script src="../../crew/art/rigs.js"></script><script src="../../crew/art/busts.js"></script><script src="../../crew/art/mates.js"></script>
+<script src="fruits.js"></script>
+<script>
+/* exports the dreadfruits (rolls), the crew heads (crew page: the same figure's head, 26x26) and the crew busts (80x84) as art-pixel PNGs for the skills page */
+window.OUT = {}; window.DONE = false;
+PEOPLE.ready(function () { try {
+  var F = SKFRUITS(); Object.keys(F).forEach(function (k) { OUT['fruit-' + k] = F[k].canvas().toDataURL(); });
+  var C = window.C276, HEAD = { nettle: [1, -39], fathom: [1, -47], biscuit: [0, -17], kuroshio: [1, -41], barnaby: [3, -47], knox: [0, -43], sorrel: [1, -42], wren: [0, -42] };
+  C.M.forEach(function (m) { var id = m.id, big = document.createElement('canvas'); big.width = 96; big.height = 96; var bg = big.getContext('2d'); bg.imageSmoothingEnabled = false; C.drawMate(bg, id, 48, 90, 1, { plain: 1, tick: 0, noShadow: 1 });
+    var h = HEAD[id] || [1, -43], c = document.createElement('canvas'); c.width = 26; c.height = 26; c.getContext('2d').drawImage(big, 48 + h[0] - 13, 90 + h[1] - 13, 26, 26, 0, 0, 26, 26); OUT['face-' + id] = c.toDataURL();
+    try { var b = C276_BUST.bg(id); C276_BUST.bust(id).onto(b); OUT['bust-' + id] = b.canvas().toDataURL(); } catch (e) { try { OUT['bust-' + id] = C276_BUST.bust(id).canvas().toDataURL(); } catch (e2) { OUT['err-' + id] = String(e2); } } });
+} catch (e) { OUT.error = String(e.stack || e); } DONE = true; });
+</script></body></html>

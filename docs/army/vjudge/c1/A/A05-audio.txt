@@ -1,0 +1,8 @@
+A05: length 9.5 s; loudness I:         -15.3 LUFS Peak:       -1.0 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.24- 2.38 s: The seventh door is not on the map.
+ 2.74- 3.68 s: Nobody built it.
+ 4.18- 5.64 s: Nobody has opened it.
+ 5.66- 6.52 s: [glass shattering]
+ 6.56- 7.20 s: Here it is.
+ 7.22- 9.46 s: [thunder rumbling]

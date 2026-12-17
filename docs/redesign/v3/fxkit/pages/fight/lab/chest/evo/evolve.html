@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>EVOLVE: chests</title>
+<style>
+@font-face { font-family: 'jersey25'; src: url('../../../../shared/jersey25.woff2') format('woff2'); }
+html, body { margin: 0; background: #0a0f1c; color: #f4ead2; font-family: 'jersey25', monospace; overflow: hidden; }
+#bar { position: absolute; left: 0; top: 0; width: 1280px; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-sizing: border-box; background: #120c08; border-bottom: 4px solid #3a2414; }
+#title { font-size: 40px; letter-spacing: 2px; color: #FFD23C; margin-right: 6px; }
+#gen { font-size: 28px; color: #c8b89a; min-width: 96px; }
+#likes { font-size: 28px; color: #FFD23C; min-width: 90px; }
+button { font-family: 'jersey25', monospace; font-size: 28px; padding: 4px 16px; border: 4px solid #0c0705; background: #7a4a28; color: #fff4dc; cursor: pointer; box-shadow: inset 0 -4px 0 #4a2c18, inset 0 4px 0 #a46a3a; }
+button:hover { filter: brightness(1.15); }
+button.big { background: #eca422; color: #2a1202; font-size: 34px; padding: 2px 24px; box-shadow: inset 0 -4px 0 #a05a08, inset 0 4px 0 #fff4b0; }
+button.on { background: #2e9a80; box-shadow: inset 0 -4px 0 #155a4e, inset 0 4px 0 #72d6b2; }
+#sp { flex: 1; }
+#grid { position: absolute; left: 8px; top: 80px; }
+#loupe { position: absolute; display: none; pointer-events: none; border: 4px solid #FFD23C; background: #0a0f1c; }
+#modal { position: absolute; inset: 0; background: rgba(5, 3, 10, 0.8); display: none; align-items: center; justify-content: center; }
+#modal .box { background: #1a120c; border: 4px solid #a46a3a; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+#modal .h { font-size: 32px; color: #FFD23C; }
+textarea { width: 560px; height: 260px; background: #0a0f1c; color: #e8fff9; border: 2px solid #3a2414; font: 20px monospace; }
+#sheet { display: none; }
+</style></head>
+<body>
+<div id="bar">
+  <div id="title">EVOLVE</div><div id="gen">GEN 1</div><div id="likes">0 ♥</div>
+  <button id="breed" class="big">BREED</button><button id="rand">RANDOM</button><button id="undo">UNDO</button><button id="seeds">SEEDS</button>
+  <div id="sp"></div><button id="zoom">4x</button><button id="exp">EXPORT</button><button id="imp">IMPORT</button>
+</div>
+<canvas id="grid" width="1264" height="632"></canvas>
+<canvas id="loupe" width="352" height="320"></canvas>
+<div id="modal"><div class="box"><div class="h" id="mh">EXPORT</div><textarea id="ta" spellcheck="false"></textarea>
+  <div style="display:flex;gap:10px"><button id="mok" class="big">COPY</button><button id="mx">CLOSE</button></div></div></div>
+<canvas id="sheet"></canvas>
+<script src="genome.js"></script>
+<script src="chestgen.js"></script>
+<script src="chestbig.js"></script>
+<script src="evolve.js"></script>
+</body></html>

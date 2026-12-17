@@ -1,0 +1,11 @@
+SLICE 43: the real fight page (slice2) + picks part 2
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-strip-death.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-strip-reach.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-strip-slam.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-strip-swing.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/picks/large.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/picks/tab-1.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/picks/tab-2.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/picks/tab-3.png

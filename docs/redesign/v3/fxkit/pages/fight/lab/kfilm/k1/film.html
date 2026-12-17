@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>K1 STORYBOARD+: the Kraken film (round 1)</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;image-rendering:pixelated;transform-origin:0 0}
+</style></head><body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../chest/chests.js"></script>
+<script src="film.js"></script>
+</body></html>

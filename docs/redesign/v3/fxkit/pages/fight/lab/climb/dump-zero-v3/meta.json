@@ -1,0 +1,40 @@
+{
+ "len": 5490,
+ "beats": [
+  {
+   "name": "the chest lands",
+   "ms": 420
+  },
+  {
+   "name": "COMMON (start) word",
+   "ms": 740
+  },
+  {
+   "name": "last charge -> UNCOMMON (1 in 2)",
+   "ms": 1290
+  },
+  {
+   "name": "TAP (opens it)",
+   "ms": 2590
+  },
+  {
+   "name": "no step: the light sinks back",
+   "ms": 2810
+  },
+  {
+   "name": "the lid opens, COMMON light rises",
+   "ms": 3230
+  }
+ ],
+ "freezes": [
+  {
+   "at": 453,
+   "ms": 60
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 166
+}

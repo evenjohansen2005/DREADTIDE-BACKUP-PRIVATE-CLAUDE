@@ -1,0 +1,11 @@
+SLICE 19: skills: lane s4-strange part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/sheet_phone.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/bottleF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/bottleS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/bubbleF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/bubbleS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/diceF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s4-strange/strips/diceS.png

@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE KRAKEN'S GIFT</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#02060A;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#bar{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;gap:6px;align-items:stretch;justify-content:center;padding:0 8px 6px;box-sizing:border-box}
+#bar button{font:inherit;font-size:22px;line-height:1;padding:0 12px 2px;background:#0C2A30;color:#F4ECD8;border:3px solid #02060A;box-shadow:inset 0 -3px #06161A,inset 0 2px #1E5258;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -3px #E07A10,inset 0 2px #FFF0A8}
+#bar .sep{width:14px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas>
+<div id="bar">
+ <button class="c on" data-c="cradle">CRADLE</button><button class="c" data-c="offering">OFFERING</button><button class="c" data-c="chest">THE CHEST</button><div class="sep"></div>
+ <button id="replay">REPLAY</button>
+</div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../art/seaking/sculpt.js"></script><script src="../art/seaking/kit.js"></script>
+<script src="chests.js"></script>
+<script src="kraken.js"></script>
+<script>(function () {
+  var V = document.getElementById('view').getContext('2d'), cn = 'cradle', run = null, raf = 0;
+  /* THE CHEST: the model alone at fight size (92 px) and reveal size (260 px), closed and open */
+  window.chestStill = function (t) {
+    V.setTransform(1,0,0,1,0,0); V.imageSmoothingEnabled=false;
+    var g = V.createLinearGradient(0,0,0,720); g.addColorStop(0,'#04101A'); g.addColorStop(1,'#0C2A34'); V.fillStyle=g; V.fillRect(0,0,1280,720);
+    KRAKENGIFT.drawChest(V, 380, 560, 2.83, t, 'closed');
+    KRAKENGIFT.drawChest(V, 860, 560, 2.83, t, 'open');
+    KRAKENGIFT.drawChest(V, 130, 620, 1, t, 'closed');
+    KRAKENGIFT.drawChest(V, 1150, 620, 1, t, 'open');
+  };
+  function go() { if (run) run.stop(); cancelAnimationFrame(raf); run = null;
+    if (cn === 'chest') { var t0 = performance.now(); (function loop(n) { chestStill(n - t0); raf = requestAnimationFrame(loop); })(t0); return; }
+    run = KRAKENGIFT.play(V, { variant: cn, host: HOSTED ? FAKEHOST : undefined }); }
+  /* brief 101: ?host=1 plays the cradle INSIDE a fake host (the chest lab deck, chests.js GOLD B at 2 screen px per art px, the host's captain) */
+  var HOSTED = new URLSearchParams(location.search).get('host') === '1';
+  var DECK = {}; ['sky', 'ship', 'us', 'deck'].forEach(function (k) { var im = new Image(); im.src = 'deck-' + k + '.png'; DECK[k] = im; });
+  var ME = null; PEOPLE.ready(function () { ME = PEOPLE.avatar(); });
+  var NB = document.createElement('canvas'); NB.width = 120; NB.height = 120; var NBG = NB.getContext('2d'); NBG.imageSmoothingEnabled = false;
+  window.FAKEHOST = {
+    backdrop: function (c, ms) { c.save(); c.setTransform(2, 0, 0, 2, 0, 0); c.imageSmoothingEnabled = false; ['sky', 'ship', 'us', 'deck'].forEach(function (k) { if (DECK[k].complete) c.drawImage(DECK[k], 0, 0); }); c.restore(); },
+    chest: function (c, x, y, scale, t, state) { NBG.clearRect(0, 0, 120, 120); CHESTS.draw(NBG, 'gold', 'B', 60, 110, 36 / 220, t, state, { noShadow: true });
+      var m = Math.max(1, Math.round(2 * scale)), sm = c.imageSmoothingEnabled; c.imageSmoothingEnabled = false; c.drawImage(NB, Math.round(x - 60 * m), Math.round(y - 110 * m), 120 * m, 120 * m); c.imageSmoothingEnabled = sm; },
+    chestPos: { x: 660, y: 524, scale: 1 },
+    captain: function (c, ms, pose) { if (!ME) return; c.save(); c.setTransform(2, 0, 0, 2, 0, 0); PEOPLE.draw(c, ME, 150, 252, { size: 'stage', anim: 'idle', tick: Math.floor(ms / 100) % 4, noWeapon: true }); c.restore(); } };
+  document.querySelectorAll('#bar .c').forEach(function (b) { b.addEventListener('click', function () { cn = b.dataset.c; document.querySelectorAll('#bar .c').forEach(function (o) { o.classList.toggle('on', o === b); }); go(); }); });
+  document.getElementById('replay').addEventListener('click', go);
+  KRAKENGIFT.ready(function () { if (!window.NOAUTO) setTimeout(go, 300); });
+})();</script>
+</body></html>

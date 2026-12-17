@@ -1,0 +1,11 @@
+SLICE 15: skills: lane s2-body-powder part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/sheet_phone.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/anchorheel_f.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/anchorheel_s.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/barrelbowl_f.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/barrelbowl_s.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/bola_f.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/bola_s.png

@@ -1,0 +1,9 @@
+W6 | 3.5 | 5 | 4 | N | N | wait what is the kraken, what game is this | Numbers and chests repeat; kraken only at 4s
+K3 | END | 6 | 6 | Y | N | which one is mine, the kraken one looks so cool | Fast weapon reveal; names too quick to read
+R7 | END | 8 | 7 | Y | Y | that eye is so creepy, what is the sea monster | Red monster eye hook; luck numbers blur
+B2 | END | 7 | 8 | Y | Y | dont look down?? that is so scary, is this a doors game | Creepy eye plus "don't look down"; dark gap
+Q4 | 11.0 | 5 | 5 | N | N | which skill was the 99999 one lol | Fun skill list; too long, too busy
+M8 | END | 7 | 7 | N | Y | rate the lantern maw!! what does ??/10 mean | Boss ratings hook me; the ?? cliffhanger
+T5 | 6.0 | 5 | 6 | N | N | i guess mythical | Guess-the-rarity bait; numbers blur past
+BEST | B2 | Eye stare plus Don't look down: creepy, instant, monster payoff.
+FIX | W6 | Show the kraken in the first second, cut the chest-number repeats.

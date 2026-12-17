@@ -1,0 +1,54 @@
+{
+ "fruits": "/_blob/ac13ad9727e135ea8bd12af5ce4caa02",
+ "icons": "/_blob/790ce3ede204b6daab6bcddc4384a3cb",
+ "blank": "/_blob/bd20ccc910100bce70599f2fba824d77",
+ "glow": "/_blob/f45b22cb697c78f05a0f9a2e36ca1e81",
+ "fx_fire": "/_blob/a29b56ae51457cc0c8ecee9c382a1dfa",
+ "fx_sun": "/_blob/8dde5acb7e197890ad39f3c4ba94d150",
+ "fx_dark": "/_blob/9d16b0294001872ff8af0407bc485cc5",
+ "fx_mist": "/_blob/c8cdc47d0bcb105f01ee21dfb0f4ab62",
+ "meta": {
+  "bomb": [
+   318,
+   309,
+   315,
+   452
+  ],
+  "flower": [
+   330,
+   352,
+   422,
+   343
+  ],
+  "ice": [
+   310,
+   330,
+   455,
+   471
+  ],
+  "flame": [
+   325,
+   274,
+   292,
+   485
+  ],
+  "darkness": [
+   319,
+   342,
+   544,
+   387
+  ],
+  "lightning": [
+   320,
+   286,
+   529,
+   509
+  ],
+  "sungod": [
+   320,
+   326,
+   521,
+   515
+  ]
+ }
+}

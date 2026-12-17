@@ -1,0 +1,9 @@
+SLICE 25: bosses: ten boss designs part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/sheet_phone.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/atoll.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/beacon.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/granny.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/hoard.png

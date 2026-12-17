@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>deck bosses: pose sheet (mockup art, not in the game)</title><style>body{margin:0;background:#4A3058}canvas{image-rendering:pixelated}</style></head><body><canvas id="c"></canvas>
+<script src="px.js"></script><script src="bosses.js"></script><script>
+const P=[['toll',{}],['toll',{ham:{x:-38,y:-60,a:-150},lean:5,glow:1}],['toll',{ham:{x:-30,y:-56,a:-80},flash:.5}],['toll',{crack:1,eye:1,tent:1,t:300}],['toll',{crack:1,eye:1,tent:1,t:900,round:1,sq:5}],
+['lantern',{}],['lantern',{lean:1,jaw:1,arm:.6,lure:{x:-70,y:-70}}],['lantern',{lean:.3,jaw:.4,lit:0}],['lantern',{col:'c',veil:0,rise:14,spread:1,arm:1,jaw:.8,eyes:[1,1,1,1,1,1,1,1,1]}],['lantern',{col:'c',veil:0,rise:14,spread:1,arm:1,jaw:.2,eyes:[1,1,1,1,1,1,1,1,1],round:1,lure:{x:-40,y:-150}}]];
+const S=3,c=document.getElementById('c');c.width=5*200*S;c.height=2*215*S;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+g.fillStyle='#4A3058';g.fillRect(0,0,c.width,c.height);g.fillStyle='#8E5E38';g.fillRect(0,190*S,c.width,25*S);g.fillRect(0,405*S,c.width,25*S);
+P.forEach((p,i)=>{const r=BOSSES[p[0]](p[1]);const cv=r.px.toCanvas();g.drawImage(cv,20,70,200,215,(i%5)*200*S,Math.floor(i/5)*215*S,200*S,215*S);});window.READY=1;
+</script></body></html>

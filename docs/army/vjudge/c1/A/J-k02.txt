@@ -1,0 +1,11 @@
+A02 | 1.5 | 4 | 6 | 5 | N | N | N | 3.2 "Nobody look up" whispered, creepy | 0.5-1.4 same eclipse circle, text repeats, nothing moves | omg scary nobody look up
+A03 | 1.6 | 5 | 6 | 5 | N | N | N | 3.3 giant eye opens with a rumble | 0.8-1.5 moon just sits there, text repeats | wait what is that eye
+A04 | 1.6 | 4 | 4 | 4 | N | N | N | 5.0 red AH text pops up, creepy | 0.0-1.9 dark screen, same skull, same sentence repeats | -
+A05 | 2.2 | 7 | 6 | 6 | N | N | N | 6.5 HERE IT IS and 1,111 / 2,222 numbers pop | 0.4-2.0 door sits still, NOT ON THE MAP repeats | what is behind the door
+A06 | 2.2 | 7 | 6 | 6 | N | N | N | 6.5 HERE IT IS and numbers pop, door slam sound | 0.4-2.0 door sits still, same text as A05 | wait i saw this one
+A07 | 1.6 | 4 | 5 | 5 | N | N | N | 4.2 green fire shoots out of the ship | 0.0-1.9 grey dim boat, BIG BOAT text repeats | lol big boat
+A08 | 6.4 | 5 | 6 | 6 | Y | N | N | 1.0 red eye snaps open | 6.5-12.9 Dread Tide ad logo and coming soon, eye repeats | NO it is looking at me
+A09 | 7.3 | 8 | 7 | 7 | Y | Y | N | 0.0-1.9 luck counter flies up to millions | 7.3-8.8 Dread Tide logo and coming soon, nothing new | 26 million luck?? what
+A01 | 1.5 | 5 | 6 | 5 | N | N | N | 5.9 glass shatters into TOO LATE and the black sun whale | 0.5-1.4 same eclipse circle, text repeats | omg scary too late
+TOP | A09 | the luck counter flying into millions is wild and funny
+FIX | A02 | show the whale in frame one instead of a static eclipse for two seconds

@@ -1,0 +1,11 @@
+SLICE 21: skills: lane s5-beast part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/sheet_phone.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/anglerF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/anglerS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/chimeraF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/chimeraS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/crabF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s5-beast/strips/crabS.png

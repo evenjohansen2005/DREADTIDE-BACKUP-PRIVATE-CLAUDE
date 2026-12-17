@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dungeon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.card{border-radius:16px;border:2px solid #04070F;background:linear-gradient(180deg,rgba(40,24,30,.94),rgba(20,12,18,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 0 rgba(0,0,0,.4)}
+.kv{display:flex;justify-content:space-between;font-size:14px;font-weight:800;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,80,40,.6))}50%{filter:drop-shadow(0 0 22px rgba(255,120,40,.9))}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/5e0ff625fd2d67a31153cf789ba363be" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,6,10,.9) 0%, rgba(10,6,10,.55) 30%, rgba(10,6,10,.55) 62%, rgba(10,6,10,.92) 78%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <!-- Dungeon list -->
+  <aside aria-label="Dungeons" style="position: absolute; left: 32px; top: 80px; width: 250px; display: flex; flex-direction: column; gap: 6px">
+    <span class="lg" style="font-size: 38px; line-height: 1; color: #FF8A6A">DUNGEONS</span>
+    <span style="font-size: 13px; font-weight: 700; color: #C9D6EC; margin-bottom: 6px">Endless floors. Keep every drop.</span>
+    <sc-for list="{{list}}" as="d" hint-placeholder-count="7">
+      <div style="{{d.row}}">
+        <span style="{{d.badge}}">{{d.id}}</span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <span style="font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span>
+          <span style="font-size: 12px; font-weight: 700; color: #A8B8D2">{{d.sub}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </aside>
+
+  <!-- Depth track -->
+  <section aria-label="Fishman Fortress Depths" style="position: absolute; left: 310px; top: 84px; width: 560px; height: 548px">
+    <span class="cap" style="color: #FF9E8A">D1 · UNLOCKED BY SHARK CAPTAIN</span>
+    <span class="lg" style="display: block; font-size: 40px; line-height: 1.05; color: #FFFFFF; margin-top: 4px">FISHMAN FORTRESS DEPTHS</span>
+    <div style="position: absolute; left: 60px; top: 110px; bottom: 120px; width: 10px; border-radius: 999px; background: #1A0A0E; border: 2px solid #04070F">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 23%; background: linear-gradient(0deg,#FF6A3A,#FFB060); border-radius: 999px"></div>
+    </div>
+    <sc-for list="{{marks}}" as="m" hint-placeholder-count="5">
+      <div style="{{m.pos}}">
+        <span style="{{m.dot}}"></span>
+        <span style="{{m.label}}">{{m.f}}</span>
+        <span style="font-size: 13px; font-weight: 700; color: #C9D6EC">{{m.what}}</span>
+      </div>
+    </sc-for>
+    <div style="position: absolute; left: 92px; top: 381px; display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 12px; font-weight: 900; color: #0B1020; background: #FFB060; border-radius: 6px; padding: 2px 8px">YOUR BEST · FLOOR 23</span>
+    </div>
+    <img src="/_blob/b091ec9a940b3a5ee3a5968bb5081076" alt="" style="position: absolute; right: 30px; top: 120px; width: 120px; transform: rotate(18deg); animation: glow 2s ease-in-out infinite">
+    <div style="position: absolute; left: 0; right: 0; bottom: 14px; display: flex; align-items: center; gap: 12px">
+      <button style="height: 64px; padding: 0 30px; border-radius: 12px; border: 3px solid #3E0609; background: linear-gradient(180deg,#FF8A8E,#EC4248 48%,#B81E26); box-shadow: 0 6px 0 #3E0609, inset 0 3px 0 rgba(255,255,255,.45); display: flex; align-items: center; gap: 10px">
+        <span class="lg2" style="font-size: 28px; color: #FFFFFF; -webkit-text-stroke: 3px #3E0609; text-shadow: 0 3px 0 #3E0609">ENTER</span>
+        <span style="font-size: 13px; font-weight: 900; color: #FFE0E0">from floor 1</span>
+      </button>
+      <button role="switch" aria-checked="true" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 3px solid #0A3A1C; background: linear-gradient(180deg,#9BF2B6,#25A85A); box-shadow: 0 4px 0 #0A3A1C; color: #06240F; font-size: 14px; font-weight: 900">AUTO-FIGHT ON</button>
+      <div style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 800; color: #DCE4F0">
+        <span>Full heal every floor</span><span>Keep all loot if you fall</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Next floor -->
+  <aside class="card" aria-label="Floor 24" style="position: absolute; right: 32px; top: 84px; width: 360px; height: 548px; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column">
+    <span class="cap">FLOOR 24 ENEMY</span>
+    <div class="kv"><span style="color: #C9D6EC">HP</span><span>6,111</span></div>
+    <div class="kv"><span style="color: #C9D6EC">Damage</span><span style="color: #FF8A8E">527</span></div>
+    <div class="kv"><span style="color: #C9D6EC">Defense</span><span>9.6%</span></div>
+    <span class="cap" style="margin-top: 14px">REWARD PER FLOOR</span>
+    <div class="kv"><span style="color: #C9D6EC">Beli</span><span style="color: #FFD45C">575K</span></div>
+    <div class="kv"><span style="color: #C9D6EC">Bounty</span><span style="color: #FFB060">23.2K</span></div>
+    <div class="kv"><span style="color: #C9D6EC">Gear drop chance</span><span>4.2%</span></div>
+    <span class="cap" style="margin-top: 14px">AUTO-SALVAGE</span>
+    <span style="font-size: 12px; font-weight: 700; color: #A8B8D2; margin: 4px 0 8px">Drops of these rarities are skipped</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <button role="switch" aria-checked="true" style="height: 30px; padding: 0 10px; border-radius: 999px; border: 2px solid #B4BCC8; background: rgba(180,188,200,.2); color: #FFFFFF; font-size: 12px; font-weight: 900">Common</button>
+      <button role="switch" aria-checked="true" style="height: 30px; padding: 0 10px; border-radius: 999px; border: 2px solid #5AD77A; background: rgba(90,215,122,.2); color: #FFFFFF; font-size: 12px; font-weight: 900">Uncommon</button>
+      <button role="switch" aria-checked="false" style="height: 30px; padding: 0 10px; border-radius: 999px; border: 2px solid #2C4570; background: transparent; color: #5AA6FF; font-size: 12px; font-weight: 900">Rare</button>
+      <button role="switch" aria-checked="false" style="height: 30px; padding: 0 10px; border-radius: 999px; border: 2px solid #2C4570; background: transparent; color: #C08AFF; font-size: 12px; font-weight: 900">Epic</button>
+      <button role="switch" aria-checked="false" style="height: 30px; padding: 0 10px; border-radius: 999px; border: 2px solid #2C4570; background: transparent; color: #FFC040; font-size: 12px; font-weight: 900">Legendary</button>
+    </div>
+    <div style="margin-top: auto; padding: 10px; border-radius: 10px; background: rgba(255,120,60,.1); border: 2px solid #6A2A1A; font-size: 13px; font-weight: 800; color: #FFD0B8; line-height: 1.35">Next: Floor 25 mini-boss. Twice the HP, guaranteed gear and a reroll.</div>
+  </aside>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // real list: Progression.Dungeons. This view is a player who has beaten Shark Captain.
+    const L = [
+      ['D1', 'Fishman Fortress Depths', 'Best: floor 23', 'open'], ['D2', 'Desert Kingdom Ruins', 'Beat The Sand Warlord', 'lock'],
+      ['D3', 'Ghost Ship Graveyard', 'Beat The Shadow Warlord', 'lock'], ['D4', 'Great Prison Level 6', 'Beat The Magma Admiral', 'lock'],
+      ['D5', 'String Kingdom Colosseum', 'Beat The String Warlord', 'lock'], ['D6', 'Samurai Country Raid', 'Beat The Dragon Emperor', 'lock'],
+      ['D7', 'Giant Kingdom', 'Coming with the Elbaf arc', 'soon'],
+    ];
+    const list = L.map(([id, name, sub, st]) => ({
+      id, name, sub,
+      row: 'display:flex;align-items:center;gap:10px;height:52px;padding:0 10px;border-radius:10px;border:2px solid ' + (st === 'open' ? '#FF6A3A;background:rgba(255,106,58,.16)' : '#2A1A22;background:rgba(10,6,10,.6);opacity:' + (st === 'soon' ? .5 : .8)),
+      badge: 'width:32px;height:32px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;' + (st === 'open' ? 'background:#FF6A3A;color:#1A0606' : 'background:#1A0A0E;color:#8A6A70'),
+    }));
+    // depth track: floor 0 at bottom (y 428), floor 100 at top (y 110)
+    const M = [[10, 'Mini-boss', true], [25, 'Mini-boss: gear + reroll', false], [50, 'Elite boss: x5 Beli', false], [75, 'Elite boss', false], [100, 'Dungeon boss: Rare+ gear, x10 Beli', false]];
+    const marks = M.map(([f, what, done]) => {
+      const y = 428 - (f / 100) * 318;
+      return {
+        f: 'F' + f, what,
+        pos: 'position:absolute;left:54px;top:' + Math.round(y - 11) + 'px;display:flex;align-items:center;gap:10px',
+        dot: 'width:22px;height:22px;border-radius:50%;border:3px solid #04070F;background:' + (done ? '#46D278' : f === 25 ? '#FFB060' : '#3A2A30'),
+        label: "font-family:'Luckiest Guy',cursive;font-size:20px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;width:52px;color:" + (done ? '#7BEA9F' : f === 25 ? '#FFB060' : '#C9D6EC'),
+      };
+    });
+    return { list, marks };
+  }
+}
+</script>
+</body>
+</html>

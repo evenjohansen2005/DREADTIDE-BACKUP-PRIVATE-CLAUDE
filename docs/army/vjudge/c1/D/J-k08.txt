@@ -1,0 +1,11 @@
+D08 | 5.2 | 6 | 6 | 5 | N | N | Y | 1.1 "yes, you" and the eye glow snaps to yellow | 2.0-5.0 same frozen eye, text only, nothing moves | -
+D09 | END | 8 | 8 | 7 | Y | Y | Y | 0.0-1.9 multiplier climbs x3,518 to x1,469,625, very fast | 5.9-7.2 "I was fishing" over a dim static eye, slow | 26 million luck??? how
+D01 | 5.6 | 5 | 6 | 6 | N | N | Y | 1.8 the blade slices and 3.75 white flash on CUT | 4.8-5.6 "critical 77,777" held on same frames, nothing moves | the sea has a neck lol
+D02 | 5.5 | 5 | 5 | 5 | N | N | N | 1.8 the blade slice, same good cut as the voiced version | 4.8-5.5 frozen critical text and no voice, feels silent | -
+D03 | END | 6 | 7 | 7 | Y | Y | Y | 1.0-1.5 boarder count drops and 4.9 x4 hits combo pops | 6.0-7.0 eyes peek at the end and the fighters sit still | wait the count is so fast
+D04 | 2.2 | 4 | 4 | 4 | N | N | N | 2.5-3.5 "IT BREATHES." lands and the chest pulses a little | 0.0-2.0 chest sits almost still while the comment card repeats | bro make it breathe harder
+D05 | 2.2 | 4 | 4 | 4 | N | N | N | 0.0-0.4 the title slides in with the chest, a bit cleaner open than D04 | 0.0-2.0 same still chest and repeated comment card as D04 | bro make it breathe harder
+D06 | 7.1 | 5 | 6 | 6 | Y | N | Y | 4.2-5.2 the crate opens and an eye pops out, funny and creepy | 2.0-3.0 fish only turns its head, nothing else moves | the crate eye is so cursed
+D07 | 6.0 | 6 | 5 | 6 | N | N | Y | 0.0-0.6 the black hole ring spins and pulls in right away | 2.2-3.0 "WE TESTED IT." held on the same frame for half a second | how do u stand next to it
+TOP | D09 | the counter climbing into the millions is the strongest hook here
+FIX | D04 | make the chest visibly breathe in the first second and drop the repeated comment card

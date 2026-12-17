@@ -1,0 +1,11 @@
+C05 | 4.2 | 4 | 4 | 4 | N | N | N | 5.3 the explosion sound hits, then the logo | 0.0-2.0 a fish just sits there with text | -
+C06 | 6.2 | 3 | 6 | 5 | N | N | N | 3.8 the crate has a creepy eye | 0.0-1.1 a line lowers and nothing moves | the crate has an eye!!
+C07 | 5.0 | 4 | 6 | 5 | N | N | N | 4.5 giant eyeball zooms at me | 0.0-1.2 chest and text only, slow | giant eyeball!!
+C08 | 9.5 | 7 | 8 | 7 | Y | Y | Y | 6.0 the huge teal eye monster says AT YOU | 8.0-12.5 the logo sits there for 4.5 seconds | is that a boss?? play this
+C09 | 7.5 | 8 | 7 | 7 | Y | Y | Y | 0.0-0.4 the red eye opens right away | 6.0-7.2 a dim screen with "I was fishing", slow | what is that eye
+C01 | 3.6 | 5 | 6 | 6 | N | N | Y | 5.75 the tentacle chest shows its eye, OKAY | 1.9-4.0 "don't touch it" repeats while nothing happens | the chest has tentacles!!
+C02 | 3.6 | 5 | 6 | 5 | N | N | N | 5.75 the tentacle chest shows its eye | no sound at all for 3 seconds, text repeats | -
+C03 | 9.5 | 5 | 6 | 6 | Y | N | Y | 4.8-7.5 a giant fish rises out of the sea | 4.0-4.5 the same fish pose, no change | THE GIANT FISH MOM!!
+C04 | 3.8 | 4 | 4 | 4 | N | N | N | 4.8 the explosion sound, then logo | 0.0-2.0 the fish floats and nothing happens | -
+TOP | C08 | big teal eye monster and cracked-screen fight, boss feeling
+FIX | C08 | Cut the 4.5s logo wait to 1s and hold the boss eye longer.

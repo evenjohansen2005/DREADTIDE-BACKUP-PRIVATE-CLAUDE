@@ -1,0 +1,203 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DREADTIDE skill: GHOST FLEET: AWAKENED</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}html,body{margin:0;background:#000;overflow:hidden}#view{display:block;height:100vh;width:auto;margin:0 auto;image-rendering:pixelated}</style></head><body>
+<canvas id="view"></canvas>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script><script src="../../fight/lab/swarm/m1-enemies/m1_cast.js"></script><script src="kit.js"></script><script src="skd.js"></script>
+<script>
+/* GHOST FLEET: AWAKENED (skill-d, brief 244): the sequel to GHOST FLEET VOLLEY. 5.2 s. ?v=1 = 9:16 (180 x 320 art px, 6x), default 16:9 (320 x 180). ?t=<ms> = one frame.
+   0.00 the hook: five ghost galleons in the dusk sky, gunports flaring, the first comets already in the air; the captain's blade is up
+   0.15-1.33 twelve hits, accelerating, each on its own boarder (3 on the deck, 2 on the rail), each with its own number; the TOTAL + xN tick at the top
+   1.42-1.95 CUT IN 2x on the captain: AWAKEN! (green aura, wind)        1.95 back to 1x: the ships streak together into a ball of ghost light
+   2.15 MERGE: flash, ONE colossal ghost flagship fills the whole sky (skull sail, two gun decks blazing)
+   2.55-2.95 it tips bow-down and RAMS down through the boarders        2.95 MEGA hit: 2 inverted frames, 140 ms hit-stop, shake, green pillar, planks of ghost light
+   3.00-3.42 the total counts 177,777 -> 777,777; 3.42 it slams in gold        3.6-5.2 the flagship's ghost rises back into the sky and burns away from the keel up */
+(function () {
+  var K = SKB, D = SKD, R = K.R, DUR = 5200, GREEN = '#7CFFB2', GREEN2 = '#2FBF7A', GREEN3 = '#145C40', FOAM = '#E8FFF9';
+  var L = {}, ME, FOES = [], SHIPS = [], FLAG, HITS = [], BROAD = [], MOTES = [], SHARDS = [], TIP = [0, 0];
+  var T_CUT = 1420, T_CUT2 = 1950, T_MERGE = 2150, T_RAM = 2480, T_MEGA = 2950, T_COUNT = 3000, T_SLAM = 3420;
+  var STOPS = [[T_MEGA, 140], [T_SLAM, 60]], gt = K.warp(STOPS);
+  var TOTAL0 = 177777, FINAL = 777777;
+
+  /* ---------------- a ghost galleon, side view, facing right (from skill-b; flag = the flagship: skull on the main sail, two gun decks, figurehead) */
+  function ghostShip(w, seed, flag, hr) {
+    var h = Math.round(w * (hr || 0.92)), c = K.mk(w + 4, h + 4), g = c.getContext('2d'), wl = h - 4, gp = [], x, y, k;
+    var HULL = '#0C2228', HULL2 = '#1A4A48', HULLD = '#06121A', SAIL = '#1A4A40', SAIL2 = '#2E7A60', SAILR = '#143C36', MAST = '#081A1C';
+    var hullT = wl - Math.round(w * (flag ? 0.24 : 0.2)), sternT = hullT - Math.round(w * 0.1);
+    var masts = [[0.24, 0.62], [0.47, 0.9], [0.68, 0.74]];
+    masts.forEach(function (m) { g.fillStyle = MAST; g.fillRect(R(w * m[0]), R(hullT - h * m[1] * 0.92), flag ? 3 : 2, R(h * m[1] * 0.92) + 2); });
+    masts.forEach(function (m, mi) { var mx = R(w * m[0]), top = R(hullT - h * m[1] * 0.92) + 3, sh = R(h * m[1] * 0.92) - 8, n = mi === 1 ? 3 : 2, sw = R(w * (mi === 1 ? 0.13 : 0.11));
+      for (k = 0; k < n; k++) { var y0 = top + R(k * sh / n), hh = R(sh / n) - 2, tear = K.hash(mi, k, seed), tx = R((K.hash(mi, k + 5, seed) - 0.5) * sw), tw = 2 + R(K.hash(mi, k + 9, seed) * sw * 0.5);
+        g.fillStyle = MAST; g.fillRect(mx - sw - 2, y0 - 1, sw * 2 + 6, flag ? 3 : 2);
+        for (y = 0; y < hh; y++) { var b = R(Math.sin(y / hh * Math.PI) * 3), ww = sw + R(y * 0.15); for (x = -ww; x <= ww + b; x++) {
+          var depth = hh - y; if (tear > 0.35 && !(flag && mi === 1 && k === 1) && Math.abs(x - tx) < tw - depth * 0.6) continue;
+          if (y > hh - 3 && ((x + mx + k) % 7) < 2) continue;
+          g.fillStyle = x > ww * 0.3 ? SAIL2 : (y % 5 === 4 ? SAILR : SAIL); g.fillRect(mx + x, y0 + y, 1, 1); } }
+        if (flag && mi === 1 && k === 1) skull(g, mx + 1, y0 + R(hh / 2), Math.max(5, R(w / 26)));
+      } });
+    g.fillStyle = MAST; for (k = 0; k < 18; k++) { g.fillRect(R(w * 0.47 + k * w * 0.028), R(hullT - h * 0.82 + k * h * 0.042), 1, 1); g.fillRect(R(w * 0.47 - k * w * 0.024), R(hullT - h * 0.82 + k * h * 0.042), 1, 1); }
+    K.line(g, w * 0.82, hullT - 2, w * 0.99, hullT - h * 0.2, 2, MAST);
+    K.poly(g, [[w * 0.7, hullT - h * 0.62], [w * 0.95, hullT - h * 0.19], [w * 0.71, hullT - h * 0.12]], SAIL);
+    K.poly(g, [[1, sternT], [w * 0.2, sternT], [w * 0.22, hullT], [w * 0.8, hullT], [w * 0.88, hullT - 4], [w * 0.8, wl - 2], [w * 0.62, wl + 2], [w * 0.14, wl + 2], [2, wl - 6]], HULL);
+    g.fillStyle = HULL2; g.fillRect(R(w * 0.04), sternT + 2, R(w * 0.16), 2); g.fillRect(R(w * 0.22), hullT + 1, R(w * 0.6), 2);
+    g.fillStyle = HULLD; for (y = hullT + 10; y < wl; y += 4) g.fillRect(R(w * 0.08), y, R(w * 0.66), 1);
+    for (k = 0; k < 2; k++) { var hx = R(w * (0.3 + k * 0.25)), hy = hullT + 11 + k * 3; g.clearRect(hx, hy, 4 + k, 3); }
+    var rows = flag ? [4, 14] : [4];
+    rows.forEach(function (ry, ri) { for (x = R(w * 0.24) + ri * 4; x < w * (0.74 - ri * 0.04); x += Math.max(6, R(w / (flag ? 18 : 14)))) { var sz = flag ? 7 : 5; g.fillStyle = HULLD; g.fillRect(x - 2, hullT + ry, sz, sz); g.fillStyle = GREEN; g.fillRect(x - 1, hullT + ry + 1, sz - 2, sz - 2); g.fillStyle = FOAM; g.fillRect(x + (flag ? 1 : 0), hullT + ry + (flag ? 2 : 2), flag ? 2 : 1, flag ? 2 : 1); gp.push([x + (flag ? 1 : 0), hullT + ry + R(sz / 2)]); } });
+    g.fillStyle = FOAM; g.fillRect(R(w * 0.05), sternT + 5, 2, 2); g.fillRect(R(w * 0.1), sternT + 5, 2, 2);
+    g.fillStyle = GREEN; g.fillRect(1, sternT - 4, 3, 3);
+    if (flag) { // a skull figurehead at the bow with burning eyes
+      var bx = R(w * 0.86), by = hullT - 2; K.disc(g, bx, by - 3, 5, '#BFE8D8'); g.fillStyle = '#BFE8D8'; g.fillRect(bx - 3, by + 1, 7, 3);
+      g.fillStyle = HULLD; g.fillRect(bx - 3, by - 4, 2, 2); g.fillRect(bx + 1, by - 4, 2, 2); g.fillRect(bx - 1, by + 2, 1, 2); g.fillRect(bx + 1, by + 2, 1, 2);
+      g.fillStyle = GREEN; g.fillRect(bx - 3, by - 4, 1, 1); g.fillRect(bx + 1, by - 4, 1, 1); }
+    for (y = wl - 6; y < h + 4; y++) for (x = 0; x < w + 4; x++) if (((x * 3 + y * 7) % 5) < (y - (wl - 6)) * 0.7) g.clearRect(x, y, 1, 1);
+    var id = g.getImageData(0, 0, c.width, c.height), d = id.data, W2 = c.width, H2 = c.height, out = g.createImageData(W2, H2), o = out.data, G = K.hex(GREEN);
+    for (y = 0; y < H2; y++) for (x = 0; x < W2; x++) { var i = (y * W2 + x) * 4; if (d[i + 3]) continue; var n = 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (q) { var xx = x + q[0], yy = y + q[1]; if (xx >= 0 && yy >= 0 && xx < W2 && yy < H2 && d[(yy * W2 + xx) * 4 + 3]) n++; }); if (n && y < wl - 3) { o[i] = G[0]; o[i + 1] = G[1]; o[i + 2] = G[2]; o[i + 3] = 255; } }
+    var oc = K.mk(W2, H2); oc.getContext('2d').putImageData(out, 0, 0); g.drawImage(oc, 0, 0);
+    return { cv: c, gp: gp, w: w, h: h, wl: wl, hullT: hullT, ink: K.sil(c, '#0A1226'), glow: K.sil(c, GREEN), bow: [R(w * 0.9), hullT] };
+  }
+  function skull(g, x, y, s) { // a pale skull and crossbones on the sail
+    var B = '#BFE8D8', E = '#0C2228'; K.line(g, x - s * 1.6, y - s * 0.2, x + s * 1.6, y + s * 1.9, 2, B); K.line(g, x + s * 1.6, y - s * 0.2, x - s * 1.6, y + s * 1.9, 2, B);
+    K.disc(g, x, y - s * 0.4, s, B); g.fillStyle = B; g.fillRect(R(x - s * 0.6), R(y + s * 0.3), R(s * 1.2) + 1, R(s * 0.7));
+    g.fillStyle = E; g.fillRect(R(x - s * 0.55), R(y - s * 0.5), R(s * 0.4) + 1, R(s * 0.4) + 1); g.fillRect(R(x + s * 0.2), R(y - s * 0.5), R(s * 0.4) + 1, R(s * 0.4) + 1);
+    g.fillStyle = GREEN; g.fillRect(R(x - s * 0.45), R(y - s * 0.4), 1, 1); g.fillRect(R(x + s * 0.3), R(y - s * 0.4), 1, 1); }
+
+  function boot(W, H, V) {
+    var P = window.PEOPLE; ME = P.avatar();
+    L.GY = V ? 250 : 160; L.M = 12; L.hx = V ? 36 : 64;
+    var list = V ? [[36, 70, 56, 3, 1], [146, 96, 60, 5, 1], [96, 34, 46, 9, 1], [44, 168, 80, 11, 0], [128, 178, 96, 7, 0]]
+                 : [[262, 50, 60, 5, 1], [306, 84, 46, 9, 1], [204, 22, 42, 13, 1], [40, 62, 54, 3, 1], [124, 94, 116, 7, 0]];
+    SHIPS = list.map(function (s) { var sh = ghostShip(s[2], s[3]); return { cx: s[0], wl: s[1], sh: sh, back: !!s[4], x0: s[0] - Math.round(sh.w / 2), y0: s[1] - sh.wl, ph: s[3] }; });
+    FLAG = ghostShip(V ? 232 : 290, 21, true, V ? 0.92 : 0.66);
+    FLAG.hcx = V ? 92 : 166; FLAG.hwl = V ? 196 : 124;                        // hover: centre x, waterline y
+    FLAG.cx0 = FLAG.hcx; FLAG.cy0 = FLAG.hwl - FLAG.wl + FLAG.cv.height / 2;
+    FOES = D.foes(V, L.GY);
+    L.target = V ? [128, L.GY - 22] : [236, L.GY - 22];
+    // the ram: where the ship's centre must be so that, tipped by A1, its bow lands on the target
+    var A1 = 0.62, dx = FLAG.bow[0] - FLAG.cv.width / 2, dy = FLAG.bow[1] - FLAG.cv.height / 2;
+    FLAG.A1 = A1; FLAG.cx1 = L.target[0] - (dx * Math.cos(A1) - dy * Math.sin(A1)); FLAG.cy1 = L.target[1] - (dx * Math.sin(A1) + dy * Math.cos(A1));
+    var f = K.fig(ME, 'victory', 5, false), d = f.cv.getContext('2d').getImageData(0, 0, 200, 160).data; outer: for (var y = 0; y < 160; y++) for (var x = 0; x < 200; x++) if (d[(y * 200 + x) * 4 + 3] > 0) { TIP = [x - f.ox, y - f.oy + 1]; break outer; }
+    // twelve hits, accelerating, each on a different boarder than the one before
+    var times = D.accel(12, 150, 1330, 0.62), nums = D.split(TOTAL0, 12, 5), r = K.rng(5);
+    times.forEach(function (t, i) { var fo = FOES[D.order5[i]], s = SHIPS[(i * 3 + 1) % SHIPS.length], gp = s.sh.gp[(i * 5) % s.sh.gp.length], jx = (r() - 0.5) * 6, jy = (r() - 0.5) * 8;
+      HITS.push({ t: t, fly: 240, sx: s.x0 + gp[0], sy: s.y0 + gp[1], tx: fo.x + jx, ty: fo.y - 26 + jy, foe: fo, num: nums[i], ship: s, nx: fo.x + (fo.back ? -2 : 2), ny: fo.y - (fo.back ? 60 : 56), life: i < 3 ? 420 : 280 });
+      fo.hits.push(t); });
+    FOES.forEach(function (fo) { fo.launch = T_MEGA; var ax = fo.x - L.target[0]; fo.vx = (ax >= 0 ? 0.06 : -0.03) + K.hash(fo.seed, 1, 1) * 0.05; fo.vy = -(0.26 + K.hash(fo.seed, 2, 1) * 0.14); });
+    var rr = K.rng(9); for (var k = 0; k < 110; k++) MOTES.push([rr() * W, rr() * H * 0.7, rr(), rr()]);
+    for (k = 0; k < 26; k++) SHARDS.push([rr() * Math.PI * 2, 0.08 + rr() * 0.2, 2 + R(rr() * 5), rr()]);
+  }
+
+  function muzzle(g, x, y, a, big) { if (a < 0 || a > 140) return; var s = (a < 50 ? 1 : a < 95 ? 0.7 : 0.4) * big;
+    K.disc(g, x, y, 3 * s + 1, a < 50 ? FOAM : GREEN); g.fillStyle = GREEN; var L2 = R(9 * s); g.fillRect(R(x) - L2, R(y), L2 * 2 + 1, 1 + (s > 0.6 ? 1 : 0)); g.fillRect(R(x), R(y) - L2, 1 + (s > 0.6 ? 1 : 0), L2 * 2 + 1);
+    if (a < 70) K.ring(g, x, y, 4 + a * 0.12 * big, 1, GREEN2); }
+  function comet(g, im, gm) { var u = (gm - (im.t - im.fly)) / im.fly; if (u < 0 || u >= 1) return;
+    function pos(v) { return [K.lerp(im.sx, im.tx, v), K.lerp(im.sy, im.ty, v) - Math.sin(v * Math.PI) * 12]; }
+    for (var k = 22; k >= 0; k--) { var v = u - k * 0.014; if (v < 0) continue; var p = pos(v); K.disc(g, p[0], p[1], 3.5 * (1 - k / 26), k > 15 ? GREEN3 : k > 7 ? GREEN2 : GREEN); }
+    var p0 = pos(u); K.disc(g, p0[0], p0[1], 2.5, FOAM); }
+
+  /* draw the flagship (cv or ink) with its centre at (cx, cy), tipped by a (radians) */
+  function drawFlag(g, cv, cx, cy, a, alpha) { g.save(); if (alpha !== undefined) g.globalAlpha = alpha; g.translate(R(cx), R(cy)); if (a) g.rotate(a); g.drawImage(cv, -R(cv.width / 2), -R(cv.height / 2)); g.restore(); }
+  function flagPose(gm) { // centre + angle of the flagship at game time gm
+    if (gm < T_MERGE) return null;
+    var drop = K.back(K.seg(gm, T_MERGE, T_MERGE + 300)), bob = Math.sin(gm / 260) * 1.5;
+    var cx = FLAG.cx0, cy = FLAG.cy0 - R((1 - drop) * 24) + R(bob), a = 0;
+    if (gm >= T_RAM - 150 && gm < T_RAM) a = -0.07 * K.eo(K.seg(gm, T_RAM - 150, T_RAM));                     // wind-up: bow lifts
+    if (gm >= T_RAM) { var u = Math.pow(K.seg(gm, T_RAM, T_MEGA), 1.7); a = K.lerp(-0.07, FLAG.A1, u); cx = K.lerp(FLAG.cx0, FLAG.cx1, u); cy = K.lerp(FLAG.cy0, FLAG.cy1, u); }
+    return [cx, cy, a];
+  }
+
+  function render(g, t, W, H, V) {
+    var gm = gt(t), GY = L.GY, M = L.M;
+    var shl = [[T_MERGE, 6, 360], [T_MEGA, 9, 700], [T_SLAM, 5, 300], [T_CUT, 2, 200]]; HITS.forEach(function (h, i) { shl.push([h.t, 2 + (i > 5 ? 1 : 0) + (i > 9 ? 1 : 0), 160]); });
+    var sh = K.shake(shl, gm), inv = gm >= T_MEGA && t < T_MEGA + 70;
+    L.sh = sh;
+    var bg = K.deck(W, H, GY, 'dusk', M), p = K.PALS.dusk;
+    g.save(); g.translate(sh[0], sh[1]); g.drawImage(bg, -M, -M);
+    if (inv) { g.fillStyle = '#C8FFE0'; g.fillRect(-M, -M, W + 2 * M, H + 2 * M); }
+    // sky glow
+    var skyA = gm < T_MERGE ? 0.35 : gm < T_MEGA ? 0.55 : 0.3 * (1 - K.seg(gm, 3600, 5000));
+    if (!inv) K.eglow(g, W / 2, V ? 130 : 70, W * 0.75, V ? 120 : 64, '#1E7A55', skyA, 4);
+    // the fleet (until the merge): bobbing, then streaking into the merge point
+    var MP = V ? [92, 104] : [168, 60], mu = K.ei(K.seg(gm, T_CUT, T_MERGE - 20));
+    if (gm < T_MERGE && !inv) SHIPS.forEach(function (s, i) {
+      var bob = R(Math.sin(gm / 420 + s.ph) * 1.5), x = s.x0 + R(gm * 0.004 * (s.back ? 1 : 1.6)), y = s.y0 + bob + R((1 - K.eo(K.seg(gm, -300, 200))) * 6);
+      var tx = MP[0] - s.sh.w / 2, ty = MP[1] - s.sh.h / 2; x = R(K.lerp(x, tx, mu)); y = R(K.lerp(y, ty, mu));
+      if (mu > 0.02) { g.save(); g.globalAlpha = 0.5; for (var k = 1; k <= 4; k++) { var v = Math.max(0, mu - k * 0.07), xx = R(K.lerp(s.x0, tx, v)), yy = R(K.lerp(s.y0, ty, v)); g.drawImage(s.sh.glow, xx, yy); } g.restore(); }
+      g.save(); g.globalAlpha = (s.back ? 0.68 : 0.9) * (1 - mu * 0.5); g.drawImage(mu > 0.6 ? s.sh.glow : s.sh.cv, x, y); g.restore();
+      if (mu < 0.05) { g.fillStyle = s.back ? '#1E4A48' : '#2A6A5A'; g.save(); g.globalAlpha = 0.55; for (var k2 = 0; k2 < 6; k2++) K.ell(g, x + R(s.sh.w * k2 / 5) - 5 + R(Math.sin(gm / 300 + k2 + i) * 2), y + s.sh.wl + 1, 7 + (k2 % 3) * 2, 2, null); g.restore(); }
+      s.x = x; s.y = y; });
+    // the ball of ghost light where they merge
+    if (gm >= T_CUT2 - 200 && gm < T_MERGE + 120 && !inv) { var bu = K.seg(gm, T_CUT2 - 200, T_MERGE), br = gm < T_MERGE ? 6 + 34 * K.ei(bu) : 40 + (gm - T_MERGE) * 0.6;
+      K.glow(g, MP[0], MP[1], br * 1.5, GREEN, gm < T_MERGE ? 0.6 : 0.6 * (1 - (gm - T_MERGE) / 120), 4); K.disc(g, MP[0], MP[1], br * 0.55, (Math.floor(gm / 50) & 1) ? FOAM : GREEN);
+      if (gm < T_MERGE) for (var q = 0; q < 10; q++) { var qa = q / 10 * Math.PI * 2 + gm / 200, qr = br * 1.8 - ((gm / 3 + q * 9) % (br * 1.2)); g.fillStyle = q & 1 ? FOAM : GREEN; g.fillRect(R(MP[0] + Math.cos(qa) * qr), R(MP[1] + Math.sin(qa) * qr), 2, 2); } }
+    // the flagship
+    var fp = flagPose(gm);
+    if (fp && gm < T_MEGA + 10) {
+      if (inv) drawFlag(g, FLAG.ink, fp[0], fp[1], fp[2]);
+      else {
+        if (gm >= T_RAM) { g.save(); g.globalAlpha = 0.35; for (var k3 = 1; k3 <= 3; k3++) { var u0 = Math.pow(K.seg(gm - k3 * 35, T_RAM, T_MEGA), 1.7); drawFlag(g, FLAG.glow, K.lerp(FLAG.cx0, FLAG.cx1, u0), K.lerp(FLAG.cy0, FLAG.cy1, u0), K.lerp(-0.07, FLAG.A1, u0)); } g.restore(); }
+        if (gm >= T_RAM) for (var sl = 0; sl < 16; sl++) { var sx0 = R(K.hash(sl, 1, 4) * W), sy0 = R(((gm * 0.9 + sl * 41) % (H + 60)) - 60); g.fillStyle = sl % 3 ? GREEN2 : FOAM; g.fillRect(sx0, sy0, 1, 18 + (sl % 4) * 6); }
+        drawFlag(g, FLAG.cv, fp[0], fp[1], fp[2], 0.94);
+        var ma = gm - T_MERGE; if (ma < 140) { g.save(); g.globalAlpha = 1 - ma / 140; drawFlag(g, FLAG.glow, fp[0], fp[1], fp[2]); g.restore(); }
+        // both gun decks fire as it lands and as it dives
+        if (gm < T_RAM) FLAG.gp.forEach(function (gp, gi) { var a = (gm - T_MERGE - 80 - gi * 14) % 330; var X = fp[0] - FLAG.cv.width / 2 + gp[0], Y = fp[1] - FLAG.cv.height / 2 + gp[1]; muzzle(g, X, Y, a, 1.3); });
+      }
+    }
+    // the ending: the flagship's ghost rises back into the sky and burns away from the keel up
+    if (gm >= 3500 && !inv) { var ru = K.eo(K.seg(gm, 3500, 3900)), fade = 1 - K.seg(gm, 3950, 5000), cxE = FLAG.cx0, cyE = FLAG.cy0 + R((1 - ru) * 60);
+      var cv = FLAG.cv, cut = R(cv.height * fade); if (cut > 0) { var X0 = R(cxE - cv.width / 2), Y0 = R(cyE - cv.height / 2); g.save(); g.globalAlpha = 0.55 * ru; g.drawImage(cv, 0, 0, cv.width, cut, X0, Y0, cv.width, cut); g.restore();
+        if (fade < 1) { g.fillStyle = (Math.floor(gm / 66) & 1) ? GREEN : FOAM; for (var e = 0; e < cv.width; e++) if (K.hash(e, R(gm / 66), 5) < 0.4) g.fillRect(X0 + e, Y0 + cut - 1 - R(K.hash(e, 3, 5) * 2), 1, 1); } } }
+    // muzzles of the volley
+    if (!inv && gm < T_CUT) { SHIPS.forEach(function (s, si) { if (s.x === undefined) return; s.sh.gp.forEach(function (gp, gi) { var ph = (si * 97 + gi * 53) % 300, a = (gm + 400 - ph) % 300; if (gm < 700) muzzle(g, s.x + gp[0], s.y + gp[1], a, s.back ? 0.9 : 1.4); }); });
+      HITS.forEach(function (im) { var a = gm - (im.t - im.fly); if (im.ship.x !== undefined) muzzle(g, im.ship.x + (im.sx - im.ship.x0), im.ship.y + (im.sy - im.ship.y0), a, 1.2); }); }
+    // mast + lantern
+    var mx = V ? 10 : 22; if (!inv) { K.mast(g, mx, GY, H, p); K.lantern(g, mx + 6, GY - 44, GREEN, true); }
+    // the captain
+    var an = 'victory', tk = 5, hx = L.hx, hy = GY;
+    if (gm >= T_CUT && gm < T_CUT2) { an = 'cast'; tk = Math.min(6, Math.floor((gm - T_CUT) / 60)); }
+    else if (gm >= T_RAM - 120 && gm < T_MEGA + 400) { an = 'attack'; tk = Math.min(5, Math.floor((gm - T_RAM + 120) / 45)); }
+    else if (gm >= T_MEGA + 400) { an = 'victory'; tk = Math.floor((gm - T_MEGA - 400) / 100) % 12; }
+    // the aura (2x shot): rings of green rising round him
+    if (!inv && gm >= T_CUT && gm < T_CUT2) { var au = gm - T_CUT; K.eglow(g, hx + 2, hy - 26, 26, 34, GREEN, 0.45, 3);
+      for (var rk = 0; rk < 3; rk++) { var rp = ((au + rk * 170) % 510) / 510; K.ring(g, hx + 2, hy - 2 - rp * 50, 14 + rp * 8, 1, rp < 0.5 ? FOAM : GREEN, 0.3); }
+      for (var wk = 0; wk < 14; wk++) { var wy = hy - 60 + K.hash(wk, 2, 9) * 66, wx = (hx - 40 + ((au * (0.25 + K.hash(wk, 1, 9) * 0.3) + wk * 23) % 110)); g.fillStyle = wk % 3 ? GREEN : FOAM; g.fillRect(R(wx), R(wy - ((au * 0.08 + wk * 7) % 30)), 1, 3); } }
+    if (inv) K.drawFig(g, ME, hx, hy, { anim: an, tick: tk, fill: '#0A1226' });
+    else K.drawFig(g, ME, hx, hy, { anim: an, tick: tk, rim: GREEN, rimDir: [[1, 0], [0, -1]] });
+    if (!inv && an === 'victory' && gm < T_CUT) { var px = hx + TIP[0], py = hy + TIP[1], pu = (Math.floor(gm / 66) & 1);
+      K.glow(g, px, py, 13 + pu * 2, GREEN, 0.5, 3); g.fillStyle = FOAM; g.fillRect(px - 5 - pu, py, 11 + 2 * pu, 1); g.fillRect(px, py - 5 - pu, 1, 11 + 2 * pu); K.disc(g, px, py, 2, FOAM);
+      g.fillStyle = GREEN; g.fillRect(px - 1, 0, 3, py); g.fillStyle = FOAM; g.fillRect(px, 0, 1, py); }
+    // the boarders
+    D.order(FOES).forEach(function (fo) { D.drawFoe(g, fo, gm, inv ? { fill: '#0A1226' } : { rim: GREEN2 }); });
+    // comets + blasts
+    if (!inv) { HITS.forEach(function (im) { comet(g, im, gm); }); HITS.forEach(function (im, i) { D.blast(g, im.tx, im.ty, gm - im.t, 1, [FOAM, GREEN, GREEN2], i * 13 + 1, im.foe.back ? 0 : GY); }); }
+    // the mega hit
+    if (inv) { var cx = L.target[0], cyy = L.target[1]; for (var k4 = 0; k4 < 12; k4++) { var a4 = k4 / 12 * Math.PI * 2 + 0.2, L4 = k4 & 1 ? 40 : 76, c4 = Math.cos(a4), s4 = Math.sin(a4); K.poly(g, [[cx + c4 * L4, cyy + s4 * L4], [cx - s4 * 8, cyy + c4 * 8], [cx + s4 * 8, cyy - c4 * 8]], '#0A1226'); } K.disc(g, cx, cyy, 20, '#0A1226'); }
+    else if (gm >= T_MEGA) megaBlast(g, gm - T_MEGA, GY, W, H);
+    // light
+    HITS.forEach(function (im) { var a = gm - im.t; if (a >= 0 && a < 34) D.flash(g, GREEN, 0.13, W, H, M); });
+    var mf = gm - T_MERGE; if (mf >= 0 && mf < 100 && !inv) D.flash(g, GREEN, mf < 50 ? 0.5 : 0.22, W, H, M);
+    if (gm >= T_MEGA && t >= T_MEGA + 70 && t < T_MEGA + 140) D.flash(g, GREEN, 0.3, W, H, M);
+    if (gm > 3300) MOTES.forEach(function (m, i) { var a = gm - 3300 - m[3] * 700; if (a < 0 || a > 1400) return; var y = m[1] - a * (0.02 + m[2] * 0.03), x = m[0] + Math.sin(a / 300 + i) * 3; g.fillStyle = m[2] < 0.3 ? FOAM : GREEN; g.fillRect(R(x), R(y), m[2] < 0.2 ? 2 : 1, m[2] < 0.2 ? 2 : 1); });
+    g.restore();
+  }
+
+  function megaBlast(g, a, GY, W, H) {
+    var x = L.target[0], y = L.target[1], u = K.seg(a, 0, 800);
+    var cw = R(30 * (1 - u * 0.5) + 6), top = R(-20 + u * 70);
+    if (a < 560) { g.fillStyle = GREEN2; g.fillRect(x - cw, top, cw * 2, GY - top); g.fillStyle = GREEN; g.fillRect(x - R(cw * 0.65), top, R(cw * 1.3), GY - top); g.fillStyle = FOAM; g.fillRect(x - R(cw * 0.25), top, R(cw * 0.5), GY - top); }
+    K.ell(g, x, GY - 4, 56 * K.eo(u) + 10, 16 * (1 - u) + 4, a < 300 ? FOAM : GREEN);
+    if (a < 460) { K.ring(g, x, y, 22 + 90 * K.eo(a / 460), 4, a < 200 ? FOAM : GREEN); K.ring(g, x, y, 12 + 56 * K.eo(a / 460), 3, GREEN2); }
+    // the flagship breaks into planks of ghost light
+    SHARDS.forEach(function (s, i) { var sp = s[1], px = x + Math.cos(s[0]) * sp * a, py = y + Math.sin(s[0]) * sp * a * 0.9 - 0.12 * a + 0.0004 * a * a; if (a > 900) return; g.fillStyle = i % 3 ? GREEN2 : GREEN; g.fillRect(R(px), R(py), s[2], 2); g.fillStyle = FOAM; g.fillRect(R(px), R(py), 1, 1); });
+    for (var s2 = 0; s2 < 40; s2++) { var an = K.hash(s2, 3, 77) * Math.PI * 2, sp2 = 0.1 + K.hash(s2, 4, 77) * 0.24, sx = x + Math.cos(an) * sp2 * a, sy = y + Math.sin(an) * sp2 * a * 0.9 + 0.00012 * a * a; if (a > 760 && (s2 & 1)) continue; g.fillStyle = s2 % 3 ? GREEN : FOAM; g.fillRect(R(sx), R(sy), 2, 2); }
+  }
+
+  function overlay(g, t, W, H, V) {
+    var gm = gt(t), sh = L.sh || [0, 0], z = SKB.camv ? SKB.camv[0] : 1;
+    if (z === 1) D.hitNums(g, gm, HITS, sh, FOAM, GREEN, V);
+    D.counter(g, t, gm, W, V, sh, { hits: HITS, y: V ? 24 : 64, total0: TOTAL0, final: FINAL, countA: T_COUNT, slam: T_SLAM, c1: FOAM, c2: GREEN, label: 'GHOST FLEET: AWAKENED', yFinal: V ? 96 : 58 });
+    if (gm >= T_CUT && gm < T_CUT2) { var a = gm - T_CUT, sz = a < 60 ? (V ? 46 : 52) : (V ? 38 : 44); K.text(g, 'AWAKEN!', W / 2, V ? 66 : 40, sz, '#FFFFFF', GREEN, { ow: 2, drop: 1 }); }
+    D.band(g, t, W, H, V, { a0: 180, a1: 1300, l1: 'GHOST FLEET', l2: 'AWAKENED', c1: GREEN, c2: GREEN2, cDark: '#123A33', tag: 'MYTHICAL SKILL' });
+  }
+
+  SKB.setup({ dur: DUR, render: render, boot: boot, overlay: overlay, cam: function (t, W, H, V) { var gm = gt(t); return (gm >= T_CUT && gm < T_CUT2) ? [2, L.hx + (V ? 16 : 22), L.GY - (V ? 40 : 38)] : [1, W / 2, H / 2]; } });
+})();
+</script></body></html>

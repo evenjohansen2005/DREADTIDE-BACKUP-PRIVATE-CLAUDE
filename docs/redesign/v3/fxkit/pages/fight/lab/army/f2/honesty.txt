@@ -1,0 +1,1 @@
+HONESTY 2026-12-16T19:27:38.362Z: frames 0-36500 ms at 30 fps: 1066 of 1096 identical before the first difference; first difference at 35533 ms (the resolve: T.res = 35500 ms).

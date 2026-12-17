@@ -1,0 +1,2678 @@
+{
+ "when": "2026-12-15T14:21:14.522Z",
+ "target": {
+  "LUFS": -18,
+  "TPceiling": -1.5,
+  "note": "LUFS = integrated for files >= 1 s, else max momentary; score = raw clipped samples/50 + max(0, pre-onset noise dB + 60) + kept take: ms from peak to -30 dB /20 + 100*energy share in its last 20% + raw onset ms/10 (lower is cleaner)"
+ },
+ "sounds": {
+  "band_sweep": {
+   "len_s": 0.42,
+   "synth": {
+    "raw": {
+     "len_s": 0.42,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 4.4,
+     "attack_ms": 301,
+     "tail30_ms": 105,
+     "tailEnergy20": 0.16,
+     "first30": 0.091,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.42,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 4.4,
+     "attack_ms": 301,
+     "tail30_ms": 100,
+     "tailEnergy20": 0.159,
+     "first30": 0.091
+    },
+    "score": 21.3,
+    "gain_db": -7.9,
+    "LUFS": -18.4,
+    "TP": -7
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.268,
+     "clip": 146,
+     "onset_ms": 0,
+     "attack_ms": 0,
+     "tail30_ms": 440,
+     "tailEnergy20": 0.136,
+     "first30": 0.074,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.42,
+     "peak": 1.268,
+     "clip": 140,
+     "onset_ms": 0.6,
+     "attack_ms": 54,
+     "tail30_ms": 355,
+     "tailEnergy20": 0.201,
+     "first30": 0.075
+    },
+    "score": 40.8,
+    "gain_db": -7.2,
+    "LUFS": -18.4,
+    "TP": -5.2
+   },
+   "wired": "synth"
+  },
+  "boss_chainthrow_1": {
+   "len_s": 0.55,
+   "synth": {
+    "raw": {
+     "len_s": 0.55,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 435,
+     "tail30_ms": 75,
+     "tailEnergy20": 0.109,
+     "first30": 0.035,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.55,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 434,
+     "tail30_ms": 75,
+     "tailEnergy20": 0.11,
+     "first30": 0.03
+    },
+    "score": 14.8,
+    "gain_db": -6,
+    "LUFS": -18.4,
+    "TP": -7.3
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 0.786,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 185,
+     "tail30_ms": 185,
+     "tailEnergy20": 0,
+     "first30": 0.116,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.55,
+     "peak": 0.786,
+     "clip": 0,
+     "onset_ms": 1.8,
+     "attack_ms": 183,
+     "tail30_ms": 185,
+     "tailEnergy20": 0,
+     "first30": 0.125
+    },
+    "score": 9.3,
+    "gain_db": -2.6,
+    "LUFS": -18.4,
+    "TP": -3.9
+   },
+   "wired": "el"
+  },
+  "boss_chainthrow_2": {
+   "len_s": 0.55,
+   "synth": {
+    "raw": {
+     "len_s": 0.55,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 425,
+     "tail30_ms": 75,
+     "tailEnergy20": 0.044,
+     "first30": 0.04,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.55,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.8,
+     "attack_ms": 424,
+     "tail30_ms": 75,
+     "tailEnergy20": 0.044,
+     "first30": 0.034
+    },
+    "score": 8.2,
+    "gain_db": -5.5,
+    "LUFS": -18.4,
+    "TP": -6.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 0.504,
+     "clip": 0,
+     "onset_ms": 0,
+     "attack_ms": 75,
+     "tail30_ms": 515,
+     "tailEnergy20": 0.007,
+     "first30": 0.145,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.55,
+     "peak": 0.504,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 75,
+     "tail30_ms": 460,
+     "tailEnergy20": 0.005,
+     "first30": 0.139
+    },
+    "score": 23.5,
+    "gain_db": -1.3,
+    "LUFS": -18.4,
+    "TP": -7.7
+   },
+   "wired": "synth"
+  },
+  "boss_drag_1": {
+   "len_s": 0.9,
+   "synth": {
+    "raw": {
+     "len_s": 0.9,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 17.4,
+     "attack_ms": 283,
+     "tail30_ms": 530,
+     "tailEnergy20": 0.125,
+     "first30": 0.002,
+     "floor_db": -32.2
+    },
+    "cut": {
+     "len_s": 0.888,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 285,
+     "tail30_ms": 530,
+     "tailEnergy20": 0.124,
+     "first30": 0.002
+    },
+    "score": 68.4,
+    "gain_db": -3,
+    "LUFS": -18.4,
+    "TP": -4.2
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.88,
+     "peak": 1.387,
+     "clip": 110,
+     "onset_ms": 0,
+     "attack_ms": 445,
+     "tail30_ms": 175,
+     "tailEnergy20": 0,
+     "first30": 0.026,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.88,
+     "peak": 1.387,
+     "clip": 110,
+     "onset_ms": 3.3,
+     "attack_ms": 442,
+     "tail30_ms": 175,
+     "tailEnergy20": 0,
+     "first30": 0.028
+    },
+    "score": 10.9,
+    "gain_db": -8.2,
+    "LUFS": -18.5,
+    "TP": -5.6
+   },
+   "wired": "el"
+  },
+  "boss_drag_2": {
+   "len_s": 0.9,
+   "synth": {
+    "raw": {
+     "len_s": 0.9,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 12.7,
+     "attack_ms": 197,
+     "tail30_ms": 615,
+     "tailEnergy20": 0.042,
+     "first30": 0.003,
+     "floor_db": -33.1
+    },
+    "cut": {
+     "len_s": 0.892,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 200,
+     "tail30_ms": 615,
+     "tailEnergy20": 0.04,
+     "first30": 0.003
+    },
+    "score": 62.9,
+    "gain_db": -3.6,
+    "LUFS": -18.4,
+    "TP": -5.3
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.88,
+     "peak": 0.7,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 365,
+     "tail30_ms": 390,
+     "tailEnergy20": 0.005,
+     "first30": 0.014,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.88,
+     "peak": 0.7,
+     "clip": 0,
+     "onset_ms": 2.3,
+     "attack_ms": 363,
+     "tail30_ms": 390,
+     "tailEnergy20": 0.005,
+     "first30": 0.014
+    },
+    "score": 20,
+    "gain_db": -3.7,
+    "LUFS": -18.4,
+    "TP": -7.2
+   },
+   "wired": "el"
+  },
+  "boss_impact_1": {
+   "len_s": 0.6,
+   "synth": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 30,
+     "tail30_ms": 465,
+     "tailEnergy20": 0,
+     "first30": 0.22,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.6,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.5,
+     "attack_ms": 30,
+     "tail30_ms": 465,
+     "tailEnergy20": 0,
+     "first30": 0.218
+    },
+    "score": 23.3,
+    "gain_db": -6.2,
+    "LUFS": -18.5,
+    "TP": -7.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 1.348,
+     "clip": 2745,
+     "onset_ms": 0,
+     "attack_ms": 100,
+     "tail30_ms": 285,
+     "tailEnergy20": 0,
+     "first30": 0.179,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.6,
+     "peak": 1.348,
+     "clip": 2707,
+     "onset_ms": 0.7,
+     "attack_ms": 99,
+     "tail30_ms": 285,
+     "tailEnergy20": 0,
+     "first30": 0.173
+    },
+    "score": 69.2,
+    "gain_db": -5.2,
+    "LUFS": -18.5,
+    "TP": -2.9
+   },
+   "wired": "synth"
+  },
+  "boss_impact_2": {
+   "len_s": 0.6,
+   "synth": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 20,
+     "tail30_ms": 475,
+     "tailEnergy20": 0,
+     "first30": 0.259,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.6,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 19,
+     "tail30_ms": 475,
+     "tailEnergy20": 0,
+     "first30": 0.259
+    },
+    "score": 23.8,
+    "gain_db": -5.9,
+    "LUFS": -18.5,
+    "TP": -7.2
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 1.381,
+     "clip": 146,
+     "onset_ms": 0,
+     "attack_ms": 5,
+     "tail30_ms": 220,
+     "tailEnergy20": 0,
+     "first30": 0.47,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.6,
+     "peak": 1.381,
+     "clip": 145,
+     "onset_ms": 1.3,
+     "attack_ms": 4,
+     "tail30_ms": 220,
+     "tailEnergy20": 0,
+     "first30": 0.484
+    },
+    "score": 13.9,
+    "gain_db": -3.3,
+    "LUFS": -18.7,
+    "TP": -1.5
+   },
+   "wired": "el"
+  },
+  "boss_land": {
+   "len_s": 0.8,
+   "synth": {
+    "raw": {
+     "len_s": 0.8,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 95,
+     "tail30_ms": 685,
+     "tailEnergy20": 0.018,
+     "first30": 0.092,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.8,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.9,
+     "attack_ms": 94,
+     "tail30_ms": 685,
+     "tailEnergy20": 0.018,
+     "first30": 0.09
+    },
+    "score": 36.1,
+    "gain_db": -11,
+    "LUFS": -18.5,
+    "TP": -12.1
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.8,
+     "peak": 1.468,
+     "clip": 457,
+     "onset_ms": 0,
+     "attack_ms": 25,
+     "tail30_ms": 210,
+     "tailEnergy20": 0,
+     "first30": 0.382,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.8,
+     "peak": 1.412,
+     "clip": 415,
+     "onset_ms": 0.3,
+     "attack_ms": 25,
+     "tail30_ms": 210,
+     "tailEnergy20": 0,
+     "first30": 0.358
+    },
+    "score": 19.6,
+    "gain_db": -4.9,
+    "LUFS": -18.4,
+    "TP": -2.3
+   },
+   "wired": "el"
+  },
+  "boss_roar2": {
+   "len_s": 1.2,
+   "synth": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5.7,
+     "attack_ms": 529,
+     "tail30_ms": 655,
+     "tailEnergy20": 0.101,
+     "first30": 0.004,
+     "floor_db": -27.8
+    },
+    "cut": {
+     "len_s": 1.199,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 530,
+     "tail30_ms": 645,
+     "tailEnergy20": 0.101,
+     "first30": 0.004
+    },
+    "score": 75.1,
+    "gain_db": -11.3,
+    "LUFS": -17.4,
+    "TP": -12.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 1.369,
+     "clip": 1538,
+     "onset_ms": 0,
+     "attack_ms": 455,
+     "tail30_ms": 610,
+     "tailEnergy20": 0.005,
+     "first30": 0.02,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.2,
+     "peak": 1.369,
+     "clip": 1538,
+     "onset_ms": 0.5,
+     "attack_ms": 455,
+     "tail30_ms": 610,
+     "tailEnergy20": 0.005,
+     "first30": 0.019
+    },
+    "score": 61.8,
+    "gain_db": -10.3,
+    "LUFS": -18.7,
+    "TP": -7.9
+   },
+   "wired": "el"
+  },
+  "boss_roar3": {
+   "len_s": 1.5,
+   "synth": {
+    "raw": {
+     "len_s": 1.5,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 4.5,
+     "attack_ms": 1200,
+     "tail30_ms": 285,
+     "tailEnergy20": 0.132,
+     "first30": 0.004,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.5,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 4.5,
+     "attack_ms": 1200,
+     "tail30_ms": 280,
+     "tailEnergy20": 0.132,
+     "first30": 0.004
+    },
+    "score": 27.7,
+    "gain_db": -11.5,
+    "LUFS": -17.8,
+    "TP": -12.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.48,
+     "peak": 1.385,
+     "clip": 885,
+     "onset_ms": 0,
+     "attack_ms": 200,
+     "tail30_ms": 1105,
+     "tailEnergy20": 0.002,
+     "first30": 0.004,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.48,
+     "peak": 1.385,
+     "clip": 885,
+     "onset_ms": 2.8,
+     "attack_ms": 197,
+     "tail30_ms": 1105,
+     "tailEnergy20": 0.002,
+     "first30": 0.004
+    },
+    "score": 73.2,
+    "gain_db": -9.5,
+    "LUFS": -18.2,
+    "TP": -6.9
+   },
+   "wired": "synth"
+  },
+  "boss_slamcharge": {
+   "len_s": 1,
+   "synth": {
+    "raw": {
+     "len_s": 1,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 3.9,
+     "attack_ms": 846,
+     "tail30_ms": 140,
+     "tailEnergy20": 0.398,
+     "first30": 0.003,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 3.9,
+     "attack_ms": 846,
+     "tail30_ms": 140,
+     "tailEnergy20": 0.395,
+     "first30": 0.003
+    },
+    "score": 46.9,
+    "gain_db": -6,
+    "LUFS": -18.3,
+    "TP": -7.3
+   },
+   "el": {
+    "raw": {
+     "len_s": 1,
+     "peak": 1.397,
+     "clip": 77,
+     "onset_ms": 0,
+     "attack_ms": 55,
+     "tail30_ms": 885,
+     "tailEnergy20": 0.033,
+     "first30": 0.044,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1,
+     "peak": 1.397,
+     "clip": 74,
+     "onset_ms": 0.7,
+     "attack_ms": 54,
+     "tail30_ms": 885,
+     "tailEnergy20": 0.033,
+     "first30": 0.042
+    },
+    "score": 49.1,
+    "gain_db": -8.8,
+    "LUFS": -17.8,
+    "TP": -5.9
+   },
+   "wired": "synth"
+  },
+  "boss_slamimpact": {
+   "len_s": 1.2,
+   "synth": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.3,
+     "attack_ms": 55,
+     "tail30_ms": 1025,
+     "tailEnergy20": 0.007,
+     "first30": 0.068,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.9,
+     "attack_ms": 54,
+     "tail30_ms": 1025,
+     "tailEnergy20": 0.007,
+     "first30": 0.067
+    },
+    "score": 52,
+    "gain_db": -3,
+    "LUFS": -18.5,
+    "TP": -4.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 1.347,
+     "clip": 734,
+     "onset_ms": 0,
+     "attack_ms": 10,
+     "tail30_ms": 585,
+     "tailEnergy20": 0,
+     "first30": 0.215,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.2,
+     "peak": 1.347,
+     "clip": 734,
+     "onset_ms": 3.1,
+     "attack_ms": 7,
+     "tail30_ms": 585,
+     "tailEnergy20": 0,
+     "first30": 0.236
+    },
+    "score": 43.9,
+    "gain_db": -3.5,
+    "LUFS": -19.5,
+    "TP": -1.8
+   },
+   "wired": "el"
+  },
+  "boss_swing_1": {
+   "len_s": 0.55,
+   "synth": {
+    "raw": {
+     "len_s": 0.55,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 55.7,
+     "attack_ms": 184,
+     "tail30_ms": 275,
+     "tailEnergy20": 0.014,
+     "first30": 0.004,
+     "floor_db": -38.1
+    },
+    "cut": {
+     "len_s": 0.499,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 185,
+     "tail30_ms": 275,
+     "tailEnergy20": 0.009,
+     "first30": 0.004
+    },
+    "score": 42.1,
+    "gain_db": -3,
+    "LUFS": -18.5,
+    "TP": -4.9
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 1.24,
+     "clip": 421,
+     "onset_ms": 0.6,
+     "attack_ms": 154,
+     "tail30_ms": 210,
+     "tailEnergy20": 0,
+     "first30": 0.014,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.55,
+     "peak": 1.24,
+     "clip": 421,
+     "onset_ms": 3,
+     "attack_ms": 152,
+     "tail30_ms": 210,
+     "tailEnergy20": 0,
+     "first30": 0.017
+    },
+    "score": 19,
+    "gain_db": -5.8,
+    "LUFS": -18.4,
+    "TP": -4.3
+   },
+   "wired": "el"
+  },
+  "boss_swing_2": {
+   "len_s": 0.55,
+   "synth": {
+    "raw": {
+     "len_s": 0.55,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 67.2,
+     "attack_ms": 163,
+     "tail30_ms": 280,
+     "tailEnergy20": 0.018,
+     "first30": 0.004,
+     "floor_db": -35
+    },
+    "cut": {
+     "len_s": 0.488,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 190,
+     "tail30_ms": 250,
+     "tailEnergy20": 0.011,
+     "first30": 0.004
+    },
+    "score": 45.3,
+    "gain_db": -3.8,
+    "LUFS": -18.4,
+    "TP": -5.1
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.6,
+     "peak": 1.355,
+     "clip": 596,
+     "onset_ms": 53.1,
+     "attack_ms": 82,
+     "tail30_ms": 135,
+     "tailEnergy20": 0,
+     "first30": 0.054,
+     "floor_db": -34.3
+    },
+    "cut": {
+     "len_s": 0.55,
+     "peak": 1.355,
+     "clip": 596,
+     "onset_ms": 5,
+     "attack_ms": 80,
+     "tail30_ms": 130,
+     "tailEnergy20": 0,
+     "first30": 0.054
+    },
+    "score": 49.4,
+    "gain_db": -2.8,
+    "LUFS": -19,
+    "TP": -2
+   },
+   "wired": "synth"
+  },
+  "boss_yank_1": {
+   "len_s": 0.45,
+   "synth": {
+    "raw": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 5,
+     "tail30_ms": 380,
+     "tailEnergy20": 0.001,
+     "first30": 0.399,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 4,
+     "tail30_ms": 380,
+     "tailEnergy20": 0.001,
+     "first30": 0.395
+    },
+    "score": 19.1,
+    "gain_db": -0.7,
+    "LUFS": -18.4,
+    "TP": -2.1
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.285,
+     "clip": 54,
+     "onset_ms": 0,
+     "attack_ms": 0,
+     "tail30_ms": 235,
+     "tailEnergy20": 0,
+     "first30": 0.619,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 1.132,
+     "clip": 24,
+     "onset_ms": 0.3,
+     "attack_ms": 10,
+     "tail30_ms": 230,
+     "tailEnergy20": 0,
+     "first30": 0.599
+    },
+    "score": 12.6,
+    "gain_db": -4.7,
+    "LUFS": -18.4,
+    "TP": -3.9
+   },
+   "wired": "el"
+  },
+  "boss_yank_2": {
+   "len_s": 0.45,
+   "synth": {
+    "raw": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 5,
+     "tail30_ms": 385,
+     "tailEnergy20": 0.001,
+     "first30": 0.392,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 4,
+     "tail30_ms": 385,
+     "tailEnergy20": 0.001,
+     "first30": 0.396
+    },
+    "score": 19.4,
+    "gain_db": -1.4,
+    "LUFS": -18.5,
+    "TP": -2.9
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.369,
+     "clip": 297,
+     "onset_ms": 0,
+     "attack_ms": 25,
+     "tail30_ms": 200,
+     "tailEnergy20": 0,
+     "first30": 0.493,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 1.369,
+     "clip": 297,
+     "onset_ms": 0.8,
+     "attack_ms": 24,
+     "tail30_ms": 200,
+     "tailEnergy20": 0,
+     "first30": 0.508
+    },
+    "score": 15.9,
+    "gain_db": -7.3,
+    "LUFS": -18.5,
+    "TP": -5
+   },
+   "wired": "el"
+  },
+  "cleared": {
+   "len_s": 0.56,
+   "synth": {
+    "raw": {
+     "len_s": 0.56,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 204,
+     "tail30_ms": 325,
+     "tailEnergy20": 0.108,
+     "first30": 0.103,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.56,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 1.1,
+     "attack_ms": 204,
+     "tail30_ms": 325,
+     "tailEnergy20": 0.109,
+     "first30": 0.104
+    },
+    "score": 27.2,
+    "gain_db": -10.4,
+    "LUFS": -18.5,
+    "TP": -11.8
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.68,
+     "peak": 1.401,
+     "clip": 358,
+     "onset_ms": 0,
+     "attack_ms": 30,
+     "tail30_ms": 365,
+     "tailEnergy20": 0,
+     "first30": 0.156,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.56,
+     "peak": 1.401,
+     "clip": 349,
+     "onset_ms": 0.5,
+     "attack_ms": 29,
+     "tail30_ms": 365,
+     "tailEnergy20": 0,
+     "first30": 0.145
+    },
+    "score": 25.4,
+    "gain_db": -10.2,
+    "LUFS": -18.5,
+    "TP": -7.6
+   },
+   "wired": "el"
+  },
+  "click": {
+   "len_s": 0.07,
+   "synth": {
+    "raw": {
+     "len_s": 0.07,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 0,
+     "tail30_ms": 40,
+     "tailEnergy20": 0,
+     "first30": 0.993,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.07,
+     "peak": 0.666,
+     "clip": 0,
+     "onset_ms": 0.3,
+     "attack_ms": 0,
+     "tail30_ms": 45,
+     "tailEnergy20": 0,
+     "first30": 0.991
+    },
+    "score": 2.3,
+    "gain_db": 4.6,
+    "LUFS": -20.4,
+    "TP": -1.9
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.326,
+     "clip": 11,
+     "onset_ms": 77.4,
+     "attack_ms": 13,
+     "tail30_ms": 45,
+     "tailEnergy20": 0,
+     "first30": 0.977,
+     "floor_db": -39.3
+    },
+    "cut": {
+     "len_s": 0.07,
+     "peak": 1.326,
+     "clip": 11,
+     "onset_ms": 5,
+     "attack_ms": 15,
+     "tail30_ms": 30,
+     "tailEnergy20": 0,
+     "first30": 0.981
+    },
+    "score": 30.2,
+    "gain_db": 1.7,
+    "LUFS": -22.6,
+    "TP": -1.6
+   },
+   "wired": "synth"
+  },
+  "coin": {
+   "len_s": 0.32,
+   "synth": {
+    "raw": {
+     "len_s": 0.32,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.3,
+     "attack_ms": 70,
+     "tail30_ms": 230,
+     "tailEnergy20": 0.005,
+     "first30": 0.202,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.32,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.8,
+     "attack_ms": 69,
+     "tail30_ms": 230,
+     "tailEnergy20": 0.005,
+     "first30": 0.196
+    },
+    "score": 12,
+    "gain_db": -6.4,
+    "LUFS": -18.5,
+    "TP": -8
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 0.959,
+     "clip": 0,
+     "onset_ms": 0,
+     "attack_ms": 5,
+     "tail30_ms": 195,
+     "tailEnergy20": 0,
+     "first30": 0.763,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.32,
+     "peak": 0.959,
+     "clip": 0,
+     "onset_ms": 1,
+     "attack_ms": 4,
+     "tail30_ms": 195,
+     "tailEnergy20": 0,
+     "first30": 0.771
+    },
+    "score": 9.8,
+    "gain_db": -2.2,
+    "LUFS": -18.4,
+    "TP": -2.2
+   },
+   "wired": "el"
+  },
+  "counter": {
+   "len_s": 0.32,
+   "synth": {
+    "raw": {
+     "len_s": 0.32,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 75,
+     "tail30_ms": 210,
+     "tailEnergy20": 0.002,
+     "first30": 0.095,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.32,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.5,
+     "attack_ms": 74,
+     "tail30_ms": 210,
+     "tailEnergy20": 0.002,
+     "first30": 0.085
+    },
+    "score": 10.7,
+    "gain_db": -4.7,
+    "LUFS": -18.4,
+    "TP": -4.7
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.193,
+     "clip": 10,
+     "onset_ms": 0,
+     "attack_ms": 10,
+     "tail30_ms": 140,
+     "tailEnergy20": 0,
+     "first30": 0.595,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.32,
+     "peak": 1.193,
+     "clip": 9,
+     "onset_ms": 0.6,
+     "attack_ms": 9,
+     "tail30_ms": 140,
+     "tailEnergy20": 0,
+     "first30": 0.593
+    },
+    "score": 7.2,
+    "gain_db": -3,
+    "LUFS": -18.5,
+    "TP": -2
+   },
+   "wired": "el"
+  },
+  "crit": {
+   "len_s": 0.38,
+   "synth": {
+    "raw": {
+     "len_s": 0.38,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 5,
+     "tail30_ms": 290,
+     "tailEnergy20": 0,
+     "first30": 0.332,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.38,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.5,
+     "attack_ms": 5,
+     "tail30_ms": 290,
+     "tailEnergy20": 0,
+     "first30": 0.323
+    },
+    "score": 14.5,
+    "gain_db": -5.1,
+    "LUFS": -18.4,
+    "TP": -6.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.356,
+     "clip": 88,
+     "onset_ms": 0,
+     "attack_ms": 30,
+     "tail30_ms": 195,
+     "tailEnergy20": 0,
+     "first30": 0.333,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.38,
+     "peak": 1.356,
+     "clip": 82,
+     "onset_ms": 0.7,
+     "attack_ms": 29,
+     "tail30_ms": 195,
+     "tailEnergy20": 0,
+     "first30": 0.319
+    },
+    "score": 11.5,
+    "gain_db": -3.3,
+    "LUFS": -18.5,
+    "TP": -1.6
+   },
+   "wired": "el"
+  },
+  "cutlass_1": {
+   "len_s": 0.2,
+   "synth": {
+    "raw": {
+     "len_s": 0.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 5,
+     "tail30_ms": 185,
+     "tailEnergy20": 0.006,
+     "first30": 0.513,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.2,
+     "peak": 0.889,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 5,
+     "tail30_ms": 185,
+     "tailEnergy20": 0.005,
+     "first30": 0.504
+    },
+    "score": 9.8,
+    "gain_db": -4.2,
+    "LUFS": -18.4,
+    "TP": -4.9
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 0.086,
+     "clip": 0,
+     "onset_ms": 0,
+     "attack_ms": 5,
+     "tail30_ms": 280,
+     "tailEnergy20": 0,
+     "first30": 0.347,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.2,
+     "peak": 0.086,
+     "clip": 0,
+     "onset_ms": 0.8,
+     "attack_ms": 4,
+     "tail30_ms": 185,
+     "tailEnergy20": 0.032,
+     "first30": 0.356
+    },
+    "score": 12.4,
+    "gain_db": 28.5,
+    "LUFS": -22.1,
+    "TP": -1.8
+   },
+   "wired": "synth"
+  },
+  "cutlass_2": {
+   "len_s": 0.2,
+   "synth": {
+    "raw": {
+     "len_s": 0.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 10,
+     "tail30_ms": 180,
+     "tailEnergy20": 0.006,
+     "first30": 0.515,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.2,
+     "peak": 0.882,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 10,
+     "tail30_ms": 180,
+     "tailEnergy20": 0.005,
+     "first30": 0.504
+    },
+    "score": 9.5,
+    "gain_db": -4.2,
+    "LUFS": -18.5,
+    "TP": -5.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.387,
+     "clip": 19,
+     "onset_ms": 0,
+     "attack_ms": 0,
+     "tail30_ms": 40,
+     "tailEnergy20": 0,
+     "first30": 0.994,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.2,
+     "peak": 1.387,
+     "clip": 13,
+     "onset_ms": 0.4,
+     "attack_ms": 0,
+     "tail30_ms": 45,
+     "tailEnergy20": 0,
+     "first30": 0.993
+    },
+    "score": 2.6,
+    "gain_db": 1.9,
+    "LUFS": -22.6,
+    "TP": -2
+   },
+   "wired": "el"
+  },
+  "cutlass_3": {
+   "len_s": 0.2,
+   "synth": {
+    "raw": {
+     "len_s": 0.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 5,
+     "tail30_ms": 185,
+     "tailEnergy20": 0.006,
+     "first30": 0.517,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.6,
+     "attack_ms": 4,
+     "tail30_ms": 180,
+     "tailEnergy20": 0.005,
+     "first30": 0.512
+    },
+    "score": 9.5,
+    "gain_db": -4.1,
+    "LUFS": -18.5,
+    "TP": -5.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 0.68,
+     "clip": 0,
+     "onset_ms": 0,
+     "attack_ms": 5,
+     "tail30_ms": 165,
+     "tailEnergy20": 0,
+     "first30": 0.535,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.2,
+     "peak": 0.68,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 5,
+     "tail30_ms": 165,
+     "tailEnergy20": 0.001,
+     "first30": 0.52
+    },
+    "score": 8.3,
+    "gain_db": 2.1,
+    "LUFS": -18.6,
+    "TP": -1.4
+   },
+   "wired": "el"
+  },
+  "death_cut": {
+   "len_s": 0.4,
+   "synth": {
+    "raw": {
+     "len_s": 0.4,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 17,
+     "attack_ms": 48,
+     "tail30_ms": 290,
+     "tailEnergy20": 0.004,
+     "first30": 0.009,
+     "floor_db": -34
+    },
+    "cut": {
+     "len_s": 0.388,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 45,
+     "tail30_ms": 295,
+     "tailEnergy20": 0.004,
+     "first30": 0.009
+    },
+    "score": 42.9,
+    "gain_db": -2,
+    "LUFS": -18.4,
+    "TP": -3.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.412,
+     "clip": 40,
+     "onset_ms": 0,
+     "attack_ms": 90,
+     "tail30_ms": 260,
+     "tailEnergy20": 0,
+     "first30": 0.194,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.4,
+     "peak": 1.412,
+     "clip": 37,
+     "onset_ms": 1,
+     "attack_ms": 89,
+     "tail30_ms": 260,
+     "tailEnergy20": 0.001,
+     "first30": 0.19
+    },
+    "score": 13.9,
+    "gain_db": -8,
+    "LUFS": -18.3,
+    "TP": -4.3
+   },
+   "wired": "el"
+  },
+  "death_pieces": {
+   "len_s": 1.5,
+   "synth": {
+    "raw": {
+     "len_s": 1.5,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 735,
+     "tail30_ms": 435,
+     "tailEnergy20": 0,
+     "first30": 0.063,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.5,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.8,
+     "attack_ms": 734,
+     "tail30_ms": 435,
+     "tailEnergy20": 0,
+     "first30": 0.06
+    },
+    "score": 21.8,
+    "gain_db": -4.3,
+    "LUFS": -18.1,
+    "TP": -5.7
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.48,
+     "peak": 1.513,
+     "clip": 482,
+     "onset_ms": 1.2,
+     "attack_ms": 89,
+     "tail30_ms": 760,
+     "tailEnergy20": 0,
+     "first30": 0.02,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.48,
+     "peak": 1.513,
+     "clip": 482,
+     "onset_ms": 1.8,
+     "attack_ms": 88,
+     "tail30_ms": 760,
+     "tailEnergy20": 0,
+     "first30": 0.026
+    },
+    "score": 47.8,
+    "gain_db": -7.6,
+    "LUFS": -18.8,
+    "TP": -4.4
+   },
+   "wired": "synth"
+  },
+  "death_splash": {
+   "len_s": 1.2,
+   "synth": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 4,
+     "tail30_ms": 800,
+     "tailEnergy20": 0,
+     "first30": 0.309,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.9,
+     "attack_ms": 4,
+     "tail30_ms": 800,
+     "tailEnergy20": 0,
+     "first30": 0.305
+    },
+    "score": 40.1,
+    "gain_db": 2.9,
+    "LUFS": -20,
+    "TP": -1.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 1.249,
+     "clip": 106,
+     "onset_ms": 0.1,
+     "attack_ms": 10,
+     "tail30_ms": 625,
+     "tailEnergy20": 0,
+     "first30": 0.266,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.2,
+     "peak": 1.249,
+     "clip": 101,
+     "onset_ms": 1,
+     "attack_ms": 9,
+     "tail30_ms": 625,
+     "tailEnergy20": 0,
+     "first30": 0.265
+    },
+    "score": 33.4,
+    "gain_db": -3.3,
+    "LUFS": -18.2,
+    "TP": -1.7
+   },
+   "wired": "el"
+  },
+  "defeat": {
+   "len_s": 1.7,
+   "synth": {
+    "raw": {
+     "len_s": 1.7,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5.7,
+     "attack_ms": 924,
+     "tail30_ms": 685,
+     "tailEnergy20": 0.179,
+     "first30": 0.018,
+     "floor_db": -28.1
+    },
+    "cut": {
+     "len_s": 1.699,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 925,
+     "tail30_ms": 685,
+     "tailEnergy20": 0.179,
+     "first30": 0.018
+    },
+    "score": 84.6,
+    "gain_db": -6.1,
+    "LUFS": -17.9,
+    "TP": -7.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.68,
+     "peak": 1.479,
+     "clip": 797,
+     "onset_ms": 0.8,
+     "attack_ms": 189,
+     "tail30_ms": 990,
+     "tailEnergy20": 0,
+     "first30": 0.02,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.68,
+     "peak": 1.479,
+     "clip": 797,
+     "onset_ms": 1.1,
+     "attack_ms": 189,
+     "tail30_ms": 990,
+     "tailEnergy20": 0,
+     "first30": 0.019
+    },
+    "score": 65.5,
+    "gain_db": -6.9,
+    "LUFS": -18.3,
+    "TP": -3.8
+   },
+   "wired": "el"
+  },
+  "dodge": {
+   "len_s": 0.24,
+   "synth": {
+    "raw": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 21.2,
+     "attack_ms": 94,
+     "tail30_ms": 115,
+     "tailEnergy20": 0.032,
+     "first30": 0.02,
+     "floor_db": -34.4
+    },
+    "cut": {
+     "len_s": 0.224,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 95,
+     "tail30_ms": 110,
+     "tailEnergy20": 0.025,
+     "first30": 0.02
+    },
+    "score": 35.7,
+    "gain_db": -3.6,
+    "LUFS": -18.4,
+    "TP": -4.2
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.102,
+     "clip": 13,
+     "onset_ms": 10.7,
+     "attack_ms": 44,
+     "tail30_ms": 120,
+     "tailEnergy20": 0,
+     "first30": 0.079,
+     "floor_db": -31.3
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 1.102,
+     "clip": 13,
+     "onset_ms": 5,
+     "attack_ms": 40,
+     "tail30_ms": 125,
+     "tailEnergy20": 0,
+     "first30": 0.079
+    },
+    "score": 36.3,
+    "gain_db": -1.3,
+    "LUFS": -18.8,
+    "TP": -1.8
+   },
+   "wired": "synth"
+  },
+  "enemydeath_1": {
+   "len_s": 0.45,
+   "synth": {
+    "raw": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 5,
+     "tail30_ms": 245,
+     "tailEnergy20": 0,
+     "first30": 0.544,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 4,
+     "tail30_ms": 245,
+     "tailEnergy20": 0,
+     "first30": 0.527
+    },
+    "score": 12.3,
+    "gain_db": -0.9,
+    "LUFS": -18.4,
+    "TP": -2.3
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.057,
+     "clip": 1,
+     "onset_ms": 0,
+     "attack_ms": 5,
+     "tail30_ms": 165,
+     "tailEnergy20": 0,
+     "first30": 0.552,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 1.057,
+     "clip": 1,
+     "onset_ms": 0.7,
+     "attack_ms": 4,
+     "tail30_ms": 165,
+     "tailEnergy20": 0,
+     "first30": 0.542
+    },
+    "score": 8.3,
+    "gain_db": 7.2,
+    "LUFS": -22.1,
+    "TP": -1.6
+   },
+   "wired": "el"
+  },
+  "enemydeath_2": {
+   "len_s": 0.5,
+   "synth": {
+    "raw": {
+     "len_s": 0.5,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 2,
+     "attack_ms": 308,
+     "tail30_ms": 115,
+     "tailEnergy20": 0.006,
+     "first30": 0.058,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.5,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 2.5,
+     "attack_ms": 308,
+     "tail30_ms": 115,
+     "tailEnergy20": 0.006,
+     "first30": 0.058
+    },
+    "score": 6.5,
+    "gain_db": -5.6,
+    "LUFS": -18.5,
+    "TP": -7.1
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.383,
+     "clip": 2224,
+     "onset_ms": 0,
+     "attack_ms": 85,
+     "tail30_ms": 340,
+     "tailEnergy20": 0.003,
+     "first30": 0.069,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.48,
+     "peak": 1.275,
+     "clip": 2184,
+     "onset_ms": 0.4,
+     "attack_ms": 85,
+     "tail30_ms": 340,
+     "tailEnergy20": 0.003,
+     "first30": 0.062
+    },
+    "score": 61.8,
+    "gain_db": -14.8,
+    "LUFS": -18.4,
+    "TP": -13.1
+   },
+   "wired": "synth"
+  },
+  "enemydeath_3": {
+   "len_s": 0.45,
+   "synth": {
+    "raw": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 175,
+     "tail30_ms": 185,
+     "tailEnergy20": 0,
+     "first30": 0.168,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 1.1,
+     "attack_ms": 174,
+     "tail30_ms": 185,
+     "tailEnergy20": 0,
+     "first30": 0.161
+    },
+    "score": 9.3,
+    "gain_db": -2,
+    "LUFS": -18.5,
+    "TP": -3.6
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.415,
+     "clip": 1785,
+     "onset_ms": 0,
+     "attack_ms": 5,
+     "tail30_ms": 215,
+     "tailEnergy20": 0,
+     "first30": 0.319,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.45,
+     "peak": 1.385,
+     "clip": 1744,
+     "onset_ms": 0.3,
+     "attack_ms": 5,
+     "tail30_ms": 215,
+     "tailEnergy20": 0,
+     "first30": 0.307
+    },
+    "score": 46.5,
+    "gain_db": -10.6,
+    "LUFS": -18.4,
+    "TP": -8.2
+   },
+   "wired": "synth"
+  },
+  "enemyhit_1": {
+   "len_s": 0.24,
+   "synth": {
+    "raw": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 0,
+     "tail30_ms": 230,
+     "tailEnergy20": 0.002,
+     "first30": 0.528,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.5,
+     "attack_ms": 5,
+     "tail30_ms": 215,
+     "tailEnergy20": 0.002,
+     "first30": 0.515
+    },
+    "score": 11,
+    "gain_db": -4,
+    "LUFS": -18.5,
+    "TP": -4.9
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 0.903,
+     "clip": 0,
+     "onset_ms": 0,
+     "attack_ms": 0,
+     "tail30_ms": 155,
+     "tailEnergy20": 0,
+     "first30": 0.934,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 0.748,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 5,
+     "tail30_ms": 185,
+     "tailEnergy20": 0.001,
+     "first30": 0.926
+    },
+    "score": 9.3,
+    "gain_db": 5.1,
+    "LUFS": -21.3,
+    "TP": -1.9
+   },
+   "wired": "el"
+  },
+  "enemyhit_2": {
+   "len_s": 0.24,
+   "synth": {
+    "raw": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 0,
+     "tail30_ms": 225,
+     "tailEnergy20": 0.002,
+     "first30": 0.521,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.4,
+     "attack_ms": 5,
+     "tail30_ms": 215,
+     "tailEnergy20": 0.002,
+     "first30": 0.505
+    },
+    "score": 11,
+    "gain_db": -4,
+    "LUFS": -18.5,
+    "TP": -5.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.356,
+     "clip": 204,
+     "onset_ms": 10.5,
+     "attack_ms": 25,
+     "tail30_ms": 160,
+     "tailEnergy20": 0,
+     "first30": 0.575,
+     "floor_db": -28
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 1.356,
+     "clip": 204,
+     "onset_ms": 5,
+     "attack_ms": 25,
+     "tail30_ms": 160,
+     "tailEnergy20": 0.001,
+     "first30": 0.575
+    },
+    "score": 45.2,
+    "gain_db": -1.5,
+    "LUFS": -19.8,
+    "TP": -1.9
+   },
+   "wired": "synth"
+  },
+  "enemyhit_3": {
+   "len_s": 0.24,
+   "synth": {
+    "raw": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.1,
+     "attack_ms": 0,
+     "tail30_ms": 220,
+     "tailEnergy20": 0.002,
+     "first30": 0.525,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.6,
+     "attack_ms": 9,
+     "tail30_ms": 210,
+     "tailEnergy20": 0.002,
+     "first30": 0.515
+    },
+    "score": 10.7,
+    "gain_db": -4.1,
+    "LUFS": -18.5,
+    "TP": -5.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.071,
+     "clip": 7,
+     "onset_ms": 0,
+     "attack_ms": 20,
+     "tail30_ms": 235,
+     "tailEnergy20": 0,
+     "first30": 0.406,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 1.071,
+     "clip": 7,
+     "onset_ms": 0.7,
+     "attack_ms": 19,
+     "tail30_ms": 205,
+     "tailEnergy20": 0.004,
+     "first30": 0.391
+    },
+    "score": 10.8,
+    "gain_db": 0.6,
+    "LUFS": -19.6,
+    "TP": -1.7
+   },
+   "wired": "synth"
+  },
+  "fincut": {
+   "len_s": 0.42,
+   "synth": {
+    "raw": {
+     "len_s": 0.42,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 12.4,
+     "attack_ms": 53,
+     "tail30_ms": 230,
+     "tailEnergy20": 0,
+     "first30": 0.021,
+     "floor_db": -34.5
+    },
+    "cut": {
+     "len_s": 0.413,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 40,
+     "tail30_ms": 240,
+     "tailEnergy20": 0,
+     "first30": 0.021
+    },
+    "score": 38.7,
+    "gain_db": -1.2,
+    "LUFS": -18.4,
+    "TP": -2.6
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.571,
+     "clip": 1085,
+     "onset_ms": 0,
+     "attack_ms": 45,
+     "tail30_ms": 155,
+     "tailEnergy20": 0,
+     "first30": 0.307,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.42,
+     "peak": 1.571,
+     "clip": 1079,
+     "onset_ms": 0.4,
+     "attack_ms": 45,
+     "tail30_ms": 155,
+     "tailEnergy20": 0,
+     "first30": 0.301
+    },
+    "score": 29.4,
+    "gain_db": -6,
+    "LUFS": -18.4,
+    "TP": -1.6
+   },
+   "wired": "el"
+  },
+  "gun_1": {
+   "len_s": 0.24,
+   "synth": {
+    "raw": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 0,
+     "tail30_ms": 155,
+     "tailEnergy20": 0,
+     "first30": 0.717,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 0.857,
+     "clip": 0,
+     "onset_ms": 0.5,
+     "attack_ms": 4,
+     "tail30_ms": 150,
+     "tailEnergy20": 0,
+     "first30": 0.701
+    },
+    "score": 7.5,
+    "gain_db": -0.8,
+    "LUFS": -18.4,
+    "TP": -2.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.62,
+     "clip": 137,
+     "onset_ms": 0,
+     "attack_ms": 0,
+     "tail30_ms": 105,
+     "tailEnergy20": 0,
+     "first30": 0.965,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 1.62,
+     "clip": 106,
+     "onset_ms": 0.7,
+     "attack_ms": 4,
+     "tail30_ms": 100,
+     "tailEnergy20": 0,
+     "first30": 0.962
+    },
+    "score": 7.7,
+    "gain_db": -3,
+    "LUFS": -21,
+    "TP": -1.2
+   },
+   "wired": "synth"
+  },
+  "gun_2": {
+   "len_s": 0.24,
+   "synth": {
+    "raw": {
+     "len_s": 0.24,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 0,
+     "tail30_ms": 160,
+     "tailEnergy20": 0,
+     "first30": 0.713,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 0.852,
+     "clip": 0,
+     "onset_ms": 0.5,
+     "attack_ms": 5,
+     "tail30_ms": 155,
+     "tailEnergy20": 0,
+     "first30": 0.701
+    },
+    "score": 7.8,
+    "gain_db": -1.1,
+    "LUFS": -18.4,
+    "TP": -2.9
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.48,
+     "peak": 1.357,
+     "clip": 305,
+     "onset_ms": 1.3,
+     "attack_ms": 34,
+     "tail30_ms": 60,
+     "tailEnergy20": 0,
+     "first30": 0.477,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.24,
+     "peak": 1.357,
+     "clip": 305,
+     "onset_ms": 2.1,
+     "attack_ms": 33,
+     "tail30_ms": 60,
+     "tailEnergy20": 0,
+     "first30": 0.489
+    },
+    "score": 9.2,
+    "gain_db": -4,
+    "LUFS": -18.5,
+    "TP": -1.9
+   },
+   "wired": "synth"
+  },
+  "heal": {
+   "len_s": 0.42,
+   "synth": {
+    "raw": {
+     "len_s": 0.42,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.5,
+     "attack_ms": 125,
+     "tail30_ms": 265,
+     "tailEnergy20": 0.048,
+     "first30": 0.092,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.42,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 1.4,
+     "attack_ms": 124,
+     "tail30_ms": 265,
+     "tailEnergy20": 0.048,
+     "first30": 0.093
+    },
+    "score": 18.1,
+    "gain_db": -7.8,
+    "LUFS": -18.5,
+    "TP": -9.2
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.68,
+     "peak": 0.724,
+     "clip": 0,
+     "onset_ms": 0,
+     "attack_ms": 25,
+     "tail30_ms": 380,
+     "tailEnergy20": 0,
+     "first30": 0.294,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.42,
+     "peak": 0.724,
+     "clip": 0,
+     "onset_ms": 1.8,
+     "attack_ms": 23,
+     "tail30_ms": 375,
+     "tailEnergy20": 0.002,
+     "first30": 0.323
+    },
+    "score": 18.9,
+    "gain_db": -0.8,
+    "LUFS": -18.4,
+    "TP": -3.8
+   },
+   "wired": "synth"
+  },
+  "levelup": {
+   "len_s": 0.85,
+   "synth": {
+    "raw": {
+     "len_s": 0.85,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.8,
+     "attack_ms": 244,
+     "tail30_ms": 390,
+     "tailEnergy20": 0,
+     "first30": 0.078,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.85,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 1.3,
+     "attack_ms": 244,
+     "tail30_ms": 390,
+     "tailEnergy20": 0,
+     "first30": 0.079
+    },
+    "score": 19.6,
+    "gain_db": -10.7,
+    "LUFS": -18.5,
+    "TP": -12.1
+   },
+   "el": {
+    "raw": {
+     "len_s": 0.88,
+     "peak": 1.391,
+     "clip": 336,
+     "onset_ms": 0,
+     "attack_ms": 20,
+     "tail30_ms": 585,
+     "tailEnergy20": 0,
+     "first30": 0.1,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 0.85,
+     "peak": 1.391,
+     "clip": 330,
+     "onset_ms": 0.7,
+     "attack_ms": 19,
+     "tail30_ms": 585,
+     "tailEnergy20": 0,
+     "first30": 0.096
+    },
+    "score": 36,
+    "gain_db": -10.8,
+    "LUFS": -18.5,
+    "TP": -8.2
+   },
+   "wired": "synth"
+  },
+  "sig_keel": {
+   "len_s": 1.1,
+   "synth": {
+    "raw": {
+     "len_s": 1.1,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 6.2,
+     "attack_ms": 324,
+     "tail30_ms": 555,
+     "tailEnergy20": 0,
+     "first30": 0.042,
+     "floor_db": -29.9
+    },
+    "cut": {
+     "len_s": 1.099,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 330,
+     "tail30_ms": 550,
+     "tailEnergy20": 0,
+     "first30": 0.042
+    },
+    "score": 58.2,
+    "gain_db": -6.1,
+    "LUFS": -18,
+    "TP": -7.2
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 1.424,
+     "clip": 431,
+     "onset_ms": 0,
+     "attack_ms": 475,
+     "tail30_ms": 275,
+     "tailEnergy20": 0,
+     "first30": 0.046,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.1,
+     "peak": 1.424,
+     "clip": 425,
+     "onset_ms": 1,
+     "attack_ms": 474,
+     "tail30_ms": 275,
+     "tailEnergy20": 0,
+     "first30": 0.045
+    },
+    "score": 22.4,
+    "gain_db": -11.3,
+    "LUFS": -18.2,
+    "TP": -8.5
+   },
+   "wired": "el"
+  },
+  "sig_moon": {
+   "len_s": 1.2,
+   "synth": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 3.2,
+     "attack_ms": 357,
+     "tail30_ms": 370,
+     "tailEnergy20": 0,
+     "first30": 0.06,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 3.2,
+     "attack_ms": 357,
+     "tail30_ms": 370,
+     "tailEnergy20": 0,
+     "first30": 0.06
+    },
+    "score": 18.8,
+    "gain_db": -5.8,
+    "LUFS": -18.1,
+    "TP": -7.2
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 1.584,
+     "clip": 2693,
+     "onset_ms": 0,
+     "attack_ms": 65,
+     "tail30_ms": 860,
+     "tailEnergy20": 0,
+     "first30": 0.055,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.2,
+     "peak": 1.584,
+     "clip": 2690,
+     "onset_ms": 0.6,
+     "attack_ms": 64,
+     "tail30_ms": 860,
+     "tailEnergy20": 0,
+     "first30": 0.053
+    },
+    "score": 96.9,
+    "gain_db": -11.7,
+    "LUFS": -18.3,
+    "TP": -7.4
+   },
+   "wired": "synth"
+  },
+  "sig_sky": {
+   "len_s": 1.6,
+   "synth": {
+    "raw": {
+     "len_s": 1.6,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 7.8,
+     "attack_ms": 617,
+     "tail30_ms": 805,
+     "tailEnergy20": 0.006,
+     "first30": 0.024,
+     "floor_db": -28.7
+    },
+    "cut": {
+     "len_s": 1.597,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 625,
+     "tail30_ms": 795,
+     "tailEnergy20": 0.006,
+     "first30": 0.024
+    },
+    "score": 72.4,
+    "gain_db": -6.3,
+    "LUFS": -18.3,
+    "TP": -7.5
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.6,
+     "peak": 1.537,
+     "clip": 2533,
+     "onset_ms": 0,
+     "attack_ms": 310,
+     "tail30_ms": 1280,
+     "tailEnergy20": 0.099,
+     "first30": 0.01,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.6,
+     "peak": 1.537,
+     "clip": 2533,
+     "onset_ms": 0.7,
+     "attack_ms": 309,
+     "tail30_ms": 1260,
+     "tailEnergy20": 0.099,
+     "first30": 0.01
+    },
+    "score": 123.6,
+    "gain_db": -12.9,
+    "LUFS": -17.8,
+    "TP": -9.6
+   },
+   "wired": "synth"
+  },
+  "sig_smoke": {
+   "len_s": 1.1,
+   "synth": {
+    "raw": {
+     "len_s": 1.1,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 4.2,
+     "attack_ms": 331,
+     "tail30_ms": 315,
+     "tailEnergy20": 0,
+     "first30": 0.089,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.1,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 4.2,
+     "attack_ms": 331,
+     "tail30_ms": 315,
+     "tailEnergy20": 0,
+     "first30": 0.089
+    },
+    "score": 16.2,
+    "gain_db": -3.1,
+    "LUFS": -18.8,
+    "TP": -4.6
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.2,
+     "peak": 1.37,
+     "clip": 188,
+     "onset_ms": 0,
+     "attack_ms": 405,
+     "tail30_ms": 365,
+     "tailEnergy20": 0,
+     "first30": 0.028,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.1,
+     "peak": 1.37,
+     "clip": 188,
+     "onset_ms": 1.9,
+     "attack_ms": 403,
+     "tail30_ms": 365,
+     "tailEnergy20": 0,
+     "first30": 0.031
+    },
+    "score": 22,
+    "gain_db": -8.4,
+    "LUFS": -18.8,
+    "TP": -6.1
+   },
+   "wired": "synth"
+  },
+  "thunder1": {
+   "len_s": 2,
+   "synth": {
+    "raw": {
+     "len_s": 2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.2,
+     "attack_ms": 80,
+     "tail30_ms": 1390,
+     "tailEnergy20": 0,
+     "first30": 0.104,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 2,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 0.7,
+     "attack_ms": 79,
+     "tail30_ms": 1390,
+     "tailEnergy20": 0,
+     "first30": 0.1
+    },
+    "score": 69.5,
+    "gain_db": -0.7,
+    "LUFS": -21.3,
+    "TP": -1.4
+   },
+   "el": {
+    "raw": {
+     "len_s": 2,
+     "peak": 1.25,
+     "clip": 73,
+     "onset_ms": 0,
+     "attack_ms": 465,
+     "tail30_ms": 850,
+     "tailEnergy20": 0,
+     "first30": 0.067,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 2,
+     "peak": 1.25,
+     "clip": 73,
+     "onset_ms": 1.4,
+     "attack_ms": 464,
+     "tail30_ms": 850,
+     "tailEnergy20": 0,
+     "first30": 0.073
+    },
+    "score": 44,
+    "gain_db": -4.4,
+    "LUFS": -18.8,
+    "TP": -2.9
+   },
+   "wired": "el"
+  },
+  "thunder2": {
+   "len_s": 1.8,
+   "synth": {
+    "raw": {
+     "len_s": 1.8,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 29.3,
+     "attack_ms": 271,
+     "tail30_ms": 1310,
+     "tailEnergy20": 0.003,
+     "first30": 0.007,
+     "floor_db": -33.1
+    },
+    "cut": {
+     "len_s": 1.776,
+     "peak": 0.89,
+     "clip": 0,
+     "onset_ms": 5,
+     "attack_ms": 250,
+     "tail30_ms": 1330,
+     "tailEnergy20": 0.003,
+     "first30": 0.007
+    },
+    "score": 96.6,
+    "gain_db": 2.5,
+    "LUFS": -19.4,
+    "TP": -1.9
+   },
+   "el": {
+    "raw": {
+     "len_s": 1.76,
+     "peak": 1.056,
+     "clip": 35,
+     "onset_ms": 0,
+     "attack_ms": 105,
+     "tail30_ms": 885,
+     "tailEnergy20": 0,
+     "first30": 0.045,
+     "floor_db": -90
+    },
+    "cut": {
+     "len_s": 1.76,
+     "peak": 1.056,
+     "clip": 35,
+     "onset_ms": 1.7,
+     "attack_ms": 103,
+     "tail30_ms": 885,
+     "tailEnergy20": 0,
+     "first30": 0.053
+    },
+    "score": 45,
+    "gain_db": -1.5,
+    "LUFS": -18.4,
+    "TP": -1.9
+   },
+   "wired": "el"
+  }
+ }
+}

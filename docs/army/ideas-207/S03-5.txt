@@ -1,0 +1,100 @@
+G06-02 | 5 | Y | cheese cannon is funny
+G11-31 | 6 | N | boat not happy, funny
+G09-48 | 4 | N | sketch to eclipse meh
+G15-40 | 3 | N | math quiz, boring
+G03-44 | 4 | Y | glitchy number, eh
+G12-45 | 6 | Y | black hole logo, cool
+G10-19 | 5 | N | rainbow fish, ok
+G16-01 | 6 | N | running joke, funny
+G05-19 | 5 | N | fog creepy, slow
+G16-36 | 6 | Y | ring shockwave, captain lying lol
+G10-43 | 4 | N | chest odds, meh
+G10-14 | 2 | N | begging for discord
+G16-12 | 6 | Y | island roasting my hair
+G13-08 | 4 | N | lore, boring
+G02-28 | 7 | Y | Dave therapy skit, funny
+G11-20 | 4 | N | bait twist, meh
+G12-04 | 4 | N | creak sounds ok
+G05-11 | 6 | Y | mystery door, creepy hook
+G14-30 | 4 | N | guess, boring visual
+G10-04 | 6 | Y | cracking screen cool
+G12-49 | 2 | N | nothing happens
+G05-07 | 5 | N | creepy but slow
+G03-40 | 3 | N | boring choice
+G06-33 | 6 | Y | red eye opening, creepy
+G04-20 | 4 | N | eh
+G05-16 | 5 | N | comment reply, ok
+G03-13 | 4 | N | rod tier list meh
+G17-30 | 7 | Y | wave says my name, funny
+G15-28 | 3 | N | boring puzzle
+G02-21 | 7 | Y | fish through crack, lol
+G02-09 | 6 | Y | anglerfish glow strong
+G19-19 | 5 | N | okay reaction
+G11-40 | 6 | N | chest lying, funny
+G17-27 | 7 | Y | bamboo vs sea king, funny
+G15-48 | 3 | N | comment reply boring
+G16-43 | 4 | N | eh
+G04-13 | 3 | N | boring
+G03-49 | 4 | N | galleon luck, meh
+G19-23 | 5 | N | creepy-ish
+G07-22 | 3 | N | rod prices, boring
+G13-39 | 4 | N | weapon reveal boring
+G01-02 | 5 | Y | fruit pick, funny
+G08-33 | 6 | Y | eclipse vs warden, guess
+G17-18 | 6 | Y | rod saying not ready, funny
+G14-49 | 5 | Y | number wins, cool
+G19-30 | 4 | N | ok
+G11-03 | 5 | N | chest rating, meh
+G04-22 | 7 | Y | fake-out coins, funny
+G05-37 | 5 | N | versus meh
+G05-06 | 6 | Y | which ghost, fun
+G09-31 | 4 | N | bug, meh
+G04-24 | 5 | N | ok
+G18-28 | 6 | Y | teeth grow, funny
+G15-44 | 4 | N | text-only
+G14-23 | 5 | N | eh
+G08-43 | 4 | N | wave ratings meh
+G11-46 | 6 | Y | hat joke, funny
+G10-23 | 3 | N | text only
+G02-40 | 5 | N | wet joke, ok
+G13-09 | 5 | N | creepy slow
+G20-35 | 6 | N | cook funny
+G15-47 | 3 | N | logo rating boring
+G03-43 | 5 | N | luck timeline ok
+G03-26 | 4 | N | luck number meh
+G09-42 | 4 | N | boss compare meh
+G09-27 | 5 | Y | eclipse whale strong
+G15-43 | 3 | N | boring
+G20-24 | 4 | N | creepy-warm, meh
+G15-50 | 4 | N | versus meh
+G10-07 | 4 | N | hook timing meh
+G20-30 | 6 | Y | glow colours, fun
+G16-27 | 5 | N | boot joke ok
+G06-28 | 4 | N | wreck, meh
+G10-44 | 7 | Y | boss on fishing line, funny
+G12-37 | 3 | N | counting boring
+G18-16 | 3 | N | boring
+G16-22 | 5 | N | eye watching, ok
+G08-13 | 5 | Y | "not a name" lol
+G09-38 | 5 | Y | rewind, ok
+G02-01 | 6 | Y | which one is yours, lol
+G12-44 | 4 | N | bell answers bell, meh
+G20-19 | 5 | N | game aware, ok
+G02-25 | 6 | Y | sits in the middle, lol
+G09-50 | 4 | N | montage meh
+G20-02 | 4 | N | luck, meh
+G09-12 | 5 | Y | number explodes
+G12-06 | 3 | N | seal text-only
+G01-26 | 5 | N | bubble ok
+G19-10 | 4 | Y | screaming face
+G19-15 | 5 | Y | screaming at black hole
+G06-14 | 4 | N | meh
+G11-16 | 5 | N | meme ok
+G01-31 | 4 | N | too long
+G19-48 | 5 | Y | screaming, ok
+G06-26 | 7 | Y | wet bread lol
+G14-43 | 6 | Y | cracking sea, cool
+G14-39 | 6 | Y | zero boarders lol
+G18-30 | 4 | N | meh
+G19-38 | 6 | Y | nobody holding, lol
+G01-32 | 5 | N | fruit, ok

@@ -1,0 +1,6 @@
+const fs=require('fs');
+for(const d of fs.readdirSync('.').filter(x=>fs.existsSync(x+'/samples.json'))){const s=JSON.parse(fs.readFileSync(d+'/samples.json'));const [team,sl,mode]=d.split('_');let o=[];
+ if(team==='wild'){let ll=0;for(const x of s){if(x.log.length>ll){for(let i=ll;i<x.log.length;i++)o.push((x.ms/1000).toFixed(1)+':'+x.log[i]);ll=x.log.length}if(x.done&&!o.done){o.done=1;o.push((x.ms/1000).toFixed(1)+':DONE')}}o.push('auto='+s[s.length-1].auto+' taps='+s[s.length-1].taps)}
+ if(team==='skill'){let k=-1,ph='',r=0;for(const x of s){if(x.kills!==k){k=x.kills;o.push((x.ms/1000).toFixed(1)+':kills'+k)}if(x.phase!==ph){ph=x.phase;o.push((x.ms/1000).toFixed(1)+':'+ph)}if(x.round!==r){r=x.round;o.push((x.ms/1000).toFixed(1)+':ROUND'+r)}}o.push('auto='+s[s.length-1].auto+' hp='+s[s.length-1].hp+' minhp='+Math.min(...s.map(x=>x.hp)))}
+ if(team==='spectacle'){let ph='',f='';for(const x of s){if(x.ph!==ph){ph=x.ph;o.push((x.ms/1000).toFixed(1)+':'+ph)}const ff=x.figs.map(z=>z.split(':')[0]).join(',');if(ff!==f){f=ff;o.push((x.ms/1000).toFixed(1)+':['+ff+']')}}const L=s[s.length-1];o.push(JSON.stringify({sl:L.sl,ans:L.ans,pick:L.pick,bounty:L.bounty,auto:L.auto}))}
+ console.log(d+'\n   '+o.join(' | '))}

@@ -1,0 +1,357 @@
+{
+ "pageerror": 0,
+ "consoleError": 0,
+ "failedRequests": 0,
+ "details": {
+  "pageerror": [],
+  "console": [],
+  "failed": []
+ },
+ "stats": {
+  "figures": {
+   "wren": {
+    "kind": "crew",
+    "artH": 56,
+    "scale": 2,
+    "screenH": 112,
+    "frames": 8,
+    "colsRaw": 31,
+    "colsAfterMerge": 7,
+    "D_pixelsChanged": 1192,
+    "D_bigAreas": 5,
+    "D_pairContrastGain": [
+     14.7,
+     7.9,
+     7.6,
+     9.4,
+     -12.3,
+     -0.9,
+     7.7,
+     6.7,
+     10.2,
+     11
+    ],
+    "E_accent": "#b068ad",
+    "E_accentSharePct": 2.8,
+    "E_to": "#2fd6c3",
+    "G_accent": "#b068ad"
+   },
+   "sorrel": {
+    "kind": "crew",
+    "artH": 58,
+    "scale": 2,
+    "screenH": 116,
+    "frames": 8,
+    "colsRaw": 26,
+    "colsAfterMerge": 7,
+    "D_pixelsChanged": 1327,
+    "D_bigAreas": 4,
+    "D_pairContrastGain": [
+     6,
+     14,
+     7,
+     24.1,
+     7.6,
+     -9.5
+    ],
+    "E_accent": "#2f8d88",
+    "E_accentSharePct": 2.1,
+    "E_to": "#2fd6c3",
+    "G_accent": "#2f8d88"
+   },
+   "hero": {
+    "kind": "captain",
+    "artH": 58,
+    "scale": 2,
+    "screenH": 116,
+    "frames": 8,
+    "colsRaw": 37,
+    "colsAfterMerge": 7,
+    "D_pixelsChanged": 2081,
+    "D_bigAreas": 6,
+    "D_pairContrastGain": [
+     15.8,
+     23,
+     14.9,
+     7.4,
+     11.7,
+     7.5,
+     -6.1,
+     7.5,
+     6.9,
+     -0.3,
+     7.5,
+     -7.5,
+     7.9,
+     30.3
+    ],
+    "E_accent": "#17a79b",
+    "E_accentSharePct": 4.1,
+    "E_to": "#2fd6c3",
+    "G_accent": "#26ada1"
+   },
+   "m1_brawler": {
+    "kind": "regular",
+    "artH": 55,
+    "scale": 2,
+    "screenH": 110,
+    "frames": 8,
+    "colsRaw": 24,
+    "colsAfterMerge": 7,
+    "D_pixelsChanged": 1873,
+    "D_bigAreas": 5,
+    "D_pairContrastGain": [
+     36.1,
+     26.4,
+     6.1,
+     14.2,
+     5.1,
+     -11.1,
+     7.3,
+     -16.7,
+     7.7,
+     29.8
+    ],
+    "E_accent": "#73617b",
+    "E_accentSharePct": 3.2,
+    "E_to": "#8c3b36",
+    "G_accent": "#73617b"
+   },
+   "m1_gunner": {
+    "kind": "regular",
+    "artH": 57,
+    "scale": 2,
+    "screenH": 114,
+    "frames": 8,
+    "colsRaw": 31,
+    "colsAfterMerge": 7,
+    "D_pixelsChanged": 1206,
+    "D_bigAreas": 4,
+    "D_pairContrastGain": [
+     14.9,
+     7.4,
+     10.5,
+     -6.5,
+     7.7,
+     15.4
+    ],
+    "E_accent": "#b0522c",
+    "E_accentSharePct": 6.1,
+    "E_to": "#8c3b36",
+    "G_accent": "#b15530"
+   },
+   "m1_chief": {
+    "kind": "elite",
+    "artH": 68,
+    "scale": 2,
+    "screenH": 136,
+    "frames": 8,
+    "colsRaw": 25,
+    "colsAfterMerge": 7,
+    "D_pixelsChanged": 2342,
+    "D_bigAreas": 5,
+    "D_pairContrastGain": [
+     5.4,
+     8.9,
+     5.9,
+     13.9,
+     15.2,
+     -37.6,
+     29.5,
+     14.3,
+     28.3
+    ],
+    "E_accent": "#b13e34",
+    "E_accentSharePct": 10.2,
+    "E_to": "#7a3fd0",
+    "G_accent": "#aa3c32"
+   }
+  },
+  "treat": {
+   "A": {
+    "wren": {
+     "colours": 31,
+     "speckle0": 87
+    },
+    "sorrel": {
+     "colours": 26,
+     "speckle0": 89
+    },
+    "hero": {
+     "colours": 37,
+     "speckle0": 168
+    },
+    "m1_brawler": {
+     "colours": 24,
+     "speckle0": 108
+    },
+    "m1_gunner": {
+     "colours": 31,
+     "speckle0": 66
+    },
+    "m1_chief": {
+     "colours": 25,
+     "speckle0": 131
+    }
+   },
+   "B": {
+    "wren": {
+     "colours": 32,
+     "speckle0": 87
+    },
+    "sorrel": {
+     "colours": 27,
+     "speckle0": 89
+    },
+    "hero": {
+     "colours": 38,
+     "speckle0": 168
+    },
+    "m1_brawler": {
+     "colours": 25,
+     "speckle0": 108
+    },
+    "m1_gunner": {
+     "colours": 32,
+     "speckle0": 66
+    },
+    "m1_chief": {
+     "colours": 26,
+     "speckle0": 131
+    }
+   },
+   "C": {
+    "wren": {
+     "colours": 8,
+     "speckle0": 59
+    },
+    "sorrel": {
+     "colours": 8,
+     "speckle0": 59
+    },
+    "hero": {
+     "colours": 8,
+     "speckle0": 101
+    },
+    "m1_brawler": {
+     "colours": 8,
+     "speckle0": 93
+    },
+    "m1_gunner": {
+     "colours": 8,
+     "speckle0": 30
+    },
+    "m1_chief": {
+     "colours": 8,
+     "speckle0": 112
+    }
+   },
+   "D": {
+    "wren": {
+     "colours": 8,
+     "speckle0": 5
+    },
+    "sorrel": {
+     "colours": 8,
+     "speckle0": 2
+    },
+    "hero": {
+     "colours": 8,
+     "speckle0": 15
+    },
+    "m1_brawler": {
+     "colours": 8,
+     "speckle0": 13
+    },
+    "m1_gunner": {
+     "colours": 8,
+     "speckle0": 5
+    },
+    "m1_chief": {
+     "colours": 8,
+     "speckle0": 11
+    }
+   },
+   "E": {
+    "wren": {
+     "colours": 8,
+     "speckle0": 59
+    },
+    "sorrel": {
+     "colours": 8,
+     "speckle0": 59
+    },
+    "hero": {
+     "colours": 8,
+     "speckle0": 101
+    },
+    "m1_brawler": {
+     "colours": 8,
+     "speckle0": 93
+    },
+    "m1_gunner": {
+     "colours": 8,
+     "speckle0": 30
+    },
+    "m1_chief": {
+     "colours": 8,
+     "speckle0": 112
+    }
+   },
+   "F": {
+    "wren": {
+     "colours": 33,
+     "speckle0": 102
+    },
+    "sorrel": {
+     "colours": 28,
+     "speckle0": 110
+    },
+    "hero": {
+     "colours": 39,
+     "speckle0": 207
+    },
+    "m1_brawler": {
+     "colours": 26,
+     "speckle0": 139
+    },
+    "m1_gunner": {
+     "colours": 33,
+     "speckle0": 90
+    },
+    "m1_chief": {
+     "colours": 27,
+     "speckle0": 170
+    }
+   },
+   "G": {
+    "wren": {
+     "colours": 12,
+     "speckle0": 26
+    },
+    "sorrel": {
+     "colours": 12,
+     "speckle0": 37
+    },
+    "hero": {
+     "colours": 13,
+     "speckle0": 65
+    },
+    "m1_brawler": {
+     "colours": 14,
+     "speckle0": 70
+    },
+    "m1_gunner": {
+     "colours": 11,
+     "speckle0": 36
+    },
+    "m1_chief": {
+     "colours": 12,
+     "speckle0": 68
+    }
+   }
+  }
+ },
+ "pageErrors": [],
+ "people": []
+}

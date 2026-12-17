@@ -1,0 +1,110 @@
+/* SKILLS page (skills.js). Stage 1280 x 720; the shell owns y 0-60 and 644-720. Plates use the shell's 16 px frame recipe (SHELL.test.frame), set as CSS variables by skills.js. */
+#sk{position:absolute;left:0;top:0;width:1280px;height:720px;font-family:'Jersey 25',monospace;color:#F4F8FF;pointer-events:none;user-select:none;-webkit-user-select:none}
+#sk *{box-sizing:border-box}
+#sk .ink{text-shadow:3px 0 #05070F,-3px 0 #05070F,0 3px #05070F,0 -3px #05070F,3px 3px #05070F,-3px 3px #05070F,3px -3px #05070F,-3px -3px #05070F}
+#sk .ink2{text-shadow:2px 0 #05070F,-2px 0 #05070F,0 2px #05070F,0 -2px #05070F,2px 2px #05070F,-2px 2px #05070F,2px -2px #05070F,-2px -2px #05070F}
+.sk-bg{position:absolute;left:0;top:60px;width:1280px;height:584px;image-rendering:pixelated}
+.sk-pl{position:absolute;border:3px solid transparent;border-image:var(--sk-plate) 6 fill / 18px;image-rendering:pixelated;pointer-events:auto}
+.sk-btn{cursor:pointer}
+.sk-sh{box-shadow:0 5px 0 rgba(5,7,15,.55)}
+
+/* ---- the shelf (left) */
+.sk-col{left:8px;top:68px;width:456px;height:446px}
+.sk-head{position:absolute;left:14px;top:6px;font-size:28px;line-height:28px;color:#FFE27A;letter-spacing:1px}
+.sk-cnt{position:absolute;right:14px;top:8px;font-size:22px;line-height:24px;color:#B8C8F0}
+.sk-tabs{position:absolute;left:10px;top:40px;width:430px;height:38px}
+.sk-tab{position:absolute;top:0;width:104px;height:38px;border:3px solid transparent;border-image:var(--sk-off) 6 fill / 18px;image-rendering:pixelated;font-size:22px;line-height:28px;text-align:center;color:#B8C8F0;cursor:pointer;pointer-events:auto}
+.sk-tab.on{border-image-source:var(--sk-cast);color:#3A1A02}
+.sk-tab.on b{color:#7A3A04}
+.sk-tab b{font-weight:normal;color:#7F8DB8;margin-left:4px}
+.sk-grid{position:absolute;left:10px;top:84px;width:430px;height:348px}
+.sk-tile{position:absolute;width:212px;height:82px;border:3px solid transparent;border-image:var(--sk-t0) 6 fill / 18px;image-rendering:pixelated;cursor:pointer;pointer-events:auto;transition:none}
+.sk-tile .pic{position:absolute;left:4px;top:3px;width:198px;height:46px;background:#05070F 0 0 / 198px 102px no-repeat;background-position:0 -28px;image-rendering:pixelated;outline:3px solid #05070F}
+.sk-tile .nm{position:absolute;left:6px;top:52px;font-size:24px;line-height:22px;white-space:nowrap;color:#F4F8FF}
+.sk-tile .rw{position:absolute;right:4px;top:31px;padding:0 5px 1px;background:#05070F;font-size:16px;line-height:17px;letter-spacing:1px}
+.sk-tile .bd{position:absolute;right:-6px;top:-8px;image-rendering:pixelated}
+.sk-tile .lk{position:absolute;left:84px;top:6px;width:36px;height:39px;image-rendering:pixelated}
+.sk-tile .eq{position:absolute;left:-6px;top:-8px;padding:0 6px 1px;font-size:18px;line-height:18px;background:#05070F;color:#7CF09A;border:2px solid #7CF09A}
+.sk-tile.lock .pic{filter:brightness(.38) saturate(.35)}
+.sk-tile.lock .nm{color:#9AA6C8}
+.sk-tile.sel{transform:translateY(-3px);box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #05070F}
+.sk-tile:hover:not(.sel){filter:brightness(1.12)}
+.sk-tile.pop{animation:skpop .22s steps(4)}@keyframes skpop{0%{transform:scale(.94)}60%{transform:translateY(-5px)}100%{transform:translateY(-3px)}}
+
+/* ---- the screen (preview) */
+.sk-pv{left:470px;top:68px;width:664px;height:384px;border-image-source:var(--sk-screen)}
+.sk-scr{position:absolute;left:9px;top:9px;width:640px;height:360px;background:#05070F;overflow:hidden}
+.sk-scr video{position:absolute;image-rendering:pixelated}
+.sk-scr .v169{left:0;top:0;width:640px;height:360px}
+.sk-scr .vback{left:0;top:-140px;width:640px;height:1138px;filter:brightness(.28) saturate(.6)}
+.sk-scr .v916{left:219px;top:0;width:202px;height:360px;image-rendering:auto;outline:3px solid #05070F}
+.sk-tag{position:absolute;left:8px;top:8px;padding:0 8px 2px;font-size:20px;line-height:22px;border:3px solid #05070F;z-index:3}
+.sk-tag.real{background:#2FCB66;color:#06381A}.sk-tag.peek{background:#FF3C6E;color:#fff}
+.sk-wipe{position:absolute;left:0;width:640px;height:0;background:#05070F;z-index:4}
+.sk-wipe.t{top:0}.sk-wipe.b{bottom:0}
+.sk-wipe.go{animation:skwipe .26s steps(5)}@keyframes skwipe{0%{height:180px}40%{height:180px}100%{height:0}}
+.sk-tease{position:absolute;inset:0;z-index:5;display:none}
+.sk-tease.on{display:block}
+.sk-tease .dim{position:absolute;inset:0;background:rgba(5,7,15,.62)}
+.sk-tease .ch{position:absolute;left:-60px;width:760px;height:28px;image-rendering:pixelated;background-repeat:repeat-x;background-size:auto 28px}
+.sk-tease .ch.a{top:166px;transform:rotate(-17deg)}.sk-tease .ch.b{top:166px;transform:rotate(17deg)}
+.sk-tease .plate{position:absolute;left:150px;top:118px;width:340px;height:124px;border:3px solid transparent;border-image:var(--sk-red) 6 fill / 18px;text-align:center;padding-top:8px;color:#fff}
+.sk-tease .plate canvas{position:absolute;left:146px;top:-30px;width:48px;height:52px;image-rendering:pixelated}
+.sk-tease .plate .a{font-size:34px;line-height:34px;margin-top:20px}
+.sk-tease .plate .b{font-size:22px;line-height:24px;color:#FFE0E8}
+.sk-tease.on .ch{animation:skchain .3s steps(3)}@keyframes skchain{0%{width:0}100%{width:760px}}
+.sk-tease.on .plate{animation:skstamp .32s steps(5)}@keyframes skstamp{0%{transform:scale(2.2);opacity:0}50%{transform:scale(.92);opacity:1}100%{transform:none}}
+
+/* ---- numbers (right of the screen) */
+.sk-st{left:1140px;top:68px;width:136px;height:384px}
+.sk-st .hd{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:20px;line-height:20px;color:#B8C8F0}
+.sk-st .hd.plan{color:#FF9AB4}
+.sk-stat{position:absolute;left:8px;width:114px;height:84px;border:3px solid transparent;border-image:var(--sk-tile) 6 fill / 12px;text-align:center}
+.sk-stat i{display:block;font-style:normal;font-size:20px;line-height:20px;margin-top:2px;color:#9FB0DA;letter-spacing:1px}
+.sk-stat b{display:block;font-weight:normal;font-size:38px;line-height:36px;margin-top:0;color:#FFFFFF;white-space:nowrap}
+.sk-stat b.sm{font-size:24px;line-height:24px;margin-top:4px;white-space:normal}
+.sk-stat b.sm2{font-size:24px;line-height:24px;margin-top:6px;white-space:nowrap}
+.sk-stat b.md{font-size:32px;line-height:34px}
+.sk-stat.up b{color:#7CF09A}.sk-stat.dn b{color:#FF9AB4}
+.sk-stat em{display:block;font-style:normal;font-size:20px;line-height:18px}
+.sk-stat em.up{color:#7CF09A}.sk-stat em.dn{color:#FF9AB4}
+
+/* ---- name row */
+.sk-name{position:absolute;left:472px;top:454px;width:640px;height:64px;pointer-events:none}
+.sk-name .n{position:absolute;left:0;top:0;font-size:40px;line-height:36px;white-space:nowrap}
+.sk-pv .r{position:absolute;right:16px;top:16px;z-index:6;font-size:24px;line-height:26px;white-space:nowrap;padding:0 8px 2px;border:3px solid #05070F}
+.sk-name .l{position:absolute;left:0;top:38px;font-size:22px;line-height:24px;color:#DCE6FF;white-space:nowrap}
+.sk-act{position:absolute;left:1092px;top:456px;width:182px;height:58px;font-size:36px;line-height:46px;text-align:center;border-image-source:var(--sk-buy);color:#FFFFFF}
+.sk-act.in{border-image-source:var(--sk-off);color:#7CF09A;cursor:default}
+.sk-act.lk{left:952px;width:322px;border-image-source:var(--sk-red);color:#fff;font-size:22px;line-height:24px;padding:3px 10px 0 52px;text-align:left;cursor:default}
+.sk-act.lk canvas{position:absolute;left:10px;top:6px;width:30px;height:33px;image-rendering:pixelated}
+.sk-act.rdy{animation:skrdy 1s steps(8) infinite}@keyframes skrdy{0%,100%{filter:none;transform:none}50%{filter:brightness(1.18);transform:translateY(-3px)}}
+.sk-act.press{animation:none;transform:translateY(4px);box-shadow:0 1px 0 rgba(5,7,15,.55)}
+
+/* ---- the loadout (the fight's four cards, same place, same look) */
+.sk-lo{position:absolute;left:8px;top:520px;width:290px;height:118px}
+.sk-lo .t{position:absolute;left:8px;top:6px;font-size:30px;line-height:30px;color:#FFE27A}
+.sk-lo .s{position:absolute;left:8px;top:40px;width:272px;font-size:22px;line-height:24px;color:#DCE6FF;white-space:normal}
+.sk-card{top:520px;width:230px;height:118px;cursor:pointer}
+.sk-card .pic{position:absolute;left:5px;top:2px;width:214px;height:72px;background:#05070F 0 -19px / 214px 110px no-repeat;image-rendering:pixelated;outline:3px solid #05070F}
+.sk-card .slot{position:absolute;left:5px;top:2px;height:18px;padding:0 6px 0 4px;background:#05070F;font-size:16px;line-height:17px;color:#B8C8F0;letter-spacing:1px;white-space:nowrap;z-index:2}
+.sk-card .nm{position:absolute;left:0;right:0;top:75px;height:24px;text-align:center;font-size:28px;line-height:24px;color:#F4F8FF;white-space:nowrap}
+.sk-card .bar{position:absolute;left:5px;top:100px;width:214px;height:9px;background:#05070F;border:2px solid #05070F}
+.sk-card .bar u{position:absolute;left:0;top:0;bottom:0;width:100%}
+.sk-card.on{border-image-source:var(--sk-cast)}
+.sk-card.on .slot{background:#FFC440;color:#3A1A02}
+.sk-card.land{animation:skland .62s steps(8)}@keyframes skland{0%{transform:translateY(-26px) scaleY(1.12);filter:brightness(3)}25%{transform:translateY(8px) scale(1.06,.9);filter:brightness(2.2)}45%{transform:translateY(-4px)}65%{transform:none;filter:brightness(1.5)}100%{transform:none;filter:none}}
+.sk-old{position:absolute;top:520px;width:230px;height:118px;z-index:6;animation:skold .55s steps(8) forwards;pointer-events:none}
+@keyframes skold{0%{transform:none;opacity:1}100%{transform:translate(70px,120px) rotate(24deg);opacity:0}}
+.sk-fly{position:absolute;left:0;top:0;width:230px;height:118px;z-index:9;pointer-events:none}
+.sk-row{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+.sk-row.shk{animation:skshk .3s steps(6)}@keyframes skshk{0%{transform:translateY(8px)}20%{transform:translate(-6px,-4px)}40%{transform:translate(5px,4px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,1px)}100%{transform:none}}
+.sk-bit{position:absolute;z-index:10;pointer-events:none}
+.sk-ring{position:absolute;z-index:8;pointer-events:none;border:6px solid #fff}
+.sk-rays{position:absolute;z-index:0;pointer-events:none;image-rendering:pixelated}
+.sk-flash{position:absolute;left:0;top:60px;width:1280px;height:584px;z-index:20;pointer-events:none;opacity:0}
+.sk-flash.go{animation:skflash .2s steps(2)}@keyframes skflash{0%{opacity:.5}50%{opacity:.22}100%{opacity:0}}
+.sk-stamp{position:absolute;z-index:11;pointer-events:none;font-size:44px;line-height:44px;white-space:nowrap;animation:skstamp2 1.1s steps(10) forwards}
+@keyframes skstamp2{0%{transform:scale(2.4);opacity:0}15%{transform:scale(.9);opacity:1}25%{transform:none}80%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-24px)}}
+.sk-hint{position:absolute;left:0;right:0;top:-34px;text-align:center;font-size:22px;color:#FFE27A;display:none}
+.sk-more{position:absolute;left:14px;right:14px;bottom:10px;font-size:22px;line-height:24px;color:#B8C8F0}

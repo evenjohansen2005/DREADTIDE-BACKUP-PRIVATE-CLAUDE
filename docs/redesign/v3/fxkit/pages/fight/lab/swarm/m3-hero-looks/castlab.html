@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M3 cast lab</title><style>body{margin:0;background:#1B2350}canvas{image-rendering:pixelated}</style></head><body>
+<canvas id="c" width="1800" height="1300"></canvas>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script><script src="m3_items.js"></script>
+<script>
+PEOPLE.ready(function () { var X = document.getElementById('c').getContext('2d'); X.imageSmoothingEnabled = false;
+  var ids = Object.keys(M3I.COATS).concat(['salvager']), anims = ['idle', 'dash', 'flurry_c', 'victory'];
+  var k = 3, cw = 4 * 46 * k / 2;
+  ids.forEach(function (id, i) { var h = M3I.hero(id), col = i % 3, row = Math.floor(i / 3);
+    anims.forEach(function (a, j) { PEOPLE.draw(X, h, 40 + col * 600 + j * 140, 120 + row * 210 + 60, { size: 'stage', anim: a, tick: 1, k: 2 }); });
+    X.fillStyle = '#FFD23C'; X.font = '16px sans-serif'; X.fillText(id, 10 + col * 600, 205 + row * 210); });
+  window.DONE = PEOPLE.errors.slice() || []; window.READY = 1; });
+</script></body></html>

@@ -1,0 +1,82 @@
+{
+ "name": "diamond-legendary",
+ "url": "http://127.0.0.1:8765/fxkit/pages/fight/lab/slice2/index.html?chest=2&c2type=2&c2rarity=4&c2grade=3&c2seed=7&c2var=none",
+ "frames": 1178,
+ "fps": 30,
+ "seconds": 39.3,
+ "killAt": 2.033,
+ "claimClickAt": 5.4,
+ "cardAt": 28.067,
+ "choiceAt": 31.8,
+ "backAt": 32.3,
+ "firstBlowAt": 36.267,
+ "killToCard_s": 26.033,
+ "killToClaim_s": 3.367,
+ "plan": {
+  "type": "DIAMOND CHEST",
+  "rarity": "LEGENDARY",
+  "grade": "C",
+  "luck": 20743.052961035228,
+  "oneIn": 731,
+  "stage": 5,
+  "seed": 7,
+  "choice": "equip",
+  "claimed": "button",
+  "killToTake": 2233,
+  "killToClaim": 3400,
+  "killToCard": 26033,
+  "claimToCard": 22633,
+  "cardToChoice": 3767
+ },
+ "held": {
+  "id": "legendary",
+  "name": "THE NOONBLADE",
+  "power": 1210,
+  "rarity": 4,
+  "grade": 3
+ },
+ "weaponCard": {
+  "name": "THE NOONBLADE",
+  "word": "NOONBLADE",
+  "isNew": false,
+  "hasPic": true
+ },
+ "pageErrors": [],
+ "chest2Errors": [],
+ "sliceErrors": [],
+ "extErrors": [],
+ "log": [
+  [
+   "c2_on",
+   1
+  ],
+  [
+   "c2_roll",
+   "DIAMOND CHEST > LEGENDARY C stage 5 seed 7"
+  ],
+  [
+   "c2_take",
+   "DIAMOND CHEST"
+  ],
+  [
+   "c2_claim",
+   "button"
+  ],
+  [
+   "c2_card",
+   "LEGENDARY C x20,743 1 in 731"
+  ],
+  [
+   "c2_choice",
+   "equip"
+  ],
+  [
+   "c2_done",
+   "equip"
+  ],
+  [
+   "c2_first",
+   "+402% 147 > 738"
+  ]
+ ]
+}

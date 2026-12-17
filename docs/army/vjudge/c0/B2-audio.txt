@@ -1,0 +1,6 @@
+B2: length 7.9 s; loudness I:         -15.3 LUFS Peak:       -1.1 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.76- 3.16 s: Whatever you do, don't look down.
+ 3.18- 3.80 s: [heartbeat]
+ 5.12- 6.36 s: [glass shattering]
+ 6.44- 7.90 s: [water splashing]

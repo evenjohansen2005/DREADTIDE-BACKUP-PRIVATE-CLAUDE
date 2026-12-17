@@ -1,0 +1,7 @@
+B01: length 8.8 s; loudness I:         -13.7 LUFS Peak:       -1.4 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.20- 1.40 s: The calamity chest opened.
+ 2.32- 4.24 s: A small black hole sat on my deck.
+ 5.36- 5.64 s: Fine.
+ 5.70- 6.96 s: [glass shattering]
+ 6.96- 8.76 s: [explosion]

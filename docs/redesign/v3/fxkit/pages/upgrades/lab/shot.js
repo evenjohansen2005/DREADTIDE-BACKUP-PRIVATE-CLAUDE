@@ -1,0 +1,4 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 900 } }); const e = []; p.on('pageerror', x => e.push(String(x)));
+  for (const [q, f] of [['?m=crew', 'crew.png'], ['?m=close', 'close_a.png'], ['?m=tiers&ids=hull,ram,sternart,keel,belt,anchor,shields,mizzensail,foresail', 'tiers3.png'], ['?m=tiers&ids=swivel,blackflag,winch,deckguns,bell,mortar,maproom,bunks,hold,tank', 'tiers4.png'], ['?m=tiers&ids=figure,gundeck,nest,mainsail', 'tiers1.png'], ['?m=tiers&ids=lantern,tree,nets,bowchaser,vault,cabin,rudder', 'tiers2.png']]) { await p.goto('http://127.0.0.1:8765/fxkit/pages/upgrades/lab/lab.html' + q); await p.waitForFunction('window.LAB_READY'); await p.waitForTimeout(500); await p.screenshot({ path: __dirname + '/' + f, fullPage: true }); }
+  console.log('errors', JSON.stringify(e)); await b.close(); })();

@@ -1,0 +1,13 @@
+A04 | 6.2 | 3 | 6 | 6 | Y | Y | Y | 7.0 the wall of monster crew faces, creepy | 0.0-1.9 dark, galleon barely moves, just text | omg the crew is creepy
+A05 | 3.4 | 6 | 6 | 6 | N | N | Y | 6.6 the door blasts open, monsters pour out | 1.0-3.9 same door, only text changes | wait whats behind the 7th door
+A06 | 3.4 | 6 | 5 | 5 | N | N | N | 6.6 door opens with monster shadows | 1.0-3.9 same door as the last one, repeats A05 | same door again, boring now
+A07 | 5.1 | 4 | 5 | 6 | N | N | N | 4.1 green fire shots from the boat | 0.0-1.9 grey and slow, nothing scary happens | 8/10 is generous but the boat is cool
+A08 | 6.7 | 6 | 8 | 8 | Y | Y | Y | 1.0 the eye goes red and the screen flashes orange | 6.5-7.5 the 10/10 repeat and then the ad cuts in | that eye is so creepy i cant
+A09 | 4.0 | 7 | 6 | 5 | N | N | N | 0.1 the eye with the counting numbers | 3.0-5.0 chests and loot UI, too confusing | wait what is calamity
+A01 | 6.2 | 7 | 7 | 7 | Y | Y | Y | 5.4 TOO LATE as the whale covers the moon | 6.6-7.0 the Dread Tide ad slate | NOBODY LOOK UP omg
+A02 | 6.2 | 6 | 6 | 6 | N | N | N | 5.4 TOO LATE with the big black whale | 0.0-0.4 ship and OKAY text feel slow | same as the other whale one
+A03 | 6.0 | 7 | 6 | 7 | Y | Y | Y | 4.8 the whale is the moon now, creepy | 1.9-3.2 whale just sits there, nothing happens | the whale is the moon now omg
+TOP | A08 | the glowing eye turns red and looks right at you, creepy and fast
+TOP | A03 | the moon vanishing and the whale becoming the moon is a huge creepy hook
+TOP | A01 | NOBODY LOOK UP plus TOO LATE is a scary hook that makes me stay
+FIX | A05 | cut the 2 seconds of same door, open the monsters sooner with a jump scare

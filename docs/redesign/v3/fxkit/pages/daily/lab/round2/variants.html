@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#111;font-family:'Jersey 25'}canvas{display:block;margin:0 0 8px 0}</style></head><body>
+<script src="../round1/daily.js"></script>
+<script>
+/* ROUND 2: four layout variations for "which day am I on, what do I get, what comes tomorrow". Rough stills made from the round-1 sprites. Day 3 of 7, streak 2, 2 of 30. */
+var A = PAGE_DAILY.test.art(), INK = '#1E1430', CREAM = '#FFF3D6';
+var BELI = ['50K', '100K', '250K', '400K', '750K', '1.25M', '2.5M'];
+function mkc(name) { var c = document.createElement('canvas'); c.width = 1280; c.height = 720; c.id = name; document.body.appendChild(c); var x = c.getContext('2d'); x.imageSmoothingEnabled = false; return x; }
+function bg(x, hor, tide) {
+  var sky = ['#3E3470', '#5E4084', '#8A4E8A', '#B85F82', '#E8866E', '#F6B77A', '#FBE0A0'], i, h = (hor - 60) / sky.length;
+  for (i = 0; i < sky.length; i++) { x.fillStyle = sky[i]; x.fillRect(0, 60 + Math.floor(i * h), 1280, Math.ceil(h) + 1); }
+  var sea = ['#6A5E98', '#525C96', '#42609A', '#386C98', '#347C96', '#48989C']; h = (tide - hor) / sea.length;
+  for (i = 0; i < sea.length; i++) { x.fillStyle = sea[i]; x.fillRect(0, hor + Math.floor(i * h), 1280, Math.ceil(h) + 1); }
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, tide, 1280, 4); x.fillStyle = '#B48C6C'; x.fillRect(0, tide + 4, 1280, 24); x.fillStyle = '#E4C490'; x.fillRect(0, tide + 28, 1280, 720);
+}
+function shell(x, name) { x.fillStyle = '#0E0A1C'; x.fillRect(0, 0, 1280, 60); x.fillRect(0, 644, 1280, 76); t(x, 'SHELL: COUNTERS', 640, 42, 28, '#6A6488', 'center', 1); t(x, 'SHELL: HOME · FIGHT · JOBS · REROLLS · TRAIN · [DAILY] · MORE', 640, 694, 28, '#6A6488', 'center', 1); t(x, name, 16, 42, 28, '#FFD25A', 'left', 1); }
+function s(x, img, cx, by, a) { if (a) x.globalAlpha = a; x.drawImage(img, Math.round(cx - img.width * 2), by - img.height * 4, img.width * 4, img.height * 4); x.globalAlpha = 1; }
+function t(x, str, px, py, size, col, al, plain) { x.font = size + "px 'Jersey 25'"; x.textAlign = al || 'center'; if (!plain) { x.lineJoin = 'miter'; x.strokeStyle = INK; x.lineWidth = 8; x.strokeText(str, px, py); } x.fillStyle = col || CREAM; x.fillText(str, px, py); }
+function plate(x, l, tp, w, h, col) { x.fillStyle = INK; x.fillRect(l - 4, tp - 4, w + 8, h + 12); x.fillStyle = col || '#6B4530'; x.fillRect(l, tp, w, h); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(l, tp, w, 4); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(l, tp + h - 4, w, 4); }
+function rew(x, cxp, y, d, size, dim) { var w = x.measureText(BELI[d]).width; x.globalAlpha = dim ? .6 : 1; x.drawImage(A.icon.beli, cxp - 74, y - 28, 36, 36); t(x, BELI[d], cxp - 34, y, size, CREAM, 'left', 1); x.drawImage(A.icon.rolls, cxp + 26, y - 28, 36, 36); t(x, 'x' + (d + 1), cxp + 66, y, size, CREAM, 'left', 1); x.globalAlpha = 1; }
+function tick(x, px, py) { x.fillStyle = INK; x.fillRect(px - 20, py - 20, 40, 40); x.fillStyle = '#2E8E84'; x.fillRect(px - 16, py - 16, 32, 32); x.fillStyle = '#FFFFFF'; [[-10, 0], [-6, 4], [-2, 8], [2, 4], [6, 0], [10, -4]].forEach(function (p) { x.fillRect(px + p[0] - 2, py + p[1] - 4, 6, 6); }); }
+function head(x) { plate(x, 16, 72, 300, 60); t(x, 'DAILY REWARD', 166, 118, 44, CREAM, 'center', 1); t(x, 'STREAK: 2 DAYS IN A ROW', 20, 172, 32, '#FFE0A8', 'left'); t(x, 'EVERY DAY IN A ROW PAYS MORE', 20, 202, 24, CREAM, 'left'); }
+function isle(x, hor) { s(x, A.island, 1130, hor + 0); s(x, A.crowned[0], 1150, hor - 60); t(x, 'DAY 2 OF 30', 1100, hor + 44, 32, CREAM); t(x, 'THE BIG CHEST: 30 GEMS', 1100, hor + 74, 24, '#FFE0A8'); }
+var SX = [80, 240, 408, 584, 760, 944, 1152], KIND = ['BOTTLE', 'BARREL', 'CLAM', 'CRATE', 'CHEST', 'CANNON', 'ROYAL CHEST'];
+
+/* A: A ROW ON THE BEACH. every day's own thing stands on its station; a plaque under each */
+(function () { var x = mkc('A'); bg(x, 228, 440); shell(x, 'A: THE ROW OF SEVEN ON THE BEACH'); head(x); isle(x, 228); s(x, A.sun, 784, 250);
+  for (var d = 0; d < 7; d++) { var img = d === 6 ? A.royal[0] : A.cont[d][d < 2 ? 2 : 0], st = d < 2 ? 'c' : d === 2 ? 't' : d === 3 ? 'n' : 'l';
+    if (st === 't') { x.fillStyle = CREAM; for (var r = 0; r < 12; r++) { var a = r * Math.PI / 6; for (var k = 60; k < 130; k += 8) x.fillRect(SX[d] + Math.cos(a) * k - 4, 480 + Math.sin(a) * k * .8 - 4, 8, 8); } }
+    s(x, img, SX[d], 552, st === 'l' ? .55 : st === 'c' ? .7 : 1);
+    plate(x, SX[d] - 82, 564, 164, 68, st === 't' ? '#8A5A34' : st === 'c' ? '#4A3A44' : '#6B4530'); if (st === 't') { x.strokeStyle = CREAM; x.lineWidth = 4; x.strokeRect(SX[d] - 86, 560, 172, 80); }
+    t(x, 'DAY ' + (d + 1), SX[d], 590, 26, st === 't' ? '#FFFFFF' : CREAM, 'center', 1); rew(x, SX[d], 624, d, 26, st === 'l');
+    if (st === 'c') tick(x, SX[d], 500); if (st === 't') t(x, 'TAP TO OPEN', SX[d], 420, 34, '#FFFFFF'); if (st === 'n') { t(x, 'TOMORROW', SX[d], 392, 24, CREAM); t(x, 'IN 13H 20M', SX[d], 418, 24, '#C8FFF4'); } }
+})();
+/* B: STEPPING STONES out to the island (the round-1 route, now numbered) */
+(function () { var x = mkc('B'); bg(x, 228, 500); shell(x, 'B: SEVEN STEPPING STONES TO THE ISLAND'); head(x); isle(x, 228); s(x, A.sun, 784, 250);
+  for (var d = 6; d >= 0; d--) { var tt = d / 6, px = 150 + 860 * Math.pow(tt, .9), py = 480 - 200 * Math.pow(tt, .75), st = d < 2 ? 'c' : d === 2 ? 't' : d === 3 ? 'n' : 'l';
+    s(x, A.rock[Math.min(5, d)], px, py + 12); t(x, 'DAY ' + (d + 1), px, py - A.rock[Math.min(5, d)].height * 4 - 30, 24, st === 't' ? '#FFFFFF' : CREAM); x.font = "24px 'Jersey 25'"; rew(x, px, py + 44, d, 24, st === 'l'); if (st === 'c') tick(x, px, py - 50); }
+  s(x, A.turtle[0], 470, 420); s(x, A.cont[2][0], 520, 610); t(x, 'TAP TO OPEN', 520, 480, 34, '#FFFFFF');
+})();
+/* C: THE PIER. seven planks at the bottom carry the days; only TODAY'S thing and the DAY 7 prize stand on the beach */
+(function () { var x = mkc('C'); bg(x, 228, 420); shell(x, 'C: PLANKS OF A PIER, ONE BIG THING TODAY'); head(x); isle(x, 228); s(x, A.sun, 784, 250);
+  x.fillStyle = INK; x.fillRect(0, 528, 1280, 116); x.fillStyle = '#4A2C1E'; x.fillRect(0, 532, 1280, 112);
+  for (var d = 0; d < 7; d++) { var px = 96 + d * 181, st = d < 2 ? 'c' : d === 2 ? 't' : d === 3 ? 'n' : 'l';
+    plate(x, px - 84, 540, 168, 92, st === 't' ? '#9A6A44' : st === 'c' ? '#4A3A44' : '#6B4530'); if (st === 't') { x.strokeStyle = CREAM; x.lineWidth = 4; x.strokeRect(px - 88, 536, 176, 104); }
+    t(x, st === 't' ? 'TODAY · DAY 3' : st === 'n' ? 'DAY 4 · 13H 20M' : 'DAY ' + (d + 1), px, 568, 24, st === 't' ? '#FFFFFF' : CREAM, 'center', 1); x.font = "26px 'Jersey 25'"; rew(x, px, 614, d, 26, st === 'l'); if (st === 'c') tick(x, px + 60, 552); }
+  x.fillStyle = CREAM; for (var r = 0; r < 12; r++) { var a = r * Math.PI / 6; for (var k = 70; k < 150; k += 8) x.fillRect(458 + Math.cos(a) * k - 4, 440 + Math.sin(a) * k * .8 - 4, 8, 8); }
+  s(x, A.cont[2][0], 458, 520); t(x, 'TAP TO OPEN', 458, 372, 36, '#FFFFFF'); s(x, A.royal[0], 1182, 524, .8); t(x, 'DAY 7 PRIZE', 1182, 318, 24, CREAM);
+})();
+/* D: A CALENDAR CARVED ON A WRECK. the hull is the board, the clam lies beside it */
+(function () { var x = mkc('D'); bg(x, 228, 440); shell(x, 'D: A CALENDAR CARVED ON A WRECK'); isle(x, 228); s(x, A.sun, 900, 250);
+  x.fillStyle = INK; x.fillRect(28, 96, 728, 536); x.fillStyle = '#5A3A2A'; x.fillRect(32, 100, 720, 528); for (var i = 0; i < 6; i++) { x.fillStyle = '#4A2C1E'; x.fillRect(32, 100 + i * 88, 720, 4); }
+  t(x, 'DAILY REWARD', 392, 150, 44, CREAM, 'center', 1); t(x, 'STREAK: 2 DAYS IN A ROW', 392, 186, 28, '#FFE0A8', 'center', 1);
+  for (var d = 0; d < 7; d++) { var col = d % 4, row = d >> 2, px = 124 + col * 176 + (row ? 88 : 0), py = 216 + row * 196, st = d < 2 ? 'c' : d === 2 ? 't' : d === 3 ? 'n' : 'l';
+    plate(x, px - 80, py, 160, 172, st === 't' ? '#9A6A44' : st === 'c' ? '#3E2E36' : '#6B4530'); if (st === 't') { x.strokeStyle = CREAM; x.lineWidth = 4; x.strokeRect(px - 84, py - 4, 168, 184); }
+    t(x, 'DAY ' + (d + 1), px, py + 32, 28, CREAM, 'center', 1); x.drawImage(A.icon.beli, px - 60, py + 56, 36, 36); t(x, BELI[d], px - 18, py + 84, 28, CREAM, 'left', 1); x.drawImage(A.icon.rolls, px - 60, py + 104, 36, 36); t(x, 'x' + (d + 1), px - 18, py + 132, 28, CREAM, 'left', 1);
+    if (st === 'c') tick(x, px + 50, py + 30); if (st === 'n') t(x, 'IN 13H 20M', px, py + 164, 22, '#C8FFF4', 'center', 1); if (st === 't') t(x, 'TODAY', px, py + 164, 24, '#FFFFFF', 'center', 1); }
+  s(x, A.cont[2][0], 1000, 600); t(x, 'TAP TO OPEN', 1000, 440, 36, '#FFFFFF');
+})();
+window.DONE = true;
+</script></body></html>

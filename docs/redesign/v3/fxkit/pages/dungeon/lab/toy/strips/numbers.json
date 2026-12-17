@@ -1,0 +1,598 @@
+{
+ "boons": {
+  "A": {
+   "picked": 1,
+   "words": [],
+   "errors": []
+  },
+  "B": {
+   "picked": 1,
+   "words": [],
+   "errors": []
+  },
+  "C": {
+   "picked": 1,
+   "words": [],
+   "errors": []
+  }
+ },
+ "changed": {
+  "errors": []
+ },
+ "end": {
+  "st": {
+   "kept": 57,
+   "dropped": 57,
+   "by": [
+    31,
+    14,
+    8,
+    3,
+    1,
+    0
+   ]
+  },
+  "errors": []
+ },
+ "played": {
+  "1": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 22.1
+    },
+    {
+     "floor": 2,
+     "s": 20.6
+    },
+    {
+     "floor": 3,
+     "s": 19.2
+    }
+   ],
+   "endT": 89.9,
+   "kills": 43,
+   "escaped": 0,
+   "taps": 12,
+   "perfect": 5,
+   "autoPicks": 0,
+   "boons": {
+    "split": 1,
+    "burn": 1,
+    "chain": 0
+   },
+   "hitTappedPerfect": {
+    "n": 5,
+    "avg": 295,
+    "digitPx": 100
+   },
+   "hitTappedPlain": {
+    "n": 8,
+    "avg": 70,
+    "digitPx": 56
+   },
+   "hitAuto": {
+    "n": 17,
+    "avg": 90,
+    "digitPx": 65
+   },
+   "dropped": 74,
+   "kept": 74,
+   "inFlight": 0,
+   "byRarity": [
+    41,
+    17,
+    9,
+    6,
+    1,
+    0
+   ],
+   "realClicks": 14,
+   "pageClicksSeen": 14,
+   "maxWordsInGame": 3,
+   "wordsSeen": [
+    "SPLIT",
+    "BURN",
+    "CHAIN"
+   ],
+   "fpsAvgMin": 60,
+   "fpsAvgMean": 60,
+   "errors": [],
+   "uiWords": [
+    "DIVE",
+    "1",
+    "2",
+    "3",
+    "A",
+    "B",
+    "C",
+    "P1",
+    "P2"
+   ]
+  },
+  "2": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 20.8
+    },
+    {
+     "floor": 2,
+     "s": 20.4
+    },
+    {
+     "floor": 3,
+     "s": 14
+    }
+   ],
+   "endT": 83.2,
+   "kills": 35,
+   "escaped": 0,
+   "taps": 10,
+   "perfect": 6,
+   "autoPicks": 0,
+   "boons": {
+    "split": 1,
+    "burn": 0,
+    "chain": 1
+   },
+   "hitTappedPerfect": {
+    "n": 6,
+    "avg": 328,
+    "digitPx": 100
+   },
+   "hitTappedPlain": {
+    "n": 7,
+    "avg": 47,
+    "digitPx": 57
+   },
+   "hitAuto": {
+    "n": 16,
+    "avg": 84,
+    "digitPx": 52
+   },
+   "dropped": 69,
+   "kept": 69,
+   "inFlight": 0,
+   "byRarity": [
+    38,
+    13,
+    9,
+    8,
+    1,
+    0
+   ],
+   "realClicks": 12,
+   "pageClicksSeen": 12,
+   "maxWordsInGame": 3,
+   "wordsSeen": [
+    "SPLIT",
+    "BURN",
+    "CHAIN"
+   ],
+   "fpsAvgMin": 59.8,
+   "fpsAvgMean": 60,
+   "errors": [],
+   "uiWords": [
+    "DIVE",
+    "1",
+    "2",
+    "3",
+    "A",
+    "B",
+    "C",
+    "P1",
+    "P2"
+   ]
+  },
+  "3": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 23.1
+    },
+    {
+     "floor": 2,
+     "s": 23.4
+    },
+    {
+     "floor": 3,
+     "s": 17
+    }
+   ],
+   "endT": 92.2,
+   "kills": 39,
+   "escaped": 0,
+   "taps": 31,
+   "perfect": 15,
+   "autoPicks": 0,
+   "boons": {
+    "split": 0,
+    "burn": 1,
+    "chain": 1
+   },
+   "hitTappedPerfect": {
+    "n": 15,
+    "avg": 373,
+    "digitPx": 100
+   },
+   "hitTappedPlain": {
+    "n": 16,
+    "avg": 40,
+    "digitPx": 47
+   },
+   "hitAuto": {
+    "n": 1,
+    "avg": 140,
+    "digitPx": 75
+   },
+   "dropped": 89,
+   "kept": 89,
+   "inFlight": 0,
+   "byRarity": [
+    47,
+    21,
+    18,
+    1,
+    1,
+    1
+   ],
+   "realClicks": 33,
+   "pageClicksSeen": 33,
+   "maxWordsInGame": 3,
+   "wordsSeen": [
+    "SPLIT",
+    "BURN",
+    "CHAIN"
+   ],
+   "fpsAvgMin": 59.8,
+   "fpsAvgMean": 60,
+   "errors": [],
+   "uiWords": [
+    "DIVE",
+    "1",
+    "2",
+    "3",
+    "A",
+    "B",
+    "C",
+    "P1",
+    "P2"
+   ]
+  }
+ },
+ "hands": {
+  "1": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 21.2
+    },
+    {
+     "floor": 2,
+     "s": 21.1
+    },
+    {
+     "floor": 3,
+     "s": 16.4
+    }
+   ],
+   "endT": 93.2,
+   "kills": 42,
+   "escaped": 0,
+   "taps": 0,
+   "perfect": 0,
+   "autoPicks": 2,
+   "boons": {
+    "split": 1,
+    "burn": 1,
+    "chain": 0
+   },
+   "hitTappedPerfect": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitTappedPlain": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitAuto": {
+    "n": 32,
+    "avg": 85,
+    "digitPx": 60
+   },
+   "dropped": 69,
+   "kept": 69,
+   "inFlight": 0,
+   "byRarity": [
+    34,
+    18,
+    11,
+    4,
+    1,
+    1
+   ],
+   "finished": true,
+   "errors": []
+  },
+  "2": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 19.2
+    },
+    {
+     "floor": 2,
+     "s": 20.8
+    },
+    {
+     "floor": 3,
+     "s": 16.4
+    }
+   ],
+   "endT": 91.3,
+   "kills": 34,
+   "escaped": 0,
+   "taps": 0,
+   "perfect": 0,
+   "autoPicks": 2,
+   "boons": {
+    "split": 1,
+    "burn": 1,
+    "chain": 0
+   },
+   "hitTappedPerfect": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitTappedPlain": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitAuto": {
+    "n": 34,
+    "avg": 81,
+    "digitPx": 60
+   },
+   "dropped": 59,
+   "kept": 59,
+   "inFlight": 0,
+   "byRarity": [
+    31,
+    13,
+    7,
+    7,
+    0,
+    1
+   ],
+   "finished": true,
+   "errors": []
+  },
+  "3": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 20.9
+    },
+    {
+     "floor": 2,
+     "s": 21
+    },
+    {
+     "floor": 3,
+     "s": 16.7
+    }
+   ],
+   "endT": 93.2,
+   "kills": 36,
+   "escaped": 1,
+   "taps": 0,
+   "perfect": 0,
+   "autoPicks": 2,
+   "boons": {
+    "split": 1,
+    "burn": 1,
+    "chain": 0
+   },
+   "hitTappedPerfect": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitTappedPlain": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitAuto": {
+    "n": 34,
+    "avg": 81,
+    "digitPx": 60
+   },
+   "dropped": 61,
+   "kept": 61,
+   "inFlight": 0,
+   "byRarity": [
+    32,
+    14,
+    8,
+    5,
+    2,
+    0
+   ],
+   "finished": true,
+   "errors": []
+  }
+ },
+ "handsP2": {
+  "1": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 13
+    },
+    {
+     "floor": 2,
+     "s": 13
+    },
+    {
+     "floor": 3,
+     "s": 13.2
+    }
+   ],
+   "endT": 69.5,
+   "kills": 25,
+   "escaped": 0,
+   "taps": 0,
+   "perfect": 0,
+   "autoPicks": 2,
+   "boons": {
+    "split": 1,
+    "burn": 1,
+    "chain": 0
+   },
+   "hitTappedPerfect": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitTappedPlain": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitAuto": {
+    "n": 21,
+    "avg": 86,
+    "digitPx": 57
+   },
+   "dropped": 42,
+   "kept": 42,
+   "inFlight": 0,
+   "byRarity": [
+    25,
+    7,
+    7,
+    2,
+    0,
+    1
+   ],
+   "finished": true,
+   "errors": []
+  },
+  "2": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 11.6
+    },
+    {
+     "floor": 2,
+     "s": 12.9
+    },
+    {
+     "floor": 3,
+     "s": 13
+    }
+   ],
+   "endT": 67.5,
+   "kills": 19,
+   "escaped": 0,
+   "taps": 0,
+   "perfect": 0,
+   "autoPicks": 2,
+   "boons": {
+    "split": 1,
+    "burn": 1,
+    "chain": 0
+   },
+   "hitTappedPerfect": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitTappedPlain": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitAuto": {
+    "n": 22,
+    "avg": 83,
+    "digitPx": 57
+   },
+   "dropped": 34,
+   "kept": 34,
+   "inFlight": 0,
+   "byRarity": [
+    18,
+    7,
+    4,
+    3,
+    2,
+    0
+   ],
+   "finished": true,
+   "errors": []
+  },
+  "3": {
+   "floors": [
+    {
+     "floor": 1,
+     "s": 12.8
+    },
+    {
+     "floor": 2,
+     "s": 12.7
+    },
+    {
+     "floor": 3,
+     "s": 13.3
+    }
+   ],
+   "endT": 69.4,
+   "kills": 21,
+   "escaped": 0,
+   "taps": 0,
+   "perfect": 0,
+   "autoPicks": 2,
+   "boons": {
+    "split": 1,
+    "burn": 1,
+    "chain": 0
+   },
+   "hitTappedPerfect": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitTappedPlain": {
+    "n": 0,
+    "avg": 0,
+    "digitPx": 0
+   },
+   "hitAuto": {
+    "n": 21,
+    "avg": 86,
+    "digitPx": 57
+   },
+   "dropped": 37,
+   "kept": 37,
+   "inFlight": 0,
+   "byRarity": [
+    20,
+    8,
+    6,
+    2,
+    1,
+    0
+   ],
+   "finished": true,
+   "errors": []
+  }
+ }
+}

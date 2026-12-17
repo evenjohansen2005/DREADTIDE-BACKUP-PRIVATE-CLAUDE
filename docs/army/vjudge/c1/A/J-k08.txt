@@ -1,0 +1,11 @@
+A08 | 6.4 | 4 | 6 | 6 | Y | N | Y | 1.0 the eye snaps open red and glowing | 0.0-0.9 dark boss that barely moves, nothing happens | whats dread tide, is this a roblox game
+A09 | END | 8 | 8 | 8 | Y | Y | Y | 0.0-0.3 the x3,518 luck counter climbs fast over the eye | 7.3-8.7 logo and coming soon sit still with no gameplay | wait x26 million luck how
+A01 | 4.4 | 6 | 6 | 6 | N | N | Y | 0.0-0.5 grey flash then the eclipse eye pops with OKAY | 2.0-4.4 whale creeps in slowly and the same caption repeats | wait the whale is a boss??
+A02 | 4.0 | 4 | 5 | 5 | N | N | N | 0.5-0.6 the black eclipse snaps in over the whale | 0.0-0.4 whale sits behind the eclipse and OKAY just hangs there | -
+A03 | 2.6 | 5 | 6 | 6 | N | N | N | 0.0-0.6 the black disc eats the crescent moon | 1.9-3.2 whale rises slowly under a dark sky while nothing happens | the whale is the moon now?? explain
+A04 | END | 4 | 6 | 6 | Y | N | Y | 5.7-6.8 turned around and the row of identical ships | 0.0-1.0 dark ship with only text, nothing moves | the crew waving is the scariest thing in a fishing game
+A05 | 2.6 | 7 | 6 | 6 | N | N | N | 0.0-0.3 red swirl door with a swarm of silhouettes | 0.4-2.6 same door with NOT ON THE MAP repeating | what is the seventh door
+A06 | 2.6 | 7 | 6 | 5 | N | N | N | 0.0-0.3 red swirl door with a swarm of silhouettes | 0.4-2.6 same door with NOT ON THE MAP repeating, door slam is weaker than glass | what is the seventh door
+A07 | 1.6 | 3 | 5 | 5 | N | N | N | 3.6-4.0 green fire shots blast out of the galleon | 0.0-1.9 grey screen, same ship, BIG BOAT repeats | -
+TOP | A09 | x26 million luck counter and chests hit hard from frame one
+FIX | A07 | Cut the grey opening; start on the green fire blast at 1 second

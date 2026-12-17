@@ -1,0 +1,11 @@
+B05 | END | 6 | 7 | 7 | Y | N | Y | 0.8-2.7 luck numbers climb and UPGRADE stacks up | 0.0-0.5 chest is small and nothing big happens | 26 million?? make the next one
+B06 | 9.5 | 7 | 7 | 6 | N | N | N | 0.0-0.9 number counts up to 99999 super fast | 10.0-13.0 same Dread Tide logo sits with no motion | the fish is judging me lol
+B07 | END | 7 | 8 | 8 | Y | Y | Y | 3.7 glass shatters then 293,444 OVERKILL | 1.9-2.0 TEN SKILLS ONE TURN text repeats with little new | how did 10 skills happen??
+B08 | 6.2 | 5 | 6 | 6 | N | N | Y | 1.5 IT ATE THE MOON text lands | 2.5-3.5 eye sits still while CAN'T RATE THAT repeats | it ate the MOON
+B09 | END | 8 | 6 | 8 | Y | Y | Y | 0.0-1.0 red eye opens while the luck number climbs | 5.9-7.3 I WAS FISHING over a still frame is flat | i was fishing 26 MILLION what
+B01 | 5.6 | 6 | 7 | 6 | N | N | Y | 2.3-4.2 black hole spins on the deck, SAT ON MY DECK text | 0.0-0.7 chest is tiny in the spiral and hard to read | black hole on my deck lmao
+B02 | 5.4 | 6 | 7 | 5 | N | N | N | 2.3-4.4 black hole spins on the deck, same as the last one | 5.4-5.7 FINE. shows then the screen is mostly static | same video as the last one
+B03 | END | 7 | 8 | 7 | Y | Y | Y | 2.0-2.8 giant eye opens on IT LOOKED AT ME | 3.0-5.0 the sword sits and the same text repeats | wait the eye is scary, what is it
+B04 | 2.6 | 4 | 5 | 4 | N | N | N | 4.2 the black hole ring pulses on the circle | 0.0-2.0 deck and lamps barely move | -
+TOP | B09 | red eye opens while luck climbs to 26 million, that is the hook
+FIX | B04 | move the black hole and crates in the first second so something moves at once

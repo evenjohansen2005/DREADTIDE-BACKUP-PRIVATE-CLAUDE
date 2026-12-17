@@ -1,0 +1,100 @@
+G12-03 | 4 | N | coins sorting, no hook
+G11-24 | 6 | Y | fruit eats hand, funny
+G19-03 | 7 | Y | sea splitting looks big
+G15-21 | 4 | N | lineup, who cares
+G09-41 | 4 | N | bug guessing, dull
+G10-39 | 6 | Y | creepy sailors, lantern flicker
+G13-28 | 6 | N | tease, wants more
+G03-41 | 5 | N | number flex, meh
+G11-34 | 4 | N | bet joke, dull
+G05-32 | 6 | Y | backwards counter, weird
+G03-14 | 3 | N | economy talk, boring
+G12-27 | 4 | N | logo drop, fine
+G08-01 | 7 | Y | scary maw, rating joke
+G01-46 | 4 | N | too wordy, confusing
+G16-17 | 5 | N | calm crew, mild
+G13-38 | 6 | Y | black hole chest, calamity
+G18-21 | 5 | N | rule ok, flat
+G17-48 | 4 | N | ASMR crate, dull
+G15-19 | 5 | N | tier guess, fine
+G12-22 | 4 | N | crack loop, no story
+G02-19 | 3 | N | Dave voice cringe
+G10-35 | 7 | Y | fire and bodies, challenge
+G03-24 | 6 | Y | legendary then calamity
+G17-21 | 6 | Y | giant fish, boat tilts
+G18-05 | 5 | N | fake leak, kinda cringe
+G02-39 | 3 | N | sad guy, weak
+G09-23 | 2 | N | sad sea, boring
+G02-44 | 3 | N | accountant, boring
+G20-03 | 5 | N | leaderboard fine, meh
+G01-21 | 6 | Y | sword versus, pick one
+G18-49 | 4 | N | blink rule, meh
+G07-10 | 5 | N | testing format, boss eye ok
+G04-32 | 6 | Y | speed ramp, cool
+G10-38 | 5 | N | timing rings, eh
+G13-14 | 5 | N | warm shell, mild
+G06-21 | 2 | N | bad voice, cringe
+G19-17 | 5 | N | rainbow fish, mild
+G03-02 | 5 | N | guess chests, meh
+G05-20 | 4 | N | voice bad, fish turn
+G14-44 | 6 | Y | creepy logo eye
+G12-18 | 5 | N | sound loop, weak
+G16-45 | 6 | Y | screen crack, wink
+G15-34 | 5 | N | mix confusing
+G05-31 | 5 | N | fruit joke, meh
+G18-07 | 5 | N | easter egg, cute
+G10-09 | 7 | Y | black hole reveal, hype
+G02-41 | 3 | N | rope chain, Dave cringe
+G07-36 | 6 | Y | logo boss fight
+G04-02 | 6 | Y | reversed bubbles, creepy
+G04-49 | 3 | N | rate my page, boring
+G01-48 | 6 | Y | ghost fleet, fog, big
+G03-07 | 4 | N | dev-log, dull
+G12-11 | 4 | N | bells, fine
+G12-36 | 5 | N | peek loop, not scary
+G15-32 | 6 | Y | tiny boat joke
+G19-29 | 5 | N | reaction, kid voice
+G02-02 | 4 | N | Dave cringe, chest ok
+G16-42 | 5 | N | accident joke, decent
+G16-06 | 4 | N | TTS riddle, confusing
+G01-30 | 5 | N | boot jokes, long
+G06-32 | 4 | N | comment boarders, eh
+G02-34 | 3 | N | tea, Dave cringe
+G07-12 | 6 | Y | weapon sweep, rank opinions
+G16-07 | 4 | N | coin story, meh
+G03-28 | 6 | Y | tide break, chest drop
+G03-06 | 5 | N | hidden number, guess
+G01-07 | 6 | Y | dark joke, desaturated crew
+G15-02 | 3 | N | pause, not cool
+G09-32 | 3 | N | napkin, boring
+G08-46 | 5 | N | eat is cool, numbers dumb
+G06-10 | 3 | N | dumb, TTS bad
+G18-34 | 5 | N | name plate, mild
+G20-10 | 7 | Y | shadow under bobber, suspense
+G16-35 | 4 | N | dumb joke
+G20-01 | 6 | Y | eye fills frame, direct
+G05-40 | 6 | Y | creepy beam, head rises
+G02-27 | 4 | N | waving ghost, Dave voice
+G16-40 | 4 | N | slow story
+G13-35 | 6 | Y | fourth wall plus boss
+G19-06 | 4 | N | bro cringe, dry eye
+G19-08 | 7 | Y | giant eye locks rod
+G14-42 | 6 | Y | weapon speed, Great Wave
+G08-17 | 4 | N | choice, meh
+G04-35 | 5 | N | chest to rod, mild
+G10-10 | 5 | N | door creaks, ok
+G06-46 | 4 | N | logo damage, weird
+G09-09 | 5 | N | kid voice cringe, eye joke
+G05-27 | 6 | Y | reel tension, timing
+G06-05 | 5 | N | silhouette nice, meh
+G10-29 | 3 | N | discord begging
+G13-49 | 5 | N | portraits fall, meh
+G16-44 | 4 | N | black frame, meh
+G16-16 | 6 | Y | giant beacon, beam sweep
+G13-48 | 4 | N | your game cringe
+G18-40 | 5 | N | fight mix, aura
+G06-16 | 3 | N | ping, dull
+G18-23 | 6 | Y | fish looks at camera
+G13-29 | 6 | Y | coin on hook, mythical
+G11-07 | 4 | N | dumb, testing format
+G01-37 | 6 | Y | black hole, debug label

@@ -1,0 +1,9 @@
+SLICE 10: NEW: chest designs
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/contact-closed.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/contact-open-a.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/contact-open-b.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/peek-reveal4-chestlab-1705.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/picks-round1.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/chestswarm/round2-bold.png

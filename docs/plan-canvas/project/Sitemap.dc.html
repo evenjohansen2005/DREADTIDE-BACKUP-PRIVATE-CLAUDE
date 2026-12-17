@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every page, sub-page and button</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Jersey 25";src:url(/_blob/610d9e61f13c1a1de65852ad9d373935) format("woff2")}
+body{margin:0;background:#070d1c}
+a{color:#ffd56b}a:hover{color:#fff4d8}
+</style>
+</helmet>
+<div style="width:2400px;box-sizing:border-box;padding:40px;background:#0b1530;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff4d8;display:flex;flex-direction:column;gap:22px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+    <div>
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:48px;line-height:1;color:#ffd56b">EVERY PAGE, SUB-PAGE AND BUTTON</div>
+      <div style="font-size:17px;color:#b9c3dd;margin-top:6px">The proposed final dock is HOME, FIGHT, GEAR, ROLL, FISHING, MORE. TRAIN leaves the dock (levels come from fighting). REROLLS becomes ROLL (entry 105).</div>
+    </div>
+    <div style="display:flex;gap:10px;font-size:15px;font-weight:700">
+      <span style="background:#2e9b4f;color:#fff;padding:6px 12px;border-radius:6px">BUILT</span>
+      <span style="background:#ffd56b;color:#1a0d00;padding:6px 12px;border-radius:6px">YOU (entry)</span>
+      <span style="background:#5b6fa8;color:#fff;padding:6px 12px;border-radius:6px">MINE (proposal)</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:16px;align-items:start">
+
+    <div style="background:#16264a;border:3px solid #e8b64c;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:34px;line-height:1;color:#fff4d8">FIGHT</div>
+      <div style="font-size:14px;color:#b9c3dd">The core loop, always running</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">Level chip opens CUSTOMIZE</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">PAUSE, AUTO / MANUAL, 1x / 2x</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">Wave plate: wave, best, boss in</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">MODES: endless, story (108), horde (102), Sea King raid (79), duels (90)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">BOSS RUSH mode</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">Friend boost chip (108)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Next Sea King timer, rare-find feed</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">4 cards: weapon, style, fruit, ultimate</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">The WEAPON card follows the equipped weapon</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">Crew plates, captain bar, DMG/S, goal</div>
+      <div style="font-size:14px;font-weight:700;color:#ffd56b;margin-top:4px">SUB-SCREENS</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">Boss chest, grows into the drop reveal</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">YOU LOST run summary, countdown or hop back in (111)</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">Sea change: the ship sails on (123)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Secret boss inside a wave, server told</div>
+    </div>
+
+    <div style="background:#16264a;border:3px solid #e8b64c;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:34px;line-height:1;color:#fff4d8">GEAR</div>
+      <div style="font-size:14px;color:#b9c3dd">Equipment, which is not base clothes (108)</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">The hero big, in what he wears (55)</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">Six slots: weapon, hat, coat, boots, trinket, aura</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">BAG: filter by slot and rarity, sort by rank</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">ITEM CARD: equip, upgrade, insert, reforge, lock, salvage, play clip</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">FORGE: upgrades, inserts, reforge, finishes</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">INDEX: every item, silhouettes, the world record roll</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">LOADOUTS: 2 to 3 saved sets</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">8 page concepts on the shelf (cabin, mirror, forge...)</div>
+    </div>
+
+    <div style="background:#16264a;border:3px solid #e8b64c;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:34px;line-height:1;color:#fff4d8">ROLL</div>
+      <div style="font-size:14px;color:#b9c3dd">"Way more in-depth, and dopamine like rolling" (105)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Rolls STYLE, FRUIT and ULTIMATE skills</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">x1 and x10, auto-roll</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Pity counter on screen</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Odds sheet behind a button</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">A featured banner on a clock</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">The pool never grows with progress: "where you could get ANYTHING" (8 Dec)</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">The roll toy and its research exist</div>
+    </div>
+
+    <div style="background:#16264a;border:3px solid #e8b64c;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:34px;line-height:1;color:#fff4d8">FISHING</div>
+      <div style="font-size:14px;color:#b9c3dd">Approved and frozen; only its drops are wired in</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">The whole fishing page (in the dock, 111)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Pearls and gems drop for INSERTS</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">A Sea King summon at a tiny rate, the summoner shown to all (79)</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">Auto-fish with a shimmer, sold (33)</div>
+    </div>
+
+    <div style="background:#16264a;border:3px solid #e8b64c;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:34px;line-height:1;color:#fff4d8">HOME</div>
+      <div style="font-size:14px;color:#b9c3dd">"a hall of all the players" (59)</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">Players walk; tap one for a profile (59)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Profile: level, best wave, best items with serial and rank, rarest find</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Daily chest pop-up</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Server strip: who is online, server luck, next Sea King</div>
+      <div style="background:#2e9b4f;border-radius:6px;padding:7px 9px;font-size:15px">Ten hall stills on the shelf</div>
+    </div>
+
+    <div style="background:#16264a;border:3px solid #e8b64c;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:34px;line-height:1;color:#fff4d8">MORE</div>
+      <div style="font-size:14px;color:#b9c3dd">A drawer, not a page you must visit</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">LEADERBOARDS with the F2P board (13)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Boards: best wave, strongest, best roll per item</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">EVENTS, pre-built and rotating (no planned updates, 74)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">FRIENDS and invite (feeds the friend boost)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">ACHIEVEMENTS</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">TRADE, capped by progress, "WAY in the future" (68)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">MAIL (trade arrivals)</div>
+    </div>
+
+    <div style="background:#16264a;border:3px solid #e8b64c;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:34px;line-height:1;color:#fff4d8">POP-UPS</div>
+      <div style="font-size:14px;color:#b9c3dd">Open over any page</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">CUSTOMIZE: hair, clothes, skin tone, eyes, face shape (108)</div>
+      <div style="background:#ffd56b;color:#1a0d00;border-radius:6px;padding:7px 9px;font-size:15px">SETTINGS: music and effects volume, codes (114)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">SETTINGS also: effects level, hide other players' auras</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">SHOP drawer, plus offers where the want is</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">ITEM CARD (from anywhere an item shows)</div>
+      <div style="background:#5b6fa8;border-radius:6px;padding:7px 9px;font-size:15px">Rare-drop announcement banner</div>
+    </div>
+  </div>
+  <div style="font-size:14px;color:#8f9bbd">Planning map, v0. Built from your entries 13, 33, 55, 59, 68, 74, 79, 90, 102, 105, 108, 111, 114 and 123. Everything marked MINE waits for your yes.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

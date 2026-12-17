@@ -1,0 +1,3 @@
+closest pairs (blurred grey distance at 11x11, lower = more alike)
+A: 29 settings luck | 32 fruit coin | 34 fruit settings | 35 fruit luck | 36 settings restart | 36 back boss | 37 fruit elite | 37 hero elite
+B: 29 roll boss | 33 fist boss | 33 roll elite | 34 book elite | 35 fist roll | 36 hero boss | 36 elite boss | 37 roll gem

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ultimate cut-in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+/* Speed lines: one rotating ImageLabel in Roblox (or a 4-frame flipbook) */
+.speed{position:absolute;left:-40%;top:-60%;width:180%;height:220%;background:repeating-conic-gradient(from 0deg at 22% 50%, rgba(255,214,120,.0) 0deg 3deg, rgba(255,170,60,.55) 3deg 4deg, rgba(255,214,120,0) 4deg 7deg, rgba(255,240,200,.35) 7deg 7.6deg);animation:spin 6s linear infinite}
+.streak{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));animation:streak .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes streak{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes bannerIn{0%{transform:translateX(-110%) rotate(-8deg)}70%{transform:translateX(3%) rotate(-8deg)}100%{transform:translateX(0) rotate(-8deg)}}
+@keyframes heroIn{0%{transform:translateX(-260px) scale(1.1);opacity:0}60%{opacity:1}100%{transform:translateX(0) scale(1)}}
+@keyframes slam{0%{transform:scale(2.2) skewX(-10deg);opacity:0}55%{transform:scale(.92) skewX(-10deg);opacity:1}100%{transform:scale(1) skewX(-10deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+@keyframes shake{0%,100%{transform:translate(0,0)}15%{transform:translate(-14px,6px)}30%{transform:translate(12px,-8px)}45%{transform:translate(-9px,5px)}60%{transform:translate(7px,-3px)}75%{transform:translate(-4px,2px)}}
+@keyframes dmg{0%{transform:scale(.3) rotate(-10deg);opacity:0}25%{transform:scale(1.25) rotate(-6deg);opacity:1}45%{transform:scale(1) rotate(-6deg)}100%{transform:translateY(-14px) scale(1) rotate(-6deg)}}
+@keyframes burnPulse{0%,100%{opacity:.55}50%{opacity:.9}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+
+  <!-- The fight underneath (frozen during the cut-in) -->
+  <div style="position: absolute; inset: 0; animation: {{shakeAnim}}">
+    <img src="/_blob/30492baa498a3a4195ac81f79d33de27" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.4), rgba(6,10,20,.2) 40%, rgba(6,10,20,.85))"></div>
+    <img src="/_blob/ed9c18a312ab4d85a278008f5c9cf512" alt="" style="position: absolute; left: 254px; top: 176px; height: 312px">
+    <img src="/_blob/9df719fae508dd7c69575584f01186cd" alt="" style="position: absolute; left: 790px; top: 150px; height: 350px">
+  </div>
+
+  <!-- Phase: dim (the world stops) -->
+  <sc-if value="{{showDim}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; background: rgba(40,4,4,.72); animation: fadeIn .2s ease-out both"></div>
+  </sc-if>
+
+  <!-- Phase: cut-in banner -->
+  <sc-if value="{{showCut}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; overflow: hidden">
+      <div class="speed"></div>
+      <!-- Diagonal banner: Frame Rotation -8, UIGradient fire, black bars top and bottom -->
+      <div style="position: absolute; left: -80px; right: -80px; top: 190px; height: 300px; transform: rotate(-8deg); animation: bannerIn .32s cubic-bezier(.2,1.3,.4,1) both">
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #FFB040 0%, #F2541E 38%, #B8160E 100%); border-top: 14px solid #0B0406; border-bottom: 14px solid #0B0406; overflow: hidden">
+          <div class="streak" style="top: 22%"></div>
+          <div class="streak" style="top: 48%; animation-duration: .38s"></div>
+          <div class="streak" style="top: 71%; animation-duration: .6s"></div>
+          <div style="position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 18px, rgba(0,0,0,.08) 18px 20px)"></div>
+        </div>
+      </div>
+      <!-- Hero breaks out of the banner (avatar render, bigger than the band) -->
+      <img src="/_blob/ed9c18a312ab4d85a278008f5c9cf512" alt="Your avatar" style="position: absolute; left: 120px; top: 70px; height: 560px; filter: drop-shadow(10px 0 0 #0B0406) drop-shadow(0 0 30px rgba(255,120,30,.8)); animation: heroIn .4s cubic-bezier(.2,1.2,.4,1) .08s both">
+      <!-- Move name -->
+      <div style="position: absolute; left: 520px; top: 250px; display: flex; flex-direction: column; animation: slam .34s cubic-bezier(.2,1.4,.4,1) .2s both; transform-origin: left center">
+        <span style="font-size: 20px; font-weight: 900; letter-spacing: 6px; color: #FFF1C2; text-shadow: 0 2px 0 #0B0406">ULTIMATE · FLAME FRUIT</span>
+        <span class="lg" style="font-size: 148px; line-height: .9; color: #FFFFFF; -webkit-text-stroke: 7px #0B0406; text-shadow: 8px 8px 0 #8E0E08, 0 0 40px rgba(255,180,60,.8)">INFERNO</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- Phase: white flash -->
+  <sc-if value="{{showFlash}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: #FFFFFF; animation: flash .22s ease-out both"></div>
+  </sc-if>
+
+  <!-- Phase: the hit -->
+  <sc-if value="{{showHit}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; pointer-events: none">
+      <div style="position: absolute; left: 760px; top: 140px; width: 360px; height: 380px; background: radial-gradient(ellipse at 50% 60%, rgba(255,120,30,.75) 0%, rgba(255,60,20,.35) 40%, rgba(255,60,20,0) 70%); animation: burnPulse .5s ease-in-out infinite"></div>
+      <div style="position: absolute; left: 820px; top: 210px; animation: dmg 1s cubic-bezier(.2,1.5,.4,1) both">
+        <span class="lg" style="display: block; font-size: 30px; color: #FFE07A; -webkit-text-stroke-width: 4px">CRIT!</span>
+        <span class="lg" style="display: block; font-size: 96px; line-height: .9; color: #FFFFFF; -webkit-text-stroke: 6px #0B0406; text-shadow: 0 6px 0 #8E0E08">3,912</span>
+        <span class="lg" style="display: block; font-size: 22px; margin-top: 6px; color: #FFB560">BURN x3 · EXPOSED</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- Prototype control (not game UI) -->
+  <button onClick="{{replay}}" style="position: absolute; right: 16px; bottom: 16px; height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid #2C4570; background: rgba(9,15,30,.88); color: #EEF2F8; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="#FFC93F"></path></svg>
+    {{replayLabel}}
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'cut' };
+    this.timers = [];
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  play() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    // timings mirror the Roblox tween plan: dim 0.25s, cut-in 1.1s, flash 0.12s, hit
+    this.setState({ phase: 'idle' });
+    const at = (ms, phase) => this.timers.push(setTimeout(() => this.setState({ phase }), ms));
+    at(60, 'dim'); at(310, 'cut'); at(1450, 'flash'); at(1570, 'hit');
+  }
+  renderVals() {
+    const p = this.state.phase;
+    return {
+      showDim: p === 'dim' || p === 'cut',
+      showCut: p === 'cut',
+      showFlash: p === 'flash' || p === 'hit',
+      showHit: p === 'hit',
+      shakeAnim: p === 'hit' ? 'shake .45s ease-out both' : 'none',
+      replay: () => this.play(),
+      replayLabel: p === 'hit' ? 'Replay' : 'Play the Ultimate',
+    };
+  }
+}
+</script>
+</body>
+</html>

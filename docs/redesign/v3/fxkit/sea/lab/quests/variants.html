@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><title>quest board variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#02040C}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#060A1C url(../log/bg.png) 0 0/1280px 720px;font-family:'Jersey 25';color:#2A1A0C;font-size:26px;line-height:1;letter-spacing:1px}
+#stage *{box-sizing:border-box}.a{position:absolute}.px{image-rendering:pixelated}.c{display:flex;align-items:center;justify-content:center}
+.ol{text-shadow:3px 0 #2A1A0C,-3px 0 #2A1A0C,0 3px #2A1A0C,0 -3px #2A1A0C,3px 3px #2A1A0C,-3px 3px #2A1A0C,3px -3px #2A1A0C,-3px -3px #2A1A0C,0 6px #2A1A0C,3px 6px #2A1A0C,-3px 6px #2A1A0C}
+.bar{height:20px;background:#2A1A0C;padding:4px}.bar i{display:block;height:100%;background:#3FB8A8}
+.btn{border:12px solid transparent;border-image:var(--b) 4 fill / 12px;image-rendering:pixelated}
+.tag{position:absolute;left:0;top:0;background:#02040C;color:#fff;font-size:30px;padding:6px 14px;z-index:9}
+</style></head><body><div id="stage"></div>
+<script src="art.js"></script>
+<script>
+var A=QART,V=(/[?&]v=(\w)/.exec(location.search)||[0,'A'])[1],st=document.getElementById('stage');
+function el(css,html,cls){var d=document.createElement('div');d.className='a '+(cls||'');d.style.cssText=css;if(html!=null)d.innerHTML=html;return d}
+var Q=[{ic:'fish',a:'CATCH 5 FISH',b:'IN THE REEF',h:5,n:5,rw:40},{ic:'bubble',a:'POP 10',b:'BUBBLES',h:6,n:10,rw:30},{ic:'star',a:'3 GREAT HOOKS',b:'OR BETTER',h:1,n:3,rw:120,gold:1}],
+O={ic:'weight',a:'LAND 120 KG',b:'OF FISH',h:74,n:120,order:1};
+var GRN=A.frame({line:'#0B2E2A',hi:'#B8FFF2',face:'#3FB8A8',lo:'#1F7F78'}),RED=A.frame({line:'#2A0A06',hi:'#F0907A',face:'#B3402A',lo:'#7A2415'}),NAVY=A.frame({line:'#05070F',hi:'#34488C',face:'#1B2A5A',lo:'#0A1024'});
+function ico(n,k){var c=A.icon(n,k);return '<img class="px" src="'+c.toDataURL()+'" style="width:'+c.style.width+';height:'+c.style.height+'">'}
+function addIcon(p,n,k,css){var c=A.icon(n,k);c.style.cssText+=';position:absolute;'+css;p.appendChild(c);return c}
+function board(){var b=el('left:40px;top:20px;width:1200px;height:680px;background:'+A.wood(300,170)+' 0 0/100% 100%','','px');st.appendChild(b);
+ var s=el('left:380px;top:-8px;width:440px;height:72px;background:'+A.wood(110,18)+' 0 0/100% 100%','<div class="c ol" style="height:100%;font-size:52px;color:#FFD24A">QUEST BOARD</div>','px');b.appendChild(s);
+ var x=el('right:28px;top:28px;width:60px;height:60px;--b:'+RED,'<div class="c" style="height:100%;margin:-12px;height:60px;font-size:38px;color:#fff">X</div>','btn');b.appendChild(x);
+ b.appendChild(el('left:36px;top:34px;font-size:28px;color:#FFE9B8','SWAPS 1','ol'));return b}
+function rewardHTML(q,sz){return q.order?'<span style="font-size:'+Math.round(sz*.62)+'px;color:#FFE9B8">SEALED</span>':'<span style="color:#D8F4FF;font-size:'+sz+'px">'+(q.gold?'x3 ':'')+q.rw+'</span>'}
+// a tall paper
+function tall(b,q,x,y,w,h,i){var done=q.h>=q.n,p=el('left:'+x+'px;top:'+y+'px;width:'+(w+8)+'px;height:'+(h+8)+'px;background:'+A.paper(w/4,h/4,q.order?'order':q.gold?'gold':'plain',i+1)+' 0 0/100% 100%','','px');b.appendChild(p);
+ addIcon(p,'pin',4,'left:'+(w/2-10)+'px;top:-10px');
+ if(q.order)p.appendChild(el('left:0;top:14px;width:'+w+'px;text-align:center;font-size:28px;color:#FFE9B8',"CAPTAIN'S ORDER"));
+ var t=q.order?64:26;addIcon(p,q.ic,5,'left:'+(w/2-30)+'px;top:'+t+'px');
+ p.appendChild(el('left:8px;top:'+(t+70)+'px;width:'+(w-16)+'px;text-align:center;font-size:32px;line-height:32px',q.a+'<br><span style="font-size:26px;color:#6B4322">'+q.b+'</span>'));
+ if(done){var c=el('left:24px;bottom:104px;width:'+(w-48)+'px;height:60px;--b:'+GRN,'<div class="c" style="margin:-12px;height:60px;font-size:36px;color:#fff">CLAIM!</div>','btn');p.appendChild(c)}
+ else p.appendChild(el('left:24px;bottom:112px;width:'+(w-48)+'px','<div class="bar"><i style="width:'+q.h/q.n*100+'%"></i></div><div style="text-align:center;font-size:26px;margin-top:6px">'+q.h+' / '+q.n+'</div>'));
+ var band=el('left:4px;bottom:20px;width:'+(w-8)+'px;height:68px;background:#1B2A5A;border-top:4px solid #2A1A0C;border-bottom:4px solid #2A1A0C;gap:10px','','c');band.innerHTML=(q.order?ico('seal',4):ico('pearl',5))+rewardHTML(q,52);p.appendChild(band);return p}
+// a strip
+function strip(b,q,x,y,w,h,i){var done=q.h>=q.n,p=el('left:'+x+'px;top:'+y+'px;width:'+(w+8)+'px;height:'+(h+8)+'px;background:'+A.paper(w/4,h/4,q.order?'order':q.gold?'gold':'plain',i+1)+' 0 0/100% 100%','','px');b.appendChild(p);
+ addIcon(p,'pin',4,'left:10px;top:-10px');var top=q.order?56:0;
+ addIcon(p,q.ic,5,'left:28px;top:'+(top+(h-top-12)/2-28)+'px');
+ p.appendChild(el('left:112px;top:'+(top+18)+'px;font-size:32px;white-space:nowrap',q.a+' <span style="color:#6B4322">'+q.b+'</span>'));
+ if(q.order)p.appendChild(el('left:0;top:14px;width:'+w+'px;text-align:center;font-size:28px;color:#FFE9B8',"CAPTAIN'S ORDER"));
+ if(done)p.appendChild(el('left:112px;top:'+(top+58)+'px;width:220px;height:56px;--b:'+GRN,'<div class="c" style="margin:-12px;height:56px;font-size:34px;color:#fff">CLAIM!</div>','btn'));
+ else p.appendChild(el('left:112px;top:'+(top+64)+'px;width:'+(w-400)+'px;display:flex;align-items:center;gap:12px','<div class="bar" style="flex:1"><i style="width:'+q.h/q.n*100+'%"></i></div><div style="font-size:26px">'+q.h+' / '+q.n+'</div>'));
+ var band=el('right:16px;top:'+(top+16)+'px;width:220px;height:'+(h-top-48)+'px;background:#1B2A5A;border:4px solid #2A1A0C;gap:10px','','c');band.innerHTML=(q.order?ico('seal',4):ico('pearl',5))+rewardHTML(q,52);p.appendChild(band);return p}
+// a wanted poster: the reward is the headline
+function poster(b,q,x,y,w,h,i){var done=q.h>=q.n,p=el('left:'+x+'px;top:'+y+'px;width:'+(w+8)+'px;height:'+(h+8)+'px;background:'+A.paper(w/4,h/4,q.gold?'gold':'plain',i+1)+' 0 0/100% 100%','','px');b.appendChild(p);
+ addIcon(p,'pin',4,'left:'+(w/2-10)+'px;top:-10px');
+ p.appendChild(el('left:0;top:22px;width:'+w+'px;text-align:center;font-size:'+(q.order?44:38)+'px;letter-spacing:4px',q.order?"CAPTAIN'S ORDER":'WANTED'));
+ var bx=el('left:24px;top:68px;width:'+(w-48)+'px;height:'+(h-270)+'px;background:#DCC48C;border:4px solid #2A1A0C','','c');bx.appendChild(A.icon(q.ic,q.order?10:7));p.appendChild(bx);
+ p.appendChild(el('left:8px;bottom:136px;width:'+(w-16)+'px;text-align:center;font-size:28px;line-height:30px',q.a+' '+q.b));
+ if(done)p.appendChild(el('left:24px;bottom:22px;width:'+(w-48)+'px;height:100px;--b:'+GRN,'<div class="c" style="margin:-12px;height:100px;font-size:40px;color:#fff;gap:10px">CLAIM '+ico('pearl',4)+q.rw+'</div>','btn'));
+ else{p.appendChild(el('left:24px;bottom:100px;width:'+(w-48)+'px;display:flex;align-items:center;gap:10px','<div class="bar" style="flex:1"><i style="width:'+q.h/q.n*100+'%"></i></div><div style="font-size:24px">'+q.h+'/'+q.n+'</div>'));
+  var r=el('left:0;bottom:24px;width:'+w+'px;height:68px;gap:10px;font-size:64px','','c');r.innerHTML=(q.order?ico('seal',5)+'<span style="font-size:44px">SEALED</span>':ico('pearl',6)+'<span>'+(q.gold?'x3 ':'')+q.rw+'</span>');p.appendChild(r)}return p}
+// the stamp card
+function card(b,x,y,w,h,vert){var p=el('left:'+x+'px;top:'+y+'px;width:'+(w+8)+'px;height:'+(h+8)+'px;background:'+A.paper(w/4,h/4,'card',9)+' 0 0/100% 100%','','px');b.appendChild(p);
+ p.appendChild(el('left:0;top:14px;width:'+w+'px;text-align:center;font-size:28px',vert?'STAMP<br>CARD':'STAMP CARD · 2 MORE FOR THE CHEST'));
+ for(var i=0;i<5;i++){var s=el((vert?'left:'+(w/2-30)+'px;top:'+(84+i*68)+'px':'left:'+(40+i*76)+'px;top:52px')+';width:60px;height:60px;border:4px '+(i<3?'solid #B3402A':'dashed #8A5A2E')+';color:#B3402A;font-size:26px',i<3?'PAID':'','c');p.appendChild(s)}
+ addIcon(p,'chest',vert?6:6,vert?'left:'+(w/2-39)+'px;bottom:28px':'right:28px;top:52px');return p}
+var b=board(),names={A:'A · THREE UP, ORDER SCROLL BELOW',B:'B · CAPTAIN IN THE MIDDLE',C:'C · POSTER + THREE STRIPS',D:'D · FOUR EQUAL (2 x 2)',E:'E · FOUR TALL IN A ROW + CARD RAIL',F:'F · WANTED POSTERS'};
+if(V==='A'){Q.forEach(function(q,i){tall(b,q,60+i*292,84+(i%2)*8,268,332,i)});strip(b,O,60,444,760,196,5);card(b,948,84,196,556,1)}
+if(V==='B'){tall(b,O,420,84,360,556,5);tall(b,Q[0],72,84,300,268,0);tall(b,Q[1],72,372,300,268,1);tall(b,Q[2],828,84,300,268,2);card(b,828,372,300,268,0)}
+if(V==='C'){tall(b,O,60,84,340,556,5);Q.forEach(function(q,i){strip(b,q,428,84+i*148,712,132,i)});card(b,428,528,712,112,0)}
+if(V==='D'){Q.concat([O]).forEach(function(q,i){strip(b,q,60+(i%2)*552,84+Math.floor(i/2)*212,528,196,i)});card(b,60,512,1080,128,0)}
+if(V==='E'){Q.forEach(function(q,i){tall(b,q,52+i*268,84+(i%2)*8,248,396,i)});tall(b,O,860,76,288,412,5);card(b,52,504,1096,136,0)}
+if(V==='F'){Q.forEach(function(q,i){poster(b,q,52+i*260,88+(i%2)*8,240,420,i)});poster(b,O,840,76,308,440,5);card(b,52,528,1096,112,0)}
+st.appendChild(el('','<span>'+names[V]+'</span>','tag'));
+document.fonts.ready.then(function(){window.READY=1});
+</script></body></html>

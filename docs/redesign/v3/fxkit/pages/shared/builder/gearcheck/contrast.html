@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GEAR CONTRAST: 3 fixes</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../jersey25.woff2') format('woff2')}html,body{margin:0;background:#0B0E18}canvas{display:block;image-rendering:pixelated}</style></head><body><canvas id="c"></canvas>
+<script src="../../state.js"></script><script src="../../people.js"></script>
+<script>
+/* GEAR CONTRAST (Opus 5.5, 2026-12-15): the 5 items the gear check flagged (they blend into the dusk sky) in three proposed fixes, measured the same way.
+   A = one colour step lighter (item colours only). B = same body colour, bright trim/lining/cuffs. C = today's colours + a 1 art-px warm dusk rim on the figure's
+   upper outline (drawn OUTSIDE the ink line, 55% alpha). Proposals only: data.js is not edited (variant items are added in this page under new ids). */
+PEOPLE.ready(function (P) { document.fonts.load('22px "Jersey 25"').then(function () { run(P); }, function () { run(P); }); });
+function run(P) {
+  var R = window.RIG, I = R.ITEMS, look = window.PLAYER.look, base = Object.assign({}, window.PLAYER.gear || {});
+  function vary(id, suf, ch) { var o = JSON.parse(JSON.stringify(I[id])); ch(o); I[id + suf] = o; return id + suf; }
+  var ROWS = [
+    ['peacoat', function (o) { o.c = 'seablue'; o.legs.c = 'slate'; }, function (o) { o.trim = 'gold'; o.cuff = 'ivory'; o.collar = 2; }],
+    ['privateer', function (o) { o.c = 'crimson'; }, function (o) { o.in = 'ivory'; o.cuff = 'ivory'; o.belt = 'brass'; }],
+    ['coral', function (o) { o.c = 'steel'; o.padc = 'steel'; o.trim = 'grey'; }, function (o) { o.trim = 'ivory'; }],
+    ['flags', function (o) { o.c = 'plum'; o.cape.c = 'plum'; }, function (o) { o.in = 'mustard'; o.cuff = 'ivory'; o.cape.lining = 'mustard'; }],
+    ['cloud', function (o) { o.c = 'slate'; }, function (o) { o.trim = 'gold'; }]
+  ];
+  var DECK = [107, 68, 40], SKY = [58, 42, 90];
+  function L(r, g, b) { return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+  function fig(h, anim, tick, rim) { var c = document.createElement('canvas'); c.width = 160; c.height = 90; var g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false; P.draw(g, h, 70, 80, { size: 'stage', anim: anim, tick: tick });
+    if (rim) { var im = g.getImageData(0, 0, 160, 90), d = im.data, src = new Uint8ClampedArray(d), y, x;   // dusk rim: a transparent pixel right ABOVE or at the side of an opaque one, upper 70% of the figure
+      var top = 90; for (y = 0; y < 90 && top === 90; y++) for (x = 0; x < 160; x++) if (src[(y * 160 + x) * 4 + 3]) { top = y; break; }
+      for (y = 1; y < 89; y++) for (x = 1; x < 159; x++) { var o = (y * 160 + x) * 4; if (src[o + 3] || y > top + 0.7 * (80 - top)) continue;
+        if (src[o + 640 + 3] || src[o - 4 + 3] || src[o + 4 + 3]) { d[o] = 255; d[o + 1] = 176; d[o + 2] = 112; d[o + 3] = 140; } }
+      g.putImageData(im, 0, 0); }
+    return c; }
+  function px(c) { return c.getContext('2d').getImageData(0, 0, c.width, c.height).data; }
+  function body(c) { var D = px(c), s = 0, n = 0; for (var o = 0; o < D.length; o += 4) { if (D[o + 3] < 100) continue; var l = L(D[o], D[o + 1], D[o + 2]); s += Math.min(Math.abs(l - L.apply(null, DECK)), Math.abs(l - L.apply(null, SKY))); n++; } return s / Math.max(1, n); }
+  var B0 = body(fig(P.avatar(look, base), 'idle', 0));
+  var COLS = ['TODAY', 'A: ONE STEP LIGHTER', 'B: BRIGHT TRIM', 'C: DUSK RIM'], CW = 330, CH = 250, cv = document.getElementById('c');
+  cv.width = CW * 4 + 10; cv.height = 90 + ROWS.length * CH; var G = cv.getContext('2d'); G.imageSmoothingEnabled = false; G.fillStyle = '#0B0E18'; G.fillRect(0, 0, cv.width, cv.height);
+  G.fillStyle = '#F2E6C8'; G.font = '32px "Jersey 25"'; G.fillText('GEAR CONTRAST: the 5 items that blend into the dusk sky, 3 proposed fixes (fight size, rest | swing)', 12, 36);
+  G.font = '20px "Jersey 25"'; G.fillStyle = '#9AA3B8'; G.fillText('CONTRAST = change vs the plain captain (body vs backdrop). Gear check flagged below -8. Proposals only: nothing in the game changed.', 12, 62);
+  COLS.forEach(function (t, k) { G.fillStyle = '#F2E6C8'; G.font = '24px "Jersey 25"'; G.fillText(t, 10 + k * CW, 86); });
+  var out = [];
+  ROWS.forEach(function (row, r) { var id = row[0], slot = I[id].slot, ids = [id, vary(id, '_A', row[1]), vary(id, '_B', row[2]), id];
+    ids.forEach(function (vid, k) { var gear = Object.assign({}, base); gear[slot] = vid; var h = P.avatar(look, gear), rim = k === 3, cx = 10 + k * CW, cy = 96 + r * CH;
+      G.fillStyle = 'rgb(' + SKY + ')'; G.fillRect(cx, cy, CW - 14, 150); G.fillStyle = 'rgb(' + DECK + ')'; G.fillRect(cx, cy + 150, CW - 14, 46);
+      [['idle', 0], ['flurry_a', 1]].forEach(function (a, j) { G.drawImage(fig(h, a[0], a[1], rim), 0, 0, 160, 90, cx - 92 + j * 130, cy + 2, 320, 180); });
+      var c = Math.round(body(fig(h, 'idle', 0, rim)) - B0), bad = c < -8; out.push({ item: id, fix: COLS[k], contrast: c });
+      G.font = '22px "Jersey 25"'; G.fillStyle = bad ? '#FF5A5A' : '#9AE0A0'; G.fillText((k === 0 ? (I[id].name || id).replace(/^(Dockmaster's|Privateer's|Coral-Grown|Coat of a|Stormcaller's) /, '').slice(0, 14) + '  ' : '') + 'CONTRAST ' + (c >= 0 ? '+' : '') + c, cx, cy + 222); }); });
+  window.OUT = out; window.DONE = true;
+}
+</script></body></html>

@@ -1,0 +1,76 @@
+FIGHT round three "WANTED DECK" (rules.js = the page's rules): 30 minutes, mean of 8 seeds
+
+                                            AUTO          ATTENTIVE     KID           
+Beli / min (banked + hold, losses out)      6,809         8,313         4,512         
+Kills / min                                 12.4          13.3          16.4          
+Forks / min                                 0.88          0.91          0.91          
+Taps / min                                  0.0           2.4           1.4           
+Captain's calls / min                       1.9           2.1           1.8           
+LINKs / min                                 3.1           2.9           3.2           
+WANTED stars held (time average)            1.22          3.09          1.05          
+Highest stars reached                       2.0           5.0           2.8           
+Times STAYED OUT                            13.4          19.1          15.3          
+Ports                                       13.1          8.1           12.1          
+Washed overboard (half the hold)            0.0           2.0           4.8           
+Beli lost overboard, total                  0             39,048        30,912        
+Island reached                              3.0           3.0           2.9           
+Bosses won                                  2.0           2.0           1.9           
+Bosses lost (soft)                          0.0           0.0           0.0           
+First boss beaten at, min                   1.7           1.7           3.3           
+Mean boss fight, s                          39.1          37.1          27.8          
+Events / min (not blows or hits)            98            101           107           
+Upgrade levels bought                       27.8          27.8          25.0          
+Numbered weapons (1/300 kill)               0.6           1.3           1.6           
+Golden posters (1/200 kill)                 2.8           2.1           3.0           
+GOLDEN WANTED cards (1/40 fork)             0.63          0.63          0.63          
+  their Beli / min (NOT in the first row)   1,706         1,653         1,814         
+Longest stretch with nothing new, s (worst seed)   19.2          21.3          27.0          
+
+Auto as a share of Attentive (Beli): 82%     Kid: 54%
+First defeat cards: auto: no loss   |   attentive: no loss   |   kid: no loss
+
+CHECK 12, attentive player, quill + tide + hale against the default crew:   Beli / min 9,295 against 8,313   stars held 3.20 against 3.09   washed 0.6 against 2.0   time at 2+ stars 80%
+
+THE FIRST 100 SECONDS ON AUTO (seed 11):
+  0.1 s  island 1: BRASSGATE DOCK
+  0.9 s  wave 1: SHIELDS
+ 14.1 s  wave 2: BRAWLERS
+ 23.4 s  wave 3: SHIELDS
+ 30.9 s  CAPTAIN'S CALL fires (Auto, 3 s late)
+ 31.6 s  wave 4: BRAWLERS
+ 31.6 s  RARE: rich
+ 41.4 s  wave 5: SHIELDS
+ 51.7 s  FORK: life 90%, red card prints ABOUT -13% LIFE, hold 2,170, 0 star(s) -> Wren: PORT, THEN THE BOSS (trial says Auto wins)
+ 55.2 s  PORT: banked 2,170, +2 attack, +1 life levels
+ 61.0 s  BOSS enters
+ 77.7 s  boss winds up the BROADSIDE (3 s, white)
+ 79.2 s  CAPTAIN'S CALL fires (Auto, 3 s late)
+ 79.2 s  BROKEN: boss stunned 4 s
+ 99.6 s  BOSS DOWN in 35.2 s, chest
+
+CHECKS
+ PASS  Auto earns 70 to 85% of Attentive                                           82%
+ PASS  Kid earns at least 50% of Attentive                                         54%
+ PASS  Kid (red 7 times in 10) is washed overboard at most once per 5 minutes      4.8 in 30 min
+ PASS  Auto is washed overboard at most once per 30 minutes                        0.0
+ PASS  Attentive holds more stars than Auto, Auto holds at least 1                 3.09 vs 1.22
+ PASS  Attentive taps at most 8 a minute                                           2.4
+ PASS  Attentive is washed overboard sometimes (the risk is real): 0.5 to 4 times  2.0
+ PASS  Auto beats boss 1 inside 6 minutes with no input                            1.7 min
+ PASS  Auto loses at most 1 boss in 30 minutes                                     0.0
+ PASS  Longest stretch with nothing new under 20 s, Auto, every seed               19.2 s
+ PASS  Kills a minute on Auto between 9 and 22                                     12.4
+ PASS  12. Guard + healer crew out-earns the default crew at 2+ stars              9,295 vs 8,313, 3.20 stars
+
+ALL CHECKS PASS
+
+BOSS TRIALS (bossTrial, default crew):
+  boss 1, levels +0: WIN  43.6 s, boss left 0%
+  boss 1, levels +8: WIN  31.5 s, boss left 0%
+  boss 1, levels +24: WIN  19.4 s, boss left 0%
+  boss 2, levels +4: LOSS 23.9 s, boss left 64%
+  boss 2, levels +6: LOSS 25.9 s, boss left 58%
+  boss 2, levels +8: WIN  44.7 s, boss left 0%
+  boss 2, levels +12: WIN  42.4 s, boss left 0%
+  defeat card, boss 2 at +4 levels, all eight mates owned: BRING BRAKKA INSTEAD OF ORO   [SWAP: BRAKKA FOR ORO]
+  the same with only the default three owned: YOU NEED +4 ATTACK AND +4 LIFE LEVELS   [TRAIN +4 ATTACK, +4 LIFE]

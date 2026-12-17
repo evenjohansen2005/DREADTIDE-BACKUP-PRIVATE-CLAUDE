@@ -1,0 +1,42 @@
+sheet.png 18
+sheet_phone.png
+1 cannon: 60 s waves 11 kills 35 crewKills 4 crewDmg 1369 (12% of all dmg) healed 0 heroTaken 1058 heroHp 839 mateKO 0 specials {"oro_shot":13} first oro_shot@1.9s
+2 quill: 60 s waves 10 kills 35 crewKills 17 crewDmg 973 (9% of all dmg) healed 0 heroTaken 1017 heroHp 1000 mateKO 0 specials {"quill_finish":17} first quill_finish@2.57s
+3 wall: 60 s waves 12 kills 31 crewKills 4 crewDmg 1116 (9% of all dmg) healed 0 heroTaken 135 heroHp 1000 mateKO 2 specials {"wall":24,"mate_ko":2} first wall@2.43s
+4 medic: 60 s waves 8 kills 18 crewKills 0 crewDmg 0 (0% of all dmg) healed 1252 heroTaken 2240 heroHp 852 mateKO 0 specials {"hale_heal":8} first hale_heal@14.22s
+5 volley: 60 s waves 13 kills 43 crewKills 7 crewDmg 3168 (21% of all dmg) healed 0 heroTaken 1188 heroHp 937 mateKO 0 specials {"volley":42} first volley@5.27s
+6 launch: 60 s waves 9 kills 22 crewKills 2 crewDmg 400 (3% of all dmg) healed 0 heroTaken 1220 heroHp 740 mateKO 0 specials {"combo":6} first combo@4.42s
+7 kofight: 60 s waves 12 kills 44 crewKills 7 crewDmg 1452 (10% of all dmg) healed 0 heroTaken 813 heroHp 1000 mateKO 3 specials {"mate_ko":3,"avenge":3} first avenge@30.73s
+8 mark: 60 s waves 10 kills 24 crewKills 0 crewDmg 0 (0% of all dmg) healed 0 heroTaken 1272 heroHp 808 mateKO 0 specials {"mark":16,"bounty":15} first mark@0.83s
+9 tempo: 60 s waves 11 kills 35 crewKills 0 crewDmg 1450 (12% of all dmg) healed 0 heroTaken 1284 heroHp 907 mateKO 0 specials {"encore":17} first encore@2.78s
+10 keg: 60 s waves 9 kills 40 crewKills 6 crewDmg 3810 (25% of all dmg) healed 0 heroTaken 1139 heroHp 821 mateKO 0 specials {"boom":4,"chain":4} first boom@4.33s
+11 rally: 60 s waves 11 kills 31 crewKills 0 crewDmg 0 (0% of all dmg) healed 0 heroTaken 1114 heroHp 606 mateKO 0 specials {"rally":3} first rally@3.28s
+12 tag: 60 s waves 10 kills 26 crewKills 6 crewDmg 1502 (15% of all dmg) healed 906 heroTaken 1586 heroHp 840 mateKO 0 specials {"tag":2} first tag@2.33s
+13 hands: 60 s waves 12 kills 82 crewKills 34 crewDmg 4865 (31% of all dmg) healed 0 heroTaken 870 heroHp 978 mateKO 0 specials {"hands":6} first hands@11.07s
+14 rope: 60 s waves 9 kills 21 crewKills 0 crewDmg 0 (0% of all dmg) healed 0 heroTaken 812 heroHp 1000 mateKO 3 specials {"held":8,"mate_ko":3} first held@1.22s
+15 anchor: 60 s waves 4 kills 4 crewKills 0 crewDmg 400 (4% of all dmg) healed 0 heroTaken 1112 heroHp 165 mateKO 0 specials {"interrupt":2} first interrupt@12.93s
+16 rank: 60 s waves 10 kills 68 crewKills 28 crewDmg 2474 (18% of all dmg) healed 0 heroTaken 965 heroHp 907 mateKO 0 specials {"rank":7} first rank@8.48s
+17 flank: 60 s waves 6 kills 29 crewKills 0 crewDmg 326 (2% of all dmg) healed 0 heroTaken 1314 heroHp 286 mateKO 0 specials {"flank":4} first flank@2.82s
+18 whole: 60 s waves 13 kills 41 crewKills 16 crewDmg 2746 (21% of all dmg) healed 0 heroTaken 1166 heroHp 941 mateKO 1 specials {"cannon":15,"mate_finish":10,"mate_ko":1} first cannon@2.4s
+1 cannon: kills 3 hurt 2 specials {"oro_shot":1} crewDmg 116 heroHp 1000 mates oro:300/up
+2 quill: kills 2 hurt 3 specials {"quill_finish":1} crewDmg 49 heroHp 903 mates quill:260/up
+3 wall: kills 3 hurt 0 specials {"wall":5} crewDmg 152 heroHp 1000 mates brakka:455/up
+4 medic: kills 1 hurt 3 specials {} crewDmg 0 heroHp 781 mates hale:260/up
+5 volley: kills 3 hurt 4 specials {"volley":3} crewDmg 228 heroHp 1000 mates oro:300/up pim:300/up quill:300/up
+6 launch: kills 1 hurt 3 specials {"combo":1} crewDmg 36 heroHp 847 mates brakka:500/up
+7 kofight: kills 3 hurt 5 specials {} crewDmg 179 heroHp 810 mates brakka:110/up oro:110/up wren:73/up
+8 mark: kills 1 hurt 3 specials {"mark":2,"bounty":1} crewDmg 0 heroHp 847 mates pim:200/up
+9 tempo: kills 3 hurt 5 specials {"encore":2} crewDmg 227 heroHp 933 mates tide:240/up
+10 keg: kills 2 hurt 5 specials {"boom":1} crewDmg 450 heroHp 836 mates oro:300/up
+11 rally: kills 3 hurt 4 specials {"rally":1} crewDmg 0 heroHp 429 mates brakka:200/up sorrel:200/up oro:200/up wren:200/up tide:200/up
+12 tag: kills 3 hurt 5 specials {"tag":1} crewDmg 400 heroHp 842 mates wren:400/up
+13 hands: kills 4 hurt 8 specials {} crewDmg 0 heroHp 867 mates brakka:300/up oro:300/up quill:300/up wren:300/up
+14 rope: kills 1 hurt 2 specials {"held":1} crewDmg 0 heroHp 933 mates brakka:244/up
+15 anchor: kills 2 hurt 2 specials {} crewDmg 0 heroHp 1000 mates brakka:500/up
+16 rank: kills 6 hurt 4 specials {} crewDmg 258 heroHp 918 mates oro:300/up quill:300/up wren:300/up
+17 flank: kills 2 hurt 3 specials {"flank":1} crewDmg 80 heroHp 901 mates pim:120/up
+18 whole: kills 3 hurt 3 specials {"cannon":1} crewDmg 199 heroHp 960 mates brakka:600/up oro:300/up hale:300/up quill:300/up
+viewport 1280x720 fps 61
+viewport 844x390 fps 61
+people errors []
+pageerror 0 console-error 0 failed-request 0 []

@@ -1,0 +1,9 @@
+K3: length 8.2 s; loudness I:         -15.4 LUFS Peak:       -1.1 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.10- 0.90 s: Which one is yours?
+ 0.90- 2.84 s: [xylophone playing]
+ 2.92- 3.54 s: Wait, wait, wait, wait.
+ 3.54- 4.62 s: [glass shattering]
+ 4.68- 6.02 s: Okay, that one's mine.
+ 6.04- 6.52 s: [thunder]
+ 6.54- 7.88 s: Dread Tide, coming soon.

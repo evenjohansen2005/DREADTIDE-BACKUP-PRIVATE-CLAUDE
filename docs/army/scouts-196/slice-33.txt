@@ -1,0 +1,11 @@
+SLICE 33: weapons (36 older m4 weapons) part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/sheet_phone.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/aurora.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/belaypin.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/belltoll.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/boardaxe.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/boathook.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m4-weapons/strips/clamshell.png

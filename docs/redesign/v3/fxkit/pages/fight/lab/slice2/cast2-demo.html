@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CAST2: three new enemy types (lane E)</title>
+<style>html,body{margin:0;background:#05070F;overflow:hidden}#fight{display:block;width:1280px;height:720px;image-rendering:pixelated}#lab{display:none}</style></head><body>
+<canvas id="fight" width="1280" height="720"></canvas><canvas id="lab" width="1280" height="720"></canvas>
+<!-- engine: index.html lines 11-17 -->
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script><script src="../dojo/labclips.js"></script><script src="../dojo/clips.js"></script><script src="../dojo/clips2.js"></script><script src="../dojo/skills.js"></script>
+<script src="../swarm/s1-blades/kit.js"></script><script src="../swarm/s1-blades/blades_a.js"></script><script src="../swarm/s1-blades/blades_b.js"></script>
+<script src="../swarm/s2-body-powder/kit.js"></script><script src="../swarm/s2-body-powder/items1.js"></script><script src="../swarm/s2-body-powder/items2.js"></script><script src="../swarm/s2-body-powder/items3.js"></script>
+<script src="../swarm/s3-element/kit.js"></script><script src="../swarm/s3-element/elements_a.js"></script><script src="../swarm/s3-element/elements_b.js"></script>
+<script src="../swarm/m1-enemies/m1_cast.js"></script>
+<script src="../parts/p6-splitter/kit.js"></script>
+<script src="cast2.js"></script>
+<script>
+/* The demo: three existing regulars (wave 'a' of slice.js: swinger, gunner, hatch) beside the three new types, at game size (x2), on the deck colours,
+   each looping idle -> walk -> tell -> attack -> hurt. ?still=1 freezes in idle. DEMO.setT(ms) drives time by hand (the run script uses it). */
+(function () {
+  'use strict';
+  var V = document.getElementById('fight').getContext('2d'), KK = 2, FEET = 500, P, SPR = {}, T = null, t0 = performance.now(), ERR = [];
+  var IDS = ['m1_swinger', 'm1_gunner', 'm1_hatch', 'c2_shield', 'c2_runner', 'c2_bomber'], XS = [150, 345, 540, 740, 940, 1140], F = [];
+  var C = { sky1: '#2A1E44', sky3: '#8A4468', hor: '#C87A6A', rail: '#6A4228', railD: '#3E2616', post: '#54341E', deck: '#8E5E38', deckL: '#A06C42', deckD: '#70462A', seam: '#5E3A22' };
+  var BEH = {}; (window.EXT && EXT.cast2 || []).forEach(function (e) { BEH[e.key] = e.behave; });
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); } function eo(u) { return 1 - Math.pow(1 - u, 3); } function eio(u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+  function spr(h, anim, tick, mode, nw) {   // the same sprite canvas the engine makes: 200 x 150, feet at 100, 130, facing left (flip); nw = weapon put away
+    var key = h.id + '|' + anim + '|' + tick + '|' + (mode || '') + (nw ? '|nw' : ''); if (SPR[key]) return SPR[key];
+    var c = document.createElement('canvas'); c.width = 200; c.height = 150; var g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    if (!mode) P.draw(g, h, 100, 130, { size: 'stage', anim: anim, tick: tick, flip: true, noWeapon: nw ? true : undefined });
+    else { g.drawImage(spr(h, anim, tick, '', nw), 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = mode; g.fillRect(0, 0, 200, 150); }
+    return (SPR[key] = c);
+  }
+  function put(img, x, y, sx, sy, rot) { V.imageSmoothingEnabled = false; V.setTransform(KK * (sx || 1), 0, 0, KK * (sy || 1), x, y); if (rot) { V.setTransform(KK, 0, 0, KK, x, y); V.translate(0, -28); V.rotate(rot); V.scale(sx || 1, sy || 1); V.drawImage(img, -100, -102); } else V.drawImage(img, -100, -130); V.setTransform(1, 0, 0, 1, 0, 0); }
+  function len(h, a) { return Math.max(1, P.len(h, a)); }
+  /* one figure's loop (ms): idle 1400, walk 900 (in and back), tell 600, attack 450, recover 250, hurt 500 */
+  var PH = [['idle', 1400], ['walk', 900], ['tell', 600], ['attack', 450], ['idle', 250], ['hurt', 500]], LOOP = PH.reduce(function (s, p) { return s + p[1]; }, 0);
+  function phaseAt(t) { var a = ((t % LOOP) + LOOP) % LOOP; for (var i = 0; i < PH.length; i++) { if (a < PH[i][1]) return { k: PH[i][0], a: a, ms: PH[i][1] }; a -= PH[i][1]; } return { k: 'idle', a: 0, ms: 1 }; }
+  function pose(f, t, ph) {   // the same pose rules as slice.js foePose (walk / wind / strike / hit), at fractional positions
+    var h = f.h, a = ph.a, b = BEH[f.id] || {}, sp = b.speed || 1, x = f.x, o = { x: x, y: FEET };
+    if (ph.k === 'walk') { var u = a / ph.ms, d = 36 * Math.sin(Math.PI * u) * sp; o.x = x - d; o.anim = 'walkin'; o.tick = Math.floor(t / (60 / sp)) % len(h, 'walkin'); return o; }
+    if (ph.k === 'tell') { var w = clamp(a / ph.ms, 0, 1), lb = eo(w); o.anim = 'windup'; o.tick = Math.min(len(h, 'windup') - 1, Math.floor(w * len(h, 'windup'))); o.x = x + 3 * lb; o.sx = 1 + .05 * lb; o.sy = 1 - .05 * lb; o.rot = .06 * lb; o.tell = w; return o; }
+    if (ph.k === 'attack') { var lunge = f.id === 'c2_bomber' || f.id === 'm1_gunner' ? 0 : 26 * Math.sin(Math.PI * clamp(a / ph.ms, 0, 1)) * sp; o.x = x - lunge; o.anim = 'attack'; o.tick = Math.min(len(h, 'attack') - 1, 3 + Math.floor(a / 40)); return o; }
+    if (ph.k === 'hurt') {
+      if (b.blockFirst) { o.anim = 'idle'; o.tick = 0; o.block = a / 200; o.x = x + (a < 200 ? EXT.cast2.fx.slide(a / 200) : 10 * (1 - eio(clamp((a - 200) / 300, 0, 1)))); return o; }   // blocked: shield flash, slides back 10 px, walks it back
+      o.anim = 'hit'; o.tick = 0; o.white = a < 60; if (a >= 60 && a < 150) { o.x += 3; o.sx = .94; } o.x += 8 * eo(clamp(a / 160, 0, 1)) * (1 - eio(clamp((a - 160) / 340, 0, 1))); return o; }
+    o.anim = 'idle'; o.tick = Math.floor(t / 100 + f.ph) % 8; o.bob = Math.sin(t / 520 + f.ph) * 1.5; return o;
+  }
+  function deck() {
+    var g = V, y, i, r; g.setTransform(1, 0, 0, 1, 0, 0);
+    var sk = g.createLinearGradient(0, 0, 0, 400); sk.addColorStop(0, C.sky1); sk.addColorStop(.75, C.sky3); sk.addColorStop(1, C.hor); g.fillStyle = sk; g.fillRect(0, 0, 1280, 400);
+    g.fillStyle = '#4A3058'; g.fillRect(0, 400, 1280, 26); g.fillStyle = C.railD; g.fillRect(0, 398, 1280, 6); g.fillStyle = C.rail; g.fillRect(0, 400, 1280, 6); g.fillStyle = C.post; for (i = 8; i < 1280; i += 44) g.fillRect(i, 406, 8, 18);
+    g.fillStyle = C.railD; g.fillRect(0, 424, 1280, 16); g.fillStyle = C.deck; g.fillRect(0, 440, 1280, 280);
+    var rows = [222, 229, 237, 246, 256, 267, 279, 292, 306, 321, 337];
+    for (r = 0; r < rows.length; r++) { var ry = rows[r] * 2, rh = ((rows[r + 1] || 360) - rows[r]) * 2; g.fillStyle = C.seam; g.fillRect(0, ry, 1280, 2); g.fillStyle = C.deckL; g.fillRect(0, ry + 2, 1280, 2);
+      for (i = (r * 74) % 120; i < 1280; i += 120 + (r % 3) * 28) { g.fillStyle = C.seam; g.fillRect(i, ry + 2, 2, rh - 2); } g.fillStyle = C.deckD; for (i = 0; i < 14; i++) g.fillRect((i * 94 + r * 38) % 1280, ry + 4 + (i % Math.max(1, rh / 2 - 3)) * 2, 12 + (i % 3) * 8, 2); }
+  }
+  function shadow(x, w) { V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = 'rgba(10,6,14,0.42)'; V.fillRect(x - w, FEET + 1, 2 * w, 4); V.fillRect(x - w + 6, FEET + 5, 2 * w - 12, 2); }
+  function bomb(f, t, ph) {   // the bomber's LOB in the demo: the bomb leaves his hand at the attack, flies a 450 ms arc toward the left edge of his slot
+    if (f.id !== 'c2_bomber' || ph.k !== 'attack') return; var u = clamp((ph.a - 80) / 370, 0, 1); if (u <= 0 || u >= 1) return;
+    var x0 = f.x - 10, y0 = FEET - 110, x1 = f.x - 170, y1 = FEET - 20, x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u - 120 * Math.sin(Math.PI * u);
+    V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = '#140C1C'; V.beginPath(); V.arc(x, y, 9, 0, 6.2832); V.fill(); V.fillStyle = '#5C6676'; V.beginPath(); V.arc(x - 1, y - 1, 7, 0, 6.2832); V.fill(); V.fillStyle = '#9AA7B8'; V.fillRect(x - 4, y - 5, 3, 3);
+    var fl = (Math.sin(t / 30) + 1) / 2; V.fillStyle = fl > .5 ? '#FFE8A0' : '#FFB040'; V.fillRect(x + 4, y - 12, 3, 3); }
+  function draw(t) {
+    deck(); var lab = [];
+    F.forEach(function (f) { var ph = phaseAt(t - f.off), o = pose(f, t, ph); shadow(o.x - 4, 22);
+      var img = spr(f.h, o.anim, o.tick, o.white ? '#FFFFFF' : '', f.id === 'c2_bomber' && ph.k === 'attack' && ph.a >= 80); put(img, o.x, o.y + (o.bob || 0), o.sx, o.sy, o.rot);
+      if (o.block !== undefined && o.block < 1) EXT.cast2.fx.block(V, o.x, FEET, o.block, -1);   // the bomber's bomb has left his hand after 80 ms of the attack (weapon put away)
+      bomb(f, t, ph); lab.push([f, o, ph]); });
+    V.setTransform(1, 0, 0, 1, 0, 0); V.font = "18px monospace"; V.textAlign = 'center';
+    lab.forEach(function (l) { var f = l[0]; V.fillStyle = f.id.indexOf('c2_') === 0 ? '#FFD23C' : '#C8C0D8'; V.fillText(f.name, f.x, 560); V.fillStyle = 'rgba(232,224,240,0.6)'; V.font = '14px monospace'; V.fillText(f.id.indexOf('c2_') === 0 ? 'NEW' : 'existing', f.x, 580); V.font = '18px monospace'; });
+  }
+  function loop() { if (T === null) draw(performance.now() - t0); requestAnimationFrame(loop); }
+  /* strips: 16 frames 50 ms apart of one figure going idle -> tell -> attack, each a 640 x 360 crop around him, tiled 4 x 4 (2560 x 1440) */
+  function strip(id) {
+    var f = F.filter(function (q) { return q.id === id; })[0], out = document.createElement('canvas'); out.width = 2560; out.height = 1440; var g = out.getContext('2d'), save = F;
+    F = [{ id: f.id, h: f.h, x: 640, ph: f.ph, off: 0, name: f.name }];
+    var tTell = PH[0][1] + PH[1][1], times = []; for (var i = 0; i < 16; i++) times.push(tTell - 250 + i * 50);   // 5 idle frames, 6 tell frames (300 of its 600 ms are skipped: the last 300), 5 attack frames
+    times = times.map(function (tt, i) { return i < 5 ? 1000 + i * 50 : i < 11 ? tTell + 300 + (i - 5) * 50 : tTell + 600 + (i - 11) * 50 + 25; });   // idle 5, tell 6 (its last 300 ms), attack 5 (225 ms of 450)
+    times.forEach(function (tt, i) { draw(tt); g.drawImage(V.canvas, 320, 220, 640, 360, (i % 4) * 640, Math.floor(i / 4) * 360, 640, 360); g.fillStyle = '#FFF4D8'; g.font = '22px monospace'; g.fillText(i + '  ' + phaseAt(tt).k + ' +' + Math.round(phaseAt(tt).a) + 'ms', (i % 4) * 640 + 12, Math.floor(i / 4) * 360 + 28); });
+    F = save; return out.toDataURL('image/png');
+  }
+  function measure() {   // the drawn height (px at game size) of each figure, idle frame 0
+    var r = {}; F.forEach(function (f) { var c = spr(f.h, 'idle', 0, ''), d = c.getContext('2d').getImageData(0, 0, 200, 150).data, top = 150, bot = 0, l = 200, rr = 0;
+      for (var y = 0; y < 150; y++) for (var x = 0; x < 200; x++) if (d[(y * 200 + x) * 4 + 3] > 60) { top = Math.min(top, y); bot = Math.max(bot, y); l = Math.min(l, x); rr = Math.max(rr, x); }
+      r[f.id] = { h: (bot - top + 1) * KK, w: (rr - l + 1) * KK }; }); return r; }
+  window.DEMO = { ready: false, err: ERR, setT: function (ms) { T = ms; draw(ms); }, lineup: function (ms) { var o = F.map(function (f) { var v = f.off; f.off = 0; return v; }); T = ms; draw(ms); F.forEach(function (f, i) { f.off = o[i]; }); }, live: function () { T = null; }, strip: strip, measure: measure };
+  window.PEOPLE.ready(function (PP) { P = PP;
+    try { if (window.M1CAST) M1CAST.install(); if (!EXT.cast2.install()) ERR.push('cast2 install failed'); } catch (e) { ERR.push('install: ' + e); }
+    IDS.forEach(function (id, i) { var h = P.enemy(id); F.push({ id: id, h: h, x: XS[i], ph: i * 1.7, off: i * 380, name: h.name }); });
+    if (/still=1/.test(location.search)) T = 0;
+    draw(T || 0); DEMO.ready = true; requestAnimationFrame(loop); });
+})();
+</script></body></html>

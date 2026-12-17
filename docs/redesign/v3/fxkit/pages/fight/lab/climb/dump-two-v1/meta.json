@@ -1,0 +1,72 @@
+{
+ "len": 9730,
+ "beats": [
+  {
+   "name": "the chest lands",
+   "ms": 420
+  },
+  {
+   "name": "GOLD CHEST x4 flies into LUCK",
+   "ms": 520
+  },
+  {
+   "name": "COMMON (start) word",
+   "ms": 1160
+  },
+  {
+   "name": "charge -> UNCOMMON (4 in 5)",
+   "ms": 1710
+  },
+  {
+   "name": "PULSE UNCOMMON",
+   "ms": 2310
+  },
+  {
+   "name": "UNCOMMON word",
+   "ms": 2772
+  },
+  {
+   "name": "charge -> RARE (3 in 5)",
+   "ms": 3822
+  },
+  {
+   "name": "PULSE RARE",
+   "ms": 4572
+  },
+  {
+   "name": "RARE word",
+   "ms": 5092
+  },
+  {
+   "name": "last charge -> EPIC (1 in 3)",
+   "ms": 6242
+  },
+  {
+   "name": "no step: the light sinks back",
+   "ms": 7050
+  },
+  {
+   "name": "the lid opens, RARE light rises",
+   "ms": 7470
+  }
+ ],
+ "freezes": [
+  {
+   "at": 453,
+   "ms": 60
+  },
+  {
+   "at": 2343,
+   "ms": 60
+  },
+  {
+   "at": 4605,
+   "ms": 70
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 293
+}

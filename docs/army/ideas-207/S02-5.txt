@@ -1,0 +1,100 @@
+G12-03 | 3 | N | boring, no voice
+G11-24 | 7 | Y | crab eats hand lol
+G19-03 | 6 | Y | ok sea splitting cool
+G15-21 | 5 | N | funny but slow
+G09-41 | 4 | N | weak guess game
+G10-39 | 4 | N | creepy, not funny
+G13-28 | 5 | N | cool but no fun
+G03-41 | 5 | Y | number funny, meh
+G11-34 | 5 | N | decent joke, slow
+G05-32 | 6 | Y | backwards counter weird
+G03-14 | 3 | N | pearls boring
+G12-27 | 4 | N | logo, nothing happens
+G08-01 | 7 | Y | rating a monster funny
+G01-46 | 7 | Y | chest not impressed lol
+G16-17 | 6 | N | good twist, slow
+G13-38 | 7 | Y | sea said calamity
+G18-21 | 6 | Y | rod rule funny
+G17-48 | 6 | N | ASMR nice, slow
+G15-19 | 5 | N | guessing game ok
+G12-22 | 4 | N | no words, meh
+G02-19 | 6 | Y | dumb Dave is funny
+G10-35 | 6 | Y | deck fire is good
+G03-24 | 5 | N | annoying no explanation
+G17-21 | 6 | Y | giant fish says hello
+G18-05 | 5 | N | fake leak feels fake
+G02-39 | 6 | Y | sad boss funny
+G09-23 | 4 | N | cute but slow
+G02-44 | 5 | N | ledger fish bit funny
+G20-03 | 5 | N | calls me out, meh
+G01-21 | 6 | Y | scared of the wave
+G18-49 | 4 | N | confusing blink thing
+G07-10 | 7 | Y | sneaky, it sees me
+G04-32 | 4 | N | just reeling
+G10-38 | 4 | N | timing ring, no
+G13-14 | 4 | N | creepy story, slow
+G06-21 | 6 | Y | bad voice funny
+G19-17 | 6 | Y | relatable Shallows roast
+G03-02 | 4 | N | sure, whatever
+G05-20 | 5 | Y | fish staring funny
+G14-44 | 6 | Y | creepy blinking logo
+G12-18 | 3 | N | just a whoosh
+G16-45 | 6 | Y | the wink is funny
+G15-34 | 4 | N | mix confusing
+G05-31 | 7 | Y | fish ate it lol
+G18-07 | 7 | Y | button says LOOK
+G10-09 | 5 | N | ok, not sold
+G02-41 | 7 | Y | cause and effect funny
+G07-36 | 6 | Y | logo as boss funny
+G04-02 | 5 | N | scary, not funny
+G04-49 | 3 | N | rate a page, boring
+G01-48 | 7 | Y | ghost ships lol
+G03-07 | 3 | N | dev stuff, no hook
+G12-11 | 4 | N | nice bells, no fun
+G12-36 | 6 | Y | Mister Murk hush cute
+G15-32 | 7 | Y | tiny crew funny
+G19-29 | 5 | Y | faces could be funny
+G02-02 | 7 | Y | cried into hat
+G16-42 | 6 | Y | we are on list
+G16-06 | 7 | Y | I was the bait twist
+G01-30 | 7 | Y | boot smells like captain
+G06-32 | 6 | Y | comments as boarders
+G02-34 | 7 | Y | my tea is gone
+G07-12 | 6 | Y | middle child lol
+G16-07 | 5 | N | good line, slow
+G03-28 | 5 | N | fine, not wild
+G03-06 | 4 | N | tease, feels long
+G01-07 | 6 | Y | dead guy still working
+G15-02 | 3 | N | text, no punch
+G09-32 | 3 | N | napkin math boring
+G08-46 | 7 | Y | fish cooked lol
+G06-10 | 5 | Y | singing fish funny-bad
+G18-34 | 5 | N | fake leak, meh
+G20-10 | 6 | Y | suspense, bobber going
+G16-35 | 6 | Y | typical lol
+G20-01 | 7 | Y | talks to my thumb
+G05-40 | 5 | N | spooky, low laugh
+G02-27 | 6 | Y | do I wave back
+G16-40 | 4 | N | slow, nothing happens
+G13-35 | 6 | Y | hourglass falls out
+G19-06 | 6 | Y | no blink relatable
+G19-08 | 6 | Y | fish looks back
+G14-42 | 6 | Y | go outside lol
+G08-17 | 5 | N | vague fruit choice
+G04-35 | 6 | Y | this is my life
+G10-10 | 4 | N | door, meh
+G06-46 | 4 | N | logo, meh
+G09-09 | 6 | Y | still scary funny
+G05-27 | 5 | N | challenge ok
+G06-05 | 6 | Y | whale no legs lol
+G10-29 | 4 | N | promo, bio ad
+G13-49 | 6 | Y | Maw please no
+G16-44 | 5 | N | lights out ok
+G16-16 | 5 | N | voice odd, meh
+G13-48 | 5 | Y | which is scarier
+G18-40 | 4 | N | confusing mix
+G06-16 | 4 | N | ping, meh
+G18-23 | 5 | N | fish stare, meh
+G13-29 | 6 | Y | wants coin back
+G11-07 | 6 | Y | fish swap mid swing
+G01-37 | 7 | Y | black hole is a fan

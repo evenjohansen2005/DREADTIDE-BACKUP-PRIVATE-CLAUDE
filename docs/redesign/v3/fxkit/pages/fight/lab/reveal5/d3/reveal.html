@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE CHEST REVEAL: D3 THE HAND</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#07060E;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:830px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;cursor:pointer}
+#bar{position:absolute;left:0;right:0;top:720px;height:110px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;justify-content:center;padding:4px 6px;box-sizing:border-box;background:#0B0A14}
+#bar button{font:inherit;font-size:19px;line-height:1;padding:2px 7px 3px;background:#1A1830;color:#F4ECD8;border:2px solid #07060E;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -3px #E07A10,inset 0 2px #FFF0A8}
+#bar button.r{border-bottom:4px solid var(--c)}
+#bar button.r.on{background:var(--c);color:#140C1C;box-shadow:none}
+#bar .lab{font-size:17px;color:#8A86A8;padding:4px 2px 0 8px}
+#bar .row{display:flex;gap:3px;width:100%;justify-content:center}
+#msg{position:absolute;left:10px;top:6px;font-size:20px;color:#F4ECD8;text-shadow:2px 2px #07060E;pointer-events:none;opacity:.85}
+#loading{position:absolute;left:0;top:330px;width:1280px;text-align:center;font-size:40px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas><div id="msg"></div><div id="loading">LOADING THE CHESTS, THE CREW AND THE 36 WEAPONS</div>
+<div id="bar">
+ <div class="row"><span class="lab">PATH</span>
+  <button class="p" data-p="1">1 REG COMMON</button><button class="p" data-p="2">2 GOLD RARE</button><button class="p" data-p="3">3 DIAMOND EPIC</button><button class="p" data-p="4">4 THUNDER LEG</button><button class="p" data-p="5">5 KRAKEN MYTH</button><button class="p" data-p="6">6 KRAKEN CALAMITY</button><button class="p" data-p="7">7 REG TO MYTH</button><button class="p" data-p="8">8 FIRST CHEST</button>
+  <span class="lab"></span><button id="replay">REPLAY</button><button id="skip">SKIP</button><button id="rnd">RANDOM CHEST</button>
+ </div>
+ <div class="row"><span class="lab">CHEST</span>
+  <button class="ty" data-t="REGULAR">REGULAR</button><button class="ty" data-t="GOLD">GOLD</button><button class="ty" data-t="DIAMOND">DIAMOND</button><button class="ty" data-t="RUBY">RUBY</button><button class="ty" data-t="DEEP-SEA">DEEP-SEA</button><button class="ty" data-t="KRAKEN'S">KRAKEN'S</button>
+  <span class="lab">RESULT</span><button class="f on" data-f="-1">ROLL</button><button class="f r" data-f="0" style="--c:#C8D0DC">COM</button><button class="f r" data-f="1" style="--c:#5CE06A">UNC</button><button class="f r" data-f="2" style="--c:#4AA0FF">RARE</button><button class="f r" data-f="3" style="--c:#B060FF">EPIC</button><button class="f r" data-f="4" style="--c:#FFD23C">LEG</button><button class="f r" data-f="5" style="--c:#FF2E63">MYTH</button><button class="f r" data-f="6" style="--c:#19D3C5">CAL</button>
+ </div>
+ <div class="row"><span class="lab">GRADE</span>
+  <button class="g on" data-g="">ROLL</button><button class="g" data-g="F">F</button><button class="g" data-g="E">E</button><button class="g" data-g="D">D</button><button class="g" data-g="C">C</button><button class="g" data-g="B">B</button><button class="g" data-g="A">A</button><button class="g" data-g="S">S</button>
+  <span class="lab">EVENT</span><button id="thunder">THUNDERSTRUCK OFF</button>
+  <span class="lab">SWITCHES</span><button id="trophy" class="on">1 IN N ON</button><button id="first" class="on">FIRST-TIME RULE ON</button><button id="forget">FORGET SEEN</button><button id="auto">AUTO TAP OFF</button><button id="speed">SPEED 1x</button>
+ </div>
+</div></div>
+<canvas id="lab" width="1280" height="720" style="display:none"></canvas>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/830);s.style.transform='translate('+(-640*k)+'px,'+(-415*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="../../swarm/m4-weapons/base.js"></script><script src="../../swarm/m4-weapons/weapons.js"></script><script src="../../swarm/m4-weapons/arts.js"></script>
+<script src="../../swarm/m4-weapons/items_a.js"></script><script src="../../swarm/m4-weapons/items_b.js"></script><script src="../../swarm/m4-weapons/items_c.js"></script><script src="../../swarm/m4-weapons/items_d.js"></script>
+<script src="kit/util.js"></script><script src="kit/timeline.js"></script><script src="kit/cam.js"></script><script src="kit/impact.js"></script><script src="kit/words.js"></script><script src="kit/counter.js"></script>
+<script src="kit/fx.js"></script><script src="kit/art.js"></script><script src="kit/actors.js"></script><script src="kit/seals.js"></script><script src="kit/zone.js"></script><script src="kit/transitions.js"></script><script src="kit/cutin.js"></script><script src="kit/afterglow.js"></script>
+<script src="plan.js"></script><script src="reveal.js"></script>
+<script>
+(function () {
+  var Q = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) Q[p[0]] = decodeURIComponent(p[1] || ''); });
+  var cur = { type: "KRAKEN'S", force: -1, grade: '', thunder: false, path: 6 }, msg = document.getElementById('msg'), view = document.getElementById('view');
+  var S = REVEAL.S; S.trophy = Q.trophy !== '0'; S.firstRule = true;
+  function sealsFor(type, final) {
+    for (var s = 1; s < 40000; s++) { var r = D3PLAN.roll(type, s * 7919); var f = r.seals.reduce(function (a, b) { return Math.min(6, a + b); }, 0); if (f === final) return r.seals; }
+    var n = D3PLAN.MODEL[type].seals, out = []; var left = final; for (var i = 0; i < n; i++) out.push(0);
+    for (var j = n - 1; j >= 0 && left > 0; j--) { var d = Math.min(2, left, left - (j > 0 ? 0 : 0)); out[j] = d; left -= d; }
+    return out;
+  }
+  function mark() {
+    document.querySelectorAll('.p').forEach(function (b) { b.classList.toggle('on', +b.dataset.p === cur.path); });
+    document.querySelectorAll('.ty').forEach(function (b) { b.classList.toggle('on', b.dataset.t === cur.type && !cur.path); });
+    document.querySelectorAll('.f').forEach(function (b) { b.classList.toggle('on', +b.dataset.f === cur.force && !cur.path); });
+    document.querySelectorAll('.g').forEach(function (b) { b.classList.toggle('on', b.dataset.g === cur.grade); });
+  }
+  function go() {
+    var o;
+    if (cur.path) { var p = D3PLAN.PRESETS[cur.path]; o = { type: p.type, seals: p.seals.slice(), grade: cur.grade || p.grade, event: p.event || null, tutorial: !!p.tutorial, seed: cur.path * 3 + 1 }; }
+    else { var seed = (Date.now() & 0xffffff) + 1, r = D3PLAN.roll(cur.type, seed); o = { type: cur.type, seals: cur.force >= 0 ? sealsFor(cur.type, cur.force) : r.seals, grade: cur.grade || r.grade, event: cur.thunder ? 'thunder' : null, seed: seed }; }
+    var m = REVEAL.play(o); mark();
+    msg.textContent = (cur.path ? 'PATH ' + cur.path + ': ' + D3PLAN.PRESETS[cur.path].name : o.type + ' CHEST') + '   |   click / tap the glowing seal (it goes by itself after 1.2 s)';
+  }
+  S.onAgain = function () { go(); };
+  document.querySelectorAll('.p').forEach(function (b) { b.onclick = function () { cur.path = +b.dataset.p; go(); }; });
+  document.querySelectorAll('.ty').forEach(function (b) { b.onclick = function () { cur.path = 0; cur.type = b.dataset.t; go(); }; });
+  document.querySelectorAll('.f').forEach(function (b) { b.onclick = function () { cur.path = 0; cur.force = +b.dataset.f; go(); }; });
+  document.querySelectorAll('.g').forEach(function (b) { b.onclick = function () { cur.grade = b.dataset.g; go(); }; });
+  document.getElementById('replay').onclick = function () { go(); };
+  document.getElementById('skip').onclick = function () { REVEAL.skip(); };
+  document.getElementById('rnd').onclick = function () { cur.path = 0; cur.force = -1; cur.type = D3PLAN.TYPES[Math.floor(Math.random() * 6)]; go(); };
+  document.getElementById('thunder').onclick = function () { cur.thunder = !cur.thunder; this.textContent = 'THUNDERSTRUCK ' + (cur.thunder ? 'ON' : 'OFF'); this.classList.toggle('on', cur.thunder); cur.path = 0; go(); };
+  document.getElementById('trophy').onclick = function () { S.trophy = !S.trophy; this.textContent = '1 IN N ' + (S.trophy ? 'ON' : 'OFF'); this.classList.toggle('on', S.trophy); };
+  document.getElementById('first').onclick = function () { S.firstRule = !S.firstRule; this.textContent = 'FIRST-TIME RULE ' + (S.firstRule ? 'ON' : 'OFF'); this.classList.toggle('on', S.firstRule); };
+  document.getElementById('forget').onclick = function () { RK.AFTERGLOW.reset(); };
+  document.getElementById('auto').onclick = function () { S.autoTap = !S.autoTap; this.textContent = 'AUTO TAP ' + (S.autoTap ? 'ON' : 'OFF'); this.classList.toggle('on', S.autoTap); };
+  document.getElementById('speed').onclick = function () { S.speed = S.speed === 2 ? 1 : 2; this.textContent = 'SPEED ' + S.speed + 'x'; };
+  view.addEventListener('pointerdown', function (e) { var r = view.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1280, y = (e.clientY - r.top) / r.height * 720; REVEAL.tap(x, y); });
+  addEventListener('keydown', function (e) { if (e.key === ' ') { REVEAL.tap(640, 400); e.preventDefault(); } if (e.key >= '1' && e.key <= '8') { cur.path = +e.key; go(); } });
+  if (Q.clean) msg.style.display = 'none';
+  REVEAL.ready.then(function () {
+    document.getElementById('loading').style.display = 'none';
+    if (Q.path) cur.path = +Q.path;
+    go(); REVEAL.readyDone = true;
+  });
+})();
+</script>
+</body></html>

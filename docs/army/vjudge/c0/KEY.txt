@@ -1,0 +1,7 @@
+R7 docs/videos/loop/c0/02-the-sea-gave-me.mp4
+M8 docs/videos/loop/c0/05-rate-this-boss.mp4
+W6 docs/videos/trailer/video1/video1-cut2-maw-backdrop.mp4
+T5 docs/videos/loop/c0/04-guess-the-rarity.mp4
+B2 docs/videos/loop/c0/03-dont-look-down.mp4
+Q4 docs/videos/loop/c0/06-15-skills.mp4
+K3 docs/videos/loop/c0/01-which-one-is-yours.mp4

@@ -1,0 +1,717 @@
+{
+ "errors": {
+  "page1": {
+   "pageerror": [],
+   "console": [],
+   "failed": [],
+   "slice": []
+  },
+  "page2": {
+   "pageerror": [],
+   "console": [],
+   "failed": [],
+   "slice": []
+  },
+  "page3": {
+   "pageerror": [],
+   "console": [],
+   "failed": [],
+   "slice": []
+  }
+ },
+ "cases": {
+  "wave3_auto": {
+   "wave": 3,
+   "lost": true,
+   "toDone_ms": 3499,
+   "steps": {
+    "title": 721,
+    "by": 915,
+    "row0": 1136,
+    "row1": 1327,
+    "row2": 1544,
+    "row5": 2205,
+    "near": 2653,
+    "cmp": 2990,
+    "end": 3410
+   },
+   "scene": {
+    "victor": "foe",
+    "crew": 2,
+    "stage": 0,
+    "best": false,
+    "err": ""
+   },
+   "phase": "count",
+   "rows": [
+    "3",
+    "2",
+    "0",
+    "165",
+    "281",
+    "0:01"
+   ],
+   "near": "2 WAVES FROM THE BOSS",
+   "by": "KEG WITH A CUTLASS",
+   "count": "HOPPING BACK IN 5",
+   "auto": true,
+   "sum": {
+    "wave": 3,
+    "newBest": true,
+    "prevBest": 0,
+    "enemies": 2,
+    "bosses": 0,
+    "big": 165,
+    "dealt": 281,
+    "time": 1.835
+   },
+   "rects": {
+    "scene": {
+     "x": 300,
+     "y": 142,
+     "w": 680,
+     "h": 220
+    },
+    "title": {
+     "x": 0,
+     "y": 2,
+     "w": 1280,
+     "h": 82
+    },
+    "band": {
+     "x": 0,
+     "y": 2,
+     "w": 1280,
+     "h": 82
+    },
+    "btn": {
+     "x": 490,
+     "y": 594,
+     "w": 301,
+     "h": 56
+    },
+    "count": {
+     "x": 490,
+     "y": 668,
+     "w": 300,
+     "h": 24
+    },
+    "near": {
+     "x": 483,
+     "y": 473,
+     "w": 314,
+     "h": 28
+    },
+    "nearv": {
+     "x": 300,
+     "y": 505,
+     "w": 680,
+     "h": 24
+    },
+    "cmp": {
+     "x": 300,
+     "y": 533,
+     "w": 680,
+     "h": 46
+    },
+    "loot": {
+     "x": 840,
+     "y": 592,
+     "w": 330,
+     "h": 54
+    },
+    "panel": {
+     "x": 286,
+     "y": 134,
+     "w": 708,
+     "h": 448
+    },
+    "by": {
+     "x": 449,
+     "y": 90,
+     "w": 381,
+     "h": 38
+    },
+    "mate0": {
+     "x": 110,
+     "y": 588,
+     "w": 330,
+     "h": 40
+    },
+    "mate1": {
+     "x": 110,
+     "y": 634,
+     "w": 330,
+     "h": 40
+    },
+    "row_wave": {
+     "x": 300,
+     "y": 367,
+     "w": 334,
+     "h": 32
+    },
+    "val_wave": {
+     "x": 608,
+     "y": 370,
+     "w": 14,
+     "h": 27
+    },
+    "row_enemies": {
+     "x": 646,
+     "y": 367,
+     "w": 334,
+     "h": 32
+    },
+    "val_enemies": {
+     "x": 954,
+     "y": 370,
+     "w": 14,
+     "h": 27
+    },
+    "row_bosses": {
+     "x": 300,
+     "y": 402,
+     "w": 334,
+     "h": 32
+    },
+    "val_bosses": {
+     "x": 608,
+     "y": 405,
+     "w": 14,
+     "h": 27
+    },
+    "row_big": {
+     "x": 646,
+     "y": 402,
+     "w": 334,
+     "h": 32
+    },
+    "val_big": {
+     "x": 930,
+     "y": 405,
+     "w": 38,
+     "h": 27
+    },
+    "row_dealt": {
+     "x": 300,
+     "y": 437,
+     "w": 334,
+     "h": 32
+    },
+    "val_dealt": {
+     "x": 584,
+     "y": 440,
+     "w": 38,
+     "h": 27
+    },
+    "row_time": {
+     "x": 646,
+     "y": 437,
+     "w": 334,
+     "h": 32
+    },
+    "val_time": {
+     "x": 924,
+     "y": 440,
+     "w": 44,
+     "h": 27
+    }
+   },
+   "countdown_ms": 4621,
+   "restarted": true,
+   "after": {
+    "phase": "fight",
+    "wave": 1,
+    "hp": "1000/1000",
+    "screenGone": true,
+    "filter": ""
+   }
+  },
+  "best_manual": {
+   "wave": 4,
+   "lost": true,
+   "toDone_ms": 3452,
+   "steps": {
+    "title": 707,
+    "by": 956,
+    "row0": 1107,
+    "row1": 1332,
+    "stamp": 1422,
+    "row2": 1542,
+    "near": 2669,
+    "cmp": 2962,
+    "end": 3408
+   },
+   "scene": {
+    "victor": "foe",
+    "crew": 2,
+    "stage": 0,
+    "best": true,
+    "err": ""
+   },
+   "phase": "wait",
+   "rows": [
+    "4",
+    "1",
+    "0",
+    "79",
+    "326",
+    "0:05"
+   ],
+   "near": "1 WAVE PAST YOUR BEST",
+   "by": "BOMBER WITH A BOMB",
+   "count": "",
+   "auto": false,
+   "sum": {
+    "wave": 4,
+    "newBest": true,
+    "prevBest": 3,
+    "enemies": 1,
+    "bosses": 0,
+    "big": 79,
+    "dealt": 326,
+    "time": 5.433
+   },
+   "rects": {
+    "scene": {
+     "x": 300,
+     "y": 142,
+     "w": 680,
+     "h": 220
+    },
+    "title": {
+     "x": 0,
+     "y": 2,
+     "w": 1280,
+     "h": 82
+    },
+    "band": {
+     "x": 0,
+     "y": 2,
+     "w": 1280,
+     "h": 82
+    },
+    "btn": {
+     "x": 489,
+     "y": 594,
+     "w": 301,
+     "h": 56
+    },
+    "count": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "near": {
+     "x": 489,
+     "y": 473,
+     "w": 303,
+     "h": 28
+    },
+    "nearv": {
+     "x": 300,
+     "y": 505,
+     "w": 680,
+     "h": 24
+    },
+    "cmp": {
+     "x": 300,
+     "y": 533,
+     "w": 680,
+     "h": 46
+    },
+    "loot": {
+     "x": 840,
+     "y": 592,
+     "w": 330,
+     "h": 54
+    },
+    "panel": {
+     "x": 286,
+     "y": 134,
+     "w": 708,
+     "h": 448
+    },
+    "by": {
+     "x": 440,
+     "y": 90,
+     "w": 401,
+     "h": 38
+    },
+    "mate0": {
+     "x": 110,
+     "y": 588,
+     "w": 330,
+     "h": 40
+    },
+    "mate1": {
+     "x": 110,
+     "y": 634,
+     "w": 330,
+     "h": 40
+    },
+    "row_wave": {
+     "x": 300,
+     "y": 367,
+     "w": 334,
+     "h": 32
+    },
+    "val_wave": {
+     "x": 541,
+     "y": 370,
+     "w": 14,
+     "h": 27
+    },
+    "stamp_wave": {
+     "x": 562,
+     "y": 367,
+     "w": 61,
+     "h": 32
+    },
+    "old_wave": {
+     "x": 523,
+     "y": 373,
+     "w": 11,
+     "h": 20
+    },
+    "row_enemies": {
+     "x": 646,
+     "y": 367,
+     "w": 334,
+     "h": 32
+    },
+    "val_enemies": {
+     "x": 958,
+     "y": 370,
+     "w": 10,
+     "h": 27
+    },
+    "row_bosses": {
+     "x": 300,
+     "y": 402,
+     "w": 334,
+     "h": 32
+    },
+    "val_bosses": {
+     "x": 608,
+     "y": 405,
+     "w": 14,
+     "h": 27
+    },
+    "row_big": {
+     "x": 646,
+     "y": 402,
+     "w": 334,
+     "h": 32
+    },
+    "val_big": {
+     "x": 940,
+     "y": 405,
+     "w": 28,
+     "h": 27
+    },
+    "row_dealt": {
+     "x": 300,
+     "y": 437,
+     "w": 334,
+     "h": 32
+    },
+    "val_dealt": {
+     "x": 579,
+     "y": 440,
+     "w": 43,
+     "h": 27
+    },
+    "row_time": {
+     "x": 646,
+     "y": 437,
+     "w": 334,
+     "h": 32
+    },
+    "val_time": {
+     "x": 920,
+     "y": 440,
+     "w": 48,
+     "h": 27
+    }
+   },
+   "stillWaiting": true,
+   "restarted": true,
+   "after": {
+    "phase": "fight",
+    "wave": 1,
+    "hp": "1000/1000",
+    "screenGone": true,
+    "filter": ""
+   }
+  },
+  "boss_auto": {
+   "wave": 5,
+   "lost": true,
+   "toDone_ms": 3494,
+   "steps": {
+    "title": 717,
+    "by": 917,
+    "row0": 1123,
+    "row5": 2202,
+    "near": 2670,
+    "cmp": 2961,
+    "end": 3436
+   },
+   "scene": {
+    "victor": "boss",
+    "crew": 2,
+    "stage": 1,
+    "best": false,
+    "err": ""
+   },
+   "phase": "count",
+   "rows": [
+    "5",
+    "2",
+    "0",
+    "156",
+    "825",
+    "0:06"
+   ],
+   "near": "THE WARDEN HAD 89% LEFT",
+   "by": "THE HARBOUR WARDEN WITH HIS SWING",
+   "count": "HOPPING BACK IN 5",
+   "auto": true,
+   "sum": {
+    "wave": 5,
+    "newBest": true,
+    "prevBest": 0,
+    "enemies": 2,
+    "bosses": 0,
+    "big": 156,
+    "dealt": 825,
+    "time": 6.403
+   },
+   "rects": {
+    "scene": {
+     "x": 300,
+     "y": 142,
+     "w": 680,
+     "h": 220
+    },
+    "title": {
+     "x": 0,
+     "y": 2,
+     "w": 1280,
+     "h": 82
+    },
+    "band": {
+     "x": 0,
+     "y": 2,
+     "w": 1280,
+     "h": 82
+    },
+    "btn": {
+     "x": 490,
+     "y": 594,
+     "w": 301,
+     "h": 56
+    },
+    "count": {
+     "x": 490,
+     "y": 668,
+     "w": 300,
+     "h": 24
+    },
+    "near": {
+     "x": 469,
+     "y": 473,
+     "w": 342,
+     "h": 28
+    },
+    "nearv": {
+     "x": 300,
+     "y": 505,
+     "w": 680,
+     "h": 24
+    },
+    "cmp": {
+     "x": 300,
+     "y": 533,
+     "w": 680,
+     "h": 46
+    },
+    "loot": {
+     "x": 840,
+     "y": 592,
+     "w": 330,
+     "h": 54
+    },
+    "panel": {
+     "x": 286,
+     "y": 134,
+     "w": 708,
+     "h": 448
+    },
+    "by": {
+     "x": 343,
+     "y": 90,
+     "w": 594,
+     "h": 38
+    },
+    "mate0": {
+     "x": 110,
+     "y": 588,
+     "w": 330,
+     "h": 40
+    },
+    "mate1": {
+     "x": 110,
+     "y": 634,
+     "w": 330,
+     "h": 40
+    },
+    "row_wave": {
+     "x": 300,
+     "y": 367,
+     "w": 334,
+     "h": 32
+    },
+    "val_wave": {
+     "x": 608,
+     "y": 370,
+     "w": 14,
+     "h": 27
+    },
+    "row_enemies": {
+     "x": 646,
+     "y": 367,
+     "w": 334,
+     "h": 32
+    },
+    "val_enemies": {
+     "x": 954,
+     "y": 370,
+     "w": 14,
+     "h": 27
+    },
+    "row_bosses": {
+     "x": 300,
+     "y": 402,
+     "w": 334,
+     "h": 32
+    },
+    "val_bosses": {
+     "x": 608,
+     "y": 405,
+     "w": 14,
+     "h": 27
+    },
+    "row_big": {
+     "x": 646,
+     "y": 402,
+     "w": 334,
+     "h": 32
+    },
+    "val_big": {
+     "x": 930,
+     "y": 405,
+     "w": 38,
+     "h": 27
+    },
+    "row_dealt": {
+     "x": 300,
+     "y": 437,
+     "w": 334,
+     "h": 32
+    },
+    "val_dealt": {
+     "x": 579,
+     "y": 440,
+     "w": 43,
+     "h": 27
+    },
+    "row_time": {
+     "x": 646,
+     "y": 437,
+     "w": 334,
+     "h": 32
+    },
+    "val_time": {
+     "x": 920,
+     "y": 440,
+     "w": 48,
+     "h": 27
+    }
+   },
+   "countdown_ms": 4627,
+   "restarted": true,
+   "after": {
+    "phase": "fight",
+    "wave": 1,
+    "hp": "1000/1000",
+    "screenGone": true,
+    "filter": ""
+   }
+  },
+  "strip": {
+   "holdTimes": [
+    0,
+    250,
+    500,
+    750,
+    1000,
+    1250,
+    1500,
+    1750,
+    2000,
+    2250,
+    2500,
+    2750,
+    3000,
+    3250,
+    3500,
+    3750
+   ],
+   "by": "THE HARBOUR WARDEN WITH HIS SWING",
+   "near": "THE WARDEN HAD 92% LEFT"
+  },
+  "skip": {
+   "at300": "seq",
+   "at800": {
+    "phase": "wait",
+    "t": 4042
+   },
+   "rows": [
+    "2",
+    "2",
+    "0",
+    "161",
+    "490",
+    "0:03"
+   ],
+   "restarted": true
+  }
+ },
+ "overlaps": {
+  "wave3_auto": [],
+  "best_manual": [],
+  "boss_auto": [],
+  "skip": []
+ },
+ "small": {
+  "wave3_auto": [],
+  "best_manual": [],
+  "boss_auto": [],
+  "skip": []
+ },
+ "ok": true,
+ "summary": {
+  "errors": 0,
+  "overlaps": 0,
+  "smallText": 0,
+  "restarts": 4,
+  "autoToCountdown_ms": [
+   3499,
+   3494
+  ],
+  "manualHeld": true
+ }
+}

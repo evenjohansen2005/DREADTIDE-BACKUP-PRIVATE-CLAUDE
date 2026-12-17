@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Dressing room: 3D-to-pixel character builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#05060e;height:100%;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;font-family:'Jersey 25',monospace;color:#f4ecd0;user-select:none}
+#art{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+.b{position:absolute;box-sizing:border-box;background:#3a2418;border:4px solid #0a1226;box-shadow:inset 0 4px 0 #6a4526,inset 0 -4px 0 #24140e;font-size:24px;line-height:36px;text-align:center;cursor:pointer;height:44px;color:#f4ecd0;white-space:nowrap;overflow:hidden}
+.b:hover{background:#4c3020}.b.on{background:#e8dcb8;color:#0a1226;box-shadow:inset 0 -4px 0 #a8987e}
+#panel{position:absolute;left:884px;top:12px;width:384px;height:696px;background:#24140e;border:4px solid #0a1226;box-shadow:inset 0 4px 0 #6a4526;box-sizing:border-box}
+#tabs{position:absolute;left:8px;top:8px;width:360px;height:92px}
+#tabs .b{position:relative;display:inline-block;width:116px;margin:0 4px 4px 0;font-size:22px}
+#grid{position:absolute;left:8px;top:108px;width:364px;height:470px}
+.tile{position:relative;display:inline-block;width:116px;height:150px;margin:0 4px 4px 0;background:#1b2238;border:4px solid #0a1226;box-sizing:border-box;cursor:pointer;vertical-align:top}
+.tile canvas{position:absolute;left:6px;top:2px;width:96px;height:96px;image-rendering:pixelated}
+.tile .n{position:absolute;left:0;right:0;bottom:0;height:44px;font-size:20px;line-height:20px;color:#0a1226;padding:2px 2px;box-sizing:border-box;overflow:hidden;text-align:center}
+.tile.on{border-color:#f4ecd0}
+#name{position:absolute;left:8px;top:584px;width:360px;font-size:28px;line-height:30px;height:60px;overflow:hidden}
+#look{position:absolute;left:8px;top:644px;width:368px}
+#look .b{position:relative;display:inline-block;width:68px;margin-right:4px;font-size:20px}
+#anims{position:absolute;left:12px;top:664px;width:860px}
+#anims .b{position:relative;display:inline-block;width:100px;margin-right:6px}
+#foeb{position:absolute;left:520px;top:12px;width:352px}
+#foeb .b{position:relative;display:inline-block;margin-right:6px}
+#foen{position:absolute;left:300px;top:62px;width:572px;text-align:right;font-size:28px;text-shadow:4px 4px 0 #0a1226}
+#crew{position:absolute;left:12px;top:12px;width:250px;height:108px;background:#e8dcb8;border:4px solid #0a1226;box-sizing:border-box;color:#0a1226;font-size:24px;line-height:26px}
+#crew canvas{position:absolute;left:4px;top:2px;width:96px;height:96px;image-rendering:pixelated}
+#crew div{position:absolute;left:106px;top:8px;width:136px}
+</style></head><body>
+<div id="stage">
+  <canvas id="art" width="320" height="180"></canvas>
+  <div id="crew"><canvas id="chibi" width="48" height="48"></canvas><div id="crewt"></div></div>
+  <div id="foeb"><div class="b" id="fprev" style="width:48px">&lt;</div><div class="b" id="fnext" style="width:48px">&gt;</div><div class="b" id="ph2" style="width:118px">PHASE 2</div><div class="b" id="turn" style="width:100px">TURN</div></div>
+  <div id="foen"></div>
+  <div id="anims"></div>
+  <div id="panel"><div id="tabs"></div><div id="grid"></div><div id="name"></div><div id="look"></div></div>
+</div>
+<script src="r3d.js"></script><script src="rig.js"></script><script src="data.js"></script>
+<script>
+/* The dressing room: click gear and the figure changes at once; buttons play each animation; the enemies and the boss stand beside the player for scale.
+   Everything on the stage is drawn on ONE 320x180 art canvas shown at 4x, so every figure shares one pixel size. Robot hooks: window.DRESS. */
+(function () {
+  'use strict';
+  var R = R3D, $ = function (i) { return document.getElementById(i); }, art = $('art'), ax = art.getContext('2d');
+  var ST = { wear: {}, race: 'human', stance: 'blade', skin: 'skin1', hair: 'spiky', hairCol: 'hairBlack', tab: 'hat', anim: 'idle', f: 0, t: 0, tick: 0, foe: 0, ph2: false, foeAnim: 'idle', foeF: 0, yaw: 64, turning: false, errors: [] }, k;
+  for (k in R.STARTER) ST.wear[k] = R.STARTER[k];
+  var FOES = ['recruit', 'sergeant', 'bruiser', 'lancer', 'gunner', 'serpent', 'boss'], SKINS = ['skin1', 'skin2', 'skin3', 'skin4'], HAIRS = ['spiky', 'pony', 'long', 'mohawk', 'bob', 'none'], COLS = ['hairBlack', 'hairBrown', 'hairBlond', 'hairRed', 'hairWhite', 'hairTeal'], RACES = ['human', 'seaborn', 'giant', 'beast', 'sky'], STANCES = ['blade', 'brawler', 'heavy'];
+  var hero, foe, small;
+  function rec() { return { race: ST.race, stance: ST.stance, skin: ST.race === 'seaborn' ? 'fish' : ST.skin, hair: ST.hair, hairCol: ST.hairCol, wear: ST.wear }; }
+  function build() { hero = R.figure(rec()); small = R.figure(R.small(rec())); }
+  function buildFoe() { var r = R.FOES[FOES[ST.foe]]; foe = R.figure(ST.ph2 && r.phase2 ? R.phase2(r) : r); $('foen').textContent = r.name + (r.sub ? ', ' + r.sub : '') + (ST.ph2 && r.phase2 ? '  (phase 2)' : ''); $('ph2').style.opacity = r.phase2 ? 1 : .35; }
+  // ---- the scene: a deck at dusk in flat bands
+  var bg = document.createElement('canvas'); bg.width = 320; bg.height = 180;
+  (function () { var x = bg.getContext('2d'), i, y; [['#2a2350', 0, 30], ['#4a2f66', 30, 22], ['#8a3d6a', 52, 16], ['#d8663f', 68, 10], ['#f2a84a', 78, 6]].forEach(function (b) { x.fillStyle = b[0]; x.fillRect(0, b[1], 320, b[2]); });
+    x.fillStyle = '#fff0a8'; x.fillRect(60, 70, 14, 14); x.fillRect(58, 72, 18, 10); x.fillStyle = '#1c2552'; x.fillRect(0, 84, 320, 40); x.fillStyle = '#2c3d7e'; for (i = 0; i < 40; i++) x.fillRect((i * 37) % 320, 86 + (i * 7) % 34, 6 + (i % 3) * 2, 1); x.fillStyle = '#f2a84a'; for (i = 0; i < 9; i++) x.fillRect(58 + (i % 2) * 3 - i, 86 + i * 3, 12 + i * 2, 1);
+    x.fillStyle = '#0a1226'; x.fillRect(0, 108, 320, 4); x.fillStyle = '#55301f'; x.fillRect(0, 100, 320, 8); x.fillStyle = '#84522c'; x.fillRect(0, 100, 320, 2); for (i = 0; i < 12; i++) { x.fillStyle = '#3e2420'; x.fillRect(8 + i * 28, 108, 4, 14); }
+    for (y = 122; y < 180; y += 10) { x.fillStyle = (y / 10) % 2 ? '#84522c' : '#7a4a28'; x.fillRect(0, y, 320, 10); x.fillStyle = '#55301f'; x.fillRect(0, y + 9, 320, 1); for (i = 0; i < 6; i++) x.fillRect(((i * 61 + y * 3) % 320), y, 1, 9); } x.fillStyle = '#0a1226'; x.fillRect(0, 121, 320, 1); })();
+  function shadow(cx, cy, w) { ax.fillStyle = '#3e2420'; ax.fillRect(cx - w, cy - 1, w * 2, 3); ax.fillRect(cx - w + 3, cy - 2, w * 2 - 6, 5); }
+  function draw() {
+    ax.imageSmoothingEnabled = false; ax.drawImage(bg, 0, 0);
+    var fr = FOES[ST.foe], big = fr === 'boss', sp = fr === 'serpent', fw = big ? 300 : 170, fh = big ? 178 : sp ? 178 : 120, fo = big ? 150 : 90;
+    shadow(92, 160, 16); shadow(big ? 176 : 170, 160, big ? 44 : sp ? 24 : 18);
+    var b = R.render(foe, { anim: ST.foeAnim, f: ST.foeF, w: fw, h: fh, ox: fo, oy: fh - 18 - (big ? 0 : 0), tick: ST.tick }), c = R.canvas(b); ax.save(); ax.translate((big ? 176 : 170) + fo, 160 - (fh - 18)); ax.scale(-1, 1); ax.drawImage(c, 0, 0); ax.restore();
+    var a = R.render(hero, { anim: ST.anim, f: ST.f, w: 150, h: 130, ox: 60, oy: 112, tick: ST.tick, yaw: ST.yaw }); ax.drawImage(R.canvas(a), 92 - 60, 160 - 112);
+    var cx = $('chibi').getContext('2d'); cx.clearRect(0, 0, 48, 48); cx.drawImage(R.canvas(R.render(small, { w: 48, h: 48, ox: 22, oy: 42, f: ST.tick % 6, tick: ST.tick, aura: false })), 0, 0);
+  }
+  // ---- time: each animation runs at its own frame rate; one-shots fall back to idle
+  var last = 0, acc = 0;
+  function step(dt) {
+    acc += dt; var an = R.anim(hero, ST.anim), per = 1000 / an.fps; if (ST.turning) ST.yaw = (ST.yaw + dt * .09) % 360;
+    while (acc >= per) { acc -= per; ST.tick++; ST.f++; var n = R.bakeAnim(hero, ST.anim).length;
+      if ((ST.anim === 'attack' && ST.f === 4) || (ST.anim === 'cast' && ST.f === 5)) { ST.foeAnim = 'hit'; ST.foeF = -1; }
+      if (ST.f >= n) { if (an.loop) ST.f = 0; else if (ST.anim === 'defeated') ST.f = n - 1; else { ST.anim = 'idle'; ST.f = 0; mark(); } }
+      ST.foeF++; var fn = R.bakeAnim(foe, ST.foeAnim).length; if (ST.foeF >= fn) { if (R.anim(foe, ST.foeAnim).loop) ST.foeF = 0; else if (ST.foeAnim === 'defeated') ST.foeF = fn - 1; else { ST.foeAnim = 'idle'; ST.foeF = 0; } } }
+  }
+  function loop(t) { var dt = Math.min(100, t - last); last = t; try { step(dt); draw(); } catch (e) { ST.errors.push(String(e.stack || e)); } requestAnimationFrame(loop); }
+  // ---- the panel
+  var ANIMS = [['idle', 'IDLE'], ['attack', 'ATTACK'], ['cast', 'SKILL'], ['hit', 'HIT'], ['victory', 'VICTORY'], ['defeated', 'DEFEAT'], ['foeatk', 'FOE HITS']];
+  function mark() { [].forEach.call($('anims').children, function (d) { d.className = 'b' + (d.dataset.a === ST.anim ? ' on' : ''); }); }
+  function play(a) { if (a === 'foeatk') { ST.foeAnim = 'attack'; ST.foeF = 0; setTimeout(function () { play('hit'); }, 420); return; } ST.anim = a; ST.f = 0; acc = 0; if (a === 'victory') { ST.foeAnim = 'defeated'; ST.foeF = 0; } else if (a === 'defeated') { ST.foeAnim = 'victory'; ST.foeF = 0; } else if (ST.foeAnim === 'defeated' || ST.foeAnim === 'victory') { ST.foeAnim = 'idle'; ST.foeF = 0; } mark(); }
+  function tabs() { var h = $('tabs'); h.innerHTML = ''; R.WEAR.forEach(function (s) { var d = document.createElement('div'); d.className = 'b' + (s === ST.tab ? ' on' : ''); d.textContent = s.toUpperCase(); d.onclick = function () { ST.tab = s; tabs(); grid(); }; h.appendChild(d); }); }
+  var icons = {};
+  function icon(slot, id) { var key = slot + id; if (icons[key]) return icons[key]; var w = {}; for (var q in R.STARTER) w[q] = null; w.coat = 'vest'; w[slot] = id; var f = R.figure({ wear: w, hair: 'spiky' }), o = slot === 'hat' ? { ox: 22, oy: 72 } : slot === 'boots' ? { ox: 22, oy: 40 } : slot === 'weapon' ? { ox: 8, oy: 48 } : slot === 'aura' ? { ox: 22, oy: 58 } : { ox: 22, oy: 58 }; o.w = 48; o.h = 48; o.tick = 1; return (icons[key] = R.canvas(R.render(f, o))); }
+  function grid() { var g = $('grid'), L = R.list(ST.tab); g.innerHTML = ''; L.slice(0, 9).forEach(function (it) { var d = document.createElement('div'), c = document.createElement('canvas'), n = document.createElement('div'); d.className = 'tile' + (ST.wear[ST.tab] === it.id ? ' on' : ''); c.width = c.height = 48; c.getContext('2d').drawImage(icon(ST.tab, it.id), 0, 0); n.className = 'n'; n.style.background = R.RAR[it.rar].c; n.textContent = it.name; d.appendChild(c); d.appendChild(n); d.onclick = function () { set(ST.tab, ST.wear[ST.tab] === it.id ? null : it.id); }; g.appendChild(d); });
+    var cur = ST.wear[ST.tab], it = cur && (R.ITEMS[cur] || R.AURAS[cur]); $('name').innerHTML = it ? it.name + '<br><span style="color:' + R.RAR[it.rar].c + '">' + R.RAR[it.rar].n + (it.worn ? ' · worn: ' + it.worn : it.shape ? ' · ' + it.shape : '') + '</span>' : 'Nothing worn in this slot'; }
+  function set(slot, id) { ST.wear[slot] = id; build(); grid(); crew(); }
+  function crew() { var mx = 0; R.WEAR.forEach(function (s) { var it = ST.wear[s] && (R.ITEMS[ST.wear[s]] || R.AURAS[ST.wear[s]]); if (it) mx = Math.max(mx, it.rar); }); $('crewt').innerHTML = 'K0RSAIR<br>' + R.RACES[ST.race].name + '<br>' + R.STANCES[ST.stance].name; $('crew').style.borderColor = R.RAR[mx].c; }
+  function cyc(arr, key) { ST[key] = arr[(arr.indexOf(ST[key]) + 1) % arr.length]; build(); crew(); if (key === 'stance') play('idle'); }
+  function init() {
+    ANIMS.forEach(function (a) { var d = document.createElement('div'); d.className = 'b'; d.dataset.a = a[0]; d.textContent = a[1]; if (a[0] === 'foeatk') d.style.width = '130px'; d.onclick = function () { play(a[0]); }; $('anims').appendChild(d); });
+    [['RACE', RACES, 'race'], ['STYLE', STANCES, 'stance'], ['SKIN', SKINS, 'skin'], ['HAIR', HAIRS, 'hair'], ['DYE', COLS, 'hairCol']].forEach(function (b) { var d = document.createElement('div'); d.className = 'b'; d.textContent = b[0]; d.onclick = function () { cyc(b[1], b[2]); }; $('look').appendChild(d); });
+    $('fprev').onclick = function () { ST.foe = (ST.foe + FOES.length - 1) % FOES.length; ST.ph2 = false; ST.foeAnim = 'idle'; ST.foeF = 0; buildFoe(); }; $('fnext').onclick = function () { ST.foe = (ST.foe + 1) % FOES.length; ST.ph2 = false; ST.foeAnim = 'idle'; ST.foeF = 0; buildFoe(); };
+    $('ph2').onclick = function () { if (!R.FOES[FOES[ST.foe]].phase2) return; ST.ph2 = !ST.ph2; $('ph2').className = 'b' + (ST.ph2 ? ' on' : ''); buildFoe(); ST.foeAnim = 'cast'; ST.foeF = 0; };
+    $('turn').onclick = function () { ST.turning = !ST.turning; $('turn').className = 'b' + (ST.turning ? ' on' : ''); if (!ST.turning) ST.yaw = 64; };
+    build(); buildFoe(); tabs(); grid(); crew(); mark(); fit(); requestAnimationFrame(loop);
+  }
+  function fit() { var s = Math.min(innerWidth / 1280, innerHeight / 720); $('stage').style.transform = 'scale(' + s + ')'; }
+  addEventListener('resize', fit); addEventListener('error', function (e) { ST.errors.push(String(e.message)); });
+  window.DRESS = { state: ST, set: set, play: play, foes: FOES, seek: function (a, f) { ST.anim = a; ST.f = f; acc = -1e9; draw(); }, figure: function () { return hero; } };
+  init();
+})();
+</script></body></html>

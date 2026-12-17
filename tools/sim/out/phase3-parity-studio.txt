@@ -1,0 +1,5 @@
+anchor: win 21.2% | rounds avg 12.2 (min 11, max 13) | HP left on win 2%
+cell a: x=2.703038 scale=3.863290 wins=200/200 roundsWin=896 roundsLoss=0 capped=0
+cell b: x=-1.273898 scale=1.000000 wins=0/200 roundsWin=0 roundsLoss=3004 capped=0
+cell c: x=2.561388 scale=1.000000 wins=200/200 roundsWin=268 roundsLoss=0 capped=0
+measure: m=2.648231 lnLo=0.963062 lnHi=0.973892 steps=7 converged=true

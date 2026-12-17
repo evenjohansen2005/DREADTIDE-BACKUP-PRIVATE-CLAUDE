@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ARMORY: your weapons, the grade reroll, the collection</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#0A0608;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}</style>
+<link rel="stylesheet" href="armory.css"><link rel="stylesheet" href="forge.css"></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/people.js"></script>
+<!-- read only: the weapon drawings (the m4 rasteriser; the dojo engine is loaded because base.js reads it, it is never booted), the numbers, the chests, THE TIDE -->
+<script src="../fight/lab/dojo/engine.js"></script>
+<script src="../fight/lab/swarm/m4-weapons/base.js"></script>
+<script src="../fight/lab/swarm/m4-weapons/weapons.js"></script>
+<script src="../fight/lab/swarm/m4-weapons/arts.js"></script>
+<script src="../fight/lab/reveal4v2/model.js"></script>
+<script src="../fight/lab/reveal4v2/chest.js"></script>
+<script src="../fight/lab/temper-fable/tide.js"></script>
+<!-- 293 THE FORGE: the knob table, the drawings (copied from the economy page), the panel -->
+<script src="forge-data.js"></script>
+<script src="forge-art.js"></script>
+<script src="armory.js"></script>
+<script src="forge.js"></script>
+<script>
+/* ARMORY inside the game shell. The rack is PLAYER.weapons (fxkit/game/DATA-CONTRACT.md); the mock list only seeds a first run. Address switches:
+   ?tab=mine|all   ?sel=<weapon id>   ?fast=1 (robots: THE TIDE is skipped, no waits)   ?gems=N   ?locks=N   ?noshell=1   ?fresh=1 (the demo player, no save) */
+(function () {
+  var q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = v; });
+  function go() { PEOPLE.ready(function () {
+    PAGE_ARMORY.test.fast = !!q.fast;
+    PAGE_ARMORY.open(document.getElementById('stage'), { noshell: !!q.noshell, fresh: !!q.fresh, tab: q.tab, sel: q.sel, gems: q.gems, locks: q.locks });
+    if (q.noshell) { var s = document.getElementById('stage'), f = function () { var k = Math.min(innerWidth / 1280, innerHeight / 720); s.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; }; addEventListener('resize', f); f(); }
+    window.READY = true; }); }
+  if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go();
+})();
+</script></body></html>

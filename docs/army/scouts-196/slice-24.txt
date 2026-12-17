@@ -1,0 +1,11 @@
+SLICE 24: skills: lane s6-ultimates part 2
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/dayF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/dayS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/glassF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/glassS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/horizonF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/horizonS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/orbitF.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s6-ultimates/strips/orbitS.png

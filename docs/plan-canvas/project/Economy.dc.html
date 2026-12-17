@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drops, economy and money</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Jersey 25";src:url(/_blob/610d9e61f13c1a1de65852ad9d373935) format("woff2")}
+body{margin:0;background:#070d1c}
+a{color:#ffd56b}a:hover{color:#fff4d8}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border-radius:12px;border:2px solid #2c3f72;background:#101c3a}
+.t th,.t td{border-bottom:1px solid #2c3f72;padding:10px 12px;text-align:left;vertical-align:top;font-size:15px;line-height:1.4;color:#dfe5f5}
+.t thead th{background:#16264a;color:#ffd56b;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.t tbody th{color:#fff4d8;font-weight:800}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="width:2400px;box-sizing:border-box;padding:40px;background:#0b1530;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff4d8;display:flex;flex-direction:column;gap:26px">
+  <div>
+    <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:48px;line-height:1;color:#ffd56b">DROPS, ECONOMY AND MONEY (v0 plan)</div>
+    <div style="font-size:17px;color:#b9c3dd;margin-top:6px">Structure only. Every rate and price waits for the simulators, "the LONG distant future before we release" (your words, 136).</div>
+  </div>
+
+  <div style="display:flex;gap:24px;align-items:flex-start">
+    <div style="flex:1.35;min-width:0;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:32px;line-height:1;color:#fff4d8">WHERE THINGS DROP</div>
+      <table class="t" style="width:100%">
+        <thead><tr><th scope="col" style="width:20%">Source</th><th scope="col" style="width:32%">What can drop</th><th scope="col" style="width:18%">How often (placeholder)</th><th scope="col" style="width:30%">Where you see it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ordinary kills</th><td>Gold, scrap, common gear, card charge</td><td>Gold every kill, gear rarely</td><td>A sparkle flies to the bag</td></tr>
+          <tr><th scope="row">Glowing elites</th><td>Rare gear and up, inserts</td><td>About 1 elite in 10</td><td>He bursts gold; the item spins once in the lane</td></tr>
+          <tr><th scope="row">The sea's boss</th><td>A chest: epic gear and up, gems</td><td>Every boss</td><td>The chest after the boss becomes the reveal</td></tr>
+          <tr><th scope="row">Secret boss in a wave</th><td>The sea's calamity-tier item</td><td>About 1 wave in 200</td><td>The screen darkens, his name plate; the server is told</td></tr>
+          <tr><th scope="row">Sea King raid</th><td>Raid-only weapons and auras</td><td>On a clock, plus a rare summon (79)</td><td>The whole server's chest, the summoner named</td></tr>
+          <tr><th scope="row">Fishing</th><td>Pearls and gems for inserts, rare crates, the Sea King summon chance</td><td>Per catch</td><td>Fishing's own reveal (the page stays frozen)</td></tr>
+          <tr><th scope="row">ROLL page</th><td>Style, fruit and ultimate skills</td><td>Per roll, with pity</td><td>The roll ceremony</td></tr>
+          <tr><th scope="row">Daily, codes, events</th><td>Gems, keys, limited finishes</td><td>Daily or timed</td><td>A pop-up on HOME</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:14px;line-height:1.5;color:#b9c3dd">Rules: every rare drop has visible pity; the pool never grows with progress (your roll rule, 8 Dec); a full bag never deletes anything; everything found in a run is listed on the YOU LOST screen (111).</div>
+    </div>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:32px;line-height:1;color:#fff4d8">CURRENCIES (two, plus materials)</div>
+      <table class="t" style="width:100%">
+        <thead><tr><th scope="col" style="width:18%">Kind</th><th scope="col" style="width:41%">Comes from</th><th scope="col" style="width:41%">Spent on</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GOLD</th><td>Every kill, wave and boss; offline pay from your best wave, capped</td><td>Upgrades, crew, small things</td></tr>
+          <tr><th scope="row">GEMS</th><td>Slowly in play (daily, bosses, codes); bought with Robux</td><td>Rolls, reforges, bag and loadout slots, cosmetics</td></tr>
+          <tr><th scope="row">SCRAP</th><td>Salvaging gear you do not want</td><td>Upgrades</td></tr>
+          <tr><th scope="row">PEARLS</th><td>Fishing</td><td>Inserts</td></tr>
+          <tr><th scope="row">KEYS</th><td>Events, Sea King chests</td><td>Event chests</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:14px;line-height:1.5;color:#b9c3dd">Online pays more than offline (the cap is shown). A lost run never destroys gear, and its loot is kept (my lean; your call). Never-ending sinks: quality rerolls, upgrades to +15, inserts, finishes, mastery.</div>
+      <div style="background:#16264a;border:2px solid #2c3f72;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;color:#dfe5f5"><span style="font-weight:800;color:#ffd56b">Three simulators, later:</span> a run simulator (which wave each build reaches), a drop simulator (items per hour per source, with pity), an economy simulator (gold and gems in and out per day for an AFK player, an active player and a spender).</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-family:'Jersey 25',system-ui,sans-serif;font-size:32px;line-height:1;color:#fff4d8">MONEY: EACH PRODUCT AT THE MOMENT THAT SELLS IT</div>
+    <table class="t" style="width:100%">
+      <thead><tr><th scope="col" style="width:17%">Product</th><th scope="col" style="width:30%">The moment that makes someone want it</th><th scope="col" style="width:20%">Where it shows</th><th scope="col" style="width:33%">Your words, or mine</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Server luck</th><td>A raid or a weather starts</td><td>Server strip; the buyer's name in the sky</td><td>"its SERVER LUCK, someone else buys it for you basically" (13)</td></tr>
+        <tr><th scope="row">Weather for the server</th><td>The finish you want needs that weather</td><td>The fight sky</td><td>"Robux / monetization to buy weather" (33)</td></tr>
+        <tr><th scope="row">Sea King horn</th><td>The raid timer is long and friends are online</td><td>The raid timer</td><td>Mine: summon the next raid now, for everyone, buyer named</td></tr>
+        <tr><th scope="row">Gems packs, starter pack</th><td>A roll or reforge you cannot afford; the starter pack once, after the first goal</td><td>ROLL, FORGE</td><td>"We sell re-rolls, we sell everything basically" (13)</td></tr>
+        <tr><th scope="row">Reforge tokens</th><td>A great item with a bad roll</td><td>Item card</td><td>Mine: a reforged copy is marked REFORGED and leaves the luck-only rank</td></tr>
+        <tr><th scope="row">Luck potions</th><td>A near miss; a secret boss in the feed</td><td>Fight, ROLL</td><td>Mine: the effect shown in numbers, live while it runs</td></tr>
+        <tr><th scope="row">Passes</th><td>The 50th repeat; a full bag</td><td>Their own pages</td><td>VIP, 2x speed, bigger bag, more loadouts, instant roll</td></tr>
+        <tr><th scope="row">Auto-fish</th><td>Long fishing sessions</td><td>The auto-fish button</td><td>"a like a rainbow shimmer or something on the auto fish button to make em want to buy it perhaps" (33)</td></tr>
+        <tr><th scope="row">Kill finishers, auras</th><td>Someone else's finisher in the hall</td><td>GEAR, HOME</td><td>8 finishers already on the shelf (statue, bell, bottled, firework...)</td></tr>
+        <tr><th scope="row">Gift versions</th><td>A friend in the server</td><td>Every offer</td><td>Mine: everything can be gifted</td></tr>
+        <tr><th scope="row">Private server</th><td>Raids with friends; keeping your server luck</td><td>MORE</td><td>Mine</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;gap:16px">
+      <div style="flex:1;background:#2a1a05;border:2px solid #ffd56b;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;color:#f3e3c2"><span style="font-weight:800;color:#ffd56b">Prices:</span> start low; "after game is released we drag up prices after seeing analytics" (13). The F2P board is your answer to pay-to-win (13).</div>
+      <div style="flex:1.4;background:#3a0f14;border:2px solid #ff8fa8;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;color:#ffdfe5"><span style="font-weight:800;color:#ff8fa8">Never:</span> a paid chance that can end in nothing (Roblox rules ban outcomes where you "simply" lose the payment); a paid upgrade that breaks an item; luck without numbers; fake timers; a skip of the mythic cut-in (the reference game's most-hated item was a paid skip).</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

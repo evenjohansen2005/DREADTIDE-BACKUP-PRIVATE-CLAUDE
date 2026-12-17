@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THUNDERSTRUCK: 3 variants</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05030A;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;cursor:pointer}
+#bar{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;gap:6px;align-items:stretch;justify-content:center;padding:0 8px 6px;box-sizing:border-box}
+#bar button{font:inherit;font-size:22px;line-height:1;padding:0 12px 2px;background:#1A1830;color:#F4ECD8;border:3px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#4FC3FF;color:#0B0A14;box-shadow:inset 0 -3px #2A7AB8,inset 0 2px #CFF0FF}
+#bar .sep{width:10px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas>
+<div id="bar">
+ <button class="v" data-v="climb">A CLIMB</button><button class="v on" data-v="stack">B STACK</button><button class="v" data-v="tap">C TAP</button><div class="sep"></div>
+ <button id="go">STORM!</button>
+</div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../art/seaking/sculpt.js"></script><script src="../art/seaking/kit.js"></script><script src="chests.js"></script>
+<script src="thunder.js"></script>
+<script>
+(function () {
+  var V = document.getElementById('view').getContext('2d'), q = new URLSearchParams(location.search), variant = q.get('v') || 'stack';
+  /* the strikes are ROLLED before the storm starts (sample weights; the animation only shows strikes it will land) */
+  function roll() { var w = [0, 0, 30, 26, 20, 13, 8, 3], x = Math.random() * 100, a = 0; for (var n = 2; n <= 7; n++) { a += w[n]; if (x < a) return n; } return 2; }
+  /* brief 099a: ?host=1 plays it INSIDE a fake host (the CHEST lab deck as backdrop, chests.js GOLD B as the host's chest, the host's captain); ?luck=N */
+  var DECK = {}; ['sky', 'ship', 'us', 'deck'].forEach(function (k) { var im = new Image(); im.src = 'deck-' + k + '.png'; DECK[k] = im; });
+  var ME = null; PEOPLE.ready(function () { ME = PEOPLE.avatar(); });
+  /* brief 101: the fake host is a SCREEN-space host like the chain's: its chest is GOLD B drawn at exactly 2 x scale screen px per art px (2 / 3 / 4 / 5 px) */
+  var NB = document.createElement('canvas'); NB.width = 120; NB.height = 120; var NBG = NB.getContext('2d'); NBG.imageSmoothingEnabled = false;
+  window.FAKEHOST = { space: 'screen',
+    backdrop: function (c, ms) { c.save(); c.scale(2, 2); c.imageSmoothingEnabled = false; ['sky', 'ship', 'us', 'deck'].forEach(function (k) { if (DECK[k].complete) c.drawImage(DECK[k], 0, 0); }); c.restore(); },
+    chest: function (c, x, y, scale, t, state) { NBG.clearRect(0, 0, 120, 120); CHESTS.draw(NBG, 'gold', 'B', 60, 110, 36 / 220, t, state, { noShadow: true });
+      var m = Math.max(1, Math.round(2 * scale)), sm = c.imageSmoothingEnabled; c.imageSmoothingEnabled = false; c.drawImage(NB, Math.round(x - 60 * m), Math.round(y - 110 * m), 120 * m, 120 * m); c.imageSmoothingEnabled = sm; },
+    chestPos: { x: 660, y: 524, scale: 1 },
+    captain: function (c, ms, pose) { if (!ME) return; c.save(); c.scale(2, 2); PEOPLE.draw(c, ME, 150, 252, { size: 'stage', anim: pose === 'victory' || pose === 'crouch' ? pose : 'idle', tick: Math.floor(ms / 100) % 4, noWeapon: true }); c.restore(); } };
+  function go(n) { THUNDER.play(V, { variant: variant, strikes: n || roll(), seed: (Math.random() * 1e5) | 0, luck: +q.get('luck') || 1, host: q.get('host') === '1' ? FAKEHOST : undefined }, function (r) { window.LAST = r; }); }
+  document.querySelectorAll('#bar .v').forEach(function (b) { b.classList.toggle('on', b.dataset.v === variant);
+    b.addEventListener('click', function () { variant = b.dataset.v; document.querySelectorAll('#bar .v').forEach(function (o) { o.classList.toggle('on', o === b); }); go(); }); });
+  document.getElementById('go').addEventListener('click', function () { go(); });
+  document.getElementById('view').addEventListener('pointerdown', function () { THUNDER.tap(); });
+  var wait = setInterval(function () { if (THUNDER.ready()) { clearInterval(wait); (document.fonts ? document.fonts.load('40px "Jersey 25"') : Promise.resolve()).then(function () { if (!q.has('noauto')) go(+q.get('s') || 6); }); } }, 50);
+})();
+</script>
+</body></html>

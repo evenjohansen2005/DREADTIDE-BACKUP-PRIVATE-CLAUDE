@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DREADTIDE trailer: gameplay (staged copy of the fight page)</title>
+<!-- JOB B (brief 203). Loads the REAL fight page's scripts read-only from fight/lab/slice2/ and stages them: seeded random, a frozen clock that
+     only moves through GP.seek(ms) (deterministic), ?clip=fight|card|ult picks the staged scenario, ?t=<ms> seeks. Never edits slice2. -->
+<style>@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+#fight{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;background:#0C1030}
+#lab{display:none} #cam{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+body.cam #stage{visibility:hidden} body.full #cam{display:none}</style>
+<link rel="stylesheet" href="../../fight/lab/slice2/hud.css"><link rel="stylesheet" href="../../fight/lab/slice2/defeat.css"><link rel="stylesheet" href="../../fight/lab/slice2/hud-extra.css"></head><body>
+<div id="stage"><canvas id="fight" width="1280" height="720"></canvas><div id="hud"></div></div>
+<canvas id="cam" width="1280" height="720"></canvas>
+<canvas id="lab" width="1280" height="720"></canvas>
+<script src="stage-pre.js"></script>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script>
+<script src="../../fight/lab/dojo/engine.js"></script><script src="../../fight/lab/dojo/labclips.js"></script><script src="../../fight/lab/dojo/clips.js"></script><script src="../../fight/lab/dojo/clips2.js"></script><script src="../../fight/lab/dojo/skills.js"></script>
+<script src="../../fight/lab/swarm/s1-blades/kit.js"></script><script src="../../fight/lab/swarm/s1-blades/blades_a.js"></script><script src="../../fight/lab/swarm/s1-blades/blades_b.js"></script>
+<script src="../../fight/lab/swarm/s2-body-powder/kit.js"></script><script src="../../fight/lab/swarm/s2-body-powder/items1.js"></script><script src="../../fight/lab/swarm/s2-body-powder/items2.js"></script><script src="../../fight/lab/swarm/s2-body-powder/items3.js"></script>
+<script src="../../fight/lab/swarm/s3-element/kit.js"></script><script src="../../fight/lab/swarm/s3-element/elements_a.js"></script><script src="../../fight/lab/swarm/s3-element/elements_b.js"></script>
+<script src="../../fight/lab/swarm/m1-enemies/m1_cast.js"></script>
+<script src="../../fight/lab/parts/p6-splitter/kit.js"></script>
+<script src="../../fight/lab/slice2/warden.js"></script>
+<script src="../../fight/lab/slice2/cast2.js"></script><script src="../../fight/lab/slice2/deaths.js"></script><script src="../../fight/lab/slice2/world.js"></script>
+<script src="../../fight/lab/slice2/ultshow.js"></script>
+<script src="slice-staged.js"></script>
+<script src="../../fight/lab/slice2/hud-icons.js"></script><script src="../../fight/lab/slice2/hud.js"></script><script src="../../fight/lab/slice2/hud-extra.js"></script><script src="../../fight/lab/slice2/defeat.js"></script>
+<script src="stage.js"></script>
+</body></html>

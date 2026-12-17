@@ -1,0 +1,115 @@
+  <!-- ============ what this training raises: your own numbers ============ -->
+  <div style="position: absolute; left: 28px; top: 92px; width: 272px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; background: linear-gradient(180deg, rgba(14,24,46,.88), rgba(9,15,30,.92)); border: 1.5px solid rgba(120,150,200,.38); display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .2s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; line-height: 14px; letter-spacing: 3px; color: #8FA3C6">WHAT THIS TRAINS</span>
+    <sc-for list="{{stats}}" as="x" hint-placeholder-count="4">
+      <div style="{{x.row}}">
+        <span style="{{x.dot}}"></span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-family: Michroma, sans-serif; font-size: 8.5px; line-height: 11px; letter-spacing: 2px; color: #8FA3C6">{{x.label}}</span>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; line-height: 24px; color: #FFFFFF; display: inline-block; transform-origin: 0 50%; {{x.nowStyle}}">{{x.now}}</span>
+        </div>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 17px; color: #7FE9F0; white-space: nowrap">{{x.next}}</span>
+      </div>
+    </sc-for>
+    <span style="font-size: 12px; font-weight: 700; text-align: center; color: #A8B8D2">The lit numbers go up every level.</span>
+  </div>
+  <div style="position: absolute; left: 28px; top: 418px; width: 272px; box-sizing: border-box; padding: 12px 16px; border-radius: 16px; background: rgba(6,10,20,.6); border: 1px solid rgba(120,150,200,.25); display: flex; flex-direction: column; gap: 7px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .28s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 3px; color: #FFC440">COMING UP</span>
+    <sc-for list="{{goals}}" as="g" hint-placeholder-count="3"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 13px; color: #FFE07A; width: 58px; flex: none">{{g.at}}</span><span style="font-size: 13.5px; font-weight: 800; color: #EEF2F8">{{g.text}}</span></div></sc-for>
+  </div>
+
+  <!-- ============ the proving ring ============ -->
+  <div style="position: absolute; left: 320px; top: 72px; width: 480px; text-align: center; animation: up .4s ease-out .15s both">
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1.1; letter-spacing: 1px; color: #FFFFFF; -webkit-text-stroke: 2.5px #0A1222; paint-order: stroke fill; display: inline-block; {{levelPop}}">{{headText}}</span>
+    <div style="font-size: 14px; font-weight: 800; {{featStyle}}">{{featText}}</div>
+  </div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; {{shake}}">
+    <div style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid rgba(255,196,64,.5); background: radial-gradient(closest-side, rgba(255,196,64,.07), rgba(255,196,64,0) 70%); {{ringGlow}}"></div>
+    <div style="position: absolute; left: 384px; top: 164px; width: 352px; height: 352px; box-sizing: border-box; border-radius: 50%; border: 1px dashed rgba(143,163,198,.35); animation: spin 120s linear infinite"></div>
+    <sc-for list="{{ticks}}" as="k" hint-placeholder-count="12"><div style="{{k.style}}"></div></sc-for>
+    <div style="position: absolute; {{aim}}"></div>
+    <div style="position: absolute; {{approach}}"></div>
+
+    <sc-if value="{{isFist}}" hint-placeholder-val="{{ true }}">
+      <div style="position: absolute; {{objStyle}}">
+        <sc-for list="{{shards}}" as="h" hint-placeholder-count="16"><div style="{{h.style}}"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="{{h.d}}" fill="{{h.fill}}" stroke="{{h.fill}}" stroke-width="0.8" stroke-linejoin="round"></path></svg></div></sc-for>
+        <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 0 3px #FFC440)"><path d="{{crackD}}" fill="none" stroke="#FFD766" stroke-width="1.6" stroke-linecap="round"></path><path d="{{crackNew}}" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"></path></svg>
+      </div>
+      <sc-for list="{{speed}}" as="l" hint-placeholder-count="3"><div style="{{l.style}}"></div></sc-for>
+      <div style="position: absolute; {{fistStyle}}"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="{{fistD}}" fill="{{fistFill}}"></path><path d="M22 31 L40 31 L40 38 L22 38 Z M34 13.5 L66 13.5 L66 17 L34 17 Z" fill="rgba(255,255,255,.4)"></path></svg></div>
+      <div style="position: absolute; {{impact}}"></div>
+      <sc-for list="{{chips}}" as="p" hint-placeholder-count="0"><div style="{{p.style}}"></div></sc-for>
+    </sc-if>
+
+    <sc-if value="{{isSight}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; {{sightRing}}"></div>
+      <div style="position: absolute; {{sightLabel}}">{{sightText}}</div>
+      <div style="position: absolute; {{pathLine}}"></div>
+      <div style="position: absolute; {{pastBall}}"></div>
+      <div style="position: absolute; {{ballStyle}}"></div>
+      <div style="position: absolute; {{youStyle}}"></div>
+      <div style="position: absolute; left: 500px; top: 376px; width: 120px; text-align: center; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; color: #FFE7A0">YOU</div>
+    </sc-if>
+
+    <sc-if value="{{isKing}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; {{roarStyle}}"></div>
+      <sc-for list="{{crowd}}" as="e" hint-placeholder-count="28"><div style="{{e.style}}"><span style="{{e.head}}"></span><span style="{{e.body}}"></span></div></sc-for>
+      <div style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; {{boltStyle}}"><svg width="376" height="376" viewBox="0 0 376 376" aria-hidden="true" style="display: block; overflow: visible"><path d="{{boltD}}" fill="none" stroke="#E9DBFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path></svg></div>
+      <div style="position: absolute; {{crownStyle}}"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="{{crownD}}" fill="#9B5CF6" stroke="#0A1222" stroke-width="3" stroke-linejoin="round"></path></svg></div>
+    </sc-if>
+
+    <div style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; {{stormStyle}}"><svg width="376" height="376" viewBox="0 0 376 376" aria-hidden="true" style="display: block; overflow: visible"><path d="{{stormD}}" fill="none" stroke="#FFF3B0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></path></svg></div>
+  </div>
+  <div style="position: absolute; left: 425px; top: 508px; width: 270px; height: 40px; box-sizing: border-box; border-radius: 12px; background: rgba(6,10,20,.92); border: 1.5px solid rgba(255,196,64,.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; pointer-events: none">
+    <span style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2.5px; color: #FFE7A0">{{objLabel}}</span>
+    <span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 12px; color: #C9D6EC">{{leftText}}</span>
+  </div>
+  <div role="button" aria-label="Press as the ring closes" onMouseDown="{{press}}" onTouchStart="{{press}}" style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; border-radius: 50%; cursor: pointer"></div>
+  <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 440px; top: 220px; width: 240px; height: 240px; border-radius: 50%; border: 4px solid #FFFFFF; box-shadow: 0 0 40px #FFE07A; pointer-events: none; animation: ring .7s ease-out both"></div>
+  </sc-if>
+  <sc-for list="{{comets}}" as="c" hint-placeholder-count="0"><div style="{{c.style}}"></div></sc-for>
+  <sc-for list="{{toasts}}" as="w" hint-placeholder-count="0"><div style="{{w.style}}">{{w.text}}</div></sc-for>
+  <sc-if value="{{awayOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 410px; top: 168px; width: 300px; text-align: center; pointer-events: none; animation: up .3s ease-out both"><span style="display: inline-block; padding: 6px 14px; border-radius: 10px; background: rgba(6,10,20,.85); border: 1.5px solid #FFC440; font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; color: #FFE7A0">{{awayText}}</span></div>
+  </sc-if>
+
+  <!-- the press -->
+  <div style="position: absolute; left: 380px; top: 566px; width: 360px; display: flex; align-items: center; gap: 12px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .35s both">
+    <button class="buy" aria-label="Press as the ring closes for a perfect hit" onMouseDown="{{press}}" onTouchStart="{{press}}" style="flex: 1; height: 56px; border-radius: 14px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; {{btnGlow}}">
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 26px; letter-spacing: 1.5px; color: #2A1406">{{verb}}</span>
+      <span style="font-size: 11px; font-weight: 800; color: #5A3A08">press as the ring closes</span>
+    </button>
+    <div style="width: 112px; display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.05">
+      <span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #8FA3C6">EACH ONE COUNTS</span>
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 28px; {{streakStyle}}">×{{streakText}}</span>
+      <span style="font-size: 10.5px; font-weight: 800; color: #A8B8D2; white-space: nowrap">{{streakNote}}</span>
+    </div>
+  </div>
+
+  <!-- ============ the four trainings and the scale ============ -->
+  <div style="position: absolute; left: 820px; top: 92px; width: 434px; display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .3s both">
+    <sc-for list="{{rack}}" as="r" hint-placeholder-count="4">
+      <button class="card" aria-label="{{r.aria}}" onClick="{{r.pick}}" style="{{r.style}}">
+        <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true" style="flex: none"><path d="{{r.d}}" fill-rule="evenodd" fill="{{r.fill}}"></path><path d="{{r.u}}" fill="{{r.fill}}"></path></svg>
+        <span style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0">
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1; letter-spacing: .5px; {{r.nameStyle}}">{{r.name}}</span>
+          <span style="font-size: 12.5px; font-weight: 700; text-align: left; color: #C9D6EC">{{r.what}}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1; {{r.lvStyle}}">{{r.lv}}</span><span style="font-size: 11px; font-weight: 900; white-space: nowrap; {{r.subStyle}}">{{r.sub}}</span></span>
+      </button>
+    </sc-for>
+    <div style="margin-top: 2px; padding: 12px 12px 10px; border-radius: 14px; background: rgba(6,10,20,.6); border: 1px solid rgba(120,150,200,.25); display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 2.5px; color: #FFC440">{{scaleTitle}}</span>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{scale}}" as="f" hint-placeholder-count="5">
+          <div style="{{f.box}}">
+            <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><path d="{{f.d}}" fill-rule="evenodd" fill="{{f.fill}}"></path><path d="{{f.u}}" fill="{{f.fill}}"></path></svg>
+            <span style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 1.5px; {{f.nameStyle}}">{{f.name}}</span>
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 14px; line-height: 1; {{f.lvStyle}}">{{f.lv}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+

@@ -1,0 +1,6 @@
+M8: length 11.3 s; loudness I:         -14.2 LUFS Peak:       -1.2 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.08- 0.98 s: Rating every boss.
+ 1.52- 6.88 s: Six, seven, I guess, eight, nine, also nine.
+ 7.24- 9.64 s: Wait, I can't rate this one.
+10.06-10.98 s: Discord in bio.

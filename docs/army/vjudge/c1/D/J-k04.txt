@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+D04 | 2.8 | 5 | 5 | 4 | N | N | N | 5.75 the red eye pops out of the dark | 1.0-2.4 the chest just sits there and the text is slow | -
+D05 | 2.8 | 5 | 5 | 4 | N | N | N | 5.75 the red eye pops out of the dark | 0.0-2.4 same chest, the title keeps typing and nothing moves | -
+D06 | 7.2 | 4 | 6 | 6 | N | N | Y | 5.5 the eyeball peeks out of the chest | 0.0-2.0 the goldfish just floats there | the eyeball in the chest is creepy, more monsters pls
+D07 | 5.9 | 6 | 5 | 6 | N | N | N | 0.2 pulsing ring around the black hole | 2.2-4.0 the black hole just sits there while the text talks | is the black hole going to eat him
+D08 | 9.2 | 8 | 7 | 7 | Y | Y | Y | 0.1 HELLO and the giant red eye opens | 4.0-5.0 NOT THE PROBLEM drags in the middle | behind you lol that was creepy
+D09 | 7.3 | 8 | 8 | 8 | Y | Y | Y | 0.0-1.9 the luck counter flies up past the monster eye | 2.0-4.5 the chest reveal is busy and the text is hard to read | how is the luck number that big
+D01 | 1.5 | 4 | 6 | 5 | N | N | N | 1.8 the blade slices through the neck | 0.0-1.2 two characters walk in the rain and nothing happens | -
+D02 | 1.5 | 4 | 5 | 4 | N | N | N | 1.8 the blade slices through the neck | 4.0-5.0 CUT and PLEASE DO NOT DISCUSS with no voice, feels slow | -
+D03 | END | 7 | 6 | 6 | N | N | N | 7.0 the red eye rises out of the water | 0.9-1.9 boarder text piles up with nothing scary happening | -
+TOP | D08 | giant creepy eye and BEHIND YOU jump scare, strongest hook
+FIX | D01 | Cut the 1.2 seconds of running in rain; open on the blade slice.

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#0B1330;color:#fff;font-family:'Jersey 25',sans-serif;font-size:22px}
+#w{width:1280px;padding:14px;box-sizing:border-box}.r{display:flex;align-items:center;gap:10px;margin-bottom:6px}.c{width:74px;text-align:center}.c canvas{display:block;margin:0 auto}
+.l{width:150px}.h{color:#FFC440;font-size:26px;margin:10px 0 6px}.cell{display:inline-block;width:150px;text-align:center;vertical-align:top;margin-bottom:8px}.cell canvas{display:block;margin:0 auto 2px}
+.tok{display:inline-flex;align-items:center;justify-content:center}</style></head><body><div id="w"></div>
+<script src="../../bait.js"></script><script src="styles.js"></script><script>
+var w=document.getElementById('w');
+function sec(t){var d=document.createElement('div');d.className='h';d.textContent=t;w.appendChild(d)}
+function grid(fn,sz){var g=document.createElement('div');BAIT.list.forEach(function(b){var c=document.createElement('div');c.className='cell';c.style.width=(sz>60?150:76)+'px';c.appendChild(fn(b,sz));if(sz>60){var n=document.createElement('div');n.textContent=b.n;n.style.fontSize='20px';c.appendChild(n)}g.appendChild(c)});w.appendChild(g)}
+var only=/[?&]only=(\w)/.exec(location.search);
+if(!only){
+sec('THE PICK: STYLE A (outline, flat) = BAIT.icon(id, 48) and (id, 96)');grid(function(b,s){return BAIT.icon(b.id,s)},48);grid(function(b,s){return BAIT.icon(b.id,s)},96);
+sec('UNKNOWN LOOK at 48: BAIT.unknownIcon');grid(function(b,s){return BAIT.unknownIcon(s,b.id)},48);
+sec('STYLE B (no outline, on a tier token) at 48 and 96');grid(STY.B,48);grid(STY.B,96);
+sec('STYLE C (outline + lit rim) at 48 and 96');grid(STY.C,48);grid(STY.C,96);
+sec('STYLE D (one-colour stamp in the tier colour) at 48');grid(STY.D,48);
+}
+document.fonts.ready.then(function(){window.READY=1});
+</script></body></html>

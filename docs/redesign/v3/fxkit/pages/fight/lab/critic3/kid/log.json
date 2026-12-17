@@ -1,0 +1,968 @@
+{
+ "kind": "kid",
+ "dur": 200.042,
+ "carry": {
+  "kills": 27,
+  "beli": 143860
+ },
+ "clicks": 143,
+ "shots": 20,
+ "errs": [],
+ "fps": 60.00784859755761,
+ "final": {
+  "mode": "boss",
+  "island": 1,
+  "kills": 10,
+  "total": 10,
+  "clock": 40.85,
+  "hero": {
+   "hp": 875,
+   "max": 1000,
+   "atk": 100
+  },
+  "foe": {
+   "id": "brasswick",
+   "boss": true,
+   "hp": 2368,
+   "max": 3300,
+   "state": "fight",
+   "phase": 1,
+   "bounty": 50000
+  },
+  "white": false,
+  "tell": false,
+  "superReady": false,
+  "gauge": 0,
+  "rally": null,
+  "hold": false,
+  "card": null,
+  "went": null,
+  "stats": {
+   "beli": 12580,
+   "taps": 26,
+   "parries": 0,
+   "supers": 5,
+   "tapSupers": 4,
+   "duds": 19,
+   "hitsTaken": 4,
+   "crew": 1,
+   "killClock": [
+    3.901900000000296,
+    7.40180000000031,
+    10.401700000000341,
+    13.918200000000354,
+    15.459750000000364,
+    18.934700000000394,
+    22.367900000000358,
+    25.876050000000287,
+    28.750900000000275,
+    31.417600000000338
+   ]
+  },
+  "bossTime": 0,
+  "bossTimes": [],
+  "lost": 0,
+  "speed": 1,
+  "beli": 2512580,
+  "next": false,
+  "opt": {
+   "hud": "A",
+   "tell": "D",
+   "pay": "C"
+  },
+  "warm": 0,
+  "peopleErrors": []
+ },
+ "ev": [
+  {
+   "t": 0.01,
+   "type": "start",
+   "x": "farm"
+  },
+  {
+   "t": 0.81,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 0.81,
+   "type": "teachHold",
+   "x": null
+  },
+  {
+   "t": 1.92,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 2.51,
+   "type": "kill",
+   "x": 1
+  },
+  {
+   "t": 2.83,
+   "type": "spawnRich",
+   "x": "officer 449hp $3660"
+  },
+  {
+   "t": 5.97,
+   "type": "kill",
+   "x": 2
+  },
+  {
+   "t": 6.33,
+   "type": "spawn",
+   "x": "officer 445hp $790"
+  },
+  {
+   "t": 6.99,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 7.77,
+   "type": "kill",
+   "x": 3
+  },
+  {
+   "t": 8.14,
+   "type": "spawn",
+   "x": "taxsgt 441hp $840"
+  },
+  {
+   "t": 11.31,
+   "type": "kill",
+   "x": 4
+  },
+  {
+   "t": 11.64,
+   "type": "spawn",
+   "x": "taxsgt 436hp $890"
+  },
+  {
+   "t": 13.36,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 13.96,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 14.11,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 14.52,
+   "type": "kill",
+   "x": 5
+  },
+  {
+   "t": 14.85,
+   "type": "spawn",
+   "x": "fencer 432hp $950"
+  },
+  {
+   "t": 18.04,
+   "type": "kill",
+   "x": 6
+  },
+  {
+   "t": 18.39,
+   "type": "spawn",
+   "x": "fencer 428hp $1000"
+  },
+  {
+   "t": 19.86,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 20.45,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 21.77,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 22.17,
+   "type": "kill",
+   "x": 7
+  },
+  {
+   "t": 22.5,
+   "type": "spawn",
+   "x": "cadet 423hp $1050"
+  },
+  {
+   "t": 25.67,
+   "type": "kill",
+   "x": 8
+  },
+  {
+   "t": 26.02,
+   "type": "spawn",
+   "x": "cadet 419hp $1110"
+  },
+  {
+   "t": 29.2,
+   "type": "kill",
+   "x": 9
+  },
+  {
+   "t": 29.54,
+   "type": "spawn",
+   "x": "recruit 414hp $1160"
+  },
+  {
+   "t": 30.06,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 31.35,
+   "type": "kill",
+   "x": 10
+  },
+  {
+   "t": 31.35,
+   "type": "crew",
+   "x": null
+  },
+  {
+   "t": 31.81,
+   "type": "mode:intro",
+   "x": "brasswick"
+  },
+  {
+   "t": 35.12,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 37.27,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 38.49,
+   "type": "hitTaken",
+   "x": 875
+  },
+  {
+   "t": 41.15,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 43.39,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 44.12,
+   "type": "mode:turn",
+   "x": "brasswick"
+  },
+  {
+   "t": 44.12,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 44.76,
+   "type": "phase2",
+   "x": null
+  },
+  {
+   "t": 45.7,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 45.85,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 48.25,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 48.65,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 49.24,
+   "type": "mode:rally",
+   "x": "brasswick"
+  },
+  {
+   "t": 49.24,
+   "type": "rallyBall",
+   "x": 0
+  },
+  {
+   "t": 51.24,
+   "type": "rallyBall",
+   "x": 1
+  },
+  {
+   "t": 52.35,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 52.6,
+   "type": "rallyBall",
+   "x": 2
+  },
+  {
+   "t": 53.77,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 53.77,
+   "type": "hitTaken",
+   "x": 797
+  },
+  {
+   "t": 54.95,
+   "type": "mode:finish",
+   "x": "brasswick"
+  },
+  {
+   "t": 56.87,
+   "type": "mode:reward",
+   "x": "brasswick"
+  },
+  {
+   "t": 56.87,
+   "type": "card",
+   "x": "reward"
+  },
+  {
+   "t": 62.97,
+   "type": "mode:farm",
+   "x": null
+  },
+  {
+   "t": 62.97,
+   "type": "island",
+   "x": 2
+  },
+  {
+   "t": 62.97,
+   "type": "nextHint",
+   "x": null
+  },
+  {
+   "t": 62.97,
+   "type": "card",
+   "x": null
+  },
+  {
+   "t": 63.38,
+   "type": "spawn",
+   "x": "lancer 456hp $1270"
+  },
+  {
+   "t": 65.92,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 66.36,
+   "type": "kill",
+   "x": 11
+  },
+  {
+   "t": 66.67,
+   "type": "spawn",
+   "x": "carapace 451hp $1360"
+  },
+  {
+   "t": 69.82,
+   "type": "kill",
+   "x": 12
+  },
+  {
+   "t": 70.24,
+   "type": "spawn",
+   "x": "carapace 546hp $1450"
+  },
+  {
+   "t": 72.14,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 72.54,
+   "type": "kill",
+   "x": 13
+  },
+  {
+   "t": 72.87,
+   "type": "spawnRich",
+   "x": "carapace 541hp $7690"
+  },
+  {
+   "t": 74.65,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 75.11,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 75.67,
+   "type": "kill",
+   "x": 14
+  },
+  {
+   "t": 76.04,
+   "type": "spawn",
+   "x": "tidemonk 536hp $1630"
+  },
+  {
+   "t": 78.41,
+   "type": "kill",
+   "x": 15
+  },
+  {
+   "t": 78.41,
+   "type": "crew",
+   "x": null
+  },
+  {
+   "t": 78.73,
+   "type": "spawn",
+   "x": "tidemonk 531hp $1720"
+  },
+  {
+   "t": 80.28,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 80.89,
+   "type": "hitTaken",
+   "x": 895
+  },
+  {
+   "t": 81.22,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 82.03,
+   "type": "kill",
+   "x": 16
+  },
+  {
+   "t": 82.37,
+   "type": "spawn",
+   "x": "urchin 526hp $1810"
+  },
+  {
+   "t": 86.19,
+   "type": "kill",
+   "x": 17
+  },
+  {
+   "t": 86.55,
+   "type": "spawn",
+   "x": "urchin 521hp $1890"
+  },
+  {
+   "t": 87.62,
+   "type": "LEFT_PAGE",
+   "x": "upgrades/index.html"
+  },
+  {
+   "t": 89.41,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 90.02,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 91.7,
+   "type": "kill",
+   "x": 1
+  },
+  {
+   "t": 92.07,
+   "type": "spawnRich",
+   "x": "officer 449hp $3660"
+  },
+  {
+   "t": 94.05,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 94.44,
+   "type": "kill",
+   "x": 2
+  },
+  {
+   "t": 94.75,
+   "type": "spawn",
+   "x": "officer 445hp $790"
+  },
+  {
+   "t": 96.12,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 96.73,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 98.41,
+   "type": "kill",
+   "x": 3
+  },
+  {
+   "t": 98.78,
+   "type": "spawn",
+   "x": "taxsgt 441hp $840"
+  },
+  {
+   "t": 101.91,
+   "type": "kill",
+   "x": 4
+  },
+  {
+   "t": 102.27,
+   "type": "spawn",
+   "x": "taxsgt 436hp $890"
+  },
+  {
+   "t": 102.78,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 104.09,
+   "type": "kill",
+   "x": 5
+  },
+  {
+   "t": 104.09,
+   "type": "crew",
+   "x": null
+  },
+  {
+   "t": 104.43,
+   "type": "spawn",
+   "x": "fencer 432hp $950"
+  },
+  {
+   "t": 107.58,
+   "type": "kill",
+   "x": 6
+  },
+  {
+   "t": 107.91,
+   "type": "spawn",
+   "x": "fencer 428hp $1000"
+  },
+  {
+   "t": 109.39,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 109.98,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 110.39,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 110.8,
+   "type": "kill",
+   "x": 7
+  },
+  {
+   "t": 111.14,
+   "type": "spawn",
+   "x": "cadet 423hp $1050"
+  },
+  {
+   "t": 114.31,
+   "type": "kill",
+   "x": 8
+  },
+  {
+   "t": 114.65,
+   "type": "spawn",
+   "x": "cadet 419hp $1110"
+  },
+  {
+   "t": 116.58,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 116.98,
+   "type": "kill",
+   "x": 9
+  },
+  {
+   "t": 117.31,
+   "type": "spawn",
+   "x": "recruit 414hp $1160"
+  },
+  {
+   "t": 119.66,
+   "type": "kill",
+   "x": 10
+  },
+  {
+   "t": 119.66,
+   "type": "crew",
+   "x": null
+  },
+  {
+   "t": 120.11,
+   "type": "mode:intro",
+   "x": "brasswick"
+  },
+  {
+   "t": 123.45,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 125.6,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 126.8,
+   "type": "hitTaken",
+   "x": 875
+  },
+  {
+   "t": 128.55,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 131.71,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 132.93,
+   "type": "hitTaken",
+   "x": 750
+  },
+  {
+   "t": 135.41,
+   "type": "mode:turn",
+   "x": "brasswick"
+  },
+  {
+   "t": 136.03,
+   "type": "phase2",
+   "x": null
+  },
+  {
+   "t": 136.7,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 137.94,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 139.19,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 140.12,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 141.37,
+   "type": "mode:rally",
+   "x": "brasswick"
+  },
+  {
+   "t": 141.37,
+   "type": "rallyBall",
+   "x": 0
+  },
+  {
+   "t": 143.38,
+   "type": "rallyBall",
+   "x": 1
+  },
+  {
+   "t": 144.51,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 144.78,
+   "type": "rallyBall",
+   "x": 2
+  },
+  {
+   "t": 145.92,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 145.92,
+   "type": "hitTaken",
+   "x": 672
+  },
+  {
+   "t": 147.11,
+   "type": "mode:finish",
+   "x": "brasswick"
+  },
+  {
+   "t": 149.03,
+   "type": "mode:reward",
+   "x": "brasswick"
+  },
+  {
+   "t": 149.03,
+   "type": "card",
+   "x": "reward"
+  },
+  {
+   "t": 156.02,
+   "type": "mode:farm",
+   "x": null
+  },
+  {
+   "t": 156.02,
+   "type": "island",
+   "x": 2
+  },
+  {
+   "t": 156.02,
+   "type": "nextHint",
+   "x": null
+  },
+  {
+   "t": 156.02,
+   "type": "card",
+   "x": null
+  },
+  {
+   "t": 156.44,
+   "type": "spawn",
+   "x": "lancer 456hp $1270"
+  },
+  {
+   "t": 158.96,
+   "type": "LEFT_PAGE",
+   "x": "upgrades/index.html"
+  },
+  {
+   "t": 160.76,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 161.38,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 163.05,
+   "type": "kill",
+   "x": 1
+  },
+  {
+   "t": 163.42,
+   "type": "spawnRich",
+   "x": "officer 449hp $3660"
+  },
+  {
+   "t": 166.55,
+   "type": "kill",
+   "x": 2
+  },
+  {
+   "t": 166.88,
+   "type": "spawn",
+   "x": "officer 445hp $790"
+  },
+  {
+   "t": 167.4,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 168.56,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 169.15,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 169.54,
+   "type": "kill",
+   "x": 3
+  },
+  {
+   "t": 169.91,
+   "type": "spawn",
+   "x": "taxsgt 441hp $840"
+  },
+  {
+   "t": 173.06,
+   "type": "kill",
+   "x": 4
+  },
+  {
+   "t": 173.42,
+   "type": "spawn",
+   "x": "taxsgt 436hp $890"
+  },
+  {
+   "t": 174.22,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 174.61,
+   "type": "kill",
+   "x": 5
+  },
+  {
+   "t": 174.93,
+   "type": "spawn",
+   "x": "fencer 432hp $950"
+  },
+  {
+   "t": 178.07,
+   "type": "kill",
+   "x": 6
+  },
+  {
+   "t": 178.42,
+   "type": "spawn",
+   "x": "fencer 428hp $1000"
+  },
+  {
+   "t": 179.9,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 180.5,
+   "type": "hitTaken",
+   "x": 930
+  },
+  {
+   "t": 181.13,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 181.5,
+   "type": "kill",
+   "x": 7
+  },
+  {
+   "t": 181.85,
+   "type": "spawn",
+   "x": "cadet 423hp $1050"
+  },
+  {
+   "t": 185.02,
+   "type": "kill",
+   "x": 8
+  },
+  {
+   "t": 185.35,
+   "type": "spawn",
+   "x": "cadet 419hp $1110"
+  },
+  {
+   "t": 187.5,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 187.9,
+   "type": "kill",
+   "x": 9
+  },
+  {
+   "t": 188.22,
+   "type": "spawn",
+   "x": "recruit 414hp $1160"
+  },
+  {
+   "t": 190.56,
+   "type": "kill",
+   "x": 10
+  },
+  {
+   "t": 190.56,
+   "type": "crew",
+   "x": null
+  },
+  {
+   "t": 191,
+   "type": "mode:intro",
+   "x": "brasswick"
+  },
+  {
+   "t": 194.36,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 196.49,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 197.72,
+   "type": "hitTaken",
+   "x": 875
+  },
+  {
+   "t": 199.58,
+   "type": "superTapped",
+   "x": null
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DREADTIDE - deck bosses (DB2)</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#05050a;height:100%;overflow:hidden}
+canvas{display:block;image-rendering:pixelated;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+</style></head>
+<body><canvas id="c"></canvas>
+<script src="px.js"></script>
+<script src="bosses.js"></script>
+<script src="scene.js"></script>
+<script>
+// ?boss=lamp|veil  ?clip=in|atk|stg  ?v=1 native 9:16 1080x1920 (default 16:9 1280x720)  ?t=<ms> that exact frame  ?fit=0 real size; no ?t loops
+const Q = new URLSearchParams(location.search), cv = document.getElementById('c');
+function fit() { if (Q.get('fit') === '0') return; const k = Math.min(innerWidth / cv.width, innerHeight / cv.height, 1); cv.style.width = (cv.width * k) + 'px'; cv.style.height = (cv.height * k) + 'px'; }
+DECK.setup(cv).then(() => { fit(); addEventListener('resize', fit);
+  if (Q.has('t')) { DECK.draw(+Q.get('t')); window.READY = true; }
+  else { const t0 = performance.now(); (function loop() { DECK.draw((performance.now() - t0) % (DECK.LEN + 800)); requestAnimationFrame(loop); })(); window.READY = true; }
+}).catch(e => console.error(e && e.stack || e));
+</script>
+</body></html>

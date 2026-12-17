@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.card{border-radius:16px;border:2px solid #04070F;background:linear-gradient(180deg,rgba(30,48,80,.94),rgba(14,24,44,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 0 rgba(0,0,0,.4)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #FFC93F,0 0 22px rgba(255,196,64,.5)}50%{box-shadow:0 0 0 3px #FFC93F,0 0 36px rgba(255,196,64,.2)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/a31f585e4d73d1cab2e19de4536555c9" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.3) 0%, rgba(6,10,20,.72) 36%, rgba(6,10,20,.92) 100%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div role="tablist" aria-label="Rewards" style="position: absolute; left: 40px; top: 78px; display: flex; gap: 6px">
+    <a href="Daily.dc.html" role="tab" aria-selected="true" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #0A3A1C; background: linear-gradient(180deg,#9BF2B6,#25A85A); box-shadow: 0 4px 0 #0A3A1C; color: #06240F; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center; gap: 6px">DAILY <span style="font-size: 12px; background: #E83A40; color: #FFFFFF; border-radius: 999px; padding: 0 7px">3</span></a>
+    <a href="BattlePass.dc.html" role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 4px 0 #060B16; color: #EEF2F8; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center">BATTLE PASS</a>
+  </div>
+  <span style="position: absolute; right: 40px; top: 90px; font-size: 13px; font-weight: 800; color: #A8B8D2">New day in <b style="color: #FFFFFF">7h 12m</b></span>
+
+  <!-- Streak -->
+  <section class="card" aria-label="Daily streak" style="position: absolute; left: 40px; right: 40px; top: 134px; height: 190px; padding: 14px 18px; box-sizing: border-box; display: flex; gap: 18px; align-items: center">
+    <div style="width: 210px; display: flex; flex-direction: column; gap: 4px">
+      <span class="cap">DAILY STREAK</span>
+      <span class="lg" style="font-size: 50px; line-height: 1; color: #FFC93F">DAY 4</span>
+      <span style="font-size: 13px; font-weight: 700; color: #C9D6EC; line-height: 1.35">Miss one day and it waits for you. Miss two and it starts over.</span>
+    </div>
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <div style="{{d.style}}">
+          <span style="font-size: 11px; font-weight: 900; letter-spacing: 1px; color: #A8B8D2">DAY {{d.n}}</span>
+          <img src="{{d.icon}}" alt="" style="{{d.iconStyle}}">
+          <span style="font-size: 13px; font-weight: 900">+{{d.n}} all</span>
+          <span style="font-size: 12px; font-weight: 800; color: #FFD45C">{{d.beli}}</span>
+          <sc-if value="{{d.done}}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="22" viewBox="0 0 22 22" style="position: absolute; right: 4px; top: 4px" aria-label="Claimed" role="img"><circle cx="11" cy="11" r="10" fill="#46D278" stroke="#0A3A1C" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-7" stroke="#06240F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <button style="width: 150px; height: 64px; border-radius: 12px; border: 3px solid #4A2C04; background: linear-gradient(180deg,#FFE7A0,#FFC93F 48%,#F0A21E); box-shadow: 0 6px 0 #4A2C04, inset 0 3px 0 rgba(255,255,255,.55); display: flex; flex-direction: column; align-items: center; justify-content: center">
+      <span class="lg2" style="font-size: 24px; color: #FFFFFF; -webkit-text-stroke: 3px #4A2C04; text-shadow: 0 3px 0 #4A2C04">CLAIM</span>
+      <span style="font-size: 12px; font-weight: 900; color: #3A2205">+200 pass XP</span>
+    </button>
+  </section>
+
+  <!-- Challenges -->
+  <section class="card" aria-label="Today's challenges" style="position: absolute; left: 40px; top: 340px; width: 760px; height: 288px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between"><span class="cap">TODAY'S CHALLENGES</span><span style="font-size: 12px; font-weight: 800; color: #A8B8D2">Same 5 for everyone today</span></div>
+    <sc-for list="{{tasks}}" as="t" hint-placeholder-count="5">
+      <div style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; border-radius: 10px; background: rgba(9,15,30,.6); border: 2px solid #22324F">
+        <span style="{{t.diffStyle}}">{{t.diff}}</span>
+        <span style="width: 200px; font-size: 15px; font-weight: 900">{{t.name}}</span>
+        <div style="flex: 1; height: 10px; border-radius: 999px; background: #0A1222; border: 2px solid #04070F; overflow: hidden"><div style="{{t.bar}}"></div></div>
+        <span style="width: 54px; text-align: right; font-size: 13px; font-weight: 800; color: #C9D6EC">{{t.prog}}</span>
+        <span style="width: 120px; font-size: 12px; font-weight: 800; color: #A8B8D2">{{t.reward}}</span>
+        <button style="{{t.btn}}">{{t.label}}</button>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- Playtime -->
+  <section class="card" aria-label="Playtime rewards" style="position: absolute; right: 40px; top: 340px; width: 424px; height: 288px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: center"><span class="cap">PLAYTIME TODAY</span><span class="lg2" style="font-size: 18px; color: #7FE3EA">62 MIN</span></div>
+    <sc-for list="{{play}}" as="p" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 10px; border-radius: 10px; background: rgba(9,15,30,.6); border: 2px solid #22324F">
+        <img src="/_blob/0330c7676f46eb7d650c3bc90556ca45" alt="" style="width: 30px">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 900">{{p.t}}</span><span style="font-size: 12px; font-weight: 800; color: #A8B8D2">{{p.r}}</span></div>
+        <button style="{{p.btn}}">{{p.label}}</button>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // real tables: ActionDaily.lua. Beli = best unlocked job (Village Guard, 20,000) x day multiplier
+    const mult = [1, 2, 5, 8, 15, 25, 50];
+    const fmt = n => n >= 1e6 ? (n / 1e6) + 'M' : (n / 1e3) + 'K';
+    const today = 4;
+    const days = mult.map((m, i) => {
+      const n = i + 1, done = n < today, now = n === today, big = n === 7;
+      return {
+        n, done, beli: fmt(20000 * m) + ' Beli',
+        icon: big ? '/_blob/6fd91faa489a348f2b8587faf22464ab' : '/_blob/e0dc105761403faef81913e689ad0e0a',
+        iconStyle: 'width:' + (big ? 64 : 46) + 'px;height:52px;object-fit:contain;' + (done ? 'opacity:.45;' : '') + (now ? 'animation:bob 1.6s ease-in-out infinite' : ''),
+        style: 'position:relative;height:150px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid ' +
+          (now ? '#4A2C04;background:linear-gradient(180deg,rgba(255,196,64,.28),rgba(255,196,64,.06));animation:pulse 1.6s ease-in-out infinite' : done ? '#1F6E3C;background:rgba(70,210,120,.08)' : big ? '#6A2AB8;background:rgba(175,90,255,.14)' : '#22324F;background:rgba(9,15,30,.6)'),
+      };
+    });
+    const D = { EASY: '#46D278', MEDIUM: '#FFC93F', HARD: '#FF6A6E' };
+    const claimBtn = 'width:86px;height:34px;border-radius:9px;border:2px solid #0A3A1C;background:linear-gradient(180deg,#9BF2B6,#25A85A);box-shadow:0 3px 0 #0A3A1C;color:#06240F;font-size:13px;font-weight:900';
+    const waitBtn = 'width:86px;height:34px;border-radius:9px;border:2px solid #060B16;background:#1A2A46;color:#6E82A6;font-size:13px;font-weight:900';
+    const tasks = [
+      ['EASY', 'Win 2 Fights', 2, 2, '+1 all · 150 XP'], ['MEDIUM', 'Fish 15 Times', 9, 15, '+2 all · 250 XP'], ['MEDIUM', 'Train 10 Minutes', 10, 10, '+2 all · 250 XP'],
+      ['HARD', 'Send 2 Crew Missions', 1, 2, '+3 all · 400 XP'], ['HARD', 'Clear 2 Dungeon Floors', 0, 2, '+3 all · 400 XP'],
+    ].map(([diff, name, a, b, reward]) => ({
+      diff, name, prog: a + '/' + b, reward, label: a >= b ? 'CLAIM' : 'GO',
+      btn: a >= b ? claimBtn : waitBtn,
+      diffStyle: 'width:64px;text-align:center;font-size:11px;font-weight:900;color:#0B1020;background:' + D[diff] + ';border-radius:6px;padding:3px 0',
+      bar: 'height:100%;width:' + Math.round(a / b * 100) + '%;background:' + (a >= b ? '#46D278' : D[diff]),
+    }));
+    const play = [
+      ['15 minutes', '60K Beli · Bloodline + Fruit reroll', 'done'], ['45 minutes', '160K Beli · +1 of every reroll', 'claim'],
+      ['90 minutes', '300K Beli · +2 of every reroll', '28 min'], ['3 hours', '600K Beli · +3 of every reroll', '1h 58m'],
+    ].map(([t, r, s]) => ({ t, r, label: s === 'done' ? 'CLAIMED' : s === 'claim' ? 'CLAIM' : s, btn: s === 'claim' ? claimBtn : waitBtn.replace('width:86px', 'width:86px;font-size:12px') }));
+    return { days, tasks, play };
+  }
+}
+</script>
+</body>
+</html>

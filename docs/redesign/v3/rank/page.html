@@ -1,0 +1,111 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&amp;family=Special+Elite&amp;family=Luckiest+Guy&amp;family=Michroma&amp;family=Figtree:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.1)}.buy:active{transform:translateY(3px) scale(.96)}
+.soft{transition:filter .14s}.soft:hover{filter:brightness(1.25)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.print{font-family:Merriweather,Georgia,serif;font-weight:900;line-height:1;white-space:nowrap;color:#2A1A10}
+.type{font-family:'Special Elite',monospace;line-height:1;white-space:nowrap;color:#2A1A10}
+.num{font-family:'Luckiest Guy',cursive;line-height:1;white-space:nowrap}
+.cap{font-family:Michroma,sans-serif;font-weight:700;line-height:1;white-space:nowrap}
+#lb{scrollbar-width:none}#lb::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 780px 520px at 31% 42%, #16254F, #0B1330 55%, #050814); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the stage for the three: one light, a ring on the floor. No photo, no 3D canvas -->
+  <div style="position: absolute; left: 44px; top: 392px; width: 700px; height: 150px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgba(255,196,64,.5); background: radial-gradient(ellipse, rgba(255,196,64,.16), rgba(255,196,64,0) 68%); box-shadow: 0 0 40px rgba(255,196,64,.18); pointer-events: none"></div>
+  <div style="position: absolute; left: 114px; top: 414px; width: 560px; height: 106px; border-radius: 50%; box-sizing: border-box; border: 1px dashed rgba(255,196,64,.4); pointer-events: none"></div>
+  <div style="position: absolute; left: 234px; top: 0; width: 320px; height: 470px; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255,232,170,.22), rgba(255,232,170,.02)); pointer-events: none"></div>
+  <sc-for list="{{motes}}" as="mo" hint-placeholder-count="12"><div style="position: absolute; border-radius: 50%; pointer-events: none; background: #FFE9A8; box-shadow: 0 0 8px #FFC440; {{mo.style}}"></div></sc-for>
+
+  <!-- the three most wanted: the only ones with a photograph. One poster design, 292 x 412, scaled -->
+  <sc-for list="{{posters}}" as="po" hint-placeholder-count="3">
+    <button aria-label="Show this pirate in the list" onClick="{{po.tap}}" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 50%; {{po.box}}">
+      <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+      <div style="position: absolute; inset: 0; background-size: 100% 100%; {{po.paper}}"></div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+      <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background: linear-gradient(180deg,#8FA9AC,#C6C2A4 68%,#B4A782)">
+        <div style="position: absolute; left: 0; top: 0; width: 243px; height: 163px; background-repeat: no-repeat; background-size: 729px 163px; {{po.photo}}"></div>
+        <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+      </div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; {{po.nameStyle}}">{{po.name}}</div>
+      <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+        <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; {{po.markStyle}}">B</div>
+        <div class="print" style="{{po.numStyle}}">{{po.num}}</div>
+      </div>
+      <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+      <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">{{po.rankTitle}}</div>
+      <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">{{po.rankNo}}</div>
+      <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; {{po.seal}}">
+        <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+        <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+      </div>
+      <div style="position: absolute; left: 139px; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F4DC9A, #C9A14A 55%, #6E5216); box-shadow: 0 3px 4px rgba(0,0,0,.55)"></div>
+    </button>
+  </sc-for>
+  <div style="position: absolute; left: 367px; top: 74px; width: 54px; height: 34px; z-index: 4; background: linear-gradient(180deg, #FFF0B8, #FFC440 55%, #B87A10); clip-path: polygon(0 100%, 0 18%, 24% 58%, 50% 0, 76% 58%, 100% 18%, 100% 100%); filter: drop-shadow(0 0 10px rgba(255,196,64,.8)); pointer-events: none; {{crownStyle}}"></div>
+
+  <!-- the page's name and the three things that are counted -->
+  <div class="num" style="position: absolute; left: 28px; top: 22px; font-size: 34px; letter-spacing: 1.5px; color: #FFC440; text-shadow: 0 3px 0 #3A2206">RANKINGS</div>
+  <sc-for list="{{tabs3}}" as="tb" hint-placeholder-count="3">
+    <button class="soft num" aria-label="Show this ranking" onClick="{{tb.tap}}" style="position: absolute; top: 18px; height: 40px; border-radius: 12px; padding: 0 16px; font-size: 14.5px; letter-spacing: .8px; {{tb.style}}">{{tb.name}}</button>
+  </sc-for>
+
+  <!-- you -->
+  <div style="position: absolute; left: 28px; top: 548px; width: 732px; height: 100px; box-sizing: border-box; border-radius: 16px; background: linear-gradient(180deg, rgba(58,40,10,.92), rgba(26,18,6,.95)); border: 2px solid #FFC440; box-shadow: 0 0 22px rgba(255,196,64,.25); {{meBox}}">
+    <div class="num" style="position: absolute; left: 22px; top: 20px; font-size: 58px; letter-spacing: 1px; color: #FFE7A0; text-shadow: 0 4px 0 #3A2206; transform-origin: 0 60%; {{mePop}}">{{meRank}}</div>
+    <div style="position: absolute; left: 172px; top: 18px">
+      <div class="cap" style="font-size: 8.5px; letter-spacing: 2.6px; color: #E9C46A">YOU</div>
+      <div class="num" style="font-size: 25px; letter-spacing: .6px; margin-top: 7px; color: #fff">{{meVal}}</div>
+      <div class="num" style="display: inline-block; height: 20px; line-height: 21px; padding: 0 9px; border-radius: 10px; margin-top: 7px; font-size: 11.5px; letter-spacing: .6px; {{meTierStyle}}">{{meTier}}</div>
+    </div>
+    <div style="position: absolute; left: 356px; top: 22px; width: 150px">
+      <div style="font-size: 13.5px; font-weight: 800; line-height: 1.3; color: #FFF3D0">{{meNext}}</div>
+      <div style="height: 6px; border-radius: 3px; margin-top: 9px; background: rgba(255,255,255,.12); overflow: hidden"><div style="height: 100%; border-radius: 3px; background: linear-gradient(90deg,#B8860B,#FFE27A); {{meBar}}"></div></div>
+    </div>
+    <button class="buy" aria-label="Demo: add to your number" onClick="{{demoTap}}" style="position: absolute; left: 526px; top: 20px; width: 186px; height: 56px; border-radius: 15px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 3px solid #2A1406; box-shadow: 0 5px 0 #7A4A08; padding: 0">
+      <div class="num" style="font-size: 20px; letter-spacing: 1px">{{demoText}}</div>
+      <div style="font-size: 10px; font-weight: 800; margin-top: 3px; color: #4A2A06">{{demoSub}}</div>
+    </button>
+  </div>
+
+  <!-- the list: all hundred places, always here -->
+  <div style="position: absolute; left: 780px; top: 84px; width: 472px; height: 564px; box-sizing: border-box; border-radius: 16px; background: linear-gradient(180deg, rgba(13,20,44,.94), rgba(6,10,24,.96)); border: 1px solid rgba(255,214,130,.35); box-shadow: 0 18px 40px rgba(0,0,0,.5)">
+    <div class="cap" style="position: absolute; left: 20px; top: 15px; font-size: 8px; letter-spacing: 2.4px; color: #A9BBDB">PLACE</div>
+    <div class="cap" style="position: absolute; left: 86px; top: 15px; font-size: 8px; letter-spacing: 2.4px; color: #A9BBDB">PIRATE</div>
+    <div class="cap" style="position: absolute; right: 44px; top: 15px; font-size: 8px; letter-spacing: 2.4px; color: #A9BBDB">{{colName}}</div>
+    <div style="position: absolute; left: 12px; right: 30px; top: 36px; height: 0; border-top: 1px solid rgba(255,214,130,.25)"></div>
+    <div id="lb" style="position: absolute; left: 0; top: 38px; width: 442px; height: 524px; overflow-y: auto; overflow-x: hidden">
+      <div style="position: relative; width: 442px; {{listTall}}">
+        <sc-for list="{{rows}}" as="rw" hint-placeholder-count="14">
+          <div style="position: absolute; left: 10px; width: 424px; height: 40px; box-sizing: border-box; border-radius: 10px; {{rw.box}}">
+            <div class="num" style="position: absolute; left: 0; top: 11px; width: 62px; text-align: center; font-size: 19px; {{rw.rankStyle}}">{{rw.rank}}</div>
+            <div style="position: absolute; left: 70px; top: 4px; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; background-repeat: no-repeat; {{rw.thumb}}"></div>
+            <div style="position: absolute; top: 6px; font-size: 15px; font-weight: 800; white-space: nowrap; {{rw.nameStyle}}">{{rw.name}}</div>
+            <div class="cap" style="position: absolute; top: 26px; font-size: 6.5px; letter-spacing: 1.8px; {{rw.tierStyle}}">{{rw.tier}}</div>
+            <div class="num" style="position: absolute; right: 14px; top: 12px; font-size: 16.5px; letter-spacing: .4px; {{rw.valStyle}}">{{rw.val}}</div>
+            <div class="num" style="position: absolute; right: 96px; top: 11px; height: 18px; line-height: 19px; padding: 0 8px; border-radius: 9px; font-size: 10.5px; letter-spacing: .6px; background: #B3261E; color: #FFF1DA; {{rw.passed}}">PASSED</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position: absolute; left: 1px; top: 38px; width: 442px; height: 18px; background: linear-gradient(180deg, rgba(11,17,38,1), rgba(11,17,38,0)); pointer-events: none"></div>
+    <div style="position: absolute; left: 1px; top: 536px; width: 442px; height: 26px; border-radius: 0 0 0 15px; background: linear-gradient(180deg, rgba(7,11,26,0), rgba(7,11,26,1)); pointer-events: none"></div>
+    <button class="soft" aria-label="Back to my own line" onClick="{{youTap}}" style="position: absolute; left: 10px; width: 424px; height: 38px; border-radius: 10px; padding: 0; background: linear-gradient(180deg,#FFE27A,#F0B02A 60%,#C98510); border: 2px solid #2A1406; box-shadow: 0 0 18px rgba(255,196,64,.6), 0 6px 14px rgba(0,0,0,.6); color: #2A1406; {{youBar}}">
+      <div class="num" style="position: absolute; left: 0; top: 10px; width: 62px; text-align: center; font-size: 19px">{{meRank}}</div>
+      <div style="position: absolute; left: 70px; top: 10px; font-size: 15px; font-weight: 800">{{youBarText}}</div>
+      <div class="num" style="position: absolute; right: 14px; top: 11px; font-size: 16.5px">{{meShort}}</div>
+    </button>
+    <!-- the map of the hundred: where you are, and what you are looking at -->
+    <button aria-label="Jump to a place" onClick="{{mapTap}}" style="position: absolute; left: 446px; top: 40px; width: 16px; height: 520px; border: 0; padding: 0; background: transparent; cursor: pointer">
+      <div style="position: absolute; left: 5px; top: 0; width: 6px; height: 520px; border-radius: 3px; {{mapBands}}"></div>
+      <div style="position: absolute; left: 1px; width: 14px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,.75); border-radius: 4px; {{mapView}}"></div>
+      <div style="position: absolute; left: 0; width: 16px; height: 4px; border-radius: 2px; background: #FFC440; box-shadow: 0 0 8px #FFC440; {{mapYou}}"></div>
+    </button>
+  </div>
+  <div style="position: absolute; left: 780px; top: 58px; width: 472px; text-align: right; font-size: 12px; font-weight: 700; color: #8FA3C8; pointer-events: none">{{countText}}</div>

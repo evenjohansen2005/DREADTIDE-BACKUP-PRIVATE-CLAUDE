@@ -1,0 +1,95 @@
+{
+ "pageErrors": 0,
+ "consoleErrors": 0,
+ "failedRequests": 0,
+ "loopErrors": 0,
+ "reachedWave": 7,
+ "numbersOnScreenMax": 4,
+ "numbersMaxAt_s": 20.614,
+ "limit": "3 enemies + 3 ours = 6, + 1 group total",
+ "ladderSteps_numbers": {
+  "<10%": 11,
+  "10-25%": 32,
+  "25-50%": 20,
+  ">50%/kill": 29
+ },
+ "feelSteps": {
+  "s1": 51,
+  "s2": 33,
+  "s3": 30,
+  "s4": 36
+ },
+ "goldSent": 15,
+ "goldReachedCounter": 15,
+ "feelCalls": 148,
+ "hitEvents": 109,
+ "hurtEvents": 39,
+ "hitPlusHurt": 148,
+ "meleeBlowsAtCaptain": 9,
+ "counters": 0,
+ "dodges": 0,
+ "guards": 10,
+ "guardsStarted": 10,
+ "guardChances": 15,
+ "finishingCuts": 3,
+ "intents": 27,
+ "intentShattered": 0,
+ "fps": 58.4,
+ "frameMaxMs": 33,
+ "pics": {
+  "e1-ladder": {
+   "t": 4.952,
+   "live": [
+    {
+     "step": 3,
+     "ours": false,
+     "gold": false,
+     "v": 71
+    },
+    {
+     "step": 2,
+     "ours": false,
+     "gold": false,
+     "v": 36
+    }
+   ]
+  },
+  "e1-strip-finish": {
+   "t": 10.869,
+   "gold": 3,
+   "target": {
+    "x": 1098.5,
+    "y": 36
+   }
+  },
+  "e1-intent": {
+   "t": 15.666,
+   "intents": [
+    {
+     "id": "m1_keg",
+     "v": 150,
+     "st": "wind",
+     "shat": false
+    }
+   ]
+  },
+  "e1-rest": 60.073,
+  "e2-rest": 75.093,
+  "e2-strip-counter": {
+   "t": 94.761
+  },
+  "e2-strip-guard": {
+   "t": 108.135
+  },
+  "e2-strip-finishcut": {
+   "t": 150.011
+  },
+  "e1-shatter": 154.076
+ },
+ "bad": {
+  "pageerror": [],
+  "console": [],
+  "failed": []
+ },
+ "errorsAfterStrips": 0
+}

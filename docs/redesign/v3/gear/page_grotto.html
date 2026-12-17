@@ -1,0 +1,107 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.pc{transition:filter .16s}.pc:hover{filter:brightness(1.2) drop-shadow(0 0 10px rgba(255,255,255,.45))}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.3)}.soft:active{transform:scale(.94)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- two paintings: the grotto where your gear hangs in the light, and the outfitter's shop. No 3D canvas on this board -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: 100% 100%; {{bgA}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: 100% 100%; {{bgB}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 130px; background: linear-gradient(180deg, rgba(4,6,14,.78), rgba(4,6,14,0)); pointer-events: none"></div>
+
+  <!-- your Beli, the two rooms, and what your gear adds up to -->
+  <div style="position: absolute; left: 22px; top: 12px; display: flex; align-items: center; gap: 10px; pointer-events: none">
+    <div style="width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF1B0, #FFC440 45%, #B8780E); border: 2.5px solid #5A3606; box-shadow: 0 0 16px rgba(255,196,64,.6)"></div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; letter-spacing: 1px; color: #FFE7A0; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; transform-origin: 0 50%; {{walStyle}}">{{walText}}</div>
+  </div>
+  <div style="position: absolute; left: 372px; top: 14px; display: flex; gap: 8px; z-index: 4">
+    <button class="soft" aria-label="What you wear" onClick="{{tabA}}" style="height: 38px; width: 176px; border-radius: 12px; font-family: 'Luckiest Guy', cursive; font-size: 16px; letter-spacing: 1px; {{tabAStyle}}">WHAT YOU WEAR</button>
+    <button class="soft" aria-label="The outfitter" onClick="{{tabB}}" style="height: 38px; width: 190px; border-radius: 12px; font-family: 'Luckiest Guy', cursive; font-size: 16px; line-height: 1; letter-spacing: 1px; {{tabBStyle}}">THE OUTFITTER<div style="font-family: 'Roboto Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0; margin-top: 2px">{{shopTabSub}}</div></button>
+  </div>
+  <div style="position: absolute; left: 870px; top: 10px; width: 392px; text-align: right; pointer-events: none">
+    <div style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2.5px; font-weight: 700; color: #C9D6EC; text-shadow: 0 1px 6px #05060E">YOUR GEAR GIVES YOU</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1; letter-spacing: 1px; margin-top: 3px; white-space: nowrap; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; transform-origin: 100% 50%; {{totStyle}}"><span style="color: #FF9A8A">{{totDmg}}</span><span style="color: #7BF0A4; margin-left: 14px">{{totHp}}</span></div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 15px; letter-spacing: .5px; margin-top: 2px; text-shadow: 0 1px 6px #05060E, 0 0 3px #05060E; {{deltaStyle}}">{{deltaText}}</div>
+  </div>
+
+  <!-- THE GROTTO: the four things you wear hang in the light over the pool. Tap one to change it -->
+  <sc-if value="{{showLoad}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 648px">
+      <sc-for list="{{beams}}" as="bm" hint-placeholder-count="4">
+        <div style="position: absolute; top: 44px; width: 170px; height: 440px; margin-left: -85px; clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); mix-blend-mode: screen; pointer-events: none; {{bm.beam}}"></div>
+        <div style="position: absolute; top: 452px; width: 190px; height: 50px; margin-left: -95px; border-radius: 50%; mix-blend-mode: screen; pointer-events: none; {{bm.pool}}"></div>
+      </sc-for>
+      <sc-for list="{{rips}}" as="rp" hint-placeholder-count="1"><div style="position: absolute; border-radius: 50%; box-sizing: border-box; pointer-events: none; {{rp.style}}"></div></sc-for>
+      <sc-for list="{{motes}}" as="mt" hint-placeholder-count="12"><div style="position: absolute; border-radius: 50%; pointer-events: none; {{mt.style}}"></div></sc-for>
+      <sc-for list="{{worn}}" as="w" hint-placeholder-count="4">
+        <button class="pc" aria-label="Change this piece" onClick="{{w.tap}}" style="position: absolute; top: 196px; width: 170px; height: 262px; margin-left: -85px; border: 0; padding: 0; background: transparent; {{w.style}}">
+          <div style="position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; font-weight: 700; text-shadow: 0 1px 6px #05060E, 0 0 3px #05060E; pointer-events: none; {{w.slotStyle}}">{{w.slot}}</div>
+          <div style="position: absolute; left: 10px; top: 22px; width: 150px; height: 150px; background-repeat: no-repeat; background-size: 600px 150px; pointer-events: none; {{w.icon}}"></div>
+          <div style="position: absolute; left: -20px; right: -20px; top: 184px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 17px; line-height: 1; letter-spacing: .5px; white-space: nowrap; -webkit-text-stroke: 3.5px #0A0E1E; paint-order: stroke fill; pointer-events: none; {{w.nameStyle}}">{{w.name}}</div>
+          <div style="position: absolute; left: -20px; right: -20px; top: 206px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 19px; line-height: 1; letter-spacing: .5px; white-space: nowrap; -webkit-text-stroke: 3.5px #0A0E1E; paint-order: stroke fill; pointer-events: none"><span style="color: #FF9A8A">{{w.dmg}}</span><span style="color: #7BF0A4; margin-left: 8px">{{w.hp}}</span></div>
+          <div style="position: absolute; left: 50%; top: 232px; height: 22px; padding: 0 10px; border-radius: 11px; display: flex; align-items: center; font-family: 'Luckiest Guy', cursive; font-size: 11.5px; letter-spacing: .5px; white-space: nowrap; transform: translateX(-50%); pointer-events: none; {{w.hintStyle}}">{{w.hint}}</div>
+        </button>
+      </sc-for>
+
+      <!-- the rack: everything you own for the piece you tapped -->
+      <div style="position: absolute; left: 0; top: 496px; width: 1280px; height: 152px; background: linear-gradient(180deg, rgba(4,6,14,0), rgba(4,6,14,.82) 30%); pointer-events: none; {{rackShade}}"></div>
+      <div style="position: absolute; left: 24px; top: 532px; width: 230px; pointer-events: none; {{rackHead}}">
+        <div style="font-family: 'Luckiest Guy', cursive; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 4px #0A0E1E; paint-order: stroke fill">{{rackTitle}}</div>
+        <div style="font-size: 12.5px; font-weight: 800; color: #C9D6EC; margin-top: 5px; line-height: 1.25; text-shadow: 0 1px 6px #05060E">{{rackSub}}</div>
+      </div>
+      <sc-for list="{{rack}}" as="v" hint-placeholder-count="3">
+        <button class="pc" aria-label="Wear this one" onClick="{{v.tap}}" style="position: absolute; top: 508px; width: 176px; height: 136px; margin-left: -88px; border: 0; padding: 0; background: transparent; {{v.style}}">
+          <div style="position: absolute; left: 50px; top: 6px; width: 76px; height: 76px; border-radius: 50%; pointer-events: none; {{v.glow}}"></div>
+          <div style="position: absolute; left: 50px; top: 6px; width: 76px; height: 76px; background-repeat: no-repeat; background-size: 304px 76px; pointer-events: none; {{v.icon}}"></div>
+          <div style="position: absolute; left: 0; right: 0; top: 86px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 13.5px; line-height: 1; letter-spacing: .4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; {{v.nameStyle}}">{{v.name}}</div>
+          <div style="position: absolute; left: 0; right: 0; top: 103px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 14px; line-height: 1; white-space: nowrap; pointer-events: none"><span style="color: #FF9A8A">{{v.dmg}}</span><span style="color: #7BF0A4; margin-left: 6px">{{v.hp}}</span></div>
+          <div style="position: absolute; left: 0; right: 0; top: 121px; text-align: center; font-size: 11px; font-weight: 900; white-space: nowrap; pointer-events: none; {{v.cmpStyle}}">{{v.cmp}}</div>
+        </button>
+      </sc-for>
+      <button class="buy" aria-label="Put on the best of everything" onClick="{{bestTap}}" style="position: absolute; left: 1066px; top: 586px; width: 196px; height: 46px; border-radius: 14px; font-family: 'Luckiest Guy', cursive; font-size: 16px; letter-spacing: .5px; {{bestStyle}}">{{bestText}}</button>
+      <button class="soft" aria-label="Take this piece off" onClick="{{offTap}}" style="position: absolute; left: 1066px; top: 540px; width: 196px; height: 34px; border-radius: 11px; background: rgba(10,14,30,.9); color: #C9D6EC; border: 1.5px solid rgba(160,185,230,.45); font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: .5px; {{offStyle}}">{{offText}}</button>
+    </div>
+  </sc-if>
+
+  <!-- THE OUTFITTER: three pieces on the wall, three on the counter, new ones every five minutes -->
+  <sc-if value="{{showShop}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 648px">
+      <sc-for list="{{stock}}" as="k" hint-placeholder-count="6">
+        <button class="pc" aria-label="Look at this piece" onClick="{{k.tap}}" style="position: absolute; width: 150px; height: 190px; margin-left: -75px; border: 0; padding: 0; background: transparent; {{k.style}}">
+          <div style="position: absolute; left: 5px; top: 0; width: 140px; height: 140px; border-radius: 50%; pointer-events: none; {{k.glow}}"></div>
+          <div style="position: absolute; left: 10px; top: 5px; width: 130px; height: 130px; background-repeat: no-repeat; background-size: 520px 130px; pointer-events: none; {{k.icon}}"></div>
+          <div style="position: absolute; left: 50%; top: 132px; width: 132px; margin-left: -66px; padding: 6px 0 7px; border-radius: 4px 12px 12px 4px; box-sizing: border-box; text-align: center; background: linear-gradient(180deg, #F6E8C8, #E2CEA4); border-left: 5px solid; box-shadow: 0 6px 12px rgba(0,0,0,.55); color: #2A1406; pointer-events: none; {{k.tagStyle}}">
+            <div style="font-family: 'Luckiest Guy', cursive; font-size: 11.5px; line-height: 1; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px">{{k.name}}</div>
+            <div style="font-family: 'Luckiest Guy', cursive; font-size: 15px; line-height: 1; margin-top: 4px; white-space: nowrap">{{k.price}}</div>
+          </div>
+        </button>
+      </sc-for>
+      <!-- the piece in your hand: what it is, how it compares, the price -->
+      <div style="position: absolute; left: 16px; top: 452px; width: 330px; height: 184px; border-radius: 6px 18px 18px 6px; box-sizing: border-box; background: linear-gradient(180deg, rgba(246,232,200,.98), rgba(226,206,164,.98)); border-left: 8px solid; box-shadow: 0 14px 34px rgba(0,0,0,.65); color: #2A1406; {{fStyle}}">
+        <div style="position: absolute; left: 16px; top: 12px; right: 12px; font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{fName}}</div>
+        <div style="position: absolute; left: 16px; top: 38px; font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2px; font-weight: 700; {{fRarStyle}}">{{fRar}}</div>
+        <div style="position: absolute; left: 16px; top: 54px; font-family: 'Luckiest Guy', cursive; font-size: 24px; line-height: 1; white-space: nowrap"><span style="color: #C0392B">{{fDmg}}</span><span style="color: #1E7A3A; margin-left: 10px">{{fHp}}</span></div>
+        <div style="position: absolute; left: 16px; right: 14px; top: 84px; height: 34px; overflow: hidden; font-size: 13px; font-weight: 800; line-height: 1.28">{{fLine}}</div>
+        <button class="buy" aria-label="Buy it, or put it on" onClick="{{fTap}}" style="position: absolute; left: 16px; right: 14px; bottom: 12px; height: 46px; border-radius: 13px; font-family: 'Luckiest Guy', cursive; font-size: 19px; line-height: 1; letter-spacing: 1px; {{fBtnStyle}}">{{fBtn}}</button>
+      </div>
+      <div style="position: absolute; left: 936px; top: 286px; width: 326px; text-align: center; pointer-events: none">
+        <div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2.5px; font-weight: 700; color: #FFE7A0; text-shadow: 0 1px 6px #1A0F04, 0 0 3px #1A0F04">NEW WARES IN</div>
+        <div style="font-family: 'Luckiest Guy', cursive; font-size: 40px; line-height: 1; letter-spacing: 1px; margin-top: 2px; color: #fff; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill">{{stockIn}}</div>
+      </div>
+      <button class="buy" aria-label="New wares now" onClick="{{restockTap}}" style="position: absolute; left: 1066px; top: 586px; width: 196px; height: 46px; border-radius: 14px; font-family: 'Luckiest Guy', cursive; font-size: 15px; line-height: 1; letter-spacing: .5px; {{restockStyle}}">{{restockText}}<div style="font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 700; margin-top: 3px">{{restockSub}}</div></button>
+      <div style="position: absolute; left: 372px; top: 60px; width: 480px; font-size: 12.5px; font-weight: 800; color: #FFF3D0; text-shadow: 0 1px 6px #1A0F04, 0 0 3px #1A0F04; pointer-events: none">{{gateText}}</div>
+    </div>
+  </sc-if>
+
+  <sc-for list="{{nums}}" as="n" hint-placeholder-count="2"><div style="position: absolute; font-family: 'Luckiest Guy', cursive; line-height: 1; letter-spacing: 1px; white-space: nowrap; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; pointer-events: none; z-index: 5; {{n.style}}">{{n.text}}</div></sc-for>
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 372px; top: 92px; width: 536px; text-align: center; padding: 8px 0; border-radius: 12px; background: rgba(6,10,24,.94); border: 1.5px solid rgba(255,196,64,.6); font-size: 13.5px; font-weight: 800; color: #FFF3D0; pointer-events: none; z-index: 6">{{tipText}}</div>
+  </sc-if>

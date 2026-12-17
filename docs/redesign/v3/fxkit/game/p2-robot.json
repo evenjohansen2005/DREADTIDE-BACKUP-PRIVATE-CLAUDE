@@ -1,0 +1,105 @@
+{
+ "when": "2026-12-17T05:04:48.439Z",
+ "base": "http://127.0.0.1:8797/",
+ "R": {
+  "fight": {
+   "page": "fight",
+   "lit": "fight",
+   "ownDock": "none",
+   "labels": "FIGHT,ARMORY,SKILLS,ROLLS,FISHING,MORE",
+   "plate": "19",
+   "beli": 19,
+   "cardsBottom": 638,
+   "afterCoins": 69
+  },
+  "claim": {
+   "claim": [
+    2,
+    634,
+    218
+   ],
+   "fightVis": "hidden",
+   "overArmory": false,
+   "onTop": true,
+   "hpBottom": 638,
+   "br": {
+    "up": false,
+    "out": false,
+    "claim": true,
+    "pausedByUs": false,
+    "muted": false,
+    "weapon": "rustcut",
+    "cards": {},
+    "got": 0,
+    "power": 48
+   }
+  },
+  "afterChest": {
+   "held": {
+    "id": "legendary",
+    "name": "THE NOONBLADE",
+    "power": 880,
+    "rarity": 4,
+    "grade": 0
+   },
+   "beliEarned": 190,
+   "phase": "sail"
+  },
+  "fightErrors": 0,
+  "fishing": {
+   "page": "fishing",
+   "lit": "fishing",
+   "strip": {
+    "beli": "259",
+    "gems": "50",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "FISHING"
+   },
+   "own": "none,none,none,none,none",
+   "exit": "hidden/block",
+   "fonts": "Luckiest Guy,Figtree,Jersey 25,Jersey 25",
+   "external": []
+  },
+  "pearlBuy": [
+   60,
+   56
+  ],
+  "sellConfirm": "iv-grey",
+  "sell": {
+   "before": 259,
+   "fish": 1650,
+   "after": 1909
+  },
+  "fishErrors": 0,
+  "reload": [
+   1934,
+   1953,
+   "sessionStorage"
+  ],
+  "walk": {
+   "start": 19,
+   "afterBoss": 259,
+   "afterFishing": 1909,
+   "armory": 1909,
+   "fightAgain": 1928,
+   "pearls": [
+    60,
+    56
+   ]
+  },
+  "walkErrors": 0,
+  "noshell": {
+   "shell": false,
+   "dock": "block",
+   "coins": 6
+  },
+  "defeat": {
+   "phase": "defeat",
+   "root": true,
+   "at690": "defeat"
+  }
+ },
+ "fails": []
+}

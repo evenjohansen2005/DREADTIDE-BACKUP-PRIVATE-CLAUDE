@@ -1,0 +1,11 @@
+C06 | 1.8 | 2 | 4 | 5 | N | N | N | 4.0 the crate sprouts an eye and it is kind of funny | 0.0-1.1 just a line and a text, nothing moves | the crate has an eye lol
+C07 | END | 5 | 6 | 6 | Y | N | N | 2.5 the pearl rolls out and looks back at me | 0.0-0.5 gold glow and the same text, slow start | the pearl is staring at me lmaoo
+C08 | 1.4 | 3 | 4 | 4 | N | N | N | 6.8 giant teal eye stares at the camera | 0.0-2.0 damage numbers and tiny sprites, reads like a fight game | -
+C09 | END | 8 | 7 | 7 | Y | Y | Y | 1.3 the multiplier shoots past 475k as the creature rises | 6.0-7.2 same I was fishing frame held before the logo | 26 million luck lol
+C01 | 2.4 | 5 | 6 | 6 | N | N | N | 5.4 okay it is definitely breathing, the red OKAY pops | 1.7-4.2 same Don't touch it text, chest barely moves | ok it is definitely breathing lmao
+C02 | 2.4 | 5 | 5 | 5 | N | N | N | 5.6 the red OKAY pops | 0.0-3.8 no voice, only background noise, text repeats | -
+C03 | END | 7 | 8 | 8 | Y | Y | Y | 1.8 giant goldfish eye stares and says it is looking at me | 4.8-5.5 slow tiny-boat sea shot, the pace sags | thats its mom lmaoo
+C04 | 2.0 | 4 | 5 | 5 | N | N | N | 1.8 zoomed fish eye stares back | 0.0-1.5 small fish floats with static text | -
+C05 | 2.8 | 6 | 5 | 5 | N | N | N | 0.0-0.4 huge fish eye fills the frame | 3.0-3.9 fish sits still under the same text | -
+TOP | C03 | goldfish eye stare and "that's its mom" are funny in one take
+FIX | C03 | cut the slow boat shot at 4.8 and go straight to the eye reaction

@@ -1,0 +1,4 @@
+X1 | look 6 | readable on a phone Y | feels like a Roblox game N | memorable Y | Cool eye, but not Roblox, honestly.
+X2 | look 8 | readable on a phone Y | feels like a Roblox game Y | memorable Y | Anchor, bright title, real Roblox game.
+PICK | X2 | Bigger, bright, instantly reads as a Roblox game; X1 is murky.
+FIX | X2 | Make the anchor bounce or splash harder right at the hook.

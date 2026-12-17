@@ -1,0 +1,19 @@
+BossIronaxe|tall stern navy captain with a huge steel axe in place of his right hand, a metal jaw, short blond hair, long white navy coat
+BossClown|pirate clown captain with a big round red nose, blue hair under a tall pirate captain hat, white face paint, striped clothes, a red cape, knives between his fingers
+BossBlackCat|tall thin pirate in a black butler suit with slicked back black hair, round glasses, and long curved cat claw blades on every finger of both hands
+BossShark|huge sawshark fishman pirate with a long jagged saw-toothed nose, spiky black hair, blue skin, a floral shirt and a sash, holding a giant saw blade
+BossSmoke|tall navy officer with short white hair and a fur collared jacket, his arms turning into thick drifting white smoke, holding a long iron staff
+BossTinKing|round fat cruel king with a huge metal jaw full of teeth, a tall crown, a fur cape, holding a giant spoon
+BossSand|tall menacing warlord with slicked back black hair, a stitched scar across his face, a big golden hook for a left hand, a fur coat, sand swirling around him
+BossThunder|calm tall sky god with very long stretched earlobes, no shirt, a golden staff, a ring of drums on his back, blue lightning crackling around him
+BossLeopard|muscular assassin in a black suit and black top hat with a white pigeon on his shoulder, half transformed into a spotted leopard man
+BossShadow|giant pale pirate with an enormous round body, short purple hair horns, stitches on his skin, a long cape and a huge pair of scissors
+BossLight|very tall navy admiral in a yellow striped suit with a navy coat, sunglasses, lazy smile, glowing beams of golden light around his hands
+BossMagma|stern navy admiral in a red suit with a rose pin, a navy cap and long white coat, his right fist made of glowing molten magma
+BossSteroid|great white shark fishman with a huge grin of sharp teeth, bulging veins, white skin, wild white hair, red eyes
+BossGas|tall mad scientist with long purple hair and two horn shaped locks, a long lab coat, his lower body made of purple gas clouds
+BossString|tall flamboyant warlord wearing a huge pink feather coat, curved sunglasses, a wide grin, glowing threads coming from his fingers
+BossSoul|giant smiling pirate empress with huge curly pink hair, a pirate hat, a big red dress with white dots, a little smiling sun cloud floating beside her
+BossDragon|enormous horned warlord with long black hair and two big curved horns, a purple patterned robe, a giant spiked iron club over his shoulder
+CrewSwordsmanR|cheerful young swordsman with short mossy green hair, a plain white shirt and dark trousers, a green waist sash, three swords on his left hip, relaxed confident pose
+CrewArchaeologistR|tall graceful woman explorer with long straight black hair, a purple cowboy style hat, a long purple jacket over a dark top, holding an open old book

@@ -1,0 +1,100 @@
+{
+ "len": 10250,
+ "beats": [
+  {
+   "name": "RARE word",
+   "ms": 120
+  },
+  {
+   "name": "strain starts",
+   "ms": 400
+  },
+  {
+   "name": "rivet pops",
+   "ms": 1000
+  },
+  {
+   "name": "lid lift 1 (purple glimpse)",
+   "ms": 1850
+  },
+  {
+   "name": "slam 1",
+   "ms": 2133
+  },
+  {
+   "name": "lid lift 2",
+   "ms": 2460
+  },
+  {
+   "name": "slam 2",
+   "ms": 2693
+  },
+  {
+   "name": "band SNAPS, EPIC flood",
+   "ms": 3030
+  },
+  {
+   "name": "EPIC word",
+   "ms": 3670
+  },
+  {
+   "name": "strain 2",
+   "ms": 4720
+  },
+  {
+   "name": "5 rivets pop",
+   "ms": 5220
+  },
+  {
+   "name": "slam 3",
+   "ms": 6370
+  },
+  {
+   "name": "slam 4",
+   "ms": 6950
+  },
+  {
+   "name": "held breath (swells)",
+   "ms": 6950
+  },
+  {
+   "name": "TWO bands snap, lid blows open, LEGENDARY flood",
+   "ms": 7430
+  },
+  {
+   "name": "LEGENDARY word",
+   "ms": 8150
+  }
+ ],
+ "freezes": [
+  {
+   "at": 2133,
+   "ms": 60
+  },
+  {
+   "at": 2693,
+   "ms": 70
+  },
+  {
+   "at": 3063,
+   "ms": 90
+  },
+  {
+   "at": 6370,
+   "ms": 80
+  },
+  {
+   "at": 6950,
+   "ms": 80
+  },
+  {
+   "at": 7463,
+   "ms": 120
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 309
+}

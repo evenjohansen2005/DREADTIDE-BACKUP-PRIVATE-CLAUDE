@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- RARITY SECOND CUE contact sheet (brief 115, Opus 5.5 helper, 2026-12-16). Rows = shape systems A/B/C, columns = the 7 tiers,
+     drawn at art resolution by shared/rarity.js and shown at 2x (whole screen px). The colour-blind versions are made in Python
+     from the PNG of this canvas (Machado 2009 matrices, tools/cvd_check.py). window.SHEET = { ready, canvas, badges() } -->
+<html><head><meta charset="utf-8"><title>Rarity second cue</title>
+<style>html,body{margin:0;background:#070A18}canvas{display:block;image-rendering:pixelated}</style></head>
+<body><canvas id="c"></canvas>
+<script src="rarity.js"></script>
+<script>
+(function () {
+  var R = window.RARITY, K = 2, CELL = 64, LX = 96, V = ['A', 'B', 'C'], cv = document.getElementById('c');
+  var rows = [ { t: 'A gem cut', v: 'A', s: 24 }, { t: 'B sea', v: 'B', s: 24 }, { t: 'C frame', v: 'C', s: 24 },
+    { t: 'A shape only', v: 'A', s: 24, sil: 1 }, { t: 'B shape only', v: 'B', s: 24, sil: 1 }, { t: 'C shape only', v: 'C', s: 24, sil: 1 },
+    { t: 'A 16px', v: 'A', s: 16 }, { t: 'B 16px', v: 'B', s: 16 }, { t: 'C 16px', v: 'C', s: 16 } ];
+  var W = LX + 7 * CELL + 16, H = 40 + rows.length * CELL + 8; cv.width = W; cv.height = H;
+  var g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.fillStyle = '#0E1430'; g.fillRect(0, 0, W, H);
+  g.font = 'bold 11px monospace'; g.textAlign = 'center';
+  R.tiers.forEach(function (n, i) { g.fillStyle = i === 6 ? '#19D3C5' : R.colors[i].base; g.fillText(n, LX + i * CELL + CELL / 2, 26); });
+  rows.forEach(function (r, j) { var y = 40 + j * CELL;
+    if (r.sil) { g.fillStyle = '#E8DCC0'; g.fillRect(LX - 4, y, 7 * CELL + 8, CELL); }
+    g.fillStyle = '#C8D0DC'; g.textAlign = 'left'; g.fillText(r.t, 6, y + CELL / 2 + 4); g.textAlign = 'center';
+    for (var i = 0; i < 7; i++) { var sz = r.s * K; R.badge(g, i, LX + i * CELL + (CELL - sz) / 2, y + (CELL - sz) / 2, K, { variant: r.v, size: r.s, silhouette: !!r.sil }); } });
+  function badges() { var out = []; V.forEach(function (v) { [16, 24].forEach(function (s) { for (var i = 0; i < 7; i++) {
+    var c = document.createElement('canvas'); c.width = s; c.height = s; R.badge(c.getContext('2d'), i, 0, 0, 1, { variant: v, size: s });
+    out.push({ name: 'rarity-badge-' + v + i + '-' + s + '.png', url: c.toDataURL('image/png') }); } }); }); return out; }
+  window.SHEET = { ready: true, canvas: cv, badges: badges };
+})();
+</script></body></html>

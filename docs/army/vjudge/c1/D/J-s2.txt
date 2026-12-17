@@ -1,0 +1,59 @@
+JUDGE s2 | persona: professional short-form video editor (viral gaming TikToks) | context: SOME (small team, unreleased 2D pixel-art pirate game for Roblox)
+Judged in order: D05 D06 D07 D08 D09 D01 D02 D03 D04. Read every sheet and audio file.
+
+D05 (10.4 s, "Testing your Roblox game ideas #3", chest that breathes)
+Works: a clear series format (title card, then the comment box, then a one-line answer), and the dry line "You asked for a chest that breathes, it breathes" is a good voice. The end card has a clean logo, COMING SOON and DISCORD IN BIO.
+Does not work: the first 0.5 s is a big title card over a static wide shot, which is the wrong thing to open on. The comment box then covers the top for 1.5 s. The chest barely moves for the first 2 s, so the hook is a promise with nothing to watch. The breath (the gold seam opening, 1.5 s onward) is too subtle and too small in the wide frame. The zoom-in at 3.75 s is the real payoff, and it comes 3 s too late. The text "IT BREATHES." appears at 2.5 s, but the voice has already said it at about 2.0 s, so the caption is late. A static 0.0-2.0 s means I lose interest at about 1.3 s. Because the "Don't ask again" button comes at 4.75 s, the ending is fine, but only if the viewer is still there.
+Investor: potential Y, but only barely. This shows an art mood and a joke, not gameplay.
+
+D06 (11.7 s, fish that looks back)
+Works: the best escalation structure of the set. Fish looks back, then "we went further" (crate with an eye at 4.5-5.25 s), then a chest with an eyeball ("everything looks back"), then the explosion into the logo. Three beats, each bigger than the last, and the voiced lines are short. A giant fish filling the frame for 0.0-0.4 s is a good first frame.
+Does not work: at 0.5 s the fish snaps to a small wide shot and the comment box takes the top. That throws away the good close-up. The eye-flick at 3.5 s is too small to read on a phone. The sound effect [explosion] is listed from 7.0 s, but the screen shows the logo, so the loudest moment may not match a visual hit. The video is long for a gag (11.7 s), and about 4.5 s of it is the end card. I would cut the end card to 2 s.
+Lost interest at about 2.6 s if you did not care about fish, 7.0 s otherwise.
+Investor: Y for tone and range of ideas (the fish, the crate and the chest all read as game objects with one clear idea each). I would need to see actual gameplay.
+
+D07 (10.6 s, black hole you can stand next to)
+Works: the strongest visual first frame of the "testing ideas" set. The cyan accretion ring against the brown deck pops on a phone. The pulse rings at 0.0-0.2 s and 3.25 s hit the beat. The camera push-in at 4.25 s makes "not for long" feel real. Funny line, well timed ("You can stand next to it, / not for long"), and the tape-rewind sound at 2.78 s is a good small SFX.
+Does not work: from 0.5 s to 2.0 s the comment box covers a third of the top while nothing changes in the picture. A debris piece (brown square) drifts at 0.5-1.9 s and does nothing. The pay-off is the logo with an explosion, so we never see a character being pulled in. That is the missing joke. If a tiny pirate got sucked in at 5.3 s, this would be the best video.
+Lost interest: about 1.9 s (static), regained at 3.25 s.
+Investor: Y, the effects quality reads as above-Roblox.
+
+D08 (13.4 s, Lantern Maw eye, "I can see your thumb")
+Works: the best hook of all nine. A huge reptile eye looks straight at the viewer, the pupil opens in the first 0.3 s, and the voice says "Hello." at 0.18 s. Direct address is the oldest trick for stopping a scroll and it works. "Stop scrolling. I can see your thumb. Your thumb is not the problem." keeps a creepy rhythm. The turn at 7.0 s (cobweb, glowing lure, the anglerfish behind you) is a proper reveal.
+Does not work: 13.4 s is too long, and the logo card eats the last 5 s (8.75-13.4 s) with nothing new. The anglerfish creature is only on screen from 7.25 s to 8.5 s, about 1.3 s, when it is the star. The captions are small and sit low over the coloured bars, which are the phone UI safe zone. The pause at 3.64-4.34 s and again at 5.58-6.0 s is dead air. The "dramatic music" under the end card is fine.
+Lost interest: none in the first 8 s. I would swipe at about 9.5 s on the end card.
+Investor: Y. It shows a monster and a brand voice, but nothing playable, so I still need gameplay.
+
+D09 (8.8 s, "The sea gave me 26 million luck")
+Works: the fastest and most gripping opening. The x counter is already running at frame 0 (x3,518 at 0.0 s, x155,928 at 1.1 s), the eye snaps open at 0.1-0.3 s and a colour flash at 0.4 s. Then a cut to the angler silhouette at 1.1 s, a big reveal frame at 3.5-4.25 s (BEYOND MYTHICAL, x31.6, LUCK), the radial burst at 4.5 s, and the "I was fishing." button at 6.0 s. Number escalation is the one thing that makes this game feel like a game. Shortest video, tightest ending (the CTA arrives at 7.25 s and ends at 8.8 s).
+Does not work: too much happens at once between 0.0 and 3.0 s, and the counter jumps (x36,366 at 1.0 s to x155,928 at 1.1 s) look like a glitch rather than a build. The detail UI at 5.75-7.0 s (grade, power, EQUIP NOW) is tiny and unreadable on a phone. "I was fishing" is a good button line but the payoff picture is a small dark frame of the angler, so the laugh is weak. The loudest peak (-1.4 dBFS) and "glass shattering" are fine, but 4 s of shattering is a lot.
+Lost interest: none before 6.0 s.
+Investor: Y, this is the one that shows the game's hook (huge luck numbers, grades, a power stat). I would want 2 s of the actual fishing and reeling.
+
+D01 (8.1 s, "The sea has a neck" / Tidal Guillotine)
+Works: the strongest joke line of the set ("The sea has a neck. Today it is cut. Please do not discuss this with the sea."). Real gameplay-looking art: the character portrait banner TIDAL GUILLOTINE!, the slash at 1.8 s, the white flash at 3.75 s, a big 77,777 CRITICAL at 4.25 s. Good impact order.
+Does not work: the first 0.3 s shows a normal-looking fight, then at 0.4 s the whole frame is darkened under a banner, so the best colour is gone for 1 s. The captions are tiny (about 2.5% of the frame height) and sit mid-frame. The silhouette crowd is unreadable, so there is no visible "sea" or "neck" until 3.25 s. Nothing happens between 1.9 s and 3.0 s except the slash arc staying on the screen. The hit moment (3.0 s) lands about 0.1 s before the "cut" word finishes, which is fine, but the 77,777 number is held for 2.5 s with no motion.
+Lost interest: about 2.1 s.
+Investor: Y, the combat art is strong.
+
+D02 (8.1 s, same picture as D01)
+Identical frames to D01 but there is no voice, only a short [intro] sting at 7.2 s. A silent version of a joke that depends on the voice is much weaker. The tiny captions have to do all the work. If it is meant as a silent-autoplay cut, the captions need to be 2-3x bigger. As is, it is the same video with a missing track, so it is worse than D01. Lost interest at about 1.5 s.
+
+D03 (8.6 s, Tidebreaker / 52 boarders)
+Works: the clearest look at real gameplay. The character slashes, numbers pop (75, 111), a boarder counter 52 drops to 38, to 3, to 0, with "x7 HITS!" and a cheer at the end. The counter drop at 5.5-6.0 s is the best moment. It tells the viewer what the game is.
+Does not work: the voice line is garbled ("I am holding the C now", the speech-to-text version of "sea"). It is also long and flat (0.24-2.76 s) while the picture has little contrast, and the camera is a wide strip, so the figures are tiny on a phone. "HIT IT." at 3.75-4.5 s is dead time (nearly 1 s with nothing moving). The enemy goes down at 3.25 s with almost no impact (no hit-stop, no flash). The cut at 4.75 s from the strip view to a dark framing jumps.
+Lost interest: about 1.7 s, back at 5.0 s.
+Investor: Y, it is the only one that shows the loop (fight, count, win). I would want a longer clip and a clearer reward.
+
+D04 (10.4 s, same as D05 but opens on a zoomed chest)
+Works: a better opening than D05. It starts on the zoomed-in chest (the gold seam, the eye on the lock) for 0.5 s, which is a real picture, not a title card. Same strong voice line and end card.
+Does not work: at 0.5 s it cuts to the wide shot and the comment box covers it, which loses the close-up it just earned. Then the same dead stretch 0.5-2.0 s as D05, and the zoom-in only returns at 3.75 s. If the zoomed shot had been held until 1.5 s and the voice had started on it, this would be good.
+Lost interest: about 1.3 s.
+It beats D05 by a small margin because frame 0 is a picture.
+
+OVERALL (max 150 words)
+Best three: D09 (number escalation from frame 0, shortest, best CTA), D08 (direct-address eye is the best hook, reveal at 7.0 s), D07 (strongest first frame, clean joke, the push-in).
+Biggest problems: (1) static or covered opening, with the comment box over the picture for 1.5 s and nothing moving; (2) end cards of 4-5 s in a 10 s video, which is half the runtime; (3) tiny captions and tiny UI that an unzoomed phone cannot read (D01, D02, D09 detail panel, D03 figures).
+Make next: keep the D09 counter and D08 voice, put the real gameplay payoff (a pirate pulled into the black hole, the 52-to-0 counter) in the first 3 s, cut the end card to 2 s, and drop silent versions like D02.
+
+RANKING (best to worst): D09, D08, D07, D06, D01, D03, D04, D05, D02

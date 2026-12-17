@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training: the training deck</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}.buy:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.96)}
+.card{transition:transform .2s cubic-bezier(.2,1.7,.4,1)}.card:hover{transform:translateY(-6px)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+@keyframes zone{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(var(--d));opacity:1}}
+@keyframes pour{to{background-position:0 16px}}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
+@keyframes floatUp{0%{transform:translateY(10px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(-70px) scale(1);opacity:0}}
+@keyframes drift{from{transform:translate(-30px,-10px)}to{transform:translate(30px,14px)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes pulseG{0%,100%{box-shadow:0 6px 0 #4A2C04,0 0 0 0 rgba(255,196,64,.6)}50%{box-shadow:0 6px 0 #4A2C04,0 0 0 16px rgba(255,196,64,0)}}
+</style>
+</helmet>
+<div onMouseMove="{{move}}" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(1100px 760px at 26% 50%, #182C52 0%, #0C1424 55%, #05080F 100%); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <div style="position: absolute; left: -60px; top: 60px; width: 760px; height: 600px; {{aura}}; animation: drift 24s ease-in-out infinite alternate"></div>
+  <div style="position: absolute; inset: 0; {{skyShift}}">
+    <sc-for list="{{sky}}" as="s" hint-placeholder-count="30"><div style="{{s.style}}"></div></sc-for>
+  </div>
+
+  <!-- header: the same power equation as the star chart -->
+  <div style="position: absolute; left: 28px; top: 12px; display: flex; flex-direction: column; animation: drop .45s cubic-bezier(.2,1.4,.4,1) both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #8FA3C6">TRAINING</span>
+    <h1 style="margin: 0; font-family: 'Luckiest Guy', cursive; font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: 1px; color: #FFC440; -webkit-text-stroke: 3px #2A1406; paint-order: stroke fill">THE PROVING RING</h1>
+  </div>
+  <div style="position: absolute; left: 330px; top: 14px; display: flex; align-items: center; gap: 8px; animation: drop .45s cubic-bezier(.2,1.4,.4,1) .08s both">
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(10,18,34,.8); border: 1.5px solid rgba(120,150,200,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #8FA3C6">BUILD</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #DCE4F0">×6.20</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(40,28,6,.86); border: 1.5px solid #FFC440; {{trainChip}}"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #FFE7A0">TRAINING</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #FFC440">×{{trainText}}</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(10,18,34,.8); border: 1.5px solid rgba(120,150,200,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #8FA3C6">LEGACY</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #DCE4F0">×1.69</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">=</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 16px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,196,64,.26), rgba(255,196,64,.08)); border: 1.5px solid rgba(255,196,64,.7)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #FFE7A0">YOUR POWER</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1.05; color: #FFFFFF; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">×{{powerText}}</span></div>
+  </div>
+
+  <!-- ============ what this training raises: your own numbers ============ -->
+  <div style="position: absolute; left: 28px; top: 92px; width: 272px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; background: linear-gradient(180deg, rgba(14,24,46,.88), rgba(9,15,30,.92)); border: 1.5px solid rgba(120,150,200,.38); display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .2s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; line-height: 14px; letter-spacing: 3px; color: #8FA3C6">WHAT THIS TRAINS</span>
+    <sc-for list="{{stats}}" as="x" hint-placeholder-count="4">
+      <div style="{{x.row}}">
+        <span style="{{x.dot}}"></span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-family: Michroma, sans-serif; font-size: 8.5px; line-height: 11px; letter-spacing: 2px; color: #8FA3C6">{{x.label}}</span>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; line-height: 24px; color: #FFFFFF; display: inline-block; transform-origin: 0 50%; {{x.nowStyle}}">{{x.now}}</span>
+        </div>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 17px; color: #7FE9F0; white-space: nowrap">{{x.next}}</span>
+      </div>
+    </sc-for>
+    <span style="font-size: 12px; font-weight: 700; text-align: center; color: #A8B8D2">The lit numbers go up every level.</span>
+  </div>
+  <div style="position: absolute; left: 28px; top: 418px; width: 272px; box-sizing: border-box; padding: 12px 16px; border-radius: 16px; background: rgba(6,10,20,.6); border: 1px solid rgba(120,150,200,.25); display: flex; flex-direction: column; gap: 7px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .28s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 3px; color: #FFC440">COMING UP</span>
+    <sc-for list="{{goals}}" as="g" hint-placeholder-count="3"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 13px; color: #FFE07A; width: 58px; flex: none">{{g.at}}</span><span style="font-size: 13.5px; font-weight: 800; color: #EEF2F8">{{g.text}}</span></div></sc-for>
+  </div>
+
+  <!-- ============ the proving ring ============ -->
+  <div style="position: absolute; left: 320px; top: 72px; width: 480px; text-align: center; animation: up .4s ease-out .15s both">
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1.1; letter-spacing: 1px; color: #FFFFFF; -webkit-text-stroke: 2.5px #0A1222; paint-order: stroke fill; display: inline-block; {{levelPop}}">{{headText}}</span>
+    <div style="font-size: 14px; font-weight: 800; {{featStyle}}">{{featText}}</div>
+  </div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; {{shake}}">
+    <div style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid rgba(255,196,64,.5); background: radial-gradient(closest-side, rgba(255,196,64,.07), rgba(255,196,64,0) 70%); {{ringGlow}}"></div>
+    <div style="position: absolute; left: 384px; top: 164px; width: 352px; height: 352px; box-sizing: border-box; border-radius: 50%; border: 1px dashed rgba(143,163,198,.35); animation: spin 120s linear infinite"></div>
+    <sc-for list="{{ticks}}" as="k" hint-placeholder-count="12"><div style="{{k.style}}"></div></sc-for>
+    <div style="position: absolute; {{aim}}"></div>
+    <div style="position: absolute; {{approach}}"></div>
+
+    <sc-if value="{{isFist}}" hint-placeholder-val="{{ true }}">
+      <div style="position: absolute; {{objStyle}}">
+        <sc-for list="{{shards}}" as="h" hint-placeholder-count="16"><div style="{{h.style}}"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="{{h.d}}" fill="{{h.fill}}" stroke="{{h.fill}}" stroke-width="0.8" stroke-linejoin="round"></path></svg></div></sc-for>
+        <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 0 3px #FFC440)"><path d="{{crackD}}" fill="none" stroke="#FFD766" stroke-width="1.6" stroke-linecap="round"></path><path d="{{crackNew}}" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"></path></svg>
+      </div>
+      <sc-for list="{{speed}}" as="l" hint-placeholder-count="3"><div style="{{l.style}}"></div></sc-for>
+      <div style="position: absolute; {{fistStyle}}"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="{{fistD}}" fill="{{fistFill}}"></path><path d="M22 31 L40 31 L40 38 L22 38 Z M34 13.5 L66 13.5 L66 17 L34 17 Z" fill="rgba(255,255,255,.4)"></path></svg></div>
+      <div style="position: absolute; {{impact}}"></div>
+      <sc-for list="{{chips}}" as="p" hint-placeholder-count="0"><div style="{{p.style}}"></div></sc-for>
+    </sc-if>
+
+    <sc-if value="{{isSight}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; {{sightRing}}"></div>
+      <div style="position: absolute; {{sightLabel}}">{{sightText}}</div>
+      <div style="position: absolute; {{pathLine}}"></div>
+      <div style="position: absolute; {{pastBall}}"></div>
+      <div style="position: absolute; {{ballStyle}}"></div>
+      <div style="position: absolute; {{youStyle}}"></div>
+      <div style="position: absolute; left: 500px; top: 376px; width: 120px; text-align: center; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; color: #FFE7A0">YOU</div>
+    </sc-if>
+
+    <sc-if value="{{isKing}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; {{roarStyle}}"></div>
+      <sc-for list="{{crowd}}" as="e" hint-placeholder-count="28"><div style="{{e.style}}"><span style="{{e.head}}"></span><span style="{{e.body}}"></span></div></sc-for>
+      <div style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; {{boltStyle}}"><svg width="376" height="376" viewBox="0 0 376 376" aria-hidden="true" style="display: block; overflow: visible"><path d="{{boltD}}" fill="none" stroke="#E9DBFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path></svg></div>
+      <div style="position: absolute; {{crownStyle}}"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="{{crownD}}" fill="#9B5CF6" stroke="#0A1222" stroke-width="3" stroke-linejoin="round"></path></svg></div>
+    </sc-if>
+
+    <div style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; {{stormStyle}}"><svg width="376" height="376" viewBox="0 0 376 376" aria-hidden="true" style="display: block; overflow: visible"><path d="{{stormD}}" fill="none" stroke="#FFF3B0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></path></svg></div>
+  </div>
+  <div style="position: absolute; left: 425px; top: 508px; width: 270px; height: 40px; box-sizing: border-box; border-radius: 12px; background: rgba(6,10,20,.92); border: 1.5px solid rgba(255,196,64,.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; pointer-events: none">
+    <span style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2.5px; color: #FFE7A0">{{objLabel}}</span>
+    <span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 12px; color: #C9D6EC">{{leftText}}</span>
+  </div>
+  <div role="button" aria-label="Press as the ring closes" onMouseDown="{{press}}" onTouchStart="{{press}}" style="position: absolute; left: 372px; top: 152px; width: 376px; height: 376px; border-radius: 50%; cursor: pointer"></div>
+  <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 440px; top: 220px; width: 240px; height: 240px; border-radius: 50%; border: 4px solid #FFFFFF; box-shadow: 0 0 40px #FFE07A; pointer-events: none; animation: ring .7s ease-out both"></div>
+  </sc-if>
+  <sc-for list="{{comets}}" as="c" hint-placeholder-count="0"><div style="{{c.style}}"></div></sc-for>
+  <sc-for list="{{toasts}}" as="w" hint-placeholder-count="0"><div style="{{w.style}}">{{w.text}}</div></sc-for>
+  <sc-if value="{{awayOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 410px; top: 168px; width: 300px; text-align: center; pointer-events: none; animation: up .3s ease-out both"><span style="display: inline-block; padding: 6px 14px; border-radius: 10px; background: rgba(6,10,20,.85); border: 1.5px solid #FFC440; font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; color: #FFE7A0">{{awayText}}</span></div>
+  </sc-if>
+
+  <!-- the press -->
+  <div style="position: absolute; left: 380px; top: 566px; width: 360px; display: flex; align-items: center; gap: 12px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .35s both">
+    <button class="buy" aria-label="Press as the ring closes for a perfect hit" onMouseDown="{{press}}" onTouchStart="{{press}}" style="flex: 1; height: 56px; border-radius: 14px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; {{btnGlow}}">
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 26px; letter-spacing: 1.5px; color: #2A1406">{{verb}}</span>
+      <span style="font-size: 11px; font-weight: 800; color: #5A3A08">press as the ring closes</span>
+    </button>
+    <div style="width: 112px; display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.05">
+      <span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #8FA3C6">EACH ONE COUNTS</span>
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 28px; {{streakStyle}}">×{{streakText}}</span>
+      <span style="font-size: 10.5px; font-weight: 800; color: #A8B8D2; white-space: nowrap">{{streakNote}}</span>
+    </div>
+  </div>
+
+  <!-- ============ the four trainings and the scale ============ -->
+  <div style="position: absolute; left: 820px; top: 92px; width: 434px; display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .3s both">
+    <sc-for list="{{rack}}" as="r" hint-placeholder-count="4">
+      <button class="card" aria-label="{{r.aria}}" onClick="{{r.pick}}" style="{{r.style}}">
+        <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true" style="flex: none"><path d="{{r.d}}" fill-rule="evenodd" fill="{{r.fill}}"></path><path d="{{r.u}}" fill="{{r.fill}}"></path></svg>
+        <span style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0">
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1; letter-spacing: .5px; {{r.nameStyle}}">{{r.name}}</span>
+          <span style="font-size: 12.5px; font-weight: 700; text-align: left; color: #C9D6EC">{{r.what}}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1; {{r.lvStyle}}">{{r.lv}}</span><span style="font-size: 11px; font-weight: 900; white-space: nowrap; {{r.subStyle}}">{{r.sub}}</span></span>
+      </button>
+    </sc-for>
+    <div style="margin-top: 2px; padding: 12px 12px 10px; border-radius: 14px; background: rgba(6,10,20,.6); border: 1px solid rgba(120,150,200,.25); display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 2.5px; color: #FFC440">{{scaleTitle}}</span>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{scale}}" as="f" hint-placeholder-count="5">
+          <div style="{{f.box}}">
+            <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><path d="{{f.d}}" fill-rule="evenodd" fill="{{f.fill}}"></path><path d="{{f.u}}" fill="{{f.fill}}"></path></svg>
+            <span style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 1.5px; {{f.nameStyle}}">{{f.name}}</span>
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 14px; line-height: 1; {{f.lvStyle}}">{{f.lv}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+  <div style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 190px 50px rgba(0,0,0,.55)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"unlockKing":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    var self = this, i;
+    // every drawn thing on this page: objects cut into shards with their cracks, and the icons (made by a script, modelled in Blender later)
+    this.D = {"obj":{"boulder":{"s":[["M68.3 14.9 L74 16 L82.9 27.5 L57.6 42.9 Z",0,70.7,25.3],["M57.8 42.3 L49.8 63.4 L35.9 52.8 L39.7 39.7 Z",0,45.8,49.5],["M65.1 90.2 L38.9 91.8 L44 78.5 L69.1 60.2 Z",0,54.3,80.2],["M44 78.5 L51 60.2 L70 53.6 L69.1 60.2 Z",0,58.5,63.1],["M44.2 24.2 L35.9 52.8 L21.1 41.5 Z",0,33.7,39.5],["M13.7 35.9 L18 26 L44 10 L48.1 10.8 L44.2 24.2 L21.1 41.5 Z",0,31.5,24.7],["M9.9 62.5 L6 54 L13.7 35.9 L25.4 44.8 L34.4 66.7 Z",0,17.9,52.8],["M25.4 44.8 L49.8 63.4 L47.7 68.9 L34.4 66.7 Z",0,39.3,60.9],["M90.7 65.2 L90 70 L68 90 L65.1 90.2 L68.7 63.1 Z",0,76.5,75.7],["M93.5 45.4 L90.7 65.2 L68.7 63.1 L70 53.6 Z",0,80.7,56.8],["M68.9 54 L51 60.2 L57.6 42.9 L82 28 Z",0,64.9,46.3],["M82.9 27.5 L94 42 L93.5 45.4 L68.9 54 L82 28 Z",0,84.3,39.4],["M18 80 L9.9 62.5 L22.8 64.7 L37.7 91.9 L36 92 Z",0,24.9,78.2],["M22.8 64.7 L47.7 68.9 L38.9 91.8 L37.7 91.9 Z",0,36.8,79.3],["M64.1 25.9 L57.8 42.3 L39.7 39.7 L45 21.2 Z",0,51.7,32.3],["M48.1 10.8 L68.3 14.9 L64.1 25.9 L45 21.2 Z",0,56.4,18.2]],"c":["M25.4 44.8 L34.4 66.7","M13.7 35.9 L49.8 63.4","M9.9 62.5 L47.7 68.9","M44.2 24.2 L21.1 41.5","M22.8 64.7 L37.7 91.9","M48.1 10.8 L35.9 52.8","M57.8 42.3 L39.7 39.7","M68.3 14.9 L38.9 91.8","M44 78.5 L69.1 60.2","M64.1 25.9 L45 21.2","M65.1 90.2 L70 53.6","M82.9 27.5 L57.6 42.9","M93.5 45.4 L51 60.2","M68.9 54 L82 28","M90.7 65.2 L68.7 63.1"],"u":"M18 80 L6 54 L18 26 L44 10 L74 16 L94 42 L90 70 L68 90 L36 92 Z"},"anchor":{"s":[["M60 14 L57.1 21.1 L53.2 17.2 L54.5 14 Z",1,56.2,16.6],["M57.1 21.1 L50 24 L50 18.5 L53.2 17.2 Z",1,52.6,20.2],["M50 24 L42.9 21.1 L46.8 17.2 L50 18.5 Z",1,47.4,20.2],["M42.9 21.1 L40 14 L45.5 14 L46.8 17.2 Z",1,43.8,16.6],["M40 14 L42.9 6.9 L46.8 10.8 L45.5 14 Z",1,43.8,11.4],["M42.9 6.9 L50 4 L50 9.5 L46.8 10.8 Z",1,47.4,7.8],["M50 4 L57.1 6.9 L53.2 10.8 L50 9.5 Z",1,52.6,7.8],["M57.1 6.9 L60 14 L54.5 14 L53.2 10.8 Z",1,56.2,11.4],["M5 63 L21 43 L30 63 Z",0,18.7,56.3],["M70 63 L79 43 L95 63 Z",0,81.3,56.3],["M13 62 L21 78 L33 72 L28 62 Z",0,23.8,68.5],["M21 78 L35 90 L41 79.5 L33 72 Z",0,32.5,79.9],["M35 90 L50 94 L50 82 L41 79.5 Z",0,44.0,86.4],["M50 94 L65 90 L59 79.5 L50 82 Z",0,56.0,86.4],["M65 90 L79 78 L67 72 L59 79.5 Z",0,67.5,79.9],["M79 78 L87 62 L72 62 L67 72 Z",0,76.2,68.5],["M55 38.8 L55 54.1 L45 56.3 L45 44.4 Z",0,50.0,48.4],["M55 54.1 L55 68.2 L45 66.7 L45 56.3 Z",0,50.0,61.3],["M46.5 30 L50.7 30 L53.6 39 L41 39 Z",1,48.0,34.5],["M50.7 30 L69.6 30 L62.5 39 L53.6 39 Z",1,59.1,34.5],["M69.6 30 L73 30 L73 39 L62.5 39 Z",1,69.5,34.5],["M55 30.7 L55 38.8 L45 44.4 L45 35.9 Z",0,50.0,37.4],["M45 23 L55 23 L55 30.7 L45 35.9 Z",0,50.0,28.1],["M55 76.3 L55 84 L45 84 L45 72.1 Z",0,50.0,79.1],["M55 68.2 L55 76.3 L45 72.1 L45 66.7 Z",0,50.0,70.8],["M27 30 L35.8 30 L29.6 39 L27 39 Z",1,29.8,34.5],["M35.8 30 L46.5 30 L41 39 L29.6 39 Z",1,38.2,34.5]],"c":["M21 43 L30 63","M35.8 30 L29.6 39","M21 78 L33 72","M46.5 30 L41 39","M55 54.1 L45 56.3","M55 38.8 L45 44.4","M55 30.7 L45 35.9","M55 68.2 L45 66.7","M35 90 L41 79.5","M50.7 30 L53.6 39","M55 76.3 L45 72.1","M45 23 L55 23","M50 94 L50 82","M69.6 30 L62.5 39","M65 90 L59 79.5","M79 43 L70 63","M79 78 L67 72"],"u":"M60 14 L57.1 21.1 L53.2 17.2 L54.5 14 Z M57.1 21.1 L50 24 L50 18.5 L53.2 17.2 Z M50 24 L42.9 21.1 L46.8 17.2 L50 18.5 Z M42.9 21.1 L40 14 L45.5 14 L46.8 17.2 Z M40 14 L42.9 6.9 L46.8 10.8 L45.5 14 Z M42.9 6.9 L50 4 L50 9.5 L46.8 10.8 Z M50 4 L57.1 6.9 L53.2 10.8 L50 9.5 Z M57.1 6.9 L60 14 L54.5 14 L53.2 10.8 Z M45 23 L55 23 L55 84 L45 84 Z M27 30 L73 30 L73 39 L27 39 Z M5 63 L21 43 L30 63 Z M70 63 L79 43 L95 63 Z M13 62 L21 78 L33 72 L28 62 Z M21 78 L35 90 L41 79.5 L33 72 Z M35 90 L50 94 L50 82 L41 79.5 Z M50 94 L65 90 L59 79.5 L50 82 Z M65 90 L79 78 L67 72 L59 79.5 Z M79 78 L87 62 L72 62 L67 72 Z"},"cannon":{"s":[["M14 46 L12.9 49.5 L9.9 51.7 L6.1 51.7 L3.1 49.5 L2 46 L3.1 42.5 L6.1 40.3 L9.9 40.3 L12.9 42.5 Z",1,8.0,46.0],["M34 33 L40 33.3 L40 60.7 L34 61 Z",1,37.0,47.0],["M66 35 L72 35.3 L72 58.7 L66 59 Z",1,69.0,47.0],["M88 31 L97 31 L97 63 L88 63 Z",1,92.5,47.0],["M41 82 L39.5 87.5 L35.5 91.5 L30 93 L24.5 91.5 L20.5 87.5 L19 82 L20.5 76.5 L24.5 72.5 L30 71 L35.5 72.5 L39.5 76.5 Z",1,30.0,82.0],["M79 82 L77.5 87.5 L73.5 91.5 L68 93 L62.5 91.5 L58.5 87.5 L57 82 L58.5 76.5 L62.5 72.5 L68 71 L73.5 72.5 L77.5 76.5 Z",1,68.0,82.0],["M70.3 60.1 L72 60 L80 78 L59 78 Z",-1,70.3,69.0],["M24 62 L29.1 61.8 L34.9 78 L16 78 Z",-1,26.0,69.9],["M29.1 61.8 L43.7 61.2 L43.9 78 L34.9 78 Z",-1,37.9,69.7],["M43.7 61.2 L58 60.6 L49.2 78 L43.9 78 Z",-1,48.7,69.4],["M58 60.6 L70.3 60.1 L59 78 L49.2 78 Z",-1,59.1,69.2],["M54.6 50.3 L55.2 58.6 L40 59.5 L40 49.9 Z",0,47.4,54.6],["M13 33 L24.8 33.6 L15.8 47.6 L13 46.8 Z",0,16.6,40.2],["M88 42.9 L88 56.5 L72 57.5 L72 47.5 Z",0,80.0,51.1],["M72 36.5 L88 37.5 L88 42.9 L72 47.5 Z",0,80.0,41.1],["M66 45.8 L66 58 L55.2 58.6 L54.2 44 Z",0,60.3,51.6],["M53.6 35.3 L66 36 L66 45.8 L54.2 44 Z",0,60.0,40.3],["M34 41 L34 53.3 L15.8 47.6 L20.4 40.4 Z",0,26.0,45.6],["M24.8 33.6 L34 34 L34 41 L20.4 40.4 Z",0,28.3,37.2],["M20.2 60.7 L13 61 L13 46.8 L27 51.1 Z",0,18.3,54.9],["M34 53.3 L34 60 L20.2 60.7 L27 51.1 Z",0,28.8,56.3],["M53.9 39.2 L54.6 50.3 L40 49.9 L40 48.1 Z",0,47.1,46.9],["M40 34.5 L53.6 35.3 L53.9 39.2 L40 48.1 Z",0,46.9,39.3]],"c":["M34 53.3 L13 46.8","M24.8 33.6 L15.8 47.6","M20.2 60.7 L27 51.1","M34 41 L20.4 40.4","M34 33 L34 61","M29.1 61.8 L34.9 78","M54.6 50.3 L40 49.9","M53.9 39.2 L40 48.1","M43.7 61.2 L43.9 78","M24 62 L72 60","M53.6 35.3 L55.2 58.6","M58 60.6 L49.2 78","M66 45.8 L54.2 44","M66 35 L66 59","M70.3 60.1 L59 78","M88 42.9 L72 47.5","M88 37.5 L88 56.5"],"u":"M14 46 L12.9 49.5 L9.9 51.7 L6.1 51.7 L3.1 49.5 L2 46 L3.1 42.5 L6.1 40.3 L9.9 40.3 L12.9 42.5 Z M13 33 L34 34 L34 60 L13 61 Z M34 33 L40 33.3 L40 60.7 L34 61 Z M40 34.5 L66 36 L66 58 L40 59.5 Z M66 35 L72 35.3 L72 58.7 L66 59 Z M72 36.5 L88 37.5 L88 56.5 L72 57.5 Z M88 31 L97 31 L97 63 L88 63 Z M24 62 L72 60 L80 78 L16 78 Z M41 82 L39.5 87.5 L35.5 91.5 L30 93 L24.5 91.5 L20.5 87.5 L19 82 L20.5 76.5 L24.5 72.5 L30 71 L35.5 72.5 L39.5 76.5 Z M79 82 L77.5 87.5 L73.5 91.5 L68 93 L62.5 91.5 L58.5 87.5 L57 82 L58.5 76.5 L62.5 72.5 L68 71 L73.5 72.5 L77.5 76.5 Z"},"boat":{"s":[["M47 6 L53 6 L53 54 L47 54 Z",-1,50.0,30.0],["M40.4 58 L67.4 58 L63 87.7 Z",0,56.9,67.9],["M3 58 L14.3 58 L31.3 90 L17 90 Z",0,16.4,74.0],["M14.3 58 L33.7 58 L38.9 90 L31.3 90 Z",0,29.6,74.0],["M82.4 58 L97 58 L83 90 L76.9 90 Z",0,84.8,74.0],["M86.4 45.7 L90 50 L56 50 L56 32.1 Z",1,72.1,44.5],["M56 10 L86.4 45.7 L56 32.1 Z",1,66.1,29.3],["M3 54 L43.6 54 L44.7 60 L3 60 Z",1,23.6,57.0],["M43.6 54 L97 54 L97 60 L44.7 60 Z",1,70.6,57.0],["M55.7 78.1 L63 87.7 L62.7 90 L38.9 90 L36 71.9 Z",0,51.3,83.6],["M33.7 58 L40.4 58 L55.7 78.1 L36 71.9 Z",0,41.5,66.5],["M79.7 73.5 L76.9 90 L62.7 90 L66 67.7 Z",0,71.3,80.3],["M67.4 58 L82.4 58 L79.7 73.5 L66 67.7 Z",0,73.9,64.3],["M44 41.6 L44 50 L18 50 L28 36.9 Z",1,33.5,44.6],["M44 16 L44 41.6 L28 36.9 Z",1,38.7,31.5]],"c":["M14.3 58 L31.3 90","M44 41.6 L28 36.9","M43.6 54 L44.7 60","M33.7 58 L38.9 90","M55.7 78.1 L36 71.9","M40.4 58 L63 87.7","M67.4 58 L62.7 90","M86.4 45.7 L56 32.1","M79.7 73.5 L66 67.7","M82.4 58 L76.9 90"],"u":"M3 58 L97 58 L83 90 L17 90 Z M3 54 L97 54 L97 60 L3 60 Z M47 6 L53 6 L53 54 L47 54 Z M56 10 L90 50 L56 50 Z M44 16 L44 50 L18 50 Z"},"mountain":{"s":[["M64 12 L56 32 L63 36 L68 30 L74 34 Z",1,65.0,28.8],["M30 34 L25 44 L31 46 L35 42 Z",1,30.2,41.5],["M40 92 L43.8 70.2 L60.3 70.3 L62 92 Z",0,51.6,81.1],["M43.8 70.2 L45.5 61.1 L59.6 51.6 L73.5 70.4 Z",0,55.6,63.3],["M59.6 51.6 L76.1 40.5 L88.8 70.4 L73.5 70.4 Z",0,74.5,58.2],["M2 92 L11.1 73.1 L21.3 71.8 L17.4 92 Z",0,13.0,82.2],["M21.3 71.8 L44 69.1 L40 92 L17.4 92 Z",0,30.7,81.2],["M20.9 52.9 L30 34 L43.4 54.1 Z",0,31.4,47.0],["M60.3 70.3 L72.9 70.4 L84.7 92 L62 92 Z",0,70.0,81.2],["M72.9 70.4 L88.8 70.4 L98 92 L84.7 92 Z",0,86.1,81.2],["M45.5 61.1 L46 58 L54.2 36.9 L69.7 44.8 Z",0,53.9,50.2],["M54.2 36.9 L64 12 L76.1 40.5 L69.7 44.8 Z",0,66.0,33.5],["M11.1 73.1 L20.9 52.9 L33.2 53.6 L29.1 70.9 Z",0,23.6,62.6],["M33.2 53.6 L43.4 54.1 L46 58 L44 69.1 L29.1 70.9 Z",0,39.1,61.1]],"c":["M20.9 52.9 L43.4 54.1","M33.2 53.6 L29.1 70.9","M11.1 73.1 L44 69.1","M21.3 71.8 L17.4 92","M45.5 61.1 L76.1 40.5","M54.2 36.9 L69.7 44.8","M59.6 51.6 L73.5 70.4","M43.8 70.2 L88.8 70.4","M60.3 70.3 L62 92","M72.9 70.4 L84.7 92"],"u":"M2 92 L30 34 L46 58 L40 92 Z M40 92 L46 58 L64 12 L98 92 Z M64 12 L56 32 L63 36 L68 30 L74 34 Z M30 34 L25 44 L31 46 L35 42 Z"},"plate":{"s":[["M49.9 38.9 L54.2 78 L44.2 78 L34.4 47 Z",0,45.7,60.5],["M12 8 L50.4 8 L54.4 22 L12 22 Z",1,32.2,15.0],["M50.4 8 L88 8 L88 22 L54.4 22 Z",1,70.2,15.0],["M12 78 L39.2 78 L44.4 92 L12 92 Z",1,26.9,85.0],["M86 45.8 L86 78 L54.2 78 L53.5 71.8 Z",0,69.9,68.4],["M86 38.6 L86 45.8 L53.5 71.8 L51.9 57.5 Z",0,69.4,53.4],["M48 22 L64.7 22 L69.6 47.7 L51.9 57.5 Z",0,58.6,37.3],["M64.7 22 L86 22 L86 38.6 L69.6 47.7 Z",0,76.6,32.6],["M14 22 L28.4 22 L36.5 45.9 L14 57.7 Z",0,23.2,36.9],["M28.4 22 L48 22 L49.9 38.9 L36.5 45.9 Z",0,40.7,32.2],["M44.2 78 L14 78 L14 67.2 L40.2 65.4 Z",0,28.1,72.1],["M14 67.2 L14 57.7 L34.4 47 L40.2 65.4 Z",0,25.6,59.3],["M39.2 78 L64 78 L65.9 92 L44.4 92 Z",1,53.4,85.0],["M64 78 L88 78 L88 92 L65.9 92 Z",1,76.5,85.0]],"c":["M49.9 38.9 L14 57.7","M14 67.2 L40.2 65.4","M28.4 22 L36.5 45.9","M44.2 78 L34.4 47","M48 22 L54.2 78","M39.2 78 L44.4 92","M50.4 8 L54.4 22","M86 38.6 L51.9 57.5","M64.7 22 L69.6 47.7","M86 45.8 L53.5 71.8","M64 78 L65.9 92"],"u":"M14 22 L86 22 L86 78 L14 78 Z M12 8 L88 8 L88 22 L12 22 Z M12 78 L88 78 L88 92 L12 92 Z"},"shield":{"s":[["M62 50 L59.7 57.1 L53.7 61.4 L46.3 61.4 L40.3 57.1 L38 50 L40.3 42.9 L46.3 38.6 L53.7 38.6 L59.7 42.9 Z",1,50.0,50.0],["M9.5 64.3 L7 50 L9.6 35.3 L17.1 22.4 L22 18.2 L25.1 60.9 Z",0,15.0,41.8],["M92.4 53.5 L90.4 64.7 L82.9 77.6 L78.9 81 L61.7 57.9 Z",0,81.3,67.0],["M37.2 24.8 L28.4 12.9 L28.5 12.8 L42.5 7.7 L54.7 7.7 L69.6 36.3 Z",0,43.5,17.0],["M54.7 7.7 L57.5 7.7 L71.5 12.8 L82.9 22.4 L90.4 35.3 L92 44.1 L69.6 36.3 Z",0,74.1,23.7],["M22 18.2 L28.4 12.9 L45.8 36.4 L23.1 33.8 Z",0,29.8,25.3],["M21.3 81.2 L17.1 77.6 L9.6 64.7 L9.5 64.3 L37.1 58.2 Z",0,18.9,69.2],["M61 91.1 L57.5 92.3 L42.5 92.3 L37.3 90.5 L51 64.7 Z",0,49.9,86.2],["M78.9 81 L71.5 87.2 L61 91.1 L51 64.7 L56.8 53.9 L58.5 53.5 Z",0,62.9,71.9],["M71.8 56.5 L61.7 57.9 L37.2 24.8 L71.3 36.8 Z",0,60.5,44.0],["M93 50 L92.4 53.5 L71.8 56.5 L71.3 36.8 L92 44.1 Z",0,84.1,48.2],["M41.1 57.3 L25.1 60.9 L23.1 33.8 L43.9 36.2 Z",0,33.3,47.0],["M45.8 36.4 L58.5 53.5 L41.1 57.3 L43.9 36.2 Z",0,47.3,45.9],["M37.3 90.5 L28.5 87.2 L23.1 82.7 L48.5 69.5 Z",0,34.4,82.5],["M23.1 82.7 L21.3 81.2 L37.1 58.2 L56.8 53.9 L48.5 69.5 Z",0,37.4,69.1]],"c":["M22 18.2 L25.1 60.9","M9.5 64.3 L58.5 53.5","M21.3 81.2 L37.1 58.2","M45.8 36.4 L23.1 33.8","M41.1 57.3 L43.9 36.2","M23.1 82.7 L48.5 69.5","M37.3 90.5 L56.8 53.9","M78.9 81 L28.4 12.9","M61 91.1 L51 64.7","M37.2 24.8 L92 44.1","M54.7 7.7 L69.6 36.3","M71.8 56.5 L71.3 36.8","M92.4 53.5 L61.7 57.9"],"u":"M93 50 L90.4 64.7 L82.9 77.6 L71.5 87.2 L57.5 92.3 L42.5 92.3 L28.5 87.2 L17.1 77.6 L9.6 64.7 L7 50 L9.6 35.3 L17.1 22.4 L28.5 12.8 L42.5 7.7 L57.5 7.7 L71.5 12.8 L82.9 22.4 L90.4 35.3 Z M62 50 L59.7 57.1 L53.7 61.4 L46.3 61.4 L40.3 57.1 L38 50 L40.3 42.9 L46.3 38.6 L53.7 38.6 L59.7 42.9 Z"},"vault":{"s":[["M70 50 L67.3 60 L60 67.3 L50 70 L40 67.3 L32.7 60 L30 50 L32.7 40 L40 32.7 L50 30 L60 32.7 L67.3 40 Z",1,50.0,50.0],["M46 24 L54 24 L54 76 L46 76 Z",-1,50.0,50.0],["M24 46 L76 46 L76 54 L24 54 Z",-1,50.0,50.0],["M22 6 L55.8 6 L42.9 49 L21.9 6.1 Z",0,35.6,16.8],["M94 67.1 L94 78 L82.2 89.8 L57 57.1 Z",0,81.8,73.0],["M6 73.7 L6 43.3 L47 54.4 Z",0,19.7,57.1],["M58.6 57.5 L41.7 52.9 L47 35.1 L71.1 31.4 Z",0,54.6,44.3],["M46.6 94 L35.2 94 L47.1 54.4 L57 57.1 L66.5 69.3 Z",0,50.5,73.8],["M82.2 89.8 L78 94 L46.6 94 L66.5 69.3 Z",0,68.3,86.8],["M42.9 49 L41.7 52.9 L6 43.3 L6 23.6 L40.3 43.8 Z",0,27.4,42.5],["M6 23.6 L6 22 L21.9 6.1 L40.3 43.8 Z",0,18.5,23.9],["M94 47.6 L94 67.1 L58.6 57.5 L62.4 49.6 Z",0,77.2,55.5],["M94 27.9 L94 47.6 L62.4 49.6 L71.1 31.4 Z",0,80.4,39.1],["M55.8 6 L68.1 6 L70 31.6 L47 35.1 Z",0,60.2,19.7],["M68.1 6 L78 6 L94 22 L94 27.9 L70 31.6 Z",0,80.8,18.7],["M21.4 93.4 L6 78 L6 73.7 L41.8 56.9 Z",0,18.8,75.5],["M35.2 94 L22 94 L21.4 93.4 L41.8 56.9 L47 54.4 L47.1 54.4 Z",0,35.8,74.5]],"c":["M6 23.6 L40.3 43.8","M6 73.7 L47 54.4","M42.9 49 L21.9 6.1","M21.4 93.4 L41.8 56.9","M35.2 94 L47.1 54.4","M94 67.1 L6 43.3","M55.8 6 L41.7 52.9","M58.6 57.5 L71.1 31.4","M46.6 94 L66.5 69.3","M94 27.9 L47 35.1","M82.2 89.8 L57 57.1","M68.1 6 L70 31.6","M94 47.6 L62.4 49.6"],"u":"M22 6 L78 6 L94 22 L94 78 L78 94 L22 94 L6 78 L6 22 Z M70 50 L67.3 60 L60 67.3 L50 70 L40 67.3 L32.7 60 L30 50 L32.7 40 L40 32.7 L50 30 L60 32.7 L67.3 40 Z M46 24 L54 24 L54 76 L46 76 Z M24 46 L76 46 L76 54 L24 54 Z"}},"icon":{"fist":"M7 30 L17 30 C19.8 30 22 32.2 22 35 L22 73 C22 75.8 19.8 78 17 78 L7 78 C4.2 78 2 75.8 2 73 L2 35 C2 32.2 4.2 30 7 30 Z M28 24 L50 24 C56.6 24 62 29.4 62 36 L62 76 C62 82.6 56.6 88 50 88 L28 88 C21.4 88 16 82.6 16 76 L16 36 C16 29.4 21.4 24 28 24 Z M53 24 L84 24 C87.9 24 91 27.1 91 31 L91 31.4 C91 35.3 87.9 38.4 84 38.4 L53 38.4 C49.1 38.4 46 35.3 46 31.4 L46 31 C46 27.1 49.1 24 53 24 Z M53 40.4 L87 40.4 C90.9 40.4 94 43.5 94 47.4 L94 47.8 C94 51.7 90.9 54.8 87 54.8 L53 54.8 C49.1 54.8 46 51.7 46 47.8 L46 47.4 C46 43.5 49.1 40.4 53 40.4 Z M53 56.8 L87 56.8 C90.9 56.8 94 59.9 94 63.8 L94 64.2 C94 68.1 90.9 71.2 87 71.2 L53 71.2 C49.1 71.2 46 68.1 46 64.2 L46 63.8 C46 59.9 49.1 56.8 53 56.8 Z M53 73.2 L84 73.2 C87.9 73.2 91 76.3 91 80.2 L91 80.6 C91 84.5 87.9 87.6 84 87.6 L53 87.6 C49.1 87.6 46 84.5 46 80.6 L46 80.2 C46 76.3 49.1 73.2 53 73.2 Z M38.5 10 L67.5 10 C72.2 10 76 13.8 76 18.5 L76 18.5 C76 23.2 72.2 27 67.5 27 L38.5 27 C33.8 27 30 23.2 30 18.5 L30 18.5 C30 13.8 33.8 10 38.5 10 Z","eye":"M3 50 C22 16 78 16 97 50 C78 84 22 84 3 50 Z M50 33 L50 33 C59.4 33 67 40.6 67 50 L67 50 C67 59.4 59.4 67 50 67 L50 67 C40.6 67 33 59.4 33 50 L33 50 C33 40.6 40.6 33 50 33 Z M50 43 L50 43 C53.9 43 57 46.1 57 50 L57 50 C57 53.9 53.9 57 50 57 L50 57 C46.1 57 43 53.9 43 50 L43 50 C43 46.1 46.1 43 50 43 Z","crown":"M10 76 L14 28 L34 52 L50 20 L66 52 L86 28 L90 76 Z M10 82 L90 82 L90 92 L10 92 Z","ball":"M50 14 L50 14 C71 14 88 31 88 52 L88 52 C88 73 71 90 50 90 L50 90 C29 90 12 73 12 52 L12 52 C12 31 29 14 50 14 Z M37 32 L37 32 C40.9 32 44 35.1 44 39 L44 39 C44 42.9 40.9 46 37 46 L37 46 C33.1 46 30 42.9 30 39 L30 39 C30 35.1 33.1 32 37 32 Z","blind":"M3 40 C22 76 78 76 97 40 L97 50 C78 88 22 88 3 50 Z M20 74 L26 70 L20 88 L14 86 Z M47 80 L53 80 L53 97 L47 97 Z M74 70 L80 74 L86 86 L80 88 Z","bullet":"M8 34 L60 34 C80 34 94 42 98 50 C94 58 80 66 60 66 L8 66 Z M0 34 L5 34 L5 66 L0 66 Z","pawn":"M50 9 L50 9 C59.4 9 67 16.6 67 26 L67 26 C67 35.4 59.4 43 50 43 L50 43 C40.6 43 33 35.4 33 26 L33 26 C33 16.6 40.6 9 50 9 Z M30 92 L38 46 L62 46 L70 92 Z"}};
+    this.mx = 0; this.my = 0; this.sx = 0; this.sy = 0; this.seq = 0; this.toastList = []; this.cometList = [];
+    this.hit = 1240; this.hp = 18400; this.crit = 27; this.dodge = 18;
+    this.shown = { hit: 1240, hp: 18400, crit: 27, dodge: 18 }; this.revealAt = 0; this.rowPop = [0, 0, 0, 0];
+    this.phase = 0; this.streak = 0; this.prevStreak = 0; this.used = false; this.good = false; this.pulse = 0; this.pop = 0;
+    this.lastHit = -9999; this.lastPlain = false; this.lastPress = -9999; this.shakeAmp = 0; this.freeze = 0; this.n = 0; this.cracksBefore = 0;
+    this.away = 6; this.boom = null; this.flashAt = -9999; this.lnExtra = 0; this.lnShown = 0;
+    // id, name, plain name, what it raises, colour, icon, level, hits done, scene, verb, what you face by level: [level, drawing, words, short label]
+    this.list = [
+      { id: 'phy', name: 'BODY', plain: 'STRENGTH', what: 'Hit harder, more health', c: '#FFC440', icon: 'fist', level: 19, reps: 3, scene: 'fist', verb: 'HIT!', ln: 0.0344, open: true, scale: 'STRENGTH SCALE: WHAT YOUR PUNCH BREAKS', goal: 'Break ',
+        feats: [[0, 'boulder', 'a boulder', 'BOULDER'], [20, 'anchor', "a ship's anchor", 'ANCHOR'], [25, 'cannon', 'a cannon', 'CANNON'], [35, 'boat', 'a whole boat', 'BOAT'], [50, 'mountain', 'a mountain', 'MOUNTAIN']] },
+      { id: 'arm', name: 'ARMOR HAKI', plain: 'HARDENED FISTS', what: 'Hit much harder, crit more', c: '#E83A40', icon: 'fist', level: 11, reps: 4, scene: 'fist', verb: 'STRIKE!', ln: 0.0291, open: true, scale: 'HARDNESS SCALE: WHAT YOUR BLACK FIST BREAKS', goal: 'Break ',
+        feats: [[0, 'plate', 'an iron plate', 'IRON PLATE'], [15, 'shield', 'a steel shield', 'STEEL SHIELD'], [30, 'vault', 'a vault door', 'VAULT DOOR']] },
+      { id: 'obs', name: 'SIGHT HAKI', plain: 'SEEING IT COMING', what: 'More enemy hits miss you', c: '#28C8D2', icon: 'eye', level: 10, reps: 2, scene: 'sight', verb: 'DODGE!', ln: 0, open: true, scale: 'SIGHT SCALE: WHAT YOU CAN DODGE', goal: 'Dodge ',
+        feats: [[0, 'ball', 'a cannonball', 'CANNONBALL'], [15, 'blind', 'with your eyes shut', 'EYES SHUT'], [30, 'bullet', 'a bullet', 'BULLET']] },
+      { id: 'con', name: "KING'S HAKI", plain: 'THE WILL OF A KING', what: 'Big hit and health; shakes the enemy', c: '#9B5CF6', icon: 'crown', level: 0, reps: 0, scene: 'king', verb: 'ROAR!', ln: 0.0721, open: false, lock: 'Opens at Body 25', scale: "KING'S SCALE: WHO DROPS WHEN YOU LOOK AT THEM", goal: 'Drop ',
+        feats: [[0, 'pawn', 'weak enemies', 'THE WEAK'], [10, 'crown', 'strong enemies', 'THE STRONG']] }
+    ];
+    this.sel = 'phy'; this.pick = {};
+    this.list.forEach(function (g) {
+      self.pick[g.id] = function () {
+        if (!g.open) { self.say(560, 250, g.lock, '#FF9A9D', 24); self.blip(120, 0.18, 'square', 0.05); self.forceUpdate(); return; }
+        if (self.sel === g.id) return;
+        self.sel = g.id; self.streak = 0; self.phase = 0; self.used = false; self.good = false; self.boom = null; self.lastHit = -9999; self.lastPlain = false; self.away = 0;
+        self.blip(260, 0.2, 'triangle', 0.06); self.blip(390, 0.25, 'sine', 0.04); self.forceUpdate();
+      };
+    });
+    var seed = 9, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    this.sky = [];
+    for (i = 0; i < 80; i++) { var d = (1 + rnd() * 2.2).toFixed(1); this.sky.push({ style: 'position:absolute;left:' + Math.round(rnd() * 1280) + 'px;top:' + Math.round(rnd() * 640) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:#DCE8FF;animation:tw ' + (2 + rnd() * 4).toFixed(1) + 's ease-in-out ' + (rnd() * 3).toFixed(1) + 's infinite alternate' }); }
+    // the crowd for King's Haki: two rings of small enemies, and the order they drop in
+    this.foes = [];
+    for (i = 0; i < 28; i++) { var inner = i < 12, a = inner ? i / 12 * 6.2832 + 0.26 : (i - 12) / 16 * 6.2832, r = inner ? 104 : 152; this.foes.push({ x: 560 + Math.cos(a) * r, y: 340 + Math.sin(a) * r * 0.96, rank: (inner ? 0 : 12) + rnd() * 12, side: rnd() < 0.5 ? -1 : 1 }); }
+    var order = this.foes.map(function (e, k) { return k; }).sort(function (p, q) { return self.foes[p].rank - self.foes[q].rank; });
+    order.forEach(function (k, pos) { self.foes[k].pos = pos; });
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 4 ? '#FFC440' : '#A8B8D2') }; });
+    this.onMove = function (e) { var r = e.currentTarget.getBoundingClientRect(); self.mx = ((e.clientX - r.left) / r.width - 0.5) * 2; self.my = ((e.clientY - r.top) / r.height - 0.5) * 2; };
+    this.onPress = function (e) { if (e && e.preventDefault) e.preventDefault(); self.pressNow(); };
+  }
+  now() { return performance.now() - (this.t0 || performance.now()); }
+  cur() { var s = this.sel; return this.list.filter(function (g) { return g.id === s; })[0]; }
+  need(g) { return 10 + Math.floor(g.level / 10) * 2; }
+  feat(g) { var f = g.feats[0]; g.feats.forEach(function (x) { if (g.level >= x[0]) f = x; }); return f; }
+  big(x) { return x >= 1000 ? Math.round(x).toLocaleString('en-US') : x % 1 ? x.toFixed(1) : String(x); }
+  // a press as the ring closes is a perfect one: it counts double, and a run of them climbs to 2.75 (the game's active bonus)
+  worth() { return this.streak > 0 ? 1.75 + 0.25 * this.streak : 1; }
+  cracks(g) { var o = this.D.obj[this.feat(g)[1]]; return o ? Math.round(o.c.length * Math.min(1, g.reps / this.need(g))) : 0; }
+  say(x, y, text, color, size) { this.toastList.push({ id: ++this.seq, x: x, y: y, text: text, color: color || '#FFE07A', size: size || 30, t: this.now() }); }
+  blip(freq, dur, type, vol) {
+    if (this.props.sound === false) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      this.ac = this.ac || new AC();
+      var o = this.ac.createOscillator(), g = this.ac.createGain(), n = this.ac.currentTime;
+      o.type = type; o.frequency.setValueAtTime(freq, n);
+      g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+      o.connect(g); g.connect(this.ac.destination); o.start(n); o.stop(n + dur);
+    } catch (err) {}
+  }
+  pressNow() {
+    var t = this.now(), g = this.cur();
+    if (t - this.lastPress < 120) return;
+    this.lastPress = t;
+    if (this.phase < 0.1 && this.lastPlain && t - this.lastHit < 280) {
+      // a hair late still counts for the hit that just landed
+      this.lastPlain = false; this.streak = Math.min(4, this.prevStreak + 1); this.pulse = 1; this.shakeAmp = 9;
+      this.say(560, 196, this.streak > 1 ? 'PERFECT ×' + this.worth().toFixed(2) : 'PERFECT!', '#FFFFFF', 30); this.blip(660 + this.streak * 70, 0.16, 'triangle', 0.08);
+      this.cracksBefore = this.cracks(g); this.addReps(g, this.worth() - 1); return;
+    }
+    if (this.used) return;
+    this.used = true;
+    if (this.phase >= 0.76) { this.good = true; this.pulse = 0.5; }
+    else { this.streak = 0; this.say(560, 210, 'TOO EARLY', '#A8B8D2', 22); this.blip(160, 0.14, 'square', 0.04); }
+  }
+  // the ring has closed: one hit lands, pressed or not
+  strike() {
+    var g = this.cur(), t = this.now(), perfect = this.good;
+    this.prevStreak = this.streak; this.streak = perfect ? Math.min(4, this.streak + 1) : 0;
+    var w = perfect ? this.worth() : 1;
+    this.lastHit = t; this.lastPlain = !perfect; this.good = false; this.used = false; this.n++;
+    this.shakeAmp = perfect ? 9 : 5;
+    if (perfect) { this.pulse = 1; this.freeze = t + 80; }
+    if (g.scene === 'fist') this.say(596 + (this.n * 53) % 50, 232, this.big(this.hit * w) + (perfect ? '!' : ''), perfect ? '#FFFFFF' : '#FFE07A', perfect ? 38 : 28);
+    else if (g.scene === 'sight') this.say(560, 250, perfect ? 'PERFECT DODGE' : 'MISSED YOU', perfect ? '#FFFFFF' : '#7FE9F0', perfect ? 30 : 24);
+    else this.say(560, 236, perfect ? 'PERFECT ROAR' : 'ROAR!', perfect ? '#FFFFFF' : '#D9C2FF', perfect ? 30 : 26);
+    if (perfect && this.streak > 1) this.say(560, 190, '×' + w.toFixed(2), '#FFE07A', 22);
+    this.blip(perfect ? 660 + this.streak * 70 : 180, perfect ? 0.16 : 0.09, perfect ? 'triangle' : 'sine', perfect ? 0.08 : 0.05); this.blip(90, 0.12, 'square', 0.04);
+    this.cracksBefore = this.cracks(g);
+    this.addReps(g, w);
+    if (this.away > 0) this.away--;
+  }
+  addReps(g, n) { g.reps += n; while (g.reps >= this.need(g)) { g.reps -= this.need(g); this.levelUp(g); } }
+  rows(g) { return [g.id !== 'obs', g.id === 'phy' || g.id === 'con', g.id === 'arm', g.id === 'obs']; }
+  levelUp(g) {
+    var t = this.now(), before = this.feat(g), self = this;
+    g.level++; this.pop = 1; this.flashAt = t; this.lnExtra += g.ln; this.shakeAmp = 14; this.freeze = t + 130; this.cracksBefore = 0;
+    if (g.id === 'phy') { this.hit *= 1.04; this.hp *= 1.03; var k = this.list[3]; if (g.level >= 25 && !k.open) { k.open = true; this.say(560, 110, "KING'S HAKI UNLOCKED", '#E4D0FF', 28); } }
+    if (g.id === 'arm') { this.hit *= 1.06; this.crit += 0.5; }
+    if (g.id === 'obs') this.dodge += 1;
+    if (g.id === 'con') { this.hit *= 1.10; this.hp *= 1.05; }
+    this.revealAt = t + 620;
+    this.boom = { kind: g.scene === 'fist' ? before[1] : null, at: t };
+    // the pieces fly into the numbers they raise
+    this.rows(g).forEach(function (on, j) { if (on) for (var q = 0; q < 4; q++) self.cometList.push({ id: ++self.seq, j: j, q: q, t0: t + 60 + q * 70 }); });
+    this.say(560, 300, 'LEVEL ' + g.level, '#FFFFFF', 46);
+    var after = this.feat(g);
+    if (after !== before) this.say(560, 150, 'NEW: ' + after[3], '#7BF0A4', 30);
+    this.blip(784, 0.35, 'triangle', 0.07); this.blip(1175, 0.45, 'triangle', 0.06); this.blip(1568, 0.5, 'sine', 0.05); this.blip(70, 0.3, 'sawtooth', 0.06);
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.t0 = performance.now(); this.last = 0;
+    this.iv = setInterval(function () {
+      var t = self.now(), dt = Math.min(0.1, (t - self.last) / 1000), j; self.last = t;
+      self.sx += (self.mx - self.sx) * 0.12; self.sy += (self.my - self.sy) * 0.12; self.pop *= 0.9; self.pulse *= 0.88; self.shakeAmp *= 0.82;
+      for (j = 0; j < 4; j++) self.rowPop[j] *= 0.88;
+      // the hits you earned while away play out fast when the page opens
+      if (t >= self.freeze) self.phase += dt / 1.7 * (self.away > 0 ? 5.5 : 1);
+      if (self.phase >= 1) { self.phase -= 1; self.strike(); }
+      if (self.revealAt && t >= self.revealAt) { self.revealAt = 0; self.shown = { hit: self.hit, hp: self.hp, crit: self.crit, dodge: self.dodge }; self.rows(self.cur()).forEach(function (on, q) { if (on) self.rowPop[q] = 1; }); self.blip(1320, 0.12, 'sine', 0.05); }
+      self.toastList = self.toastList.filter(function (b) { return t - b.t < 1100; });
+      self.cometList = self.cometList.filter(function (c) { return t - c.t0 < 620; });
+      self.setState({ t: t });
+    }, 33);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    this.setup();
+    if (this.props.unlockKing && !this.list[3].open) this.list[3].open = true;
+    var self = this, st = this.state || {}, t = st.t || 0, g = this.cur(), ph = this.phase, i;
+    var f = this.feat(g), need = this.need(g), since = (t - this.lastHit) / 1000, CX = 560, CY = 340, R = 188, big = function (x) { return self.big(x); };
+    var px = function (v) { return v.toFixed(1) + 'px'; }, clamp = function (v) { return Math.max(0, Math.min(1, v)); }, smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
+    var inWin = ph >= 0.76, done = Math.floor(g.reps + 0.001), left = Math.max(1, Math.ceil(need - g.reps - 0.001));
+    // ---- the ring: one tick per hit, a closing ring to time the press ----
+    var ticks = [];
+    for (i = 0; i < need; i++) ticks.push({ style: 'position:absolute;left:557px;top:332px;width:6px;height:16px;border-radius:3px;background:' + (i === done - 1 && since < 0.25 ? '#FFFFFF' : i < done ? g.c : 'rgba(150,172,214,.28)') + (i < done ? ';box-shadow:0 0 10px ' + g.c : '') + ';transform:rotate(' + ((i + 0.5) * 360 / need).toFixed(1) + 'deg) translateY(-201px)' + (i === done - 1 && since < 0.25 ? ' scaleY(' + (1.9 - 3.6 * since).toFixed(2) + ')' : '') });
+    var rt = g.scene === 'fist' ? 84 : g.scene === 'sight' ? 28 : 46, ra = rt + (R - rt) * Math.pow(1 - ph, 1.15);
+    var circle = function (r) { return 'left:' + px(CX - r) + ';top:' + px(CY - r) + ';width:' + px(2 * r) + ';height:' + px(2 * r) + ';box-sizing:border-box;border-radius:50%'; };
+    var approach = circle(ra) + ';border:' + (inWin ? '4px solid #FFFFFF' : '2.5px solid #FFE7A0') + ';opacity:' + (0.25 + 0.75 * ph).toFixed(2) + (inWin ? ';box-shadow:0 0 22px #FFE07A,inset 0 0 14px #FFE07A' : '');
+    var aim = circle(rt) + ';border:2px dashed ' + (inWin ? '#FFE07A' : 'rgba(255,255,255,.3)');
+    // ---- fist scenes: an object made of shards; cracks light up as it takes hits ----
+    var isFist = g.scene === 'fist', shards = [], crackD = '', crackNew = '', objStyle = 'display:none', fistStyle = 'display:none', impact = 'display:none', speed = [], chips = [], objLabel = '', leftText = '', featText = '';
+    if (isFist) {
+      var tb = this.boom ? (t - this.boom.at) / 1000 : 9, isBoom = !!(this.boom && this.boom.kind) && tb < 0.9, arrive = this.boom && this.boom.kind && !isBoom ? clamp((tb - 0.9) / 0.3) : 1;
+      var kind = isBoom ? this.boom.kind : f[1], O = this.D.obj[kind], S = 156, dmg = isBoom ? 1 : Math.min(1, g.reps / need);
+      var rec = since < 0.5 ? 12 * Math.exp(-since * 10) : 0, bob = Math.sin(t / 800) * 3;
+      objStyle = 'left:' + px(CX - S / 2 + rec) + ';top:' + px(CY - S / 2 + bob) + ';width:' + S + 'px;height:' + S + 'px;opacity:' + arrive.toFixed(2) + ';transform:scale(' + (0.55 + 0.45 * arrive + 0.1 * Math.sin(arrive * 3.1416)).toFixed(3) + ');filter:drop-shadow(0 0 1px #E8D9A8) drop-shadow(0 0 ' + (4 + 16 * dmg).toFixed(0) + 'px rgba(255,196,64,' + (0.2 + 0.6 * dmg).toFixed(2) + '))';
+      shards = O.s.map(function (s, n) {
+        var base = s[1] === 1 ? [124, 138, 176] : s[1] === -1 ? [62, 74, 106] : [86, 100, 138], k = 1.12 - 0.26 * s[3] / 100 + ((n * 37) % 9 - 4) * 0.012;
+        var style = 'position:absolute;left:0;top:0;width:100%;height:100%';
+        if (isBoom) {
+          var vx = s[2] - 14, vy = s[3] - 52, L = Math.sqrt(vx * vx + vy * vy) || 1, sp = 170 + (n * 71) % 110;
+          style += ';transform-origin:' + s[2] + '% ' + s[3] + '%;transform:translate(' + px(vx / L * sp * tb) + ',' + px(vy / L * sp * tb - 70 * tb + 460 * tb * tb) + ') rotate(' + (((n * 131) % 200 - 100) * 3.2 * tb).toFixed(0) + 'deg);opacity:' + (1 - clamp((tb - 0.45) / 0.45)).toFixed(2);
+        }
+        return { d: s[0], fill: 'rgb(' + Math.min(255, Math.round(base[0] * k)) + ',' + Math.min(255, Math.round(base[1] * k)) + ',' + Math.min(255, Math.round(base[2] * k)) + ')', style: style };
+      });
+      if (!isBoom) { var kc = Math.round(O.c.length * dmg); crackD = O.c.slice(0, kc).join(' '); if (since < 0.22) crackNew = O.c.slice(Math.min(this.cracksBefore, kc), kc).join(' '); }
+      var wind = smooth((ph - 0.5) / 0.42), punch = since < 0.07 ? since / 0.07 : since < 0.16 ? 1 : since < 0.42 ? 1 - (since - 0.16) / 0.26 : 0, FS = 88, fxp = 372 - 18 * wind + 46 * punch;
+      var edge = g.id === 'arm' ? '#E83A40' : '#2A1406';
+      fistStyle = 'left:' + px(fxp) + ';top:' + px(CY - FS / 2 + 4 + Math.sin(t / 500) * 2) + ';width:' + FS + 'px;height:' + FS + 'px;transform:scale(' + (1 + 0.12 * this.pulse).toFixed(3) + ');filter:drop-shadow(0 0 1.2px ' + edge + ') drop-shadow(0 0 1.2px ' + edge + ') drop-shadow(0 0 ' + (6 + 14 * this.pulse + 10 * punch + (this.streak >= 4 ? 12 + 4 * Math.sin(t / 90) : 0)).toFixed(0) + 'px ' + (this.streak >= 4 ? '#FFF3B0' : g.c) + ')';
+      if (since < 0.2) impact = 'left:445px;top:299px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#FFFFFF,' + g.c + ' 45%,rgba(0,0,0,0) 72%);opacity:' + (1 - since / 0.2).toFixed(2) + ';transform:scale(' + (0.6 + since * 4).toFixed(2) + ')';
+      if (since < 0.16) for (i = 0; i < 3; i++) speed.push({ style: 'position:absolute;left:' + px(fxp - 44 + i * 7) + ';top:' + px(CY - 18 + i * 20) + ';width:' + (40 - i * 6) + 'px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),' + g.c + ');opacity:' + (1 - since / 0.16).toFixed(2) });
+      // chips fly off the object on every hit
+      if (since < 0.5 && !isBoom) for (i = 0; i < 7; i++) { var ca = 3.1416 + (i - 3) * 0.42 + ((this.n * 7 + i * 3) % 5 - 2) * 0.06, cs = 110 + (this.n * 31 + i * 47) % 110, cz = 4 + (i * 5 + this.n) % 4; chips.push({ style: 'position:absolute;left:' + px(486 + Math.cos(ca) * cs * since) + ';top:' + px(CY + (i - 3) * 6 + Math.sin(ca) * cs * since + 420 * since * since) + ';width:' + cz + 'px;height:' + cz + 'px;border-radius:1px;background:' + (i % 3 ? '#8FA0C8' : '#FFE07A') + ';transform:rotate(' + (since * (300 + i * 90)).toFixed(0) + 'deg);opacity:' + (1 - since / 0.5).toFixed(2) }); }
+      var kg = 100 * Math.pow(1.09, g.level), amount = g.id === 'phy' ? (kg >= 1000 ? (kg / 1000).toFixed(1) + ' tons' : Math.round(kg) + ' kg') : (2 + g.level) + ' cm';
+      featText = g.id === 'phy' ? 'Your punch breaks ' + f[2] + ' that weighs ' + amount : 'Your black fist breaks ' + f[2] + ' ' + amount + ' thick';
+      objLabel = isBoom ? 'BROKEN!' : f[3] + ' · ' + amount.toUpperCase(); leftText = isBoom ? 'a tougher one is coming' : left + (left === 1 ? ' hit' : ' hits') + ' to break it';
+    }
+    // ---- sight: a cannonball only shows its path once it is inside your sight ring ----
+    var isSight = g.scene === 'sight', sightRing = '', sightLabel = '', sightText = '', pathLine = 'display:none', ballStyle = 'display:none', pastBall = 'display:none', youStyle = '';
+    if (isSight) {
+      var rs = Math.min(172, 70 + g.level * 3), a = (this.n * 137.5 % 360) * Math.PI / 180, a0 = ((this.n - 1) * 137.5 % 360) * Math.PI / 180, dist = (1 - ph) * 180, seen = dist < rs;
+      var bx = CX + Math.cos(a) * dist, by = CY + Math.sin(a) * dist, lean = smooth((ph - 0.74) / 0.26), outv = since < 0.45 ? 1 - smooth(since / 0.45) : 0;
+      var ox = 26 * (-Math.sin(a) * lean - Math.sin(a0) * outv), oy = 26 * (Math.cos(a) * lean + Math.cos(a0) * outv);
+      sightRing = circle(rs) + ';border:2px solid ' + g.c + ';background:radial-gradient(closest-side,rgba(40,200,210,.03),rgba(40,200,210,.16));box-shadow:0 0 ' + (10 + 30 * this.pop).toFixed(0) + 'px ' + g.c;
+      sightLabel = 'left:' + (CX - 110) + 'px;top:' + px(CY - rs - 19) + ';width:220px;text-align:center;font-family:Michroma,sans-serif;font-size:8.5px;letter-spacing:2px;color:#7FE9F0'; sightText = 'YOU SEE THIS FAR · ' + (g.level + 2) + ' M';
+      ballStyle = 'left:' + px(bx - 11) + ';top:' + px(by - 11) + ';width:22px;height:22px;border-radius:50%;background:' + (seen ? 'radial-gradient(circle at 35% 30%,#FFFFFF,' + g.c + ' 60%)' : 'rgba(150,172,214,.4)') + (seen ? ';box-shadow:0 0 16px ' + g.c : '');
+      if (seen) pathLine = 'left:' + CX + 'px;top:' + (CY - 1) + 'px;width:' + px(dist) + ';height:2px;transform-origin:0 50%;transform:rotate(' + (a * 180 / Math.PI).toFixed(1) + 'deg);background:repeating-linear-gradient(90deg,' + g.c + ' 0 8px,rgba(0,0,0,0) 8px 14px);opacity:.85';
+      if (since < 0.32 && this.n > 0) pastBall = 'left:' + px(CX - Math.cos(a0) * since * 520 - 11) + ';top:' + px(CY - Math.sin(a0) * since * 520 - 11) + ';width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,' + g.c + ' 60%);opacity:' + (1 - since / 0.32).toFixed(2);
+      youStyle = 'left:' + px(CX + ox - 9) + ';top:' + px(CY + oy - 9) + ';width:18px;height:18px;box-sizing:border-box;transform:rotate(45deg);background:#FFE07A;border:2px solid #2A1406;box-shadow:0 0 ' + (10 + 18 * this.pulse).toFixed(0) + 'px #FFE07A';
+      featText = g.level >= 30 ? 'You dodge a bullet' : g.level >= 15 ? 'You dodge with your eyes shut' : 'You see a hit coming from ' + (g.level + 2) + ' metres away';
+      objLabel = 'CANNONBALL · ' + (60 + g.level * 6) + ' KM/H'; leftText = left + (left === 1 ? ' dodge' : ' dodges') + ' to the next level';
+    }
+    // ---- king: a crowd that drops in a spreading wave ----
+    var isKing = g.scene === 'king', crowd = [], roarStyle = 'display:none', boltStyle = 'display:none', boltD = '', crownStyle = '';
+    if (isKing) {
+      var down = Math.round(28 * Math.min(1, g.reps / need));
+      crowd = this.foes.map(function (e) {
+        var isDown = e.pos < down, col = isDown ? '#5E557E' : '#CDB8FF';
+        return { style: 'position:absolute;left:' + px(e.x - 9) + ';top:' + px(e.y - 14) + ';width:18px;height:28px;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .35s;transform:rotate(' + (isDown ? 90 * e.side : 0) + 'deg);opacity:' + (isDown ? 0.45 : 1),
+          head: 'position:absolute;left:4px;top:0;width:10px;height:10px;border-radius:50%;background:' + col, body: 'position:absolute;left:2px;top:11px;width:14px;height:17px;border-radius:5px 5px 2px 2px;background:' + col };
+      });
+      if (since < 0.7) roarStyle = circle(46 + since / 0.7 * 150) + ';border:4px solid ' + g.c + ';box-shadow:0 0 30px ' + g.c + ',inset 0 0 30px ' + g.c + ';opacity:' + (1 - since / 0.7).toFixed(2);
+      if (since < 0.3) {
+        boltStyle = 'opacity:' + (1 - since / 0.3).toFixed(2); var fr = Math.floor(t / 60);
+        for (i = 0; i < 4; i++) { var ba = (this.n * 2.4 + i * 1.57), pts = 'M188 188', s; for (s = 1; s <= 6; s++) { var jit = (((fr + i * 7 + s * 13) * 9301 + 49297) % 233280) / 233280 * 22 - 11, rr = 30 + s * 26; pts += ' L' + (188 + Math.cos(ba) * rr - Math.sin(ba) * jit).toFixed(1) + ' ' + (188 + Math.sin(ba) * rr + Math.cos(ba) * jit).toFixed(1); } boltD += pts + ' '; }
+      }
+      crownStyle = 'left:' + (CX - 34) + 'px;top:' + px(CY - 38 - 5 * smooth(ph)) + ';width:68px;height:68px;transform:scale(' + (1 + 0.14 * this.pulse + 0.08 * ph).toFixed(3) + ');filter:drop-shadow(0 0 ' + (6 + 20 * ph).toFixed(0) + 'px ' + g.c + ')';
+      featText = 'Your look alone drops ' + f[2] + ' up to ' + (3 + g.level * 3) + ' metres away';
+      objLabel = down + ' OF 28 ARE DOWN'; leftText = left + (left === 1 ? ' roar' : ' roars') + ' until they all drop';
+    }
+    // ---- a full run of perfect hits: lightning runs round the ring ----
+    var stormD = '', stormStyle = 'display:none';
+    if (this.streak >= 4) {
+      stormStyle = 'opacity:.9;filter:drop-shadow(0 0 6px #FFC440)'; var f2 = Math.floor(t / 70);
+      for (i = 0; i < 3; i++) { var sa = t / 600 + i * 2.09, p2 = '', q; for (q = 0; q <= 6; q++) { var j2 = (((f2 + i * 11 + q * 17) * 9301 + 49297) % 233280) / 233280 * 16 - 8, an = sa + q * 0.09; p2 += (q ? ' L' : 'M') + (188 + Math.cos(an) * (188 + j2)).toFixed(1) + ' ' + (188 + Math.sin(an) * (188 + j2)).toFixed(1); } stormD += p2 + ' '; }
+    }
+    // ---- the numbers this training raises ----
+    var up = { hit: g.id === 'phy' ? 1.04 : g.id === 'arm' ? 1.06 : g.id === 'con' ? 1.10 : 0, hp: g.id === 'phy' ? 1.03 : g.id === 'con' ? 1.05 : 0, crit: g.id === 'arm' ? 0.5 : 0, dodge: g.id === 'obs' ? 1 : 0 }, sh = this.shown;
+    var row = function (j, label, now, next, act) { return { label: label, now: now, next: act ? '→ ' + next : '', nowStyle: 'transform:scale(' + (1 + 0.28 * self.rowPop[j]).toFixed(3) + ')' + (self.rowPop[j] > 0.3 ? ';color:#FFE07A' : ''), row: 'display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:' + (act ? 'rgba(255,255,255,.07)' : 'transparent') + ';border:1.5px solid ' + (act ? g.c : 'rgba(120,150,200,.18)') + (act ? ';box-shadow:0 0 ' + (22 * self.rowPop[j]).toFixed(0) + 'px ' + g.c : ''), dot: 'width:10px;height:10px;border-radius:50%;flex:none;background:' + (act ? g.c : '#51607F') + (act ? ';box-shadow:0 0 10px ' + g.c : '') }; };
+    var stats = [row(0, 'YOUR BASIC HIT', big(sh.hit), big(sh.hit * (up.hit || 1)), !!up.hit), row(1, 'YOUR HEALTH', big(sh.hp), big(sh.hp * (up.hp || 1)), !!up.hp), row(2, 'HITS THAT ARE CRITICAL', big(sh.crit) + '%', big(sh.crit + up.crit) + '%', !!up.crit), row(3, 'ENEMY HITS THAT MISS YOU', big(sh.dodge) + '%', big(sh.dodge + up.dodge) + '%', !!up.dodge)];
+    var comets = this.cometList.map(function (c) {
+      var u = clamp((t - c.t0) / 560), e = u * u * (3 - 2 * u), ty = 153 + c.j * 58, cx = 360, cy = Math.min(ty, 340) - 130 + c.q * 34;
+      var x = (1 - e) * (1 - e) * CX + 2 * (1 - e) * e * cx + e * e * 168, y = (1 - e) * (1 - e) * CY + 2 * (1 - e) * e * cy + e * e * ty, sz = 12 - 5 * e;
+      return { style: 'position:absolute;left:' + px(x - sz / 2) + ';top:' + px(y - sz / 2) + ';width:' + px(sz) + ';height:' + px(sz) + ';border-radius:50%;pointer-events:none;background:#FFFFFF;box-shadow:0 0 10px 3px ' + g.c + ',0 0 22px 6px ' + g.c + '88;opacity:' + (u <= 0 ? 0 : 1) };
+    });
+    var rack = this.list.map(function (r) {
+      var act = r.id === self.sel;
+      return { pick: self.pick[r.id], d: r.icon === 'fist' ? '' : self.D.icon[r.icon], u: r.icon === 'fist' ? self.D.icon.fist : '', fill: r.open ? r.c : '#51607F', name: r.name, what: r.what, aria: r.name + (r.open ? ', level ' + r.level : ', locked'),
+        lv: r.open ? 'LV ' + r.level : 'LOCKED', sub: r.open ? (act ? 'TRAINING NOW' : 'paused') : r.lock,
+        style: 'width:100%;height:76px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 16px;border-radius:14px;background:' + (act ? 'rgba(40,28,6,.92)' : 'rgba(12,22,42,.88)') + ';border:' + (act ? '2.5px solid ' + r.c : '1.5px solid rgba(120,150,200,.3)') + (act ? ';box-shadow:0 0 24px ' + r.c + '55' : '') + (r.open ? '' : ';opacity:.75'),
+        nameStyle: 'color:' + (r.open ? '#FFFFFF' : '#8FA3C6'), lvStyle: 'color:' + (r.open ? r.c : '#8FA3C6'), subStyle: 'color:' + (act ? '#FFE07A' : r.open ? '#A8B8D2' : '#FF9A9D') };
+    });
+    var scale = g.feats.map(function (x) {
+      var got = g.level >= x[0], nowOn = x === f;
+      return { d: isFist ? '' : self.D.icon[x[1]], u: isFist ? self.D.obj[x[1]].u : '', fill: nowOn ? g.c : got ? '#B98A2E' : 'rgba(150,172,214,.3)', name: x[3], lv: nowOn ? 'NOW' : got ? 'DONE' : 'LV ' + x[0],
+        box: 'flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border-radius:10px;border:1.5px solid ' + (nowOn ? g.c : 'rgba(120,150,200,.16)') + ';background:' + (nowOn ? 'rgba(255,255,255,.06)' : 'transparent'),
+        nameStyle: 'color:' + (got ? '#FFE7A0' : '#8FA3C6') + ';white-space:nowrap', lvStyle: 'color:' + (nowOn ? '#FFFFFF' : got ? '#B98A2E' : '#C9D6EC') };
+    });
+    var goals = [];
+    g.feats.forEach(function (x) { if (x[0] > g.level) goals.push({ at: 'LV ' + x[0], text: g.goal + x[2] }); });
+    if (g.id === 'phy' && g.level < 25) goals.push({ at: 'LV 25', text: "King's Haki opens" });
+    goals.sort(function (p, q) { return parseInt(p.at.slice(3), 10) - parseInt(q.at.slice(3), 10); }); goals = goals.slice(0, 3);
+    goals.push({ at: 'ALWAYS', text: 'It keeps training while you are away, at half speed' });
+    this.lnShown += (this.lnExtra - this.lnShown) * 0.14;
+    var train = 23.7 * Math.exp(this.lnShown), num = function (v) { return v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 100 ? v.toFixed(0) : v.toFixed(1); };
+    var toasts = this.toastList.map(function (b) { return { text: b.text, style: 'position:absolute;left:' + (b.x - 200) + 'px;top:' + b.y + 'px;width:400px;text-align:center;pointer-events:none;font-family:Luckiest Guy,cursive;font-size:' + b.size + 'px;color:' + b.color + ';-webkit-text-stroke:3px #0A1222;paint-order:stroke fill;animation:floatUp 1.05s ease-out both' }; });
+    var sk = this.shakeAmp;
+    return {
+      move: this.onMove, press: this.onPress, sky: this.sky, tabs: this.tabs, stats: stats, rack: rack, goals: goals, toasts: toasts, comets: comets, ticks: ticks, scale: scale, scaleTitle: g.scale,
+      skyShift: 'transform:translate(' + (-this.sx * 12 + Math.sin(t / 23) * sk * 0.5).toFixed(1) + 'px,' + (-this.sy * 8).toFixed(1) + 'px)',
+      aura: 'background:radial-gradient(closest-side,' + g.c + '33,' + g.c + '00)',
+      shake: 'transform:translate(' + (Math.sin(t / 23) * sk + this.sx * 5).toFixed(1) + 'px,' + (Math.cos(t / 17) * sk * 0.7 + this.sy * 4).toFixed(1) + 'px)',
+      ringGlow: 'box-shadow:0 0 ' + (16 + 40 * this.pulse + 30 * this.pop).toFixed(0) + 'px rgba(255,196,64,' + (0.18 + 0.5 * this.pulse).toFixed(2) + '),inset 0 0 50px rgba(255,196,64,.08)',
+      approach: approach, aim: aim,
+      isFist: isFist, objStyle: objStyle, shards: shards, crackD: crackD, crackNew: crackNew, fistStyle: fistStyle, fistD: this.D.icon.fist, fistFill: g.id === 'arm' ? '#17121F' : '#FFC440', impact: impact, speed: speed, chips: chips,
+      isSight: isSight, sightRing: sightRing, sightLabel: sightLabel, sightText: sightText, pathLine: pathLine, ballStyle: ballStyle, pastBall: pastBall, youStyle: youStyle,
+      isKing: isKing, crowd: crowd, roarStyle: roarStyle, boltStyle: boltStyle, boltD: boltD, crownStyle: crownStyle, crownD: this.D.icon.crown,
+      stormD: stormD, stormStyle: stormStyle,
+      headText: g.plain + ' · LEVEL ' + g.level, levelPop: 'transform:scale(' + (1 + 0.3 * this.pop).toFixed(3) + ')', featText: featText, featStyle: 'color:' + g.c,
+      objLabel: objLabel, leftText: leftText, verb: g.verb,
+      flash: t - this.flashAt < 700 && t > 800,
+      awayOn: t < 2600, awayText: 'WHILE YOU WERE AWAY · 6 HITS',
+      btnGlow: 'box-shadow:0 6px 0 #4A2C04,0 0 ' + (inWin ? 26 : 0) + 'px ' + (inWin ? 8 : 0) + 'px rgba(255,224,122,.9)',
+      streakText: this.worth().toFixed(2), streakNote: this.streak >= 4 ? 'the most it can be' : this.streak > 0 ? 'keep the run going' : 'perfect press: ×2',
+      streakStyle: 'color:' + (this.streak > 0 ? '#FFE07A' : '#8FA3C6') + ';-webkit-text-stroke:2px #0A1222;paint-order:stroke fill;display:inline-block;transform:scale(' + (1 + 0.3 * this.pulse).toFixed(3) + ')',
+      trainText: num(train), powerText: num(6.2 * 1.69 * train),
+      trainChip: 'transform:scale(' + (1 + 0.14 * this.pop).toFixed(3) + ');box-shadow:0 0 ' + (30 * this.pop).toFixed(0) + 'px rgba(255,196,64,.9)'
+    };
+  }
+}
+</script>
+</body>
+</html>

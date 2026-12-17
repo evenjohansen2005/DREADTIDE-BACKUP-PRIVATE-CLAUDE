@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE ANIMATIC: three reveals shot by shot (brief 105)</title>
+<meta name="viewport" content="width=1400">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#07060C;color:#F4ECD8;font-family:'Jersey 25',monospace}
+#bar{display:flex;gap:6px;padding:6px 10px;align-items:center}
+#bar button{font:inherit;font-size:22px;padding:2px 12px;background:#1A1830;color:#F4ECD8;border:3px solid #05030A;cursor:pointer}
+#bar button.on{background:#FFD23C;color:#140C1C}
+#bar span{font-size:20px;color:#8A84A6;margin-left:10px}
+#stage{display:block;margin:0 auto;width:1280px;height:720px;image-rendering:pixelated;background:#000}
+#cap{width:1280px;margin:6px auto 0;font-size:24px;line-height:1.15;min-height:60px}
+#cap b{color:#FFD23C;font-weight:normal}
+#time{width:1280px;margin:4px auto;height:14px;position:relative;background:#141222}
+#time div{position:absolute;top:0;height:14px;border-right:2px solid #07060C}
+</style></head><body>
+<div id="bar"><button data-f="regular">REGULAR -> COMMON -> D</button><button data-f="gold">GOLD -> LEGENDARY -> A</button><button data-f="kraken">KRAKEN'S -> CALAMITY -> S</button><span>arrow keys step through the shots; 1 2 3 switch films</span></div>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="time"></div>
+<div id="cap"></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script>
+<script src="../swarm/m4-weapons/base.js"></script><script src="../swarm/m4-weapons/weapons.js"></script><script src="../swarm/m4-weapons/arts.js"></script>
+<script src="../art/seaking/sculpt.js"></script><script src="../art/seaking/kit.js"></script>
+<script src="chests.js"></script><script src="kraken.js"></script>
+<script src="boards2.js"></script>
+<script src="evo/genome.js"></script><script src="evo/chestgen.js"></script><script src="evo/chestbig.js"></script>
+<script src="animatic.js"></script>
+<script>
+(function () {
+  var cvs = document.getElementById('stage'), g = cvs.getContext('2d'), cap = document.getElementById('cap'), tl = document.getElementById('time');
+  var film = (/[?&]film=(\w+)/.exec(location.search) || [])[1] || 'gold', i = +((/[?&]shot=(\d+)/.exec(location.search) || [])[1] || 0);
+  function show() { var F = ANIM.films[film], s = F.shots[i]; g.imageSmoothingEnabled = false; g.drawImage(ANIM.shot(film, i), 0, 0);
+    cap.innerHTML = '<b>' + F.title + ' | SHOT ' + (i + 1) + ' / ' + F.shots.length + '</b> ' + ANIM.caption(s);
+    tl.innerHTML = ''; var T = F.shots[F.shots.length - 1].t1; F.shots.forEach(function (q, k) { var d = document.createElement('div'); d.style.left = (q.t0 / T * 100) + '%'; d.style.width = ((q.t1 - q.t0) / T * 100) + '%'; d.style.background = k === i ? '#FFD23C' : k % 2 ? '#2A2640' : '#34304E'; tl.appendChild(d); });
+    document.querySelectorAll('#bar button').forEach(function (b) { b.classList.toggle('on', b.dataset.f === film); }); }
+  addEventListener('keydown', function (e) { if (!ANIM.ready) return; var n = ANIM.films[film].shots.length;
+    if (e.key === 'ArrowRight' || e.key === ' ') i = Math.min(n - 1, i + 1); else if (e.key === 'ArrowLeft') i = Math.max(0, i - 1);
+    else if (e.key === '1' || e.key === '2' || e.key === '3') { film = ['regular', 'gold', 'kraken'][+e.key - 1]; i = 0; } else return; e.preventDefault(); show(); });
+  document.querySelectorAll('#bar button').forEach(function (b) { b.onclick = function () { film = b.dataset.f; i = 0; show(); }; });
+  window.ANIMonready = show; if (window.ANIM && ANIM.ready) show();
+})();
+</script>
+</body></html>

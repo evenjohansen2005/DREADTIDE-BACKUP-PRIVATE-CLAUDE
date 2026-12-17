@@ -1,0 +1,100 @@
+G06-02 | 2 | N | cheese cannon is cringe
+G11-31 | 6 | Y | dry, bigger than boat
+G09-48 | 4 | N | vague, no payoff
+G15-40 | 3 | N | homework vibe
+G03-44 | 5 | Y | relatable bug, funny
+G12-45 | 6 | Y | cool visual, needs payoff
+G10-19 | 6 | Y | rainbow flash, I want it
+G16-01 | 5 | N | slow, one joke
+G05-19 | 6 | N | creepy fog, good suspense
+G16-36 | 5 | N | repetitive, meh
+G10-43 | 6 | Y | chest vs skill, stakes
+G10-14 | 3 | N | Discord promo, begging
+G16-12 | 6 | Y | rude island, funny
+G13-08 | 5 | N | lore gripe, no hook
+G02-28 | 6 | Y | therapist bit, chair joke
+G11-20 | 4 | N | sweet, too slow
+G12-04 | 5 | N | satisfying but slow
+G05-11 | 6 | Y | fake lore, want more
+G14-30 | 5 | N | guess is ok
+G10-04 | 6 | Y | screen crack, want to see
+G12-49 | 2 | N | nothing to watch
+G05-07 | 5 | N | creepy, quiet
+G03-40 | 3 | N | confusing options
+G06-33 | 5 | N | short, unclear payoff
+G04-20 | 5 | N | too short
+G05-16 | 4 | N | comment bait, weak
+G03-13 | 5 | N | tier list, boring
+G17-30 | 7 | Y | calamity weapon, grade S
+G15-28 | 4 | N | cheap puzzle
+G02-21 | 6 | Y | fish through crack, funny
+G02-09 | 6 | Y | huge anglerfish, event
+G19-19 | 6 | N | rarity, good fishing
+G11-40 | 5 | N | chest lying, confusing
+G17-27 | 6 | Y | bamboo vs sea king, funny
+G15-48 | 3 | N | comment reply, no spectacle
+G16-43 | 4 | N | weak setup
+G04-13 | 4 | N | nice sound, same rods
+G03-49 | 5 | N | ghost ship, slow
+G19-23 | 5 | N | coins, no hook
+G07-22 | 4 | N | relatable, no visual
+G13-39 | 6 | Y | weapon reveal, tide
+G01-02 | 5 | N | cards, busy
+G08-33 | 6 | Y | sky goes dark, guess
+G17-18 | 4 | N | rod joke, weak
+G14-49 | 4 | N | stat joke, thin
+G19-30 | 4 | N | mood, no action
+G11-03 | 4 | N | rate chest, meh
+G04-22 | 5 | Y | slow hold then coins
+G05-37 | 5 | N | versus, unclear
+G05-06 | 6 | Y | which ship is ghost
+G09-31 | 3 | N | black screen, boring
+G04-24 | 4 | N | slow, vague
+G18-28 | 5 | N | teeth count, ok
+G15-44 | 4 | N | text only, bland
+G14-23 | 4 | N | three fish, cluttered
+G08-43 | 3 | N | ratings, dull
+G11-46 | 5 | N | cute, no punch
+G10-23 | 3 | N | begging for reward
+G02-40 | 3 | N | wet fish, boring
+G13-09 | 5 | N | still boss, slow
+G20-35 | 4 | N | background joke
+G15-47 | 2 | N | logo rating, dull
+G03-43 | 4 | N | unfocused timeline
+G03-26 | 6 | Y | big number stops me
+G09-42 | 3 | N | cut, no payoff
+G09-27 | 5 | N | dev-log, whale nice
+G15-43 | 5 | N | ASMR fine
+G20-24 | 4 | N | weird, slow
+G15-50 | 4 | N | versus, no stakes
+G10-07 | 4 | N | ASMR, small
+G20-30 | 6 | Y | chest colours, satisfying
+G16-27 | 3 | N | weak joke
+G06-28 | 5 | N | horror mix, slow
+G10-44 | 6 | Y | boss on fishing line
+G12-37 | 3 | N | counting loop, dull
+G18-16 | 3 | N | testing, no hook
+G16-22 | 3 | N | vague
+G08-13 | 4 | N | ranked joke ends weak
+G09-38 | 6 | Y | mythical glow, rewind
+G02-01 | 4 | N | narrator, slow
+G12-44 | 5 | N | bell answer, quiet
+G20-19 | 5 | N | crack, vague
+G02-25 | 7 | Y | sea splits in two
+G09-50 | 3 | N | montage, no hook
+G20-02 | 5 | N | stat reveal, meh
+G09-12 | 4 | N | luck label, meh
+G12-06 | 3 | N | seal, too small
+G01-26 | 4 | N | bubble, slow
+G19-10 | 3 | N | face shot, dull
+G19-15 | 5 | Y | calamity black hole
+G06-14 | 5 | N | dive, familiar
+G11-16 | 4 | N | Baron joke, slow
+G01-31 | 5 | N | depths, wordy
+G19-48 | 6 | Y | chest climbs, screaming
+G06-26 | 3 | N | bread gag, cringe
+G14-43 | 6 | Y | ship splits, big
+G14-39 | 4 | N | meme, slight
+G18-30 | 5 | N | skill number, ok
+G19-38 | 6 | Y | weapon from crate
+G01-32 | 4 | N | fruit joke, slow

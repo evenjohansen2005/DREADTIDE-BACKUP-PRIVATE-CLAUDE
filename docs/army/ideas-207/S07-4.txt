@@ -1,0 +1,100 @@
+G05-15 | 6 | Y | wave choice hooks me
+G16-21 | 7 | Y | funny, fisherman now
+G18-08 | 5 | N | decode is slow
+G20-21 | 5 | Y | dramatic but who talks
+G10-34 | 6 | Y | mythical from unfinished boss
+G02-05 | 4 | N | dev diary, fish jokes meh
+G18-17 | 5 | Y | cracked screen is cool
+G20-09 | 4 | N | tour, too slow
+G15-20 | 5 | N | choice bait, meh
+G06-24 | 3 | N | rate bait, boring
+G09-24 | 3 | N | text only, nothing shown
+G06-03 | 5 | N | name gimmick, bit cringe
+G08-36 | 5 | Y | door slam is fun
+G14-06 | 4 | N | dark frame, confusing
+G10-01 | 7 | Y | 1 in 80k, luck climb hooks
+G03-01 | 6 | Y | rare pull, luck number
+G08-50 | 4 | N | eyes, meh
+G20-29 | 6 | Y | fishing plus skill, funny
+G16-05 | 3 | N | random character, confusing
+G05-21 | 6 | Y | rod comparison, rare fish
+G07-31 | 3 | N | vague, no payoff
+G20-48 | 6 | Y | boss chest rare, want reveal
+G20-15 | 5 | Y | fishing boss, cute
+G13-07 | 5 | Y | creepy POV, blink
+G20-31 | 4 | N | grade climb ok, joke meh
+G15-46 | 2 | N | rate logo, boring
+G14-14 | 4 | N | guess skill, unclear
+G18-33 | 7 | Y | extra zero, rare chest
+G17-17 | 3 | N | confusing
+G06-08 | 3 | N | random volcano, meh
+G18-35 | 6 | Y | puzzle, key in fish
+G08-45 | 5 | Y | versus is fine
+G10-05 | 5 | N | aura pretty, dev tone
+G14-29 | 6 | Y | bait reveal, sword funny
+G12-12 | 6 | Y | rainbow ASMR good
+G07-28 | 5 | N | boot story, ok
+G01-38 | 3 | N | confusing
+G12-20 | 4 | N | damage numbers bored
+G15-49 | 3 | N | dev log boring
+G11-49 | 3 | N | confusing dialogue
+G09-22 | 4 | N | waiting, slow
+G14-28 | 6 | Y | huge luck number counting
+G03-46 | 5 | N | fun idea, blank panel
+G10-30 | 4 | N | logo, meh
+G11-27 | 4 | N | funny-ish, bit confusing
+G13-10 | 5 | Y | spooky ghost ship
+G17-22 | 7 | Y | rare fish flicker
+G16-30 | 5 | N | tension, weak ending
+G06-30 | 4 | N | comment bait, cringe
+G20-36 | 3 | N | crew joke, meh
+G03-33 | 5 | Y | chest drop, screamed
+G13-15 | 4 | N | tier list, meh
+G18-31 | 5 | Y | red eye blink
+G01-13 | 4 | N | sand jokes, confusing
+G17-04 | 7 | Y | chest tiers plus eye
+G07-16 | 6 | Y | giant boss POV
+G13-43 | 5 | Y | versus fight fun
+G02-30 | 3 | N | rambly
+G11-50 | 3 | N | confusing, please stop
+G17-06 | 6 | Y | sky cracks, big skill
+G12-24 | 6 | Y | montage of all 49
+G08-32 | 4 | N | cringe choice
+G09-05 | 3 | N | text only, meh
+G17-42 | 6 | Y | clam holds rare rod
+G08-49 | 3 | N | dry bait
+G08-25 | 4 | N | same bait
+G03-17 | 6 | Y | 300 chests, rarity badges
+G02-04 | 5 | Y | absurd, eats duck
+G08-35 | 4 | N | rate, quick
+G18-12 | 6 | Y | secret second moon
+G08-18 | 4 | N | rate bait
+G15-14 | 4 | N | pause, unclear
+G13-32 | 5 | Y | whale vs boot guess
+G10-31 | 3 | N | fake leak feels scammy
+G01-10 | 5 | N | bedtime, meh
+G06-22 | 2 | N | bad voice, cringe
+G01-14 | 5 | Y | funny image
+G03-23 | 6 | Y | devil fruit from Trench
+G19-39 | 3 | N | scream cringe
+G07-08 | 2 | N | Dave, nothing happens
+G05-47 | 5 | Y | creepy freeze
+G17-39 | 7 | Y | chest plus galleon reward
+G18-43 | 5 | Y | kraken in wave
+G11-35 | 3 | N | rod chatter, meh
+G03-42 | 3 | N | meh
+G10-37 | 2 | N | Dave bad
+G10-13 | 6 | Y | grade climb reveal
+G20-45 | 5 | Y | fish on deck, funny
+G15-38 | 4 | N | quiz, confusing
+G06-18 | 5 | N | tier list, eye hooks a bit
+G10-17 | 3 | N | Dave, meh
+G10-46 | 4 | N | rate tier, meh
+G04-03 | 6 | Y | x1.5 shown, same cast
+G12-35 | 3 | N | no hook
+G15-08 | 4 | N | choice, cost
+G08-42 | 5 | N | reaction faces, fine
+G19-05 | 7 | Y | chest breathing
+G01-03 | 5 | Y | damage number, still
+G14-26 | 6 | Y | devil fruit wiggle
+G07-48 | 3 | N | ASMR nice, nothing

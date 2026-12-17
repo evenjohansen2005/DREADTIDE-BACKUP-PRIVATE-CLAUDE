@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><title>RARE DEATHS: demo (brief 080, lane B)</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#05070F;overflow:hidden}
+#v{display:block;width:1280px;height:720px}
+#lab{display:none}</style></head><body>
+<canvas id="v" width="1280" height="720"></canvas>
+<canvas id="lab" width="1280" height="720"></canvas>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script><script src="../dojo/labclips.js"></script><script src="../dojo/clips.js"></script><script src="../dojo/clips2.js"></script><script src="../dojo/skills.js"></script>
+<script src="../swarm/s1-blades/kit.js"></script><script src="../swarm/s1-blades/blades_a.js"></script><script src="../swarm/s1-blades/blades_b.js"></script>
+<script src="../swarm/s2-body-powder/kit.js"></script><script src="../swarm/s2-body-powder/items1.js"></script><script src="../swarm/s2-body-powder/items2.js"></script><script src="../swarm/s2-body-powder/items3.js"></script>
+<script src="../swarm/s3-element/kit.js"></script><script src="../swarm/s3-element/elements_a.js"></script><script src="../swarm/s3-element/elements_b.js"></script>
+<script src="../swarm/m1-enemies/m1_cast.js"></script>
+<script src="../parts/p6-splitter/kit.js"></script>
+<script src="deaths.js"></script>
+<script>
+/* keys 1-8 play a death on the next enemy; L toggles the loop (on by default). window.DD is the test hook for run-deaths.js. */
+(function () {
+  'use strict';
+  var cv = document.getElementById('v'), V = cv.getContext('2d'), E = window.DJ, ERR = [];
+  addEventListener('error', function (e) { ERR.push(String(e.message)); });
+  var KK = 2, CAUSE = { cut: 'crit', shatter: 'crit', pin: 'crit', launch: 'overkill', punt: 'overkill', last: 'last', bones: 'plain', balloon: 'plain' };
+  var FOES = [{ id: 'm1_swinger', tier: 'regular', x: 772 }, { id: 'm1_chief', tier: 'elite', x: 862 }, { id: 'm1_gunner', tier: 'regular', x: 952 }, { id: 'm1_brawler', tier: 'regular', x: 1042 }];
+  var BB = {};
+  function figH(f) { if (!f.h) f.h = E.foeH(f.id); return f.h; }
+  function sprBox(h, anim, tick) {   // the sprite's pixel box in its own 200x150 canvas (feet at 100,130)
+    var k = h.id + anim + tick; if (BB[k]) return BB[k]; var c = E.spr(h, anim, tick, true, undefined, ''), d = c.getContext('2d').getImageData(0, 0, 200, 150).data, t = 999, l = 999, r = -1, x, y;
+    for (y = 0; y < 150; y++) for (x = 0; x < 200; x++) if (d[(y * 200 + x) * 4 + 3] > 60) { if (y < t) t = y; if (x < l) l = x; if (x > r) r = x; }
+    return (BB[k] = { t: t, l: l, r: r + 1, b: 130 });
+  }
+  /* body(ctx, x, feetY, o): the enemy's own sprite, drawn the way drawFoe draws it (E.spr frame, x2, feet at 100,130, flip = looks left) */
+  function bodyFor(f) {
+    return function (ctx, x, feetY, o) {
+      o = o || {}; var h = figH(f), anim = o.pose === 'hurt' ? 'hit' : 'idle', tick = o.pose === 'hurt' ? 1 : 0;
+      var img = E.spr(h, anim, tick, true, undefined, o.tint ? 'fill:' + o.tint : '');
+      ctx.save(); if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha; ctx.imageSmoothingEnabled = false;
+      ctx.translate(x, feetY); if (o.rot) ctx.rotate(o.rot); ctx.scale(KK * (o.sx || 1), KK * (o.sy || 1));
+      if (o.clip) { var b = sprBox(h, anim, tick), w = b.r - b.l, hh = b.b - b.t; ctx.beginPath(); ctx.rect(b.l - 100 + o.clip[0] * w, b.t - 130 + o.clip[1] * hh, (o.clip[2] - o.clip[0]) * w, (o.clip[3] - o.clip[1]) * hh); ctx.clip(); }
+      ctx.drawImage(img, -100, -130); ctx.restore();
+    };
+  }
+  function infoFor(f, key, now) {
+    var h = figH(f), b = sprBox(h, 'idle', 0);
+    return { id: f.id + '#' + (f.n || 0), x: f.x, feetY: 500, h: (b.b - b.t) * KK, facing: -1, tier: f.tier, cause: CAUSE[key], dmg: 300, hpMax: 220, body: bodyFor(f), now: now };
+  }
+  /* ---------- the stand-in stage: dusk sky, the moored ship's hull and rail (top at y 330), our deck */
+  function stage(ctx, t) {
+    var g = ctx.createLinearGradient(0, 0, 0, 440); g.addColorStop(0, '#2A1E44'); g.addColorStop(0.7, '#5A3A5E'); g.addColorStop(1, '#8A5A5A'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 440);
+    ctx.fillStyle = '#3A2A3A'; ctx.fillRect(560, 330, 720, 110); ctx.fillStyle = '#4A2E1A'; ctx.fillRect(560, 326, 720, 8); ctx.fillStyle = '#6B4428'; for (var x = 580; x < 1280; x += 60) ctx.fillRect(x, 334, 6, 30);
+    ctx.fillStyle = '#7A5030'; ctx.fillRect(0, 440, 1280, 280); ctx.fillStyle = '#54341C'; for (var y = 452; y < 720; y += 22) ctx.fillRect(0, y, 1280, 2); ctx.fillStyle = '#8E6038'; for (y = 441; y < 720; y += 22) ctx.fillRect(0, y, 1280, 2);
+    ctx.fillStyle = '#4A2E1A'; ctx.fillRect(0, 432, 1280, 10);
+  }
+  function shadow(ctx, x, w) { ctx.fillStyle = 'rgba(10,6,14,0.42)'; ctx.fillRect(x - w, 501, 2 * w, 4); ctx.fillRect(x - w + 6, 505, 2 * w - 12, 2); }
+  function drawFoe(ctx, f, t) {
+    var img = E.spr(figH(f), 'idle', Math.floor(t / 100 + (f.ph || 0)) % 8, true, undefined, ''), bob = Math.round(Math.sin(t / 520 + (f.ph || 0)) * 1.5);
+    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = f.fadeIn === undefined ? 1 : f.fadeIn; ctx.setTransform(KK, 0, 0, KK, f.x, 500 + bob); ctx.drawImage(img, -100, -130); ctx.restore();
+  }
+  function drawHero(ctx, t) { var img = E.spr(E.hero, 'idle', Math.floor(t / 100) % 8, false, E.TRAIL, ''); ctx.save(); ctx.imageSmoothingEnabled = false; shadow(ctx, 400, 22); ctx.setTransform(KK, 0, 0, KK, 400, 500); ctx.drawImage(img, -100, -130); ctx.restore(); }
+  function label(ctx, s) { ctx.save(); ctx.font = "30px 'Jersey 25', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.lineWidth = 5; ctx.strokeStyle = '#140C1C'; ctx.strokeText(s, 24, 20); ctx.fillStyle = '#FFE2A0'; ctx.fillText(s, 24, 20); ctx.restore(); }
+  /* one whole frame: every enemy idle except those with a running death */
+  function frame(ctx, t, title) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); stage(ctx, t); drawHero(ctx, t);
+    FOES.forEach(function (f) { if (!f.d) { shadow(ctx, f.x - 4, 22); drawFoe(ctx, f, t); } });
+    FOES.forEach(function (f) { if (f.d) { try { f.d.draw(ctx, t - f.d.t0, f.d.info); } catch (e) { ERR.push(f.d.key + ': ' + e); f.d = null; } } });
+    label(ctx, title || 'RARE DEATHS  keys 1-8, L = loop');
+  }
+  /* ---------- live loop */
+  var LIVE = { loop: true, next: 0, k: 0, slot: 0, title: '' }, t0 = performance.now(), hold = false;
+  function play(k, slot, t) {
+    var key = EXT.death.list[k].key, f = FOES[slot === undefined ? (LIVE.slot++ % 4) : slot]; f.n = (f.n || 0) + 1;
+    var info = infoFor(f, key, t), d = EXT.death.make(key, info); d.t0 = t; d.info = info; f.d = d; f.fadeIn = undefined; LIVE.title = (k + 1) + '. ' + d.name + '  (' + info.cause + ', ' + d.ms + ' ms)';
+    return d;
+  }
+  function tick() {
+    if (!hold) {
+      var t = performance.now() - t0;
+      FOES.forEach(function (f) { if (f.d && t - f.d.t0 > f.d.ms) { f.d = null; f.back = t + 300; f.fadeIn = 0; } if (f.back !== undefined) { f.fadeIn = Math.min(1, Math.max(0, (t - f.back) / 250)); if (f.fadeIn >= 1) { f.back = undefined; f.fadeIn = undefined; } } });
+      if (LIVE.loop && t >= LIVE.next) { play(LIVE.k++ % 8, undefined, t); LIVE.next = t + 1400; }
+      frame(V, t, LIVE.title || undefined);
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= 8) { play(n - 1, undefined, performance.now() - t0); LIVE.next = performance.now() - t0 + 1400; } if (e.key === 'l' || e.key === 'L') LIVE.loop = !LIVE.loop; });
+  /* ---------- test hook */
+  var tc = document.createElement('canvas'); tc.width = 1280; tc.height = 720; var TC = tc.getContext('2d');
+  window.DD = {
+    ready: false, errors: function () { return ERR.slice(); }, list: function () { return EXT.death.list; },
+    hold: function (v) { hold = !!v; FOES.forEach(function (f) { f.d = null; f.fadeIn = undefined; f.back = undefined; }); },
+    /* draw the full frame of death k on enemy slot at death time tMs (the world clock frozen at 2000 + tMs) */
+    render: function (k, slot, tMs) { var f = FOES[slot]; if (!f.d || f.d.k !== k || f.d.slot !== slot || tMs === 0) { FOES.forEach(function (q) { q.d = null; }); var d = play(k, slot, 2000); d.k = k; d.slot = slot; } frame(V, 2000 + tMs, LIVE.title); return true; },
+    /* the death alone on a clear canvas: the box of its painted pixels (alpha > 8) */
+    bounds: function (k, slot, tMs, fresh) { var f = FOES[slot], key = EXT.death.list[k].key; if (fresh || !DD._b || DD._b.k !== k || DD._b.slot !== slot) { var info = infoFor(f, key, 0); DD._b = { k: k, slot: slot, d: EXT.death.make(key, info), info: info }; }
+      TC.setTransform(1, 0, 0, 1, 0, 0); TC.clearRect(0, 0, 1280, 720); DD._b.d.draw(TC, tMs, DD._b.info);
+      var px = TC.getImageData(0, 0, 1280, 720).data, t = 9999, b = -1, l = 9999, r = -1, x, y; for (y = 0; y < 720; y++) for (x = 0; x < 1280; x++) if (px[(y * 1280 + x) * 4 + 3] > 8) { if (y < t) t = y; if (y > b) b = y; if (x < l) l = x; if (x > r) r = x; }
+      return { t: t, b: b, l: l, r: r }; },
+    pickStats: function (n) {   // the odds and the 2500 ms gap, on fake infos
+      var f = FOES[0], out = {}; ['crit', 'overkill', 'last', 'plain'].forEach(function (c) { var hit = 0; for (var i = 0; i < n; i++) { EXT.death.reset(); var inf = infoFor(f, 'cut', 0); inf.cause = c; if (EXT.death.pick(inf)) hit++; } out[c] = hit / n; });
+      EXT.death.reset(); var inf = infoFor(f, 'cut', 0); inf.cause = 'last'; var a = !!EXT.death.pick(inf); inf.now = 2400; var b = !!EXT.death.pick(inf); inf.now = 2600; var c2 = !!EXT.death.pick(inf);
+      inf.tier = 'boss'; inf.now = 99999; var bo = !!EXT.death.pick(inf); EXT.death.reset();
+      out.gap = { at0: a, at2400: b, at2600: c2 }; out.boss = bo; return out; }
+  };
+  window.PEOPLE.ready(function () { try { if (window.M1CAST) window.M1CAST.install(); } catch (e) { ERR.push('m1: ' + e); }
+    E.boot(function () { FOES.forEach(function (f, i) { f.ph = i * 1.7; figH(f); }); (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { DD.ready = true; requestAnimationFrame(tick); }); }); });
+})();
+</script>
+</body></html>

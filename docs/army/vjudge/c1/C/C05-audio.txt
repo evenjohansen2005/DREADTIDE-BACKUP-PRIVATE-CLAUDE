@@ -1,0 +1,6 @@
+C05: length 6.8 s; loudness I:         -16.5 LUFS Peak:       -1.4 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.70- 1.62 s: I caught a goldfish.
+ 2.56- 3.46 s: It's looking at me.
+ 3.98- 5.30 s: Goldfish don't look at people.
+ 5.32- 6.76 s: [explosion]

@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LOOP A proof: the crew fights</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2');font-display:block}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace;color:#fff;user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;background:#123}
+#cv{position:absolute;left:-2px;top:0;width:1284px;height:720px;image-rendering:pixelated}
+#fx{position:absolute;inset:0;pointer-events:none}
+.t{position:absolute;white-space:nowrap;text-shadow:2px 2px 0 #05070F,-2px 2px 0 #05070F,2px -2px 0 #05070F,-2px -2px 0 #05070F,0 2px 0 #05070F,0 -2px 0 #05070F,2px 0 0 #05070F,-2px 0 0 #05070F;transform:translate(-50%,-50%);animation:rise .8s ease-out forwards}
+@keyframes rise{0%{margin-top:6px;opacity:0}12%{margin-top:0;opacity:1}75%{opacity:1}100%{margin-top:-34px;opacity:0}}
+.tag{position:absolute;transform:translate(-50%,-100%);padding:1px 8px 2px;font-size:22px;color:#05070F;border:3px solid #05070F;animation:tag 1s ease-out forwards;white-space:nowrap}
+@keyframes tag{0%{margin-top:10px;opacity:0}10%{margin-top:0;opacity:1}80%{opacity:1}100%{opacity:0}}
+.plate{position:absolute;background:#0E1630;border:3px solid #05070F;box-shadow:inset 0 0 0 2px #2A3A6A}
+.card{position:absolute;top:596px;width:194px;height:112px;background:#0E1630;border:3px solid #05070F;box-shadow:inset 0 0 0 2px #2A3A6A;cursor:pointer}
+.card.sel,.bench.sel{box-shadow:inset 0 0 0 3px #fff}
+.card .slot{position:absolute;left:8px;top:2px;font-size:17px;color:#8FA3D8;letter-spacing:1px}
+.card .bust{position:absolute;left:8px;top:24px;width:56px;height:56px;background:#1B2750;border:2px solid #05070F}
+.card .nm{position:absolute;left:74px;top:18px;font-size:27px;line-height:27px}
+.card .job{position:absolute;left:74px;top:45px;font-size:18px;padding:0 6px;color:#05070F}
+.card .did{position:absolute;left:74px;top:68px;font-size:16px;color:#C9D4F5;white-space:nowrap}
+.card .bar{position:absolute;left:8px;right:8px;bottom:6px;height:14px;background:#05070F}
+.card .bar i{position:absolute;left:2px;top:2px;bottom:2px;width:0}
+.card .mv{position:absolute;left:12px;bottom:5px;font-size:15px;color:#fff;mix-blend-mode:difference}
+.card.down{filter:grayscale(1) brightness(.7)}
+.card.fire{animation:fire .35s}
+@keyframes fire{0%{transform:translateY(-10px);filter:brightness(2)}100%{transform:none;filter:none}}
+.bench{position:absolute;top:622px;width:56px;height:86px;cursor:pointer;background:#0E1630;border:3px solid #05070F;box-shadow:inset 0 0 0 2px #2A3A6A;text-align:center;font-size:14px;line-height:14px;color:#C9D4F5}
+.bench canvas{display:block}
+.btn{position:absolute;cursor:pointer;background:#16224A;border:3px solid #05070F;box-shadow:inset 0 0 0 2px #2A3A6A;text-align:center;font-size:22px;line-height:30px;height:32px}
+.btn.on{background:#FFC53C;color:#05070F}
+#call{position:absolute;left:1098px;top:596px;width:170px;height:112px;background:#16224A;border:3px solid #05070F;box-shadow:inset 0 0 0 2px #2A3A6A;cursor:pointer;text-align:center}
+#call b{display:block;font-weight:400;font-size:34px;line-height:34px;margin-top:14px;color:#6E7DA8}
+#call small{display:block;font-size:17px;color:#8FA3D8;margin-top:2px}
+#call .m{position:absolute;left:10px;right:10px;bottom:10px;height:16px;background:#05070F}
+#call .m i{position:absolute;left:2px;top:2px;bottom:2px;background:#19C7B6;width:0}
+#call.ready{background:#FFC53C;animation:pulse .5s infinite alternate}#call.ready b{color:#05070F}#call.ready small{color:#05070F}
+@keyframes pulse{to{box-shadow:inset 0 0 0 2px #fff,0 0 0 4px #FFC53C}}
+#big{position:absolute;left:0;right:0;top:214px;text-align:center;font-size:92px;color:#FFC53C;pointer-events:none;opacity:0;text-shadow:5px 5px 0 #05070F,-3px -3px 0 #05070F,3px -3px 0 #05070F,-3px 3px 0 #05070F}
+#big.go{animation:big 1.3s ease-out}
+@keyframes big{0%{opacity:0;transform:scale(1.7)}12%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+#toast{position:absolute;left:340px;width:600px;top:150px;text-align:center;font-size:30px;pointer-events:none}
+#toast div{display:inline-block;margin:2px;padding:2px 14px;background:#FFC53C;color:#05070F;border:3px solid #05070F;animation:toast 3.2s forwards}
+@keyframes toast{0%{opacity:0;transform:translateY(12px)}6%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+#loss{position:absolute;left:390px;top:230px;width:500px;background:#0E1630;border:4px solid #05070F;box-shadow:inset 0 0 0 3px #C9383C;text-align:center;padding:12px 0 16px;display:none}
+#loss h2{margin:0;font-weight:400;font-size:40px;color:#FF8A7A}#loss p{margin:4px 20px;font-size:22px;color:#C9D4F5}
+#loss .do{display:inline-block;margin-top:8px;padding:4px 18px;background:#FFC53C;color:#05070F;font-size:26px;border:3px solid #05070F;cursor:pointer}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="stage">
+  <canvas id="cv" width="428" height="240"></canvas>
+  <div id="fx"></div>
+  <!-- top left: you -->
+  <div class="plate" style="left:12px;top:10px;width:330px;height:72px">
+    <div style="position:absolute;left:10px;top:2px;font-size:20px;color:#19C7B6">YOU <span style="color:#fff">K0RSAIR</span> <span id="lifeTxt" style="float:right;margin-left:60px;color:#C9D4F5"></span></div>
+    <div style="position:absolute;left:10px;top:26px;width:310px;height:16px;background:#05070F"><i id="life" style="position:absolute;left:2px;top:2px;bottom:2px;background:#19C7B6;width:100%"></i></div>
+    <div style="position:absolute;left:10px;top:44px;font-size:21px;white-space:nowrap"><span style="color:#FFC53C" id="beli">0</span> <span style="color:#8FA3D8">BELI</span> &nbsp;<span id="bpm" style="color:#FFC53C">0</span> <span style="color:#8FA3D8">/ MIN</span> &nbsp;<span id="kpm">0</span> <span style="color:#8FA3D8">KILLS / MIN</span></div>
+  </div>
+  <!-- top middle: the island, the five waves, THIS wave's one problem -->
+  <div class="plate" style="left:392px;top:10px;width:496px;height:98px;text-align:center">
+    <div id="isl" style="font-size:26px;line-height:28px"></div>
+    <div id="pips" style="height:16px;margin-top:1px"></div>
+    <div id="prob" style="font-size:24px;line-height:26px;margin-top:3px"></div>
+    <div id="ans" style="font-size:20px;line-height:22px"></div>
+  </div>
+  <!-- top right: proof controls -->
+  <div id="isl0" class="btn" style="left:938px;top:10px;width:106px">DOCK</div><div id="isl1" class="btn" style="left:1050px;top:10px;width:106px">FAIR</div><div id="isl2" class="btn" style="left:1162px;top:10px;width:106px">ARMADA</div>
+  <div id="bossBtn" class="btn" style="left:938px;top:50px;width:218px">FIGHT BOSS</div><div id="spd" class="btn" style="left:1162px;top:50px;width:106px">SPEED x1</div>
+  <div id="autoBtn" class="btn on" style="left:1098px;top:556px;width:164px">AUTO IS ON</div>
+  <!-- the line that explains a mate -->
+  <div id="tip" style="position:absolute;left:12px;top:566px;width:1076px;height:24px;overflow:hidden;white-space:nowrap;font-size:20px;line-height:24px;color:#C9D4F5;background:rgba(5,7,15,.6);padding-left:6px"></div>
+  <div style="position:absolute;left:534px;top:316px;width:48px;text-align:center;font-size:20px;line-height:20px;background:#19C7B6;color:#05070F;border:3px solid #05070F">YOU</div>
+  <div class="plate" style="left:12px;top:86px;width:330px;height:26px"><div id="wpn" style="position:absolute;left:10px;top:0;font-size:20px;line-height:26px;white-space:nowrap"></div></div>
+  <div id="cards"></div>
+  <div style="position:absolute;left:800px;top:600px;font-size:18px;color:#8FA3D8;text-shadow:2px 2px 0 #05070F">BENCH: TAP A MATE, THEN A SLOT</div>
+  <div id="call"><b>ALL HANDS!</b><small>captain's call</small><div class="m"><i></i></div></div>
+  <div id="toast"></div><div id="big"></div>
+  <div id="loss"><h2 id="lossH"></h2><p id="lossP"></p><div class="do" id="lossDo"></div></div>
+  <div id="flash"></div>
+</div>
+<script src="../../../../shared/state.js"></script>
+<script src="../../../../shared/people.js"></script>
+<script src="../core.js"></script>
+<script src="proof.js"></script>
+</body></html>

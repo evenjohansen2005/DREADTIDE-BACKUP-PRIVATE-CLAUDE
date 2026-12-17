@@ -1,0 +1,100 @@
+G13-26 | 6 | Y | pearls stolen, funny premise
+G04-01 | 6 | Y | line dropping, depths look real
+G06-50 | 4 | N | comments as fish, confusing
+G07-26 | 3 | N | cat legend, meh
+G04-39 | 6 | Y | ghost ship chase, tense
+G09-25 | 5 | N | day one vs now, okay
+G04-25 | 6 | Y | perfect hook clang satisfies
+G10-33 | 5 | N | lock icon, tease, want rows
+G12-13 | 5 | N | aura hum, slow loop
+G14-09 | 6 | Y | ten skills, boss dies
+G05-02 | 6 | Y | sea silent, eye blinks
+G10-18 | 7 | Y | Abyss fish looked back
+G14-31 | 6 | Y | sea split, crew fine
+G15-04 | 4 | N | count tentacles, eh
+G01-34 | 3 | N | testing, lost, dull
+G17-01 | 7 | Y | mythical reel, pearls worse
+G06-12 | 4 | N | bad voice, confusing
+G19-01 | 5 | Y | Maw looks back, fine
+G16-32 | 4 | N | sentient boot, mild
+G09-30 | 2 | N | ASMR, nothing happens
+G16-50 | 3 | N | logo fight, cringe
+G06-19 | 4 | N | comment fight, confusing
+G15-26 | 3 | N | pick a boarder, no
+G09-17 | 5 | N | rainbow fish, untested joke
+G04-23 | 6 | Y | red eye in reflection
+G15-24 | 3 | N | testing, not exciting
+G03-15 | 7 | Y | Maw takes hook, reel screams
+G17-14 | 5 | Y | eclipse whale, rating joke
+G18-38 | 5 | N | name rule, confusing
+G20-27 | 4 | N | luck ranking, long
+G01-18 | 8 | Y | luck counter, 26 million reveal
+G06-09 | 7 | Y | chest climb to Calamity, suspense
+G11-36 | 4 | N | rod tier list, slow
+G13-23 | 4 | N | crew count, meh
+G06-20 | 3 | N | gold comment, flat
+G15-29 | 4 | N | count cracks, meh
+G17-44 | 5 | N | logo clue, dull whisper
+G06-17 | 5 | N | coral rod price, fine
+G03-39 | 7 | Y | five chests, one per tier
+G11-44 | 3 | N | menu ship, confusing
+G03-11 | 5 | N | giant fish, meh
+G14-24 | 7 | Y | Sea King mid-cast, big
+G11-38 | 4 | N | secret spot, nothing shown
+G13-47 | 5 | N | second eye, dev log meh
+G19-14 | 6 | Y | Galleon behind us, tense
+G17-07 | 6 | Y | lamps out, crack, good mix
+G01-17 | 8 | Y | Mythical climb, crew freezes
+G17-36 | 5 | N | round four, quit question
+G19-02 | 6 | Y | 12800 scream, big number
+G02-06 | 3 | N | hits desk, cringe
+G12-05 | 4 | N | lantern out, too short
+G04-19 | 3 | N | crate meme, flat
+G13-27 | 6 | Y | Maw wants cut, prism rod
+G01-01 | 6 | Y | sea splits, bored crew
+G16-03 | 5 | N | hat story, weird
+G17-13 | 6 | Y | Tide Breaker vs Galleon
+G05-18 | 5 | N | stone face island, ok
+G02-24 | 3 | N | door rambling, confusing
+G03-27 | 4 | N | luck as fish, confusing
+G07-01 | 6 | Y | POV one more wave, funny
+G17-09 | 5 | N | rod tier list again
+G01-28 | 6 | Y | giant fish drags ship
+G02-49 | 5 | N | fish blinks, weird
+G05-33 | 6 | Y | water flat, Sea King awake
+G17-34 | 4 | N | lights out, short
+G08-23 | 3 | N | pearl rating, dull
+G11-06 | 5 | N | fourth wall crack, ok
+G07-41 | 7 | Y | black hole chest, bigger
+G12-23 | 4 | N | glaive glide, loop
+G20-25 | 5 | N | Mister Murk question, meh
+G02-07 | 5 | N | rod ladder, cheap
+G01-16 | 6 | Y | Hoard, three captains, intrigue
+G01-40 | 4 | N | idle boss layout, meh
+G20-22 | 5 | N | galleon waiting, slow
+G09-07 | 5 | N | fish count dev log, slow
+G06-43 | 5 | N | Sea King pearls, ok
+G01-45 | 6 | Y | prism rod on Warden, funny
+G11-09 | 4 | N | bamboo vs prism, flat
+G11-28 | 5 | N | Maw in my spot, sock joke
+G19-36 | 7 | Y | Maw on deck, crew horror
+G02-32 | 4 | N | old beacon bell, meh
+G09-49 | 5 | N | skill text mistakes, cute
+G12-38 | 3 | N | coin counter, flat
+G10-02 | 5 | N | unfinished stage, whisper
+G04-29 | 4 | N | crew flinch, meh
+G12-30 | 4 | N | bell and ghost, flat
+G18-06 | 6 | Y | tiny face in lure, curious
+G16-37 | 4 | N | sky falls text, confusing
+G15-16 | 4 | N | damage pause, meh
+G11-01 | 5 | N | too-lucky chest meme
+G20-07 | 4 | N | fake news crab, cringe
+G17-02 | 6 | Y | Maw bites first cast
+G11-12 | 4 | N | pick one, begging feel
+G14-35 | 5 | N | Galleon behind, meh
+G19-35 | 6 | Y | whale looks through cracks
+G12-16 | 5 | N | fifty chests, counter climbs
+G07-45 | 4 | N | why do I look like this
+G06-01 | 4 | N | comment names boss, begging
+G05-24 | 6 | Y | rainbow fish slow, quiet
+G14-16 | 3 | N | testing broke, meh

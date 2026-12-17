@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>deckboss lineup</title>
+<style>html,body{margin:0;background:#111}canvas{display:block;image-rendering:pixelated}</style></head><body>
+<canvas id="c" width="1280" height="1200"></canvas>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script><script src="bosses.js"></script>
+<script>
+// lineup: the real deck (captured from the fight page) at 2x with the captain, WREN, SORREL and both bosses; below: the bosses at 4x. ?st=1 stage II, ?tell=1
+var Q = new URLSearchParams(location.search), st = +(Q.get('st') || 0), tell = +(Q.get('tell') || 0);
+var cv = document.getElementById('c'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+var img = new Image(); img.src = 'world.png';
+img.onload = function () { PEOPLE.ready(function (P) {
+  var a = document.createElement('canvas'); a.width = 640; a.height = 360; var x = a.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(img, 0, 0);
+  var cap = P.avatar(), wren = P.crewmate('wren'), sor = P.crewmate('sorrel');
+  P.draw(x, sor, 107, 247, { anim: 'idle', tick: 3 }); P.draw(x, wren, 150, 247, { anim: 'idle', tick: 1 }); P.draw(x, cap, 200, 250, { anim: 'idle', tick: 0 });
+  BOSSES.king.draw(x, 320, 250, { t: 0, stage: st, tell: tell }); BOSSES.duchess.draw(x, 465, 250, { t: 0, stage: st, tell: tell, act: { ports: st ? [1,1,1,1] : [0, 0.5, 1, 1], crack: st } });
+  g.drawImage(a, 0, 0, 1280, 720);
+  g.drawImage(a, 260, 64, 170, 192, 0, 720, 510, 576); g.drawImage(a, 400, 64, 130, 192, 520, 720, 390, 576);
+  window.READY = true; }); };
+</script></body></html>

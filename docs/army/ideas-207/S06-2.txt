@@ -1,0 +1,100 @@
+G16-26 | 6 | N | sea king joke, slow start
+G07-03 | 6 | Y | creepy abyss freeze, boring fishing
+G16-13 | 5 | Y | ghost ship cool, story thin
+G02-46 | 7 | Y | big number, dry fish joke
+G10-03 | 5 | Y | split sea looks good, testing lame
+G06-23 | 4 | N | asmr fishing, nothing happens
+G08-06 | 4 | N | star system confusing, no hook
+G16-09 | 5 | N | rod ladder cool, slow
+G20-38 | 4 | N | dev log, boring blink
+G03-25 | 6 | Y | grade roll satisfying
+G10-12 | 5 | Y | eclipse whale cool, text confusing
+G02-47 | 4 | N | snack joke random
+G02-13 | 7 | Y | creepy eyeless fish, horror
+G10-32 | 6 | Y | chest climb tension
+G17-40 | 5 | N | deadpan bit, nothing lands
+G11-21 | 6 | N | fish punchline funny, fast
+G10-16 | 6 | Y | luck counter pops
+G04-26 | 6 | Y | eye at end creepy
+G15-07 | 4 | N | quiz, makes me think
+G09-34 | 3 | N | tester review boring
+G02-22 | 4 | N | rambling, too wordy
+G07-42 | 5 | N | spreadsheet hat funny-ish
+G19-32 | 7 | Y | huge kraken, good scale
+G04-08 | 4 | N | boot joke meh
+G09-11 | 3 | N | testing format cringe, pearls boring
+G01-22 | 4 | N | bamboo rod, cringe-ish
+G13-20 | 7 | Y | lighthouse turning, creepy
+G14-17 | 6 | Y | boss hit good, testing cringe
+G18-13 | 5 | N | leak bit, weapon ok
+G07-30 | 5 | N | split screen, plain
+G08-30 | 5 | Y | sound gimmick cool
+G07-07 | 4 | N | question, no pop
+G06-35 | 3 | N | math, boring
+G01-27 | 6 | Y | rainbow fish pops, cat funny
+G17-26 | 6 | Y | talking fruit funny
+G04-50 | 8 | Y | red eye creepy, want lore
+G14-02 | 5 | N | text only, boring
+G18-44 | 5 | N | tease, meh
+G09-33 | 6 | Y | hook to sword transition
+G05-25 | 7 | Y | giant fish, good silence
+G11-02 | 5 | N | sea panic joke, cute
+G02-29 | 7 | Y | creepy pearl, want more
+G09-36 | 6 | Y | sea king scale, testing lame
+G05-10 | 7 | Y | ghost candle creepy
+G08-16 | 6 | Y | bad chest luck funny
+G17-31 | 6 | Y | shockwave freeze looks good
+G14-20 | 5 | N | rod knows, ok joke
+G13-16 | 5 | N | poll, okay
+G07-17 | 7 | Y | creepy face, short
+G16-18 | 4 | N | silly, weird
+G03-37 | 6 | Y | reveal tension
+G05-41 | 6 | Y | staring contest, decent
+G01-50 | 3 | N | logo explain, too long
+G04-10 | 6 | Y | sudden big fish
+G06-34 | 4 | N | choice, no visual
+G19-31 | 5 | Y | logo watching, mild
+G01-43 | 6 | Y | two bosses clash, funny
+G13-30 | 5 | Y | line tension, rod breaking
+G14-50 | 5 | N | counter fine, testing lame
+G08-11 | 6 | Y | black hole vortex
+G08-08 | 4 | N | silly pick, no hook
+G02-12 | 6 | Y | cut fish eye, gross
+G11-39 | 4 | N | random, weird
+G18-42 | 5 | Y | fish lid funny
+G16-02 | 7 | Y | creepy line, bucket reveal
+G14-15 | 3 | N | comment bait, begging
+G05-49 | 7 | Y | jump scare, I'd watch
+G17-23 | 4 | N | wall joke, meh
+G17-33 | 7 | Y | volley looks epic
+G09-40 | 4 | N | fail joke, meh
+G10-40 | 6 | Y | secret, creepy
+G10-24 | 5 | Y | big number, slight hype
+G02-15 | 6 | Y | cousin fish weird funny
+G14-33 | 8 | Y | blackout eyes, cinematic
+G12-40 | 4 | N | tea in storm, boring
+G09-29 | 5 | N | relatable, flat
+G15-13 | 3 | N | spot game, boring
+G07-04 | 5 | N | near miss, meh
+G20-17 | 7 | Y | clean sea split, cool
+G17-47 | 5 | N | patch notes text, meh
+G13-24 | 7 | Y | pearls turn, creepy
+G13-03 | 7 | Y | carved face, lore creepy
+G18-15 | 7 | Y | horror voice, good
+G06-13 | 4 | N | scroll for luck, begging
+G05-29 | 5 | N | eyeless fish, low hook
+G07-24 | 4 | N | meh pick
+G15-23 | 5 | N | black ending fine, testing lame
+G17-29 | 5 | N | crabs in suits, funny
+G13-13 | 6 | Y | drowned bell creepy
+G17-28 | 4 | N | tier list, meh
+G02-45 | 4 | N | logo fight, weird
+G07-44 | 5 | N | game asked me sit, funny
+G12-48 | 2 | N | scroll bait, insulting
+G01-06 | 5 | Y | number joke, ok
+G07-50 | 4 | N | challenge, slow
+G09-47 | 4 | N | mix confusing
+G07-46 | 3 | N | comment reply, dull
+G01-33 | 6 | Y | crate talks, ghost fish
+G07-43 | 5 | Y | grade roll, fine
+G06-27 | 4 | N | name banner, begging

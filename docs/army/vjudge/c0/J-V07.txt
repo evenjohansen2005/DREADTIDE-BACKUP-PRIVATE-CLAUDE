@@ -1,0 +1,9 @@
+T5 | END | 7 | 8 | Y | Y | wait is it calamity?? i guess 26 million | Big number ticking, rare chest reveal. Ending plain.
+K3 | END | 7 | 7 | N | N | the mimic chest one, i'm getting it!!! | Pixel weapons, rarity ladder hooks you. Dull ending.
+W6 | 16.5 | 5 | 6 | N | N | the number kept changing lol | Kraken drama and big numbers. Way too long, repeats.
+Q4 | END | 8 | 8 | Y | Y | which skill does 99999?? 15 skills pls | Huge damage numbers every second, pixel skills. Slow ending.
+M8 | 3.8 | 7 | 5 | N | N | the lantern maw is a 10/10 obviously | Boss rating idea is fun. Slow repeated frames.
+R7 | END | 9 | 8 | Y | Y | 26 MILLION LUCK?? how | Numbers rocket up, sea eye hooks. Fishing bit confuses.
+B2 | 0.5 | 5 | 5 | N | N | what is under the water?? | Creepy eye and too late bit. Dark empty opening.
+BEST | R7 | Numbers climb fast from 3,518 to 26 million under a glowing eye
+FIX | B2 | Show the eye and TOO LATE reveal in the first second

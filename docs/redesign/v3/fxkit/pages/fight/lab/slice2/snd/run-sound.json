@@ -1,0 +1,116 @@
+{
+ "url": "http://127.0.0.1:8765/fxkit/pages/fight/lab/slice2/index.html",
+ "secs": 90,
+ "ctxBeforeClick": "none",
+ "ctxAfter": "running",
+ "loaded": "46/46",
+ "vol": {
+  "master": 0.7,
+  "music": 0.5,
+  "sfx": 0.8
+ },
+ "bossEvents": 2,
+ "counts": {
+  "enemyhit": 17,
+  "gun": 12,
+  "cutlass": 32,
+  "enemydeath": 16,
+  "cleared": 7,
+  "coin": 19,
+  "sig_keel": 7,
+  "band": 12,
+  "heal": 7,
+  "sig_smoke": 3,
+  "dodge": 1,
+  "sig_moon": 2,
+  "fincut": 8,
+  "levelup": 2,
+  "crit": 4,
+  "boss_land": 1,
+  "boss_swing": 4,
+  "boss_impact": 8,
+  "boss_chainthrow": 4,
+  "boss_yank": 2,
+  "boss_roar2": 1,
+  "thunder_far": 4,
+  "boss_drag": 2,
+  "boss_roar3": 1,
+  "boss_slamcharge": 1,
+  "boss_slamimpact": 1,
+  "thunder_near": 3,
+  "death_cut": 1,
+  "death_pieces": 1,
+  "click": 1
+ },
+ "triggers": 184,
+ "maxVoices": 6,
+ "dropped": 0,
+ "sameBlocked": 4,
+ "thinned": 0,
+ "missing": [],
+ "ducks": 21,
+ "errors": {
+  "page": 0,
+  "console": 0,
+  "request": 0,
+  "loop": 0,
+  "list": []
+ },
+ "clickProbe": "1 click on h-pl h-chip x-chipbtn up",
+ "notSeen": [
+  "sig_sky",
+  "death_splash",
+  "counter",
+  "defeat"
+ ],
+ "mix": {
+  "integratedLUFS": -18.3,
+  "truePeak_dBFS": -1.5,
+  "inTarget": true
+ },
+ "loudest": [
+  {
+   "t": 73.3,
+   "M": -10.4,
+   "cause": [
+    "death_pieces@72.38",
+    "sig_smoke@72.94",
+    "band@72.94",
+    "thunder_far@72.13"
+   ]
+  },
+  {
+   "t": 64.2,
+   "M": -12.2,
+   "cause": [
+    "boss_slamimpact@64.03",
+    "boss_slamcharge@63.05",
+    "thunder_far@63.87"
+   ]
+  },
+  {
+   "t": 24.4,
+   "M": -13.2,
+   "cause": [
+    "sig_moon@23.97",
+    "band@23.97"
+   ]
+  },
+  {
+   "t": 37.2,
+   "M": -13.3,
+   "cause": [
+    "sig_smoke@36.77",
+    "band@36.77"
+   ]
+  },
+  {
+   "t": 20.9,
+   "M": -13.4,
+   "cause": [
+    "sig_smoke@20.47",
+    "band@20.47"
+   ]
+  }
+ ]
+}

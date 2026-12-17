@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>K2 ONE TAKE: the Kraken's chest climbs to CALAMITY</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#03040A;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#film{width:1280px;height:720px;image-rendering:pixelated;display:block;background:#03040A}
+#loading{position:absolute;left:0;top:330px;width:1280px;text-align:center;font-size:40px;color:#8FA0B8}
+</style></head><body>
+<div id="stage"><canvas id="film" width="1280" height="720"></canvas><div id="loading">loading the sea...</div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../art/seaking/sculpt.js"></script><script src="../../art/seaking/kit.js"></script>
+<script src="../../chest/chests.js"></script>
+<script src="../../chest/kraken.js"></script>
+<script src="film.js"></script>
+</body></html>

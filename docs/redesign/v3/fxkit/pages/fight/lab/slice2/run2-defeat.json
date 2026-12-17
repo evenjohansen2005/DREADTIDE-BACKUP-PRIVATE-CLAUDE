@@ -1,0 +1,187 @@
+{
+ "cases": [
+  {
+   "label": "auto wave 3",
+   "auto": true,
+   "blowToPanel_ms": 1063,
+   "rows": [
+    "0:14",
+    "6",
+    "0",
+    "1,341",
+    "150",
+    "1"
+   ],
+   "stats": {
+    "time": "0:14",
+    "dps": 80,
+    "kills": 6,
+    "dealt": 1341,
+    "taken": 395,
+    "big": 150,
+    "skills": 1
+   },
+   "sum": {
+    "wave": 3,
+    "newBest": true,
+    "prevBest": 0,
+    "by": "KEG CUTLASS"
+   },
+   "rowsOk": true,
+   "want": [
+    "0:14",
+    null,
+    null,
+    "1,341",
+    "150",
+    "1"
+   ],
+   "manualHeld8s": null,
+   "restarted": true,
+   "restartWave": 1,
+   "wantWave": 1,
+   "fullHp": true,
+   "after": {
+    "wave": 1,
+    "hp": 1000,
+    "max": 1000,
+    "crew": [
+     "220/220",
+     "220/220"
+    ],
+    "cards": [
+     46,
+     44,
+     43,
+     41
+    ]
+   },
+   "took_s": 9.24,
+   "ok": true
+  },
+  {
+   "label": "auto boss",
+   "auto": true,
+   "blowToPanel_ms": 1061,
+   "rows": [
+    "0:38",
+    "12",
+    "0",
+    "3,338",
+    "264",
+    "6"
+   ],
+   "stats": {
+    "time": "0:38",
+    "dps": 91,
+    "kills": 12,
+    "dealt": 3338,
+    "taken": 1008,
+    "big": 264,
+    "skills": 6
+   },
+   "sum": {
+    "wave": 5,
+    "newBest": true,
+    "prevBest": 3,
+    "by": "THE HARBOUR WARDEN THE WARDEN'S ANCHOR"
+   },
+   "rowsOk": true,
+   "want": [
+    "0:38",
+    null,
+    null,
+    "3,338",
+    "264",
+    "6"
+   ],
+   "manualHeld8s": null,
+   "restarted": true,
+   "restartWave": 1,
+   "wantWave": 1,
+   "fullHp": true,
+   "after": {
+    "wave": 1,
+    "hp": 1210,
+    "max": 1210,
+    "crew": [
+     "220/220",
+     "220/220"
+    ],
+    "cards": [
+     46,
+     44,
+     43,
+     41
+    ]
+   },
+   "took_s": 9.277,
+   "ok": true
+  },
+  {
+   "label": "manual",
+   "auto": false,
+   "blowToPanel_ms": 1062,
+   "rows": [
+    "0:04",
+    "3",
+    "0",
+    "362",
+    "99",
+    "0"
+   ],
+   "stats": {
+    "time": "0:04",
+    "dps": 72,
+    "kills": 3,
+    "dealt": 362,
+    "taken": 82,
+    "big": 99,
+    "skills": 0
+   },
+   "sum": {
+    "wave": 2,
+    "newBest": false,
+    "prevBest": 5,
+    "by": "SWINGER CUTLASS"
+   },
+   "rowsOk": true,
+   "want": [
+    "0:04",
+    null,
+    null,
+    "362",
+    "99",
+    "0"
+   ],
+   "manualHeld8s": true,
+   "restarted": true,
+   "restartWave": 1,
+   "wantWave": 1,
+   "fullHp": true,
+   "after": {
+    "wave": 1,
+    "hp": 1210,
+    "max": 1210,
+    "crew": [
+     "220/220",
+     "220/220"
+    ],
+    "cards": [
+     46,
+     44,
+     43,
+     41
+    ]
+   },
+   "took_s": 9.467,
+   "ok": true
+  }
+ ],
+ "errors": [],
+ "bad": {
+  "pageerror": [],
+  "console": [],
+  "failed": []
+ }
+}

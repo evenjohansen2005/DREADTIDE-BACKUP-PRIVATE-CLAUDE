@@ -1,0 +1,90 @@
+{
+ "arrivals": [
+  {
+   "i": 0,
+   "tier": "regular",
+   "kind": "rope",
+   "ms": 700
+  },
+  {
+   "i": 1,
+   "tier": "regular",
+   "kind": "plank",
+   "ms": 980
+  },
+  {
+   "i": 2,
+   "tier": "regular",
+   "kind": "jump",
+   "ms": 960
+  },
+  {
+   "i": 3,
+   "tier": "regular",
+   "kind": "rope",
+   "ms": 1240
+  }
+ ],
+ "marksAt17s": [
+  {
+   "k": "blade",
+   "x": 760,
+   "wave": 2
+  },
+  {
+   "k": "scorch",
+   "x": 910,
+   "wave": 2
+  },
+  {
+   "k": "hat",
+   "x": 730,
+   "wave": 3
+  },
+  {
+   "k": "scorch",
+   "x": 830,
+   "wave": 3
+  }
+ ],
+ "nightAtBoss": 0.348,
+ "added": {
+  "changedPx": 501130,
+  "maxLumOfChanged": 184,
+  "maxBrighten": 26
+ },
+ "restraint": {
+  "starts": 29,
+  "byKind": {
+   "cheer": 5,
+   "gull": 5,
+   "lantern": 15,
+   "slump": 4
+  },
+  "minGapMs": 4000,
+  "maxBackgroundAlpha": 0.6,
+  "marksMax": 5,
+  "gullGapsS": [
+   29,
+   28.1,
+   28.9,
+   23
+  ]
+ },
+ "events": {
+  "wave": 16,
+  "hurt": 37,
+  "kill": 49,
+  "blast": 15,
+  "boss_land": 3,
+  "slam": 6,
+  "boss_death": 3
+ },
+ "loopErrors": 0,
+ "loopErrorSample": [],
+ "bad": {
+  "pageerror": [],
+  "console": [],
+  "failed": []
+ }
+}

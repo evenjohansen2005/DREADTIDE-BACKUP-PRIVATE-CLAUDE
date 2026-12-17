@@ -1,0 +1,5 @@
+UXUUU vs XXUUU (seal 1, tap 18670 ms, snap 19090 ms): 116 of 128 frames identical from 17170 ms; first difference at 19103 ms -> PASS
+UXUUU vs UUUUU (seal 2, tap 20590 ms, snap 21010 ms): 116 of 128 frames identical from 19090 ms; first difference at 21023 ms -> PASS
+UXUUU vs UXXUU (seal 3, tap 22260 ms, snap 22680 ms): 116 of 128 frames identical from 20760 ms; first difference at 22693 ms -> PASS
+UXUUU vs UXUXU (seal 4, tap 26050 ms, snap 26470 ms): 116 of 128 frames identical from 24550 ms; first difference at 26483 ms -> PASS
+UXUUU vs UXUUX (seal 5, tap 31520 ms, snap 32280 ms): 136 of 148 frames identical from 30020 ms; first difference at 32287 ms -> PASS

@@ -1,0 +1,112 @@
+{
+ "loads": [
+  {
+   "grade": 0,
+   "near": false,
+   "firstRewardMs": 2067,
+   "toShellsMs": 3725,
+   "loopMs": 6450
+  },
+  {
+   "grade": 0,
+   "near": false,
+   "firstRewardMs": 2117,
+   "toShellsMs": 3799,
+   "loopMs": 6500
+  },
+  {
+   "grade": 4,
+   "near": false,
+   "firstRewardMs": 3283,
+   "toShellsMs": 5277,
+   "loopMs": 7683
+  }
+ ],
+ "days": [
+  [
+   "{\"day\":1}",
+   "0",
+   0,
+   6534
+  ],
+  [
+   "{\"day\":2}",
+   "1",
+   2,
+   7200
+  ],
+  [
+   "{\"day\":3}",
+   "2",
+   1,
+   7066
+  ],
+  [
+   "{\"day\":4}",
+   "3",
+   0,
+   6933
+  ],
+  [
+   "{\"day\":5}",
+   "4",
+   0,
+   7066
+  ],
+  [
+   "{\"day\":6}",
+   "5",
+   0,
+   7066
+  ],
+  [
+   "{\"day\":7}",
+   "whale",
+   2,
+   11665
+  ],
+  [
+   "{\"day\":2,\"total\":29}",
+   "island",
+   4,
+   20800
+  ],
+  [
+   "{\"day\":7,\"total\":59}",
+   "island",
+   4,
+   21465
+  ],
+  [
+   "{\"day\":4,\"missed\":1}",
+   "3",
+   1,
+   7466
+  ],
+  [
+   "{\"day\":5,\"missed\":2}",
+   "0",
+   1,
+   7066
+  ],
+  [
+   "{\"day\":3,\"streak\":23}",
+   "2",
+   2,
+   7466
+  ]
+ ],
+ "pairs": 49,
+ "fuzz": {
+  "actions": 220,
+  "claims": 8
+ },
+ "measure": {
+  "smallestTextPx": 22,
+  "smallestIs": "EACH DAY IN A ROW PAYS MORE.MI",
+  "hitsInDock8px": [],
+  "textUnderShell": []
+ }
+}
+fails []
+errors []

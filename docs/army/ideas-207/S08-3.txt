@@ -1,0 +1,100 @@
+G13-26 | 5 | Y | pearl theft premise is funny
+G04-01 | 4 | N | nothing happens yet
+G06-50 | 6 | Y | comments as fish, novel
+G07-26 | 5 | Y | cat on keyboard, meme
+G04-39 | 6 | Y | ghost ship chase, creepy
+G09-25 | 5 | N | before-after is standard
+G04-25 | 4 | N | seen this reel before
+G10-33 | 3 | N | lock icon, boring
+G12-13 | 3 | N | just a glow loop
+G14-09 | 7 | Y | ten flashes, fun to watch
+G05-02 | 6 | Y | red eye blink, creepy
+G10-18 | 7 | Y | staring fish is creepy
+G14-31 | 7 | Y | sea split, big spectacle
+G15-04 | 5 | N | counting game, unclear
+G01-34 | 3 | N | boring testing report
+G17-01 | 5 | Y | rod pull, pearl payoff
+G06-12 | 6 | Y | bad voice reading comments
+G19-01 | 6 | Y | monster stares at me
+G16-32 | 4 | N | slow boot story
+G09-30 | 3 | N | nothing happens
+G16-50 | 4 | N | logo fight, who cares
+G06-19 | 6 | Y | comment becomes damage number
+G15-26 | 4 | N | pause gimmick, no visual
+G09-17 | 7 | Y | rainbow fish jumping, pretty
+G04-23 | 6 | Y | red eye in reflection
+G15-24 | 3 | N | testing hook, meh
+G03-15 | 7 | Y | monster on line, tension
+G17-14 | 5 | Y | eclipse whale, rating joke
+G18-38 | 3 | N | confusing rule test
+G20-27 | 4 | N | list, not enough
+G01-18 | 6 | Y | number roll tension
+G06-09 | 6 | Y | chest climb, black hole
+G11-36 | 4 | N | tier list, done before
+G13-23 | 4 | N | counting, unclear
+G06-20 | 3 | N | announcement, nothing
+G15-29 | 5 | Y | screen cracks, four stages
+G17-44 | 4 | N | slow clue vibes
+G06-17 | 4 | N | talking object, meh
+G03-39 | 7 | Y | five chests, fun explosion
+G11-44 | 4 | N | weird mix, confusing
+G03-11 | 6 | Y | giant fish, crew panic
+G14-24 | 7 | Y | Sea King mid-cast, big
+G11-38 | 3 | N | wet rock, nothing
+G13-47 | 5 | Y | creepy eye opening
+G19-14 | 6 | Y | ghost ship, relatable panic
+G17-07 | 5 | Y | screen crack, laughs
+G01-17 | 5 | N | long walk, meh
+G17-36 | 5 | N | round counter, meh
+G19-02 | 6 | Y | big number shout, hype
+G02-06 | 5 | N | slow, lying down joke
+G12-05 | 3 | N | loop, nothing
+G04-19 | 3 | N | crate meme, boring
+G13-27 | 5 | N | aura, eh
+G01-01 | 6 | Y | bored crew, funny contrast
+G16-03 | 4 | N | confusing cursed hat
+G17-13 | 6 | Y | swing, offended ghost ship
+G05-18 | 6 | Y | stone face staring at boat
+G02-24 | 4 | N | too long, confusing
+G03-27 | 4 | N | luck as fish, confusing
+G07-01 | 5 | N | relatable, ordinary
+G17-09 | 3 | N | list, boring
+G01-28 | 7 | Y | ship dragged across sea
+G02-49 | 5 | Y | fish blink is funny
+G05-33 | 6 | Y | flat sea, big silhouette
+G17-34 | 4 | N | short, crew annoying
+G08-23 | 3 | N | rate, boring
+G11-06 | 6 | Y | cool screen crack effect
+G07-41 | 7 | Y | black hole eats the screen
+G12-23 | 5 | N | pretty, nothing happens
+G20-25 | 4 | N | question card, slow
+G02-07 | 5 | Y | rod montage, glowing
+G01-16 | 4 | N | confusing triple captain
+G01-40 | 3 | N | idle layout, nothing
+G20-22 | 5 | Y | ominous ghost ship, slow
+G09-07 | 5 | N | timeline, meh
+G06-43 | 5 | N | pearls, broke joke
+G01-45 | 6 | Y | rod on boss, weird fun
+G11-09 | 4 | N | flat versus
+G11-28 | 5 | Y | sock bait is funny
+G19-36 | 7 | Y | monster on deck, horror
+G02-32 | 3 | N | weak boat joke
+G09-49 | 4 | N | text mistakes, confusing
+G12-38 | 2 | N | counter only
+G10-02 | 4 | N | silhouette, slow
+G04-29 | 4 | N | door swing, small
+G12-30 | 4 | N | quiet bell, slow
+G18-06 | 6 | Y | tiny winking face, curious
+G16-37 | 5 | N | joke ok, weak visual
+G15-16 | 4 | N | number pause, fine
+G11-01 | 5 | Y | bouncing chest, meme
+G20-07 | 5 | N | cute, but slow
+G17-02 | 6 | Y | monster on first cast
+G11-12 | 3 | N | question, no visual
+G14-35 | 6 | Y | turn-around gag, ghost
+G19-35 | 7 | Y | whale eye through cracks
+G12-16 | 5 | N | counter loop, boring
+G07-45 | 4 | N | vague portrait
+G06-01 | 6 | Y | comments pick boss name
+G05-24 | 6 | Y | rainbow aurora, pretty
+G14-16 | 4 | N | test card, meh

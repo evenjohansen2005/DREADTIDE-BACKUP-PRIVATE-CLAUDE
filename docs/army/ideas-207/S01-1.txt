@@ -1,0 +1,100 @@
+G16-14 | 6 | Y | talking chest is funny
+G10-48 | 4 | N | dev log is boring
+G01-35 | 7 | Y | boss eating toast lol
+G02-42 | 5 | N | boot joke is meh
+G19-27 | 3 | N | just a face
+G14-27 | 8 | Y | black hole and millions!
+G18-11 | 5 | N | murk stealing pearls, ok
+G09-45 | 6 | Y | rod snapping, suspense
+G05-44 | 6 | Y | glass crack looks cool
+G14-34 | 7 | Y | crowned fish with a grudge
+G01-39 | 4 | N | too many words
+G13-04 | 5 | Y | timer is kinda tense
+G07-18 | 4 | N | murk talking, meh
+G12-14 | 5 | Y | pop is satisfying
+G09-37 | 5 | N | face island, creepy but slow
+G01-19 | 7 | Y | black hole in hand, huge
+G07-02 | 3 | N | envy, I have bamboo
+G16-08 | 4 | N | counting clockwork guy, boring
+G08-37 | 5 | N | tier list, I'd scroll
+G11-14 | 5 | Y | lights off is dramatic
+G01-08 | 6 | Y | 500 eyes is creepy
+G06-07 | 6 | Y | pearls and mythical hook
+G02-14 | 3 | N | pearls are expensive, whatever
+G15-17 | 5 | Y | counting chests, big numbers
+G03-38 | 5 | N | odds, too wordy
+G20-08 | 5 | N | ASMR, a bit slow
+G04-37 | 5 | N | sea king, no visual punch
+G12-43 | 4 | N | pearls and lure, confusing
+G10-50 | 6 | Y | huge luck number
+G01-47 | 5 | N | which zone, boring choice
+G18-50 | 6 | Y | upside-down sea is cool
+G12-46 | 5 | Y | countdown then roll
+G12-21 | 6 | Y | silent fireworks then boom
+G15-45 | 6 | Y | fake leak is a cool idea
+G09-18 | 5 | N | boot vs crate, meh
+G20-20 | 6 | Y | 99999 damage, funny
+G04-18 | 7 | Y | sea splitting in half
+G20-14 | 4 | N | boot first mate, cringe-ish
+G13-21 | 4 | N | warden remembers me, meh
+G19-46 | 3 | N | just standing there
+G12-09 | 4 | N | pearls poured, boring
+G14-11 | 4 | N | quiet sea, no action
+G08-40 | 3 | N | leak, confusing
+G18-46 | 3 | N | Dave is boring
+G18-09 | 3 | N | log dates, confusing
+G18-41 | 6 | Y | fish face through glass
+G08-15 | 7 | Y | ghost fleet vs guillotine
+G19-41 | 6 | Y | sea splits into walls
+G06-48 | 5 | N | versus, hard to tell
+G01-49 | 3 | N | kraken logo, who cares
+G05-48 | 4 | N | red eye fish, meh
+G11-08 | 3 | N | ugly fish, confusing
+G04-34 | 5 | N | fight then fish, meh
+G06-15 | 3 | N | comments, cringe
+G12-07 | 6 | Y | rare roll counter
+G13-17 | 4 | N | bell sound, boring
+G10-42 | 5 | N | line holds two seconds, funny-ish
+G15-42 | 5 | Y | guess the damage game
+G01-42 | 2 | N | staring, nothing happens
+G14-07 | 5 | N | fourth wall meme, ok
+G19-20 | 3 | N | three pearls, sad
+G19-37 | 6 | Y | screaming at calamity
+G14-32 | 4 | N | ghost ship confusing
+G04-15 | 2 | N | cast, wait, boring
+G06-31 | 6 | Y | cracks twice, cool
+G04-12 | 4 | N | tier list, text only
+G10-26 | 4 | N | boarder fight, unclear
+G10-41 | 4 | N | glitch text, meh
+G15-39 | 5 | Y | rod challenge with timer
+G04-44 | 5 | N | fishing cracks, meh
+G09-39 | 3 | N | funeral, sad
+G11-48 | 3 | N | Dave-bad, confusing
+G03-18 | 4 | N | counter at zero, boring
+G01-09 | 5 | Y | galleon rising, funny calm
+G19-13 | 6 | Y | eclipse whale in sky
+G19-43 | 3 | N | screaming at sea
+G13-42 | 5 | N | lighthouse bobber, lore
+G05-42 | 5 | Y | chairs at a boss, funny
+G07-40 | 5 | N | split frame, confusing
+G17-25 | 4 | N | junk ovation, meh
+G12-39 | 2 | N | waves loop, nothing
+G15-25 | 4 | N | burning deck, meh
+G02-33 | 5 | Y | murk says my name, creepy
+G02-08 | 4 | N | face bait, meh
+G04-21 | 4 | N | calm fish, meh
+G06-39 | 6 | Y | calamity chest reveal
+G05-50 | 5 | N | whisper, a bit creepy
+G02-50 | 4 | N | boat fish bath, confusing
+G18-48 | 4 | N | galleon frame three, meh
+G03-22 | 3 | N | seven things, boring
+G08-04 | 6 | Y | skill versus, clear
+G06-44 | 2 | N | TTS readout, boring
+G11-13 | 6 | Y | 99999 and boss yawns
+G17-46 | 3 | N | dev log, text heavy
+G07-32 | 6 | Y | chest into fish into crates
+G11-15 | 5 | N | face judging, slow
+G10-45 | 5 | Y | lightning reveal
+G07-27 | 6 | Y | giant fish, huge
+G18-39 | 3 | N | fishfolk crew, confusing
+G03-36 | 5 | N | damage and luck, meh

@@ -1,0 +1,100 @@
+G14-03 | 6 | Y | big number, funny line
+G03-35 | 5 | Y | luck eight punchline
+G16-31 | 4 | N | no payoff shown
+G19-09 | 7 | Y | Sea King surfacing payoff
+G14-48 | 4 | N | too many things at once
+G03-48 | 6 | Y | boss suspense, big attempt
+G20-40 | 3 | N | testing hook is tired
+G17-38 | 5 | Y | idle boss stare, flare
+G04-41 | 3 | N | logo talk, nothing happens
+G19-40 | 4 | N | panic face, slow
+G15-27 | 5 | N | guess game, weak reveal
+G08-03 | 5 | Y | tier list, kids argue
+G18-14 | 4 | N | too slow, small detail
+G14-22 | 4 | N | stat comparison, dull
+G12-26 | 3 | N | stamp, nothing happens
+G02-17 | 4 | N | confusing leg story
+G02-31 | 5 | Y | giant face is cool
+G07-35 | 4 | N | door, nothing happens
+G05-36 | 6 | Y | creepy monster, no light
+G19-21 | 5 | Y | creepy slow blink, funny
+G14-45 | 3 | N | logo sinking, meh
+G11-33 | 5 | Y | spooky eyes in dark
+G18-45 | 3 | N | lore hint, boring
+G10-27 | 5 | Y | pearls cascading, big
+G07-13 | 4 | N | eleven joke, meh
+G15-10 | 5 | N | rod prices relatable, flat
+G19-18 | 6 | Y | 1.5x and the sit-down
+G19-45 | 4 | N | unclear bubble bit
+G11-10 | 6 | Y | sandwich bait, kraken
+G13-46 | 5 | Y | eclipse meme, lantern out
+G08-19 | 4 | N | list, fine but flat
+G01-23 | 5 | N | fish paying me is funny, rest meh
+G18-01 | 6 | Y | rubber duck boss, funny
+G20-06 | 4 | N | long narration, cringe
+G05-22 | 3 | N | rules talk, boring
+G15-37 | 4 | N | eyelids confusing
+G16-48 | 4 | N | testing hook tired
+G12-01 | 5 | Y | chest slam loop
+G17-11 | 5 | Y | boarders talk back, ruby drop
+G10-21 | 3 | N | vague, dev talk
+G12-31 | 4 | N | silent text, slow
+G17-15 | 4 | N | lore, confusing
+G13-34 | 6 | Y | big numbers, fight
+G03-50 | 6 | Y | 26 million number
+G16-34 | 5 | N | rules and crying, slow
+G04-45 | 5 | Y | fast weapon montage
+G15-11 | 4 | N | unclear hook
+G07-34 | 6 | Y | chest climb in storm
+G03-34 | 4 | Y | crack effect, unclear
+G13-33 | 5 | Y | eye winks, funny
+G13-50 | 3 | N | text cards, boring
+G03-30 | 4 | N | rods boring
+G14-47 | 7 | Y | vortex, fish flying
+G08-34 | 6 | Y | chest tiers, black screen
+G09-26 | 4 | N | crack joke, meh
+G11-37 | 4 | N | quirky, flat
+G16-20 | 5 | Y | crab explodes
+G05-43 | 6 | Y | damage guess, big number
+G04-11 | 6 | Y | rainbow fish, rare
+G12-25 | 4 | N | ring loop, boring
+G01-15 | 4 | N | long, weak joke
+G02-43 | 4 | N | tea joke weak
+G10-15 | 4 | N | challenge, vague
+G09-14 | 5 | N | before/after nice, slow
+G20-42 | 5 | Y | pull or let go choice
+G01-29 | 4 | N | whisper, nothing shown
+G18-37 | 4 | N | oil trail, nothing big
+G16-49 | 3 | N | confusing
+G15-36 | 6 | Y | game show wheel
+G13-18 | 6 | Y | creepy lure face
+G19-22 | 4 | N | quiet and slow
+G18-02 | 5 | Y | eye horizon, creepy
+G20-33 | 4 | N | cringe brother line
+G03-20 | 7 | Y | 11 mythicals in a row
+G20-32 | 3 | N | wordy, no payoff
+G04-43 | 4 | N | black frame, slow
+G03-29 | 6 | Y | dice roll to number
+G09-16 | 4 | N | meh
+G11-05 | 5 | Y | sea king rises
+G19-50 | 5 | N | sad ending
+G18-22 | 5 | N | pearl trick, unclear
+G18-03 | 5 | Y | dark rule, flicker
+G14-01 | 7 | Y | 52 boarders, sea splits
+G04-07 | 5 | N | rate joke, flat
+G17-45 | 6 | Y | creepy eye, not yet
+G02-37 | 5 | Y | speedrun timer funny
+G09-13 | 5 | Y | eye flash fake-out
+G10-06 | 5 | Y | boot landing, one word
+G16-46 | 3 | N | testing tired
+G05-03 | 6 | Y | red eye in Trench
+G05-35 | 4 | N | weird, slow
+G06-36 | 4 | N | TTS voice, meh
+G17-10 | 4 | N | long story
+G18-27 | 5 | Y | negative pearls, funny
+G12-32 | 5 | Y | pearl reveal
+G11-47 | 4 | N | odd talk
+G07-49 | 5 | Y | versus fight
+G15-30 | 5 | Y | pause dare
+G06-37 | 5 | Y | fast montage
+G11-18 | 5 | Y | chest drops hammer

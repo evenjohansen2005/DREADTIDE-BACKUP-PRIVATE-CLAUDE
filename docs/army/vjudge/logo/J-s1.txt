@@ -1,0 +1,4 @@
+X1 | look 8 | readable on a phone Y | feels like a Roblox game N | memorable Y | Moody sea monster, cool but dark
+X2 | look 7 | readable on a phone Y | feels like a Roblox game Y | memorable Y | Bold anchor T, punchy, toy-bright
+PICK | X2 | Brighter, chunkier gold-teal reads at icon size; anchor-T is a memorable, kid-friendly mark.
+FIX | X2 | Anchor T crowds IDE and overlaps; add spacing so TIDE reads cleanly at thumbnail size.

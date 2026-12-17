@@ -1,0 +1,100 @@
+G13-26 | 6 | Y | shark tooth receipt is funny
+G04-01 | 4 | N | slow, nothing happens
+G06-50 | 5 | N | cool idea, not funny
+G07-26 | 7 | Y | the cat is a legend
+G04-39 | 4 | N | spooky but boring voice
+G09-25 | 4 | N | just a progress meh
+G04-25 | 5 | N | clang is ok, nothing else
+G10-33 | 3 | N | lock icon, boring
+G12-13 | 3 | N | humming, boring
+G14-09 | 6 | Y | boss not surviving is funny
+G05-02 | 4 | N | creepy, slow
+G10-18 | 6 | Y | fish stare is creepy funny
+G14-31 | 6 | Y | crew standing in the split sea
+G15-04 | 6 | Y | you missed nine lol
+G01-34 | 5 | N | loser energy, too long
+G17-01 | 5 | N | wordy, hook is a question
+G06-12 | 8 | Y | bad voice reading comments is peak
+G19-01 | 6 | Y | panic energy, boss staring
+G16-32 | 6 | Y | sentient boot is silly
+G09-30 | 2 | N | slow, boring
+G16-50 | 5 | N | asks me to answer, meh
+G06-19 | 6 | Y | comment becomes damage number, nice
+G15-26 | 5 | N | needs me to pause, lazy
+G09-17 | 5 | N | rainbow fish ok, no hook
+G04-23 | 4 | N | confusing, too subtle
+G15-24 | 4 | N | testing meme, weak
+G03-15 | 6 | Y | I am fine lol
+G17-14 | 7 | Y | whale wants a rating, absurd
+G18-38 | 4 | N | confusing rule
+G20-27 | 6 | Y | boot ranked fifth is roast
+G01-18 | 6 | Y | number suspense, quiet please
+G06-09 | 5 | N | tease, meh
+G11-36 | 6 | Y | crying faces are cute
+G13-23 | 5 | N | count stops, meh
+G06-20 | 3 | N | nothing happens
+G15-29 | 5 | N | counting cracks, ok
+G17-44 | 4 | N | confusing logo clue
+G06-17 | 6 | Y | talking price tag is funny
+G03-39 | 6 | Y | five chests, rarity chaos
+G11-44 | 6 | Y | ship ordering off the fish menu
+G03-11 | 6 | Y | nobody sold the bait, panic
+G14-24 | 5 | N | normal hype
+G11-38 | 6 | Y | it is definitely wet lol
+G13-47 | 7 | Y | warden watching the camera
+G19-14 | 5 | N | standard ghost ship
+G17-07 | 5 | N | mix is messy
+G01-17 | 6 | Y | chest looks back, funny
+G17-36 | 4 | N | testing meme, too long
+G19-02 | 6 | Y | NO WAY big number shout
+G02-06 | 5 | N | long rant
+G12-05 | 3 | N | too quiet
+G04-19 | 6 | Y | crate repeat meme
+G13-27 | 5 | N | meh
+G01-01 | 7 | Y | bored crew in a splitting sea
+G16-03 | 6 | Y | hat talks back, absurd
+G17-13 | 6 | Y | offended ship is funny
+G05-18 | 5 | N | okay, nothing funny
+G02-24 | 4 | N | rambling, confusing
+G03-27 | 5 | N | confusing
+G07-01 | 7 | Y | snoring cook, relatable
+G17-09 | 5 | N | list, ok
+G01-28 | 6 | Y | lifejackets we did not pack
+G02-49 | 7 | Y | smug fish, funny
+G05-33 | 4 | N | slow
+G17-34 | 6 | Y | crew mad at the lamps
+G08-23 | 4 | N | boring
+G11-06 | 6 | Y | my screen now, relatable
+G07-41 | 5 | N | intense but dull text
+G12-23 | 3 | N | nice but dull
+G20-25 | 4 | N | vague
+G02-07 | 5 | N | catchy montage, no punch
+G01-16 | 6 | Y | three captains, me pretending
+G01-40 | 4 | N | wordy, not funny
+G20-22 | 4 | N | wordy, spooky-ish
+G09-07 | 5 | N | progress, fine
+G06-43 | 4 | N | broke, meh
+G01-45 | 7 | Y | boss on my fishing line
+G11-09 | 4 | N | boring versus
+G11-28 | 7 | Y | sock lure, funny
+G19-36 | 6 | Y | monster on deck, chaos
+G02-32 | 6 | Y | sad boat is funny
+G09-49 | 7 | Y | every skill says sky falls
+G12-38 | 3 | N | no voice, nothing
+G10-02 | 3 | N | serious, no hook
+G04-29 | 5 | N | cute but dull
+G12-30 | 3 | N | nothing happens
+G18-06 | 6 | Y | winking face is fun
+G16-37 | 6 | Y | no, Thursday, funny
+G15-16 | 5 | N | question, meh
+G11-01 | 6 | Y | chest is confident now
+G20-07 | 8 | Y | crab reporter, bulletin chaos
+G17-02 | 5 | N | normal story
+G11-12 | 4 | N | weak pick question
+G14-35 | 6 | Y | turning around, funny
+G19-35 | 5 | N | mix is a bit messy
+G12-16 | 5 | N | loop, meh
+G07-45 | 5 | N | edgy, dull
+G06-01 | 7 | Y | comments pick the boss name
+G05-24 | 5 | N | spooky, weak
+G14-16 | 6 | Y | red boxes, everything broke

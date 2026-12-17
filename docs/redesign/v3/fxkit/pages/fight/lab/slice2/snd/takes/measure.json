@@ -1,0 +1,1286 @@
+{
+ "boss_land": {
+  "target": 0.8,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 0,
+    "raw_s": 1.0,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 1.0,
+    "score": -1.97
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 0,
+    "raw_s": 1.0,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 0.8,
+    "score": -1.55
+   },
+   {
+    "take": 3,
+    "onset_ms": 4.1,
+    "clip": 84,
+    "raw_s": 1.0,
+    "trunc": false,
+    "tail": 0.06,
+    "e30": 1.0,
+    "score": 838.26
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_land.mp3",
+    "take": 2,
+    "len_s": 0.8,
+    "onset_ms": 2.9,
+    "lufs": -18.4,
+    "mode": "maxM",
+    "tp": -6.1,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_swing": {
+  "target": 0.6,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 46,
+    "raw_s": 0.68,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.98,
+    "score": 458.04
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 81,
+    "raw_s": 0.68,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.95,
+    "score": 808.1
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 394,
+    "raw_s": 0.68,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 0.82,
+    "score": 3938.4
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_swing_1.mp3",
+    "take": 3,
+    "len_s": 0.6,
+    "onset_ms": 2.0,
+    "lufs": -18.5,
+    "mode": "maxM",
+    "tp": -3.0,
+    "limited": false,
+    "cut_tail": false
+   },
+   {
+    "file": "boss_swing_2.mp3",
+    "take": 1,
+    "len_s": 0.6,
+    "onset_ms": 3.0,
+    "lufs": -18.4,
+    "mode": "maxM",
+    "tp": -4.0,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_impact": {
+  "target": 0.7,
+  "takes": [
+   {
+    "take": 1,
+    "onset_ms": 0.3,
+    "clip": 44,
+    "raw_s": 0.8,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.42,
+    "score": 439.2
+   },
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 595,
+    "raw_s": 0.8,
+    "trunc": false,
+    "tail": 0.05,
+    "e30": 0.98,
+    "score": 5948.13
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 723,
+    "raw_s": 0.8,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.92,
+    "score": 7228.19
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_impact_1.mp3",
+    "take": 1,
+    "len_s": 0.7,
+    "onset_ms": 3.2,
+    "lufs": -18.7,
+    "mode": "maxM",
+    "tp": -2.5,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "boss_impact_2.mp3",
+    "take": 3,
+    "len_s": 0.7,
+    "onset_ms": 1.8,
+    "lufs": -17.7,
+    "mode": "maxM",
+    "tp": -5.3,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_chainthrow": {
+  "target": 0.6,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 25.6,
+    "clip": 1,
+    "raw_s": 0.68,
+    "trunc": false,
+    "tail": 0.04,
+    "e30": 0.1,
+    "score": 10.75
+   },
+   {
+    "take": 2,
+    "onset_ms": 70.7,
+    "clip": 1,
+    "raw_s": 0.68,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 0.17,
+    "score": 12.04
+   },
+   {
+    "take": 1,
+    "onset_ms": 133.3,
+    "clip": 4,
+    "raw_s": 0.68,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.12,
+    "score": 44.21
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_chainthrow_1.mp3",
+    "take": 3,
+    "len_s": 0.6,
+    "onset_ms": 27.8,
+    "lufs": -18.3,
+    "mode": "maxM",
+    "tp": -3.9,
+    "limited": false,
+    "cut_tail": false
+   },
+   {
+    "file": "boss_chainthrow_2.mp3",
+    "take": 2,
+    "len_s": 0.6,
+    "onset_ms": 11.0,
+    "lufs": -18.4,
+    "mode": "maxM",
+    "tp": -4.3,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_yank": {
+  "target": 0.5,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 4,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 1.0,
+    "score": 38.01
+   },
+   {
+    "take": 2,
+    "onset_ms": 90.9,
+    "clip": 5,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.76,
+    "score": 51.52
+   },
+   {
+    "take": 1,
+    "onset_ms": 7.9,
+    "clip": 59,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 1.0,
+    "score": 588.27
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_yank_1.mp3",
+    "take": 3,
+    "len_s": 0.5,
+    "onset_ms": 0.5,
+    "lufs": -20.2,
+    "mode": "maxM",
+    "tp": -1.1,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "boss_yank_2.mp3",
+    "take": 2,
+    "len_s": 0.5,
+    "onset_ms": 10.0,
+    "lufs": -18.3,
+    "mode": "maxM",
+    "tp": -1.3,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_slamcharge": {
+  "target": 1.0,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 16.0,
+    "clip": 0,
+    "raw_s": 1.08,
+    "trunc": false,
+    "tail": 0.69,
+    "e30": 0.02,
+    "score": 1.38
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.8,
+    "clip": 158,
+    "raw_s": 1.08,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 0.09,
+    "score": 1580.05
+   },
+   {
+    "take": 3,
+    "onset_ms": 340.4,
+    "clip": 412,
+    "raw_s": 1.08,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.02,
+    "score": 4120.0
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_slamcharge.mp3",
+    "take": 2,
+    "len_s": 1.0,
+    "onset_ms": 10.0,
+    "lufs": -18.5,
+    "mode": "I",
+    "tp": -3.4,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_slamimpact": {
+  "target": 1.2,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 0.5,
+    "clip": 544,
+    "raw_s": 1.36,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 1.0,
+    "score": 5438.05
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 1382,
+    "raw_s": 1.36,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.89,
+    "score": 13818.24
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 2005,
+    "raw_s": 1.36,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 0.52,
+    "score": 20049.0
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_slamimpact.mp3",
+    "take": 3,
+    "len_s": 1.2,
+    "onset_ms": 7.8,
+    "lufs": -17.3,
+    "mode": "I",
+    "tp": -1.2,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_drag": {
+  "target": 0.9,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 315,
+    "raw_s": 1.0,
+    "trunc": false,
+    "tail": 0.05,
+    "e30": 0.69,
+    "score": 3148.72
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 788,
+    "raw_s": 1.0,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.47,
+    "score": 7879.07
+   },
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 1657,
+    "raw_s": 1.0,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 0.83,
+    "score": 16568.39
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_drag_1.mp3",
+    "take": 2,
+    "len_s": 0.9,
+    "onset_ms": 5.8,
+    "lufs": -18.3,
+    "mode": "maxM",
+    "tp": -8.3,
+    "limited": false,
+    "cut_tail": false
+   },
+   {
+    "file": "boss_drag_2.mp3",
+    "take": 1,
+    "len_s": 0.9,
+    "onset_ms": 2.6,
+    "lufs": -18.1,
+    "mode": "maxM",
+    "tp": -8.0,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_roar2": {
+  "target": 1.5,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 11927,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.14,
+    "e30": 0.97,
+    "score": 119268.33
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 12501,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 0.97,
+    "score": 125008.11
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 14305,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.25,
+    "e30": 0.98,
+    "score": 143048.53
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_roar2.mp3",
+    "take": 3,
+    "len_s": 1.5,
+    "onset_ms": 1.2,
+    "lufs": -17.7,
+    "mode": "I",
+    "tp": -9.9,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "boss_roar3": {
+  "target": 1.5,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 17204,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.05,
+    "e30": 0.94,
+    "score": 172038.23
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 19380,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.21,
+    "e30": 0.91,
+    "score": 193798.6
+   },
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 22480,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.05,
+    "e30": 1.0,
+    "score": 224798.1
+   }
+  ],
+  "kept": [
+   {
+    "file": "boss_roar3.mp3",
+    "take": 2,
+    "len_s": 1.5,
+    "onset_ms": 1.3,
+    "lufs": -17.3,
+    "mode": "I",
+    "tp": -10.4,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "thunder1": {
+  "target": 2.2,
+  "takes": [
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 117,
+    "raw_s": 2.2,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 0.94,
+    "score": 1168.17
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 140,
+    "raw_s": 2.2,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.81,
+    "score": 1398.38
+   },
+   {
+    "take": 3,
+    "onset_ms": 0.9,
+    "clip": 155,
+    "raw_s": 2.2,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 0.57,
+    "score": 1548.94
+   }
+  ],
+  "kept": [
+   {
+    "file": "thunder1.mp3",
+    "take": 1,
+    "len_s": 2.2,
+    "onset_ms": 2.0,
+    "lufs": -18.3,
+    "mode": "I",
+    "tp": -3.7,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "thunder2": {
+  "target": 2.0,
+  "takes": [
+   {
+    "take": 1,
+    "onset_ms": 168.5,
+    "clip": 0,
+    "raw_s": 2.0,
+    "trunc": false,
+    "tail": 0.04,
+    "e30": 0.08,
+    "score": 5.53
+   },
+   {
+    "take": 2,
+    "onset_ms": 66.9,
+    "clip": 30,
+    "raw_s": 2.0,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.15,
+    "score": 301.93
+   },
+   {
+    "take": 3,
+    "onset_ms": 259.3,
+    "clip": 86,
+    "raw_s": 2.0,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.27,
+    "score": 868.13
+   }
+  ],
+  "kept": [
+   {
+    "file": "thunder2.mp3",
+    "take": 1,
+    "len_s": 2.0,
+    "onset_ms": 9.5,
+    "lufs": -18.6,
+    "mode": "I",
+    "tp": -2.5,
+    "limited": true,
+    "cut_tail": false
+   }
+  ]
+ },
+ "death_cut": {
+  "target": 0.4,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 51,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 0.91,
+    "score": 508.22
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 154,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 0.99,
+    "score": 1538.08
+   },
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 237,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.04,
+    "e30": 0.99,
+    "score": 2368.1
+   }
+  ],
+  "kept": [
+   {
+    "file": "death_cut.mp3",
+    "take": 2,
+    "len_s": 0.4,
+    "onset_ms": 1.0,
+    "lufs": -18.4,
+    "mode": "maxM",
+    "tp": -4.9,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "death_pieces": {
+  "target": 1.5,
+  "takes": [
+   {
+    "take": 1,
+    "onset_ms": 0.5,
+    "clip": 0,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.15,
+    "e30": 1.0,
+    "score": -1.68
+   },
+   {
+    "take": 2,
+    "onset_ms": 7.1,
+    "clip": 0,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.13,
+    "e30": 1.0,
+    "score": -1.51
+   },
+   {
+    "take": 3,
+    "onset_ms": 13.0,
+    "clip": 43,
+    "raw_s": 1.6,
+    "trunc": false,
+    "tail": 0.11,
+    "e30": 1.0,
+    "score": 428.65
+   }
+  ],
+  "kept": [
+   {
+    "file": "death_pieces.mp3",
+    "take": 1,
+    "len_s": 1.5,
+    "onset_ms": 1.6,
+    "lufs": -21.0,
+    "mode": "I",
+    "tp": -1.8,
+    "limited": true,
+    "cut_tail": false
+   }
+  ]
+ },
+ "death_splash": {
+  "target": 1.2,
+  "takes": [
+   {
+    "take": 1,
+    "onset_ms": 0.4,
+    "clip": 1659,
+    "raw_s": 1.28,
+    "trunc": false,
+    "tail": 0.06,
+    "e30": 0.29,
+    "score": 16589.55
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.6,
+    "clip": 1892,
+    "raw_s": 1.28,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 0.97,
+    "score": 18918.14
+   },
+   {
+    "take": 3,
+    "onset_ms": 11.0,
+    "clip": 2832,
+    "raw_s": 1.28,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.71,
+    "score": 28318.98
+   }
+  ],
+  "kept": [
+   {
+    "file": "death_splash.mp3",
+    "take": 1,
+    "len_s": 1.2,
+    "onset_ms": 5.6,
+    "lufs": -18.0,
+    "mode": "I",
+    "tp": -5.9,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "band_sweep": {
+  "target": 0.42,
+  "takes": [
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 22,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.12,
+    "e30": 0.16,
+    "score": 220.24
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 68,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.26,
+    "score": 680.0
+   },
+   {
+    "take": 3,
+    "onset_ms": 83.6,
+    "clip": 934,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.43,
+    "e30": 0.03,
+    "score": 9340.87
+   }
+  ],
+  "kept": [
+   {
+    "file": "band_sweep.mp3",
+    "take": 1,
+    "len_s": 0.42,
+    "onset_ms": 1.4,
+    "lufs": -18.4,
+    "mode": "maxM",
+    "tp": -2.9,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "sig_keel": {
+  "target": 1.8,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 1517,
+    "raw_s": 1.76,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.97,
+    "score": 15168.06
+   },
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 1685,
+    "raw_s": 1.76,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.82,
+    "score": 16848.37
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 1889,
+    "raw_s": 1.76,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.97,
+    "score": 18888.06
+   }
+  ],
+  "kept": [
+   {
+    "file": "sig_keel.mp3",
+    "take": 2,
+    "len_s": 1.8,
+    "onset_ms": 1.3,
+    "lufs": -18.2,
+    "mode": "I",
+    "tp": -6.6,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "sig_smoke": {
+  "target": 2.1,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 0,
+    "raw_s": 2.08,
+    "trunc": false,
+    "tail": 0.59,
+    "e30": 0.33,
+    "score": 0.52
+   },
+   {
+    "take": 1,
+    "onset_ms": 271.2,
+    "clip": 0,
+    "raw_s": 2.08,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.17,
+    "score": 8.7
+   },
+   {
+    "take": 3,
+    "onset_ms": 9.6,
+    "clip": 24,
+    "raw_s": 2.08,
+    "trunc": false,
+    "tail": 0.19,
+    "e30": 1.0,
+    "score": 238.69
+   }
+  ],
+  "kept": [
+   {
+    "file": "sig_smoke.mp3",
+    "take": 2,
+    "len_s": 2.1,
+    "onset_ms": 4.5,
+    "lufs": -18.5,
+    "mode": "I",
+    "tp": -5.0,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "sig_moon": {
+  "target": 2.1,
+  "takes": [
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 0,
+    "raw_s": 2.08,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 1.0,
+    "score": -1.98
+   },
+   {
+    "take": 3,
+    "onset_ms": 292.5,
+    "clip": 0,
+    "raw_s": 2.08,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.09,
+    "score": 9.58
+   },
+   {
+    "take": 2,
+    "onset_ms": 63.6,
+    "clip": 9,
+    "raw_s": 2.08,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 0.08,
+    "score": 91.96
+   }
+  ],
+  "kept": [
+   {
+    "file": "sig_moon.mp3",
+    "take": 1,
+    "len_s": 2.1,
+    "onset_ms": 1.2,
+    "lufs": -18.5,
+    "mode": "I",
+    "tp": -9.7,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "sig_sky": {
+  "target": 2.5,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 2773,
+    "raw_s": 2.48,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.96,
+    "score": 27728.11
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 5352,
+    "raw_s": 2.48,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 0.96,
+    "score": 53518.09
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.0,
+    "clip": 9941,
+    "raw_s": 2.48,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 1.0,
+    "score": 99408.03
+   }
+  ],
+  "kept": [
+   {
+    "file": "sig_sky.mp3",
+    "take": 3,
+    "len_s": 2.5,
+    "onset_ms": 1.1,
+    "lufs": -18.1,
+    "mode": "I",
+    "tp": -5.9,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "cutlass": {
+  "target": 0.25,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 8,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.01,
+    "e30": 1.0,
+    "score": 78.03
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 209,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 0.95,
+    "score": 2088.15
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.6,
+    "clip": 345,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.04,
+    "e30": 0.49,
+    "score": 3449.12
+   }
+  ],
+  "kept": [
+   {
+    "file": "cutlass_1.mp3",
+    "take": 3,
+    "len_s": 0.25,
+    "onset_ms": 1.3,
+    "lufs": -21.4,
+    "mode": "maxM",
+    "tp": -2.0,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "cutlass_2.mp3",
+    "take": 2,
+    "len_s": 0.25,
+    "onset_ms": 0.7,
+    "lufs": -18.8,
+    "mode": "maxM",
+    "tp": -1.7,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "cutlass_3.mp3",
+    "take": 1,
+    "len_s": 0.25,
+    "onset_ms": 6.0,
+    "lufs": -18.5,
+    "mode": "maxM",
+    "tp": -1.8,
+    "limited": false,
+    "cut_tail": false
+   }
+  ]
+ },
+ "gun": {
+  "target": 0.35,
+  "takes": [
+   {
+    "take": 3,
+    "onset_ms": 0.0,
+    "clip": 0,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.1,
+    "e30": 1.0,
+    "score": -1.81
+   },
+   {
+    "take": 2,
+    "onset_ms": 0.0,
+    "clip": 0,
+    "raw_s": 0.48,
+    "trunc": true,
+    "tail": 0.16,
+    "e30": 0.58,
+    "score": -0.83
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.1,
+    "clip": 67,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.09,
+    "e30": 0.86,
+    "score": 668.45
+   }
+  ],
+  "kept": [
+   {
+    "file": "gun_1.mp3",
+    "take": 3,
+    "len_s": 0.35,
+    "onset_ms": 0.7,
+    "lufs": -20.2,
+    "mode": "maxM",
+    "tp": -2.0,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "gun_2.mp3",
+    "take": 2,
+    "len_s": 0.35,
+    "onset_ms": 2.4,
+    "lufs": -18.8,
+    "mode": "maxM",
+    "tp": -2.4,
+    "limited": true,
+    "cut_tail": true
+   }
+  ]
+ },
+ "enemyhit": {
+  "target": 0.3,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 31.5,
+    "clip": 437,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.02,
+    "e30": 1.0,
+    "score": 4369.1
+   },
+   {
+    "take": 3,
+    "onset_ms": 19.1,
+    "clip": 557,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 0.97,
+    "score": 5568.76
+   },
+   {
+    "take": 1,
+    "onset_ms": 0.4,
+    "clip": 754,
+    "raw_s": 0.48,
+    "trunc": false,
+    "tail": 0.03,
+    "e30": 1.0,
+    "score": 7538.07
+   }
+  ],
+  "kept": [
+   {
+    "file": "enemyhit_1.mp3",
+    "take": 2,
+    "len_s": 0.3,
+    "onset_ms": 9.5,
+    "lufs": -19.6,
+    "mode": "maxM",
+    "tp": -1.9,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "enemyhit_2.mp3",
+    "take": 3,
+    "len_s": 0.3,
+    "onset_ms": 9.0,
+    "lufs": -19.5,
+    "mode": "maxM",
+    "tp": -2.1,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "enemyhit_3.mp3",
+    "take": 1,
+    "len_s": 0.3,
+    "onset_ms": 2.1,
+    "lufs": -19.3,
+    "mode": "maxM",
+    "tp": -2.1,
+    "limited": true,
+    "cut_tail": false
+   }
+  ]
+ },
+ "enemydeath": {
+  "target": 0.5,
+  "takes": [
+   {
+    "take": 2,
+    "onset_ms": 154.9,
+    "clip": 10,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 1.0,
+    "score": 103.16
+   },
+   {
+    "take": 1,
+    "onset_ms": 96.1,
+    "clip": 24,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 1.0,
+    "score": 241.21
+   },
+   {
+    "take": 3,
+    "onset_ms": 16.8,
+    "clip": 114,
+    "raw_s": 0.6,
+    "trunc": false,
+    "tail": 0.0,
+    "e30": 1.0,
+    "score": 1138.57
+   }
+  ],
+  "kept": [
+   {
+    "file": "enemydeath_1.mp3",
+    "take": 2,
+    "len_s": 0.5,
+    "onset_ms": 9.5,
+    "lufs": -20.3,
+    "mode": "maxM",
+    "tp": -2.1,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "enemydeath_2.mp3",
+    "take": 1,
+    "len_s": 0.5,
+    "onset_ms": 9.4,
+    "lufs": -20.9,
+    "mode": "maxM",
+    "tp": -2.2,
+    "limited": true,
+    "cut_tail": false
+   },
+   {
+    "file": "enemydeath_3.mp3",
+    "take": 3,
+    "len_s": 0.5,
+    "onset_ms": 9.6,
+    "lufs": -19.9,
+    "mode": "maxM",
+    "tp": -2.3,
+    "limited": true,
+    "cut_tail": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>creatures, big</title><body style="margin:0;background:#1b7f9e"><canvas id="c"></canvas>
+<script src="creatures.js"></script>
+<script>
+// chosen kinds at trophy size, two moments of the swim each (my check sheet; ?k=koi,squid,...)
+var ids = (new URLSearchParams(location.search).get('k') || 'squid,kraken,koi,seaking,ray,seahorse').split(','), c = document.getElementById('c'), x; c.width = 1920; c.height = Math.ceil(ids.length / 2) * 480; x = c.getContext('2d');
+var g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, '#2ab3c4'); g.addColorStop(1, '#0d3c78'); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+ids.forEach(function (id, i) { var sp = CREATURES.by[id], b = CREATURES.box(sp, 1.5), u = Math.min(600, 820 / (b.x1 - b.x0), 400 / (b.y1 - b.y0)), fr = CREATURES.frames(sp, 'col', u, 1.5), X = (i % 2) * 960 + 60, Y = Math.floor(i / 2) * 480 + 40; x.drawImage(fr.f[0], X, Y); if (fr.f.length > 4) x.drawImage(fr.f[4], X + 430, Y + 220, fr.w * .5, fr.h * .5); x.fillStyle = '#fff'; x.font = '18px sans-serif'; x.fillText(sp.name, X, Y - 14); });
+</script>

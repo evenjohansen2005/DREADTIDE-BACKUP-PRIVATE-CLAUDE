@@ -1,0 +1,50 @@
+G12-01 | (on screen) "The lid. Just the lid." | (none) | A chest lid slams down and bounces back open, gold light cracking across the deck in slow motion | ASMR loop | text-only
+G12-02 | Tick. Tick. Tick. | Tick. Tick. Tick. Tick. Tick. Tick. Eight digits and you are still counting. | Luck counter ticking up in a clean grey box until it lands on x26,021,529 | ticking counter | whisper
+G12-03 | (on screen) "Coins. Sorted." | (none) | Coins drop one by one into a tray that sorts them by rarity, each pile clinking the moment it fills | satisfying sort | text-only
+G12-04 | "Roll the chest. Listen to the wood." | Creak. Creak. Thunk. (leave a slow pause) | Chest climbs from REGULAR to KRAKEN'S, the wood creaking louder at each tier | rising tiers loop | whisper
+G12-05 | "Lantern out." | Hush. Out. | Lantern Snuff: the flame blinks out into a black frame, then one ember returns | Lantern Snuff loop | whisper
+G12-06 | "Watch the seal snap." | (none) | A seal on a rock snaps a ring of spray off the sea as a fishing hook drops into the water | seal snap | text-only
+G12-07 | (on screen) "1 / 80,000" | (none) | A tiny dot glimmers in a dark box, then the counter fills the frame with one sharp click | rare-roll loop | text-only
+G12-08 | "Pull it in, slowly." | Pull. Slow. Pull. Reel. Easy. | Fishing line tightens, reel clicks rising in pitch until a deep-sea fish splashes up | fishing reel ASMR | whisper
+G12-09 | "Pearls, poured." | Pour. Count. Pour. | Pearls pour from a sack into the bait tray while the tray counter ticks down | fishing bait ASMR | whisper
+G12-10 | (on screen) "PERFECT HOOK." | (none) | The line drops through the Trench, a bright ring flashes on the hook, and the reel stops with a clean click | perfect hook loop | text-only
+G12-11 | "Lower the hook. Count the depths." | Shallows. Reef. Open Blue. Twilight. Wreck. Abyss. Trench. | The hook sinks through seven depths, each depth ringing a bell as it passes | fishing depth loop | whisper
+G12-12 | "Rainbow fish, rainbow sound." | (none) | A rainbow variant fish flips over and every scale chimes a different note | fishing variant ASMR | text-only
+G12-13 | "Prism Rod. Listen to the aura." | Hum. Hum. Hum. | The Prism Rod glows and hums, every fish pays x1.5, and coins spill out on each catch | fishing rod aura loop | whisper
+G12-14 | "A golden bubble. Pop it." | Pop. | A golden bubble rises from the water and pops into coins in slow motion | golden bubble pop | whisper
+G12-15 | (on screen) "Sea King: 0 seconds." | (none) | The sea surface stills, then the Lantern Maw's glowing lure breaks the water | sea king event | text-only
+G12-16 | "Testing my luck in a game I made." | Fifty chests. Zero excuses. Watch the counter. | Chests open in a tight loop while the luck counter climbs with each one | testing your roblox games | whisper
+G12-17 | "Testing your ideas? Start with a chest." | Chest. Coins. Chest. Coins. | A chest opens, coins tumble out, and the next chest opens on the same beat | testing your ideas | text-only
+G12-18 | "Testing the Tide Breaker sound." | Tide. Break. (pause) | The sea splits with a long ASMR whoosh, then the water drips back down | skill ASMR loop | whisper
+G12-19 | (on screen) "Keel Breaker: 12800" | (none) | The number punches into the screen with a heavy thud and the digits shake | number thud loop | text-only
+G12-20 | "Count the numbers. Feel them." | Twelve thousand eight hundred. Thud. | Damage numbers pop up one by one, each with a soft pop | damage numbers ASMR | whisper
+G12-21 | "Skyfire Salute, no sound." | (none) | Fireworks burst silently over the deck, then one hard boom every five seconds | silent then boom | text-only
+G12-22 | "Fourth Wall, but gentle." | (none) | The screen cracks like glass with a soft tinkle, then the shards fall back together | glass crack loop | text-only
+G12-23 | "Aurora Glaive, slow." | Glaive. Light. Glide. | The Aurora Glaive sweeps across the deck and leaves a soft shimmer trail | weapon glide loop | whisper
+G12-24 | (on screen) "Every weapon. One second each." | (none) | Forty-nine weapons flash across the screen, one per beat, to a steady clicking metronome | weapon montage | text-only
+G12-25 | "Belltoll Hammer. Ring it." | Ring. Ring. Ring. | The Belltoll Hammer hits, bell chimes echo, and damage numbers ring outward | weapon bell loop | whisper
+G12-26 | "The Kraken's Oath, sealed." | Seal. Ink. Stamp. | The Kraken logo is stamped onto parchment with a heavy thunk and an ink splat | logo stamp ASMR | whisper
+G12-27 | "The anchor T drops." | Drop. Chain. Hold. | The anchor-T logo lowers into the sea on a rattling chain and holds on the seabed | logo chain loop | whisper
+G12-28 | (on screen) "Chest after chest after chest." | (none) | Ruby, Deep-Sea and Kraken's chests open on a conveyor, each chime a half-step higher | chest conveyor loop | text-only
+G12-29 | "How many chests until calamity?" | (no words) Just watch the bar fill. | The rarity bar fills and its colours shift until the black-hole calamity chest opens | rarity bar loop | text-only
+G12-30 | "The Damned Galleon's bell." | Bell. Ghost. Bell. | A ghost ship rises behind the deck while a bell tolls quietly and fog pours off the hull | boss rise ASMR | whisper
+G12-31 | (on screen) "Black Sun Whale: silent." | (none) | The eclipse whale rises, the sun goes dark, and one soft low hum fills the scene | eclipse loop | text-only
+G12-32 | "Mother Nacre opens." | Open. Shell. Open. | A giant shell cracks open to reveal a pearl that glows and rolls toward the screen | pearl reveal ASMR | whisper
+G12-33 | "Grandfather Atoll blinks." | Blink. | The island's face opens one eye in the dark with a slow blink and a soft creak | eye opening loop | whisper
+G12-34 | "Baron Hourglass, sand." | Sand. Sand. Sand. | Sand pours through a giant hourglass in a steady loop while the boss waits | sand loop | whisper
+G12-35 | (on screen) "Old Beacon: flick." | (none) | A lighthouse beam sweeps across the sea in a slow pulse, each pass lighting up a fish | beacon loop | text-only
+G12-36 | "Mister Murk, hiding." | Murk. Hush. Murk. | Mister Murk peeks out of the water and sinks back, bubbles popping in turn | boss peek loop | whisper
+G12-37 | "The Hoard, counting." | Count. Count. Count. | The Hoard shifts gold coins into piles, with a counting click for each pile | coin counting loop | whisper
+G12-38 | (on screen) "Coins: 0 to 999,999" | (none) | The coin counter rolls up with a mechanical tick and lands on 999,999 with a bell | coin counter loop | text-only
+G12-39 | "Just the tide." | (none) | Waves roll across the deck in a looping sea ambience while a cup of water sloshes with each swell | sea ambience loop | text-only
+G12-40 | "Pouring tea in a storm." | Pour. Steam. Breathe. | Inside the cabin a cup pours and sloshes while storm lightning flashes outside the window | calm chaos loop | whisper
+G12-41 | "Mix: chest and fishing rod." | Reel. Open. Reel. Open. | A fishing reel pulls up a chest that opens with coins falling out | mixed fishing chest | whisper
+G12-42 | "Mix: lantern and counter." | Out. Count. Out. | Lantern Snuff goes dark, then the luck counter climbs in the dark | mixed Snuff counter loop | whisper
+G12-43 | "Mix: pearl bait and the Maw." | Pour. Pearls. Lure. | Pearls poured into the water attract the glowing lure of the Lantern Maw | mixed fishing boss | whisper
+G12-44 | "Mix: bell hammer and galleon." | Ring. Bell. Ring. | The Belltoll Hammer rings, and the ghost galleon's bell answers it | mixed weapon boss | whisper
+G12-45 | "Mix: anchor logo and calamity." | Drop. Black. Hold. | The anchor-T drops into a black hole vortex that swallows the whole screen | mixed logo calamity | whisper
+G12-46 | "Count ten pearls, then roll." | One. Two. Three. Ten. | Pearls drop one by one into a tray, then a chest rolls up on the last count | countdown ASMR | whisper
+G12-47 | (on screen) "Quiet test: is this funny?" | (none) | A tiny chest opens with a small squeak, then a massive chest opens with a boom | size contrast loop | text-only
+G12-48 | "Testing if you scroll past this." | Stay. Watch. Coins. | A continuous loop of coins sorting while the counter ticks, with no change for fifteen seconds | testing your ideas | whisper
+G12-49 | "Testing a dev-log sound." | (none) | A developer drags sliders on a sound mixer, each one adding a new layer of waves and reels | dev-log sound loop | text-only
+G12-50 | (on screen) "Did you hear the reel?" | (none) | Slow-motion reel click, the line snaps taut, then a fish splashes up out of the sea | fishing loop | text-only

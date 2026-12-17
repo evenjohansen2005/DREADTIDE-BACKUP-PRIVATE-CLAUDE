@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>SPRITEBOSS test: BISHOP UNDERTOW on the real deck</title>
+<style>html,body{margin:0;background:#0b0d16;color:#e8e0cc;font:12px monospace}canvas{display:block;image-rendering:pixelated}#hud{position:absolute;left:8px;top:6px}</style>
+</head><body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="spriteboss.js"></script>
+<script>
+/* Test page for spriteboss.js (WIRING step 3). The deck, sky, enemy ship, mast and the crew's idle are the fight page's own layers (copied into
+   assets/, captured read-only from slice2 by ../deck-capture.js). The boss is driven through the WARDEN contract only: play / aim / contacts /
+   draw(layer) / crownAt / shakeNow / openNow, the way slice.js drives the Warden. Each contact is MARKED: a ring at crownAt + the word CONTACT.
+   ?t=<ms> renders that moment; no t = plays in real time. window.TEST.render(ms) for filming. */
+(function () {
+  'use strict';
+  var cv = document.getElementById('c'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  var BX = 930, FY = 506, PX = 2;       // the boss's feet (the slice's wPx 930); the deck line of the captured layers (art y 253 at 2x)
+  var L = {}, CREW = null, W = null, need = 8;
+  function img(n) { var i = new Image(); i.onload = done; i.src = 'assets/' + n + '.png'; L[n] = i; }
+  ['sky', 'ship', 'mast', 'deck', 'captain', 'wren', 'sorrel'].forEach(img);
+  var x = new XMLHttpRequest(); x.open('GET', 'assets/crew.json'); x.onload = function () { CREW = JSON.parse(x.responseText); done(); }; x.send();
+  function done() { if (--need === 0) W = SPRITEBOSS.load('atlas/bishop/', function () { start(); }); }
+  /* the script: [start ms, move, opts]. Targets are the live crew spots (screen px), like slice.js's aimObj */
+  var SEQ = [], ENDT = 0, CHEST = { captain: [395, 432], wren: [295, 432], sorrel: [210, 432] };
+  function build() {
+    var t = 0;
+    function add(mv, o, after) { SEQ.push({ t: t, mv: mv, o: o || {} }); t += (W.durOf(mv) || 0) + (after || 0); }
+    add('enter', {}, 500); add('idle', {}, 900);
+    add('swing', { land: { x: CHEST.captain[0], y: CHEST.captain[1] } }, 500);
+    add('throw', { tg: { x: CHEST.wren[0], y: CHEST.wren[1] } }, 500);
+    add('reach', { reach: { x: CHEST.wren[0], y: CHEST.wren[1], cap: { x: CHEST.captain[0], y: CHEST.captain[1] } } }, 500);
+    add('slam', { slam: { x: CHEST.captain[0], y: CHEST.captain[1], crew: [CHEST.wren[0], CHEST.sorrel[0]] } }, 400);
+    add('hurt', {}, 300); add('kneel', {}, 1500); add('stage', {}, 700); add('death', {}, 600);
+    ENDT = t;
+    SEQ.forEach(function (s) { var o = s.o; o.x = BX; o.y = FY; s.o = o; });
+  }
+  var cur = -1, CT = [];
+  function stepTo(T) {   // play every move whose start has passed (in order), and remember its contacts in real ms
+    while (cur + 1 < SEQ.length && SEQ[cur + 1].t <= T) { cur++; var s = SEQ[cur]; W.aim(s.o);
+      if (s.mv !== 'idle') { var ct = W.contacts(s.mv); W.play(s.mv, s.t); ct.forEach(function (c, i) { CT.push({ t: s.t + c, mv: s.mv, i: i }); }); } else W.play('wait', s.t, 900); }
+  }
+  function reset() { W.reset(); cur = -1; CT = []; }
+  function render(T) {
+    if (!W || !W.ready) return false;
+    if (T < (render.last || 0)) reset(); render.last = T; stepTo(T);
+    var sh = W.shakeNow(T), ox = sh[0], oy = sh[1];
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0a1226'; g.fillRect(0, 0, 1280, 720); g.setTransform(1, 0, 0, 1, ox, oy);
+    ['sky', 'ship', 'mast', 'deck'].forEach(function (n) { g.drawImage(L[n], 0, 0, 640, 360, 0, 0, 1280, 720); });
+    W.draw(g, BX, FY, T, { layer: 'under' });
+    Object.keys(CREW).forEach(function (n, k) { var v = CREW[n], f = Math.floor(T / 100 + k * 3) % 12; g.drawImage(L[n], f * v.w, 0, v.w, v.h, v.x * PX, v.y * PX, v.w * PX, v.h * PX); });
+    var mv = W.move(T), open = W.openNow(T) > 0;
+    W.draw(g, BX, FY, T, { layer: 'back' }); W.draw(g, BX, FY, T, { layer: 'body', open: open, white: !!(mv && mv.name === 'hurt' && mv.t < 70) }); W.draw(g, BX, FY, T, { layer: 'over' });
+    // contact marks: a ring at the striking point and the word, for 360 ms
+    CT.forEach(function (c) { var a = T - c.t; if (a < 0 || a > 360) return; var p = W.crownAt(c.t, BX, FY), r = 10 + 60 * a / 360;
+      g.strokeStyle = 'rgba(255,214,60,' + (1 - a / 360) + ')'; g.lineWidth = 4; g.beginPath(); g.arc(Math.round(p.x), Math.round(p.y), r, 0, 6.2832); g.stroke();
+      g.fillStyle = '#FFD23C'; g.font = 'bold 20px monospace'; g.fillText('CONTACT ' + (c.i + 1), Math.round(p.x) - 50, Math.round(p.y) - r - 8); });
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    var fr = W.frameNow(T); g.fillStyle = 'rgba(10,18,38,0.75)'; g.fillRect(0, 0, 1280, 30); g.fillStyle = '#E8E0CC'; g.font = 'bold 18px monospace';
+    g.fillText('SPRITEBOSS: BISHOP UNDERTOW   move ' + (mv ? mv.name : '-') + (mv && mv.over ? ' (over, idle)' : '') + '   frame ' + fr.key + ' #' + fr.i + '   stage ' + W.stage() + (open ? '   OPEN' : '') + '   t ' + Math.round(T) + ' ms', 10, 21);
+    return true;
+  }
+  function start() { build(); window.TEST.ready = true; var m = /[?&]t=(\d+)/.exec(location.search); if (m) { render(+m[1]); return; }
+    var t0 = performance.now(); (function loop() { var T = (performance.now() - t0) % (ENDT + 1000); render(T); requestAnimationFrame(loop); })(); }
+  window.TEST = { ready: false, render: render, end: function () { return ENDT; }, seq: function () { return SEQ.map(function (s) { return [s.t, s.mv]; }); }, contacts: function () { return CT.slice(); } };
+})();
+</script></body></html>

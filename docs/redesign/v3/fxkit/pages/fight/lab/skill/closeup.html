@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#445"><canvas id="c" width="1920" height="1080" style="image-rendering:pixelated"></canvas>
+<script src="art.js"></script><script>
+var A=ART,b=A.cv(480,270),x=b.getContext('2d');x.fillStyle='#8a6f7a';x.fillRect(0,0,480,270);
+var poses=['idle','wind','strike','follow','guard','parry','hurt','smashUp','kneel'];
+['player','brute'].forEach(function(n,r){poses.forEach(function(p,i){if(i<6)A.fig2(x,A.F[n],40+i*78,76+(r%2)*74+(r>1?0:0),{pose:p,face:1});});});
+['idle','wind','strike','kneel'].forEach(function(p,i){A.fig2(x,A.F.boss,60+i*118,266,{pose:p,face:-1,noPlate:i==3});});
+
+var c=document.getElementById('c').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(b,0,0,1920,1080);
+</script>

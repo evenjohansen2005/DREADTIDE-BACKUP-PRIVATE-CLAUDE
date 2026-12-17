@@ -1,0 +1,25 @@
+{"kids": [
+ {"id":"k01","model":"haiku","ctx":"NONE","p":"9-year-old boy; plays Steal a Brainrot and Dead Rails; loves brainrot memes, Roblox speech edits and funny voices; sound always on; swipes the moment he is bored"},
+ {"id":"k02","model":"haiku","ctx":"NONE","p":"10-year-old girl; plays Grow a Garden and Brookhaven; likes cute and funny, gets scared easily; watches Roblox TikToks every night"},
+ {"id":"k03","model":"haiku","ctx":"SOME","p":"11-year-old boy; grinds Anime Pixel Legends for hours (2D pixel fights, gear grades, summons); loves big damage numbers and rare drops"},
+ {"id":"k04","model":"haiku","ctx":"NONE","p":"12-year-old girl; obsessed with Doors and horror games; loves creepy monsters and jump scares; hates anything babyish"},
+ {"id":"k05","model":"haiku","ctx":"SOME","p":"12-year-old boy; plays Sol's RNG every day chasing 1-in-a-million auras; screenshots every rare roll; luck numbers make him stop"},
+ {"id":"k06","model":"haiku","ctx":"NONE","p":"13-year-old boy; plays Blox Fruits; very impatient, swipes in under 1 second if the first frame is boring; likes fights and devil fruits"},
+ {"id":"k07","model":"haiku","ctx":"FULL","p":"13-year-old girl; plays Pet Simulator 99; collector, loves shiny/rainbow variants and showing off rare things to friends"},
+ {"id":"k08","model":"haiku","ctx":"SOME","p":"14-year-old boy; plays fishing games like Fisch every day; knows rods, bait and mutations; judges fishing clips hard"},
+ {"id":"k09","model":"haiku","ctx":"NONE","p":"14-year-old girl; hates fake 'play now' game ads and anything that feels like an ad; likes indie pixel art; follows small devs"},
+ {"id":"k10","model":"haiku","ctx":"FULL","p":"15-year-old boy; plays Anime Pixel Legends and anime tower defense games; knows what a good 2D Roblox game looks like; harsh critic"},
+ {"id":"k11","model":"haiku","ctx":"NONE","p":"15-year-old girl; scrolls brainrot TikTok for hours; laughs at absurd deadpan edits; never plays the games she sees"},
+ {"id":"k12","model":"haiku","ctx":"NONE","p":"11-year-old boy; does not play Roblox, plays Minecraft and Fortnite; thinks most Roblox games look cheap"},
+ {"id":"k13","model":"haiku","ctx":"SOME","p":"16-year-old boy; wants to make Roblox games himself; watches devlogs; notices quality, polish and whether a game looks real"},
+ {"id":"k14","model":"haiku","ctx":"NONE","p":"10-year-old boy; plays Dead Rails; loves monsters, bosses and big explosions; sound on, loud"},
+ {"id":"k15","model":"haiku","ctx":"NONE","p":"13-year-old girl; plays Dress to Impress; casual, not into fighting games; stops only for something funny or very pretty"},
+ {"id":"k16","model":"haiku","ctx":"FULL","p":"17-year-old boy; plays gacha and RPGs (Genshin, Anime Pixel Legends); thinks about whether a game will be worth his time long-term"}
+],
+"adults": [
+ {"id":"s1","model":"sonnet","ctx":"FULL","p":"a TikTok growth strategist for small game studios: retention curves, hooks, series, what gets follows"},
+ {"id":"s2","model":"sonnet","ctx":"SOME","p":"a professional short-form video editor who has cut hundreds of viral gaming TikToks: timing, cuts, sound, captions"},
+ {"id":"o1","model":"opus","ctx":"FULL","p":"an INVESTOR / publisher scout for Roblox games: you decide whether to fund this game; you judge whether these videos show a game with real potential, what is unique, what worries you"},
+ {"id":"o2","model":"opus","ctx":"SOME","p":"a close FRIEND of the developer: he made these videos and shows you them; you are supportive but honest; you say what you would really tell him"},
+ {"id":"f1","model":"fable","ctx":"FULL","p":"a creative director who has launched hit Roblox games: you judge the videos AND what they say about the game's potential; you are blunt and specific"}
+]}

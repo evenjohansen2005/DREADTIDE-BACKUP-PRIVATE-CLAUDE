@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirate Incremental: look examples</title>
+<meta name="claude:search" content="Before and after pictures of two pages of a pirate game demo, the Crew page and the Rebirth page, to compare the current look with a brighter one. Each pair has a switch between NOW and EXAMPLE.">
+<style>
+body{margin:0;background:#0d1730;color:#eef2f8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:44px 0 4px;color:#ffd666}
+p{margin:6px 0 14px;color:#c9d6ec;max-width:70ch}
+.sw{display:inline-flex;border:2px solid #ffc440;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.sw button{font:700 15px system-ui;padding:10px 22px;border:0;background:transparent;color:#ffe7a0;cursor:pointer}
+.sw button.on{background:#ffc440;color:#2a1406}
+img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #2b3a63}
+</style></head><body><main>
+<h1>Look examples</h1>
+<p>Two pages from the demo, each shown as it is now and as an example of "sunlit and bold". Nothing in the demo itself has changed.</p>
+
+<h2>Crew: the cabin at night, or your ship's deck at noon</h2>
+<p>Same page, same crew, same buttons. The example uses the game's own deck painting, lights the crew with daylight, draws a dark line round each figure, and shows the crew you have not recruited as pale shapes, not black ones.</p>
+<div class="sw" data-for="crew"><button data-src="crew_now.jpg">NOW</button><button class="on" data-src="crew_sun.jpg">EXAMPLE</button></div>
+<img id="crew" src="crew_sun.jpg" alt="The Crew page">
+
+<h2>The crew models in plain light</h2>
+<p>These are the ten figures as they were rendered, before the page darkens them.</p>
+<img src="crew_models.jpg" alt="The ten crew figures on a plain blue background">
+
+<h2>Rebirth: ash until the boss falls, or embers that glow as you get close</h2>
+<p>The example keeps the full blaze for the moment you can rebirth. Before that the phoenix smoulders, brighter the nearer you are: this picture is 36 of 37 stages.</p>
+<div class="sw" data-for="rebirth"><button data-src="rebirth_now.jpg">NOW</button><button class="on" data-src="rebirth_embers.jpg">EXAMPLE</button></div>
+<img id="rebirth" src="rebirth_embers.jpg" alt="The Rebirth page">
+</main><script>
+document.querySelectorAll('.sw').forEach(function (s) { s.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
+  s.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); document.getElementById(s.dataset.for).src = b.dataset.src; }); });
+</script></body></html>

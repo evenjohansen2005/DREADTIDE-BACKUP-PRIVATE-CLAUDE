@@ -1,0 +1,7 @@
+# s12 FREE (brief 132). Made by Opus 5.5. Run: python3 make.py, then python3 tools/chestswarm/sheet.py <this folder> from the project root.
+Big idea: the treasure has to SEPARATE from the box. Gold-on-gold mush loses to his small chest, so: darker wood with thinner gold bands, a heap of FEW BIG readable pieces (round face-on doubloons, silver, cut gems, a goblet) on jittered coins (no brick pattern), a dark lid interior behind it, and a hero ruby sitting on the rim right above the lock.
+- c1 THE HILT HOARD (best, also the ladder): a weapon's hilt (ruby pommel, steel guard) rises out of the hoard above the lid line. The game's reward IS a weapon, so the chest shows it before it comes out. Pearls droop over the rim, coins spill to the deck. Closed richest state: coins and pearls squeeze out of the lid seam, a round crest medallion, a gem row on the lid.
+- c2 THE SUN CREST: domed lid with a big round gold crest lock; open = gem-heavy hoard crowned with a jewelled crown.
+- c3 THE BLACK IRON VAULT: iron-bound dark strongbox; the contrast test: the gold inside explodes against grey iron (reads the treasure best, but the box itself looks common).
+- c4 THE QUEEN'S CASKET: red velvet panels, no inner bands, crown and pearls (weakest: too close to c2, stripes read as candy).
+- ladder-1..4: c1 closed: iron + wood -> gold bands -> ruby studs and lid gem -> crest medallion, gem row, coins and pearls bursting from the seam, sparkles.

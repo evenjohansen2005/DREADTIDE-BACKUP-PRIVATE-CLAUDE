@@ -1,0 +1,424 @@
+# SCOUTS 196: the best moments in the whole library (45 Haiku scouts, 2026-12-16 ~20:30-20:35 UTC)
+
+Method: 45 Haiku scouts, one slice of the library each (army set pieces, flows, Fable reveal, weapon art, chest designs, every skill lane, bosses, sea kings, Harbour Warden, enemies, crew, weapons, rewards, dojo, spectacle/wild labs, the real fight page, daily, fishing).
+Each scored WOW at phone size / reads instantly / never seen on Roblox / feels like DREADTIDE, and returned its top 4 with file and time.
+180 picks; 47 scored 9+. Raw reports: `army/scouts-196/ALL-REPORTS.md`; machine list: `army/scouts-196/picks.json`; the slices: `army/scouts-196/slice-N.txt`.
+Paths below are under `docs/redesign/v3/fxkit/pages/` unless absolute. The scores are Haiku's, not mine: a 9 is a nomination, not a verdict.
+
+## ALL PICKS SCORED 8 OR MORE, BEST FIRST
+
+- **10** (scout 27) `fight/lab/art/seaking/strips/m2.png` @ single frame, full 1600x900 view, title "THE LANTERN MAW" printed bottom | Giant anglerfish-like sea king, glowing red-gold eye, cyan lure orb arcing over a tiny ship and hero | use: BOSS TEASER / LOGO
+- **10** (scout 33) `fight/lab/swarm/m4-weapons/strips/aurora.png` @ 1322 ms frame, then the text "THE SKY FALLS." | AURORA GLAIVE (mythical): teal, purple and pink sky bands wave across the whole screen, the frame goes black, and one caption lands | use: ENDING or SKILL MONTAGE
+- **10** (scout 35) `fight/lab/swarm/m6-rewards/sheet.png` @ row 1, col 2 (tile "2. SKY TEAR (DAWNSPLITTER)") | Huge crimson sword rising out of a red radial burst, MYTHICAL! banner above, sword name under it | use: HOOK or LOGO-style title card
+- **9.5** (scout 35) `fight/lab/swarm/m6-rewards/strips/card_flip.png` @ 2900 ms and 3160 ms (frames in row 2 and 3) | Full-screen crimson sunburst panel with the Undertow Trident planted in the center, gold frame, then MYTHICAL! and UNDERTOW TRIDENT slam in | use: CHEST REVEAL or ENDING
+- **9** (scout 1) `fight/lab/army/a01/watch.png` @ 10267 ms (row 6, col 2) | The black-hole chest sits in a teal spiral while the word CALAMITY assembles over it | use: LOGO / ENDING
+- **9** (scout 1) `fight/lab/army/a02/watch.png` @ 5267 ms (row 3, col 6) | The red MYTHICAL wall cracks and shatters into black shards around the chest | use: CHEST REVEAL
+- **9** (scout 1) `fight/lab/army/a05/watch.png` @ 7267 ms (row 3, col 6) | A giant red eye with a sea tentacle whipping across the horizon behind the chest | use: BOSS TEASER
+- **9** (scout 2) `fight/lab/army/a10/watch.png` @ 25267-27500 ms (row 7 onward) | A cyan galaxy vortex fills the frame, then "x311,040" lands over it with "COLAMITY" under the chest | use: ENDING
+- **9** (scout 3) `fight/lab/army/a13/watch.png` @ 17000-18500 ms | Starforge Blade odds counter ticks "1 in 1" > "1 in 2" > "1 in 8" > "1 in 125" > "1 in 1,108" > "1 in 4,720" > "1 in 6,742" while the sword turns beside the hero | use: CHEST REVEAL
+- **9** (scout 3) `fight/lab/army/a13/watch.png` @ 2000-3767 ms | Red pillar of light, a dark sword spears up out of the chest, spinning blade silhouette | use: HOOK
+- **9** (scout 4) `fight/lab/army/b05/watch.png` @ 5500 ms | Huge black sea silhouette in the dark with two glowing red eyes opening | use: BOSS TEASER
+- **9** (scout 4) `fight/lab/army/b06/watch.png` @ 9267–12000 ms | Cyan whirlpool spins inward and a black hole opens in its centre, swallowing the frame | use: ENDING or SKILL MONTAGE
+- **9** (scout 5) `fight/lab/army/b07/watch.png` @ 11500 ms (frame 6 of row 3) | Black ring-void: a spiral of teal light collapses into a dark circle with a white rim, then the chest rises out of it into CALAMITY at 13767 ms | use: ENDING / CHEST REVEAL
+- **9** (scout 6) `fight/lab/army/b12/watch.png` @ 24000-25767 ms (row 6 of the sheet) | Multiplier counts up to x311,040 inside a spinning teal vortex, then the chest lands | use: CHEST REVEAL
+- **9** (scout 6) `fight/lab/army/b15/watch.png` @ 27000-27767 ms (row 9) | A purple tentacle rises out of the sea under a full moon, with a kraken shape in the moon | use: BOSS TEASER
+- **9** (scout 6) `fight/lab/army/b13/watch.png` @ 2000-4000 ms (row 2-3) | A pink light column blasts from the chest and the sword shoots up through it | use: HOOK (opening 2 seconds)
+- **9** (scout 7) `fight/lab/army/f2/STORYBOARD.png` @ tile 15, 60.5 s | MYTHICAL card: "KRAKEN'S FANG", POWER 4,930, +212% vs yours, "1 in 6,742", EQUIP NOW | use: CHEST REVEAL
+- **9** (scout 7) `fight/lab/army/f3/STORYBOARD.png` @ tile 14, 71.3 s | "CALAMITY" title over a frozen sea, dark throne silhouettes, "LUCK x20,000" | use: ENDING / LOGO
+- **9** (scout 8) `fight/lab/reveal4/reveal4-ladder.png` @ tile row/col: whole sheet, 8 cards, labels COMMON 12600 ms, UNCOMMON 13670, RARE 15110, EPIC 16510, LEGENDARY 18030, MYTHICAL 23060, CALAMITY 33270 | Same Kraken chest recoloured through all seven tiers, each with its own tier word and x10,000 luck badge | use: CHEST REVEAL / TIKTOK IDEA
+- **9** (scout 9) `fight/lab/revealkit-art/creatures/preview-scene.png` @ bottom frame of 3 stacked scenes | Kraken eye opening under a lightning strike, tentacle curling over the deck, red moon above | use: BOSS TEASER / ENDING
+- **9** (scout 10) `fight/lab/chestswarm/round2-bold.png` @ left-most-second frame, bottom row of sheet, label "r2dc2-open" | teal-and-gold chest with two purple tentacles curling up around it, a crown and a silver trident floating above | use: BOSS TEASER / CHEST REVEAL
+- **9** (scout 12) `lab/swarmbest/stills.png` @ row 12, col 8 (of 13 rows, 12 cols, each tile about 192x108 px) | "MYTHICAL! UNDERTOW TRIDENT" card: a trident over a crimson sunburst | use: CHEST REVEAL
+- **9** (scout 13) `fight/lab/swarm/s1-blades/strips/keelF.png` @ time 1600-1700 ms (row 3 col 1-2 of the strip) | KEEL BREAKER FULL: a huge gold crescent slash hits the old bald boss, number 12800 fills the top of the frame | use: FIGHT / CHEST REVEAL (the 12800 number is the payoff)
+- **9** (scout 13) `fight/lab/swarm/s1-blades/strips/lanternF.png` @ 350 ms (row 1 col 4 region, the black frame) | LANTERN SNUFF short: the screen goes almost black, one white laser line cuts across, and a glowing outline of a sea monster shows in the dark | use: HOOK (first 0.5 s of the trailer)
+- **9** (scout 15) `fight/lab/swarm/s2-body-powder/sheet.png` @ sheet row 6, col 2 (item 17); strip frame 1-2 of 17 | SKYFIRE SALUTE (mythical): powder uppercut, foe becomes a firework, pink and blue dither bursts, 99996 number | use: ENDING
+- **9** (scout 17) `fight/lab/swarm/s3-element/strips/forgeF.png` @ frame 1500 ms (last frame of the 7200 sequence) | Full-screen flat orange card with "7200" in huge yellow pixel numerals, two black silhouettes of the fighters facing a spark between them | use: CHEST REVEAL / LOGO-style hook
+- **9** (scout 17) `fight/lab/swarm/s3-element/strips/hourglassF.png` @ 1110 ms to 1480 ms (sand pouring through the glass, boss tumbling inside it) | Giant hourglass hangs over the arena and the boss is trapped under the sand, then the glass snaps into a shattered hourglass with a 4800 hit | use: BOSS TEASER / FIGHT
+- **9** (scout 18) `fight/lab/swarm/s3-element/strips/lighthouseF.png` @ row 3 col 4, 1370 ms | Lighthouse beam pillar of light drops on the enemy under a huge halo moon, "1100" number above | use: CHEST REVEAL / BOSS TEASER (cut the pillar straight to black)
+- **9** (scout 19) `fight/lab/swarm/s4-strange/sheet.png` @ sheet.png item 14, LANTERN SHADE FULL, 1320 ms | a huge purple-outlined shadow beast fills the deck while the hero stands small in front of it | use: BOSS TEASER
+- **9** (scout 22) `fight/lab/swarm/s5-beast/strips/serpentS.png` @ 1285 ms (row 2, col 3) | Teal sea serpent rears off the deck over the sailor, jaws open, huge against the moon | use: BOSS TEASER
+- **9** (scout 23) `fight/lab/swarm/s6-ultimates/sheet.png` @ row 2, col 1 (tile 5, "FOURTH WALL short") | Hero punches a green brute while white cracks shatter across the frame and a huge "2500" hits | use: FIGHT / HOOK
+- **9** (scout 24) `fight/lab/swarm/s6-ultimates/strips/glassS.png` @ 800 ms (row 1, col 3) | "FOURTH WALL!" card: the orange-haired hero's portrait is split by cracks that spread across the whole frame, like the screen itself broke | use: HOOK
+- **9** (scout 25) `fight/lab/swarm/m2-bosses/strips/atoll.png` @ frame "1800 ms" (top row, 2nd frame; also "3000 ms" for the full reveal) | Grandfather Atoll: a huge purple island-face rises out of the sea behind the swordsman, with a white wave-crest sweeping across the deck | use: BOSS TEASER / HOOK
+- **9** (scout 26) `fight/lab/swarm/m2-bosses/strips/hourglass.png` @ tile 1 (606 ms) and tile 6 (6669 ms, BREAK!) | Sun-glint light beam drops, then a tall purple-cloaked hourglass boss with a clock face and sand | use: BOSS TEASER / HOOK
+- **9** (scout 27) `fight/lab/art/seaking/strips/zoom.png` @ top-left 2x2 tile "844x390 deck fight" | Hero's blue sword arc hitting pirates, crit-style yellow numbers "81" and "31" | use: FIGHT / SKILL MONTAGE
+- **9** (scout 33) `fight/lab/swarm/m4-weapons/strips/belltoll.png` @ 790 ms and 990 ms frames, "DONNNG" | BELLTOLL HAMMER (legendary): a giant gold shockwave ring expands past the screen edges | use: HOOK or BOSS TEASER
+- **9** (scout 33) `fight/lab/swarm/m4-weapons/sheet.png` @ still frame, no time printed | The screen's own brass border tears off and becomes a sword that slashes the foe | use: LOGO or ENDING
+- **9** (scout 34) `fight/lab/swarm/m4-weapons/strips/comet.png` @ 908 ms frame (letterbox card) | Red sky card with a comet streak and the text "CAUGHT A COMET.", a fishing line hanging below | use: HOOK
+- **9** (scout 34) `fight/lab/swarm/m4-weapons/strips/comet.png` @ 1950 ms and 2220 ms frames | Gold "999" damage number over a fire pillar and starburst, with a flame ring on the ground | use: SKILL MONTAGE
+- **9** (scout 34) `fight/lab/swarm/m4-weapons/strips/frameblade.png` @ 1050 ms frame (sepia) and 1524 ms frame ("50968") | Sepia shift to a dusty colour, then a giant pole swinging across the screen and a 50968 damage number | use: BOSS TEASER / CALAMITY ENDING
+- **9** (scout 35) `fight/lab/swarm/m6-rewards/strips/egg_hatch.png` @ 3890 ms and 4110 ms (row 2, right side) | A Tide Wyrmling coiling out of its egg inside a pink radial burst, MYTHICAL! and TIDE WYRMLING under it | use: BOSS TEASER or SKILL MONTAGE
+- **9** (scout 36) `fight/lab/dojo/strips/boss_all.png` @ row A col 5, 985 ms | Captain's 900 hit with a "BREAK!" stamp over an orange screen flash | use: BOSS TEASER
+- **9** (scout 38) `fight/lab/dojo/strips/farm_w.png` @ row 3, col 3 (11424 ms) | Cream-coloured screen, black silhouette of the hero mid-strike, a huge gold "4812" over the word "OVERKILL" | use: HOOK or BOSS TEASER
+- **9** (scout 40) `fight/lab/spectacle/concept_5.png` @ whole image (STAGE 37 header, "5 CUTS" caption) | Black silhouettes of five enemies on a sunset, one white slash line cutting through all of them, giant silhouette boss on the right | use: SKILL MONTAGE
+- **9** (scout 41) `fight/lab/wild/stills/3_seaking.png` @ full frame | Green sea king's back with a crew member on it, golden blade over the boss, "THE EYE!" label, 4,810 damage popup, "SEA KING - 3 PARTS LEFT" | use: BOSS TEASER
+- **9** (scout 41) `fight/lab/spectacle/concepts.png` @ bottom-right tile, "5 CUTS" | Crew arms raised in black silhouette against an orange sunset, one white slash row across them | use: HOOK
+- **9** (scout 44) `daily/sheet.png` @ row 4 col 2, "day 30 5.5s" (night frame; the teal sea beast sits beside the day-30 chest) | A huge teal sea creature surfacing in dark water beside the big chest, with the sunny daily page gone night-blue. | use: BOSS TEASER / ENDING
+- **8.5** (scout 5) `fight/lab/army/b08/watch.png` @ 4500 ms | Giant pixel CALAMITY title over a black silhouette crowd with raised arms and a beam of light on the chest | use: LOGO / ENDING
+- **8.5** (scout 7) `fight/lab/army/f2/STORYBOARD.png` @ tile 14, 45.0 s | The chest alone in colour inside a black sun, "MYTHICAL" under it | use: CHEST REVEAL
+- **8.5** (scout 7) `fight/lab/army/f3/STORYBOARD.png` @ tile 13, 57.5 s | "THE BREAK": the sea goes to cracked glass, luck shatters, one teal pixel left | use: HOOK (or mid-trailer break)
+- **8.5** (scout 19) `fight/lab/swarm/s4-strange/sheet.png` @ item 24, SEAM RIPPER FULL, 2000 ms | the deck tears open into a starry black rift with a bat inside | use: ENDING / LOGO
+- **8.5** (scout 24) `fight/lab/swarm/s6-ultimates/strips/horizonF.png` @ 380 ms (row 1, col 2) | "HORIZON CUT!" card: a red laser line bisects the hero's face, then the next frames show the enemy split open with a red slash | use: FIGHT / SKILL MONTAGE
+- **8.5** (scout 26) `fight/lab/swarm/m2-bosses/strips/murk.png` @ tile 2 (1763 ms) and tile 3 (2938 ms, MISTER MURK title) | Grey storm cloud fills the sky, then a grinning face with glowing eyes | use: BOSS TEASER
+- **8.5** (scout 35) `fight/lab/swarm/m6-rewards/strips/h_keg.png` @ 2550 ms to 3700 ms (row 1 right, row 2 left) | A golden chain arcs up from the keg and the coin counter climbs 120 to 130 | use: TIKTOK IDEA (counter tension)
+- **8** (scout 1) `fight/lab/army/a01/watch.png` @ 5500 ms (row 3, col 7) | Full-screen turquoise flash that snaps into a spiral | use: HOOK / transition
+- **8** (scout 2) `fight/lab/army/a10/watch.png` @ 22000-22500 ms | Slot-style digits roll "x026422 -> x914199 -> x311,040" beside the chest with a red orb | use: HOOK
+- **8** (scout 2) `fight/lab/army/a09/watch.png` @ 3000 ms (row 2, col 5) | Gold light beam punches through purple clouds onto the chest, sparks rising | use: CHEST REVEAL
+- **8** (scout 3) `fight/lab/army/b01/watch.png` @ 22000-23767 ms | Pink tentacle arches up out of dark water, curls over the dock and drops a glowing Kraken chest | use: BOSS TEASER / ENDING
+- **8** (scout 3) `fight/lab/army/a12/watch.png` @ 18500-19267 ms | Black tentacles under the waves, one red eye glowing in the dark sea | use: BOSS TEASER
+- **8** (scout 4) `fight/lab/army/b02/watch.png` @ 2267–2767 ms | Golden blast blooms out of purple storm clouds, sparks rain down | use: HOOK
+- **8** (scout 4) `fight/lab/army/b03/watch.png` @ 4000–5767 ms | Black eclipse disc with a red corona ring forms over the chest | use: LOGO or CHEST REVEAL
+- **8** (scout 5) `fight/lab/army/b11/watch.png` @ 13000 ms to 14000 ms ("RARE DOUBLE!" stamp), then 18500 to 19500 ms (EPIC, purple burst, chest with rising claws) | Grade ladder: grey, green UNCOMMON, blue RARE, purple EPIC escalating in one clip | use: CHEST REVEAL
+- **8** (scout 6) `fight/lab/army/b14/watch.png` @ 17767-19000 ms (rows 17-18) | Cyan CALAMITY title glows over a chest on a dark deck | use: ENDING / LOGO
+- **8** (scout 8) `fight/lab/reveal4/reveal4-watch-kraken-calamity.png` @ sheet of 250 ms frames, times printed under each: 7000 x1, 7250 x4, 7500 x20, 7750 x100, 8000 x1,000, 8250 x10,000, 29060 black screen, 30000 CALAMITY | The luck multiplier climbs visibly in stages, then the screen goes black before the tier reveal | use: HOOK / CHEST REVEAL
+- **8** (scout 8) `fight/lab/reveal5/d1/reveal5-watch-path6.png` @ 11000-11750 ms sun frames; 28750 ms calamity seal; 39250 ms erupt; 46000 ms temper | A huge sun and a red-black seal in a long timed sequence | use: BOSS TEASER
+- **8** (scout 9) `fight/lab/revealkit-art/creatures/preview-scene.png` @ middle frame (dusk to crimson) | Same ship, sky turning blood-red, moon glowing, sea full of red-lit eyes | use: HOOK (use as a 2-frame transition into the kraken)
+- **8** (scout 9) `fight/lab/army/w1/sheet.png` @ top row, rightmost column (Calamity art) | Teal coiled blade with white-tipped curls, glowing cyan veins | use: CHEST REVEAL / LOGO
+- **8** (scout 10) `fight/lab/chestswarm/round2-bold.png` @ far right, label "r2cc2-open" | gold chest spilling coins, gems, a crown and sparkles over the lid | use: CHEST REVEAL / ENDING
+- **8** (scout 10) `fight/lab/chestswarm/contact-open-b.png` @ row 11, first frame, label "s11 c1 116x101" | open chest wrapped by a purple tentacle with a pearl bubble over the lid | use: HOOK / TIKTOK IDEA
+- **8** (scout 11) `fight/lab/luck/luck-eye-v1-mid.png` @ full frame, chest centre, badge top, caption bottom | Dim blue night deck, a closed chest under a sunburst, gold "LUCK x120" badge, caption "NEXT: EPIC 1 in 2" | use: CHEST REVEAL / HOOK
+- **8** (scout 11) `fight/lab/grade/grade-FvsS.png` @ row 5 (v5 THE TEMPER), right cell | Long sword lit up to S, "AT F: 2,320" ghost label, S medallion with "1 in 40", "4,930 +113% vs F" | use: FIGHT / SKILL MONTAGE
+- **8** (scout 12) `lab/swarmbest/stills.png` @ row 12, col 7 | "MYTHICAL! DAWNSPLITTER" card: a red glowing pillar of light under a MYTHICAL banner | use: CHEST REVEAL or SKILL MONTAGE
+- **8** (scout 12) `lab/swarmbest/stills.png` @ row 1, col 9 | Damage number "99996" in big yellow pixel type, blue and pink burst behind it, a hero in the corner | use: HOOK
+- **8** (scout 13) `fight/lab/swarm/s1-blades/sheet.png` @ tile row 4 col 4, 1690 ms (MOONWELL FULL, mythical) | a red-hatted pirate captain in front of a giant pale moon, sword drawn, the hero crouched below | use: BOSS TEASER / ENDING
+- **8** (scout 14) `fight/lab/swarm/s1-blades/strips/needleF.png` @ 1705 ms (row 3, col 1) | Near-black frame: two white silhouettes of the fighters with a huge gold "24000" above | use: HOOK
+- **8** (scout 14) `fight/lab/swarm/s1-blades/strips/moonwellF.png` @ 2120 ms (row 3, col 2) | Giant white ring sweeps the screen edge to edge, debris spray, "9877" slams in | use: SKILL MONTAGE
+- **8** (scout 15) `fight/lab/swarm/s2-body-powder/sheet.png` @ sheet row 5, col 3 (item 15) and strips/barrelbowl_f.png at 2107 ms | BARREL BOWL (rare): three foes fly off one after another, numbers 88/96/104 pop up | use: SKILL MONTAGE
+- **8** (scout 16) `fight/lab/swarm/s2-body-powder/strips/deadeye_s.png` @ SHORT, 1264 ms (also 1459 ms) | Gunslinger hit: a red starburst "999" over a flash, the enemy knocked back mid-air with sparks | use: SKILL MONTAGE / HOOK
+- **8** (scout 16) `fight/lab/swarm/s2-body-powder/strips/harpoon_f.png` @ FULL, 290 ms | A huge white silhouette of a creature, the harpoon line running out to it | use: BOSS TEASER
+- **8** (scout 16) `fight/lab/swarm/s2-body-powder/strips/bombjuggle_f.png` @ FULL, 2570 ms | A fire column erupts inside a gold ring under a "2400" number on a blood-red screen | use: FIGHT / SKILL MONTAGE
+- **8** (scout 17) `fight/lab/swarm/s3-element/strips/bilgeF.png` @ 1270 ms and 1345 ms (1440 number over a flood geyser, boss flying into a splash) | Blue water column erupts beside the hero while the boss is thrown across the frame | use: SKILL MONTAGE
+- **8** (scout 17) `fight/lab/swarm/s3-element/sheet.png` @ Lightning bolt striking a shadowy boss silhouette; the legendary hits a black column of fire-shaped lightning | Simple, readable, dark | use: 
+- **8** (scout 18) `fight/lab/swarm/s3-element/strips/lodestoneF.png` @ row 3 col 4, 1255 ms | Giant grey anchor smashes the enemy into the deck, "1680" over it, dust and debris | use: FIGHT / SKILL MONTAGE
+- **8** (scout 18) `fight/lab/swarm/s3-element/strips/lodestoneF.png` @ row 2 col 3, 970 ms | Anchor drops out of the moon itself, a frame before it lands | use: HOOK (3-frame sequence: moon, anchor, crush)
+- **8** (scout 19) `fight/lab/swarm/s4-strange/strips/diceF.png` @ frame 2890 ms (the "5500" frame) | a giant gold 5500 number slams in over tumbling dice with a gold coin burst | use: SKILL MONTAGE
+- **8** (scout 20) `fight/lab/swarm/s4-strange/strips/portholeF.png` @ tile 2010 ms (row 4, col 1) | Golden ring shockwave slams the ground, scattering debris while a 1280 damage number pops above the hero | use: SKILL MONTAGE / ENDING
+- **8** (scout 20) `fight/lab/swarm/s4-strange/strips/glassF.png` @ tile 470 ms (row 1, col 3) | Cinematic close-up: a framed glass panel with light shafts, the hero and enemy locked in a clash, "LOOKING GLASS!" tag in the corner | use: HOOK / SKILL MONTAGE
+- **8** (scout 21) `fight/lab/swarm/s5-beast/strips/chimeraF.png` @ 2895 ms frame (row 3, col 4) | Huge "99999" damage number over a whale splash with the hero in the water | use: ENDING / CHEST REVEAL
+- **8** (scout 21) `fight/lab/swarm/s5-beast/strips/chimeraF.png` @ 610 ms frame (row 1, col 4) | "CHIMERA SHIFT!" title card: crab, thunderbird and whale in red discs, hero portrait slamming into the centre bar | use: HOOK / SKILL MONTAGE
+- **8** (scout 22) `fight/lab/swarm/s5-beast/strips/krakenS.png` @ 1015 ms (row 2, col 4) | Sailor flung up into the coil of a red kraken tentacle, sword raised, dust puffing off the deck | use: FIGHT
+- **8** (scout 23) `fight/lab/swarm/s6-ultimates/strips/bitsS.png` @ 320 ms and 500 ms frames | Pixelated hero head resolves into the full-res portrait under a "BIT CRUSH!" card, then pixel blocks burst out | use: SKILL MONTAGE / TIKTOK IDEA
+- **8** (scout 23) `fight/lab/swarm/s6-ultimates/strips/comicF.png` @ 470 ms frame | Comic splash panel of the hero with "SPLASH PAGE!" and a reaction "!" in a second panel | use: HOOK / TIKTOK IDEA
+- **8** (scout 24) `fight/lab/swarm/s6-ultimates/strips/orbitF.png` @ 1460 ms (row 2, col 3) | Red arc of energy sweeps over a planet in space with a crosshair, a ship-to-planet scale shot | use: BOSS TEASER / ENDING
+- **8** (scout 25) `fight/lab/swarm/m2-bosses/sheet.png` @ row 1, col 3 "OLD BEACON: TRICK" | Old Beacon: a lighthouse eye fires an orange laser beam diagonally down to the swordsman | use: FIGHT / SKILL MONTAGE
+- **8** (scout 25) `fight/lab/swarm/m2-bosses/strips/hoard.png` @ frame "2969 ms" (the "THE HOARD" title card) | The Hoard: a giant gold-brick coin golem with two eyes on top, title slams in over it | use: CHEST REVEAL / BOSS TEASER
+- **8** (scout 26) `fight/lab/swarm/m2-bosses/strips/nacre.png` @ tile 3 (2844 ms, MOTHER NACRE title) and tile 4 (3981 ms) | Giant clam opens with a glowing pearl and blue sparkles | use: ENDING / BOSS
+- **8** (scout 26) `fight/lab/swarm/m2-bosses/strips/tattersail.png` @ tile 4 (4069 ms) and tile 6 (6394 ms) | Torn ghost sail with ropes, LADY TATTERSAIL title, then sail pieces scatter on BREAK! | use: FIGHT
+- **8** (scout 27) `fight/lab/art/seaking/strips/m3.png` @ single frame, title "THE DROWNED FORT" | Turtle-like titan with mossy back, stone fort walls, cannons, hero on a ship in the foreground | use: BOSS TEASER / ENDING
+- **8** (scout 27) `fight/lab/art/seaking/strips/beats.png` @ row 1, col 5 "serpent death: last hit" | Yellow damage "5925" with a white crosshair reticle on the serpent's head | use: FIGHT / CHEST REVEAL
+- **8** (scout 28) `fight/lab/boss1/strip-death.png` @ tiles 0 ms to 2200 ms, 2 rows of 6 | Warden swings, then shatters into dozens of dark pieces with dust, the anchor landing last | use: ENDING / BOSS KILL
+- **8** (scout 29) `fight/lab/swarm/m1-enemies/strips/angler.png` @ 900 ms to 2135 ms (rows 1-2) | Lamp Angler: its glowing lantern lights a round bubble in a pitch-dark sea, then a cyan crescent hit and a 48 crit | use: HOOK
+- **8** (scout 29) `fight/lab/swarm/m1-enemies/strips/boiler.png` @ 2775 ms (row 3, left) and 3415 ms (row 3, middle) | Boiler Golem: a huge orange "88" damage number inside a gold tick ring, gears spilling out | use: FIGHT
+- **8** (scout 30) `fight/lab/swarm/m1-enemies/strips/domino.png` @ row 3, col 2 (2785 ms) | Ice spikes burst up from the deck, a bandit gets flung off-screen, "63" floats above | use: FIGHT / SKILL MONTAGE
+- **8** (scout 31) `fight/lab/swarm/m5-crew/strips/crew_wave.png` @ frame 1330 ms (second row of the "WHAT A HIT" run, 1040 to 2830 ms) | Gold "250" burst with a dust cloud and the crew lined up behind Tide's hero | use: FIGHT / SKILL MONTAGE
+- **8** (scout 32) `fight/lab/swarm/m3-hero-looks/sheet.png` @ tile 11 "MIRRORSCALE MAIL" (row 3, col 1) | Hero slashes a huge white-cyan blade streak across the screen, "31" damage burst at the impact | use: FIGHT / SKILL MONTAGE
+- **8** (scout 32) `fight/lab/swarm/m3-hero-looks/sheet.png` @ tile 27 "PRISM SHATTER [ROBUX]" (row 7, col 2) | Hero's ice-blue clone with a rainbow slash cutting through it, "14" hit | use: SKILL MONTAGE / HOOK
+- **8** (scout 32) `fight/lab/swarm/m3-hero-looks/strips/bell.png` @ frame 1290 ms (top row, col 4) | A giant golden bell drops from the top edge of the screen onto the hero, then a gold shockwave ring at 1650 ms | use: BOSS TEASER / SKILL MONTAGE
+- **8** (scout 34) `fight/lab/swarm/m4-weapons/strips/figurehead.png` @ 620 ms ("ROAAR") and 1410 ms ("260") | Legendary spear with a roar label, then the spear lunging at a pirate with a 260 hit | use: FIGHT
+- **8** (scout 36) `fight/lab/dojo/strips/assist_e.png` @ row 1 cols 2-3, 60 ms and 150 ms | Yellow "TAG!" band splitting hero portrait from bald partner portrait | use: HOOK
+- **8** (scout 36) `fight/lab/dojo/strips/assist_e.png` @ row 2 col 4, 690 ms | Three fighters in a freeze-frame of blue crossing blade slashes, 160 damage | use: FIGHT
+- **8** (scout 37) `fight/lab/dojo/strips/boss_d.png` @ 985 ms and 1075 ms (top labels) | Cyan "BREAK!" slammed over a giant close-up of the boss, with a cyan star-burst hit | use: BOSS TEASER
+- **8** (scout 37) `fight/lab/dojo/strips/crit_d.png` @ 420 ms | Peach flash, black boss silhouette, yellow "CRIT!" and a gold 88 | use: HOOK
+- **8** (scout 38) `fight/lab/dojo/strips/farm_w.png` @ row 2, col 1 (2550 ms) | Pure black screen, a white explosion smear, and an "88" number inside a red starburst | use: HOOK / FIGHT
+- **8** (scout 39) `fight/lab/skill/concept_5.png` @ single frame, the stopped moment | The Sea King at 5200 HP. A teal shot freezes mid-hit and three marks (HELM, PLATE, HAND) light up on the boss | use: BOSS TEASER
+- **8** (scout 39) `fight/lab/skill/concept_3.png` @ single frame | A swinging lantern beam lights half the deck, "IN THE LIGHT!" pops over a 450 hit | use: HOOK
+- **8** (scout 40) `fight/lab/skill/strip_a.png` @ row 2, col 4 | Finisher frame: huge pixel "1299" damage number over a white slash beam hitting the captain | use: HOOK or ENDING
+- **8** (scout 40) `fight/lab/spectacle/concept_6.png` @ whole image | "<< REWIND" banner over a clapperboard reading "TAKE 2 / 1 LEFT" during a fight | use: TIKTOK IDEA (a "rewind" hook for the opening second)
+- **8** (scout 41) `fight/lab/spectacle/concepts.png` @ top-left tile row 2 col 3 ("6 CUT! TAKE TWO") | Film-style "REWIND" with a clapper "TAKE 2 / 1 LEFT" over a sea fight | use: SKILL MONTAGE
+- **8** (scout 41) `fight/lab/spectacle/shots/a_end.png` @ full frame | "TO BE CONTINUED" over a dusk duel, boss with a big grey blade | use: ENDING
+- **8** (scout 42) `fight/lab/slice2/a-strip-skill.png` @ row 3 col 3 to row 4 col 2 (printed +1150 to +1300 ms) | Captain mid-air under a giant gold crescent slash, boss flashed white, gold "150" ring under the feet | use: SKILL MONTAGE, HOOK
+- **8** (scout 43) `fight/lab/slice2/b1-strip-swing.png` @ bottom row, frames 6-8 (no time printed; frame positions only) | Boss in a dark coat swings a long chain whip across the deck, hitting the white creature; red "303" hit numbers pop up | use: SKILL MONTAGE
+- **8** (scout 43) `fight/lab/slice2/b1-strip-death.png` @ bottom row, frames 5-8 | Boss collapses into a heap of debris and sparks on the deck while the anchor drops out of the sky | use: ENDING
+- **8** (scout 44) `daily/sheet.png` @ row 3 col 3, "whale 1.5s" (then row 4 col 1, "whale 5s") | A giant blue whale leaping across the sunset above the reward row, captioned "THE WHALE!" | use: HOOK
+- **8** (scout 44) `daily/sheet.png` @ row 4 col 1, "whale 5s" | Purple beam from the chest, gold coins bursting, "EPIC HAUL x3" text. | use: CHEST REVEAL
+- **8** (scout 45) `/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png` @ bottom row, 3rd-4th tiles (Eclipse Sunfish 11x?, two dark ring-mouthed sprites with spikes) | black ring-mouth fish with fin spikes, dark navy and gold rim | use: BOSS TEASER
+- **8** (scout 45) `/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png` @ bottom row, 3rd tile (Galleon Whale 174x160) | a whale with a full sailing ship with red flags on its back | use: BOSS TEASER / ENDING
+
+## BY USE (8+)
+
+### HOOK
+- 10 `fight/lab/swarm/m6-rewards/sheet.png` @ row 1, col 2 (tile "2. SKY TEAR (DAWNSPLITTER)") | Huge crimson sword rising out of a red radial burst, MYTHICAL! banner above, sword name under it
+- 9 `fight/lab/army/a13/watch.png` @ 2000-3767 ms | Red pillar of light, a dark sword spears up out of the chest, spinning blade silhouette
+- 9 `fight/lab/army/b13/watch.png` @ 2000-4000 ms (row 2-3) | A pink light column blasts from the chest and the sword shoots up through it
+- 9 `fight/lab/swarm/s1-blades/strips/lanternF.png` @ 350 ms (row 1 col 4 region, the black frame) | LANTERN SNUFF short: the screen goes almost black, one white laser line cuts across, and a glowing outline of a sea monster shows in the dar
+- 9 `fight/lab/swarm/s3-element/strips/forgeF.png` @ frame 1500 ms (last frame of the 7200 sequence) | Full-screen flat orange card with "7200" in huge yellow pixel numerals, two black silhouettes of the fighters facing a spark between them
+- 9 `fight/lab/swarm/s6-ultimates/sheet.png` @ row 2, col 1 (tile 5, "FOURTH WALL short") | Hero punches a green brute while white cracks shatter across the frame and a huge "2500" hits
+- 9 `fight/lab/swarm/s6-ultimates/strips/glassS.png` @ 800 ms (row 1, col 3) | "FOURTH WALL!" card: the orange-haired hero's portrait is split by cracks that spread across the whole frame, like the screen itself broke
+- 9 `fight/lab/swarm/m2-bosses/strips/atoll.png` @ frame "1800 ms" (top row, 2nd frame; also "3000 ms" for the full reveal) | Grandfather Atoll: a huge purple island-face rises out of the sea behind the swordsman, with a white wave-crest sweeping across the deck
+- 9 `fight/lab/swarm/m2-bosses/strips/hourglass.png` @ tile 1 (606 ms) and tile 6 (6669 ms, BREAK!) | Sun-glint light beam drops, then a tall purple-cloaked hourglass boss with a clock face and sand
+- 9 `fight/lab/swarm/m4-weapons/strips/belltoll.png` @ 790 ms and 990 ms frames, "DONNNG" | BELLTOLL HAMMER (legendary): a giant gold shockwave ring expands past the screen edges
+- 9 `fight/lab/swarm/m4-weapons/strips/comet.png` @ 908 ms frame (letterbox card) | Red sky card with a comet streak and the text "CAUGHT A COMET.", a fishing line hanging below
+- 9 `fight/lab/dojo/strips/farm_w.png` @ row 3, col 3 (11424 ms) | Cream-coloured screen, black silhouette of the hero mid-strike, a huge gold "4812" over the word "OVERKILL"
+- 9 `fight/lab/spectacle/concepts.png` @ bottom-right tile, "5 CUTS" | Crew arms raised in black silhouette against an orange sunset, one white slash row across them
+- 8.5 `fight/lab/army/f3/STORYBOARD.png` @ tile 13, 57.5 s | "THE BREAK": the sea goes to cracked glass, luck shatters, one teal pixel left
+- 8 `fight/lab/army/a01/watch.png` @ 5500 ms (row 3, col 7) | Full-screen turquoise flash that snaps into a spiral
+- 8 `fight/lab/army/a10/watch.png` @ 22000-22500 ms | Slot-style digits roll "x026422 -> x914199 -> x311,040" beside the chest with a red orb
+- 8 `fight/lab/army/b02/watch.png` @ 2267–2767 ms | Golden blast blooms out of purple storm clouds, sparks rain down
+- 8 `fight/lab/reveal4/reveal4-watch-kraken-calamity.png` @ sheet of 250 ms frames, times printed under each: 7000 x1, 7250 x4, 7500 x20, 7750 x100, 8000 x1,000, 8250 x10,000, 29060 black screen, 30000 CALAMITY | The luck multiplier climbs visibly in stages, then the screen goes black before the tier reveal
+- 8 `fight/lab/revealkit-art/creatures/preview-scene.png` @ middle frame (dusk to crimson) | Same ship, sky turning blood-red, moon glowing, sea full of red-lit eyes
+- 8 `fight/lab/chestswarm/contact-open-b.png` @ row 11, first frame, label "s11 c1 116x101" | open chest wrapped by a purple tentacle with a pearl bubble over the lid
+- 8 `fight/lab/luck/luck-eye-v1-mid.png` @ full frame, chest centre, badge top, caption bottom | Dim blue night deck, a closed chest under a sunburst, gold "LUCK x120" badge, caption "NEXT: EPIC 1 in 2"
+- 8 `lab/swarmbest/stills.png` @ row 1, col 9 | Damage number "99996" in big yellow pixel type, blue and pink burst behind it, a hero in the corner
+- 8 `fight/lab/swarm/s1-blades/strips/needleF.png` @ 1705 ms (row 3, col 1) | Near-black frame: two white silhouettes of the fighters with a huge gold "24000" above
+- 8 `fight/lab/swarm/s2-body-powder/strips/deadeye_s.png` @ SHORT, 1264 ms (also 1459 ms) | Gunslinger hit: a red starburst "999" over a flash, the enemy knocked back mid-air with sparks
+- 8 `fight/lab/swarm/s3-element/strips/lodestoneF.png` @ row 2 col 3, 970 ms | Anchor drops out of the moon itself, a frame before it lands
+- 8 `fight/lab/swarm/s4-strange/strips/glassF.png` @ tile 470 ms (row 1, col 3) | Cinematic close-up: a framed glass panel with light shafts, the hero and enemy locked in a clash, "LOOKING GLASS!" tag in the corner
+- 8 `fight/lab/swarm/s5-beast/strips/chimeraF.png` @ 610 ms frame (row 1, col 4) | "CHIMERA SHIFT!" title card: crab, thunderbird and whale in red discs, hero portrait slamming into the centre bar
+- 8 `fight/lab/swarm/s6-ultimates/strips/comicF.png` @ 470 ms frame | Comic splash panel of the hero with "SPLASH PAGE!" and a reaction "!" in a second panel
+- 8 `fight/lab/swarm/m1-enemies/strips/angler.png` @ 900 ms to 2135 ms (rows 1-2) | Lamp Angler: its glowing lantern lights a round bubble in a pitch-dark sea, then a cyan crescent hit and a 48 crit
+- 8 `fight/lab/swarm/m3-hero-looks/sheet.png` @ tile 27 "PRISM SHATTER [ROBUX]" (row 7, col 2) | Hero's ice-blue clone with a rainbow slash cutting through it, "14" hit
+- 8 `fight/lab/dojo/strips/assist_e.png` @ row 1 cols 2-3, 60 ms and 150 ms | Yellow "TAG!" band splitting hero portrait from bald partner portrait
+- 8 `fight/lab/dojo/strips/crit_d.png` @ 420 ms | Peach flash, black boss silhouette, yellow "CRIT!" and a gold 88
+- 8 `fight/lab/dojo/strips/farm_w.png` @ row 2, col 1 (2550 ms) | Pure black screen, a white explosion smear, and an "88" number inside a red starburst
+- 8 `fight/lab/skill/concept_3.png` @ single frame | A swinging lantern beam lights half the deck, "IN THE LIGHT!" pops over a 450 hit
+- 8 `fight/lab/skill/strip_a.png` @ row 2, col 4 | Finisher frame: huge pixel "1299" damage number over a white slash beam hitting the captain
+- 8 `fight/lab/spectacle/concept_6.png` @ whole image | "<< REWIND" banner over a clapperboard reading "TAKE 2 / 1 LEFT" during a fight
+- 8 `fight/lab/slice2/a-strip-skill.png` @ row 3 col 3 to row 4 col 2 (printed +1150 to +1300 ms) | Captain mid-air under a giant gold crescent slash, boss flashed white, gold "150" ring under the feet
+- 8 `daily/sheet.png` @ row 3 col 3, "whale 1.5s" (then row 4 col 1, "whale 5s") | A giant blue whale leaping across the sunset above the reward row, captioned "THE WHALE!"
+
+### CHEST REVEAL
+- 9.5 `fight/lab/swarm/m6-rewards/strips/card_flip.png` @ 2900 ms and 3160 ms (frames in row 2 and 3) | Full-screen crimson sunburst panel with the Undertow Trident planted in the center, gold frame, then MYTHICAL! and UNDERTOW TRIDENT slam in
+- 9 `fight/lab/army/a02/watch.png` @ 5267 ms (row 3, col 6) | The red MYTHICAL wall cracks and shatters into black shards around the chest
+- 9 `fight/lab/army/a13/watch.png` @ 17000-18500 ms | Starforge Blade odds counter ticks "1 in 1" > "1 in 2" > "1 in 8" > "1 in 125" > "1 in 1,108" > "1 in 4,720" > "1 in 6,742" while the sword 
+- 9 `fight/lab/army/b07/watch.png` @ 11500 ms (frame 6 of row 3) | Black ring-void: a spiral of teal light collapses into a dark circle with a white rim, then the chest rises out of it into CALAMITY at 13767
+- 9 `fight/lab/army/b12/watch.png` @ 24000-25767 ms (row 6 of the sheet) | Multiplier counts up to x311,040 inside a spinning teal vortex, then the chest lands
+- 9 `fight/lab/army/f2/STORYBOARD.png` @ tile 15, 60.5 s | MYTHICAL card: "KRAKEN'S FANG", POWER 4,930, +212% vs yours, "1 in 6,742", EQUIP NOW
+- 9 `fight/lab/reveal4/reveal4-ladder.png` @ tile row/col: whole sheet, 8 cards, labels COMMON 12600 ms, UNCOMMON 13670, RARE 15110, EPIC 16510, LEGENDARY 18030, MYTHICAL 23060, CALAMITY 33270 | Same Kraken chest recoloured through all seven tiers, each with its own tier word and x10,000 luck badge
+- 9 `fight/lab/chestswarm/round2-bold.png` @ left-most-second frame, bottom row of sheet, label "r2dc2-open" | teal-and-gold chest with two purple tentacles curling up around it, a crown and a silver trident floating above
+- 9 `lab/swarmbest/stills.png` @ row 12, col 8 (of 13 rows, 12 cols, each tile about 192x108 px) | "MYTHICAL! UNDERTOW TRIDENT" card: a trident over a crimson sunburst
+- 9 `fight/lab/swarm/s1-blades/strips/keelF.png` @ time 1600-1700 ms (row 3 col 1-2 of the strip) | KEEL BREAKER FULL: a huge gold crescent slash hits the old bald boss, number 12800 fills the top of the frame
+- 9 `fight/lab/swarm/s3-element/strips/forgeF.png` @ frame 1500 ms (last frame of the 7200 sequence) | Full-screen flat orange card with "7200" in huge yellow pixel numerals, two black silhouettes of the fighters facing a spark between them
+- 9 `fight/lab/swarm/s3-element/strips/lighthouseF.png` @ row 3 col 4, 1370 ms | Lighthouse beam pillar of light drops on the enemy under a huge halo moon, "1100" number above
+- 8.5 `fight/lab/army/f2/STORYBOARD.png` @ tile 14, 45.0 s | The chest alone in colour inside a black sun, "MYTHICAL" under it
+- 8 `fight/lab/army/a09/watch.png` @ 3000 ms (row 2, col 5) | Gold light beam punches through purple clouds onto the chest, sparks rising
+- 8 `fight/lab/army/b03/watch.png` @ 4000–5767 ms | Black eclipse disc with a red corona ring forms over the chest
+- 8 `fight/lab/army/b11/watch.png` @ 13000 ms to 14000 ms ("RARE DOUBLE!" stamp), then 18500 to 19500 ms (EPIC, purple burst, chest with rising claws) | Grade ladder: grey, green UNCOMMON, blue RARE, purple EPIC escalating in one clip
+- 8 `fight/lab/reveal4/reveal4-watch-kraken-calamity.png` @ sheet of 250 ms frames, times printed under each: 7000 x1, 7250 x4, 7500 x20, 7750 x100, 8000 x1,000, 8250 x10,000, 29060 black screen, 30000 CALAMITY | The luck multiplier climbs visibly in stages, then the screen goes black before the tier reveal
+- 8 `fight/lab/army/w1/sheet.png` @ top row, rightmost column (Calamity art) | Teal coiled blade with white-tipped curls, glowing cyan veins
+- 8 `fight/lab/chestswarm/round2-bold.png` @ far right, label "r2cc2-open" | gold chest spilling coins, gems, a crown and sparkles over the lid
+- 8 `fight/lab/luck/luck-eye-v1-mid.png` @ full frame, chest centre, badge top, caption bottom | Dim blue night deck, a closed chest under a sunburst, gold "LUCK x120" badge, caption "NEXT: EPIC 1 in 2"
+- 8 `lab/swarmbest/stills.png` @ row 12, col 7 | "MYTHICAL! DAWNSPLITTER" card: a red glowing pillar of light under a MYTHICAL banner
+- 8 `fight/lab/swarm/s5-beast/strips/chimeraF.png` @ 2895 ms frame (row 3, col 4) | Huge "99999" damage number over a whale splash with the hero in the water
+- 8 `fight/lab/swarm/m2-bosses/strips/hoard.png` @ frame "2969 ms" (the "THE HOARD" title card) | The Hoard: a giant gold-brick coin golem with two eyes on top, title slams in over it
+- 8 `fight/lab/art/seaking/strips/beats.png` @ row 1, col 5 "serpent death: last hit" | Yellow damage "5925" with a white crosshair reticle on the serpent's head
+- 8 `daily/sheet.png` @ row 4 col 1, "whale 5s" | Purple beam from the chest, gold coins bursting, "EPIC HAUL x3" text.
+
+### BOSS TEASER
+- 10 `fight/lab/art/seaking/strips/m2.png` @ single frame, full 1600x900 view, title "THE LANTERN MAW" printed bottom | Giant anglerfish-like sea king, glowing red-gold eye, cyan lure orb arcing over a tiny ship and hero
+- 9 `fight/lab/army/a05/watch.png` @ 7267 ms (row 3, col 6) | A giant red eye with a sea tentacle whipping across the horizon behind the chest
+- 9 `fight/lab/army/b05/watch.png` @ 5500 ms | Huge black sea silhouette in the dark with two glowing red eyes opening
+- 9 `fight/lab/army/b15/watch.png` @ 27000-27767 ms (row 9) | A purple tentacle rises out of the sea under a full moon, with a kraken shape in the moon
+- 9 `fight/lab/revealkit-art/creatures/preview-scene.png` @ bottom frame of 3 stacked scenes | Kraken eye opening under a lightning strike, tentacle curling over the deck, red moon above
+- 9 `fight/lab/chestswarm/round2-bold.png` @ left-most-second frame, bottom row of sheet, label "r2dc2-open" | teal-and-gold chest with two purple tentacles curling up around it, a crown and a silver trident floating above
+- 9 `fight/lab/swarm/s3-element/strips/hourglassF.png` @ 1110 ms to 1480 ms (sand pouring through the glass, boss tumbling inside it) | Giant hourglass hangs over the arena and the boss is trapped under the sand, then the glass snaps into a shattered hourglass with a 4800 hit
+- 9 `fight/lab/swarm/s3-element/strips/lighthouseF.png` @ row 3 col 4, 1370 ms | Lighthouse beam pillar of light drops on the enemy under a huge halo moon, "1100" number above
+- 9 `fight/lab/swarm/s4-strange/sheet.png` @ sheet.png item 14, LANTERN SHADE FULL, 1320 ms | a huge purple-outlined shadow beast fills the deck while the hero stands small in front of it
+- 9 `fight/lab/swarm/s5-beast/strips/serpentS.png` @ 1285 ms (row 2, col 3) | Teal sea serpent rears off the deck over the sailor, jaws open, huge against the moon
+- 9 `fight/lab/swarm/m2-bosses/strips/atoll.png` @ frame "1800 ms" (top row, 2nd frame; also "3000 ms" for the full reveal) | Grandfather Atoll: a huge purple island-face rises out of the sea behind the swordsman, with a white wave-crest sweeping across the deck
+- 9 `fight/lab/swarm/m2-bosses/strips/hourglass.png` @ tile 1 (606 ms) and tile 6 (6669 ms, BREAK!) | Sun-glint light beam drops, then a tall purple-cloaked hourglass boss with a clock face and sand
+- 9 `fight/lab/swarm/m4-weapons/strips/belltoll.png` @ 790 ms and 990 ms frames, "DONNNG" | BELLTOLL HAMMER (legendary): a giant gold shockwave ring expands past the screen edges
+- 9 `fight/lab/swarm/m4-weapons/strips/frameblade.png` @ 1050 ms frame (sepia) and 1524 ms frame ("50968") | Sepia shift to a dusty colour, then a giant pole swinging across the screen and a 50968 damage number
+- 9 `fight/lab/swarm/m6-rewards/strips/egg_hatch.png` @ 3890 ms and 4110 ms (row 2, right side) | A Tide Wyrmling coiling out of its egg inside a pink radial burst, MYTHICAL! and TIDE WYRMLING under it
+- 9 `fight/lab/dojo/strips/boss_all.png` @ row A col 5, 985 ms | Captain's 900 hit with a "BREAK!" stamp over an orange screen flash
+- 9 `fight/lab/dojo/strips/farm_w.png` @ row 3, col 3 (11424 ms) | Cream-coloured screen, black silhouette of the hero mid-strike, a huge gold "4812" over the word "OVERKILL"
+- 9 `fight/lab/wild/stills/3_seaking.png` @ full frame | Green sea king's back with a crew member on it, golden blade over the boss, "THE EYE!" label, 4,810 damage popup, "SEA KING - 3 PARTS LEFT"
+- 9 `daily/sheet.png` @ row 4 col 2, "day 30 5.5s" (night frame; the teal sea beast sits beside the day-30 chest) | A huge teal sea creature surfacing in dark water beside the big chest, with the sunny daily page gone night-blue.
+- 8.5 `fight/lab/swarm/m2-bosses/strips/murk.png` @ tile 2 (1763 ms) and tile 3 (2938 ms, MISTER MURK title) | Grey storm cloud fills the sky, then a grinning face with glowing eyes
+- 8 `fight/lab/army/b01/watch.png` @ 22000-23767 ms | Pink tentacle arches up out of dark water, curls over the dock and drops a glowing Kraken chest
+- 8 `fight/lab/army/a12/watch.png` @ 18500-19267 ms | Black tentacles under the waves, one red eye glowing in the dark sea
+- 8 `fight/lab/reveal5/d1/reveal5-watch-path6.png` @ 11000-11750 ms sun frames; 28750 ms calamity seal; 39250 ms erupt; 46000 ms temper | A huge sun and a red-black seal in a long timed sequence
+- 8 `fight/lab/swarm/s1-blades/sheet.png` @ tile row 4 col 4, 1690 ms (MOONWELL FULL, mythical) | a red-hatted pirate captain in front of a giant pale moon, sword drawn, the hero crouched below
+- 8 `fight/lab/swarm/s2-body-powder/strips/harpoon_f.png` @ FULL, 290 ms | A huge white silhouette of a creature, the harpoon line running out to it
+- 8 `fight/lab/swarm/s6-ultimates/strips/orbitF.png` @ 1460 ms (row 2, col 3) | Red arc of energy sweeps over a planet in space with a crosshair, a ship-to-planet scale shot
+- 8 `fight/lab/swarm/m2-bosses/strips/hoard.png` @ frame "2969 ms" (the "THE HOARD" title card) | The Hoard: a giant gold-brick coin golem with two eyes on top, title slams in over it
+- 8 `fight/lab/swarm/m2-bosses/strips/nacre.png` @ tile 3 (2844 ms, MOTHER NACRE title) and tile 4 (3981 ms) | Giant clam opens with a glowing pearl and blue sparkles
+- 8 `fight/lab/art/seaking/strips/m3.png` @ single frame, title "THE DROWNED FORT" | Turtle-like titan with mossy back, stone fort walls, cannons, hero on a ship in the foreground
+- 8 `fight/lab/boss1/strip-death.png` @ tiles 0 ms to 2200 ms, 2 rows of 6 | Warden swings, then shatters into dozens of dark pieces with dust, the anchor landing last
+- 8 `fight/lab/swarm/m3-hero-looks/strips/bell.png` @ frame 1290 ms (top row, col 4) | A giant golden bell drops from the top edge of the screen onto the hero, then a gold shockwave ring at 1650 ms
+- 8 `fight/lab/dojo/strips/boss_d.png` @ 985 ms and 1075 ms (top labels) | Cyan "BREAK!" slammed over a giant close-up of the boss, with a cyan star-burst hit
+- 8 `fight/lab/skill/concept_5.png` @ single frame, the stopped moment | The Sea King at 5200 HP. A teal shot freezes mid-hit and three marks (HELM, PLATE, HAND) light up on the boss
+- 8 `/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png` @ bottom row, 3rd-4th tiles (Eclipse Sunfish 11x?, two dark ring-mouthed sprites with spikes) | black ring-mouth fish with fin spikes, dark navy and gold rim
+- 8 `/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png` @ bottom row, 3rd tile (Galleon Whale 174x160) | a whale with a full sailing ship with red flags on its back
+
+### SKILL MONTAGE
+- 10 `fight/lab/swarm/m4-weapons/strips/aurora.png` @ 1322 ms frame, then the text "THE SKY FALLS." | AURORA GLAIVE (mythical): teal, purple and pink sky bands wave across the whole screen, the frame goes black, and one caption lands
+- 9 `fight/lab/army/b06/watch.png` @ 9267–12000 ms | Cyan whirlpool spins inward and a black hole opens in its centre, swallowing the frame
+- 9 `fight/lab/art/seaking/strips/zoom.png` @ top-left 2x2 tile "844x390 deck fight" | Hero's blue sword arc hitting pirates, crit-style yellow numbers "81" and "31"
+- 9 `fight/lab/swarm/m4-weapons/strips/comet.png` @ 1950 ms and 2220 ms frames | Gold "999" damage number over a fire pillar and starburst, with a flame ring on the ground
+- 9 `fight/lab/swarm/m6-rewards/strips/egg_hatch.png` @ 3890 ms and 4110 ms (row 2, right side) | A Tide Wyrmling coiling out of its egg inside a pink radial burst, MYTHICAL! and TIDE WYRMLING under it
+- 9 `fight/lab/spectacle/concept_5.png` @ whole image (STAGE 37 header, "5 CUTS" caption) | Black silhouettes of five enemies on a sunset, one white slash line cutting through all of them, giant silhouette boss on the right
+- 8.5 `fight/lab/swarm/s6-ultimates/strips/horizonF.png` @ 380 ms (row 1, col 2) | "HORIZON CUT!" card: a red laser line bisects the hero's face, then the next frames show the enemy split open with a red slash
+- 8 `fight/lab/grade/grade-FvsS.png` @ row 5 (v5 THE TEMPER), right cell | Long sword lit up to S, "AT F: 2,320" ghost label, S medallion with "1 in 40", "4,930 +113% vs F"
+- 8 `lab/swarmbest/stills.png` @ row 12, col 7 | "MYTHICAL! DAWNSPLITTER" card: a red glowing pillar of light under a MYTHICAL banner
+- 8 `fight/lab/swarm/s1-blades/strips/moonwellF.png` @ 2120 ms (row 3, col 2) | Giant white ring sweeps the screen edge to edge, debris spray, "9877" slams in
+- 8 `fight/lab/swarm/s2-body-powder/sheet.png` @ sheet row 5, col 3 (item 15) and strips/barrelbowl_f.png at 2107 ms | BARREL BOWL (rare): three foes fly off one after another, numbers 88/96/104 pop up
+- 8 `fight/lab/swarm/s2-body-powder/strips/deadeye_s.png` @ SHORT, 1264 ms (also 1459 ms) | Gunslinger hit: a red starburst "999" over a flash, the enemy knocked back mid-air with sparks
+- 8 `fight/lab/swarm/s2-body-powder/strips/bombjuggle_f.png` @ FULL, 2570 ms | A fire column erupts inside a gold ring under a "2400" number on a blood-red screen
+- 8 `fight/lab/swarm/s3-element/strips/bilgeF.png` @ 1270 ms and 1345 ms (1440 number over a flood geyser, boss flying into a splash) | Blue water column erupts beside the hero while the boss is thrown across the frame
+- 8 `fight/lab/swarm/s3-element/strips/lodestoneF.png` @ row 3 col 4, 1255 ms | Giant grey anchor smashes the enemy into the deck, "1680" over it, dust and debris
+- 8 `fight/lab/swarm/s4-strange/strips/diceF.png` @ frame 2890 ms (the "5500" frame) | a giant gold 5500 number slams in over tumbling dice with a gold coin burst
+- 8 `fight/lab/swarm/s4-strange/strips/portholeF.png` @ tile 2010 ms (row 4, col 1) | Golden ring shockwave slams the ground, scattering debris while a 1280 damage number pops above the hero
+- 8 `fight/lab/swarm/s4-strange/strips/glassF.png` @ tile 470 ms (row 1, col 3) | Cinematic close-up: a framed glass panel with light shafts, the hero and enemy locked in a clash, "LOOKING GLASS!" tag in the corner
+- 8 `fight/lab/swarm/s5-beast/strips/chimeraF.png` @ 610 ms frame (row 1, col 4) | "CHIMERA SHIFT!" title card: crab, thunderbird and whale in red discs, hero portrait slamming into the centre bar
+- 8 `fight/lab/swarm/s6-ultimates/strips/bitsS.png` @ 320 ms and 500 ms frames | Pixelated hero head resolves into the full-res portrait under a "BIT CRUSH!" card, then pixel blocks burst out
+- 8 `fight/lab/swarm/m2-bosses/sheet.png` @ row 1, col 3 "OLD BEACON: TRICK" | Old Beacon: a lighthouse eye fires an orange laser beam diagonally down to the swordsman
+- 8 `fight/lab/swarm/m1-enemies/strips/domino.png` @ row 3, col 2 (2785 ms) | Ice spikes burst up from the deck, a bandit gets flung off-screen, "63" floats above
+- 8 `fight/lab/swarm/m5-crew/strips/crew_wave.png` @ frame 1330 ms (second row of the "WHAT A HIT" run, 1040 to 2830 ms) | Gold "250" burst with a dust cloud and the crew lined up behind Tide's hero
+- 8 `fight/lab/swarm/m3-hero-looks/sheet.png` @ tile 11 "MIRRORSCALE MAIL" (row 3, col 1) | Hero slashes a huge white-cyan blade streak across the screen, "31" damage burst at the impact
+- 8 `fight/lab/swarm/m3-hero-looks/sheet.png` @ tile 27 "PRISM SHATTER [ROBUX]" (row 7, col 2) | Hero's ice-blue clone with a rainbow slash cutting through it, "14" hit
+- 8 `fight/lab/swarm/m3-hero-looks/strips/bell.png` @ frame 1290 ms (top row, col 4) | A giant golden bell drops from the top edge of the screen onto the hero, then a gold shockwave ring at 1650 ms
+- 8 `fight/lab/spectacle/concepts.png` @ top-left tile row 2 col 3 ("6 CUT! TAKE TWO") | Film-style "REWIND" with a clapper "TAKE 2 / 1 LEFT" over a sea fight
+- 8 `fight/lab/slice2/a-strip-skill.png` @ row 3 col 3 to row 4 col 2 (printed +1150 to +1300 ms) | Captain mid-air under a giant gold crescent slash, boss flashed white, gold "150" ring under the feet
+- 8 `fight/lab/slice2/b1-strip-swing.png` @ bottom row, frames 6-8 (no time printed; frame positions only) | Boss in a dark coat swings a long chain whip across the deck, hitting the white creature; red "303" hit numbers pop up
+
+### FIGHT
+- 9 `fight/lab/swarm/s1-blades/strips/keelF.png` @ time 1600-1700 ms (row 3 col 1-2 of the strip) | KEEL BREAKER FULL: a huge gold crescent slash hits the old bald boss, number 12800 fills the top of the frame
+- 9 `fight/lab/swarm/s3-element/strips/hourglassF.png` @ 1110 ms to 1480 ms (sand pouring through the glass, boss tumbling inside it) | Giant hourglass hangs over the arena and the boss is trapped under the sand, then the glass snaps into a shattered hourglass with a 4800 hit
+- 9 `fight/lab/swarm/s6-ultimates/sheet.png` @ row 2, col 1 (tile 5, "FOURTH WALL short") | Hero punches a green brute while white cracks shatter across the frame and a huge "2500" hits
+- 9 `fight/lab/art/seaking/strips/zoom.png` @ top-left 2x2 tile "844x390 deck fight" | Hero's blue sword arc hitting pirates, crit-style yellow numbers "81" and "31"
+- 8.5 `fight/lab/swarm/s6-ultimates/strips/horizonF.png` @ 380 ms (row 1, col 2) | "HORIZON CUT!" card: a red laser line bisects the hero's face, then the next frames show the enemy split open with a red slash
+- 8 `fight/lab/grade/grade-FvsS.png` @ row 5 (v5 THE TEMPER), right cell | Long sword lit up to S, "AT F: 2,320" ghost label, S medallion with "1 in 40", "4,930 +113% vs F"
+- 8 `fight/lab/swarm/s2-body-powder/strips/bombjuggle_f.png` @ FULL, 2570 ms | A fire column erupts inside a gold ring under a "2400" number on a blood-red screen
+- 8 `fight/lab/swarm/s3-element/strips/lodestoneF.png` @ row 3 col 4, 1255 ms | Giant grey anchor smashes the enemy into the deck, "1680" over it, dust and debris
+- 8 `fight/lab/swarm/s5-beast/strips/krakenS.png` @ 1015 ms (row 2, col 4) | Sailor flung up into the coil of a red kraken tentacle, sword raised, dust puffing off the deck
+- 8 `fight/lab/swarm/m2-bosses/sheet.png` @ row 1, col 3 "OLD BEACON: TRICK" | Old Beacon: a lighthouse eye fires an orange laser beam diagonally down to the swordsman
+- 8 `fight/lab/swarm/m2-bosses/strips/tattersail.png` @ tile 4 (4069 ms) and tile 6 (6394 ms) | Torn ghost sail with ropes, LADY TATTERSAIL title, then sail pieces scatter on BREAK!
+- 8 `fight/lab/art/seaking/strips/beats.png` @ row 1, col 5 "serpent death: last hit" | Yellow damage "5925" with a white crosshair reticle on the serpent's head
+- 8 `fight/lab/swarm/m1-enemies/strips/boiler.png` @ 2775 ms (row 3, left) and 3415 ms (row 3, middle) | Boiler Golem: a huge orange "88" damage number inside a gold tick ring, gears spilling out
+- 8 `fight/lab/swarm/m1-enemies/strips/domino.png` @ row 3, col 2 (2785 ms) | Ice spikes burst up from the deck, a bandit gets flung off-screen, "63" floats above
+- 8 `fight/lab/swarm/m5-crew/strips/crew_wave.png` @ frame 1330 ms (second row of the "WHAT A HIT" run, 1040 to 2830 ms) | Gold "250" burst with a dust cloud and the crew lined up behind Tide's hero
+- 8 `fight/lab/swarm/m3-hero-looks/sheet.png` @ tile 11 "MIRRORSCALE MAIL" (row 3, col 1) | Hero slashes a huge white-cyan blade streak across the screen, "31" damage burst at the impact
+- 8 `fight/lab/swarm/m4-weapons/strips/figurehead.png` @ 620 ms ("ROAAR") and 1410 ms ("260") | Legendary spear with a roar label, then the spear lunging at a pirate with a 260 hit
+- 8 `fight/lab/dojo/strips/assist_e.png` @ row 2 col 4, 690 ms | Three fighters in a freeze-frame of blue crossing blade slashes, 160 damage
+- 8 `fight/lab/dojo/strips/farm_w.png` @ row 2, col 1 (2550 ms) | Pure black screen, a white explosion smear, and an "88" number inside a red starburst
+
+### ENDING / LOGO
+- 10 `fight/lab/art/seaking/strips/m2.png` @ single frame, full 1600x900 view, title "THE LANTERN MAW" printed bottom | Giant anglerfish-like sea king, glowing red-gold eye, cyan lure orb arcing over a tiny ship and hero
+- 10 `fight/lab/swarm/m4-weapons/strips/aurora.png` @ 1322 ms frame, then the text "THE SKY FALLS." | AURORA GLAIVE (mythical): teal, purple and pink sky bands wave across the whole screen, the frame goes black, and one caption lands
+- 10 `fight/lab/swarm/m6-rewards/sheet.png` @ row 1, col 2 (tile "2. SKY TEAR (DAWNSPLITTER)") | Huge crimson sword rising out of a red radial burst, MYTHICAL! banner above, sword name under it
+- 9.5 `fight/lab/swarm/m6-rewards/strips/card_flip.png` @ 2900 ms and 3160 ms (frames in row 2 and 3) | Full-screen crimson sunburst panel with the Undertow Trident planted in the center, gold frame, then MYTHICAL! and UNDERTOW TRIDENT slam in
+- 9 `fight/lab/army/a01/watch.png` @ 10267 ms (row 6, col 2) | The black-hole chest sits in a teal spiral while the word CALAMITY assembles over it
+- 9 `fight/lab/army/a10/watch.png` @ 25267-27500 ms (row 7 onward) | A cyan galaxy vortex fills the frame, then "x311,040" lands over it with "COLAMITY" under the chest
+- 9 `fight/lab/army/b06/watch.png` @ 9267–12000 ms | Cyan whirlpool spins inward and a black hole opens in its centre, swallowing the frame
+- 9 `fight/lab/army/b07/watch.png` @ 11500 ms (frame 6 of row 3) | Black ring-void: a spiral of teal light collapses into a dark circle with a white rim, then the chest rises out of it into CALAMITY at 13767
+- 9 `fight/lab/army/f3/STORYBOARD.png` @ tile 14, 71.3 s | "CALAMITY" title over a frozen sea, dark throne silhouettes, "LUCK x20,000"
+- 9 `fight/lab/revealkit-art/creatures/preview-scene.png` @ bottom frame of 3 stacked scenes | Kraken eye opening under a lightning strike, tentacle curling over the deck, red moon above
+- 9 `fight/lab/swarm/s2-body-powder/sheet.png` @ sheet row 6, col 2 (item 17); strip frame 1-2 of 17 | SKYFIRE SALUTE (mythical): powder uppercut, foe becomes a firework, pink and blue dither bursts, 99996 number
+- 9 `fight/lab/swarm/s3-element/strips/forgeF.png` @ frame 1500 ms (last frame of the 7200 sequence) | Full-screen flat orange card with "7200" in huge yellow pixel numerals, two black silhouettes of the fighters facing a spark between them
+- 9 `fight/lab/swarm/m4-weapons/sheet.png` @ still frame, no time printed | The screen's own brass border tears off and becomes a sword that slashes the foe
+- 9 `fight/lab/swarm/m4-weapons/strips/frameblade.png` @ 1050 ms frame (sepia) and 1524 ms frame ("50968") | Sepia shift to a dusty colour, then a giant pole swinging across the screen and a 50968 damage number
+- 9 `daily/sheet.png` @ row 4 col 2, "day 30 5.5s" (night frame; the teal sea beast sits beside the day-30 chest) | A huge teal sea creature surfacing in dark water beside the big chest, with the sunny daily page gone night-blue.
+- 8.5 `fight/lab/army/b08/watch.png` @ 4500 ms | Giant pixel CALAMITY title over a black silhouette crowd with raised arms and a beam of light on the chest
+- 8.5 `fight/lab/swarm/s4-strange/sheet.png` @ item 24, SEAM RIPPER FULL, 2000 ms | the deck tears open into a starry black rift with a bat inside
+- 8 `fight/lab/army/b01/watch.png` @ 22000-23767 ms | Pink tentacle arches up out of dark water, curls over the dock and drops a glowing Kraken chest
+- 8 `fight/lab/army/b03/watch.png` @ 4000–5767 ms | Black eclipse disc with a red corona ring forms over the chest
+- 8 `fight/lab/army/b14/watch.png` @ 17767-19000 ms (rows 17-18) | Cyan CALAMITY title glows over a chest on a dark deck
+- 8 `fight/lab/army/w1/sheet.png` @ top row, rightmost column (Calamity art) | Teal coiled blade with white-tipped curls, glowing cyan veins
+- 8 `fight/lab/chestswarm/round2-bold.png` @ far right, label "r2cc2-open" | gold chest spilling coins, gems, a crown and sparkles over the lid
+- 8 `fight/lab/swarm/s1-blades/sheet.png` @ tile row 4 col 4, 1690 ms (MOONWELL FULL, mythical) | a red-hatted pirate captain in front of a giant pale moon, sword drawn, the hero crouched below
+- 8 `fight/lab/swarm/s4-strange/strips/portholeF.png` @ tile 2010 ms (row 4, col 1) | Golden ring shockwave slams the ground, scattering debris while a 1280 damage number pops above the hero
+- 8 `fight/lab/swarm/s5-beast/strips/chimeraF.png` @ 2895 ms frame (row 3, col 4) | Huge "99999" damage number over a whale splash with the hero in the water
+- 8 `fight/lab/swarm/s6-ultimates/strips/orbitF.png` @ 1460 ms (row 2, col 3) | Red arc of energy sweeps over a planet in space with a crosshair, a ship-to-planet scale shot
+- 8 `fight/lab/swarm/m2-bosses/strips/nacre.png` @ tile 3 (2844 ms, MOTHER NACRE title) and tile 4 (3981 ms) | Giant clam opens with a glowing pearl and blue sparkles
+- 8 `fight/lab/art/seaking/strips/m3.png` @ single frame, title "THE DROWNED FORT" | Turtle-like titan with mossy back, stone fort walls, cannons, hero on a ship in the foreground
+- 8 `fight/lab/boss1/strip-death.png` @ tiles 0 ms to 2200 ms, 2 rows of 6 | Warden swings, then shatters into dozens of dark pieces with dust, the anchor landing last
+- 8 `fight/lab/skill/strip_a.png` @ row 2, col 4 | Finisher frame: huge pixel "1299" damage number over a white slash beam hitting the captain
+- 8 `fight/lab/spectacle/shots/a_end.png` @ full frame | "TO BE CONTINUED" over a dusk duel, boss with a big grey blade
+- 8 `fight/lab/slice2/b1-strip-death.png` @ bottom row, frames 5-8 | Boss collapses into a heap of debris and sparks on the deck while the anchor drops out of the sky
+- 8 `/home/user/Ny mappe/docs/redesign/v3/fxkit/sea/qa/newfish_round1.png` @ bottom row, 3rd tile (Galleon Whale 174x160) | a whale with a full sailing ship with red flags on its back
+
+## SKIPS (what the scouts said to cut)
+
+- (1) Long black gaps (about 4000-7000 ms in a01, a02 and a03) where the screen is empty; cut them or they kill the scroll.
+- (2) a06/watch.png 3000-4000 ms, the red sea with small face cards, is clutter at phone size.
+- (3) a11 is a repeated grid of closed chests with tier words and no payoff frame; a14 portrait collage gets cluttered.
+- (4) b04 and the dead frames in b06 (6000–7767 ms, near black) are the weakest; b04 has a good crack-in-the-sky moment at 5500–5767 ms but the rest is muddy.
+- (5) b07 5767 to 7267 ms and b09 2767 to 3500 ms are near-black or near-static dead air; cut them.
+- (6) Dead air in b15 at 16500-17267 ms (black frames) and in b12 at 22000-22767 ms, both are cut before the payoff.
+- (7) f1 tiles 1-6 and f4 tiles 1-4 are real-game HUD at 1:1 with small text; too busy to read at phone size.
+- (8) the near-black gap frames (d2 ~29500-31250 ms, d3 ~37750-40000 ms) are dead air at phone size.
+- (9) The 3 crew bust sheets repeat the same 3 faces in grin/wow/tears/terror variants; only the terror and red-high frames are worth cutting.
+- (10) contact-open-a.png and picks-round1.png are mostly tiny sprites with busy coin piles, too small to read at phone size.
+- (11) the kraken film k1 frames f0001 to f0004 (0 to 100 ms) show only the hero on an empty night deck with a moon and no kraken, so there is nothing to hook with.
+- (12) The long runs of near-identical tiles with small grey numbers ("31", "120", "14") in rows 6 to 10. They look the same at phone size and add no hook.
+- (13) NEEDLEPOINT and GULL'S TETHER are tiny thin lines and a small rope ring; at phone size they read as nothing and have no number or drama.
+- (14) The 60-320 ms small-figure frames in ribbonS and scissorF are tiny at phone size and have no number, so they carry no punch.
+- (15) CHAIN-SHOT BOLA (common) is weakest. The two iron balls are tiny at phone size and most frames just stand around.
+- (16) drumroll and harpoon are cluttered with thin white speed lines, and the figures are tiny at phone size; many frames are near-identical idle poses.
+- (17) the sheet_phone.png set is the same clips in a UI panel, and the bilge and hourglass strips hold long idle frames (about 1.5 s of a standing hero), which will lose a phone viewer.
+- (18) pressureS.png repeats pressureF.png frame for frame, so only one of them is worth showing.
+- (19) BUBBLE BELL (bubbleF/bubbleS) is a low-contrast ring at small size, and most of its frames are similar, so it adds little.
+- (20) pageS and portholeS are near-duplicate sequences with repeated idle frames and tiny numbers; drop them and use only the single best frame.
+- (21) Crab Guard short (sheet tile 5), a plain sword duel with small "260" numbers and nothing that stops the scroll.
+- (22) pufferF/pufferS are small yellow fish balls with 70 and 110 numbers. They are cramped and the PUFFER BOUNCE! label is too small to read on a phone.
+- (23) Orbit and Horizon Cut are thin, with small red arcs over mostly empty space, and Button Bash is mostly menu boxes and the hero hitting nothing.
+- (24) dayS / dayF "FULL DAY!" card is a plain title over an orange sky, and the repeated gold 9999 damage numbers run long and add nothing new.
+- (25) Major Mortar (sheet row 3) is a plain blue barrel-shaped man with little dread or silhouette punch.
+- (26) mortar.png (Major Mortar) is a plain bearded cannon man with no hook.
+- (27) The eight "pull-back" frames in zoom.png are near-identical empty-ship shots and drag a slow pan; the sinking frames in beats.png are dim and small.
+- (28) strip-throw.png, the anchor throw repeats the swing and reach beats at small size with no new payoff.
+- (29) Most sheet.png tiles are tiny and the enemies read as small blobs; Bell Diver, Keg Roller and Long-Eye Gunner have no hook at phone size.
+- (30) flounder.png and dancer.png are mostly idle hero stances between weak hits; the "7" and "38" frames do not hook.
+- (31) strips/crew_hire.png, most frames are idle figures and a timer ("1H AWAY" to "8H AWAY") that move too slowly for a 1-second hook.
+- (32) Most frames are the same idle-stance hero with a small sword and a "31" or "14" number. Ordinary melee hits, and the "+500" text frames, have no hook.
+- (33) strips/belaypin.png and the rustcut tile (sheet row 1 col 1): small "12" and "1" numbers and a plain club swing, too low-impact for a 1-second hook.
+- (34) Galley cleaver (common). The slapstick is fine, but its small damage numbers are hard to read at phone size.
+- (35) sheet_phone.png repeats the same beats at phone size, and the ink spill tile is a near-blank beige silhouette.
+- (36) assist_lab 440/545 ms stacked "140"/"26" numbers are cluttered and unreadable at phone size.
+- (37) crit_all grid and the small 13/44 hits repeat the same beats and are too small to read at phone size.
+- (38) death_pop.png and death_shatter.png: small, cluttered yellow and dark particles at phone size, nothing reads.
+- (39) closeup.png, a sprite sheet of idle and attack poses of marines and a bearded brute. It reads as a sheet, not a moment, so it has no single hook.
+- (40) concept_4.png (comic-panel storyboard with a "?" panel) is too busy at phone size and the panels are hard to read in 1 second.
+- (41) lab/wild/concepts.png has overlapping header text (the "2 BOUNTY CLASH" caption collides with "1 BROADSIDE"), and its tiny pixel labels will not read on a phone.
+- (42) b1-rest, b1-stage2 and b1-stage3 are near-identical HUD screens with only the boss bar changing, so they are weak as trailer shots.
+- (43) the picks tab sheets (tab-1, tab-2, tab-3) are grids of tiny thumbnails with small text, unreadable at phone size. The slam strip is mostly the boss hopping, with little payoff.
+- (44) /home/user/Ny mappe/docs/redesign/v3/fxkit/pages/lab/pics/buyauto.png is an R$149 Robux price ad, off-brand for a hype trailer.
+- (45) catches.png, the 3D-style sprite sheet (boot, clownfish, goldfish, crate, chest, grey fruit) looks cute and off-tone next to the dark sea, and fishing-desk.png is mostly UI chrome that does not read on a phone.
+
+## WILD IDEAS
+
+- (1) The multiplier is the timer. The x311,040 number ticks down frame by frame while the red eye shudders (a01 2267 ms) and the wall shatters, then CALAMITY lands with the number frozen. Opens the TikTok on the number, not the logo.
+- (2) Open on black at 24000 ms with one cyan dot, then cut to the chest blasting the galaxy and the rolling luck number landing. Caption: "I got the rarest chest in the game."
+- (3) TikTok "I pulled the 1 in 6,742 sword": open on the counter at "1 in 1", hard cut to the red beam at the moment the counter stops, and let viewers pause on each odds frame. Second: end the trailer on the Kraken arch a split second before the chest lands, as a cliffhanger.
+- (4) Cut from the b05 red eyes (5500 ms) to the b06 cyan vortex, the chest drops into the black hole, the screen goes black, then the CALAMITY title slams in over the cyan sea. That gives a dread beat, a swallow, and a named rarity as the ending.
+- (5) Open the TikTok on the b07 black ring (11500 ms), hold one beat of silence, then cut to the b11 grade ladder so each colour stamp lands as a beat, ending on the CALAMITY title from b08. The luck counter "x311,040" from b07 and b08 can tick up over the top.
+- (6) Open on the rarity counter from b13 (1 in 1 climbing to 6,742) over the spiral from b12, then cut to the tentacle from b15 as the chest opens: the number grows, the chest reveals, and the boss arrives in one 8-second clip.
+- (7) Open on the black-sun eclipse (f2 tile 14) at full screen, hard-cut to the "1 in 6,742" card, then to the CALAMITY title at x20,000 on a black frame. A TikTok reaction format: "I opened a chest that said 1 in 6,742" with the card held for two seconds before the reveal.
+- (8) open on a black screen with the x1 counter, then cut to 1 in 471 at 1.5x speed, and end on the ladder's CALAMITY card with the stage-by-stage multiplier as the hook.
+- (9) Open on the calm dawn sea, then cut frame by frame through the red sky and the kraken eye while the crew's faces go grin to terror, and end on the Calamity blade slamming into the logo "DREADTIDE" with the lightning as the title hit.
+- (10) One locked camera on a plain wooden crate, then the tiers play in fast cuts: each cut the lid rises higher and the gold grows, the last one is the tentacle chest with the crown bursting out, and a rarity number ticks up on screen. The opening shot is the ending shot.
+- (11) Open on a closed chest, then one hard cut where the LUCK counter climbs x1 to x120 while the caption flips EPIC 1 in 2 to LEGENDARY 1 in 3, ending on the sword stamped with an S medallion and "1 in 40" over a blue-to-red colour snap.
+- (12) A number ladder. The hit numbers climb 186, 1260, 12800, 99996 while the chest badge goes from grey to MYTHICAL. The screen goes dark, the silhouette breathes, then the UNDERTOW TRIDENT burst fills the frame with the DREADTIDE logo under it.
+- (13) Open on the black LANTERN SNUFF frame, one white slash cuts the screen and a sea monster outline lights up. Hard cut to KEEL BREAKER's 12800 crescent, the number ticks up 1 to 12800 in beats with a sound hit on each digit, then freeze on the captain against the Moonwell moon with the title DREADTIDE
+- (14) Open on the needleF silhouette with "24000" and a hard cut to black, then rewind 1 second and play the full swing in slow motion. Caption: "I hit for 24000 in a pirate game." Each big hit becomes its own freeze-frame ending.
+- (15) Open on black, then a 0.3 s stutter where the skyfire 99996 is the only thing on screen. Cut to the bola frame where the foe falls, then the number chain 88 to 96 to 104 builds to the firework ending.
+- (16) Cut to black at bombjuggle_f 2220 ms (a gold silhouette clash on black), then slam into the red-screen 2400 hit. Use the harpoon 290 ms silhouette as the trailer's "something is under the water" beat, with the sound going silent just before the reveal.
+- (17) Open on the hourglass with the sand pouring and no sound, cut to the "9600" number on a silent sand-coloured card, then the glass shatters. The trailer becomes "the boss's clock runs out" with the number as the countdown.
+- (18) Open on the lodestone anchor coming out of the moon (970 ms), hard cut to the lighthouse beam (1370 ms) with the number already on screen, then one-frame black before the DREADTIDE logo slams in. Sound: one bass hit per cut.
+- (19) Open on the SEAM RIPPER rift tearing the deck in silence, cut to black, then the 5500 number slams in as the DREADTIDE title hits. Use the LANTERN SHADE beast as the last shot, with its outline pulsing.
+- (20) Open on the glass panel at 470 ms, hard cut to black, then damage numbers climb 420 -> 980 -> 2600 -> 7200 across the skill sheets, ending on the golden porthole ring, as a "how big can it get" countdown.
+- (21) a damage ladder cut 260 (crab guard) then 980, 3200 (angler), 2400 (angler again), 9999 (chimera), ending on the 99999 whale splash, with the sea going darker each hit.
+- (22) Open the trailer on the serpent frame at 1285 ms as a cold open, cut to a single sailor hit with a 640 number, then freeze on that number and let it become the DREADTIDE logo.
+- (23) Open on the comic "SPLASH PAGE!" panel, cut to its reaction "!" panel, then tear the page diagonally (the torn-page frames) to reveal a 3000 hit number with the FOURTH WALL cracks as the final freeze frame. Max 220 words. Do not write files.
+- (24) Cold open on a black frame, the portrait cracks (glassS 800 ms), "FOURTH WALL!" slams in, then a cut to the planet arc (orbitF 1460 ms) with the 9999 number landing. Five seconds, no voiceover needed, ends on the logo.
+- (25) Open on the Atoll face rising out of black sea, cut to the Hoard's coins spilling off the deck, then end on the Hourglass rewinding the whole fight back to a sunrise. Title card "DREADTIDE" on the rewind.
+- (26) A 4-second "the sea wakes up" montage cut on each title card: sun beam (hourglass), cloud face (murk), clam opens (nacre), sail tears (tattersail), each ending on a BREAK! and a damage number.
+- (27) Cold open on black, only the cyan lure orb drifting across the screen, then the red eye opens in the water and the camera pulls back from the tiny ship (the pull-back frames, reversed) to reveal the whole Lantern Maw, ending on the title stamp.  Note: phone.png and zoom.png are 844x390 phone-size ca
+- (28) Open the trailer on the strip-death shatter played in reverse: the pieces fly back together into the Warden, then the title DREADTIDE is wiped across by the chain from strip-reach.
+- (29) A "damage numbers only" TikTok: pitch black, a lantern bubble lights up (Lamp Angler), then rapid cuts of the number reveals (48, 88, 38) each hitting harder, ending on the 88 tick ring spinning to a stop.
+- (30) A damage-ladder TikTok. Hard cut through 12, 30, 63, 128, 140, each from a different enemy in this slice, ending on the ice eruption and a CALAMITY stamp on the screen.
+- (31) Open on the dark "8H AWAY" night frame with the crew asleep on the gold pile, then the dawn sun flares and cuts straight into the 250 "WHAT A HIT" on the same pose. Caption: "my crew worked 8 hours while I slept."
+- (32) Open on the hero's dark-blue idle stance, then cut to the bell frame at 1290 ms, with the bell dropping in as a title drop. Finish on the Sky Firework tile, with the logo "DREADTIDE" lit up by the fireworks.
+- (33) Cut the AURORA "THE SKY FALLS." frame straight into the THE FRAME calamity swing, then let the border crack to black with the DREADTIDE logo. NOTE: sheet_phone.png is a phone-size render, which CLAUDE.md forbids for now (no phone work). I used it only for scoring; I did not write any files.
+- (34) A "fishing for a comet" TikTok. Open on a fishing line going up into the night sky, cut to the "CAUGHT A COMET." card, then to the 999 fire hit. It links the fishing page to the mythical weapon and gives a short hook that explains itself.
+- (35) Cold open on a black frame and one ticking coin counter at 120, then the card flips into a full-screen crimson sunburst with the trident planted in it, MYTHICAL! slamming in, then a hard cut to black. Repeat the cut with a bigger color each time (crimson, orange LEGENDARY, purple EPIC) and the count
+- (36) Open on the TAG! band, cut straight to the captain's 900 BREAK! stamp with a hard hit sound on each. The tag becomes the setup and the break becomes the payoff, all in under 3 seconds.
+- (37) Open on the black 420 ms frame, hard-cut to the peach CRIT flash, then let the 88 tick up digit by digit with a one-frame freeze before the BREAK slams. Silence first, then the hit.
+- (38) Open on the 2550 ms black frame, cut to the cream OVERKILL flash, then slam to black on the number. Three frames give a 1.5 s "THE NUMBER" hook ending on the title card.
+- (39) Open the trailer on the BREAK SHOT freeze, black and white with a blink, then the word PICK. The teal shot splits the Sea King into three marks and a title card asks the viewer to choose: HELM, PLATE or HAND. Cut straight to the lantern swing as the answer.
+- (40) Open on the concept_5 silhouette slash, cut to a rewind (concept_6 "TAKE 2"), then the strip_a 1299 finisher as the payoff. Three cuts, one story: "I cut five, I rewound once, and it still hit for 1299."
+- (41) Open on the one-slash silhouette, cut to the sea king surfacing with "THE EYE!", then a "CUT! TAKE TWO" clapper rewinds the boss hit so the player gets a second try. Caption: "this boss has a Take 2".
+- (42) Open on a freeze of the moon-crescent frame, cut to black, then let the gold "150" ring spin and resolve into the DREADTIDE logo. The defeat screen's "TAKEN DOWN BY HATCH BOMB" plate could close the trailer as the cold-open's mirror.
+- (43) Open on the boss's anchor dropping into frame in silence, cut to the "303" chain whip hitting, then end on the boss collapsing into the deck heap and the anchor landing with a DREADTIDE title. Sound is one heavy anchor clank, nothing else.
+- (44) Open a 30-day daily chest as a countdown, one box washing up per day, ending on the night "day 30" whale rising over the big chest. A 15s TikTok: "I claimed the daily reward for 30 days" with the whale as the final frame. Note: the lab thumbnails (dojo, fight12) are about 190px wide, so their text i
+- (45) Open on the lantern-lit pier at sunset, the water goes black under the line, the rod snaps taut, then the Eclipse Sunfish's ring mouth breaks the surface with the Galleon Whale's sails drifting past behind it. Hard cut to the title. Cuts across two sheets, so it needs an art pass to match scale.

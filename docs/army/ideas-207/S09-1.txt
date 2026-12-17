@@ -1,0 +1,100 @@
+G16-39 | 5 | N | ship sulking is funny-ish
+G12-47 | 5 | Y | big chest boom is nice
+G08-20 | 4 | N | too much talking
+G03-47 | 4 | N | numbers climb too slow
+G04-09 | 4 | N | silence is boring
+G11-41 | 5 | N | boss tired, mildly funny
+G06-40 | 7 | Y | rainbow variants, want more
+G13-41 | 4 | N | lore, confusing
+G03-09 | 5 | N | ok multiplier, meh
+G13-25 | 5 | N | eclipse cool but slow
+G20-12 | 6 | Y | fish with attitude, cute
+G13-36 | 5 | Y | dark and spooky, quick
+G03-12 | 3 | N | missing, boring replay
+G09-08 | 6 | N | glow upgrade looks nice
+G07-39 | 4 | N | rail fight, dumb
+G05-01 | 6 | Y | creepy count, wants more
+G07-11 | 4 | N | confusing black screen clicks
+G02-03 | 5 | N | Dave weird, slightly funny
+G15-22 | 4 | N | just a hit, no hook
+G01-05 | 5 | Y | screen crack line is funny
+G04-17 | 5 | N | chests, no mythical, meh
+G18-32 | 6 | Y | sea splitting looks cool
+G09-10 | 7 | Y | black hole chest, shake
+G19-25 | 6 | Y | huge number, grin funny
+G05-45 | 5 | Y | giant eye scary, ok
+G04-33 | 4 | N | sounds are boring
+G20-11 | 6 | Y | giant fish vs ship
+G06-45 | 3 | N | begging for comments
+G04-28 | 5 | Y | sea king countdown, ok
+G15-01 | 7 | Y | guess the rarity, rolls
+G16-38 | 4 | N | story I don't follow
+G20-28 | 4 | N | sad, no payoff
+G03-21 | 6 | Y | pick a chest, rolls
+G01-11 | 6 | Y | towel flag is funny
+G04-47 | 8 | Y | 26 million and grade S
+G18-36 | 4 | N | sleeping crew, meh
+G12-02 | 7 | Y | counter ticking, satisfying
+G07-38 | 4 | N | alarm joke, confusing
+G12-42 | 6 | Y | dark then counter climbs
+G17-16 | 5 | N | pearls, meh
+G05-26 | 5 | N | bubble rising, slow
+G05-38 | 5 | N | pearls roll, slow
+G03-19 | 6 | Y | number breaks the UI, lol
+G07-19 | 4 | N | empty deck, no hook
+G09-19 | 3 | N | boring devlog update
+G09-01 | 5 | N | same chest, meh
+G13-12 | 5 | Y | mystery eye, kinda creepy
+G17-50 | 6 | Y | crew out of screen, funny
+G06-47 | 5 | N | vague, not clear
+G04-05 | 4 | N | slow, no payoff
+G18-25 | 4 | N | same fruit twice, meh
+G10-36 | 4 | N | hammer ring, dull
+G10-25 | 4 | N | teaser, nothing shown
+G12-33 | 5 | Y | eye blink, creepy-cute
+G05-13 | 6 | Y | jump scare sailor
+G07-05 | 7 | Y | rarity climb to Kraken
+G08-07 | 5 | N | ranking, no visuals
+G02-26 | 5 | N | whale tea, meh
+G09-46 | 3 | N | boring, no hook
+G02-36 | 5 | N | fish line funny, rest meh
+G18-04 | 6 | Y | rule and creepy count
+G19-28 | 4 | N | face reactions, dull
+G04-30 | 4 | N | quest list, boring
+G03-03 | 6 | Y | rarest thing, vortex
+G01-04 | 5 | N | black screen, meh
+G20-39 | 5 | N | versus idea, preachy
+G14-10 | 6 | Y | fork one-shot, funny
+G16-11 | 5 | N | fish fine, no hook
+G12-17 | 5 | Y | chest coin loop satisfying
+G09-02 | 5 | N | day count, meh
+G08-41 | 5 | N | ranking, no hook
+G08-44 | 4 | N | eye rating, weird
+G19-07 | 7 | Y | mythical reaction, glow
+G07-06 | 6 | Y | cat looks, relatable
+G11-22 | 5 | N | clockwork argument, meh
+G05-39 | 4 | N | sand race, unclear
+G09-15 | 5 | N | rod list, meh
+G01-24 | 4 | N | pearls math, boring
+G19-34 | 7 | Y | breathing chest, lol
+G04-40 | 6 | Y | big damage number
+G06-42 | 3 | N | comment bait, cringe
+G02-20 | 5 | N | slow, wordy
+G13-44 | 4 | N | POV shell, dull
+G17-24 | 5 | N | hat funny, slow
+G10-11 | 5 | N | galleon coming, meh
+G12-15 | 6 | Y | sea king reveal
+G14-41 | 5 | N | tier list, meh
+G15-05 | 6 | Y | find-the-black-hole game
+G14-13 | 6 | Y | lightning on boarders
+G09-43 | 6 | Y | coins across deck, funny
+G20-49 | 5 | N | cursed rods, quiz meh
+G11-04 | 5 | N | mythical brag, meh
+G02-35 | 3 | N | confusing fish-boat
+G12-08 | 5 | N | reel ASMR, slow
+G11-32 | 5 | N | comments joke, meh
+G07-25 | 6 | Y | rod pulled off-screen
+G17-20 | 5 | Y | screen shake, decent
+G03-10 | 6 | Y | rainbow pulls, variants
+G08-12 | 4 | N | logo rank, talky
+G13-31 | 5 | N | rainbow in Maw, confusing

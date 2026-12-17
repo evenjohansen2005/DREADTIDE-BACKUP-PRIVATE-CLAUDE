@@ -1,0 +1,11 @@
+SLICE 16: skills: lane s2-body-powder part 2
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/bombjuggle_f.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/bombjuggle_s.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/deadeye_f.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/deadeye_s.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/drumroll_f.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/drumroll_s.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/harpoon_f.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strips/harpoon_s.png

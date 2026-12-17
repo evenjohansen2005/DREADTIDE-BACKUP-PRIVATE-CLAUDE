@@ -1,0 +1,100 @@
+G05-15 | 6 | Y | three waves, face is cool
+G16-21 | 6 | Y | drowned sailor lol, fisherman
+G18-08 | 3 | N | morse, too much work to decode
+G20-21 | 5 | Y | too much talking, dramatic
+G10-34 | 6 | Y | mythical from unfinished boss, comment
+G02-05 | 4 | N | testing diary, boring
+G18-17 | 6 | Y | screen cracking looks cool
+G20-09 | 5 | N | tour, wordy
+G15-20 | 6 | Y | choice, black hole cool
+G06-24 | 3 | N | rate it, no hype
+G09-24 | 3 | N | text bubbles, nothing happens
+G06-03 | 7 | Y | my name as damage, big number
+G08-36 | 4 | N | doors dont swim, confusing
+G14-06 | 5 | N | dark screen, wait for red eye
+G10-01 | 8 | Y | luck climbing, one in 80000
+G03-01 | 7 | Y | luck 26 million, wow
+G08-50 | 5 | N | eyes, meh
+G20-29 | 6 | Y | reeled the Maw, funny
+G16-05 | 5 | N | sandwich lol, confusing
+G05-21 | 7 | Y | split screen, fish pulled up
+G07-31 | 4 | N | nothing happens, boring
+G20-48 | 6 | Y | chest bursts into mythical glow
+G20-15 | 5 | N | funny but slow
+G13-07 | 6 | Y | creepy blink, cool
+G20-31 | 4 | N | paperwork lol, meh
+G15-46 | 4 | N | just a logo spinning
+G14-14 | 5 | N | crowd cards cycle, eh
+G18-33 | 7 | Y | extra zero, big numbers
+G17-17 | 3 | N | confusing crates
+G06-08 | 5 | N | volcano cool, weird
+G18-35 | 6 | Y | locked chests, key in fish puzzle
+G08-45 | 6 | Y | explosion vs slash, versus
+G10-05 | 4 | N | dev-log, want fish
+G14-29 | 6 | Y | bigger chest, screen shakes
+G12-12 | 5 | N | rainbow fish sound, no words
+G07-28 | 4 | N | boot lol, meh
+G01-38 | 3 | N | confusing
+G12-20 | 5 | N | pops nice, nothing happens
+G15-49 | 2 | N | dev-log boring
+G11-49 | 4 | N | dialogue bubbles, meh
+G09-22 | 3 | N | hour three, boring
+G14-28 | 7 | Y | big numbers, cant read it
+G03-46 | 6 | Y | chest rolls, tell me yours
+G10-30 | 4 | N | logo, not hype
+G11-27 | 5 | N | hat receipt, confusing
+G13-10 | 5 | N | ghost ship, eh
+G17-22 | 7 | Y | rainbow fish, silent, would you pull
+G16-30 | 5 | N | silent until fish, boring
+G06-30 | 6 | Y | eats my comment, funny
+G20-36 | 4 | N | navigator meh
+G03-33 | 5 | N | screamed lol, eh
+G13-15 | 5 | N | tier list, meh
+G18-31 | 6 | Y | red eye blinks on, creepy
+G01-13 | 3 | N | sand, boring
+G17-04 | 8 | Y | chest tiers then grinning eye
+G07-16 | 6 | Y | giant boss POV, cool
+G13-43 | 5 | N | rate then fight, confusing
+G02-30 | 3 | N | sand boring
+G11-50 | 4 | N | luck of luck, please stop
+G17-06 | 8 | Y | sky cracks into stars
+G12-24 | 7 | Y | 49 weapons montage, fast
+G08-32 | 4 | N | mean, no
+G09-05 | 3 | N | list, boring
+G17-42 | 5 | N | clam is funny, eh
+G08-49 | 3 | N | not telling, whisper boring
+G08-25 | 4 | N | pick a side, eh
+G03-17 | 6 | Y | tally counter, numbers
+G02-04 | 5 | N | Maw in bath, eh
+G08-35 | 4 | N | rate sky seven, meh
+G18-12 | 6 | Y | secret second moon
+G08-18 | 4 | N | rate, meh
+G15-14 | 5 | N | read banner, meh
+G13-32 | 7 | Y | whale or boot, guess
+G10-31 | 5 | N | fake leak, cringe
+G01-10 | 4 | N | going to bed, meh
+G06-22 | 6 | Y | pancake lol
+G01-14 | 6 | Y | fish wearing sunglasses lol
+G03-23 | 8 | Y | devil fruit, one in 100000
+G19-39 | 4 | N | mean to friends
+G07-08 | 4 | N | Dave, no
+G05-47 | 6 | Y | crew freeze, creepy
+G17-39 | 7 | Y | ship out of a chest
+G18-43 | 6 | Y | kraken in tide wave
+G11-35 | 3 | N | rods, boring
+G03-42 | 3 | N | shrug, eh
+G10-37 | 4 | N | weapon sound, meh
+G10-13 | 6 | Y | F to S climb, mine is 26 mil
+G20-45 | 7 | Y | fish leaps onto deck, fun
+G15-38 | 4 | N | which pixel, eh
+G06-18 | 5 | N | tier list, meh
+G10-17 | 3 | N | cringe dreadtide
+G10-46 | 4 | N | rate rods, boring
+G04-03 | 6 | Y | split screen, prism shines
+G12-35 | 3 | N | beacon loop, nothing
+G15-08 | 4 | N | pearl prices, boring
+G08-42 | 6 | Y | weapon face reactions
+G19-05 | 8 | Y | chest breathing, scary
+G01-03 | 6 | Y | 12800 damage, lol
+G14-26 | 7 | Y | fruit wobble, golden bubble
+G07-48 | 4 | N | click click, boring

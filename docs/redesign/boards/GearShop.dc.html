@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gear shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/7d1213c9e4cb76c4dd0c26a1a3830607" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,.55) 0%, rgba(10,8,6,.85) 32%, rgba(10,8,6,.93) 100%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div style="position: absolute; left: 40px; right: 40px; top: 76px; display: flex; align-items: center; gap: 6px">
+    <span class="lg" style="font-size: 40px; line-height: 1; color: #7FE3EA; margin-right: 14px">GEAR</span>
+    <a href="Equipment.dc.html" role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 4px 0 #060B16; color: #EEF2F8; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center">LOADOUT</a>
+    <a href="GearShop.dc.html" role="tab" aria-selected="true" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #06343C; background: linear-gradient(180deg,#7CEAF0,#1497A6); box-shadow: 0 4px 0 #06343C; color: #06262C; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center">SHOP</a>
+    <div style="flex: 1"></div>
+    <span style="font-size: 13px; font-weight: 800; color: #C9D6EC">Up to <b style="color: #C08AFF">Epic</b> at Sea Restaurant · Legendary from Fishman Fortress</span>
+  </div>
+
+  <div style="position: absolute; left: 40px; right: 40px; top: 136px; display: flex; align-items: center; gap: 12px">
+    <span class="cap">TODAY'S STOCK</span>
+    <div style="flex: 1"></div>
+    <span style="font-size: 13px; font-weight: 800; color: #C9D6EC">Free restock in <b style="color: #FFFFFF">3:42</b></span>
+    <button style="height: 36px; padding: 0 12px; border-radius: 9px; border: 2px solid #4A2C04; background: linear-gradient(180deg,#FFE7A0,#F0A21E); box-shadow: 0 3px 0 #4A2C04; color: #3A2205; font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 6px">RESTOCK NOW <img src="/_blob/0806f85d47696dd822ff387f42d6f49b" alt="" style="width: 20px">143K</button>
+  </div>
+
+  <div style="position: absolute; left: 40px; right: 40px; top: 184px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+    <sc-for list="{{items}}" as="i" hint-placeholder-count="6">
+      <div style="{{i.card}}">
+        <div style="{{i.top}}">
+          <img src="{{i.icon}}" alt="" style="{{i.img}}">
+          <span style="{{i.rarTag}}">{{i.rar}}</span>
+        </div>
+        <div style="padding: 10px 14px 12px; display: flex; align-items: center; gap: 10px">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 16px; font-weight: 900">{{i.name}}</span>
+            <span style="font-size: 13px; font-weight: 800; color: #DCE4F0">{{i.slot}} · {{i.fx}}</span>
+          </div>
+          <button style="{{i.btn}}">{{i.label}}</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = { Hat: '/_blob/1c3838872f6e29d9a039b4170cad91f1', Armor: '/_blob/42a04332baf611d31640a970afc94389', Boots: '/_blob/e58a5bcd16c8aa081abf11901858742b', Accessory: '/_blob/e6d0371d6b454920d14d586a65b4ebe8' };
+    const R = { Common: '#B4BCC8', Uncommon: '#5AD77A', Rare: '#5AA6FF', Epic: '#C08AFF', Legendary: '#FFC040' };
+    // real store items and prices (BuildCalculator store rules)
+    const S = [
+      ['War Boots', 'Epic', 'Boots', '+22% HP', '120K', 'sold'], ["Captain's Hat", 'Epic', 'Hat', '+22% DMG', '120K', 'buy'],
+      ['Pirate Coat', 'Rare', 'Armor', '+10% HP +10% DMG', '40K', 'buy'], ['Marine Coat', 'Uncommon', 'Armor', '+16% HP', '15K', 'buy'],
+      ['Battered Cap', 'Common', 'Hat', '+4% DMG', '5K', 'buy'], ["Warlord's Cloak", 'Legendary', 'Armor', '+28% HP +28% DMG', '400K', 'locked'],
+    ];
+    const items = S.map(([name, rar, slot, fx, price, st]) => ({
+      name, rar, slot, fx, icon: I[slot],
+      label: st === 'sold' ? 'SOLD' : st === 'locked' ? 'ARC 5' : price,
+      card: 'border-radius:16px;overflow:hidden;border:2px solid ' + R[rar] + ';background:linear-gradient(180deg,rgba(30,40,60,.95),rgba(14,20,34,.95));box-shadow:0 0 16px ' + R[rar] + '40,0 6px 0 rgba(0,0,0,.4);' + (st !== 'buy' ? 'opacity:.6' : ''),
+      top: 'position:relative;height:118px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,' + R[rar] + '55,rgba(0,0,0,0) 70%)',
+      img: 'height:96px;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.6))' + (st === 'locked' ? ' brightness(.2)' : '') + ';animation:float ' + (2.6 + name.length % 4 * .3) + 's ease-in-out infinite',
+      rarTag: 'position:absolute;left:10px;top:10px;font-size:11px;font-weight:900;letter-spacing:1px;color:#0B1020;background:' + R[rar] + ';border-radius:6px;padding:1px 8px',
+      btn: 'min-width:84px;height:40px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:900;' + (st === 'buy' ? 'border:2px solid #4A2C04;background:linear-gradient(180deg,#FFE7A0,#F0A21E);box-shadow:0 3px 0 #4A2C04;color:#3A2205' : 'border:2px solid #060B16;background:#1A2A46;color:#8A98B0'),
+    }));
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

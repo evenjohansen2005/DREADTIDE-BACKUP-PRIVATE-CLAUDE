@@ -1,0 +1,11 @@
+SLICE 30: enemies part 2
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/captain.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/chief.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/cuckoo.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/dancer.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/diver.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/domino.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/eel.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m1-enemies/strips/flounder.png

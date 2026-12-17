@@ -1,0 +1,28 @@
+# S2 BODY AND POWDER (swarm lane, brief 039, 2026-12-14)
+Open: http://127.0.0.1:8765/fxkit/pages/fight/lab/swarm/s2-body-powder/index.html (ALL loops every item; < > picks one to loop; SHORT / FULL switch the form).
+Built ON the dojo engine (loads ../../dojo/engine.js, clips.js, clips2.js, skills.js read-only). Files: kit.js (deck props: mast, furled sail, swinging lantern, barrels, gun hatches; pixel weapons drawn at the hero's REAL hand found from the sprite; a kick leg in his own trouser/boot colours; fx: smokeBank, tracer, muzzle, rope, splash, dent, shadow, reticle, shell, glow, reflect, jab, powder), items1-3.js (17 items, each a short and a FULL form), page.js, strip.js.
+Repeat: `cd "/home/user/Ny mappe" && node docs/redesign/v3/fxkit/pages/fight/lab/swarm/s2-body-powder/strip.js [--strips|--sheet|--phone|--check] [ids]`.
+Outputs: sheet.png (3120 x 4198, every item FULL at its best frame), sheet_phone.png (4 items at 844 x 390 with the switcher), strips/<id>_<s|f>.png (key frames).
+Check (2026-12-14): 34 clips played live at 1x, page errors 0, engine errors 0, fps min 59, ALL loop 60.
+
+## Items (idea it tests / the FULL form's new beat / weak / hard to port)
+| # | item | rarity | idea | FULL adds | weak (my own eye) | hard to port |
+|---|---|---|---|---|---|---|
+| 1 | KEG KICK | common | the deck's own barrel is the projectile | the barrel bounces up; jump-volley it down; it blows | kick leg is an overlay limb, reads as a kick only in motion | barrel 2 frames x quarter turns; leg overlay per angle |
+| 2 | DRUMROLL KNUCKLES | epic | a barrage that ACCELERATES (80 -> 26 ms); boards jump; one total | uppercut out of the top, silence, he falls into the sea behind the rail | fist ghosts + speed lines are busy at phone size | sea fall = clipped sprite behind the rail (ImageRectOffset) |
+| 3 | ANCHOR HEEL | rare | off-screen anticipation: only a growing SHADOW says where | planks spring back like a catapult; spinning heel | shadow is small until late; the squash is a non-integer scale | dent images; squash needs 2 pre-made frames |
+| 4 | RIPTIDE THROW | epic | REVERSAL: he attacks first; catch, gold freeze, over-shoulder throw | giant swing (2 turns), released over the rail, far splash | the thrown foe crosses the mast | 8 orbit positions; easy |
+| 5 | MAST RICOCHET | rare | the ship's geometry is the weapon (kick off the mast) | 3 laps, faster, lantern wilder, last one splits him | WEAK-ish: at stage size the wall-kick pose floats near the mast; the 2x zoom crops | mast shake = 1 px move |
+| 6 | TOLLING PALM | rare | delayed shock that travels through his body in 3 slices | the shock rolls out to sea: splashes walk to the horizon, a tall column | WEAK: the slice shift is subtle in a still; the sea beat is small | 3 slice labels like the split death |
+| 7 | QUICKDRAW | common | speed is the show: hip to bang in ONE frame, smoke hangs, twirl | toss pistol up, second gun fires, catch | pistol is 10 px: small at phone size | pistol 4 quarter-turn images |
+| 8 | DEADEYE | epic | the WAIT is the payoff: slow-mo, reticle ticks shut, one shot | trick shot off the lantern and the yard, drops on him | 2.0 s short / 2.9 s full is long for epic | reticle = 4 images (ideal for UI) |
+| 9 | SMOKE FAN | rare | hide and reveal: six shots build a smoke wall, the last lights it | he dashes INTO the smoke and pistol-whips through | the "parting" reads weaker than the lit cloud | puffs + one pre-made orange puff |
+| 10 | RECOIL ROCKET | epic | recoil as movement: BOOM, the kick skids the hero back, grooves | cannon turned backwards: rockets him feet-first through the foe | cannon in hand at hurt_air pose looks pasted | cannon image + fire trail sheet |
+| 11 | HARPOON REEL | rare | the enemy comes to you: hook, heave, yanked into a fist | whirl overhead, slam left, slam right | rope 1 px thin; orbit near the top edge | rope = segment images |
+| 12 | BOMB JUGGLE | legendary | fuses are a visible countdown; small, medium, BIG (ember deck) | the third is a DUD: foe laughs, spark crawls back, real blast | juggling bombs pass in front of his face | ember deck = pre-made palette |
+| 13 | POWDER TRAIL | rare | a fuse you can watch travel (slow, then fast) to the keg | the line coils into a ring, flame both ways, 8 jets, keg | the powder line is thin on the dark deck | strip revealed by width (clipping Frame) |
+| 14 | POWDER FIST | epic | every contact DETONATES at the knuckle; third kicks him back | punch the deck, rocket up, fist-first dive, crater | three white-foe frames in strips (2 frames each, ok live) | puff + ring sheets |
+| 15 | BARREL BOWL | rare | many at once, like pins: three foes fly three ways | barrel rolls back, stopped under his boot, flicked up: coin shower | three 58 px foes in 60 px of deck overlap (a crowd) | 3 enemies launched; coin sheet |
+| 16 | CHAIN-SHOT BOLA | common | binding: wrap the legs, spin like a top, topple | second bola on the arms: a parcel punted into the sea | WEAKEST: the coil reads as a black bar; the toppled still says nothing | coil images |
+| 17 | SKYFIRE SALUTE | MYTHICAL | the foe becomes the firework: powder uppercut, rocket, dark beat, shell; the sea and deck take its colour | own cut-in (a fuse burns across black), 3 shells, the sparks form the ship's ANCHOR in the sky, which melts into a coin rain on the deck | 4.4 s full; the count-up number sits over the shells | shells = pre-drawn burst sheets; anchor = 1 dot image |
+Not checked: sound (none), a real judge (only my own eye), Roblox anything, the 1600x900 window (page is responsive, only 844x390 and 1280x800 were shot), live readability of the idea line (it is cut with an ellipsis at 844 px).

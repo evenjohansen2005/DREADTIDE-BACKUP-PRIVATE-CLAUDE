@@ -1,0 +1,32 @@
+results: 50 of 50
+score(3/2/1) | id | script | #1 votes | watched to END | n | median swipe(99=end) | follow | comment | WORST votes
+ 57 S05 pov-tts-B        first= 9 end=40/50 med=99.0 follow=30 comment=39 worst= 2
+ 49 S10 comedy-meme-A    first=10 end=33/50 med=99.0 follow=25 comment=24 worst= 2
+ 48 S02 comedy-meme-B    first=10 end=31/50 med=99.0 follow=24 comment=28 worst= 2
+ 46 S09 fomo-rarity-A    first=13 end=24/50 med=15.6 follow=18 comment=10 worst=19
+ 40 S03 hype-creator-A   first= 5 end=35/50 med=99.0 follow=21 comment=23 worst= 3
+ 25 S08 pov-tts-A        first= 2 end=38/50 med=99.0 follow=26 comment=44 worst= 0
+ 12 S04 dev-shows-B      first= 1 end=24/50 med=16.1 follow=15 comment=32 worst= 4
+ 11 S06 hype-creator-B   first= 0 end=17/50 med=15.0 follow=14 comment=24 worst= 7
+  7 S01 fomo-rarity-B    first= 0 end=18/50 med=16.4 follow=13 comment=12 worst= 3
+  5 S07 dev-shows-A      first= 0 end=18/50 med=14.4 follow=13 comment= 7 worst= 8
+
+== S05 pov-tts-B
+CRINGE: [(9, 'POV. It keeps going.'), (9, 'Cute. (kind of mean, like a grown up talking down)'), (10, 'Guess the next one at the end is kinda boring'), (10, 'NO. NO. NO.'), (10, 'none (the logo at the end is kinda an ad but whatever)'), (10, 'Cute.'), (11, 'POV: (kinda fake opener)'), (11, 'Guess the next one.')]
+BEST: ['10.2-12.2 "No. No. No."', 'Oh. A Kraken. at 2.9', 'the three "No." beats at 10.2', '12.2 x27,152,900 slam', 'No. No. No.', '10.2-12.2 "No." three times', '10.2-12.2 NO. NO. NO.', '10.2 "NO. NO. NO."']
+
+== S10 comedy-meme-A
+CRINGE: [(9, "It's not out yet."), (9, 'Anyway. Twenty-seven million. (sounds like he is just reading)'), (10, 'Anyway. at the start of the last voice line'), (10, 'NOT OUT YET. FOLLOW TO SEE IT LAUNCH.'), (10, 'NOT OUT YET. FOLLOW TO SEE IT LAUNCH.'), (10, 'Beyond mythical, apparently.'), (11, 'Not out yet. Follow to see it launch.'), (11, 'JUST A CHEST. (fake nonchalant line)')]
+BEST: ['4.1-5.7 "Same number. Fancier chest."', 'A tentacle has it. Fine. at 2.9', 'the "Anyway. Twenty-seven million." hit at 12.8', '8.0 CALAMITY x3,394,113 slam', 'Anyway. Twenty-seven million.', '8.0-10.2 CALAMITY slam with the sub-drop', '8.0-10.2 Calamity. Beyond mythical, apparently.', '4.1 "SAME NUMBER. FANCIER CHEST."']
+
+== S02 comedy-meme-B
+CRINGE: [(9, 'Follow. Please.'), (9, 'ROBOT READS THE LUCK, sounds like a weird robot ad'), (10, 'ROBOT READS THE LUCK'), (10, "Follow. Please. (it's begging)"), (10, 'Follow. Please.'), (11, "Follow. Please. it's begging"), (11, "I'M SCARED (kinda try-hard)"), (11, 'Follow. Please. (begging)')]
+BEST: ['12.2-14.4 "Twenty-seven million. Goodbye." voice powering off', 'Twenty-seven million. Goodbye. at 12.2 (voice powering off, creepy)', 'the glitchy "Twenty. Twenty." voice cutting off at 10.2', '12.2 x27,152,900 slam with the 1 in 80,000 caption', 'the robot voice going "Twenty-" and then "Goodbye" like it turned off, lmao', '10.2-12.2 glitching voice "Twenty. Twenty. Twenty-" cut off', '12.2-14.4 the voice powers off after the big hit', '8.0 "3 MILLION. I\'M SCARED."']
+
+== S09 fomo-rarity-A
+CRINGE: [(9, '1 IN 2 TO GET HERE, 1 IN 10 TO GET HERE (sounds like maths class)'), (10, '1 IN 2 TO GET HERE and 1 IN 10 TO GET HERE sound like a text ad'), (10, '1 IN 2 TO GET HERE, 1 IN 10 TO GET HERE (just numbers, no voice, looks like an ad)'), (11, 'FOLLOW TO SEE IT LAUNCH'), (11, '1 IN 2 TO GET HERE / 1 IN 10 TO GET HERE (numbers feel made up, i stopped trusting them)'), (11, 'FOLLOW TO SEE IT LAUNCH'), (11, 'FOLLOW TO SEE IT LAUNCH (small text)'), (12, 'FOLLOW TO SEE IT LAUNCH small text at the end')]
+BEST: ['13.3-15.0 the low boom', 'Eye with tentacles at 1.2', 'the CALAMITY slam at 9.1', '0.0 1 IN 80,000', 'the x27,152,900 slam at the start', '9.1-11.3 CALAMITY vortex with slams', '0.0-1.2 1 IN 80,000 hit', '13.3 "A 1 IN 80,000 ROLL"']
+
+== S07 dev-shows-A
+CRINGE: [(9, 'Calamity. My top rarity.'), (9, 'I made a chest that... (trails off, sounds fake and sad)'), (10, 'Calamity. My top rarity. sounds weird and fake'), (10, 'STILL IN DEVELOPMENT. FOLLOW TO SEE IT LAUNCH.'), (10, 'Still building it. Follow along.'), (10, "Mythical. I'm nervous."), (11, 'Still building it. Follow along.'), (11, 'I MADE A CHEST / THAT DOES THIS (no idea what it means, feels fake)')]
+BEST: ['10.2-12.2 "Come on, come on."', 'none (I was gone by 2.9)', 'the silence at 7.5 before CALAMITY', '2.9 Kraken chest slam x37,947', "Mythical. I'm nervous.", '1.6-2.9 "It\'s a boss reward."', '0.0-0.5 I made a chest that... trails off', '8.0 "CALAMITY. BEYOND MYTHICAL."']

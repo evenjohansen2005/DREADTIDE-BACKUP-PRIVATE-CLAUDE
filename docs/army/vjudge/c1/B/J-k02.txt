@@ -1,0 +1,11 @@
+B02 | 6.2 | 5 | 5 | 4 | N | N | N | 0.0-1.0 spinning chest with tentacles and THE CALAMITY text | 5.7-8.7 glass shattering and a boom, scary | -
+B03 | 2.4 | 4 | 6 | 4 | N | N | N | 0.0-0.3 glowing sword with CALAMITY text | 2.0-3.0 giant red eye staring at me, scary | -
+B04 | 5.2 | 4 | 5 | 3 | N | N | N | 0.0-1.0 chest opened, tiny black hole | 3.5-5.0 slow black hole on a boring brown deck | -
+B05 | END | 5 | 7 | 7 | Y | Y | Y | 6.6 "it did not stop" and the chest keeps going | 7.7-9.2 dark empty frames before the 26 million reveal | I want to play this, can you make a chest that gives pets
+B06 | 6.9 | 6 | 5 | 5 | N | N | N | 0.8 number hits 99999 with fireworks | 4.8-9.0 the fish just stands there | -
+B07 | END | 6 | 7 | 6 | N | N | N | 2.0 "let's see if the boss survives" with big 12800 | 9.0-10.5 Dread Tide logo drags on | how did it do 10 skills
+B08 | 3.4 | 4 | 3 | 3 | N | N | N | 0.1 THE BLACK SUN WHALE text over a dark circle | 2.2-3.4 creepy eye slits scare me away | -
+B09 | 2.2 | 5 | 6 | 5 | N | N | N | 0.9 multiplier shoots up to x36,366 | 6.0-7.0 "I was fishing" and nothing moves | -
+B01 | 6.2 | 5 | 5 | 4 | N | N | N | 0.0-1.0 spinning chest with tentacles and THE CALAMITY text | 5.7-8.7 glass and a boom, scary | -
+TOP | B05 | funny chest jokes, numbers climbing, "comment the next idea" invites me
+FIX | B05 | cut the dark frames near 7.5 so the 26 million reveal hits instantly

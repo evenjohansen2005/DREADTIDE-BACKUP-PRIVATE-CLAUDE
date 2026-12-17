@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>people test</title><body style="margin:0;background:#232b45"><canvas id="c" width="320" height="180" style="width:1280px;height:720px;image-rendering:pixelated"></canvas>
+<script src="../state.js"></script><script src="../people.js"></script>
+<script>PEOPLE.ready(function () { var g = document.getElementById('c').getContext('2d'), t = 0, me = PEOPLE.avatar(), foe = PEOPLE.enemy('recruit'), tl = PEOPLE.tell(foe);
+  window.RESULT = PEOPLE.test.drawAll(); window.RESULT.tell = tl; window.RESULT.old = PEOPLE.avatar({ skin: 1, hair: 'spiky', hairCol: 'black' }, { hat: 'straw', top: 'vest_red', weapon: 'cutlass' }).rc.coat;
+  setInterval(function () { t++; g.fillStyle = '#232b45'; g.fillRect(0, 0, 320, 180); PEOPLE.draw(g, me, 90, 150, { anim: 'idle', tick: t }); PEOPLE.draw(g, foe, 200, 150, { anim: 'attack', tick: t % 14, flip: true });
+    for (var i = 0; i < 6; i++) PEOPLE.draw(g, PEOPLE.random(i + 1), 30 + i * 30, 176, { size: 'small', anim: PEOPLE.SMALL[i], tick: Math.floor(t / 2) }); PEOPLE.draw(g, me, 280, 10, { size: 'bust' }); document.title = 'ok'; }, 100); });</script>

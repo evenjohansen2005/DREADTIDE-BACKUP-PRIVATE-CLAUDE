@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icons: object (A the object, B carved and brass)</title>
+<style>
+@font-face { font-family: Jersey; src: url(../../../shared/jersey25.woff2) format('woff2'); }
+html, body { margin: 0; background: #0E0B12; color: #fff; font-family: Jersey, monospace; font-size: 22px; }
+#bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; background: #1A1420; border-bottom: 3px solid #FFD23A; }
+#bar button { font: inherit; font-size: 20px; min-height: 44px; padding: 0 12px; background: #2C2236; color: #fff; border: 2px solid #140A06; box-shadow: inset 0 -3px #140A06; cursor: pointer; }
+#bar button.on { background: #FFD23A; color: #140A06; }
+#bar span { align-self: center; color: #aaa; font-size: 18px; margin-left: 4px; }
+h2 { font-size: 26px; color: #FFD23A; margin: 14px 10px 4px; font-weight: normal; }
+.stage { margin: 0 8px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; border-radius: 4px; }
+.stage.deck { background: repeating-linear-gradient(#8A5A33 0 7px, #6E4424 7px 9px); }
+.stage.sky { background: #262C5E; } .stage.nav { background: #14101C; }
+.btn { display: flex; flex-direction: column; align-items: center; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.btn canvas { image-rendering: pixelated; display: block; }
+.btn i { font-style: normal; font-size: 18px; text-shadow: 2px 2px 0 #000; margin-top: 2px; white-space: nowrap; }
+.nolab .btn i { display: none; }
+.pics img { max-width: calc(100% - 26px); margin: 6px 10px; image-rendering: pixelated; border: 2px solid #333; }
+p.note { margin: 4px 10px; color: #cfc6d8; font-size: 20px; max-width: 1100px; }
+</style></head><body>
+<div id="bar">
+  <button data-dir="A" class="on">A: THE OBJECT</button><button data-dir="B">B: CARVED BRASS</button>
+  <span>on</span><button data-bg="deck" class="on">DECK</button><button data-bg="sky">SKY</button><button data-bg="nav">NAV BAR</button>
+  <span>size</span><button data-sz="24">24</button><button data-sz="32">32</button><button data-sz="44" class="on">44</button><button data-sz="66">66</button>
+  <button id="lab" class="on">NAMES</button><button id="dis">DISABLE ALL</button>
+</div>
+<h2>THE 30 BUTTONS (tap one)</h2>
+<div id="set" class="stage deck"></div>
+<h2>SKILL STATES (live): ready / cooling / locked / tap now</h2>
+<div id="states" class="stage deck"></div>
+<h2>THREE TAKES ON THE SIX HARDEST</h2>
+<div id="alts" class="stage deck"></div>
+<h2>TEST PICTURES</h2>
+<p class="note">tiny.png is what judges get (numbers, no names). squint.png = blurred + grey. buttons.png = idle / pressed / disabled. Sheets have names below each icon.</p>
+<div class="pics"><img src="sheet_A.png" alt="sheet A"><img src="sheet_B.png" alt="sheet B"><img src="tiny.png" alt="tiny"><img src="squint.png" alt="squint"><img src="buttons.png" alt="buttons"></div>
+<script src="icons.js"></script><script src="sheets.js"></script>
+<script>
+(function () {
+  var I = ICONS, G = I.G, dir = 'A', size = 44, disabled = false, live = [];
+  var q = function (s) { return document.querySelectorAll(s); };
+  function setOn(attr, v) { q('[data-' + attr + ']').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-' + attr) === String(v)); }); }
+  q('[data-dir]').forEach(function (b) { b.onclick = function () { dir = b.dataset.dir; setOn('dir', dir); build(); }; });
+  q('[data-bg]').forEach(function (b) { b.onclick = function () { setOn('bg', b.dataset.bg); q('.stage').forEach(function (s) { s.className = 'stage ' + b.dataset.bg; }); }; });
+  q('[data-sz]').forEach(function (b) { b.onclick = function () { size = +b.dataset.sz; setOn('sz', size); build(); }; });
+  document.getElementById('lab').onclick = function () { this.classList.toggle('on'); document.body.classList.toggle('nolab'); };
+  document.getElementById('dis').onclick = function () { disabled = !disabled; this.classList.toggle('on', disabled); };
+
+  /* one live button: A = the object with its own idle wiggle and a squash on press; B = plaque that sinks in, with a glint now and then */
+  function makeBtn(host, id, label, opt) {
+    opt = opt || {}; var k = size / 22, pad = Math.ceil(size * .25), box = size + pad * 2;
+    var el = document.createElement('div'); el.className = 'btn'; var c = document.createElement('canvas'); c.width = c.height = box; c.style.width = c.style.height = box + 'px';
+    var lab = document.createElement('i'); lab.textContent = label; el.appendChild(c); el.appendChild(lab); host.appendChild(el);
+    var b = { id: id, c: c, x: c.getContext('2d'), k: k, pad: pad, press: -9, ph: Math.random() * 6, opt: opt, variant: null, el: el };
+    el.addEventListener('pointerdown', function () { if (disabled && !opt.state) return; b.press = performance.now() / 1000; if (id === 'sound' || id === 'auto') b.variant = b.variant ? null : 'off'; });
+    live.push(b); return b;
+  }
+  function stepRot(a) { return Math.round(a / 3) * 3 * Math.PI / 180; } /* whole 3-degree steps: fewer in-between frames to pre-make for Roblox */
+  function drawA(b, t) {
+    var x = b.x, s = b.c.width; x.clearRect(0, 0, s, s); x.imageSmoothingEnabled = false;
+    var ic = b.opt.state ? I.stateIcon(dir, b.id, b.opt.state, b.opt.state === 'cooling' ? (t * .25) % 1 : 0) : I.draw(dir, b.id, b.variant), n = ic.width, k = b.k * 22 / n * (n / 22);
+    var w = n * b.k, cx = s / 2, base = b.pad + w * (n === 22 ? 1 : 1);
+    var info = I.draw(dir, b.id).info || {}, an = info.anim || 'bob', ph = t + b.ph, rot = 0, dx = 0, dy = 0, sx = 1, sy = 1, piv = info.pivot ? [info.pivot[0] / 22, info.pivot[1] / 22] : [.5, 1];
+    var off = disabled && !b.opt.state;
+    if (!off && !b.opt.state) {
+      if (an === 'bob') dy = (Math.sin(ph * 2.2) > 0 ? -1 : 0);
+      else if (an === 'spin') { rot = stepRot(Math.sin(ph * 1.3) * 12); piv = [.5, .5]; }
+      else if (an === 'swing') rot = stepRot(Math.sin(ph * 2) * 8);
+      else if (an === 'rock') rot = stepRot(Math.sin(ph * 1.6) * 5);
+      else if (an === 'tilt') { rot = stepRot(Math.sin(ph * 1.8) * 7); piv = [.2, .85]; }
+      else if (an === 'shake') { var f = (ph % 2.4); if (f < .3) dx = (Math.floor(f * 30) % 2 ? 1 : -1); }
+      else if (an === 'punch') { var g = ph % 2.2; if (g < .16) { sx = sy = 1.1; } }
+      else if (an === 'flip') { var cs = Math.cos(ph * 1.6); sx = (cs < 0 ? -1 : 1) * Math.max(.45, Math.pow(Math.abs(cs), .3)); piv = [.5, .5]; }
+      else if (an === 'roll') { rot = stepRot(Math.sin(ph * 2.4) * 9); dx = Math.round(Math.sin(ph * 2.4)); }
+      else if (an === 'nudge') { dx = (ph % 1.8) < .25 ? -1 : 0; }
+      else if (an === 'pulse') { sx = sy = (ph % 1.2) < .2 ? 1.1 : 1; piv = [.5, .5]; }
+      else if (an === 'flicker') { sy = Math.floor(ph * 8) % 3 === 0 ? 1.06 : 1; }
+    }
+    var pt = t - b.press; if (pt >= 0 && pt < .36) { /* squash, then spring back */
+      if (pt < .1) { sx = 1.18; sy = .8; } else if (pt < .2) { sx = .92; sy = 1.1; } else { sx = 1.03; sy = .97; } piv = [.5, 1]; rot = 0; }
+    var src = off ? I.greyCopy(ic, .5) : ic, px = b.pad + (s - 2 * b.pad - w) / 2 + piv[0] * w, py = b.pad + (s - 2 * b.pad - w) / 2 + piv[1] * w;
+    x.save(); x.translate(Math.round(px + dx * b.k), Math.round(py + dy * b.k)); x.rotate(rot); x.scale(sx, sy); x.drawImage(src, -piv[0] * w, -piv[1] * w, w, w); x.restore();
+  }
+  function drawBB(b, t) {
+    var x = b.x, s = b.c.width; x.clearRect(0, 0, s, s); x.imageSmoothingEnabled = false;
+    if (b.opt.state) { var si = I.stateIcon('B', b.id, b.opt.state, b.opt.state === 'cooling' ? (t * .25) % 1 : 0), ws = si.width * b.k; x.drawImage(si, (s - ws) / 2, (s - ws) / 2, ws, ws); return; }
+    var pt = t - b.press, st = disabled ? 'disabled' : (pt >= 0 && pt < .18 ? 'pressed' : 'idle');
+    var ic = I.drawB(b.id, st, b.variant), w = 22 * b.k, o = (s - w) / 2; x.drawImage(ic, o, o, w, w);
+    if (st === 'idle') { var g = ((t + b.ph * 1.7) % 5) / 0.6; if (g < 1) { /* glint: a 2 px light band that crosses the brass only */
+      var em = I.emblem(b.id, b.variant), m = document.createElement('canvas'); m.width = m.height = 22; var mx = m.getContext('2d'); mx.drawImage(em, 0, 0);
+      mx.globalCompositeOperation = 'source-in'; mx.fillStyle = 'rgba(255,255,240,.85)'; var p = Math.floor(-8 + g * 38);
+      for (var yy = 0; yy < 22; yy++) mx.fillRect(p - yy, yy, 2, 1);
+      x.drawImage(m, o, o, w, w); } }
+  }
+  function build() {
+    live = []; ['set', 'states', 'alts'].forEach(function (id) { document.getElementById(id).innerHTML = ''; });
+    var set = document.getElementById('set'); I.LIST.forEach(function (it, i) { makeBtn(set, it[0], (i + 1) + ' ' + it[1]); });
+    var st = document.getElementById('states'); ['fist', 'sword', 'fruit', 'ultimate'].forEach(function (id) { ['ready', 'cooling', 'locked', 'tap'].forEach(function (s) { makeBtn(st, id, s, { state: s }); }); });
+    var al = document.getElementById('alts'); I.HARD.forEach(function (id) { ['', '_b', '_c'].forEach(function (v, j) { makeBtn(al, id + v, id + ' ' + 'abc'[j]); }); });
+  }
+  function loop() { var t = performance.now() / 1000; live.forEach(function (b) { if (dir === 'A') drawA(b, t); else drawBB(b, t); }); requestAnimationFrame(loop); }
+  build(); requestAnimationFrame(loop);
+  window.LAB = { setDir: function (d) { dir = d; setOn('dir', d); build(); }, setSize: function (z) { size = z; setOn('sz', z); build(); }, live: function () { return live; } };
+})();
+</script>
+</body></html>

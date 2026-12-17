@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><title>six concepts: the fight as a game of hands</title>
+<style>html,body{margin:0;background:#0d0a14;color:#f4ead8;font-family:monospace}canvas{image-rendering:pixelated;display:block}
+#sheet{display:grid;grid-template-columns:repeat(3,640px);gap:0}.cell{width:640px}.cell canvas{width:640px;height:360px}.cap{height:118px;padding:8px 12px;box-sizing:border-box;font-size:20px;line-height:22px;background:#1b1326}.cap b{color:#6fe0d0;font-size:22px}</style></head>
+<body><div id="sheet"></div><script src="art.js"></script><script>
+var A=ART,WW=400,WH=200,FY=166,OX=40,OY=12,TEAL='#6fe0d0',ORANGE='#f08a34',CREAM='#f4ead8',INK='#1b1326',HOT='#ff7a2e';
+function hud(h,pn,en,ef,pf,boss){var bw=boss?140:100;A.bar(h,8,7,100,pf,pf,TEAL,false,Math.round(1200*pf));A.text(h,'YOU',8,22,1,CREAM,INK,0);A.bar(h,320-8-bw,7,bw,ef,Math.min(1,ef+.12),ORANGE,true,pn);A.text(h,en,312,22,1,CREAM,INK,1);
+ h.fillStyle=INK;h.fillRect(254,160,58,13);h.fillStyle='#2f4a5e';h.fillRect(255,161,56,11);A.text(h,'AUTO ON',283,163,1,TEAL,null,.5);}
+function dim(w,a){w.fillStyle='rgba(13,10,20,'+a+')';w.fillRect(0,0,WW,WH);}
+var C=[
+{n:'1  LOCK',s:'A square ring closes on the target; one tap when it locks grades your strike (and parries theirs); three perfects fire a finisher.',d:function(w,h){
+ A.stage(w,'base',WW,WH,FY,1.2);var e=A.fig2(w,A.F.grunt,258,FY,{pose:'idle',face:-1});var p=A.fig2(w,A.F.player,120,FY,{pose:'wind2'});
+ A.brackets(w,258,FY-36,27,8,3,INK);A.brackets(w,258,FY-36,26,6,1,'#d8cfe0');A.brackets(w,258,FY-36,41,12,4,INK);A.brackets(w,258,FY-36,40,10,2,TEAL);
+ A.star(w,p.tip[0],p.tip[1],9,CREAM,TEAL);hud(h,'513','MARINE GRUNT',.73,1);
+ [0,1,2].forEach(function(i){var on=i<2,px=40+i*12,py=21;h.fillStyle=INK;h.fillRect(px,py+2,9,5);h.fillRect(px+2,py,5,9);h.fillStyle=on?'#ffe9a8':'#3b3350';h.fillRect(px+1,py+3,7,3);h.fillRect(px+3,py+1,3,7);});
+ A.text(h,'TAP WHEN THE RING LOCKS',8,164,1,CREAM,INK,0);}},
+{n:'2  THE READ',s:'No ring at all: every enemy has two or three wind-ups (high, low, feint) and the blade glints once; tap on the glint to parry and the counter is free.',d:function(w,h){
+ A.stage(w,'deck',WW,WH,FY,2.2);dim(w,.25);
+ A.fig2(w,A.F.brute,286,FY,{pose:'wind',face:-1,flash:1,flashCol:'#2a427f',shadow:false});A.fig2(w,A.F.brute,272,FY,{pose:'wind2',face:-1,flash:1,flashCol:'#3a5a9a',shadow:false});
+ var e=A.fig2(w,A.F.brute,214,FY,{pose:'strike',face:-1});var p=A.fig2(w,A.F.player,126,FY,{pose:'parry'});
+ var cx=162,cy=FY-58;A.star(w,cx,cy,30,CREAM,TEAL);for(var i=0;i<26;i++){w.fillStyle=i%3?CREAM:TEAL;var an=A.hash(i)*6.28,r=18+A.hash(i+40)*34;w.fillRect(Math.round(cx+Math.cos(an)*r),Math.round(cy+Math.sin(an)*r),i%4?1:2,i%4?1:2);}
+ A.text(w,'PARRY!',cx-22,FY-112,2,TEAL,INK,0);hud(h,'1300','MACE CAPTAIN',1,.82);A.text(h,'WATCH HIS ARM. TAP ON THE GLINT',8,164,1,CREAM,INK,0);}},
+{n:'3  THE LANTERN (new)',s:'The stage is the clock: a swinging lantern lights half the deck; tap to strike while HE stands in the light, tap to guard when it swings over you; every arc has its own clock.',d:function(w,h){
+ var b=A.cv(WW,WH),bx=b.getContext('2d');A.stage(bx,'deck',WW,WH,FY,.4);A.fig2(bx,A.F.grunt,262,FY,{pose:'hurt',face:-1});A.fig2(bx,A.F.player,126,FY,{pose:'strike'});
+ w.drawImage(b,0,0);dim(w,.62);
+ /* light cone from the lantern at (212,34), swung right: rows copied back from the lit buffer */
+ var lx=226,ly=40;for(var y=ly;y<WH;y++){var u=(y-ly)/(FY-ly),x0=Math.round(lx-4+u*6),x1=Math.round(lx+8+u*92);w.drawImage(b,x0,y,x1-x0,1,x0,y,x1-x0,1);}
+ w.fillStyle='rgba(255,216,107,0.18)';for(var y=ly;y<WH;y++){var u=(y-ly)/(FY-ly),x0=Math.round(lx-4+u*6),x1=Math.round(lx+8+u*92);w.fillRect(x0,y,x1-x0,1);}
+ /* rope and lantern */
+ w.fillStyle='#d8cfb8';for(var i=0;i<20;i++)w.fillRect(200+Math.round(i*1.3),0+i*2,1,2);w.fillStyle=INK;w.fillRect(221,38,11,13);w.fillStyle='#ffd86b';w.fillRect(223,40,7,9);w.fillStyle='#fff6dc';w.fillRect(225,42,3,5);
+ /* ghost of the swing */
+ w.fillStyle='rgba(255,216,107,0.35)';for(var i=0;i<9;i++)w.fillRect(160+i*7,46-Math.round(Math.sin(i/8*3.14)*5),3,2);
+ A.smear(w,160,FY-40,40,8,-1.2,1.2,'#ffe9a8',HOT);A.star(w,238,FY-40,22,CREAM,HOT);A.text(w,'IN THE LIGHT!',214,FY-116,1,'#ffe9a8',INK,0);A.text(w,'450',244,FY-100,3,'#ffe9a8',INK,0);
+ hud(h,'63','MARINE GRUNT',.09,1);A.text(h,'STRIKE WHEN HE IS IN THE LIGHT',8,164,1,CREAM,INK,0);}},
+{n:'4  RALLY (new)',s:'Damage numbers are real objects: your hit knocks a number into the air and it grows as it falls; tap IT to smack it back, and a boss serves an iron number you play tennis with.',d:function(w,h){
+ A.stage(w,'town',WW,WH,FY,1.1);var e=A.fig2(w,A.F.boss,286,FY,{pose:'follow',face:-1});var p=A.fig2(w,A.F.player,150,FY,{pose:'smashUp'});
+ var bx=154,by=84,txt='2400',sc=2,tw=A.textW(txt,sc);w.fillStyle=TEAL;for(var i=1;i<9;i++)w.fillRect(bx+i*11,by+18-Math.round(Math.sin(i/9*3.1)*16)+i*4,3,3);
+ w.fillStyle=INK;w.fillRect(bx-tw/2-4,by-11,tw+8,22);w.fillStyle='#4a5266';w.fillRect(bx-tw/2-3,by-10,tw+6,20);w.fillStyle='#8791a3';w.fillRect(bx-tw/2-3,by-10,tw+6,1);A.text(w,txt,bx-tw/2,by-7,sc,TEAL,INK,0);
+ A.brackets(w,bx,by,34,8,2,TEAL);A.star(w,bx-2,by+18,14,CREAM,TEAL);
+ A.text(h,'RALLY 2',160,36,2,TEAL,INK,.5);hud(h,'1799','CAPTAIN IRONAXE',.78,.7,true);A.text(h,'TAP THE NUMBER. IT DOUBLES',8,164,1,CREAM,INK,0);}},
+{n:'5  BREAK SHOT',s:'On your big hit time stops for a blink and three marks light on the enemy (helmet, plate, weapon hand); tap one to choose what you break: armour off, weapon dropped or a stun.',d:function(w,h){
+ A.stage(w,'beast',WW,WH,FY,1.0);dim(w,.35);var e=A.fig2(w,A.F.boss,262,FY,{pose:'idle',face:-1,noPlate:false});var p=A.fig2(w,A.F.player2,116,FY,{pose:'strike'});
+ var T=[[e.head[0]+2,e.head[1]-10,'#d8cfe0'],[e.chest[0]-2,e.chest[1]-12,TEAL],[e.hand[0]-2,e.hand[1]+4,'#d8cfe0']];
+ T.forEach(function(t,i){var r=i==1?13:10;A.brackets(w,t[0],t[1],r+1,7,3,INK);A.brackets(w,t[0],t[1],r,6,i==1?2:1,t[2]);});
+ w.fillStyle=TEAL;for(var i=0;i<12;i++)w.fillRect(Math.round(p.tip[0]+4+i*(T[1][0]-14-p.tip[0])/12),Math.round(p.tip[1]+i*(T[1][1]-p.tip[1])/12),2,2);
+ A.text(w,'PLATE',T[1][0]+20,T[1][1]-3,1,TEAL,INK,0);A.text(w,'HELM',T[0][0]+16,T[0][1]-4,1,'#d8cfe0',INK,0);A.text(w,'HAND',T[2][0]-40,T[2][1]+14,1,'#d8cfe0',INK,0);
+ hud(h,'5200','THE SEA KING',.84,.9,true);A.text(h,'PICK WHAT BREAKS',8,164,1,CREAM,INK,0);}},
+{n:'6  WAR DRUM',s:'Your crew drummer keeps a beat on deck; strikes that you tap on the drum hit chain 1-2-3 and the fourth beat is a finisher, with the rhythm changing per boss.',d:function(w,h){
+ A.stage(w,'deck',WW,WH,FY,3.1);
+ /* the drummer at the back left with a big drum */
+ A.fig2(w,A.F.player2,70,FY-2,{pose:'smashUp',noWeapon:true});w.fillStyle=INK;w.fillRect(84,FY-34,30,34);w.fillStyle='#7a4a2a';w.fillRect(86,FY-30,26,28);w.fillStyle='#d8cfb8';w.fillRect(86,FY-33,26,4);w.fillStyle='#b3312e';w.fillRect(86,FY-20,26,3);w.fillRect(86,FY-10,26,3);
+ A.brackets(w,99,FY-32,22,8,2,'#ffe9a8');A.brackets(w,99,FY-32,32,8,1,'#b9a060');
+ var e=A.fig2(w,A.F.grunt,262,FY,{pose:'hurt',face:-1,flash:.5});var p=A.fig2(w,A.F.player,196,FY,{pose:'strike'});
+ A.smear(w,226,FY-40,38,8,-1.2,1.2,CREAM,'#ffe9a8');A.smear(w,222,FY-44,30,6,-2.0,0.3,'#d8cfe0');A.star(w,250,FY-42,20,CREAM,HOT);
+ /* beat lamps on the rail: 1 2 3 lit, 4 = finisher */
+ for(var i=0;i<4;i++){var x=140+i*24,on=i<3;w.fillStyle=INK;w.fillRect(x-1,FY-37,12,14);w.fillStyle=on?'#ffd86b':'#3b3350';w.fillRect(x+1,FY-35,8,10);if(on){w.fillStyle='#fff6dc';w.fillRect(x+3,FY-33,4,6);}if(i==3)A.brackets(w,x+5,FY-30,10,4,1,CREAM);}
+ A.text(w,'COMBO 3',134,FY-62,2,'#ffe9a8',INK,0);A.text(w,'96',262,FY-104,2,CREAM,INK,0);
+ hud(h,'282','MARINE GRUNT',.4,1);A.text(h,'TAP ON THE DRUM',8,164,1,CREAM,INK,0);}}
+];
+function still(i){var world=A.cv(WW,WH),w=world.getContext('2d'),hd=A.cv(320,180),h=hd.getContext('2d');C[i].d(w,h);var c=A.cv(1280,720),x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(world,OX,OY,320,180,0,0,1280,720);x.drawImage(hd,0,0,320,180,0,0,1280,720);return c;}
+var q=new URLSearchParams(location.search).get('c');
+if(q){document.body.innerHTML='';var c=still(+q-1);c.style.cssText='width:1280px;height:720px';document.body.appendChild(c);}
+else C.forEach(function(k,i){var d=document.createElement('div');d.className='cell';var c=still(i);d.appendChild(c);var cap=document.createElement('div');cap.className='cap';cap.innerHTML='<b>'+k.n+'</b> '+k.s;d.appendChild(cap);document.getElementById('sheet').appendChild(d);});
+</script></body></html>

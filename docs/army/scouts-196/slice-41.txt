@@ -1,0 +1,11 @@
+SLICE 41: skill labs: skill + spectacle + wild part 3
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/concepts.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/shots/a_end.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/shots/a_sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/spectacle/shots/b0_sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/wild/concepts.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/wild/stills/1_broadside.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/wild/stills/2_bounty_clash.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/wild/stills/3_seaking.png

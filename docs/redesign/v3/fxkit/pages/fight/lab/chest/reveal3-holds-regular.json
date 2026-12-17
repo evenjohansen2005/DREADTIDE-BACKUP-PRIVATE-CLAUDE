@@ -1,0 +1,78 @@
+{
+ "film": "regular",
+ "frames": 93,
+ "errors": [],
+ "failedRequests": [],
+ "r3errors": [],
+ "beats": [
+  {
+   "name": "padlock rattle 1",
+   "start": 100,
+   "end": 200,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "padlock rattle 2",
+   "start": 400,
+   "end": 500,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "lid pops",
+   "start": 600,
+   "end": 720,
+   "hold": 120,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "COMMON + ladder 1 / 6",
+   "start": 720,
+   "end": 1220,
+   "hold": 500,
+   "spec": 500,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "RUSTED CUTLASS pops up, turns once",
+   "start": 1220,
+   "end": 1420,
+   "hold": 200,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "result: name + D seal + -8%",
+   "start": 1420,
+   "end": 2920,
+   "hold": 1500,
+   "spec": 1500,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 700,
+   "flag": ""
+  }
+ ],
+ "flips": [],
+ "maxFlipsPerSecond": 0,
+ "maxFlipsAt": 0
+}

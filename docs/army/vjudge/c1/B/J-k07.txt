@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+B07 | 8.0 | 6 | 6 | 6 | N | N | N | 4.2 the numbers flip from 42839 to 293444 | 8.0-13.6 the DREAD TIDE logo just sits there | wait is that a boss?? how many hits
+B08 | 6.5 | 6 | 7 | 6 | N | N | N | 2.7 the eye and CAN'T RATE THAT | 6.5-11.1 the same logo for ages | the moon got eaten lmao
+B09 | 7.3 | 8 | 8 | 8 | Y | Y | Y | 0.4 the eye flips orange and the number jumps | 7.4-8.8 only the logo | what is the sea monster?? follow for part 2
+B01 | 4.2 | 7 | 6 | 6 | N | N | N | 0.7 the chest spins in the swirl | 3.5-5.0 the black hole just sits there | what is calamity?? it looks like a pet
+B02 | 4.2 | 7 | 6 | 5 | N | N | N | 0.7 the chest spins in the swirl | 3.5-5.0 the black hole just sits there | -
+B03 | 7.2 | 7 | 6 | 7 | Y | N | Y | 0.6 the gold LEGENDARY card flashes | 4.0-5.7 the sword just sits there | i want that sword!! where do i get it
+B04 | 5.2 | 5 | 5 | 5 | N | N | N | 4.8 the explosion | 0.0-3.9 a flat deck with text only | -
+B05 | END | 8 | 7 | 8 | Y | Y | Y | 6.6 "it did not stop" and the face | 0.0-0.7 tiny text, hard to read | 26 million?? it never stops lol
+B06 | 10.2 | 7 | 8 | 8 | Y | Y | Y | 4.0 my crew screamed, the sky screams | 8.0-9.9 the fish just sits with text | the fish is just looking at me lmao
+TOP | B06 | funny story with screaming crew and a fish, numbers climb fast
+FIX | B01 | add motion to the 3-5 s black-hole hold, it goes dead

@@ -1,0 +1,33 @@
+FruitSplit|a pale yellow fruit divided into neat segmented pieces held together
+FruitBomb|a round charcoal grey fruit shaped like a cannon bomb with a short fuse-like stem
+FruitSlip|a smooth glossy pink fruit that looks slippery and shiny
+FruitSpring|a lime green fruit shaped like a tight coiled spring spiral
+FruitWax|a creamy white fruit covered in candle wax drips
+FruitSlow|a lavender fruit with soft concentric ring patterns
+FruitBarrier|a pale sky blue fruit with a raised hexagon shield pattern
+FruitStealth|a translucent glassy fruit you can almost see through
+FruitMunch|a purple fruit covered in rounded bumps like teeth
+FruitBubble|an iridescent fruit made of shimmering soap bubbles
+FruitStitch|a patchwork fruit sewn together with visible stitches
+FruitFlower|a pink fruit wrapped in layered flower petals
+FruitRepel|a tan fruit with raised paw print shaped pads all over
+FruitIce|a frosty pale blue fruit covered in ice crystals and frost
+FruitSand|a sandy golden fruit with grains of sand swirling over it
+FruitLightning|a bright yellow fruit with zigzag lightning bolt patterns
+FruitString|a white fruit wrapped in thin swirling thread patterns
+FruitRoom|a pink heart shaped fruit with swirl patterns
+FruitMochi|a soft white doughy fruit that looks squishy
+FruitGravity|a heavy deep violet fruit with dark swirling rings
+FruitPhoenix|a blue and gold fruit with feather shaped leaves and flame swirls
+FruitMagma|a black and dark red fruit cracked open with glowing molten lava
+FruitDarkness|a pitch black fruit with dark purple swirls fading into shadow
+FruitSunGod|a brilliant white fruit with glowing golden sun swirls
+FruitTremor|a pale white fruit with cracks and shockwave rings across it
+FruitSmoke|a grey fruit made of curling smoke wisps
+FruitSnow|a fluffy white fruit with snowflake patterns
+FruitDesertKing|a royal golden fruit with sand dune patterns and a jeweled stem
+FruitPoison|a purple and toxic green fruit dripping with ooze
+FruitHeaven|a radiant gold and white fruit with small cloud shapes around it
+FruitPortal|a teal fruit with swirling door shaped patterns
+FruitLeopard|an orange fruit with black leopard spots
+FruitShadow|a dark grey fruit with long shadowy wisps trailing off it

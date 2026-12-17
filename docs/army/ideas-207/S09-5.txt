@@ -1,0 +1,100 @@
+G16-39 | 7 | Y | ship is upset, funny
+G12-47 | 4 | Y | chest boom is fun, no words
+G08-20 | 5 | N | "chest was better" is funny, rest dull
+G03-47 | 4 | N | three runs, mild
+G04-09 | 3 | N | silence, boring
+G11-41 | 6 | Y | boss bar lying is funny
+G06-40 | 3 | N | just colours
+G13-41 | 5 | N | lore, meh
+G03-09 | 4 | N | perfect hook, meh
+G13-25 | 4 | N | lore, dark
+G20-12 | 7 | Y | rude fish, funny voice
+G13-36 | 4 | N | dark, too quiet
+G03-12 | 4 | N | miss, mild
+G09-08 | 3 | N | dull upgrade
+G07-39 | 6 | Y | polite fishfolk, funny
+G05-01 | 4 | N | creepy, not funny
+G07-11 | 6 | Y | clicking chaos is funny
+G02-03 | 6 | Y | "who is holding the boat" funny
+G15-22 | 3 | N | boring
+G01-05 | 7 | Y | screen needs to sit down
+G04-17 | 5 | N | repetitive chests
+G18-32 | 4 | N | weird bell, unclear
+G09-10 | 4 | N | wait wait, slow
+G19-25 | 6 | Y | number and grin is funny
+G05-45 | 4 | N | scare, not funny
+G04-33 | 3 | N | just splashes
+G20-11 | 7 | Y | fish declined, lol
+G06-45 | 5 | N | worst name, ok
+G04-28 | 5 | N | countdown, meh
+G15-01 | 5 | N | guess, ok
+G16-38 | 5 | N | Tobias joke, mild
+G20-28 | 5 | N | lantern did not vote, mild
+G03-21 | 5 | N | chest choice, meh
+G01-11 | 8 | Y | towel flag, nobody explains
+G04-47 | 4 | N | just numbers
+G18-36 | 4 | N | sleepy mate, mild
+G12-02 | 3 | N | tick tick, nothing
+G07-38 | 4 | N | bell with gears, odd
+G12-42 | 2 | N | confusing, nothing
+G17-16 | 5 | N | hungry sea, mild
+G05-26 | 3 | N | bubble, nothing
+G05-38 | 3 | N | pearls roll, nothing
+G03-19 | 5 | N | number off screen, ok
+G07-19 | 5 | N | empty deck, mild
+G09-19 | 4 | N | honest, dull
+G09-01 | 4 | N | same chest, meh
+G13-12 | 4 | N | mystery, slow
+G17-50 | 6 | Y | crew asks if you keep dying
+G06-47 | 4 | N | fisherman, meh
+G04-05 | 3 | N | slow bait
+G18-25 | 4 | N | same fruit, meh
+G10-36 | 3 | N | ring, nothing new
+G10-25 | 4 | N | teaser, mild
+G12-33 | 4 | N | blinking island, mild
+G05-13 | 6 | Y | one of them is sorry
+G07-05 | 4 | N | tier climb, mild
+G08-07 | 4 | N | depth ranking, mild
+G02-26 | 5 | N | tea joke, mild
+G09-46 | 3 | N | plain
+G02-36 | 7 | Y | ten is always a fish
+G18-04 | 4 | N | count to seven, mild
+G19-28 | 6 | Y | face says no, funny
+G04-30 | 6 | Y | quest three skull, funny
+G03-03 | 4 | N | list, meh
+G01-04 | 4 | N | boarder in dark, meh
+G20-39 | 4 | N | 1 in 80k, mild
+G14-10 | 7 | Y | fork kills warden, absurd
+G16-11 | 4 | N | poetic, slow
+G12-17 | 3 | N | nothing
+G09-02 | 4 | N | three days, meh
+G08-41 | 6 | Y | captain has a plan, funny
+G08-44 | 5 | N | rating eye, ok
+G19-07 | 7 | Y | needs a second, drops cutlass
+G07-06 | 5 | N | cat owes money, ok
+G11-22 | 6 | Y | tick ending is funny
+G05-39 | 4 | N | hourglass, mild
+G09-15 | 3 | N | rod list, dull
+G01-24 | 5 | N | pearls joke, mild
+G19-34 | 7 | Y | chest breathing, funny
+G04-40 | 4 | N | zeroes, mild
+G06-42 | 4 | N | comments, meh
+G02-20 | 6 | Y | water sends bill, paid with fish
+G13-44 | 5 | N | Ow, mild
+G17-24 | 6 | Y | hat still warm, funny
+G10-11 | 4 | N | coming soon, mild
+G12-15 | 4 | N | text only, mild
+G14-41 | 3 | N | tier list, dull
+G15-05 | 5 | N | find the hole, ok
+G14-13 | 5 | N | nobody votes, mild
+G09-43 | 3 | N | greedy hoard, dull
+G20-49 | 5 | N | cursed rod guess, mild
+G11-04 | 4 | N | mythical whisper, mild
+G02-35 | 6 | Y | fish is a boat, absurd
+G12-08 | 3 | N | slow reel, nothing
+G11-32 | 6 | Y | "first" comment, meme
+G07-25 | 4 | N | rod in sea, mild
+G17-20 | 4 | N | shake, mild
+G03-10 | 4 | N | variants, meh
+G08-12 | 6 | Y | fax joke, funny
+G13-31 | 5 | N | Maw stomach fish, mild

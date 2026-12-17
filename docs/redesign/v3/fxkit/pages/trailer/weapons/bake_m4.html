@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script>
+<script src="../../fight/lab/dojo/engine.js"></script>
+<script src="../../fight/lab/swarm/m4-weapons/base.js"></script><script src="../../fight/lab/swarm/m4-weapons/weapons.js"></script><script src="../../fight/lab/swarm/m4-weapons/arts.js"></script>
+<script>
+// bake every M4ART weapon tip-up at ~TARGET art px tall, natively rasterised (no scaling); returns {id: {url,w,h}}
+window.BAKE = function (opts) {
+  var A = window.M4ART, out = {}, ST = opts.st || {}, TGT = opts.target || 56;
+  Object.keys(A).forEach(function (id) { var d = A[id]; if (!d || !d.parts) return;
+    var st = ST[id] || {}, s = st.s || 0, fr = st.fr || 0, ang = st.ang || 0;
+    var d2 = {}; for (var q in d) d2[q] = d[q]; d2.id = id + '_bake';
+    d2.k = 1.35; var r = M4.raster(d2, ang, s, fr, false), bb = bbox(r.c);
+    var dim = Math.max(bb.h, bb.w * 56 / 44); d2.k = 1.35 * (st.t || TGT) / dim; d2.id = id + '_bake2';
+    r = M4.raster(d2, ang, s, fr, false); bb = bbox(r.c);
+    var c = document.createElement('canvas'); c.width = bb.w; c.height = bb.h; c.getContext('2d').drawImage(r.c, -bb.x, -bb.y);
+    out[id] = { url: c.toDataURL(), w: bb.w, h: bb.h, gx: r.ox - bb.x, gy: r.oy - bb.y }; });
+  return out;
+};
+function bbox(c) { var d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (var y = 0; y < c.height; y++) for (var x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; }
+</script></body></html>

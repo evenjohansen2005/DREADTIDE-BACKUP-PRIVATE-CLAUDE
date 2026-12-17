@@ -1,0 +1,11 @@
+C03 | END | 7 | 6 | 7 | Y | Y | Y | 1.7 the giant eye fish pops up close to the camera | 4.7-5.0 empty ocean and a tiny boat, nothing happens | 1 in 80,000 LMAO
+C04 | 2.7 | 6 | 4 | 5 | N | N | N | 1.6 the fish zooms into your face with a big eye | 2.5-5.0 same still fish, the same text repeats | -
+C05 | 2.9 | 6 | 4 | 5 | N | N | N | 2.2 the big eye zooms in and blinks | 2.8-5.5 same still fish, the same text repeats | -
+C06 | END | 6 | 5 | 6 | N | N | N | 1.6-1.9 grey flash then the crate lands with a tug | 0.0-1.1 dark water, one line of text, nothing moves | wait the crate has an EYE
+C07 | 5.8 | 8 | 7 | 8 | Y | Y | Y | 1.3 GOLD. RUBIES. slams in with light rays | 2.0-2.5 the pearl rolls slowly and nothing else happens | gimme the pearl
+C08 | 8.5 | 9 | 8 | 8 | Y | Y | Y | 0.0-0.7 the 151 and 105 damage numbers fly up | 8.0-12.3 the logo sits still for 4 seconds | 151 damage?? that eye is huge
+C09 | END | 10 | 9 | 9 | Y | Y | Y | 0.0-1.9 the luck multiplier counts up to millions in 2 seconds | 6.0-7.0 dim eye and "I was fishing", then the logo sits 7.25-8.8 | 26 MILLION LUCK wtf
+C01 | 4.2 | 6 | 6 | 5 | N | N | N | 6.0-6.5 tentacles spread out and the chest turns into a monster | 2.0-4.2 same closed chest, "don't touch it" repeats | -
+C02 | 4.2 | 6 | 6 | 4 | N | N | N | 6.0-6.5 tentacles spread out and the chest turns into a monster | 2.0-4.2 same closed chest, no voice, only background noise | -
+TOP | C09 | Luck multiplier climbs to millions in two seconds; pure number hook.
+FIX | C04 | Open on the eye zoom at 0.0; cut the still fish to 1 second.

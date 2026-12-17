@@ -1,0 +1,13 @@
+C02 | 7.2 | 4 | 6 | 5 | Y | N | Y | 6.0 the big tentacle monster pops out of the chest | 0.0-0.5 only text changes, the chest does not move | -
+C03 | END | 6 | 8 | 8 | Y | Y | Y | 5.7-6.7 "that's its mom" and the huge mom eye rises out of the water | 0.1-1.6 the same fish frame, nothing moves | THAT'S ITS MOM LMAOOO
+C04 | 4.0 | 5 | 6 | 6 | N | N | Y | 2.0 the fish stares at me with a big eye | 3.0-4.0 same text repeated, nothing new happens | -
+C05 | 3.5 | 5 | 6 | 5 | N | N | N | 0.0-0.4 close-up scary eye | 3.0-5.5 same text, the fish just floats there | -
+C06 | 1.3 | 6 | 5 | 6 | Y | N | N | 3.8 the crate gets a green eye, it is creepy | 0.0-1.1 only a line goes down, nothing else | NO the crate has an EYE
+C07 | END | 7 | 7 | 7 | Y | Y | Y | 1.3 "GOLD. RUBIES." pops in with the light rays | 0.0-0.1 blank beige frame | gold!! what is the pearl eye thing
+C08 | 4.3 | 7 | 6 | 6 | N | N | Y | 0.2-0.7 the damage numbers pop and the screen cracks | 2.8-4.2 "behind the crack" text cut off, slow | -
+C09 | 6.2 | 8 | 7 | 7 | Y | Y | Y | 0.0-0.6 the x number ticks up super fast while the eye opens | 5.9-6.2 static "I was fishing" frame, dim | wait how is it x26 million lol
+C01 | 5.7 | 5 | 6 | 7 | Y | Y | Y | 1.5-2.0 "don't touch it" then the chest starts breathing and it is funny | 0.0-0.1 nothing, the chest just sits there | omg the chest is breathing
+TOP | C03 | the mom fish reveal is funny and the story is easy to follow
+TOP | C09 | the ticking numbers grab you in the first second
+TOP | C07 | gold and the pearl eye make it feel like a real reward
+FIX | C05 | Cut the repeated "looking at me" text and show the mom fish earlier

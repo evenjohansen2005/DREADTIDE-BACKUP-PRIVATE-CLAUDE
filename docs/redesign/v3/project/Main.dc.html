@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intro to Home: loading, set sail, home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer}
+.sail{transition:transform .18s cubic-bezier(.2,1.6,.4,1),filter .18s}.sail:hover{transform:translateY(-5px) scale(1.05);filter:brightness(1.12)}.sail:active{transform:translateY(4px) scale(.95)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.cd{transition:transform .22s cubic-bezier(.2,1.6,.4,1)}.cd:hover{transform:translateY(-7px) rotate(-1.2deg)}
+.pill{transition:transform .16s cubic-bezier(.2,1.6,.4,1)}.pill:hover{transform:scale(1.06)}
+@keyframes spin{to{transform:rotate(360deg)}} @keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes tw{from{opacity:.12}to{opacity:.95}}
+@keyframes floor{from{background-position:0 0,0 0}to{background-position:0 80px,0 0}}
+@keyframes coin{0%{transform:translate(0,0) scale(.3);opacity:0}15%{transform:translate(calc(var(--dx)*.2),-44px) scale(1.15);opacity:1}100%{transform:translate(var(--dx),-170px) scale(.7);opacity:0}}
+@keyframes ripple{from{transform:scale(.2);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@keyframes shock{from{transform:scale(.9);opacity:.9}to{transform:scale(3.4);opacity:0}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.9)}100%{transform:scale(1)}}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes scan{0%{top:0;opacity:1}90%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+@keyframes stamp{0%{transform:rotate(-10deg) scale(3);opacity:0}60%{transform:rotate(-10deg) scale(.9);opacity:1}100%{transform:rotate(-10deg) scale(1);opacity:1}}
+@keyframes hang{0%{transform:rotate(-10deg)}30%{transform:rotate(7deg)}55%{transform:rotate(-2deg)}78%{transform:rotate(4deg)}100%{transform:rotate(2.4deg)}}
+@keyframes sway{0%,100%{transform:rotate(2.4deg)}18%{transform:rotate(4.2deg)}32%{transform:rotate(1.4deg)}52%{transform:rotate(5deg)}66%{transform:rotate(1.8deg)}82%{transform:rotate(3.4deg)}}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes slamL{0%{transform:translateY(-46px) scale(2.7);opacity:0}55%{transform:translateY(5px) scale(.9);opacity:1}100%{transform:none;opacity:1}}
+@keyframes wave{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.4deg)}}
+@keyframes blow{0%{transform:none;opacity:1}100%{transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(.35);opacity:0}}
+@keyframes glintG{0%,7%,100%{filter:drop-shadow(0 9px 0 #2A1406) brightness(1)}3.5%{filter:drop-shadow(0 9px 0 #2A1406) brightness(1.9)}}
+@keyframes glintB{0%,7%,100%{filter:drop-shadow(0 8px 0 #0A1A2E) brightness(1)}3.5%{filter:drop-shadow(0 8px 0 #0A1A2E) brightness(1.7)}}
+@keyframes glintS{0%,7%,100%{filter:drop-shadow(0 6px 0 #2A1406) brightness(1)}3.5%{filter:drop-shadow(0 6px 0 #2A1406) brightness(1.9)}}
+@keyframes up{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 7px 0 #4A2C04,0 0 0 0 rgba(255,196,64,.65)}50%{box-shadow:0 7px 0 #4A2C04,0 0 0 18px rgba(255,196,64,0)}}
+@keyframes rage{0%,100%{box-shadow:0 7px 0 #4A0E12,0 0 0 0 rgba(232,58,64,.75)}50%{box-shadow:0 7px 0 #4A0E12,0 0 0 20px rgba(232,58,64,0)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-560px) translateX(40px);opacity:0}}
+@keyframes sail{from{transform:translateX(-140px)}to{transform:translateX(1420px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes rays{0%,100%{opacity:.05;transform:rotate(24deg) translateX(0)}50%{opacity:.13;transform:rotate(24deg) translateX(30px)}}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.2}}
+@keyframes deck{0%,100%{transform:rotate(-.45deg) translateY(0)}50%{transform:rotate(.45deg) translateY(-8px)}}
+@keyframes bolt{0%,60%,100%{opacity:0}61%{opacity:.85}62.5%{opacity:.15}64%{opacity:.7}69%{opacity:0}}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(260px)}}
+@keyframes streak{from{transform:translateX(-500px)}to{transform:translateX(1800px)}}
+@keyframes shoot{to{transform:translateX(1000px) scaleX(2.2);opacity:0}}
+@keyframes fly{0%{transform:translate(0,0) scale(.5);opacity:0}12%{transform:translate(0,-18px) scale(1);opacity:1}55%{transform:translate(calc(var(--tx)*.45),calc(var(--ty)*.55 - 70px)) scale(.9);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.45);opacity:0}}
+@keyframes drop{from{transform:translateY(-80px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes deal{from{transform:translateY(90px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes march{to{background-position:24px 0}}
+@keyframes hop{0%,55%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-10px) rotate(-7deg)}36%{transform:translateY(0) rotate(5deg)}}
+@keyframes jobring{from{stroke-dashoffset:107}to{stroke-dashoffset:0}}
+@keyframes jobcoin{0%,78%{transform:translate(0,0) scale(.4);opacity:0}83%{transform:translate(0,-16px) scale(.9);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.45);opacity:0}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+</style>
+</helmet>
+<div onMouseMove="{{move}}" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(1000px 700px at 31% 48%, #172A4E 0%, #0C1424 55%, #05080F 100%); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+
+  <!-- ============ LOADING: stars, chart grid, HUD, instrument ============ -->
+  <div style="position: absolute; inset: 0; {{starShift}}">
+    <sc-for list="{{stars}}" as="s" hint-placeholder-count="20"><div style="{{s.style}}"></div></sc-for>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; top: 419px; height: 2px; background: linear-gradient(90deg, transparent, rgba(40,200,210,.7), transparent); box-shadow: 0 0 24px 4px rgba(40,200,210,.35)"></div>
+  <div style="position: absolute; left: -360px; right: -360px; top: 420px; height: 560px; transform: perspective(620px) rotateX(66deg); transform-origin: 50% 0; background-image: linear-gradient(rgba(255,196,64,.30) 2px, transparent 2px), linear-gradient(90deg, rgba(255,196,64,.20) 2px, transparent 2px); background-size: 80px 80px; animation: floor 1.6s linear infinite; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%)"></div>
+
+  <div style="position: absolute; inset: 18px; pointer-events: none; {{hudStyle}}">
+    <div style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-left: 2px solid rgba(255,196,64,.55); border-top: 2px solid rgba(255,196,64,.55)"></div>
+    <div style="position: absolute; right: 0; top: 0; width: 30px; height: 30px; border-right: 2px solid rgba(255,196,64,.55); border-top: 2px solid rgba(255,196,64,.55)"></div>
+    <div style="position: absolute; left: 0; bottom: 0; width: 30px; height: 30px; border-left: 2px solid rgba(255,196,64,.55); border-bottom: 2px solid rgba(255,196,64,.55)"></div>
+    <div style="position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; border-right: 2px solid rgba(255,196,64,.55); border-bottom: 2px solid rgba(255,196,64,.55)"></div>
+    <div style="position: absolute; left: 44px; top: 6px; display: flex; align-items: center; gap: 10px; font-family: Michroma, sans-serif; font-size: 11px; letter-spacing: 3px; color: #A8B8D2">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #46D278; box-shadow: 0 0 10px #46D278; animation: blink 1.2s steps(1) infinite"></span>
+      <span>LOG POSE</span><span style="color: #5F7397">{{linkText}}</span>
+    </div>
+    <div style="position: absolute; right: 44px; top: 6px; font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 500; color: #A8B8D2">{{assetsText}}</div>
+  </div>
+
+  <div style="position: absolute; left: 400px; top: 350px; width: 0; height: 0; {{instShift}}">
+    <div style="position: absolute; left: -190px; top: -190px; width: 380px; height: 380px; animation: spin 90s linear infinite">
+      <sc-for list="{{ticks}}" as="k" hint-placeholder-count="12"><div style="{{k.style}}"></div></sc-for>
+    </div>
+    <div style="position: absolute; left: -172px; top: -172px; width: 342px; height: 342px; border-radius: 50%; border: 1px solid rgba(255,196,64,.4)"></div>
+    <div style="position: absolute; left: -165px; top: -165px; width: 326px; height: 326px; border-radius: 50%; border: 2px dashed rgba(40,200,210,.4); animation: spinr 46s linear infinite"></div>
+    <div style="position: absolute; left: -158px; top: -158px; width: 316px; height: 316px; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 0 145px, #000 146px 157px, transparent 158px); mask: radial-gradient(circle, transparent 0 145px, #000 146px 157px, transparent 158px); filter: drop-shadow(0 0 9px rgba(255,196,64,.8)); {{progStyle}}"></div>
+    <div style="position: absolute; left: -160px; top: -2px; width: 320px; height: 4px; background: #0B1322; transform: rotate(45deg)"></div>
+    <div style="position: absolute; left: -160px; top: -2px; width: 320px; height: 4px; background: #0B1322; transform: rotate(-45deg)"></div>
+    <div style="position: absolute; left: -132px; top: -132px; width: 264px; height: 264px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #1D3260 0%, #0F1C36 58%, #0A1222 100%); border: 1.5px solid rgba(255,196,64,.55); box-shadow: inset 0 0 40px rgba(0,0,0,.7), 0 0 50px rgba(40,200,210,.12)"></div>
+    <div style="position: absolute; left: -132px; top: -132px; width: 264px; height: 264px; border-radius: 50%; overflow: hidden; {{sweepStyle}}">
+      <div style="position: absolute; inset: 0; background: conic-gradient(from 0deg, rgba(40,200,210,0) 0deg, rgba(40,200,210,0) 290deg, rgba(40,200,210,.45) 359deg, rgba(40,200,210,0) 360deg); animation: spin 2.1s linear infinite"></div>
+    </div>
+    <div style="position: absolute; left: -16px; top: -78px; width: 32px; height: 156px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(90deg, #8FA0BE 0 50%, #4A5B80 50% 100%); opacity: .35; transform: rotate(45deg)"></div>
+    <div style="position: absolute; left: -16px; top: -78px; width: 32px; height: 156px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(90deg, #8FA0BE 0 50%, #4A5B80 50% 100%); opacity: .35; transform: rotate(-45deg)"></div>
+    <div style="position: absolute; left: -20px; top: -112px; width: 40px; height: 224px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(90deg, #FFE9A8 0 50%, #B8791A 50% 100%); opacity: .5"></div>
+    <div style="position: absolute; left: -112px; top: -20px; width: 224px; height: 40px; clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); background: linear-gradient(180deg, #FFD777 0 50%, #9A6414 50% 100%); opacity: .5"></div>
+    <div style="position: absolute; left: -9px; top: -124px; width: 18px; height: 248px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(180deg, #FF8A8D 0%, #E83A40 50%, #DCE4F0 50%, #8FA0BE 100%); {{needleStyle}}"></div>
+    <div style="position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF3C4, #FFC440 55%, #9A6414); border: 2px solid #2A1406"></div>
+    <span style="position: absolute; left: -10px; top: -236px; width: 20px; text-align: center; font-family: Michroma, sans-serif; font-size: 16px; {{nStyle}}">N</span>
+    <span style="position: absolute; left: 212px; top: -11px; width: 20px; text-align: center; font-family: Michroma, sans-serif; font-size: 16px; {{eStyle}}">E</span>
+    <span style="position: absolute; left: -10px; top: 214px; width: 20px; text-align: center; font-family: Michroma, sans-serif; font-size: 16px; {{sStyle}}">S</span>
+    <span style="position: absolute; left: -232px; top: -11px; width: 20px; text-align: center; font-family: Michroma, sans-serif; font-size: 16px; {{wStyle}}">W</span>
+    <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: -160px; top: -160px; width: 320px; height: 320px; border-radius: 50%; border: 3px solid #FFE9A8; box-shadow: 0 0 30px #FFC440; animation: shock .8s cubic-bezier(.1,.7,.3,1) both"></div>
+    </sc-if>
+    <div style="position: absolute; left: -200px; top: -292px; width: 400px; text-align: center; font-family: Michroma, sans-serif; font-size: 12px; letter-spacing: 6px; {{courseStyle}}">{{courseText}}</div>
+    <div style="position: absolute; left: -200px; top: 262px; width: 400px; text-align: center; font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 24px; color: #FFC440; text-shadow: 0 0 14px rgba(255,196,64,.6)">HDG {{hdgText}}</div>
+    <div style="position: absolute; left: -200px; top: 296px; width: 400px; text-align: center; font-family: 'Roboto Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 1px; color: #8296BA">{{posText}}</div>
+  </div>
+
+  <div style="position: absolute; left: 730px; top: 128px; width: 460px; display: flex; flex-direction: column; gap: 10px; {{colStyle}}">
+    <div style="font-family: Michroma, sans-serif; font-size: 11px; letter-spacing: 5px; color: #5F7397; margin-bottom: 6px">WHAT IS LOADING</div>
+    <sc-for list="{{stages}}" as="g" hint-placeholder-count="4">
+      <div style="{{g.rowStyle}}">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <div style="{{g.dotStyle}}">{{g.dotText}}</div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 17px; font-weight: 800">{{g.label}}</span>
+            <span style="font-size: 12.5px; font-weight: 600; color: #8FA3C6">{{g.sub}}</span>
+          </div>
+          <span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 14px; color: #C9D6EC">{{g.pct}}</span>
+        </div>
+        <div style="height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); margin-top: 9px; overflow: hidden"><div style="{{g.barStyle}}"></div></div>
+      </div>
+    </sc-for>
+    <div style="margin-top: 8px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,196,64,.16), rgba(255,196,64,.04)); border: 1.5px solid rgba(255,196,64,.5)">
+      <img src="/_blob/d5fcb905635420ad3a5725e9353ccf88" alt="" style="width: 46px; height: 46px; {{coinStyle}}">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+        <span style="font-size: 15px; font-weight: 900; color: #FFE7A0">Click the sea while you wait</span>
+        <span style="font-size: 12.5px; font-weight: 600; color: #A8B8D2">Your first Beli, before the game has even loaded</span>
+      </div>
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 34px; color: #FFC440; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">{{bonusText}}</span>
+      <span style="font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 700; color: #8296BA">/ 50</span>
+    </div>
+    <div style="margin-top: 4px; font-size: 13.5px; font-weight: 700; color: #8FA3C6">{{tipText}}</div>
+  </div>
+
+  <sc-if value="{{tapOn}}" hint-placeholder-val="{{ true }}">
+    <button aria-label="Click the sea for a loading bonus" onClick="{{tap}}" style="position: absolute; inset: 0; background: transparent; border: 0; padding: 0; cursor: pointer"></button>
+  </sc-if>
+  <sc-for list="{{coins}}" as="c" hint-placeholder-count="0">
+    <div style="{{c.ringStyle}}"></div>
+    <div style="{{c.style}}">
+      <img src="/_blob/d5fcb905635420ad3a5725e9353ccf88" alt="" style="width: 44px; height: 44px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5))">
+      <span style="position: absolute; left: 46px; top: 8px; font-family: 'Luckiest Guy', cursive; font-size: 24px; color: #FFE07A; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">+1</span>
+    </div>
+  </sc-for>
+
+  <!-- ============ THE LIVING SCENE (title page and Home share it) ============ -->
+  <sc-if value="{{irisOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; {{irisStyle}}">
+      <!-- camera: mouse depth, dolly and shake come from code; the deck sway is a loop -->
+      <div style="position: absolute; inset: 0; {{camStyle}}">
+        <div style="position: absolute; inset: 0; animation: deck 8s ease-in-out infinite; transform-origin: 50% 80%">
+          <sc-if value="{{isReturning}}" hint-placeholder-val="{{ true }}">
+            <img src="/_blob/ad7bf6aba1cab32bc7e3192c795d425d" alt="" style="position: absolute; left: -60px; top: -50px; width: 1400px; height: 820px; object-fit: cover; object-position: 50% 60%">
+          </sc-if>
+          <sc-if value="{{isNew}}" hint-placeholder-val="{{ false }}">
+            <img src="/_blob/67cbef7ea422f78b722c1c451c626f3b" alt="" style="position: absolute; left: -60px; top: -50px; width: 1400px; height: 820px; object-fit: cover; object-position: 50% 50%">
+          </sc-if>
+          <sc-if value="{{isReturning}}" hint-placeholder-val="{{ true }}">
+            <div style="position: absolute; left: 0; right: 0; top: -40px; height: 420px; background: radial-gradient(ellipse 620px 300px at 58% 26%, rgba(205,190,255,.95), rgba(160,140,255,0) 70%); animation: bolt 9s linear infinite"></div>
+          </sc-if>
+          <!-- the boss of the next island, a shape in the storm -->
+          <sc-if value="{{homeOn}}" hint-placeholder-val="{{ false }}">
+            <img src="/_blob/4d72fe650ab6ee165dfec4cfedc4fd3a" alt="" style="position: absolute; left: 470px; top: 10px; height: 640px; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 90%); mask-image: linear-gradient(180deg, #000 50%, transparent 90%); transform-origin: 50% 70%; {{bossStyle}}">
+          </sc-if>
+          <div style="position: absolute; left: -300px; top: 286px; width: 1900px; height: 110px; background: linear-gradient(90deg, transparent, rgba(190,180,230,.20) 30%, rgba(190,180,230,.10) 60%, transparent); animation: drift 26s ease-in-out infinite alternate"></div>
+          <div style="position: absolute; left: -300px; top: 330px; width: 1900px; height: 90px; background: linear-gradient(90deg, transparent 10%, rgba(255,220,170,.14) 45%, transparent 85%); animation: drift 34s ease-in-out infinite alternate-reverse"></div>
+          <div style="position: absolute; left: 380px; top: -200px; width: 160px; height: 1200px; background: linear-gradient(90deg, transparent, rgba(255,240,200,.9), transparent); animation: rays 7s ease-in-out infinite"></div>
+          <div style="position: absolute; left: 620px; top: -200px; width: 90px; height: 1200px; background: linear-gradient(90deg, transparent, rgba(255,240,200,.9), transparent); animation: rays 9s ease-in-out 1.5s infinite"></div>
+          <div style="position: absolute; left: 0; top: 268px; animation: sail 46s linear infinite">
+            <img src="/_blob/01122877f6f1ec5024f8a0361dc93d13" alt="" style="width: 74px; filter: brightness(.55) saturate(.8) drop-shadow(0 6px 4px rgba(0,0,0,.5)); animation: bob 2.6s ease-in-out infinite">
+          </div>
+          <sc-for list="{{glints}}" as="q" hint-placeholder-count="8"><div style="{{q.style}}"></div></sc-for>
+        </div>
+      </div>
+      <sc-for list="{{embers}}" as="m" hint-placeholder-count="8"><div style="{{m.style}}"></div></sc-for>
+      <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(4,8,18,.80) 0%, rgba(4,8,18,.36) 48%, rgba(4,8,18,0) 70%), linear-gradient(180deg, rgba(4,8,18,.40) 0%, rgba(4,8,18,0) 28%, rgba(4,8,18,.62) 100%)"></div>
+      <div style="position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: radial-gradient(circle at 46% 42%, transparent 0 170px, #000 430px); mask-image: radial-gradient(circle at 46% 42%, transparent 0 170px, #000 430px); background: repeating-conic-gradient(from 0deg at 46% 42%, rgba(255,255,255,0) 0 3.4deg, rgba(255,255,255,.55) 3.4deg 4deg); {{linesStyle}}"></div>
+      <div style="position: absolute; inset: 0; pointer-events: none; overflow: hidden; {{windStyle}}">
+        <div style="position: absolute; left: 0; top: 210px; width: 340px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); animation: streak .9s linear infinite"></div>
+        <div style="position: absolute; left: 0; top: 380px; width: 520px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: streak 1.2s linear .3s infinite"></div>
+        <div style="position: absolute; left: 0; top: 520px; width: 260px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); animation: streak .8s linear .55s infinite"></div>
+        <div style="position: absolute; left: 0; top: 90px; width: 420px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); animation: streak 1.05s linear .15s infinite"></div>
+      </div>
+
+      <!-- ============ TITLE PAGE ============ -->
+      <sc-if value="{{titleOn}}" hint-placeholder-val="{{ true }}">
+        <div role="img" aria-label="Pirate Incremental" style="position: absolute; left: 70px; top: 132px; width: 760px; transform-origin: 0 60%; transition: transform .25s cubic-bezier(.2,1.5,.4,1); {{titleLean}}">
+          <div style="display: flex; gap: 3px; height: 124px">
+            <sc-for list="{{row1}}" as="l" hint-placeholder-count="6"><span style="{{l.outer}}"><span style="{{l.inner}}">{{l.ch}}</span></span></sc-for>
+          </div>
+          <div style="display: flex; gap: 4px; height: 90px">
+            <sc-for list="{{row2}}" as="l" hint-placeholder-count="11"><span style="{{l.outer}}"><span style="{{l.inner}}">{{l.ch}}</span></span></sc-for>
+          </div>
+          <div style="position: absolute; left: 96px; top: -6px; width: 26px; height: 26px; background: radial-gradient(circle, #FFFFFF 0, rgba(255,255,255,0) 68%); animation: tw 1.3s ease-in-out .2s infinite alternate"></div>
+          <div style="position: absolute; left: 398px; top: 60px; width: 20px; height: 20px; background: radial-gradient(circle, #FFFFFF 0, rgba(255,255,255,0) 68%); animation: tw 1.7s ease-in-out .9s infinite alternate"></div>
+          <div style="position: absolute; left: 560px; top: 130px; width: 24px; height: 24px; background: radial-gradient(circle, #FFFFFF 0, rgba(255,255,255,0) 68%); animation: tw 1.1s ease-in-out .5s infinite alternate"></div>
+        </div>
+        <div style="position: absolute; left: 78px; top: 372px; font-family: Michroma, sans-serif; font-size: 13px; letter-spacing: 7px; color: #FFE7A0; animation: up .45s ease-out .9s both">SET SAIL. GROW STRONGER.</div>
+      </sc-if>
+
+      <sc-if value="{{awayOn}}" hint-placeholder-val="{{ true }}">
+        <div style="position: absolute; left: 74px; top: 416px; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 14px; background: rgba(10,18,34,.82); border: 1.5px solid rgba(255,196,64,.55); animation: up .4s cubic-bezier(.2,1.3,.4,1) both">
+          <img src="/_blob/d5fcb905635420ad3a5725e9353ccf88" alt="" style="width: 38px; height: 38px; animation: hop 2.4s ease-in-out infinite">
+          <div style="display: flex; flex-direction: column">
+            <span style="font-size: 12.5px; font-weight: 800; letter-spacing: 1px; color: #A8B8D2">WHILE YOU WERE AWAY, YOUR CREW EARNED</span>
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1.05; color: #FFC440; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">+{{awayText}} BELI</span>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{newOn}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 74px; top: 420px; padding: 12px 18px; border-radius: 14px; background: rgba(10,18,34,.82); border: 1.5px solid rgba(40,200,210,.6); font-size: 16px; font-weight: 800; color: #DDF7FA; animation: up .4s cubic-bezier(.2,1.3,.4,1) both">Your story starts on the beach of East Blue. First fight in 3 seconds.</div>
+      </sc-if>
+
+      <sc-if value="{{btnOn}}" hint-placeholder-val="{{ true }}">
+        <div style="position: absolute; left: 74px; top: 520px; {{btnWrap}}">
+          <button class="sail" onClick="{{launch}}" onMouseEnter="{{sailIn}}" onMouseLeave="{{sailOut}}" style="height: 80px; padding: 0 58px; border-radius: 16px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); font-family: 'Luckiest Guy', cursive; font-size: 40px; letter-spacing: 2px; color: #2A1406; animation: pulse 1.6s ease-in-out .5s infinite">{{btnText}}</button>
+          <div style="margin-top: 14px; height: 6px; border-radius: 6px; background: rgba(4,8,18,.7); overflow: hidden; {{chargeWrap}}"><div style="height: 100%; border-radius: 6px; background: linear-gradient(90deg, #FFC440, #FFF3B0); box-shadow: 0 0 12px #FFC440; {{chargeBar}}"></div></div>
+        </div>
+      </sc-if>
+
+      <!-- ============ HOME: assembles on the same shot ============ -->
+      <sc-if value="{{homeOn}}" hint-placeholder-val="{{ false }}">
+        <!-- header -->
+        <div style="position: absolute; left: 24px; top: 14px; animation: drop .45s cubic-bezier(.2,1.4,.4,1) both">
+          <div class="pill" style="display: flex; align-items: center; gap: 10px; padding: 4px 16px 4px 4px; border-radius: 999px; background: rgba(10,18,34,.82); border: 1.5px solid rgba(120,150,200,.4)">
+            <div style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid #FFC440; background: #23406B; display: flex; justify-content: center"><img src="/_blob/de7bd2d57db309507870a4064fb3dc28" alt="" style="height: 120px; margin-top: 2px"></div>
+            <div style="display: flex; flex-direction: column">
+              <span style="font-size: 15px; font-weight: 900">ApplePicker</span>
+              <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 2px; color: #FFC440">EMPEROR · 350.3B</span>
+            </div>
+          </div>
+        </div>
+        <div style="position: absolute; right: 24px; top: 14px; display: flex; align-items: center; gap: 12px">
+          <div style="animation: drop .45s cubic-bezier(.2,1.4,.4,1) .06s both"><div class="pill" style="display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(10,18,34,.82); border: 1.5px solid rgba(120,150,200,.4)">
+            <img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="width: 34px; height: 34px">
+            <div style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2px; color: #A8B8D2">FREE ROLL</span><span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 16px">{{rollText}}</span></div>
+          </div></div>
+          <div style="animation: drop .45s cubic-bezier(.2,1.4,.4,1) .12s both"><div style="display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 8px; border-radius: 999px; background: rgba(10,18,34,.86); border: 1.5px solid rgba(255,196,64,.6); {{beliPill}}">
+            <img src="/_blob/d5fcb905635420ad3a5725e9353ccf88" alt="" style="width: 34px; height: 34px">
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; color: #FFC440; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill; min-width: 112px">{{beliText}}</span>
+          </div></div>
+          <div style="animation: drop .45s cubic-bezier(.2,1.4,.4,1) .18s both"><div class="pill" style="display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(10,18,34,.82); border: 1.5px solid rgba(40,200,210,.5)">
+            <img src="/_blob/4d24ce11117b73dc18ff0a03ffd96663" alt="" style="width: 34px; height: 32px"><span style="font-family: 'Luckiest Guy', cursive; font-size: 22px; color: #7FE9F0; -webkit-text-stroke: 2px #0A1A2E; paint-order: stroke fill">3.2K</span>
+          </div></div>
+          <div style="animation: drop .45s cubic-bezier(.2,1.4,.4,1) .24s both"><button class="pill" aria-label="Settings" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(10,18,34,.82); border: 1.5px solid rgba(120,150,200,.4); padding: 0; display: flex; align-items: center; justify-content: center"><img src="/_blob/00e961168757a2c298164bd16dc715bb" alt="" style="width: 30px; height: 30px; animation: spin 14s linear infinite"></button></div>
+        </div>
+
+        <!-- next island -->
+        <div style="position: absolute; left: 64px; top: 92px; display: flex; align-items: center; gap: 12px; animation: up .4s ease-out .15s both">
+          <span style="padding: 4px 12px; border-radius: 6px; background: #FFC440; color: #2A1406; font-size: 12px; font-weight: 900; letter-spacing: 1.5px">NEXT ISLAND</span>
+          <span style="font-family: Michroma, sans-serif; font-size: 10.5px; letter-spacing: 3px; color: #C9D6EC">ARC 18 OF 18 · NEW WORLD</span>
+        </div>
+        <h1 aria-label="Samurai Country" style="position: absolute; left: 60px; top: 122px; margin: 0; font-weight: 400">
+          <span style="display: flex; gap: 2px; height: 82px"><sc-for list="{{isle1}}" as="l" hint-placeholder-count="7"><span style="{{l.outer}}"><span style="{{l.inner}}">{{l.ch}}</span></span></sc-for></span>
+          <span style="display: flex; gap: 2px; height: 82px"><sc-for list="{{isle2}}" as="l" hint-placeholder-count="7"><span style="{{l.outer}}"><span style="{{l.inner}}">{{l.ch}}</span></span></sc-for></span>
+        </h1>
+        <p style="position: absolute; left: 64px; top: 292px; margin: 0; width: 470px; font-size: 15px; font-weight: 700; line-height: 1.4; color: #DCE4F0; animation: up .4s ease-out .5s both">A country of samurai, sealed from the world by the Dragon Emperor and a treacherous shogun.</p>
+
+        <!-- the route: a rope you sail along -->
+        <div style="position: absolute; left: 64px; top: 348px; width: 440px; height: 64px; animation: up .4s ease-out .6s both">
+          <div style="position: absolute; left: 20px; top: 18px; width: 392px; height: 5px; border-radius: 4px; background: repeating-linear-gradient(90deg, #FFC440 0 14px, rgba(255,196,64,.25) 14px 24px); animation: march .7s linear infinite"></div>
+          <sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+            <div style="{{n.wrap}}"><div style="{{n.dot}}">{{n.mark}}</div><span style="{{n.cap}}">{{n.label}}</span></div>
+          </sc-for>
+          <div style="position: absolute; left: 318px; top: -16px; animation: bob 2s ease-in-out infinite"><img src="/_blob/01122877f6f1ec5024f8a0361dc93d13" alt="" style="width: 38px; filter: drop-shadow(0 4px 4px rgba(0,0,0,.6))"></div>
+        </div>
+
+        <div style="position: absolute; left: 64px; top: 436px; display: flex; align-items: center; gap: 14px">
+          <div style="animation: up .45s cubic-bezier(.2,1.4,.4,1) .8s both"><button class="sail" onMouseEnter="{{bossIn}}" onMouseLeave="{{bossOut}}" style="height: 74px; padding: 0 34px; border-radius: 16px; border: 3px solid #FFC440; background: linear-gradient(180deg, #FF6B6F, #E83A40 50%, #B4202A); display: flex; align-items: center; gap: 12px; animation: rage 1.4s ease-in-out infinite">
+            <img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="width: 40px; height: 43px">
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 34px; letter-spacing: 1.5px; color: #FFFFFF; -webkit-text-stroke: 2px #4A0E12; paint-order: stroke fill">FIGHT BOSS</span>
+          </button></div>
+          <div style="animation: up .45s cubic-bezier(.2,1.4,.4,1) .88s both"><button class="sail" style="height: 74px; padding: 0 26px; border-radius: 16px; border: 2.5px solid #28C8D2; background: rgba(10,30,44,.82); font-family: 'Luckiest Guy', cursive; font-size: 24px; letter-spacing: 1px; color: #BFF6FA">SEA CHART</button></div>
+          <!-- Log Pose: always points at the best next thing -->
+          <div style="margin-left: 10px; display: flex; align-items: center; gap: 12px; animation: up .45s cubic-bezier(.2,1.4,.4,1) 1s both">
+            <div style="position: relative; width: 70px; height: 70px">
+              <div style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #FFC440; background: radial-gradient(circle at 50% 36%, #1D3260, #0A1222); box-shadow: 0 0 18px rgba(255,196,64,.45)"></div>
+              <div style="position: absolute; inset: 7px; border-radius: 50%; border: 1.5px dashed rgba(40,200,210,.6); animation: spinr 20s linear infinite"></div>
+              <div style="position: absolute; left: 30px; top: 8px; width: 10px; height: 54px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(180deg, #FF8A8D 0%, #E83A40 50%, #DCE4F0 50%, #8FA0BE 100%); {{miniNeedle}}"></div>
+              <div style="position: absolute; left: 29px; top: 29px; width: 12px; height: 12px; border-radius: 50%; background: #FFC440; border: 1.5px solid #2A1406"></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 3px; color: #FFC440">LOG POSE</span>
+              <span style="font-size: 14px; font-weight: 800">Boss is ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- cards dealt onto the table -->
+        <div style="position: absolute; left: 64px; top: 548px; display: flex; gap: 14px">
+          <div style="animation: deal .5s cubic-bezier(.2,1.3,.4,1) 1s both"><div class="cd" style="{{passCard}}">
+            <img src="/_blob/fe772220ab44759b372fc22204472a57" alt="" style="width: 42px; height: 25px; flex: none; {{passIcon}}">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; white-space: nowrap"><span style="font-size: 14.5px; font-weight: 900">Battle Pass</span><span style="font-size: 12px; font-weight: 700; color: #A8B8D2">{{passSub}}</span></div>
+            <sc-if value="{{passOpen}}" hint-placeholder-val="{{ true }}"><button onClick="{{claimPass}}" style="flex: none; height: 38px; padding: 0 12px; border-radius: 10px; border: 2px solid #0F4A26; background: linear-gradient(180deg, #7BF0A4, #46D278); font-size: 14px; font-weight: 900; color: #0B2E18">CLAIM</button></sc-if>
+          </div></div>
+          <div style="animation: deal .5s cubic-bezier(.2,1.3,.4,1) 1.1s both"><div class="cd" style="{{dailyCard}}">
+            <img src="/_blob/6c666652e120293db2b625533d2eb95a" alt="" style="width: 38px; height: 44px; flex: none; {{dailyIcon}}">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; white-space: nowrap"><span style="font-size: 14.5px; font-weight: 900">Daily task</span><span style="font-size: 12px; font-weight: 700; color: #A8B8D2">{{dailySub}}</span></div>
+            <sc-if value="{{dailyOpen}}" hint-placeholder-val="{{ true }}"><button onClick="{{claimDaily}}" style="flex: none; height: 38px; padding: 0 12px; border-radius: 10px; border: 2px solid #0F4A26; background: linear-gradient(180deg, #7BF0A4, #46D278); font-size: 14px; font-weight: 900; color: #0B2E18">CLAIM</button></sc-if>
+          </div></div>
+          <div style="animation: deal .5s cubic-bezier(.2,1.3,.4,1) 1.2s both"><div class="cd" style="width: 250px; height: 70px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-radius: 14px; background: rgba(12,22,42,.86); border: 1.5px solid rgba(120,150,200,.4)">
+            <div style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+              <svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4"></circle><circle cx="20" cy="20" r="17" fill="none" stroke="#FFC440" stroke-width="4" stroke-linecap="round" stroke-dasharray="107" style="animation: jobring 4s linear infinite; transform: rotate(-90deg); transform-origin: 50% 50%"></circle></svg>
+              <img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="width: 24px; height: 28px">
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; white-space: nowrap"><span style="font-size: 14.5px; font-weight: 900">Navy HQ Defector</span><span style="font-size: 12px; font-weight: 700; color: #FFD777">Working · +1.2T every 4 s</span></div>
+          </div></div>
+        </div>
+        <img src="/_blob/d5fcb905635420ad3a5725e9353ccf88" alt="" style="position: absolute; left: 600px; top: 566px; width: 30px; height: 30px; pointer-events: none; --tx: 383px; --ty: -540px; animation: jobcoin 4s cubic-bezier(.3,0,.4,1) infinite">
+
+        <!-- nav -->
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .3s both">
+          <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+            <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+              <button class="nv" aria-label="{{b.label}}" style="{{b.style}}">
+                <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+                <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+                <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+                <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+                <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px; animation: hop 2.4s ease-in-out .6s infinite"></sc-if>
+                <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+                <span style="{{b.text}}">{{b.label}}</span>
+                <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+                <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 22px; top: 6px; min-width: 18px; height: 18px; border-radius: 9px; background: #E83A40; border: 2px solid #0A1222; font-size: 11px; font-weight: 900; line-height: 18px; text-align: center; color: #FFFFFF">1</span></sc-if>
+              </button>
+            </sc-for>
+          </nav>
+        </div>
+        <button onClick="{{replay}}" style="position: absolute; right: 14px; bottom: 82px; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(168,184,210,.5); background: rgba(8,14,28,.7); font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; color: #C9D6EC">REPLAY INTRO</button>
+      </sc-if>
+    </div>
+    <sc-if value="{{rimOn}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; border-radius: 50%; border: 4px solid #FFE9A8; box-shadow: 0 0 34px 6px rgba(255,196,64,.75), inset 0 0 34px 6px rgba(255,196,64,.5); pointer-events: none; {{rimStyle}}"></div>
+    </sc-if>
+  </sc-if>
+
+  <!-- ============ WANTED POSTER: prints while loading, then lives on Home ============ -->
+  <sc-if value="{{posterOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 884px; top: 112px; width: 300px; height: 432px; pointer-events: none; {{posterShift}}">
+      <div style="position: absolute; inset: 0; transform-origin: 50% -10px; animation: hang 1.7s cubic-bezier(.3,.6,.3,1) both, sway 9s ease-in-out 1.7s infinite">
+        <div style="position: absolute; left: 141px; top: -14px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #C9D2E0, #5A6478 60%, #232A38); box-shadow: 0 3px 4px rgba(0,0,0,.6)"></div>
+        <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 14px 18px; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 6px; background: linear-gradient(180deg, #F8EDCF 0%, #EBD8A8 100%); border: 2px solid #5B4320; box-shadow: 0 22px 44px rgba(0,0,0,.6), inset 0 0 40px rgba(120,84,30,.28); color: #2A1E14; animation: print 1s cubic-bezier(.3,.7,.2,1) both">
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 60px; line-height: .95; letter-spacing: 3px">WANTED</span>
+          <div style="width: 240px; height: 178px; box-sizing: border-box; border: 3px solid #2A1E14; background: linear-gradient(180deg, #D9C28F, #BFA36A); overflow: hidden; display: flex; justify-content: center">
+            <img src="/_blob/de7bd2d57db309507870a4064fb3dc28" alt="Your avatar" style="height: 330px; margin-top: 8px; animation: breathe 3.2s ease-in-out infinite">
+          </div>
+          <span style="font-size: 11.5px; font-weight: 900; letter-spacing: 5px">DEAD OR ALIVE</span>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1">APPLEPICKER</span>
+          <div style="display: flex; align-items: center; gap: 8px; font-family: 'Luckiest Guy', cursive; font-size: 25px; line-height: 26px">
+            <img src="/_blob/d5fcb905635420ad3a5725e9353ccf88" alt="" style="width: 28px; height: 28px">
+            <sc-if value="{{isNew}}" hint-placeholder-val="{{ false }}"><span>0</span></sc-if>
+            <sc-if value="{{isReturning}}" hint-placeholder-val="{{ true }}">
+              <span aria-label="Bounty 350,306,423,629" style="display: flex; height: 26px; overflow: hidden">
+                <sc-for list="{{odo}}" as="d" hint-placeholder-count="15">
+                  <sc-if value="{{d.comma}}" hint-placeholder-val="{{ false }}"><span style="width: 7px">,</span></sc-if>
+                  <sc-if value="{{d.digit}}" hint-placeholder-val="{{ true }}"><span style="{{d.col}}"><span style="display: block">0</span><span style="display: block">1</span><span style="display: block">2</span><span style="display: block">3</span><span style="display: block">4</span><span style="display: block">5</span><span style="display: block">6</span><span style="display: block">7</span><span style="display: block">8</span><span style="display: block">9</span><span style="display: block">0</span></span></sc-if>
+                </sc-for>
+              </span>
+            </sc-if>
+          </div>
+          <span style="margin-top: 2px; padding: 2px 12px; border: 2px solid #2A1E14; border-radius: 999px; font-size: 11.5px; font-weight: 900; letter-spacing: 3px">{{rankText}}</span>
+          <sc-if value="{{isNew}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; right: 12px; top: 96px; padding: 4px 12px; border: 4px solid #C62828; border-radius: 8px; font-family: 'Luckiest Guy', cursive; font-size: 30px; color: #C62828; animation: stamp .35s cubic-bezier(.2,1.4,.4,1) 1.15s both">ROOKIE</span>
+          </sc-if>
+          <div style="position: absolute; left: -200px; top: 0; width: 700px; height: 100%; background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,250,220,.5) 50%, rgba(255,255,255,0) 60%); {{foilStyle}}"></div>
+        </div>
+        <div style="position: absolute; left: -6px; right: -6px; height: 4px; background: #BFF6FA; box-shadow: 0 0 18px 5px rgba(40,200,210,.9); animation: scan 1s cubic-bezier(.3,.7,.2,1) both"></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- coins that fly into the Beli counter -->
+  <sc-for list="{{flights}}" as="f" hint-placeholder-count="0"><img src="/_blob/d5fcb905635420ad3a5725e9353ccf88" alt="" style="{{f.style}}"></sc-for>
+
+  <div style="position: absolute; inset: 0; background: #FFFFFF; pointer-events: none; {{flashStyle}}"></div>
+  <div style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 190px 50px rgba(0,0,0,.62)"></div>
+
+  <sc-if value="{{endOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(4,8,18,.86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; animation: up .35s ease-out both">
+      <span style="font-family: Michroma, sans-serif; font-size: 12px; letter-spacing: 6px; color: #8296BA">END OF THE INTRO</span>
+      <span style="font-size: 26px; font-weight: 900; text-align: center; max-width: 760px; line-height: 1.3">The white flash opens straight onto fight 1 on the beach. A new player sees no menu first.</span>
+      <button onClick="{{replay}}" style="margin-top: 6px; height: 54px; padding: 0 34px; border-radius: 12px; border: 2px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); font-size: 18px; font-weight: 900; color: #2A1406">Replay the intro</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startAt":{"editor":"enum","options":["intro","home"],"default":"intro"},"player":{"editor":"enum","options":["returning","new"],"default":"returning"},"connection":{"editor":"enum","options":["fast PC","slow phone"],"default":"fast PC"},"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.mx = 0; this.my = 0; this.sx = 0; this.sy = 0; this.fired = {}; this.lastTap = -9999; this.seq = 0;
+    this.hot = 0; this.hotT = 0; this.bossHot = 0; this.bossT = 0; this.beli = 5.78; this.forceIntro = false;
+    var seed = 11;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var i, d;
+    this.stars = [];
+    for (i = 0; i < 56; i++) {
+      d = (1 + rnd() * 2).toFixed(1);
+      this.stars.push({ style: 'position:absolute;left:' + Math.round(rnd() * 1280) + 'px;top:' + Math.round(rnd() * 410) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:#DCE8FF;animation:tw ' + (2 + rnd() * 4).toFixed(1) + 's ease-in-out ' + (rnd() * 3).toFixed(1) + 's infinite alternate' });
+    }
+    this.ticks = [];
+    for (i = 0; i < 72; i++) {
+      var major = i % 6 === 0;
+      this.ticks.push({ style: 'position:absolute;left:189px;top:0;width:2px;height:' + (major ? 16 : 8) + 'px;background:' + (major ? '#FFC440' : 'rgba(255,196,64,.45)') + ';transform-origin:1px 190px;transform:rotate(' + (i * 5) + 'deg)' });
+    }
+    this.embers = [];
+    for (i = 0; i < 20; i++) {
+      d = (2 + rnd() * 3).toFixed(1);
+      this.embers.push({ style: 'position:absolute;left:' + Math.round(rnd() * 1280) + 'px;bottom:' + Math.round(-10 - rnd() * 40) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:#FFE3A6;box-shadow:0 0 7px 1px #FFB347;pointer-events:none;animation:rise ' + (5 + rnd() * 5).toFixed(1) + 's linear ' + (rnd() * 6).toFixed(1) + 's infinite' });
+    }
+    this.glints = [];
+    for (i = 0; i < 16; i++) {
+      d = (3 + rnd() * 4).toFixed(1);
+      this.glints.push({ style: 'position:absolute;left:' + Math.round(140 + rnd() * 1000) + 'px;top:' + Math.round(345 + rnd() * 150) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:radial-gradient(circle,#FFF6D8 0,rgba(255,246,216,0) 70%);animation:tw ' + (0.7 + rnd() * 1.6).toFixed(2) + 's ease-in-out ' + (rnd() * 2).toFixed(2) + 's infinite alternate' });
+    }
+    this.words = { row1: 'PIRATE', row2: 'INCREMENTAL', isle1: 'SAMURAI', isle2: 'COUNTRY' };
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) {
+      var on = n === 0;
+      return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5,
+        style: 'position:relative;width:104px;height:72px;background:transparent;border:0;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:3px',
+        text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (on ? '#FFC440' : '#A8B8D2') };
+    });
+    var names = ['Beast Pirate', 'The Plague', 'The Drought', 'The Wildfire', 'BOSS'];
+    this.nodes = names.map(function (label, n) {
+      var boss = n === 4;
+      return { label: label, mark: boss ? '!' : '✓',
+        wrap: 'position:absolute;left:' + (n * 98) + 'px;top:0;width:44px;display:flex;flex-direction:column;align-items:center;gap:5px',
+        dot: 'width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:' + (boss ? 22 : 19) + 'px;' + (boss ? 'background:#E83A40;border:3px solid #FFC440;color:#FFFFFF;animation:rage 1.4s ease-in-out infinite' : 'background:#46D278;border:3px solid #0F4A26;color:#0B2E18'),
+        cap: 'font-size:10.5px;font-weight:800;white-space:nowrap;color:' + (boss ? '#FF9A9D' : '#C9D6EC') };
+    });
+    this.letterCache = {};
+    var self = this;
+    this.onMove = function (e) {
+      var r = e.currentTarget.getBoundingClientRect();
+      self.mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      self.my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    };
+    this.onTap = function (e) {
+      var st = self.state || {};
+      var r = e.currentTarget.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width * 1280, y = (e.clientY - r.top) / r.height * 720;
+      var bonus = Math.min(50, (st.bonus || 0) + 1);
+      var now = self.now();
+      self.lastTap = now;
+      self.note(bonus - 1, bonus > 40 ? 1.5 : 1);
+      var taps = (st.taps || []).filter(function (c) { return now - c.t < 900; });
+      taps.push({ id: ++self.seq, x: x, y: y, t: now, dx: Math.round((x < 640 ? 1 : -1) * (20 + (self.seq % 5) * 12)) });
+      self.setState({ taps: taps, bonus: bonus });
+    };
+    this.onLaunch = function () { if (!(self.state || {}).launch) { self.hot = 0; self.blip(140, 0.45, 'sawtooth', 0.05); self.setState({ launch: self.now() }); } };
+    this.onReplay = function () { self.forceIntro = true; self.t0 = performance.now(); self.fired = {}; self.lastTap = -9999; self.beli = 5.78; self.hot = 0; self.bossHot = 0; self.setState({ t: 0, taps: [], bonus: 0, launch: 0, claims: {}, bursts: [] }); };
+    this.onSailIn = function () { self.hot = 1; self.blip(660, 0.08, 'sine', 0.05); };
+    this.onSailOut = function () { self.hot = 0; };
+    this.onBossIn = function () { self.bossHot = 1; self.blip(82, 0.5, 'sawtooth', 0.06); };
+    this.onBossOut = function () { self.bossHot = 0; };
+    this.claim = function (key, x, y) {
+      return function () {
+        var st = self.state || {}, claims = Object.assign({}, st.claims || {});
+        if (claims[key]) return;
+        var now = self.now();
+        claims[key] = now;
+        var bursts = (st.bursts || []).filter(function (b) { return now - b.t < 1400; });
+        bursts.push({ id: ++self.seq, x: x, y: y, t: now });
+        for (var n = 0; n < 5; n++) { (function (n) { setTimeout(function () { self.note(n + 3, 1); }, n * 70); })(n); }
+        self.setState({ claims: claims, bursts: bursts });
+      };
+    };
+    this.onClaimPass = this.claim('pass', 100, 566);
+    this.onClaimDaily = this.claim('daily', 360, 566);
+  }
+  now() { return performance.now() - (this.t0 || performance.now()); }
+  note(step, mult) { var ladder = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760]; this.blip(ladder[step % ladder.length] * mult, 0.16, 'triangle', 0.09); }
+  blip(freq, dur, type, vol) {
+    if (this.props.sound === false) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      this.ac = this.ac || new AC();
+      var o = this.ac.createOscillator(), g = this.ac.createGain(), n = this.ac.currentTime;
+      o.type = type; o.frequency.setValueAtTime(freq, n);
+      g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+      o.connect(g); g.connect(this.ac.destination); o.start(n); o.stop(n + dur);
+    } catch (err) {}
+  }
+  plan() {
+    var d = this.props.connection === 'slow phone' ? [2400, 2200, 3600, 1800] : [800, 700, 1100, 600];
+    var lock = 500 + d[0] + d[1] + d[2] + d[3];
+    return { d: d, start: 500, lock: lock, poster: lock + 300, iris: lock + 2500, title: lock + 3050, chip: lock + 4000, btn: lock + 4300 };
+  }
+  letters(key, go) {
+    var id = key + (go ? '1' : '0');
+    if (this.letterCache[id]) return this.letterCache[id];
+    var word = this.words[key], row = key === 'row2' || key === 'isle2' ? 1 : 0, isle = key.indexOf('isle') === 0, out = [];
+    var gold = "display:inline-block;font-family:'Luckiest Guy',cursive;background:linear-gradient(180deg,#FFF3B0 0%,#FFC93F 45%,#E8861A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;paint-order:stroke fill;";
+    var blue = "display:inline-block;font-family:'Luckiest Guy',cursive;background:linear-gradient(180deg,#FFFFFF 0%,#BDEBFF 60%,#5AB8E8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;paint-order:stroke fill;";
+    for (var i = 0; i < word.length; i++) {
+      var dl = row * 0.2 + i * 0.045 + (isle ? 0.25 : 0);
+      var inner = isle ? gold + 'font-size:86px;line-height:1;-webkit-text-stroke:5px #2A1406;filter:drop-shadow(0 6px 0 #2A1406);animation:glintS 5s linear ' + (2 + i * 0.07 + row * 0.5).toFixed(2) + 's infinite'
+        : row ? blue + 'font-size:86px;line-height:1.05;-webkit-text-stroke:6px #0A1A2E;filter:drop-shadow(0 8px 0 #0A1A2E);animation:glintB 5s linear ' + (2.4 + i * 0.07).toFixed(2) + 's infinite'
+        : gold + 'font-size:138px;line-height:.92;-webkit-text-stroke:7px #2A1406;filter:drop-shadow(0 9px 0 #2A1406);animation:glintG 5s linear ' + (1.8 + i * 0.07).toFixed(2) + 's infinite';
+      var outer = go ? 'display:inline-block;--bx:' + (-420 - i * 46) + 'px;--by:' + (-170 + (i % 3) * 70) + 'px;--br:' + (-34 - i * 11) + 'deg;animation:blow .62s cubic-bezier(.5,0,.9,.5) ' + (i * 0.035 + row * 0.06).toFixed(3) + 's both'
+        : 'display:inline-block;animation:slamL .5s cubic-bezier(.2,1.3,.4,1) ' + dl.toFixed(3) + 's both,wave 2.8s ease-in-out ' + (dl + 0.8 + i * 0.11).toFixed(2) + 's infinite';
+      out.push({ ch: word[i], inner: inner, outer: outer });
+    }
+    this.letterCache[id] = out;
+    return out;
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this;
+    this.t0 = performance.now();
+    this.iv = setInterval(function () {
+      var t = self.now(), p = self.plan();
+      self.sx += (self.mx - self.sx) * 0.12; self.sy += (self.my - self.sy) * 0.12;
+      self.hotT += (self.hot - self.hotT) * 0.2; self.bossT += (self.bossHot - self.bossT) * 0.14;
+      if (!self.home()) {
+        if (t >= p.lock && !self.fired.lock) { self.fired.lock = 1; self.blip(110, 0.35, 'square', 0.07); self.blip(880, 0.25, 'sine', 0.06); }
+        if (t >= p.title && !self.fired.title) { self.fired.title = 1; self.blip(70, 0.6, 'sawtooth', 0.09); }
+        var L = (self.state || {}).launch;
+        if (L && t >= L + 450 && !self.fired.go) { self.fired.go = 1; self.blip(60, 0.8, 'sawtooth', 0.1); self.blip(1320, 0.3, 'sine', 0.05); }
+      }
+      self.setState({ t: t });
+    }, 33);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  home() { return this.props.startAt === 'home' && !this.forceIntro; }
+  renderVals() {
+    this.setup();
+    var st = this.state || {}, p = this.plan(), isNew = this.props.player === 'new', jump = this.home();
+    var t = (st.t || 0) + (jump ? p.btn + 6000 : 0);
+    var L = jump ? p.btn + 200 : (st.launch || 0);
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var out3 = function (v) { v = clamp(v); return 1 - Math.pow(1 - v, 3); };
+    var io3 = function (v) { v = clamp(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+    var pad = function (s, n) { s = String(s); while (s.length < n) s = '0' + s; return s; };
+
+    // ---- loading
+    var acc = p.start, done = 0, fracs = [], i;
+    for (i = 0; i < 4; i++) { var f = clamp((t - acc) / p.d[i]); fracs.push(f); if (f >= 1) done++; acc += p.d[i]; }
+    var overall = (fracs[0] + fracs[1] + fracs[2] + fracs[3]) / 4;
+    var locked = t >= p.lock, sinceLock = t - p.lock;
+    var labels = ['Charting the seas', 'Rigging the ship', 'Waking the crew', 'Raising the anchor'];
+    var subs = ['Art and sound for the first screens', 'Building the pages', 'Your save, from the server', 'Last checks'];
+    var stages = [];
+    for (i = 0; i < 4; i++) {
+      var fin = fracs[i] >= 1, act = !fin && fracs[i] > 0;
+      stages.push({
+        label: labels[i], sub: subs[i], pct: fin ? 'DONE' : Math.round(fracs[i] * 100) + '%', dotText: fin ? '✓' : String(i + 1),
+        rowStyle: 'padding:11px 16px 12px;border-radius:14px;border:1.5px solid ' + (fin ? 'rgba(255,196,64,.6)' : act ? 'rgba(40,200,210,.55)' : 'rgba(120,145,190,.22)') + ';background:' + (fin ? 'rgba(255,196,64,.10)' : 'rgba(14,24,44,.72)') + ';opacity:' + (fin || act ? 1 : 0.55),
+        dotStyle: 'width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Roboto Mono,monospace;font-weight:700;font-size:14px;' + (fin ? 'background:#FFC440;color:#2A1406;box-shadow:0 0 14px rgba(255,196,64,.8)' : 'background:rgba(255,255,255,.08);color:#C9D6EC'),
+        barStyle: 'height:100%;border-radius:4px;width:' + (fracs[i] * 100).toFixed(1) + '%;background:' + (fin ? '#FFC440' : 'linear-gradient(90deg,#28C8D2,#9EEFF4)') + ';box-shadow:0 0 10px ' + (fin ? 'rgba(255,196,64,.8)' : 'rgba(40,200,210,.8)')
+      });
+    }
+    var hunt = function (ms) { return 46 * Math.sin(ms / 700) + 26 * Math.sin(ms / 260 + 1) + 9 * Math.sin(ms / 90); };
+    var target = isNew ? 64 : 28, ang = hunt(t);
+    if (locked) { var tau = sinceLock / 1000; ang = target + (hunt(p.lock) - target) * Math.exp(-7 * tau) * Math.cos(17 * tau); }
+    var hdg = ((Math.round(ang) % 360) + 360) % 360;
+    var scr = function (n, salt) { var v = Math.abs(Math.sin((Math.floor(t / 70) + salt) * 12.9898) * 43758.5453); return String(Math.floor((v - Math.floor(v)) * n)); };
+    var posText = locked ? (isNew ? 'ARC 1 OF 18  ·  EAST BLUE' : 'ARC 18 OF 18  ·  SAMURAI COUNTRY') : 'LAT ' + pad(scr(90, 1), 2) + '°' + pad(scr(60, 2), 2) + "'N   LON " + pad(scr(180, 3), 3) + '°' + pad(scr(60, 4), 2) + "'E";
+    var lit = function (n) { return done > n ? 'color:#FFE9A8;text-shadow:0 0 14px #FFC440;animation:pop .45s ease-out both' : 'color:#4E6088'; };
+
+    // ---- launch: charge, go, home
+    var chargeT = L ? clamp((t - L) / 450) : 0;
+    var go = !!L && t >= L + 450, goT = go ? t - (L + 450) : 0, gs = goT / 1000;
+    var homeOn = !isNew && go && goT >= 350;
+    var homeT = homeOn ? goT - 350 : 0;
+
+    // ---- portal and camera
+    var irisT = io3((t - p.iris) / 1100), radius = 158 + irisT * 1350;
+    var shakeA = (t >= p.title ? 9 * Math.exp(-(t - p.title) / 110) : 0) + (L && !go ? 3.5 * chargeT : 0) + (go ? 8 * Math.exp(-goT / 140) : 0);
+    var shx = shakeA * Math.sin(t * 0.09), shy = shakeA * Math.cos(t * 0.11);
+    var dolly = 1.06 - 0.04 * clamp((t - p.iris) / 9000) + 0.025 * this.hotT + 0.05 * out3(chargeT) * (go ? 0 : 1) + (go ? 0.2 * Math.exp(-3.2 * gs) * Math.max(0, Math.cos(2.4 * gs)) : 0) + 0.02 * this.bossT;
+    var flash = Math.max(sinceLock >= 0 ? 0.55 * Math.exp(-sinceLock / 110) : 0, t >= p.title ? 0.85 * Math.exp(-(t - p.title) / 90) : 0, go ? 0.9 * Math.exp(-goT / 160) : 0);
+    var lines = (t >= p.title ? 0.6 * Math.exp(-(t - p.title) / 220) : 0) + 0.16 * this.hotT + (L && !go ? 0.5 * chargeT : 0) + (go ? 0.9 * Math.exp(-goT / 260) : 0);
+    var px = this.sx, py = this.sy;
+
+    // ---- numbers
+    var awayT = out3((t - p.chip) / 1200);
+    var tapPulse = Math.exp(-(t - this.lastTap) / 120);
+    var colT = clamp(sinceLock / 260), hudT = clamp((t - p.iris) / 500);
+    var tips = ['Tip: your best job keeps earning Beli while you are offline.', 'Tip: a roll changes your Devil Fruit, Style, Weapon or Bloodline.', 'Tip: rebirth keeps your training and makes you permanently stronger.'];
+    var coins = (st.taps || []).filter(function (c) { return t - c.t < 900; }).map(function (c) {
+      return {
+        style: 'position:absolute;left:' + Math.round(c.x - 22) + 'px;top:' + Math.round(c.y - 22) + 'px;width:44px;height:44px;pointer-events:none;--dx:' + c.dx + 'px;animation:coin .9s cubic-bezier(.2,.7,.3,1) both',
+        ringStyle: 'position:absolute;left:' + Math.round(c.x - 30) + 'px;top:' + Math.round(c.y - 30) + 'px;width:60px;height:60px;border-radius:50%;border:2px solid #FFE07A;pointer-events:none;animation:ripple .6s ease-out both'
+      };
+    });
+    // slot-style bounty: every column spins and stops on its digit, left to right
+    var digits = '350306423629', odo = [], oT = t - p.poster - 500;
+    for (i = 0; i < 12; i++) {
+      if (i > 0 && i % 3 === 0) odo.push({ comma: true, digit: false });
+      var fd = Number(digits[i]), spins = 2 + (i % 4), pos = (fd + 10 * spins) * out3((oT - i * 70) / 1500);
+      odo.push({ comma: false, digit: true, col: 'display:block;width:15.5px;text-align:center;transform:translateY(' + (-(pos % 10) * 26).toFixed(1) + 'px)' });
+    }
+    // Beli: away earnings land at launch, the job pays every 4 s, claims pay 25T
+    var claims = st.claims || {}, cl = function (k) { return claims[k] && t - claims[k] > 650 ? 0.025 : 0; };
+    var beliTarget = 5.78 + (go || jump ? 0.00353 * clamp((goT - 500) / 600) : 0) + 0.0012 * Math.max(0, Math.floor(homeT / 4000)) + cl('pass') + cl('daily');
+    var gap = beliTarget - this.beli;
+    this.beli += gap * 0.18;
+    var beliPulse = clamp(Math.abs(gap) * 900);
+    var roll = Math.max(0, 737 - Math.floor(homeT / 1000));
+    // coins in flight: the away chip bursts at launch, claims burst from their card
+    var flights = [], fl = function (x, y, n, delay) { return { style: 'position:absolute;left:' + x + 'px;top:' + y + 'px;width:32px;height:32px;pointer-events:none;--tx:' + (997 - x - 16) + 'px;--ty:' + (40 - y - 16) + 'px;animation:fly .85s cubic-bezier(.3,0,.4,1) ' + (delay + n * 0.06).toFixed(2) + 's both' }; };
+    if (go && !isNew && !jump && goT < 1500) { for (i = 0; i < 8; i++) flights.push(fl(96 + i * 30, 440 + (i % 2) * 16, i, 0)); }
+    (st.bursts || []).forEach(function (b) { if (t - b.t < 1300) { for (var n = 0; n < 6; n++) flights.push(fl(b.x + n * 22, b.y + (n % 2) * 12, n, 0)); } });
+    var card = function (open) { return 'width:250px;height:70px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:14px;background:rgba(12,22,42,.86);border:1.5px solid ' + (open ? 'rgba(70,210,120,.75);box-shadow:0 0 18px rgba(70,210,120,.35)' : 'rgba(120,150,200,.3)'); };
+    var passOpen = !claims.pass, dailyOpen = !claims.daily;
+
+    return {
+      move: this.onMove, tap: this.onTap, launch: this.onLaunch, replay: this.onReplay, sailIn: this.onSailIn, sailOut: this.onSailOut,
+      bossIn: this.onBossIn, bossOut: this.onBossOut, claimPass: this.onClaimPass, claimDaily: this.onClaimDaily,
+      stars: this.stars, ticks: this.ticks, embers: this.embers, glints: this.glints, stages: stages, coins: coins, tabs: this.tabs, nodes: this.nodes, odo: odo, flights: flights,
+      isNew: isNew, isReturning: !isNew, locked: locked,
+      starShift: 'transform:translate(' + (-px * 6).toFixed(1) + 'px,' + (-py * 4).toFixed(1) + 'px)',
+      instShift: 'transform:translate(' + (px * 10).toFixed(1) + 'px,' + (py * 7).toFixed(1) + 'px)',
+      hudStyle: 'opacity:' + (1 - hudT).toFixed(2),
+      linkText: locked ? 'COURSE LOCKED' : 'SEARCHING',
+      assetsText: 'ASSETS ' + Math.round(overall * 128) + ' / 128',
+      progStyle: 'background:conic-gradient(from -45deg,#FFE9A8 0deg,#FFC440 ' + (overall * 360).toFixed(1) + 'deg,rgba(255,196,64,.10) ' + (overall * 360).toFixed(1) + 'deg 360deg)',
+      sweepStyle: 'opacity:' + (locked ? Math.max(0, 1 - sinceLock / 300) : 1).toFixed(2),
+      needleStyle: 'transform:rotate(' + ang.toFixed(1) + 'deg);filter:drop-shadow(0 0 ' + (locked ? 12 : 5) + 'px rgba(232,58,64,' + (locked ? 0.95 : 0.5) + '))',
+      nStyle: lit(0), eStyle: lit(1), sStyle: lit(2), wStyle: lit(3),
+      courseText: locked ? 'COURSE LOCKED' : 'FINDING YOUR COURSE',
+      courseStyle: locked ? 'color:#FFE9A8;text-shadow:0 0 16px #FFC440' : 'color:#7F93B8',
+      hdgText: pad(hdg, 3) + '°', posText: posText,
+      colStyle: 'opacity:' + (1 - colT).toFixed(2) + ';transform:translateX(' + (colT * 26).toFixed(1) + 'px)' + (colT >= 1 ? ';visibility:hidden' : ''),
+      coinStyle: 'transform:scale(' + (1 + tapPulse * 0.35).toFixed(3) + ') rotate(' + (tapPulse * -14).toFixed(1) + 'deg)',
+      bonusText: String(st.bonus || 0),
+      tipText: tips[Math.floor(t / 3600) % tips.length],
+      tapOn: !locked,
+      posterOn: t >= p.poster,
+      posterShift: 'transform:translate(' + (px * 16).toFixed(1) + 'px,' + (py * 9).toFixed(1) + 'px) perspective(900px) rotateY(' + (px * -9).toFixed(2) + 'deg) rotateX(' + (py * 6).toFixed(2) + 'deg)',
+      foilStyle: 'transform:translateX(' + (px * 150).toFixed(1) + 'px);opacity:' + (0.35 + 0.65 * Math.min(1, Math.abs(px) + Math.abs(py))).toFixed(2),
+      rankText: isNew ? 'UNKNOWN' : 'EMPEROR',
+      irisOn: t >= p.iris,
+      irisStyle: irisT < 1 ? 'clip-path:circle(' + radius.toFixed(0) + 'px at 400px 350px)' : '',
+      camStyle: 'transform:translate(' + (shx - px * 18).toFixed(1) + 'px,' + (shy - py * 10).toFixed(1) + 'px) scale(' + dolly.toFixed(4) + ');transform-origin:46% 42%',
+      rimOn: t >= p.iris && irisT < 0.72,
+      rimStyle: 'left:' + (400 - radius).toFixed(0) + 'px;top:' + (350 - radius).toFixed(0) + 'px;width:' + (radius * 2).toFixed(0) + 'px;height:' + (radius * 2).toFixed(0) + 'px;box-sizing:border-box;opacity:' + (1 - irisT / 0.72).toFixed(2),
+      linesStyle: 'opacity:' + Math.min(1, lines).toFixed(2),
+      windStyle: 'opacity:' + Math.min(1, this.hotT * 0.8 + (L && !go ? chargeT : 0) + (go ? Math.exp(-goT / 300) : 0)).toFixed(2),
+      titleOn: t >= p.title && !(go && goT > 800),
+      titleLean: 'transform:skewX(' + (-5 * this.hotT - 9 * chargeT).toFixed(2) + 'deg) translateX(' + (10 * this.hotT + 16 * chargeT).toFixed(1) + 'px)',
+      row1: this.letters('row1', go), row2: this.letters('row2', go), isle1: this.letters('isle1', false), isle2: this.letters('isle2', false),
+      awayOn: !isNew && t >= p.chip && !go, awayText: (3.53 * awayT).toFixed(2) + 'T',
+      newOn: isNew && t >= p.chip && !go,
+      btnOn: t >= p.btn && !(go && goT > 420),
+      btnWrap: go ? 'animation:shoot .4s cubic-bezier(.6,0,.9,.4) both' : L ? 'transform:scale(' + (1 - 0.07 * chargeT).toFixed(3) + ') translateX(' + (Math.sin(t * 0.12) * 3 * chargeT).toFixed(1) + 'px);transform-origin:0 50%' : 'animation:up .4s cubic-bezier(.2,1.3,.4,1) both',
+      btnText: L ? 'ANCHORS AWEIGH!' : isNew ? 'START YOUR STORY' : 'SET SAIL',
+      chargeWrap: 'opacity:' + (L ? 1 : 0), chargeBar: 'width:' + (chargeT * 100).toFixed(0) + '%',
+      homeOn: homeOn,
+      bossStyle: 'filter:brightness(0) drop-shadow(0 0 ' + (18 + 30 * this.bossT).toFixed(0) + 'px rgba(' + (this.bossT > 0.3 ? '232,58,64' : '150,110,255') + ',.9));opacity:' + ((0.3 + 0.5 * this.bossT) * clamp(homeT / 700)).toFixed(2) + ';transform:scale(' + (1 + 0.07 * this.bossT).toFixed(3) + ')',
+      beliText: this.beli.toFixed(4) + 'Q',
+      beliPill: 'transform:scale(' + (1 + 0.14 * beliPulse).toFixed(3) + ');box-shadow:0 0 ' + (26 * beliPulse).toFixed(0) + 'px rgba(255,196,64,.9)',
+      rollText: pad(Math.floor(roll / 60), 2) + ':' + pad(roll % 60, 2),
+      miniNeedle: 'transform:rotate(' + (-90 + 5 * Math.sin(t / 420) + 3 * Math.sin(t / 130) + 90 * Math.exp(-homeT / 500) * Math.cos(homeT / 90)).toFixed(1) + 'deg)',
+      passCard: card(passOpen), dailyCard: card(dailyOpen), passOpen: passOpen, dailyOpen: dailyOpen,
+      passSub: passOpen ? 'Tier 5 is ready' : 'Claimed · +25T Beli', dailySub: dailyOpen ? 'Reward ready' : 'Claimed · +25T Beli',
+      passIcon: passOpen ? 'animation:hop 2.4s ease-in-out infinite' : 'opacity:.5', dailyIcon: dailyOpen ? 'animation:hop 2.4s ease-in-out .5s infinite' : 'opacity:.5',
+      flashStyle: 'opacity:' + Math.min(1, flash).toFixed(2),
+      endOn: isNew && go && goT >= 700
+    };
+  }
+}
+</script>
+</body>
+</html>

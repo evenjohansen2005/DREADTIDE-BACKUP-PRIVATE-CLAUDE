@@ -1,0 +1,9 @@
+T5 | END | 7 | 7 | Y | Y | is it calamity?? | Guess hook grabs; luck numbers pop
+Q4 | END | 6 | 6 | N | N | - | Lantern shade fights look cool; too much happens
+B2 | END | 8 | 7 | Y | N | what is under the water | Creepy eye hook; the too late bit scares
+W6 | 13.0 | 8 | 6 | N | N | wait 26 million?? what chest | Huge number hook; then it drags
+R7 | END | 9 | 8 | Y | Y | the sea gave me 26 million luck?? how | Luck counter climbing; glass hook; fishing payoff
+K3 | END | 7 | 7 | N | Y | okay that one's mine lol | Rare drop tease my thing; ending drags
+M8 | 5.0 | 6 | 5 | N | N | rate the kraken pls | Rating idea fun; blank frames kill it
+BEST | R7 | Luck counter climbing into the millions with a glass-shatter hook.
+FIX | W6 | Cut to 10 seconds; drop the repeated "same number" and "no no" filler.

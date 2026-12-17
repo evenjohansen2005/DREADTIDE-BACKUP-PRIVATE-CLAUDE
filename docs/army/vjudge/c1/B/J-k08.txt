@@ -1,0 +1,15 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+B08 | 6.0 | 6 | 6 | 6 | Y | N | Y | 1.4 the whale eats the moon text pops | 2.5-4.0 the eye ritual, nothing moves | what is the black sun whale lol
+B09 | END | 8 | 8 | 8 | Y | Y | Y | 0.0-1.9 the multiplier climbs x3,518 to x1,469,625 with the eye | 6.0-7.2 "I was fishing" over a static screen | 26 million luck wait what
+B01 | END | 7 | 6 | 7 | Y | N | Y | 0.0-1.9 spiral sucks the chest into the black hole | 2.0-5.0 black hole sits still, drags | the chest got sucked into a hole lol
+B02 | 5.0 | 6 | 5 | 6 | N | N | Y | 0.0-1.9 same vortex pull as the chest hook | 3.5-5.0 same dead zone while the hole sits | -
+B03 | END | 7 | 8 | 7 | Y | Y | Y | 2.0-3.0 giant eye opens on "it looked at me" | 3.2-5.6 blade sits still and the name line repeats | the sword looked at me omg
+B04 | 2.0 | 5 | 4 | 4 | N | N | N | 5.5-6.5 "fine" with the tiny hole | 0.0-4.0 static deck, the hole barely moves | -
+B05 | END | 7 | 7 | 7 | Y | Y | Y | 3.0-6.0 rarity ladder climbs to mythical, "okay stop, it did not stop" | 7.5-8.0 blank frames and a slow still | bro the upgrade never stops
+B06 | 7.5 | 6 | 6 | 5 | N | N | N | 2.2-3.5 crew screams with the sky effect | 7.0-10.0 fish section drags on, too long | -
+B07 | 7.0 | 7 | 7 | 6 | N | N | Y | 0.0-1.9 damage numbers pop from frame one | 4.0-6.0 "let's see if the boss survives" is slow; 7.0-8.5 empty logo | 10 skills in one turn???
+TOP | B09 | the multiplier counting up with the eye holds from frame one
+TOP | B03 | rarity cards flip, then a giant eye opens on the hook line
+TOP | B05 | the rarity ladder plus "it did not stop" is the funniest beat
+FIX | B06 | cut the fish section and end the video by 7.5 seconds
+FIX | B04 | add motion in the first second; the deck is still

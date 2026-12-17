@@ -1,0 +1,11 @@
+SLICE 36: skill labs: dojo part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_all.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_b.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_c.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_d.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_e.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/assist_lab.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_a.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_all.png

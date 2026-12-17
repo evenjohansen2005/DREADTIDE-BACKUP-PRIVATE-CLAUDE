@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pirate Incremental: Fishing (the sea)</title>
+<meta name="claude:search" content="A playable prototype of a fishing page for an idle pirate game. You cast a line from a pier at sunset, the hook sinks through seven depths of a 2D sea, and you tap to hook what bites. Flat 2D fish, kelp, corals, a shipwreck and jellyfish; catches have rarities and gold, diamond and rainbow versions, kept in a log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Figtree:wght@700;800;900&family=Jersey+25&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+#hud { pointer-events: none; }
+#hud > * { position: absolute; }
+.t20 { font-size: 20px; font-weight: 900; letter-spacing: 1px; }
+#feed { left: 16px; top: 478px; font-size: 22px; font-weight: 900; padding: 8px 16px; background: rgba(5,6,14,.8); border-left: 6px solid #7CF29A; white-space: nowrap; opacity: 0; } .ui-pf #feed { font-family: 'Jersey 25'; font-weight: 400; font-size: 28px; }
+#who { left: 846px; top: 12px; height: 60px; padding: 0 22px; display: flex; align-items: center; border-radius: 30px; font-size: 22px; font-weight: 900; }
+#title { left: 640px; top: 18px; transform: translateX(-50%); font-size: 40px; color: #FFC440; -webkit-text-stroke: 7px #0A1024; paint-order: stroke fill; letter-spacing: 3px; }
+#beli { right: 16px; top: 12px; height: 60px; padding: 0 22px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 30px; }
+#beli img { width: 46px; height: 46px; } #beliN { font-size: 32px; color: #FFE27A; -webkit-text-stroke: 5px #3A1A02; paint-order: stroke fill; transform-origin: 100% 50%; padding-top: 4px; }
+#gauge { right: 14px; top: 92px; width: 196px; padding: 8px 8px 8px 10px; border-radius: 18px; display: flex; flex-direction: column; gap: 3px; }
+.seg { display: flex; align-items: center; justify-content: flex-end; gap: 9px; height: 29px; font-size: 20px; font-weight: 900; letter-spacing: .5px; opacity: .38; white-space: nowrap; }
+.seg i { display: block; width: 22px; height: 24px; border-radius: 8px; flex: none; }
+.seg.on { opacity: 1; } .seg.now i { box-shadow: 0 0 0 3px #fff, 0 0 16px 3px currentColor; }
+#row { left: 0; top: 548px; width: 1280px; height: 96px; }
+#row > * { position: absolute; top: 4px; height: 88px; }
+#streak { left: 16px; width: 236px; padding: 10px 16px; }
+#streakN { font-size: 30px; color: #FFC440; -webkit-text-stroke: 5px #0A1024; paint-order: stroke fill; } #streakB { font-size: 20px; font-weight: 900; color: #7CF29A; margin-top: 4px; }
+.sbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; }
+.sbtn .num { font-size: 28px; color: #fff; -webkit-text-stroke: 5px #0A1024; paint-order: stroke fill; padding-top: 4px; } .sbtn span { font-size: 20px; font-weight: 900; color: #A9BBDB; margin-top: 3px; white-space: nowrap; }
+#logB { left: 264px; width: 150px; } #rodB { left: 854px; width: 226px; } #autoB { left: 1092px; width: 172px; }
+#autoB.act { border-color: #7CF29A; } #autoB.act .num { color: #7CF29A; }
+#cast { left: 428px; width: 414px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, #FFE27A, #FFC440 50%, #FF9A1F); border: 4px solid #FFF3D6; box-shadow: 0 8px 0 #7A4A08, 0 0 30px 4px rgba(255,196,64,.5); }
+#castT { font-size: 54px; color: #fff; -webkit-text-stroke: 7px #7A3A04; paint-order: stroke fill; padding-top: 6px; } #castS { font-size: 20px; font-weight: 900; letter-spacing: 1.5px; color: #4A2402; margin-top: -2px; } .ui-px #cast { padding-bottom: 12px; } .ui-pf #castS { margin-top: -14px !important; } .ui-hero #cast { padding-bottom: 16px; }
+#cast.off { background: linear-gradient(180deg, #2A3560, #141C3A); border-color: #46527E; box-shadow: 0 8px 0 #05060E; cursor: default; }
+#cast.off #castT { color: #8FA0C2; -webkit-text-stroke: 6px #0A1024; font-size: 40px; } #cast.off #castS { color: #8FA0C2; }
+#cast.hook { background: linear-gradient(180deg, #C9FFD6, #4BE07A 50%, #18A84C); border-color: #fff; box-shadow: 0 8px 0 #0B5A26, 0 0 40px 10px rgba(80,230,130,.75); }
+#cast.hook #castT { -webkit-text-stroke: 7px #0B5A26; font-size: 62px; } #cast.hook #castS { color: #06381A; }
+#nav { left: 0; top: 650px; width: 1280px; height: 70px; background: linear-gradient(180deg, #121A38, #070B1C); border-top: 3px solid #2A3560; display: flex; justify-content: center; gap: 8px; }
+#nav div { width: 180px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; letter-spacing: 2px; color: #7E8FB3; position: relative; }
+#nav div.act { color: #FFC440; } #nav div.act:after { content: ''; position: absolute; left: 30px; right: 30px; top: -3px; height: 5px; background: #FFC440; border-radius: 3px; }
+#nav b { position: absolute; right: 18px; top: 6px; min-width: 30px; height: 30px; border-radius: 15px; background: #FF3C6E; color: #fff; font-size: 20px; line-height: 30px; text-align: center; padding: 0 7px; transform: scale(0); }
+#banner { left: 640px; top: 70px; transform: translate(-50%, 0); font-size: 24px; font-weight: 900; white-space: nowrap; padding: 12px 26px; border-radius: 18px; background: rgba(5,6,14,.86); border: 3px solid #FFC440; opacity: 0; }
+#tag { left: 640px; top: 0; transform: translate(-50%, -50%); font-size: 24px; font-weight: 900; letter-spacing: 3px; white-space: nowrap; padding: 8px 20px; border-radius: 14px; background: rgba(5,6,14,.86); border: 3px solid; opacity: 0; }
+#sub { left: 640px; top: 0; transform: translate(-50%, -50%); font-size: 26px; font-weight: 900; white-space: nowrap; opacity: 0; text-shadow: 0 3px 0 rgba(0,0,0,.6); }
+#sub b { padding: 4px 12px; border-radius: 10px; background: #FF3C6E; color: #fff; margin-left: 10px; }
+#bite { left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+#panel { left: 0; top: 0; width: 1280px; height: 720px; background: rgba(2,4,12,.78); display: none; pointer-events: auto; }
+#sheet { position: absolute; left: 60px; top: 40px; width: 1160px; height: 640px; padding: 20px 24px; overflow: hidden; }
+#sheet.small { top: 150px; height: 420px; } .sky .buy.gold { background: linear-gradient(180deg,#FFE27A,#FFC440 50%,#FF9A1F); border-color: #FFF3D6; color: #3A1A02; text-shadow: none; } .ui-px .sky .buy.gold { background: none; border-image-source: var(--f-cast); }
+#sheetT { font-size: 40px; color: #FFC440; -webkit-text-stroke: 6px #0A1024; paint-order: stroke fill; }
+#sheetS { position: absolute; right: 100px; top: 30px; font-size: 22px; font-weight: 900; color: #A9BBDB; }
+#close { position: absolute; right: 18px; top: 14px; width: 64px; height: 64px; border-radius: 18px; background: #FF3C6E; border: 3px solid #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: 'Luckiest Guy'; padding-top: 4px; }
+#grid { position: absolute; left: 24px; right: 24px; top: 84px; bottom: 16px; overflow-y: auto; }
+.tierH { font-size: 22px; font-weight: 900; letter-spacing: 2px; margin: 12px 0 8px; display: flex; gap: 14px; align-items: baseline; } .tierH small { font-size: 20px; color: #A9BBDB; letter-spacing: 0; }
+.cells { display: flex; flex-wrap: wrap; gap: 10px; }
+.cell { width: 268px; height: 150px; border-radius: 16px; background: #0B1330; border: 3px solid #26315C; position: relative; overflow: hidden; }
+.cell canvas { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); }
+.cell .nm { position: absolute; left: 10px; right: 10px; bottom: 8px; font-size: 20px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell .ct { position: absolute; left: 10px; top: 6px; font-size: 20px; font-weight: 900; color: #A9BBDB; }
+.cell .pp { position: absolute; right: 6px; top: 6px; display: flex; gap: 3px; } .cell .pp i { width: 12px; height: 12px; border-radius: 50%; background: #1A2348; border: 2px solid #33406E; }
+.upg { display: flex; align-items: center; gap: 18px; padding: 16px 20px; margin-top: 14px; border-radius: 18px; background: #0B1330; border: 3px solid #26315C; }
+.upg .nm { font-size: 26px; font-family: 'Luckiest Guy'; } .upg .ds { font-size: 20px; font-weight: 800; color: #A9BBDB; margin-top: 4px; }
+.upg .buy { margin-left: auto; min-width: 230px; height: 84px; border-radius: 20px; background: linear-gradient(180deg, #FFE27A, #FFC440 50%, #FF9A1F); border: 3px solid #FFF3D6; color: #3A1A02; font-size: 28px; font-family: 'Luckiest Guy'; display: flex; align-items: center; justify-content: center; cursor: pointer; padding-top: 4px; }
+.upg .buy.no { background: #1A2348; border-color: #33406E; color: #7E8FB3; cursor: default; }
+#start { background: rgba(2,3,10,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; }
+#start .num { font-size: 84px; color: #FFE27A; -webkit-text-stroke: 9px #3A1A02; paint-order: stroke fill; }
+#start div + div { font-size: 26px; font-weight: 900; letter-spacing: 3px; margin-top: 14px; }
+#dev { flex: none; display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: center; font-size: 13px; font-weight: 800; color: #8FA0C2; max-width: 100vw; padding: 0 8px; }
+#dev button { font: inherit; color: #EEF2F8; background: #141C3A; border: 2px solid #2A3560; border-radius: 10px; padding: 6px 8px; cursor: pointer; white-space: nowrap; }
+#dev button.act { background: #FFC440; color: #2A1406; border-color: #FFF3D6; }
+
+/* ---------- THE FRAME'S LOOKS (ui.js). ui-px: pixel frames. ui-pf: pixel letters. ui-dock: a wooden dock under the buttons. ui-sign: wooden signs. ui-glass: no plates. */
+#deck { left: 0; top: 536px; width: 1280px; height: 184px; background: var(--wood) 0 0 / 1280px 184px; image-rendering: pixelated; display: none; }
+.ui-dock #deck { display: block; } .ui-dock #nav { background: rgba(26,12,4,.62); border-top: 4px solid #2A1808; }
+.ui-dock #nav div { color: #D9B98A; } .ui-dock #nav div.act { color: #FFD24A; }
+.ui-px .plate, .ui-px #cast, .ui-px .upg, .ui-px .cell, .ui-px #wx, .ui-px #banner, .ui-px #tag, .ui-px .upg .buy, .ui-px #close { border-radius: 0; border-color: transparent; border-style: solid; background: none; box-shadow: none; image-rendering: pixelated; border-image: var(--f-plate) 6 fill / 24px; }
+.ui-px #wx, .ui-px #banner, .ui-px #tag, .ui-px .cell, .ui-px .upg { border-image-source: var(--f-dark); }
+.ui-px #cast, .ui-px .upg .buy { border-image-source: var(--f-cast); } .ui-px #cast.off, .ui-px .upg .buy.no { border-image-source: var(--f-off); } .ui-px #cast.hook, .ui-px .upg .buy.rbx { border-image-source: var(--f-buy); } .ui-px #close { border-image-source: var(--f-red); }
+.ui-px #cast { filter: drop-shadow(0 0 14px rgba(255,196,64,.55)); } .ui-px #cast.off { filter: none; } .ui-px #cast.hook { filter: drop-shadow(0 0 22px rgba(80,230,130,.9)); }
+.ui-px #nav div.act:after { border-radius: 0; height: 8px; top: -4px; } .ui-px #nav b { border-radius: 0; } .ui-px .seg i { border-radius: 0; } .ui-px #who, .ui-px #beli { border-radius: 0; }
+.ui-px .cell .pp i { border-radius: 0; }
+.ui-sign .plate.sbtn, .ui-sign #streak { border-image-source: var(--f-sign); } .ui-sign .sbtn span { color: #FFE6B8; } .ui-sign #streakB { color: #B8FFC8; }
+.ui-glass .plate.sbtn, .ui-glass #streak, .ui-glass #gauge { border-image: none; background: rgba(5,8,20,.55); border: 0; }
+.ui-pf .num, .ui-pf .k-slam, .ui-pf .k-pop, .ui-pf .upg .nm, .ui-pf .upg .buy, .ui-pf #close { font-family: 'Jersey 25', 'Luckiest Guy', cursive; font-weight: 400; letter-spacing: 1px; }
+.ui-pf #hud .num, .ui-pf #sheetT, .ui-pf #start .num { -webkit-text-stroke: 0 !important; text-shadow: 4px 0 #0A1024, -4px 0 #0A1024, 0 4px #0A1024, 0 -4px #0A1024, 4px 4px #0A1024, -4px 4px #0A1024, 4px -4px #0A1024, -4px -4px #0A1024, 0 8px #0A1024, 4px 8px #0A1024, -4px 8px #0A1024; padding-top: 0 !important; }
+.ui-pf #castT { font-size: 76px !important; text-shadow: 4px 0 #7A3A04, -4px 0 #7A3A04, 0 4px #7A3A04, 0 -4px #7A3A04, 4px 4px #7A3A04, -4px 4px #7A3A04, 4px -4px #7A3A04, -4px -4px #7A3A04, 0 8px #7A3A04, 4px 8px #7A3A04, -4px 8px #7A3A04 !important; }
+.ui-pf #cast.hook #castT { text-shadow: 4px 0 #0B5A26, -4px 0 #0B5A26, 0 4px #0B5A26, 0 -4px #0B5A26, 4px 4px #0B5A26, -4px 4px #0B5A26, 4px -4px #0B5A26, -4px -4px #0B5A26, 0 8px #0B5A26 !important; }
+.ui-pf #cast.off #castT { text-shadow: 4px 0 #0A1024, -4px 0 #0A1024, 0 4px #0A1024, 0 -4px #0A1024 !important; }
+.ui-pf #title { font-size: 60px; top: 6px; } .ui-pf .sbtn .num { font-size: 40px; } .ui-pf #rodN { font-size: 34px; } .ui-pf #streakN { font-size: 40px; } .ui-pf #who { font-size: 30px; } .ui-pf #beliN { font-size: 34px; text-shadow: 4px 0 #3A1A02, -4px 0 #3A1A02, 0 4px #3A1A02, 0 -4px #3A1A02, 4px 4px #3A1A02, -4px -4px #3A1A02, 4px -4px #3A1A02, -4px 4px #3A1A02 !important; }
+.ui-pf #nav div, .ui-pf .sbtn span, .ui-pf #castS, .ui-pf .seg, .ui-pf #streakB, .ui-pf #who, .ui-pf #wx, .ui-pf #banner, .ui-pf #tag, .ui-pf #sub, .ui-pf .tierH, .ui-pf .cell .nm, .ui-pf .cell .ct, .ui-pf .upg .ds, .ui-pf #sheetS, .ui-pf #start div + div { font-family: 'Jersey 25', Figtree, sans-serif; font-weight: 400; }
+.ui-pf #nav div { font-size: 32px; } .ui-pf .sbtn span, .ui-pf #castS, .ui-pf #streakB { font-size: 26px; letter-spacing: 1px; margin-top: 0; } .ui-pf .seg { font-size: 24px; } .ui-pf #wx { font-size: 26px !important; } .ui-pf #wxL { font-size: 32px; } .ui-pf #wxD, .ui-pf .sky .ds, .ui-pf .note, .ui-pf .upg .ds, .ui-pf .tierH, .ui-pf .cell .nm, .ui-pf .cell .ct { font-size: 26px; font-family: 'Jersey 25'; font-weight: 400; } .ui-pf #wxN { font-size: 56px; } .ui-pf .sky .nm { font-size: 40px; } .ui-pf .big { font-size: 44px; } .ui-pf .sky .buy { font-size: 40px; }
+/* more looks: darker wood, a rope along the dock, the CAST button standing up out of the row; and the weather touching the dock */
+.ui-dark #deck { background-image: var(--wood-dark); } .ui-rope #deck { background-image: var(--wood-rope); } .ui-dark.ui-rope #deck { background-image: var(--wood-dark-rope); }
+.ui-hero #cast { top: -22px; height: 114px; transition: top .18s steps(3), height .18s steps(3); } .ui-hero #cast.off { top: 4px; height: 88px; } .ui-pf.ui-hero #cast.off #castT { font-size: 56px !important; } .ui-hero #castT { font-size: 68px; } .ui-pf.ui-hero #castT { font-size: 92px !important; }
+#deck:before { content: ''; position: absolute; left: 0; top: -8px; width: 1280px; height: 20px; background: var(--snow) 0 0 / 1280px 20px; image-rendering: pixelated; opacity: 0; transition: opacity 1.2s; } .wx-xmas #deck:before { opacity: 1; }
+#deck:after { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; mix-blend-mode: multiply; } .wx-starry #deck:after { background: #6A78D8; opacity: 1; } .wx-blood #deck:after { background: #E0646E; opacity: 1; } .wx-storm #deck:after { background: #7E8CA8; opacity: 1; } .wx-xmas #deck:after { background: #9CB8E6; opacity: 1; }
+/* ---------- the sky chip, the weather card, the Auto button that wants to be bought */
+#wx { pointer-events: auto; cursor: pointer; }
+#wxCard { left: 640px; top: 96px; width: 620px; margin-left: -310px; padding: 18px 22px; display: flex; gap: 20px; align-items: center; opacity: 0; transform-origin: 50% 0; pointer-events: none; }
+#wxCard canvas { width: 96px; height: 96px; image-rendering: pixelated; flex: none; }
+#wxN { font-size: 44px; } #wxL { font-size: 26px; font-weight: 900; color: #FFE27A; margin-top: 6px; letter-spacing: 1px; } #wxD { font-size: 20px; font-weight: 900; color: #A9BBDB; margin-top: 4px; }
+@keyframes rb { to { background-position: 400px 0; } } @keyframes sweep { 0%, 62% { transform: translateX(-140px) skewX(-20deg); } 100% { transform: translateX(260px) skewX(-20deg); } }
+#autoB.sell { overflow: hidden; }
+#autoB.sell:before { content: ''; position: absolute; inset: 0; padding: 8px; background: linear-gradient(90deg, #FF4A6A, #FFB428, #FFF26A, #5AF08A, #5AC8FF, #B46BFF, #FF4A6A) 0 0 / 400px 100%; animation: rb 2.4s steps(24) infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+#autoB.sell:after { content: ''; position: absolute; left: 0; top: -10px; width: 44px; height: 120px; background: rgba(255,255,255,.5); animation: sweep 3.2s steps(16) infinite; pointer-events: none; }
+#autoB.sell .num { background: linear-gradient(90deg, #FF4A6A, #FFB428, #FFF26A, #5AF08A, #5AC8FF, #B46BFF, #FF4A6A) 0 0 / 400px 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rb 2.4s steps(24) infinite; -webkit-text-stroke: 0 !important; text-shadow: none !important; filter: drop-shadow(0 4px 0 #0A1024); }
+#autoB.sell span { color: #FFF3D6; } #autoB .tryT { position: absolute; right: 0; top: 0; background: #FF3C6E; color: #fff; font-size: 20px; font-weight: 900; padding: 0 8px; line-height: 26px; display: none; } 
+.sky { display: flex; align-items: center; gap: 18px; padding: 8px 14px; margin-top: 6px; background: #0B1330; border: 3px solid #26315C; border-radius: 18px; } .ui-px .sky { border-radius: 0; background: none; border-color: transparent; image-rendering: pixelated; border-image: var(--f-dark) 6 fill / 24px; }
+.sky .buy.no { background: #1A2348; border-color: #33406E; color: #7E8FB3; text-shadow: none; cursor: default; } .ui-px .sky .buy.no { background: none; border-image-source: var(--f-off); } .sky .buy.used { background: none; border: 0; border-image: none !important; color: #7CF29A; cursor: default; }
+.sky canvas[width="44"] { width: 220px; height: 80px; border: 0; margin: 0 8px; } .sky canvas { width: 288px; height: 90px; image-rendering: pixelated; flex: none; border: 4px solid #05070F; } .sky .nm { font-size: 30px; font-family: 'Luckiest Guy'; } .ui-pf .sky .nm, .ui-pf .big { font-family: 'Jersey 25'; font-weight: 400; } .sky .ds { font-size: 20px; font-weight: 800; color: #A9BBDB; margin-top: 4px; }
+.upg .buy.rbx, .sky .buy { margin-left: auto; min-width: 200px; height: 80px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 30px; font-family: 'Luckiest Guy'; color: #fff; background: linear-gradient(180deg, #7CF29A, #2FCB66 50%, #148A40); border: 3px solid #D8FFE2; border-radius: 20px; text-shadow: 0 3px 0 #06381A; padding-top: 4px; }
+.ui-px .sky .buy { border-radius: 0; background: none; border-color: transparent; image-rendering: pixelated; border-image: var(--f-buy) 6 fill / 24px; padding-top: 0; } .ui-pf .sky .buy { font-family: 'Jersey 25'; font-weight: 400; }
+.big { font-size: 34px; font-family: 'Luckiest Guy'; line-height: 1.15; } .note { font-size: 20px; font-weight: 800; color: #A9BBDB; margin-top: 10px; }
+
+/* ---------- owner (entry 50): the bottom bar was 184 of 720 px tall (a quarter of the screen). Now 108: one low row and a thin page strip. */
+#deck { top: 612px; height: 108px; background-position: 0 100%; }
+#row { top: 612px; height: 66px; } #row > * { top: 1px; height: 64px; }
+#nav { top: 680px; height: 40px; } .ui-pf #nav div { font-size: 26px; } #nav b { top: 2px; min-width: 26px; height: 26px; line-height: 26px; } .ui-px #nav div.act:after { height: 4px; top: -4px; }
+#streak { padding: 3px 14px; } .ui-pf #streakN { font-size: 30px; line-height: 26px; } .ui-pf #streakB { font-size: 22px; line-height: 20px; margin-top: 0; }
+.ui-pf .sbtn .num, .ui-pf #rodN { font-size: 30px; line-height: 26px; } .ui-pf .sbtn span { font-size: 22px; line-height: 20px; }
+.ui-hero #cast { top: -40px; height: 100px; padding-bottom: 10px; } .ui-hero #cast.off { top: 1px; height: 64px; padding-bottom: 6px; }
+.ui-pf.ui-hero #castT { font-size: 72px !important; line-height: 58px; } .ui-pf.ui-hero #cast.off #castT { font-size: 36px !important; line-height: 30px; } .ui-pf #castS { margin-top: -4px !important; font-size: 22px; line-height: 20px; } .ui-pf.ui-hero #cast.hook #castT { font-size: 72px !important; }
+#feed { top: 556px; }
+/* pearls (the bubble currency) and the depth list with its metres, its "???" and the hook that runs down it */
+#pearl { right: 16px; top: 78px; height: 44px; padding: 0 16px 0 10px; display: flex; align-items: center; gap: 8px; transform-origin: 100% 50%; }
+#pearlI { width: 28px; height: 28px; image-rendering: pixelated; } #pearlN { font-size: 30px; color: #EAF8FF; }
+#gauge { top: 130px; width: 196px; }
+#gM { font-size: 30px; line-height: 30px; text-align: right; padding: 0 2px 4px 0; white-space: nowrap; }
+.seg.lock { color: #6A789C !important; letter-spacing: 3px; } .seg.lock i { background: #1A2348 !important; outline: 2px solid #33406E; outline-offset: -2px; }
+@keyframes found { 0% { transform: scale(1.5); filter: brightness(3); } 100% { transform: none; filter: none; } } .seg.found { animation: found .9s steps(8); transform-origin: 100% 50%; }
+#gHk { position: absolute; right: -10px; width: 12px; height: 12px; background: #fff; border: 4px solid #060B1C; display: none; margin-top: 4px; }
+.upg .buy.pearl { background: linear-gradient(180deg, #EAF8FF, #9FE6FF 50%, #4FB8FF); border-color: #fff; color: #0B2A4A; } .ui-px .upg .buy.pearl { background: none; border-image-source: var(--f-plate); color: #9FE6FF; } .ui-px .upg .buy.pearl.no { border-image-source: var(--f-off); color: #7E8FB3; }
+.pan #over { visibility: hidden; }
+/* entry 53: BAG, QUESTS and BAIT join the row; the streak leaves the row and sits as a chip beside the pearls */
+#bagB { left: 16px; width: 106px; } #logB { left: 130px; width: 106px; } #questB { left: 244px; width: 136px; } #cast { left: 392px; width: 394px; }
+#baitB { left: 798px; width: 136px; } #rodB { left: 942px; width: 176px; } #autoB { left: 1126px; width: 138px; }
+#rodN, .sbtn span { max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; } .ui-pf #rodN { font-size: 26px; }
+.bdg { position: absolute; right: -6px; top: -10px; min-width: 28px; height: 28px; background: #FF3C6E; color: #fff; font: 400 24px/28px 'Jersey 25', sans-serif; text-align: center; padding: 0 6px; transform: scale(0); border: 3px solid #060B1C; }
+#baitI { position: absolute; left: 4px; top: 6px; width: 48px; height: 48px; image-rendering: pixelated; display: none; } #baitB.has { padding-left: 46px; }
+#row #streak { position: absolute; left: auto; right: 120px; top: -536px; height: 44px; width: auto; min-width: 150px; padding: 0 14px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.ui-pf #streakN { font-size: 28px; line-height: 44px; } .ui-pf #streakB { font-size: 22px; line-height: 44px; }
+.ui-pf #castS { white-space: nowrap; }
+</style><style>/* owner entry 66: the SAME bottom bar as every page (pages/shared/shell.js, 76 px). The page's own 40 px strip goes; the button row moves up 36 px. */
+.has-shell #nav { display: none; } .has-shell #deck { top: 576px; height: 144px; } .has-shell #row { top: 576px; }
+</style>
+</head>
+<body>
+<div id="fit">
+  <div id="frame"><div id="stage">
+    <div id="world">
+      <canvas id="sea" class="fx"></canvas>
+      <div id="dim" class="full"></div>
+      <canvas id="fxBack" class="fx adds"></canvas>
+      <canvas id="act" class="fx"></canvas>
+      <div id="hud" class="full">
+        <div id="who" class="plate">ApplePicker</div>
+        <div id="title" class="num">FISHING</div>
+        <div id="beli" class="plate"><img id="beliI" alt=""><div id="beliN" class="num">0</div></div>
+        <div id="pearl" class="plate kbtn" style="pointer-events:auto;cursor:pointer"><canvas id="pearlI" width="9" height="9"></canvas><div id="pearlN" class="num">0</div></div>
+        <div id="gauge" class="plate"></div>
+        <div id="feed"></div>
+        <div id="deck"></div>
+        <div id="row">
+          <div id="streak" class="plate"><div id="streakN" class="num">STREAK 0</div><div id="streakB">+0% BELI</div></div>
+          <div id="bagB" class="plate sbtn kbtn"><div class="num">BAG</div><span id="bagS">EMPTY</span><b id="bagN" class="bdg">0</b></div>
+          <div id="logB" class="plate sbtn kbtn"><div class="num">LOG</div><span id="logS">0 of 20</span></div>
+          <div id="questB" class="plate sbtn kbtn"><div class="num">QUESTS</div><span id="questS">BOARD</span><b id="questN" class="bdg">0</b></div>
+          <div id="cast" class="kbtn"><div id="castT" class="num">CAST</div><div id="castS">THROW THE LINE</div></div>
+          <div id="baitB" class="plate sbtn kbtn"><canvas id="baitI" width="48" height="48"></canvas><div class="num">BAIT</div><span id="baitS">NONE</span></div>
+          <div id="rodB" class="plate sbtn kbtn"><div class="num" id="rodN">BAMBOO ROD</div><span id="rodS">LUCK 0 · UPGRADE</span></div>
+          <div id="autoB" class="plate sbtn kbtn sell"><div class="num">AUTO</div><span id="autoS">TRY IT FREE</span></div>
+        </div>
+        <div id="nav"><div>HOME</div><div>FIGHT</div><div>JOBS</div><div id="navR">REROLLS<b id="navRn">0</b></div><div>TRAIN</div><div class="act">MORE</div></div>
+      </div>
+      <div id="panel"><div id="sheet" class="plate"><div id="sheetT" class="num">THE LOG</div><div id="sheetS"></div><div id="close" class="kbtn">X</div><div id="grid"></div></div></div>
+    </div>
+    <div id="over">
+      <div id="barT" class="bar"></div><div id="barB" class="bar"></div>
+      <canvas id="fxTop" class="fx"></canvas>
+      <canvas id="fxAdd" class="fx adds"></canvas>
+      <div id="text" class="full"><div id="zn" class="num" style="position:absolute;left:640px;top:142px;transform:translate(-50%,0);font-size:64px;opacity:0;text-shadow:4px 0 #030A18,-4px 0 #030A18,0 4px #030A18,0 -4px #030A18,4px 4px #030A18,-4px -4px #030A18,4px -4px #030A18,-4px 4px #030A18,0 8px #030A18"></div><div id="tag" style="position:absolute"></div><div id="sub" style="position:absolute"></div><div id="banner" style="position:absolute"></div><div id="wxCard" class="plate" style="position:absolute"><canvas id="wxI" width="12" height="12"></canvas><div><div id="wxN" class="num"></div><div id="wxL"></div><div id="wxD"></div></div></div><div id="wx" class="kbtn" style="position:absolute;left:640px;top:88px;transform:translate(-50%,-50%);font-size:20px;font-weight:900;letter-spacing:2px;white-space:nowrap;padding:6px 16px;border-radius:12px;background:rgba(5,6,14,.82);border:3px solid;opacity:0;transition:opacity .3s"></div></div>
+      <div id="flash" class="full"></div>
+      <div id="start" class="full"><div class="num">TAP TO FISH</div><div>SOUND ON</div></div>
+    </div>
+  </div></div>
+  <div id="dev"><span>NOT PART OF THE GAME. FORCE THE NEXT CATCH:</span><span id="devR"></span><button id="devFull">FULLSCREEN</button><span id="devFps" style="color:#FFE27A">FPS</span><button id="devSlow">SLOW MOTION</button><button id="devMute">SOUND OFF</button></div>
+</div>
+<script>/* the one hero (pages/shared): the folder is one step further away from out/ */ (function () { var b = /\/out\//.test(location.pathname) ? '../../pages/shared/' : '../pages/shared/'; window.SHELL_BASE = b + '../fishing/'; document.write('<script src="' + b + 'state.js"><\/script><script src="' + b + 'people.js"><\/script><script src="' + b + 'shell.js"><\/script>'); })();</script>
+<script src="kit.js"></script>
+<script src="creatures.js"></script>
+<script src="pix.js"></script>
+<script src="weather.js"></script>
+<script src="deepsets.js"></script>
+<script src="scenery.js"></script>
+<script src="logpage.js"></script>
+<script src="bait.js"></script>
+<script src="quests.js"></script>
+<script src="inventory.js"></script>
+<script src="secrets.js"></script>
+<script src="ui.js"></script>
+<script src="sea.js"></script>
+<script>if (window.SHELL) { document.documentElement.classList.add('has-shell'); SHELL.mount({ page: 'fishing', stage: document.getElementById('stage'), top: 'none', base: window.SHELL_BASE }); }</script>
+</body></html>

@@ -1,0 +1,11 @@
+SLICE 9: NEW: weapon art (14 new weapons) + crew/creature/world art
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/w1/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/w2/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/w2/poses.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/revealkit-art/busts/preview-captain-brakka.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/revealkit-art/busts/preview-scene.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/revealkit-art/busts/preview-tide-wren.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/revealkit-art/busts/preview.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/revealkit-art/creatures/preview-scene.png

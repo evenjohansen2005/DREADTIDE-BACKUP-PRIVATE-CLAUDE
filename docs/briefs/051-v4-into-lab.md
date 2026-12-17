@@ -1,0 +1,8 @@
+# Brief 051: FIGHT v4 into the LAB as the first tile (integration only, no redesign)
+Read first: docs/briefs/COMMON.md (whole), docs/briefs/034-stagings-into-lab.md (how DECK went into the LAB: same method, wrap.js, pics, lab.js, lab/check.js), docs/seats/toy-maker.md, docs/reviews/2026-12-14-v4-base-judges.md (both rounds).
+Job, in docs/redesign/v3/fxkit/pages/:
+1. Add fight/lab/v4/ to the LAB as the FIRST tile, name "FIGHT v4", sub-line "the ship is the menu (base)". Keep all other tiles. Tile picture from v4/strips/still_ship.png.
+2. Three small repairs inside v4 while you are there, nothing else: (a) the first button never changes its name: it is always "CREW" and its price line shows what is next (GUNS 20, GALLEY 60, BUNKS 140); when nothing is left it shows "MAX" bright, never grey; (b) no grey placeholder icon anywhere; (c) when a job is bought, the room's crew member must visibly work for the rest of the run with a looping action that reaches the deck every few seconds (cannonball from GUNS at the enemy hull with a number; a plate from GALLEY to the hero with a green +).
+3. Run the bundle build (bash fxkit/pages/bundle/build_bundle.sh from docs/redesign/v3), then lab/check.js with real clicks at 1600x900, 1100x700 and 844x390 extended to cover the new tile (open it, press each button, RESTART, back to LAB). Measure fps of v4 ALONE on the machine at 1600x900 and 844x390 for 30 s (earlier 45-57 was measured under load).
+4. Do NOT publish. Do not touch sound files. List exactly which bundle files changed or are new (paths relative to the bundle root) in your report so the coordinator can publish them.
+Report under 180 words: numbers (ok count, errors, fails, fps alone), changed file list, weakest first, not checked.

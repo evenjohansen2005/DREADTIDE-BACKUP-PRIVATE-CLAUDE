@@ -1,0 +1,14 @@
+{
+ "deathPieces": 8,
+ "pageErrors": 0,
+ "consoleErrors": 0,
+ "failedRequests": 0,
+ "fps": 59.8,
+ "rigErrors": 0,
+ "detail": {
+  "pageerror": [],
+  "console": [],
+  "failed": [],
+  "errs": []
+ }
+}

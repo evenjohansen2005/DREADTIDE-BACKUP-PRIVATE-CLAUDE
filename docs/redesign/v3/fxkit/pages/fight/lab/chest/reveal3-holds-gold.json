@@ -1,0 +1,282 @@
+{
+ "film": "gold",
+ "frames": 339,
+ "errors": [],
+ "failedRequests": [],
+ "r3errors": [],
+ "beats": [
+  {
+   "name": "tell: gold light under the water",
+   "start": 0,
+   "end": 500,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "ladder: slot 2 / 6 (GOLD) lights",
+   "start": 150,
+   "end": 900,
+   "hold": 750,
+   "spec": 450,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "throw: spout + spin + coins",
+   "start": 500,
+   "end": 900,
+   "hold": 400,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "land: squash + hit-stop 120 + GOLD CHEST 2 / 6",
+   "start": 900,
+   "end": 1700,
+   "hold": 800,
+   "spec": 800,
+   "mustRead": true,
+   "kind": "epic",
+   "gapFromPrevMustRead": 750,
+   "flag": ""
+  },
+  {
+   "name": "lock: pulse 1 (push to 6x)",
+   "start": 1700,
+   "end": 2200,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "lock: pulse 2",
+   "start": 2200,
+   "end": 2600,
+   "hold": 400,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "lock: pulse 3",
+   "start": 2600,
+   "end": 2900,
+   "hold": 300,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "lock: pulse 4",
+   "start": 2900,
+   "end": 3150,
+   "hold": 250,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "lock: pulse 5 -> FREEZE",
+   "start": 3150,
+   "end": 3650,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: crack + COMMON",
+   "start": 3650,
+   "end": 3750,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: UNCOMMON",
+   "start": 3750,
+   "end": 3850,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: RARE",
+   "start": 3850,
+   "end": 3950,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "EPIC lands (push 6x)",
+   "start": 3950,
+   "end": 4550,
+   "hold": 600,
+   "spec": 600,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 3050,
+   "flag": ""
+  },
+  {
+   "name": "LEGENDARY: beam + slow motion + letterbox",
+   "start": 4550,
+   "end": 4650,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "LEGENDARY word + 1 in 400",
+   "start": 4650,
+   "end": 5550,
+   "hold": 900,
+   "spec": 900,
+   "mustRead": true,
+   "kind": "epic",
+   "gapFromPrevMustRead": 700,
+   "flag": ""
+  },
+  {
+   "name": "clue: polearm silhouette risen",
+   "start": 5630,
+   "end": 6130,
+   "hold": 500,
+   "spec": 500,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 980,
+   "flag": ""
+  },
+  {
+   "name": "grade spin F E D C B",
+   "start": 6130,
+   "end": 6380,
+   "hold": 250,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "grade A stamps (hit-stop 150)",
+   "start": 6380,
+   "end": 7080,
+   "hold": 700,
+   "spec": 700,
+   "mustRead": true,
+   "kind": "epic",
+   "gapFromPrevMustRead": 750,
+   "flag": ""
+  },
+  {
+   "name": "result: weapon fills + NAME (one beat)",
+   "start": 7080,
+   "end": 9780,
+   "hold": 2700,
+   "spec": 1500,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 700,
+   "flag": ""
+  },
+  {
+   "name": "result: ATK 1,240",
+   "start": 7680,
+   "end": 9780,
+   "hold": 2100,
+   "spec": 1500,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 600,
+   "flag": ""
+  },
+  {
+   "name": "result: +38% vs yours (last element)",
+   "start": 8280,
+   "end": 9780,
+   "hold": 1500,
+   "spec": 1500,
+   "mustRead": true,
+   "kind": "final",
+   "gapFromPrevMustRead": 600,
+   "flag": ""
+  },
+  {
+   "name": "reaction cut: captain grins",
+   "start": 9780,
+   "end": 10280,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "victory hold (until tap)",
+   "start": 10280,
+   "end": 12280,
+   "hold": 2000,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  }
+ ],
+ "flips": [
+  [
+   3667,
+   0.145
+  ],
+  [
+   4567,
+   0.122
+  ],
+  [
+   5567,
+   -0.185
+  ],
+  [
+   10300,
+   0.133
+  ]
+ ],
+ "maxFlipsPerSecond": 2,
+ "maxFlipsAt": 3667
+}

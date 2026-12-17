@@ -1,0 +1,4 @@
+X1 | look 7 | readable on a phone Y | feels like a Roblox game Y | memorable Y | eye is creepy, tentacle is sick
+X2 | look 6 | readable on a phone Y | feels like a Roblox game Y | memorable Y | orange pops, anchor I is cool
+PICK | X1 | Eye and tentacle say dread, and the name fits the creepy look.
+FIX | X1 | Make the eye blink or glow so the logo feels alive.

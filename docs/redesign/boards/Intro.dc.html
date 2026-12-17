@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+@keyframes kenburns{from{transform:scale(1.18) translateY(20px)}to{transform:scale(1.04) translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sail{0%{transform:translateX(-260px) translateY(0) rotate(-3deg)}50%{transform:translateX(560px) translateY(-8px) rotate(2deg)}100%{transform:translateX(1360px) translateY(0) rotate(-2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes logo{0%{transform:scale(2.6);opacity:0;filter:blur(8px)}55%{transform:scale(.94);opacity:1;filter:blur(0)}75%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shine{0%{transform:translateX(-200px) rotate(20deg)}100%{transform:translateX(900px) rotate(20deg)}}
+@keyframes load{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 7px 0 #4A2C04,0 0 0 0 rgba(255,196,64,.6)}50%{transform:scale(1.04);box-shadow:0 7px 0 #4A2C04,0 0 0 16px rgba(255,196,64,0)}}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes spark{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-240px);opacity:0}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #000; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <sc-if value="{{show}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0">
+      <!-- Layer 1: painting with a slow push-in (ImageLabel Size tween) -->
+      <img src="/_blob/7f4a390fd2c2020234b62ef832e3e8dc" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; animation: kenburns 6s ease-out both, fadeIn .8s ease-out both">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,6,16,.55) 0%, rgba(4,6,16,.1) 40%, rgba(4,6,16,.75) 100%)"></div>
+      <!-- Layer 2: embers rising -->
+      <sc-for list="{{sparks}}" as="s" hint-placeholder-count="14"><div style="{{s.style}}"></div></sc-for>
+      <!-- Layer 3: your ship sails the horizon -->
+      <div style="position: absolute; left: 0; top: 430px; animation: {{shipAnim}}">
+        <img src="/_blob/6b28f9c4b6aaa5f11316bc414c849ee3" alt="" style="width: 150px; filter: drop-shadow(0 10px 6px rgba(0,0,0,.6)) brightness(.85); animation: bob 2.4s ease-in-out infinite">
+      </div>
+      <!-- Layer 4: logo -->
+      <!-- Logo: the real one should be a new image with this name; this is the type-set stand-in -->
+      <div role="img" aria-label="Pirate Incremental" style="position: absolute; left: 50%; top: 120px; width: 900px; margin-left: -450px; overflow: hidden; display: flex; flex-direction: column; align-items: center; animation: logo .7s cubic-bezier(.2,1.3,.4,1) .9s both">
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 150px; line-height: .88; letter-spacing: 2px; background: linear-gradient(180deg,#FFF3B0 0%,#FFC93F 45%,#E8861A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 7px #2A1406; paint-order: stroke fill; filter: drop-shadow(0 10px 0 #2A1406) drop-shadow(0 0 30px rgba(255,180,60,.45))">PIRATE</span>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 96px; line-height: .95; letter-spacing: 3px; background: linear-gradient(180deg,#FFFFFF 0%,#BDEBFF 60%,#5AB8E8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 6px #0A1A2E; paint-order: stroke fill; filter: drop-shadow(0 8px 0 #0A1A2E)">INCREMENTAL</span>
+        <span style="position: absolute; top: -40px; left: 0; width: 70px; height: 500px; background: rgba(255,255,255,.35); animation: shine 1.2s ease-in-out 1.6s both"></span>
+      </div>
+      <span class="lg" style="position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 24px; letter-spacing: 6px; color: #FFE7A0; animation: up .5s ease-out 1.5s both">SET SAIL. GROW STRONGER.</span>
+
+      <!-- Loading, then the button -->
+      <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 50%; bottom: 70px; width: 460px; margin-left: -230px; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: up .4s ease-out both">
+          <div style="width: 100%; height: 18px; border-radius: 999px; background: rgba(4,6,16,.85); border: 3px solid #04070F; overflow: hidden"><div style="height: 100%; background: repeating-linear-gradient(115deg,#FFE07A 0 12px,#F0A21E 12px 22px); animation: load 2.2s ease-in-out both"></div></div>
+          <span style="font-size: 15px; font-weight: 800; color: #DCE4F0">{{tip}}</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+        <div style="position: absolute; left: 0; right: 0; bottom: 56px; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: up .4s cubic-bezier(.2,1.3,.4,1) both">
+          <button style="height: 76px; padding: 0 54px; border-radius: 16px; border: 3px solid #4A2C04; background: linear-gradient(180deg,#FFE7A0,#FFC93F 48%,#F0A21E); animation: pulse 1.6s ease-in-out infinite">
+            <span class="lg" style="font-size: 38px; color: #FFFFFF; -webkit-text-stroke: 3px #4A2C04; text-shadow: 0 3px 0 #4A2C04">SET SAIL</span>
+          </button>
+          <span style="font-size: 13px; font-weight: 800; color: #A8B8D2">Tap, click or press any key</span>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <button onClick="{{play}}" style="position: absolute; right: 16px; top: 16px; height: 40px; padding: 0 14px; border-radius: 10px; border: 2px solid #2C4570; background: rgba(9,15,30,.85); color: #EEF2F8; font-size: 14px; font-weight: 800">Replay intro</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { run: 1, phase: 'ready' }; this.timers = []; }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  play() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ run: 0, phase: 'loading' });
+    this.timers.push(setTimeout(() => this.setState({ run: 1 }), 30));
+    this.timers.push(setTimeout(() => this.setState({ phase: 'ready' }), 4400));
+  }
+  renderVals() {
+    const sparks = [];
+    for (let i = 0; i < 14; i++) {
+      const left = (i * 71) % 100, d = ((i * 37) % 30) / 10, s = 3 + (i % 3) * 2;
+      sparks.push({ style: `position:absolute;left:${left}%;bottom:${60 + (i * 23) % 120}px;width:${s}px;height:${s}px;border-radius:50%;background:#FFC060;box-shadow:0 0 ${s * 3}px #FF9A30;animation:spark ${3 + (i % 4)}s ease-out ${d}s infinite` });
+    }
+    const p = this.state.phase;
+    return {
+      show: this.state.run === 1, sparks,
+      // ship crosses during loading, then rests center-left
+      shipAnim: p === 'loading' ? 'sail 4.4s ease-in-out both' : 'none',
+      loading: p === 'loading', ready: p === 'ready',
+      tip: 'Tip: bosses telegraph big hits. Guard when you see them charging.',
+      play: () => this.play(),
+    };
+  }
+}
+</script>
+</body>
+</html>

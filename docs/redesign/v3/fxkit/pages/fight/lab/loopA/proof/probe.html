@@ -1,0 +1,6 @@
+<!doctype html><body style="background:#345;margin:0"><canvas id="c" width="428" height="240" style="width:1284px;height:720px;image-rendering:pixelated"></canvas>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script>PEOPLE.ready(function(){var g=document.getElementById('c').getContext('2d');var x=30;[PEOPLE.crewmate('hale'),PEOPLE.crewmate('wren'),PEOPLE.crewmate('tide'),PEOPLE.crewmate('oro'),PEOPLE.avatar()].forEach(function(h,i){PEOPLE.draw(g,h,x,110,{anim:['idle','attack','cast','defeated','attack'][i],tick:[0,5,3,8,6][i]});x+=44;});
+x=30;['brakka','sorrel','quill','pim'].forEach(function(id,i){PEOPLE.draw(g,PEOPLE.crewmate(id),x,220,{anim:['cast','attack','attack','cast'][i],tick:4});x+=44;});
+PEOPLE.enemies.slice(0,6).forEach(function(e,i){PEOPLE.draw(g,PEOPLE.enemy(e.id),x+20,220,{flip:true,anim:'idle'});x+=40;});
+window.INFO={en:PEOPLE.enemies.map(function(e){return e.id+':'+e.name}),len:['idle','attack','cast','hit','victory','defeated'].map(function(a){return a+'='+PEOPLE.len(PEOPLE.crewmate('oro'),a)+'/'+PEOPLE.len(PEOPLE.avatar(),a)+'/'+PEOPLE.len(PEOPLE.enemy('recruit'),a)}),err:PEOPLE.errors};});</script>

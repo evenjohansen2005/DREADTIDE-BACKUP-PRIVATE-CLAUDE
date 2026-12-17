@@ -1,0 +1,100 @@
+G06-02 | 2 | N | cheese cannon is cringe
+G11-31 | 6 | Y | fish breaching the boat, funny
+G09-48 | 4 | N | sketch to eclipse, slow
+G15-40 | 2 | N | homework, not horror
+G03-44 | 3 | N | bug reveal, dull
+G12-45 | 5 | Y | logo into vortex, cool
+G10-19 | 4 | N | same sparkle fish again
+G16-01 | 5 | N | funny, slow start
+G05-19 | 6 | Y | creepy clock and fog
+G16-36 | 5 | N | ring ring, repeats
+G10-43 | 3 | N | chest math, boring
+G10-14 | 1 | N | begging, Discord ad
+G16-12 | 6 | Y | angry island, funny face
+G13-08 | 5 | N | lore talk, long
+G02-28 | 6 | Y | Dave biting the chair
+G11-20 | 3 | N | nice but slow
+G12-04 | 3 | N | creaks, no hook
+G05-11 | 7 | Y | fake leak door, creepy
+G14-30 | 4 | N | guess, seen it before
+G10-04 | 6 | Y | screen cracks, secret feel
+G12-49 | 1 | N | sliders, boring
+G05-07 | 6 | Y | shadow and bell, creepy
+G03-40 | 3 | N | confusing numbers
+G06-33 | 6 | Y | eye opens in the dark
+G04-20 | 4 | N | glowing fruit, fine
+G05-16 | 5 | N | comment reply, meh
+G03-13 | 2 | N | rod list, boring
+G17-30 | 6 | Y | creepy weapon, says my name
+G15-28 | 4 | N | frozen, slow
+G02-21 | 5 | Y | fish through the crack, funny
+G02-09 | 6 | Y | huge quiet anglerfish
+G19-19 | 5 | N | ok reveal, quiet
+G11-40 | 2 | N | testing roblox, lame
+G17-27 | 5 | N | rod joke, meh
+G15-48 | 2 | N | comment reply, cringe
+G16-43 | 5 | N | tides, meh
+G04-13 | 2 | N | rod asmr, boring
+G03-49 | 5 | Y | ghost ship rising, ok
+G19-23 | 6 | Y | Hoard turns, creepy
+G07-22 | 2 | N | bank account joke, lame
+G13-39 | 5 | N | okay weapon reveal
+G01-02 | 4 | N | confusing card joke
+G08-33 | 6 | Y | eclipse sky goes dark
+G17-18 | 3 | N | cringe rod talk
+G14-49 | 3 | N | boring stat joke
+G19-30 | 5 | N | sea mood, bit meh
+G11-03 | 2 | N | rate chest, flat
+G04-22 | 2 | N | fake reveal, lame
+G05-37 | 5 | N | vs, meh
+G05-06 | 6 | Y | which ship is the ghost
+G09-31 | 3 | N | dev bug, boring
+G04-24 | 5 | N | creepy but short
+G18-28 | 4 | N | teeth counting, meh
+G15-44 | 6 | Y | eye opens, creepy pause
+G14-23 | 3 | N | generic fish
+G08-43 | 2 | N | wave ratings, boring
+G11-46 | 6 | Y | lights blink on, creepy
+G10-23 | 3 | N | text whine
+G02-40 | 2 | N | too wordy
+G13-09 | 6 | Y | still boss at gate, creepy
+G20-35 | 4 | N | random, fine
+G15-47 | 2 | N | rate logo, flat
+G03-43 | 4 | N | timeline boring
+G03-26 | 3 | N | numbers, meh
+G09-42 | 4 | N | same ship, meh
+G09-27 | 6 | Y | whale in sky, dev captions
+G15-43 | 4 | N | reel asmr, ok
+G20-24 | 5 | N | creepy but long
+G15-50 | 4 | N | versus, bland
+G10-07 | 3 | N | asmr, boring
+G20-30 | 6 | Y | tiers and lid, glow
+G16-27 | 3 | N | boot joke, fine
+G06-28 | 6 | Y | ghost ship past the line
+G10-44 | 5 | N | funny mix, meh
+G12-37 | 4 | N | repetitive counting
+G18-16 | 3 | N | testing games, meh
+G16-22 | 6 | Y | eye opens behind him
+G08-13 | 3 | N | confusing ranking
+G09-38 | 3 | N | reaction, boring
+G02-01 | 5 | N | funny narration, meh
+G12-44 | 5 | N | bell answer, ok
+G20-19 | 7 | Y | crack, game is aware
+G02-25 | 6 | Y | sea splits, dry joke
+G09-50 | 3 | N | begging montage
+G20-02 | 4 | N | stat reveal, okay
+G09-12 | 3 | N | text only
+G12-06 | 3 | N | nothing much
+G01-26 | 4 | N | bubble, fine
+G19-10 | 3 | N | cringe friend
+G19-15 | 4 | N | screaming, meh
+G06-14 | 5 | N | dive, ok
+G11-16 | 4 | N | meme, meh
+G01-31 | 5 | N | fine, long
+G19-48 | 4 | N | reaction, ok
+G06-26 | 2 | N | cringe bread
+G14-43 | 5 | N | crack good, mixed
+G14-39 | 2 | N | meme, cringe
+G18-30 | 4 | N | skill shot, meh
+G19-38 | 4 | N | crew steps back, ok
+G01-32 | 4 | N | weird joke

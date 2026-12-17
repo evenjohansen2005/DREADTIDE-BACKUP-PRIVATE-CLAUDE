@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+D01 | 5.0 | 5 | 6 | 5 | N | N | N | 4.0 the 77,777 CRITICAL pops out of the cut | 0.8-1.6 the sea just sits there, nothing moves | -
+D02 | 3.0 | 4 | 4 | 4 | N | N | N | 4.0 77,777 flash after the cut | 0.0-3.0 no voice, only rain and tiny text | -
+D03 | END | 7 | 7 | 7 | Y | N | Y | 3.8 HIT IT then the x7 hits and boarders dropping | 0.0-0.2 dark frames, tiny text, hard to read | wait how many boarders
+D04 | 6.0 | 4 | 6 | 5 | N | N | Y | 3.8 DON'T ASK AGAIN with the eye popping | 6.0-10.4 logo sits still for ages | chest breathing lol
+D05 | 3.4 | 4 | 5 | 4 | N | N | N | 4.0 the chest eye spins up | 0.0-0.5 title text is boring and stays on screen | -
+D06 | 9.8 | 6 | 7 | 7 | Y | N | Y | 3.5 the fish eye turns to look at you | 8.0-9.7 logo with the same frames, nothing new | the fish is creepy lol
+D07 | 6.0 | 6 | 5 | 6 | N | N | N | 3.4 YOU CAN STAND NEXT TO IT with the squeak | 0.6-2.0 black hole just spins, nothing happens | not for long lol
+D08 | 8.0 | 7 | 6 | 6 | N | Y | N | 0.2 HELLO and the giant eye talking to me | 2.8-4.3 talks about my thumb, eye barely moves | it's talking to me
+D09 | END | 8 | 8 | 8 | Y | Y | Y | 0.9 the luck number climbs fast, x36,366 | 6.0-7.2 static eye and I WAS FISHING just sits | 26 MILLION LUCK LOL
+TOP | D09 | the luck number climbing fast is instantly addictive and funny
+FIX | D02 | add the voice line and a sound hit in the first second

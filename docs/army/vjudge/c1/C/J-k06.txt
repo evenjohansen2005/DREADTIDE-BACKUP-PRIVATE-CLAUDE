@@ -1,0 +1,12 @@
+C06 | 1.6 | 3 | 3 | 4 | N | N | N | 1.8 the crate pops up out of the water | 0.0-1.2 a line and the words LOWERED THE LINE, nothing moves | -
+C07 | 4.9 | 4 | 6 | 5 | N | N | N | 2.6-3.7 the pearl eye rolls and looks back at me | 0.6-1.2 OPENED THE CHEST on a still chest | pull it anyway lol
+C08 | END | 7 | 8 | 8 | Y | Y | Y | 0.0 damage numbers 151 and 105 already flying, then the sea eye at 6.8 | 8.0-12.5 the DREAD TIDE logo just sits there, and the words under it are tiny | bro the eye is insane, is that the boss
+C09 | END | 8 | 7 | 7 | Y | Y | Y | 0.0-0.9 the x multiplier counts up and the red eye opens | 6.0-7.2 I WAS FISHING over a still frame, and 3.0-3.9 a dim red gem | 26 MILLION LUCK?? how
+C01 | 1.0 | 3 | 3 | 4 | N | N | N | 5.8-7.0 the tentacle monster shows up and says DEFINITELY BREATHING | 0.0-1.0 DID THE CHEST on a static chest, the wiggle is too small to see | -
+C02 | 1.0 | 3 | 3 | 3 | N | N | N | 6.0-7.0 the tentacle monster with DEFINITELY BREATHING | 0.0-2.9 static chest and no voice, only a faint noise | -
+C03 | END | 6 | 7 | 7 | Y | Y | N | 1.8-3.0 the giant eyeball fish says IT'S LOOKING AT ME | 3.5-4.7 an empty blue ocean with a boat tiny in the corner | wait the fish has a MOM
+C04 | 3.4 | 4 | 4 | 4 | N | N | N | 4.8-6.2 the explosion after GOLD FISH DON'T LOOK AT PEOPLE | 3.3-4.7 the fish sits still and the same sentence repeats | -
+C05 | 3.6 | 5 | 4 | 4 | N | N | N | 0.0-0.4 the giant eye close-up | 0.5-2.0 same fish with the same text, nothing moves | -
+TOP | C08 | fight numbers and a giant sea eye hit in the first second
+TOP | C09 | the luck multiplier counts up fast, and the red eye is strong
+FIX | C06 | Start on the crate and the eye, cut the line-lowering text entirely

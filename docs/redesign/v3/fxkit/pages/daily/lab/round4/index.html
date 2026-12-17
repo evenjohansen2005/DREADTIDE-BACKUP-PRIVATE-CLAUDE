@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DAILY: THE DAWN COVE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#05040C;overflow:hidden}#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}</style></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>   <!-- the game shell: top counters, bottom navigation (pages/shared/SHELL-NOTES.md). daily.js mounts it. -->
+<script src="../fight/lab/reveal4v2/chest.js"></script>   <!-- ROUND 4: the real chests of the fight (CHEST4), drawn on the daily page -->
+<script src="daily.js"></script>
+<script>
+/* The page full-stage at 1280 x 720. Address switches for people and robots:
+   ?day=1..7  ?streak=n  ?total=n  ?claimed=1  ?missed=1|2  ?grade=0..4  ?near=0|1  ?mystery=0..3  ?seed=n  ?mute=1  ?auto=ms (self-open after ms; 0 = never, the default)  ?first=1 (first visit: the hand)  ?noshell=1 */
+(function () {
+  var st = document.getElementById('stage'), q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = +v; });
+  function fit() { var s = Math.min(innerWidth / 1280, innerHeight / 720); s = Math.max(.25, Math.floor(s * 4) / 4);   /* one art pixel is 4 px, so any quarter step keeps every art pixel a whole number of screen pixels (1920 x 1080 = 6 px) */ st.style.transform = 'scale(' + s + ')'; st.style.left = Math.round((innerWidth - 1280 * s) / 2) + 'px'; st.style.top = Math.round((innerHeight - 720 * s) / 2) + 'px'; }
+  addEventListener('resize', fit); fit();
+  var T = PAGE_DAILY.test, f = {}; ['grade', 'near', 'mystery', 'seed', 'mute', 'noshell'].forEach(function (k) { if (q[k] !== undefined) f[k] = q[k]; }); T.force(f);
+  if (q.auto !== undefined) T.KNOB.autoOpenMs = q.auto;
+  window.WENT = []; window.PAID = [];
+  function go() {
+    PAGE_DAILY.open(st, { persist: !q.fresh, go: function (p) { WENT.push(p); }, onReward: function (r) { PAID.push(r); } });   /* ?fresh=1: the fresh demo player (robots); else the player shared between pages */
+    if (q.day !== undefined || q.streak !== undefined || q.total !== undefined || q.claimed || q.missed || q.first) T.set({ day: q.day, streak: q.streak, total: q.total, claimed: !!q.claimed, missed: q.missed || 0, first: q.first ? true : undefined });
+    window.READY = true;
+  }
+  /* ?noshell=1: without the shell the page draws a plain stand-in strip and dock of the same heights (robots only) */
+  function fonts() { if (document.fonts && document.fonts.load) Promise.race([document.fonts.load("32px 'Jersey 25'"), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go(); }
+  fonts();
+})();
+</script></body></html>

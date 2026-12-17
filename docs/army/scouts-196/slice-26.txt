@@ -1,0 +1,9 @@
+SLICE 26: bosses: ten boss designs part 2
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/hourglass.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/mortar.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/murk.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/nacre.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/owl.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m2-bosses/strips/tattersail.png

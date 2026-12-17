@@ -1,0 +1,11 @@
+A09 | 6.3 | 6 | 6 | 6 | N | N | N | 0.4 the eye flashes orange and the number jumps | 6.0-7.2 static eye and "I was fishing", nothing moves | -
+A01 | 5.8 | 6 | 6 | 6 | N | N | N | 3.2 the whale glides past under the eye | 5.0-5.7 "too late" card, then the black sun whale poster | -
+A02 | 5.8 | 6 | 6 | 5 | N | N | N | 0.0 the ship silhouette is already on screen | 0.5-2.0 static black eclipse, same caption for 2 seconds | -
+A03 | 6.1 | 7 | 6 | 6 | N | N | N | 0.3-1.0 the moon shrinks to a crescent, eerie and pretty | 1.0-2.0 and 4.0-4.7 whale and eye sit still, nothing moves | -
+A04 | 7.1 | 4 | 6 | 6 | N | N | N | 5.0-5.9 red "AH." and the galleon turns around, tense | 0.0-2.0 dark screen, same caption repeated, nothing moves | -
+A05 | 8.4 | 7 | 7 | 7 | Y | Y | Y | 6.5-7.5 "here it is" and the crowd bursts through the red door | 2.7-4.0 static door, "nobody built it" for a long time | wait what is behind the 7th door
+A06 | 8.4 | 7 | 7 | 6 | N | N | N | 6.5-7.5 "here it is" and the crowd bursts through the red door, but I saw this already | 2.7-4.0 static door, "nobody built it" for a long time | -
+A07 | 4.7 | 4 | 5 | 5 | N | N | N | 4.0-4.5 green fire lasers come out of the boss | 0.0-1.9 the same boss sits still with a caption for 2 seconds | -
+A08 | 6.5 | 6 | 7 | 7 | Y | N | N | 3.6-4.4 the eye opens and "it's looking at me" | 6.5-12.9 Dread Tide ad card for most of the video | lol the eye is so funny
+TOP | A05 | the pixel crew bursting through a red door is a real mystery with charm
+FIX | A05 | cut the Dread Tide coming-soon card and end on the door reveal instead

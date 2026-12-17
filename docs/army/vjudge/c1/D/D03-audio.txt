@@ -1,0 +1,6 @@
+D03: length 8.6 s; loudness I:         -15.1 LUFS Peak:       -3.5 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.24- 2.76 s: Tidebreaker, I am holding the C now.
+ 3.92- 4.34 s: Hit it.
+ 4.74- 6.52 s: 52 borders, zero left.
+ 6.54- 8.56 s: [crowd cheering]

@@ -1,0 +1,44 @@
+{
+ "len": 7390,
+ "beats": [
+  {
+   "name": "the chest lands",
+   "ms": 420
+  },
+  {
+   "name": "KRAKEN'S CHEST x10,000 flies into LUCK",
+   "ms": 700
+  },
+  {
+   "name": "MYTHICAL (start) word",
+   "ms": 1340
+  },
+  {
+   "name": "charge -> CALAMITY (1 in 10)",
+   "ms": 2590
+  },
+  {
+   "name": "the BREAK: the light goes out",
+   "ms": 4090
+  },
+  {
+   "name": "dark, silence held (planned)",
+   "ms": 4840
+  },
+  {
+   "name": "the sea opens",
+   "ms": 5590
+  }
+ ],
+ "freezes": [
+  {
+   "at": 453,
+   "ms": 60
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 223
+}

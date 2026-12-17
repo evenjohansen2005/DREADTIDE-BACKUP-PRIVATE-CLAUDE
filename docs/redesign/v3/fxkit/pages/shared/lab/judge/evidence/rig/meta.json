@@ -1,0 +1,372 @@
+{
+ "starter": {
+  "hat": "bandana",
+  "coat": "shirt",
+  "boots": "trousers",
+  "weapon": "cutlass"
+ },
+ "top": {
+  "hat": "kraken",
+  "coat": "flags",
+  "boots": "wake",
+  "trinket": "shadow",
+  "weapon": "black",
+  "aura": "emberM"
+ },
+ "leg": {
+  "hat": "storm_hat",
+  "coat": "longcoat",
+  "boots": "chain",
+  "trinket": "orb",
+  "weapon": "fang",
+  "aura": "kindle"
+ },
+ "list": {
+  "hat": [
+   {
+    "id": "bandana",
+    "rar": 0
+   },
+   {
+    "id": "cap",
+    "rar": 1
+   },
+   {
+    "id": "tricorn",
+    "rar": 2
+   },
+   {
+    "id": "bicorne",
+    "rar": 3
+   },
+   {
+    "id": "horned",
+    "rar": 3
+   },
+   {
+    "id": "storm_hat",
+    "rar": 4
+   },
+   {
+    "id": "kraken",
+    "rar": 5
+   }
+  ],
+  "coat": [
+   {
+    "id": "shirt",
+    "rar": 0
+   },
+   {
+    "id": "vest",
+    "rar": 0
+   },
+   {
+    "id": "peacoat",
+    "rar": 1
+   },
+   {
+    "id": "coat",
+    "rar": 2
+   },
+   {
+    "id": "plate",
+    "rar": 3
+   },
+   {
+    "id": "longcoat",
+    "rar": 4
+   },
+   {
+    "id": "flags",
+    "rar": 5
+   }
+  ],
+  "boots": [
+   {
+    "id": "trousers",
+    "rar": 0
+   },
+   {
+    "id": "slacks",
+    "rar": 1
+   },
+   {
+    "id": "boots",
+    "rar": 2
+   },
+   {
+    "id": "greaves",
+    "rar": 3
+   },
+   {
+    "id": "chain",
+    "rar": 4
+   },
+   {
+    "id": "wake",
+    "rar": 5
+   }
+  ],
+  "trinket": [
+   {
+    "id": "buckler",
+    "rar": 0
+   },
+   {
+    "id": "necklace",
+    "rar": 0
+   },
+   {
+    "id": "lantern",
+    "rar": 2
+   },
+   {
+    "id": "cape",
+    "rar": 2
+   },
+   {
+    "id": "spike",
+    "rar": 3
+   },
+   {
+    "id": "parrot",
+    "rar": 3
+   },
+   {
+    "id": "orb",
+    "rar": 4
+   },
+   {
+    "id": "compass",
+    "rar": 4
+   },
+   {
+    "id": "shadow",
+    "rar": 5
+   }
+  ],
+  "weapon": [
+   {
+    "id": "cutlass",
+    "rar": 0
+   },
+   {
+    "id": "katana",
+    "rar": 1
+   },
+   {
+    "id": "flintlock",
+    "rar": 2
+   },
+   {
+    "id": "twin",
+    "rar": 2
+   },
+   {
+    "id": "trident",
+    "rar": 3
+   },
+   {
+    "id": "fang",
+    "rar": 4
+   },
+   {
+    "id": "black",
+    "rar": 5
+   }
+  ],
+  "aura": [
+   {
+    "id": "rime",
+    "rar": 1
+   },
+   {
+    "id": "ember",
+    "rar": 2
+   },
+   {
+    "id": "storm",
+    "rar": 3
+   },
+   {
+    "id": "kindle",
+    "rar": 4
+   },
+   {
+    "id": "emberM",
+    "rar": 5
+   }
+  ]
+ },
+ "g": {
+  "hero": [
+   130,
+   190
+  ],
+  "best": [
+   130,
+   190
+  ],
+  "best3": [
+   130,
+   190
+  ],
+  "leg": [
+   130,
+   190
+  ],
+  "foe_grunt": [
+   260,
+   320
+  ],
+  "foe_brute": [
+   260,
+   320
+  ],
+  "foe_beast": [
+   260,
+   320
+  ],
+  "foe_fish": [
+   260,
+   320
+  ],
+  "foe_boss": [
+   260,
+   320
+  ],
+  "foe_boss2": [
+   260,
+   320
+  ],
+  "foe_bossB": [
+   260,
+   320
+  ],
+  "foe_bossB2": [
+   260,
+   320
+  ],
+  "small": null,
+  "smallbest": null
+ },
+ "errs": [],
+ "clicks": 26,
+ "attackLen": 8,
+ "attackLenBest": 8,
+ "castLen": 8,
+ "hitLen": 6,
+ "victoryLen": 17,
+ "defeatedLen": 13,
+ "idleLen": 12,
+ "foes": {
+  "grunt": 10,
+  "brute": 9,
+  "beast": 8,
+  "fish": 10,
+  "boss": 10,
+  "boss2": 9,
+  "bossB": 8,
+  "bossB2": 8
+ },
+ "outfits": [
+  {
+   "hat": "horned",
+   "coat": "plate",
+   "boots": "slacks",
+   "trinket": null,
+   "weapon": "black",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "plate",
+   "boots": "slacks",
+   "trinket": "orb",
+   "weapon": "trident",
+   "aura": null
+  },
+  {
+   "hat": "storm_hat",
+   "coat": "longcoat",
+   "boots": "trousers",
+   "trinket": "buckler",
+   "weapon": "flintlock",
+   "aura": "storm"
+  },
+  {
+   "hat": null,
+   "coat": "plate",
+   "boots": "wake",
+   "trinket": "spike",
+   "weapon": "trident",
+   "aura": "storm"
+  },
+  {
+   "hat": "horned",
+   "coat": "plate",
+   "boots": "slacks",
+   "trinket": null,
+   "weapon": "black",
+   "aura": null
+  },
+  {
+   "hat": "storm_hat",
+   "coat": "flags",
+   "boots": "greaves",
+   "trinket": "compass",
+   "weapon": "black",
+   "aura": "kindle"
+  },
+  {
+   "hat": null,
+   "coat": "peacoat",
+   "boots": "slacks",
+   "trinket": null,
+   "weapon": "twin",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "plate",
+   "boots": "greaves",
+   "trinket": "parrot",
+   "weapon": "twin",
+   "aura": null
+  },
+  {
+   "hat": "cap",
+   "coat": "plate",
+   "boots": "boots",
+   "trinket": "cape",
+   "weapon": "trident",
+   "aura": "rime"
+  },
+  {
+   "hat": "tricorn",
+   "coat": "plate",
+   "boots": "slacks",
+   "trinket": "buckler",
+   "weapon": "trident",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "shirt",
+   "boots": "greaves",
+   "trinket": "spike",
+   "weapon": "black",
+   "aura": "storm"
+  },
+  {
+   "hat": "cap",
+   "coat": "coat",
+   "boots": "greaves",
+   "trinket": "compass",
+   "weapon": "trident",
+   "aura": "storm"
+  }
+ ],
+ "ms": 18.979999999981374
+}

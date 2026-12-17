@@ -1,0 +1,214 @@
+{
+ "desk": {
+  "stats": {
+   "firstKill": 2.97,
+   "firstCard": 9.17,
+   "bossIn": 40.21,
+   "bossDead": 53.06,
+   "reward": 60.83,
+   "kills": 40,
+   "killsPer10s": 2.67,
+   "longestNoKill": 28.25,
+   "longestNoCard": 13.06,
+   "cards": {
+    "KEEL BREAKER": 5,
+    "SMOKE FAN": 14,
+    "MOONWELL": 12,
+    "SKYFIRE SALUTE": 9,
+    "LANTERN SNUFF": 11
+   },
+   "hurts": 34,
+   "hits": 154,
+   "bossDeaths": 3,
+   "waves": 15,
+   "specialTotal": 110,
+   "special": {
+    "punch": 28,
+    "angle_low": 5,
+    "slowmo": 15,
+    "angle_wide": 14,
+    "angle_close": 12,
+    "angle_tilt": 9,
+    "finisher": 9,
+    "boss_entrance": 3,
+    "eye_cam": 4,
+    "angle_dark": 11
+   }
+  },
+  "end": {
+   "t": 156.72,
+   "load": 0.52,
+   "G": 134523,
+   "sea": 2,
+   "wave": 15,
+   "coins": 655,
+   "heroHp": 252,
+   "foes": 0,
+   "boss": {
+    "ph": "sink",
+    "hp": 0,
+    "max": 10156
+   },
+   "cards": [
+    {
+     "sk": "snuff",
+     "ch": 0.77
+    },
+    {
+     "sk": "smoke",
+     "ch": 0.85
+    },
+    {
+     "sk": "moon",
+     "ch": 1
+    },
+    {
+     "sk": "sky",
+     "ch": 0.26
+    }
+   ],
+   "skill": null,
+   "slow": false,
+   "auto": true,
+   "speed": 1,
+   "size": 1,
+   "heroPct": 20.8,
+   "restPct": 24,
+   "cnt": {
+    "punch": 28,
+    "slowmo": 15,
+    "angle": 0,
+    "finisher": 9,
+    "second_wind": 0,
+    "boss_entrance": 3,
+    "eye_cam": 4,
+    "angle_low": 5,
+    "angle_wide": 14,
+    "angle_close": 12,
+    "angle_tilt": 9,
+    "angle_dark": 11
+   },
+   "reward": false
+  },
+  "errors": {
+   "pageerror": 0,
+   "consoleError": 0,
+   "failedRequest": 0,
+   "list": {
+    "pe": [],
+    "ce": [],
+    "rf": []
+   }
+  },
+  "sizesPct": [
+   20,
+   24,
+   30
+  ],
+  "engineErrors": []
+ },
+ "phone": {
+  "stats": {
+   "firstKill": 5.32,
+   "firstCard": 13.32,
+   "bossIn": 44.68,
+   "bossDead": 58.05,
+   "reward": 67.27,
+   "kills": 40,
+   "killsPer10s": 2.67,
+   "longestNoKill": 29.02,
+   "longestNoCard": 13.32,
+   "cards": {
+    "KEEL BREAKER": 5,
+    "SMOKE FAN": 14,
+    "MOONWELL": 12,
+    "SKYFIRE SALUTE": 8,
+    "LANTERN SNUFF": 10
+   },
+   "hurts": 33,
+   "hits": 145,
+   "bossDeaths": 2,
+   "waves": 15,
+   "specialTotal": 108,
+   "special": {
+    "punch": 28,
+    "angle_low": 5,
+    "slowmo": 14,
+    "angle_wide": 14,
+    "angle_close": 12,
+    "angle_tilt": 8,
+    "finisher": 11,
+    "boss_entrance": 3,
+    "eye_cam": 3,
+    "angle_dark": 10
+   }
+  },
+  "end": {
+   "t": 154.5,
+   "load": 0.54,
+   "G": 128284,
+   "sea": 2,
+   "wave": 15,
+   "coins": 565,
+   "heroHp": 204,
+   "foes": 0,
+   "boss": {
+    "ph": "idle",
+    "hp": 4304,
+    "max": 10156
+   },
+   "cards": [
+    {
+     "sk": "snuff",
+     "ch": 1
+    },
+    {
+     "sk": "smoke",
+     "ch": 0.01
+    },
+    {
+     "sk": "moon",
+     "ch": 0.58
+    },
+    {
+     "sk": "sky",
+     "ch": 0.97
+    }
+   ],
+   "skill": "SMOKE FAN",
+   "slow": false,
+   "auto": true,
+   "speed": 1,
+   "size": 1,
+   "heroPct": 19.1,
+   "restPct": 24,
+   "cnt": {
+    "punch": 28,
+    "slowmo": 14,
+    "angle": 0,
+    "finisher": 11,
+    "second_wind": 0,
+    "boss_entrance": 3,
+    "eye_cam": 3,
+    "angle_low": 5,
+    "angle_wide": 15,
+    "angle_close": 12,
+    "angle_tilt": 8,
+    "angle_dark": 10
+   },
+   "reward": false
+  },
+  "errors": {
+   "pageerror": 0,
+   "consoleError": 0,
+   "failedRequest": 0,
+   "list": {
+    "pe": [],
+    "ce": [],
+    "rf": []
+   }
+  },
+  "sizesPct": [],
+  "engineErrors": []
+ }
+}

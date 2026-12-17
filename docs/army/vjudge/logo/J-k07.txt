@@ -1,0 +1,4 @@
+X1 | look 6 | readable on a phone Y | feels like a Roblox game N | memorable Y | creepy eye, kinda cool, a bit dark
+X2 | look 7 | readable on a phone Y | feels like a Roblox game Y | memorable Y | anchor I is cute, orange pops
+PICK | X2 | brighter, chunkier letters and the anchor-I are memorable and feel like a Roblox game
+FIX | X2 | make the anchor flash or bounce the moment it lands, so the hook hits sooner

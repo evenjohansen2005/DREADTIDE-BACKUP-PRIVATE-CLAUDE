@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rankings: the three most wanted, and the hundred</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&amp;family=Special+Elite&amp;family=Luckiest+Guy&amp;family=Michroma&amp;family=Figtree:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.1)}.buy:active{transform:translateY(3px) scale(.96)}
+.soft{transition:filter .14s}.soft:hover{filter:brightness(1.25)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.print{font-family:Merriweather,Georgia,serif;font-weight:900;line-height:1;white-space:nowrap;color:#2A1A10}
+.type{font-family:'Special Elite',monospace;line-height:1;white-space:nowrap;color:#2A1A10}
+.num{font-family:'Luckiest Guy',cursive;line-height:1;white-space:nowrap}
+.cap{font-family:Michroma,sans-serif;font-weight:700;line-height:1;white-space:nowrap}
+#lb{scrollbar-width:none}#lb::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 780px 520px at 31% 42%, #16254F, #0B1330 55%, #050814); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the stage for the three: one light, a ring on the floor. No photo, no 3D canvas -->
+  <div style="position: absolute; left: 44px; top: 392px; width: 700px; height: 150px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgba(255,196,64,.5); background: radial-gradient(ellipse, rgba(255,196,64,.16), rgba(255,196,64,0) 68%); box-shadow: 0 0 40px rgba(255,196,64,.18); pointer-events: none"></div>
+  <div style="position: absolute; left: 114px; top: 414px; width: 560px; height: 106px; border-radius: 50%; box-sizing: border-box; border: 1px dashed rgba(255,196,64,.4); pointer-events: none"></div>
+  <div style="position: absolute; left: 234px; top: 0; width: 320px; height: 470px; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255,232,170,.22), rgba(255,232,170,.02)); pointer-events: none"></div>
+  <sc-for list="{{motes}}" as="mo" hint-placeholder-count="12"><div style="position: absolute; border-radius: 50%; pointer-events: none; background: #FFE9A8; box-shadow: 0 0 8px #FFC440; {{mo.style}}"></div></sc-for>
+
+  <!-- the three most wanted: the only ones with a photograph. One poster design, 292 x 412, scaled -->
+  <sc-for list="{{posters}}" as="po" hint-placeholder-count="3">
+    <button aria-label="Show this pirate in the list" onClick="{{po.tap}}" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 50%; {{po.box}}">
+      <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.4); box-shadow: 0 14px 22px 4px rgba(0,0,0,.6)"></div>
+      <div style="position: absolute; inset: 0; background-size: 100% 100%; {{po.paper}}"></div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+      <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; background: linear-gradient(180deg,#8FA9AC,#C6C2A4 68%,#B4A782)">
+        <div style="position: absolute; left: 0; top: 0; width: 243px; height: 163px; background-repeat: no-repeat; background-size: 729px 163px; {{po.photo}}"></div>
+        <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+      </div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; {{po.nameStyle}}">{{po.name}}</div>
+      <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+        <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; {{po.markStyle}}">B</div>
+        <div class="print" style="{{po.numStyle}}">{{po.num}}</div>
+      </div>
+      <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+      <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">{{po.rankTitle}}</div>
+      <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">{{po.rankNo}}</div>
+      <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; {{po.seal}}">
+        <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+        <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+      </div>
+      <div style="position: absolute; left: 139px; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F4DC9A, #C9A14A 55%, #6E5216); box-shadow: 0 3px 4px rgba(0,0,0,.55)"></div>
+    </button>
+  </sc-for>
+  <div style="position: absolute; left: 367px; top: 74px; width: 54px; height: 34px; z-index: 4; background: linear-gradient(180deg, #FFF0B8, #FFC440 55%, #B87A10); clip-path: polygon(0 100%, 0 18%, 24% 58%, 50% 0, 76% 58%, 100% 18%, 100% 100%); filter: drop-shadow(0 0 10px rgba(255,196,64,.8)); pointer-events: none; {{crownStyle}}"></div>
+
+  <!-- the page's name and the three things that are counted -->
+  <div class="num" style="position: absolute; left: 28px; top: 22px; font-size: 34px; letter-spacing: 1.5px; color: #FFC440; text-shadow: 0 3px 0 #3A2206">RANKINGS</div>
+  <sc-for list="{{tabs3}}" as="tb" hint-placeholder-count="3">
+    <button class="soft num" aria-label="Show this ranking" onClick="{{tb.tap}}" style="position: absolute; top: 18px; height: 40px; border-radius: 12px; padding: 0 16px; font-size: 14.5px; letter-spacing: .8px; {{tb.style}}">{{tb.name}}</button>
+  </sc-for>
+
+  <!-- you -->
+  <div style="position: absolute; left: 28px; top: 548px; width: 732px; height: 100px; box-sizing: border-box; border-radius: 16px; background: linear-gradient(180deg, rgba(58,40,10,.92), rgba(26,18,6,.95)); border: 2px solid #FFC440; box-shadow: 0 0 22px rgba(255,196,64,.25); {{meBox}}">
+    <div class="num" style="position: absolute; left: 22px; top: 20px; font-size: 58px; letter-spacing: 1px; color: #FFE7A0; text-shadow: 0 4px 0 #3A2206; transform-origin: 0 60%; {{mePop}}">{{meRank}}</div>
+    <div style="position: absolute; left: 172px; top: 18px">
+      <div class="cap" style="font-size: 8.5px; letter-spacing: 2.6px; color: #E9C46A">YOU</div>
+      <div class="num" style="font-size: 25px; letter-spacing: .6px; margin-top: 7px; color: #fff">{{meVal}}</div>
+      <div class="num" style="display: inline-block; height: 20px; line-height: 21px; padding: 0 9px; border-radius: 10px; margin-top: 7px; font-size: 11.5px; letter-spacing: .6px; {{meTierStyle}}">{{meTier}}</div>
+    </div>
+    <div style="position: absolute; left: 356px; top: 22px; width: 150px">
+      <div style="font-size: 13.5px; font-weight: 800; line-height: 1.3; color: #FFF3D0">{{meNext}}</div>
+      <div style="height: 6px; border-radius: 3px; margin-top: 9px; background: rgba(255,255,255,.12); overflow: hidden"><div style="height: 100%; border-radius: 3px; background: linear-gradient(90deg,#B8860B,#FFE27A); {{meBar}}"></div></div>
+    </div>
+    <button class="buy" aria-label="Demo: add to your number" onClick="{{demoTap}}" style="position: absolute; left: 526px; top: 20px; width: 186px; height: 56px; border-radius: 15px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 3px solid #2A1406; box-shadow: 0 5px 0 #7A4A08; padding: 0">
+      <div class="num" style="font-size: 20px; letter-spacing: 1px">{{demoText}}</div>
+      <div style="font-size: 10px; font-weight: 800; margin-top: 3px; color: #4A2A06">{{demoSub}}</div>
+    </button>
+  </div>
+
+  <!-- the list: all hundred places, always here -->
+  <div style="position: absolute; left: 780px; top: 84px; width: 472px; height: 564px; box-sizing: border-box; border-radius: 16px; background: linear-gradient(180deg, rgba(13,20,44,.94), rgba(6,10,24,.96)); border: 1px solid rgba(255,214,130,.35); box-shadow: 0 18px 40px rgba(0,0,0,.5)">
+    <div class="cap" style="position: absolute; left: 20px; top: 15px; font-size: 8px; letter-spacing: 2.4px; color: #A9BBDB">PLACE</div>
+    <div class="cap" style="position: absolute; left: 86px; top: 15px; font-size: 8px; letter-spacing: 2.4px; color: #A9BBDB">PIRATE</div>
+    <div class="cap" style="position: absolute; right: 44px; top: 15px; font-size: 8px; letter-spacing: 2.4px; color: #A9BBDB">{{colName}}</div>
+    <div style="position: absolute; left: 12px; right: 30px; top: 36px; height: 0; border-top: 1px solid rgba(255,214,130,.25)"></div>
+    <div id="lb" style="position: absolute; left: 0; top: 38px; width: 442px; height: 524px; overflow-y: auto; overflow-x: hidden">
+      <div style="position: relative; width: 442px; {{listTall}}">
+        <sc-for list="{{rows}}" as="rw" hint-placeholder-count="14">
+          <div style="position: absolute; left: 10px; width: 424px; height: 40px; box-sizing: border-box; border-radius: 10px; {{rw.box}}">
+            <div class="num" style="position: absolute; left: 0; top: 11px; width: 62px; text-align: center; font-size: 19px; {{rw.rankStyle}}">{{rw.rank}}</div>
+            <div style="position: absolute; left: 70px; top: 4px; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; background-repeat: no-repeat; {{rw.thumb}}"></div>
+            <div style="position: absolute; top: 6px; font-size: 15px; font-weight: 800; white-space: nowrap; {{rw.nameStyle}}">{{rw.name}}</div>
+            <div class="cap" style="position: absolute; top: 26px; font-size: 6.5px; letter-spacing: 1.8px; {{rw.tierStyle}}">{{rw.tier}}</div>
+            <div class="num" style="position: absolute; right: 14px; top: 12px; font-size: 16.5px; letter-spacing: .4px; {{rw.valStyle}}">{{rw.val}}</div>
+            <div class="num" style="position: absolute; right: 96px; top: 11px; height: 18px; line-height: 19px; padding: 0 8px; border-radius: 9px; font-size: 10.5px; letter-spacing: .6px; background: #B3261E; color: #FFF1DA; {{rw.passed}}">PASSED</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position: absolute; left: 1px; top: 38px; width: 442px; height: 18px; background: linear-gradient(180deg, rgba(11,17,38,1), rgba(11,17,38,0)); pointer-events: none"></div>
+    <div style="position: absolute; left: 1px; top: 536px; width: 442px; height: 26px; border-radius: 0 0 0 15px; background: linear-gradient(180deg, rgba(7,11,26,0), rgba(7,11,26,1)); pointer-events: none"></div>
+    <button class="soft" aria-label="Back to my own line" onClick="{{youTap}}" style="position: absolute; left: 10px; width: 424px; height: 38px; border-radius: 10px; padding: 0; background: linear-gradient(180deg,#FFE27A,#F0B02A 60%,#C98510); border: 2px solid #2A1406; box-shadow: 0 0 18px rgba(255,196,64,.6), 0 6px 14px rgba(0,0,0,.6); color: #2A1406; {{youBar}}">
+      <div class="num" style="position: absolute; left: 0; top: 10px; width: 62px; text-align: center; font-size: 19px">{{meRank}}</div>
+      <div style="position: absolute; left: 70px; top: 10px; font-size: 15px; font-weight: 800">{{youBarText}}</div>
+      <div class="num" style="position: absolute; right: 14px; top: 11px; font-size: 16.5px">{{meShort}}</div>
+    </button>
+    <!-- the map of the hundred: where you are, and what you are looking at -->
+    <button aria-label="Jump to a place" onClick="{{mapTap}}" style="position: absolute; left: 446px; top: 40px; width: 16px; height: 520px; border: 0; padding: 0; background: transparent; cursor: pointer">
+      <div style="position: absolute; left: 5px; top: 0; width: 6px; height: 520px; border-radius: 3px; {{mapBands}}"></div>
+      <div style="position: absolute; left: 1px; width: 14px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,.75); border-radius: 4px; {{mapView}}"></div>
+      <div style="position: absolute; left: 0; width: 16px; height: 4px; border-radius: 2px; background: #FFC440; box-shadow: 0 0 8px #FFC440; {{mapYou}}"></div>
+    </button>
+  </div>
+  <div style="position: absolute; left: 780px; top: 58px; width: 472px; text-align: right; font-size: 12px; font-weight: 700; color: #8FA3C8; pointer-events: none">{{countText}}</div>
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.A = {"paper": "/_blob/8da099745d0802a5b97ae17e304cbb5c", "faces": "/_blob/37d25f16ee1a5d0f0db29a3205abd3dd", "sfx": {"ui_tap": "/_blob/1ce2b38cf6ba9aa4d316697ae69d1506", "roll_start": "/_blob/baf9b9db33f2ca6cec6f0d68632b568c", "ring_lock": "/_blob/19c0841721af5a66946ddfa4a68c110a", "hum": "/_blob/056e52f72cf1fe20faf1d516ed577901", "reveal_low": "/_blob/14705d687f15988be0969ec1569402db", "ding": "/_blob/453bac4e804963f7dfab8c897b6f4f38", "reveal_rare": "/_blob/f9ae34ff0b201cb7f09998491b7d7579", "reveal_epic": "/_blob/288e281cdb64355c546a5e8f139d47ce", "reveal_legend": "/_blob/fd1c7003b07ea1b4bf6ffbe25e432974", "reveal_mythic": "/_blob/82a17d9ea473e30f67d25e691c9968d8", "heartbeat": "/_blob/e5694d457665304990e481f90dc13419", "cut": "/_blob/109d65033d55efddd508afac789c53b5", "morph": "/_blob/a92f05cc1f5cd299fd8910bf92b2b3bc", "ignite": "/_blob/40a4bd79c1891753441012c654666497", "drum": "/_blob/ef3de6587636a210467fc978b1b9c66b", "hit": "/_blob/a815fcae6123424c7a4be92853f7abfd", "glory": "/_blob/32776c6c6b6c96808744ca93243b4e25", "el_bomb": "/_blob/c9983841b68bd73b4f2d660db26509fe", "el_flower": "/_blob/15a57d470a8b0e69b533e8eef711defe", "el_ice": "/_blob/b733e8bc225f786d3bad4c983803b966", "el_fire": "/_blob/55af862b49462bb37e90f60ec98629e5", "el_dark": "/_blob/4c0eb281f1afc523893f70f754f0f9f2", "el_bolt": "/_blob/6d3ba0d840c3e9830a9fd12e88a05c9f", "stash": "/_blob/6b106dad710eb77f584c082080c92661", "eat": "/_blob/c0c31991eb671834379c2f21d3e1515c", "power": "/_blob/48ba821a1f19502f5afad0b64625741a", "letgo": "/_blob/415caa1e26ae302b8d9c88b70d0476b5", "unlock": "/_blob/fbdfac9df0440b0785bf552aebe831ce", "coins": "/_blob/6838592b39a281fc57ac078c104dcf11", "luck_on": "/_blob/3b9cacf1e61941fa3be21c5dca1f574f", "slam": "/_blob/051db2db4dbd300d92311e7986107b51", "horn": "/_blob/4ddce63459683a1c630ee3cf141c4494", "music": "/_blob/87c6add741a2d5185c1d5cb78ac78cfd", "fanfare": "/_blob/aa56bee6cee687bb2303c230f8602f69", "plop": "/_blob/c2ced6a455e55b03c671ca1d59e2a27d", "splash": "/_blob/331db5bfe2e0a67d085fd2e92a500f5c", "reel": "/_blob/0212d80df011e89ea62dbd9abda3ea00", "cast": "/_blob/4c3060098281ce6c85df9f101e3668f5"}};
+    // the game's rankings (docs/game/11-shop-live.md 11.9): three of them, counted again every 180 s. The game keeps 50 places today;
+    // the owner asked for 100. rowH, viewH: one line of the list and the height of the box it scrolls in
+    this.K = { places: 100, recount: 180, arcs: 18, rowH: 44, viewH: 524 };
+    // a ranking: [the tab, the list's column, the unit, one demo press adds, the button, its small print, which real player is 1st/2nd/3rd, their numbers]
+    this.BOARD = [['TOP BOUNTY', 'BOUNTY', 'Bounty', 1.5e6, 'WIN A FIGHT', 'Demo: +1.5M a press', [0, 1, 2], [6.2e9, 5.1e9, 4.4e9]],
+      ['ARCS CLEARED', 'ARCS', 'arc', 1, 'CLEAR AN ARC', 'Demo: +1 arc a press', [1, 0, 2], [18, 18, 17]],
+      ['REBIRTHS', 'REBIRTHS', 'rebirth', 1, 'REBIRTH', 'Demo: +1 a press', [2, 1, 0], [14, 13, 12]]];
+    this.REAL = ['ApplePicker', 'SterkVin', 'partialvenus'];      // the three real players the owner named; their portraits are on the sheet in this order
+    this.TIER = [[1, 'PIRATE KING', '#FFC440'], [3, 'EMPEROR', '#FF7A6A'], [10, 'WARLORD', '#C99BFF'], [25, 'SUPERNOVA', '#6FB8FF'], [100, 'ROOKIE', '#A9BBDB']];      // down to this place: the title, its colour
+    this.HANG = [[394, 277, 0.84, -0.5], [150, 304, 0.66, -4], [638, 304, 0.66, 4]];      // where the three posters hang: centre x, centre y, size against the 292 x 412 design, tilt
+    // 96 made-up names for everyone else: only the top three are real
+    var A1 = ['Salty', 'Iron', 'Crimson', 'Black', 'Storm', 'Lucky', 'Mad', 'Silent', 'Golden', 'Rusty', 'Wild', 'Grim', 'Jolly', 'Stone', 'Swift', 'Old'], B1 = ['Gull', 'Kestrel', 'Marlin', 'Anchor', 'Tide', 'Barnacle', 'Cutlass', 'Compass', 'Reef', 'Squall', 'Harpoon', 'Lantern', 'Kraken', 'Sparrow', 'Mast', 'Keel'], names = [], seed = 77;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    while (names.length < 96) { var nm = A1[Math.floor(rnd() * 16)] + B1[Math.floor(rnd() * 16)] + (rnd() < 0.25 ? String(Math.floor(rnd() * 90) + 10) : ''); if (names.indexOf(nm) < 0) names.push(nm); }
+    var make = function (f, off) { var o = []; for (var r = 4; r <= 99; r++) o.push([names[((r - 4) * 7 + off) % 96], f(r)]); o.sort(function (a, b) { return b[1] - a[1]; }); return o; };      // 7 and 96 share no factor, so every name is used once
+    var bounty = function (r) { return r === 11 ? Math.round(4.8e9 * Math.pow(0.93, 9)) - 3.5e6 : Math.round(4.8e9 * Math.pow(0.93, r - 1)); };
+    this.others = [make(bounty, 3), make(function (r) { return Math.max(1, 17 - Math.floor((r - 4) / 6)); }, 17), make(function (r) { return Math.max(0, 11 - Math.floor((r - 4) / 9)); }, 31)];
+    this.mine = [bounty(11) - 2.1e6, 12, 3];      // the demo player: 2.1M Bounty behind place 11, and 5.6M behind place 10 (the last Warlord)
+    this.b = 0; this.pos = {}; this.settle(); this.lbTop = 0; this.goal = null; this.goAt = 900; this.lbEl = null; this.left = 123; this.passAt = -9999; this.passName = ''; this.passN = 0; this.promoAt = -9999; this.meAt = -9999; this.flash = null;
+    this.clock = 0; this.lastReal = 0; this.stage = 'idle'; this.MUSIC = 0.34; this.musicBackAt = -1; this.cues = []; this.gp = [];
+    var self = this;
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 5 ? '#FFC440' : '#A8B8D2') }; });
+    this.onBoard = [0, 1, 2].map(function (i) { return function (e) { self.grab(e); if (self.b === i) return; self.b = i; self.flash = null; self.settle(); self.jump(0); self.goal = null; self.goAt = self.clock + 500; self.snd('unlock', 0.4, 1 + 0.08 * i); }; });
+    this.onPoster = [0, 1, 2].map(function (i) { return function (e) { self.grab(e); self.goal = 0; self.goAt = -1; self.snd('ui_tap', 0.35, 1.1); }; });
+    this.onYou = function (e) { self.grab(e); self.goal = self.goalFor(self.rank(self.b)); self.goAt = -1; self.snd('ui_tap', 0.35); };
+    this.onMap = function (e) { self.grab(e); var box = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null; if (!box) return; self.goal = self.goalFor(1 + Math.floor(Math.max(0, Math.min(0.999, (e.clientY - box.top) / box.height)) * self.K.places)); self.goAt = -1; };
+    this.onDemo = function (e) { self.grab(e); self.earn(); };
+  }
+  grab(e) { if (e) this.auInit(); }      // no 3D canvas on this board
+    // (no stage engine: the Rankings board is plain interface, it draws nothing in 3D)
+
+    // ---- sound. Recorded effects and music (ElevenLabs; cut and levelled by sfx_make.py), played through WebAudio so they can be layered, pitched and ducked.
+  // In Roblox: one Sound per cue with Volume and PlaybackSpeed, the music and the hum as looped Sounds, the ducking as a tween on a SoundGroup's Volume.
+  auInit() {                       // runs when the page opens, so every sound is loaded before the first roll; a browser only lets a click START audio, so each click calls it again to wake it
+    if (this.au) { if (this.au.state === 'suspended') this.au.resume(); return; }
+    if (this.auOff || this.props.sound === false) return;
+    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+    if (!AC || typeof fetch === 'undefined' || !this.A.sfx) { this.auOff = true; return; }
+    var ac = new AC(), self = this, out = ac.createGain(), clip = ac.createWaveShaper(), names = Object.keys(this.A.sfx), curve = new Float32Array(1025);
+    for (var i = 0; i < 1025; i++) { var x = (i - 512) / 512; curve[i] = Math.tanh(x * 1.4) / Math.tanh(1.4); }
+    // no compressor: the browser's one adds make-up gain, which made every quiet sound loud. A plain gain, and a soft clip only for the moment many layers land on one frame.
+    out.gain.value = 0.7; clip.curve = curve; clip.oversample = '2x'; out.connect(clip); clip.connect(ac.destination);
+    this.au = ac; this.auBuf = {}; this.auLoops = {};
+    this.auFx = ac.createGain(); this.auFx.gain.value = 0.85; this.auFx.connect(out);
+    this.auBed = ac.createGain(); this.auBed.gain.value = 1; this.auBed.connect(out);
+    this.auDbg = { want: names.length, got: 0, err: null, played: 0, peak: 0, now: 0 }; try { window.__rollsAudio = this.auDbg; } catch (e) {}
+    this.auAn = ac.createAnalyser(); this.auAn.fftSize = 2048; clip.connect(this.auAn); this.auArr = new Float32Array(2048);      // a meter on what really leaves the page: I cannot hear it, so I measure it
+    names.forEach(function (k) {
+      fetch(self.A.sfx[k]).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+        .then(function (buf) { self.auBuf[k] = buf; self.auDbg.got++; if (k === 'music' && self.stage !== 'hush' && self.musicBackAt < 0) self.loop('music', self.MUSIC, 1, 2.5); })
+        .catch(function (e) { self.auDbg.err = k + ': ' + e; });
+    });
+  }
+  auMeter() { var d = this.auDbg, a = this.auArr, pk = 0; this.auAn.getFloatTimeDomainData(a); for (var i = 0; i < a.length; i++) { var v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; } d.now = pk; if (pk > d.peak) d.peak = pk; d.state = this.au.state; d.stage = this.stage; }
+  snd(k, vol, rate, delay) {       // one shot: which sound, how loud, how fast (speed is also pitch), seconds from now
+    if (!this.A.sfx || !this.A.sfx[k]) return;                    // an element with no sound of its own is simply silent
+    if (this.cues.length < 900) this.cues.push([Math.round(this.clock + (delay || 0) * 1000), k]);
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    if (ac.state === 'suspended') ac.resume();
+    var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.playbackRate.value = rate || 1; g.gain.value = vol === undefined ? 1 : vol;
+    s.connect(g); g.connect(this.auFx); s.start(ac.currentTime + (delay || 0)); this.auDbg.played++;
+  }
+  loop(k, vol, rate, fade) {       // a bed (the music, the hum of the climb): starts it, or glides its volume and speed
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    var L = this.auLoops[k], t = ac.currentTime;
+    if (!L) { if (!(vol > 0)) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.loop = true; g.gain.value = 0.0001; s.connect(g); g.connect(this.auBed); s.start(); L = this.auLoops[k] = { s: s, g: g }; }
+    L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(Math.max(0.0001, vol), t, Math.max(0.01, (fade === undefined ? 0.15 : fade) / 3));
+    L.s.playbackRate.cancelScheduledValues(t); L.s.playbackRate.setTargetAtTime(rate || 1, t, 0.08);
+  }
+
+  settle() { var L = this.list(this.b), self = this; this.pos = {}; L.forEach(function (x, i) { self.pos[x.name] = i + 1; }); }      // everyone straight to their line (a new ranking is shown)
+  short(v, b) { if (b) return String(v); return v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.round(v).toLocaleString('en-US'); }
+  tier(rank) { for (var i = 0; i < this.TIER.length; i++) if (rank <= this.TIER[i][0]) return i; return this.TIER.length - 1; }
+  // the ranking as it stands: the three real players, then the 96 others and you, best first. A tie goes to whoever was there before you
+  list(b) {
+    var B = this.BOARD[b], self = this, L = B[6].map(function (ri, i) { return { name: self.REAL[ri], v: B[7][i], real: ri, me: false }; });
+    var o = this.others[b].map(function (x) { return { name: x[0], v: x[1], real: -1, me: false }; }), me = { name: 'YOU', v: this.mine[b], real: -1, me: true }, at = o.length;
+    for (var i = 0; i < o.length; i++) if (me.v > o[i].v) { at = i; break; }
+    o.splice(at, 0, me); return L.concat(o);
+  }
+  rank(b) { var L = this.list(b); for (var i = 0; i < L.length; i++) if (L[i].me) return i + 1; return L.length; }
+  // the list is a real scrolling box: these find it, move it, and say where a place sits in it
+  box() { if (typeof document === 'undefined') return null; if (!this.lbEl || !this.lbEl.isConnected) { this.lbEl = document.getElementById('lb'); var self = this; if (this.lbEl) ['wheel', 'pointerdown', 'touchstart'].forEach(function (n) { self.lbEl.addEventListener(n, function () { self.goal = null; self.goAt = -1; }, { passive: true }); }); } return this.lbEl; }
+  jump(y) { this.lbTop = y; var el = this.box(); if (el) el.scrollTop = y; }
+  goalFor(r) { var K = this.K; return Math.max(0, Math.min(K.places * K.rowH - K.viewH, (r - 1) * K.rowH - (K.viewH - K.rowH) / 2)); }
+  earn() {   // DEMO: in the game your number only moves by playing
+    var b = this.b, B = this.BOARD[b], before = this.rank(b), L0 = this.list(b); this.goAt = -1;
+    if (before <= 4) { this.snd('ui_tap', 0.4, 0.7); this.flash = { text: 'The Emperors are next. That takes more than a demo button.', until: this.clock + 4500 }; this.goal = this.goalFor(before); return; }
+    if (b === 1 && this.mine[1] >= this.K.arcs) { this.snd('ui_tap', 0.4, 0.7); this.flash = { text: 'You have cleared every arc there is.', until: this.clock + 4500 }; this.goal = this.goalFor(before); return; }
+    this.mine[b] += B[3]; this.meAt = this.clock; var after = this.rank(b); this.goal = this.goalFor(after);
+    if (after < before) {
+      this.passName = L0[before - 2].name; this.passN = before - after; this.passAt = this.clock; this.snd('slam', 0.5, 1, 0.12); this.snd('reveal_epic', 0.45, 1, 0.2);
+      if (this.tier(after) !== this.tier(before)) { this.promoAt = this.clock + 500; this.snd('fanfare', 0.5, 1, 0.6); this.snd('glory', 0.45, 1, 0.7); }
+    } else { this.snd('coins', 0.4); this.snd('ding', 0.35, 1.1, 0.08); }
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.lastReal = performance.now();
+    this.iv = setInterval(function () { self.tick(); }, 16); this.auInit();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.au) { try { this.au.close(); } catch (e) {} this.au = null; } }
+  tick() {
+    var real = performance.now(), dtm = Math.min(60, real - this.lastReal), dt = dtm / 1000, self = this; this.lastReal = real;
+    this.clock += dtm; this.left -= dt; if (this.left <= 0) this.left = this.K.recount;
+    if (this.goAt >= 0 && this.clock >= this.goAt) { this.goAt = -1; this.goal = this.goalFor(this.rank(this.b)); }      // it opens at the top, then runs down to your line
+    var el = this.box(); if (el) this.lbTop = el.scrollTop;
+    if (this.goal !== null) { var nx = this.lbTop + (this.goal - this.lbTop) * Math.min(1, dt * 5); if (Math.abs(this.goal - nx) < 1) { nx = this.goal; this.goal = null; } this.lbTop = nx; if (el) el.scrollTop = nx; }
+    this.list(this.b).forEach(function (x, i) { var p = self.pos[x.name]; if (p === undefined) p = i + 1; p += (i + 1 - p) * Math.min(1, dt * 6); if (Math.abs(i + 1 - p) < 0.002) p = i + 1; self.pos[x.name] = p; });      // a line slides to its new place
+    if (this.flash && this.clock > this.flash.until) this.flash = null;
+    if (this.musicBackAt >= 0 && this.clock >= this.musicBackAt) { this.musicBackAt = -1; this.loop('music', this.MUSIC, 1, 3); }
+    if (this.au) this.auMeter();
+    this.setState({ t: this.clock });
+  }
+  state3d() { return { fx: [] }; }      // nothing is drawn in 3D on this board
+  renderVals() {
+    this.setup();
+    var self = this, c = this.clock, t = c / 1000, K = this.K, b = this.b, B = this.BOARD[b], none = 'display:none', cl = function (x) { return Math.max(0, Math.min(1, x)); };
+    var L = this.list(b), me = this.rank(b), ti = this.tier(me), pk = c - this.passAt, prk = cl(1 - (c - this.promoAt) / 1400) * (c >= this.promoAt ? 1 : 0), mk = cl(1 - Math.abs(c - this.meAt - 120) / 320), top = this.lbTop;
+    var units = function (n) { return n + ' ' + B[2] + (n === 1 ? '' : 's'); }, faces = 'background-image:url(' + this.A.faces + ')', paper = 'background-image:url(' + this.A.paper + ')';
+    var full = function (v) { return b === 0 ? Math.round(v).toLocaleString('en-US') : b === 1 ? v + ' OF ' + K.arcs + ' ARCS' : units(v).toUpperCase(); };
+    var posters = this.HANG.map(function (h, i) { var p = L[i], tr = self.TIER[self.tier(i + 1)], nameS = p.name.toUpperCase(), numS = full(p.v);
+      return { tap: self.onPoster[i], box: 'left:' + (h[0] - 146) + 'px;top:' + (h[1] - 206) + 'px;z-index:' + (i === 0 ? 3 : 2) + ';transform:rotate(' + (h[3] + 0.3 * Math.sin(t * 0.6 + i * 1.7)).toFixed(3) + 'deg) scale(' + h[2] + ')',
+        paper: paper + (i % 2 ? ';transform:scaleX(-1)' : ''), photo: faces + ';background-position:' + (-p.real * 243) + 'px 0', name: nameS, nameStyle: 'font-size:' + Math.min(33, 244 / (nameS.length * 0.8)).toFixed(1) + 'px',
+        markStyle: b === 0 ? '' : none, num: numS, numStyle: 'font-size:' + (b === 0 ? Math.min(27, 205 / (numS.length * 0.6)) : 21).toFixed(1) + 'px;letter-spacing:.3px', rankTitle: tr[1], rankNo: 'No. ' + (i + 1),
+        seal: i === 0 ? 'background:radial-gradient(circle at 35% 30%,#FFF0B8,#E0AE38 52%,#8A5E0C);border:2px solid #6E4A08;box-shadow:0 3px 5px rgba(0,0,0,.5)' : 'background:radial-gradient(circle at 35% 30%,#F2F2EE,#A9ABA6 52%,#5C5E5A);border:2px solid #4A4C48;box-shadow:0 3px 5px rgba(0,0,0,.5);transform:scale(.86)' }; });
+    // the lines of the list that are in sight (plus a few either side)
+    var rows = [], lo = top / K.rowH - 2, hi = (top + K.viewH) / K.rowH + 2;
+    L.forEach(function (x, i) { var r = i + 1, p = self.pos[x.name] === undefined ? r : self.pos[x.name]; if (p < lo || p > hi + 1) return;
+      var tr = self.TIER[self.tier(r)], real = x.real >= 0, nx = real ? 112 : 72, passed = pk < 2600 && self.passN === 1 && x.name === self.passName;
+      rows.push({ box: 'top:' + ((p - 1) * K.rowH + 2).toFixed(1) + 'px;' + (x.me ? 'background:linear-gradient(180deg,#FFE27A,#F0B02A 60%,#C98510);border:2px solid #2A1406;box-shadow:0 0 ' + (14 + 12 * mk).toFixed(0) + 'px rgba(255,196,64,.7);z-index:2' : r <= 3 ? 'background:linear-gradient(90deg,' + tr[2] + '2E,' + tr[2] + '0C);border:1px solid ' + tr[2] + '66' : 'background:rgba(255,255,255,' + (r % 2 ? '.045' : '.02') + ')'),
+        rank: String(r), rankStyle: 'color:' + (x.me ? '#2A1406' : tr[2]), thumb: real ? faces + ';background-size:196.8px 44px;background-position:' + (-(x.real * 65.6 + 16.8)).toFixed(1) + 'px -2px;border:1.5px solid ' + tr[2] + ';background-color:#8FA9AC' : none,
+        name: x.me ? 'YOU' : x.name, nameStyle: 'left:' + nx + 'px;color:' + (x.me ? '#2A1406' : '#fff'), tier: tr[1], tierStyle: 'left:' + nx + 'px;color:' + (x.me ? '#4A2A06' : tr[2]), val: self.short(x.v, b), valStyle: 'color:' + (x.me ? '#2A1406' : '#FFE7A0'),
+        passed: passed ? 'opacity:' + cl(Math.min(pk / 90, (2600 - pk) / 400)).toFixed(2) + ';transform:rotate(-4deg) scale(' + (1 + 1.2 * cl(1 - pk / 150)).toFixed(3) + ')' : none }); });
+    // you
+    var above = me > 1 ? L[me - 2] : null, below = me < L.length ? L[me] : null, gap = above ? above.v - this.mine[b] : 0, span = above && below ? above.v - below.v : 1;
+    var next = !above ? 'Nobody is above you.' : b === 0 ? this.short(gap, 0) + ' more and you pass ' + above.name + '.' : gap === 0 ? 'One more ' + B[2] + ' and you pass ' + above.name + '.' : units(gap + 1) + ' more and you pass ' + above.name + '.';
+    var myTop = (me - 1) * K.rowH, hidden = myTop + K.rowH < top + 6 ? -1 : myTop > top + K.viewH - 6 ? 1 : 0, total = K.places * K.rowH, m = Math.floor(this.left / 60), s = Math.floor(this.left % 60);
+    var motes = []; for (var j = 0; j < 12; j++) { var ph = (t * (0.05 + 0.012 * (j % 5)) + j * 0.173) % 1; motes.push({ style: 'left:' + (250 + (j * 97 % 290) + 12 * Math.sin(t * 0.8 + j)).toFixed(1) + 'px;top:' + (440 - 380 * ph).toFixed(1) + 'px;width:' + (2 + j % 3) + 'px;height:' + (2 + j % 3) + 'px;opacity:' + (Math.sin(ph * 3.1416) * 0.7).toFixed(2) }); }
+    var T = this.TIER, pct = function (r) { return (100 * r / K.places).toFixed(1) + '%'; };
+    return {
+      tabs: this.tabs, posters: posters, rows: rows, motes: motes, crownStyle: 'transform:translateY(' + (3 * Math.sin(t * 1.6)).toFixed(1) + 'px)',
+      tabs3: this.BOARD.map(function (x, i) { var on = b === i; return { tap: self.onBoard[i], name: x[0], style: 'left:' + [232, 368, 522][i] + 'px;' + (on ? 'background:linear-gradient(180deg,#FFE27A,#FFB428 60%,#D98A10);color:#2A1406;border:2px solid #2A1406;box-shadow:0 3px 0 #7A4A08' : 'background:rgba(13,20,44,.9);color:#FFE7A0;border:1.5px solid rgba(255,214,130,.4)') }; }),
+      meRank: '#' + me, mePop: 'transform:scale(' + (1 + 0.25 * cl(1 - pk / 600)).toFixed(3) + ')', meBox: prk > 0 ? 'box-shadow:0 0 ' + (22 + 50 * prk).toFixed(0) + 'px ' + T[ti][2] : '', meVal: b === 0 ? this.short(this.mine[0], 0) + ' BOUNTY' : full(this.mine[b]), meShort: this.short(this.mine[b], b),
+      meTier: T[ti][1], meTierStyle: 'background:' + T[ti][2] + '2E;color:' + T[ti][2] + ';border:1.5px solid ' + T[ti][2] + ';transform:scale(' + (1 + 0.5 * prk).toFixed(3) + ');transform-origin:0 50%',
+      meNext: this.flash ? this.flash.text : next, meBar: 'width:' + (above && below ? cl((this.mine[b] - below.v) / (span || 1)) * 100 : above ? 0 : 100).toFixed(1) + '%',
+      demoTap: this.onDemo, demoText: B[4], demoSub: B[5], colName: B[1], listTall: 'height:' + total + 'px', countText: 'Counted again in ' + m + ':' + (s < 10 ? '0' : '') + s,
+      youTap: this.onYou, youBar: hidden === 0 ? none : 'top:' + (hidden < 0 ? 40 : 522) + 'px', youBarText: hidden < 0 ? 'YOU are further up  ▲' : 'YOU are further down  ▼',
+      mapTap: this.onMap, mapBands: 'background:linear-gradient(180deg,' + T.map(function (x, i) { return x[2] + ' ' + pct(i === 0 ? 0 : T[i - 1][0]) + ',' + x[2] + ' ' + pct(x[0]); }).join(',') + ');opacity:.75',
+      mapView: 'top:' + (520 * top / total).toFixed(1) + 'px;height:' + (520 * K.viewH / total).toFixed(1) + 'px', mapYou: 'top:' + (520 * (me - 0.5) / K.places - 2).toFixed(1) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

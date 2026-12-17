@@ -1,0 +1,78 @@
+JUDGE 3 "WANTED DECK" (spine: loop A core.js; graft: loop C voyage layer): 30 minutes, mean of 8 seeds
+
+                                            AUTO          ATTENTIVE     KID           
+Beli / min (banked + hold, losses out)      7,194         8,708         5,775         
+Kills / min                                 12.5          14.9          14.3          
+Forks / min                                 0.88          0.94          0.92          
+Taps / min                                  0.0           2.6           1.5           
+Captain's calls / min                       2.0           2.0           1.8           
+WANTED stars held (time average)            1.25          3.46          1.61          
+Highest stars reached                       2.0           5.0           3.8           
+Times STAYED OUT                            13.4          20.5          15.8          
+Ports                                       13.0          7.6           11.8          
+Washed overboard (half the hold)            0.0           1.9           3.9           
+Beli lost overboard, total                  0             42,077        32,165        
+Island reached                              3.0           3.1           3.0           
+Bosses won                                  2.0           2.1           2.0           
+Bosses lost (soft)                          0.0           0.6           3.1           
+First boss beaten at, min                   1.6           1.6           6.2           
+Mean boss fight, s                          40.1          36.7          27.7          
+Events / min (not blows or hits)            87            88            92            
+Upgrade levels bought                       26.6          27.0          24.6          
+Numbered weapons (1/300 kill)               2.1           1.0           1.3           
+Golden posters (1/200 kill)                 2.0           2.8           1.8           
+Longest stretch with nothing new, s (worst seed)   18.0          23.1          27.8          
+
+Auto as a share of Attentive (Beli): 83%     Kid: 66%
+First defeat cards: auto: no loss   |   attentive: PUT ORO IN THE FRONT SLOT   |   kid: PUT PIM IN THE FRONT SLOT
+
+THE FIRST 100 SECONDS ON AUTO (seed 11):
+  0.1 s  island 1: BRASSGATE DOCK
+  0.9 s  wave 1: SHIELDS
+ 12.4 s  wave 2: BRAWLERS
+ 21.2 s  wave 3: SHIELDS
+ 30.5 s  CAPTAIN'S CALL fires (Auto, 3 s late)
+ 31.2 s  wave 4: BRAWLERS
+ 40.4 s  wave 5: SHIELDS
+ 50.7 s  FORK: life 94%, red card prints ABOUT -8% LIFE, hold 1,770, 0 star(s) -> Wren: PORT, THEN THE BOSS (trial says Auto wins)
+ 59.9 s  BOSS enters
+ 75.4 s  boss winds up the BROADSIDE (3 s, white)
+ 76.9 s  CAPTAIN'S CALL fires (Auto, 3 s late)
+ 76.9 s  BROKEN: boss stunned 4 s
+ 97.0 s  BOSS DOWN in 34.9 s, chest
+100.0 s  island 2: TUMBLEDOWN FAIR
+
+CHECKS
+ PASS  Auto earns 70 to 85% of Attentive                             83%
+ PASS  Kid earns at least 50% of Attentive                           66%
+ PASS  Kid (red 7 times in 10) is washed overboard at most once per 5 minutes3.9 in 30 min
+ PASS  Auto is washed overboard at most once per 30 minutes          0.0
+ PASS  Attentive holds more stars than Auto, Auto holds at least 1   3.46 vs 1.25
+ PASS  Attentive taps at most 8 a minute                             2.6
+ PASS  Attentive is washed overboard sometimes (the risk is real): 0.5 to 4 times1.9
+ PASS  Auto beats boss 1 inside 6 minutes with no input              1.6 min
+ PASS  Auto loses at most 1 boss in 30 minutes                       0.0
+ PASS  Longest stretch with nothing new under 20 s, Auto, every seed 18.0 s
+ PASS  Kills a minute on Auto between 9 and 22                       12.5
+
+ALL CHECKS PASS
+boss 1, levels +0 WIN 43.6 s left 0%
+boss 1, levels +2 WIN 41.1 s left 0%
+boss 1, levels +4 WIN 36.4 s left 0%
+boss 1, levels +8 WIN 31.4 s left 0%
+boss 1, levels +12 WIN 26.4 s left 0%
+boss 1, levels +16 WIN 21.9 s left 0%
+boss 1, levels +24 WIN 18.7 s left 0%
+boss 2, levels +4 LOSS 25.9 s left 60%
+boss 2, levels +6 WIN 45.4 s left 0%
+boss 2, levels +8 WIN 44.0 s left 0%
+boss 2, levels +10 WIN 43.4 s left 0%
+boss 2, levels +12 WIN 41.5 s left 0%
+{"text":"YOU NEED +6 ATTACK AND +6 LIFE LEVELS","levels":6,"kind":"levels"}
+
+BOSS TRIALS (bossTrial, default crew, slots neutralised) and one defeat card: see the lines above.
+
+VARIANT: the attentive player brings the island's two "answers" + Hale (J='{"attCrew":1}' node sim.js 30):
+Beli / min (banked + hold, losses out)      7,194         8,281         5,775         
+Auto as a share of Attentive (Beli): 87%     Kid: 70%
+  (he earns LESS than with the default crew: 8,281 against 8,708; Auto's share rises to 87%)

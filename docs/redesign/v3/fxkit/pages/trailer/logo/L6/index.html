@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DREADTIDE - L6 The Abyss Glow</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;image-rendering:pixelated}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// DREADTIDE logo, direction 6: THE ABYSS GLOW. Code-drawn pixel art, every letter a hand-built polygon glyph.
+// Art is drawn at 320x180 (16:9) or 270x480 (?v=1) and scaled x4 nearest-neighbour. ?t=ms freezes. ?alpha=1 logo only.
+const Q = new URLSearchParams(location.search);
+const VERT = Q.get('v') === '1', ALPHA = Q.get('alpha') === '1';
+const FREEZE = Q.has('t') ? +Q.get('t') : null;
+const S = 4, AW = VERT ? 270 : 320, AH = VERT ? 480 : 180;
+const cv = document.getElementById('c'); cv.width = AW * S; cv.height = AH * S;
+const cx = cv.getContext('2d');
+
+const C = {
+  ink: [3, 4, 10], ext1: [16, 26, 66], ext2: [10, 16, 44],
+  navy: [11, 16, 38], navyHi: [24, 34, 80], navyLo: [7, 10, 26],
+  tealHot: [150, 255, 240], teal: [25, 211, 197], tealMid: [14, 140, 150], tealDeep: [10, 70, 96],
+  goldHi: [255, 240, 160], gold: [255, 210, 60], goldMid: [214, 150, 30], goldLo: [140, 84, 16],
+  dull: [60, 52, 30], foam: [232, 255, 249],
+};
+
+// ---------- glyphs (polygons, even-odd; units = art px; cap height 44) ----------
+const GH = 44;
+const G = {
+  D: { w: 43, p: [[[0,0],[30,0],[43,13],[43,31],[30,44],[0,44]], [[14,12],[25,12],[29,16],[29,28],[25,32],[14,32]]] },
+  R: { w: 43, p: [[[0,0],[32,0],[43,11],[43,20],[38,24],[43,29],[43,44],[29,44],[29,33],[26,30],[14,30],[14,44],[0,44]],
+                  [[14,11],[26,11],[29,14],[29,17],[26,20],[14,20]]] },
+  E: { w: 38, p: [[[0,0],[38,0],[38,12],[14,12],[14,17],[32,17],[32,27],[14,27],[14,32],[38,32],[38,44],[0,44]]] },
+  A: { w: 45, p: [[[0,44],[0,15],[15,0],[30,0],[45,15],[45,44],[31,44],[31,35],[14,35],[14,44]],
+                  [[14,24],[14,18],[18,13],[27,13],[31,18],[31,24]]] },
+  T: { w: 43, p: [[[0,0],[43,0],[43,12],[28,12],[28,44],[15,44],[15,12],[0,12]]] },
+  I: { w: 15, p: [[[0,0],[15,0],[15,44],[0,44]]] },
+};
+function inPoly(x, y, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+  const [xi, yi] = poly[i], [xj, yj] = poly[j];
+  if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+
+// ---------- build the lockup: DREAD (arched) over TIDE, a gold TRIDENT rising behind them ----------
+const TOP = VERT ? 49 : 41; // room above DREAD for the trident head
+function buildLockup() {
+  const gap = 4, lineGap = 10;
+  const SC2 = VERT ? 1.4 : 1; // vertical: TIDE is drawn bigger, stacked under DREAD
+  const lineW = (s, sc = 1) => Math.round([...s].reduce((a, ch) => a + G[ch].w, 0) * sc) + Math.round(gap * sc) * (s.length - 1);
+  const w1 = lineW('DREAD'), w2 = lineW('TIDE', SC2);
+  const M = 6, GH2 = Math.round(GH * SC2);
+  const W = Math.max(w1, w2) + M * 2, H = TOP + GH + GH2 + lineGap + 14;
+  const m = new Uint8Array(W * H), ly = new Int8Array(W * H);
+  function place(str, y0, arch, sc = 1) {
+    let x0 = Math.round((W - lineW(str, sc)) / 2);
+    const lw = lineW(str, sc);
+    for (const ch of str) { const g = G[ch], gw = Math.round(g.w * sc), gh = Math.round(GH * sc);
+      for (let yy = 0; yy < gh; yy++) for (let xx = 0; xx < gw; xx++) {
+        let ins = false; for (const p of g.p) if (inPoly((xx + 0.5) / sc, (yy + 0.5) / sc, p)) ins = !ins;
+        if (!ins) continue;
+        const X = x0 + xx; const u = (X + 0.5 - (W / 2)) / (lw / 2);
+        const Y = y0 + yy - Math.round(arch * (1 - u * u));
+        if (X >= 0 && X < W && Y >= 0 && Y < H) { m[Y * W + X] = 1; ly[Y * W + X] = Math.floor(yy / sc); }
+      }
+      x0 += gw + Math.round(gap * sc);
+    }
+  }
+  place('DREAD', TOP, 5);
+  place('TIDE', TOP + GH + lineGap, 0, SC2);
+  // trident (relative to centre-top of the middle prong tip)
+  const cxm = W / 2, tr = new Uint8Array(W * H);
+  const sc = VERT ? 1 : 0.82;
+  const tri = [
+    [[0,0],[8,10],[8,14],[4,14],[4,30],[-4,30],[-4,14],[-8,14],[-8,10]],             // middle spearhead
+    [[-31,8],[-25,16],[-25,19],[-28,19],[-28,30],[-34,30],[-34,19],[-37,19],[-37,16]],  // left prong
+    [[31,8],[37,16],[37,19],[34,19],[34,30],[28,30],[28,19],[25,19],[25,16]],           // right prong
+    [[-34,28],[34,28],[34,32],[25,40],[-25,40],[-34,32]],                               // the crossbar
+    [[-4,38],[4,38],[4,400],[-4,400]],                                                  // the shaft into the sea
+    [[-7,43],[7,43],[7,48],[-7,48]],                                                    // collar
+  ];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const rx = (x + 0.5 - cxm) / sc, ry = (y + 0.5 - 1) / sc;
+    for (const p of tri) if (inPoly(rx, ry, p)) { tr[y * W + x] = 1; break; } }
+  return { W, H, m, ly, tr, baseY: TOP + GH + GH2 + lineGap };
+}
+const L = buildLockup();
+const LW = L.W, LH = L.H;
+function hash(n) { n = (n << 13) ^ n; return ((n * (n * n * 15731 + 789221) + 1376312589) & 0x7fffffff) / 0x7fffffff; }
+function makeLayer(mask, EXT) {
+  const inside = (x, y) => x >= 0 && y >= 0 && x < LW && y < LH && mask[y * LW + x];
+  const dist = new Int16Array(LW * LH).fill(999), q = [];
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) if (mask[y*LW+x]) {
+    let edge = false; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (!inside(x+dx, y+dy)) edge = true;
+    if (edge) { dist[y*LW+x] = 0; q.push(x, y); } }
+  for (let h = 0; h < q.length; h += 2) { const x = q[h], y = q[h+1], d = dist[y*LW+x];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x+dx, Y = y+dy;
+      if (inside(X, Y) && dist[Y*LW+X] > d + 1) { dist[Y*LW+X] = d + 1; q.push(X, Y); } } }
+  const facing = (x, y) => { let f = 0; if (!inside(x, y-1)) f += 2; if (!inside(x-1, y)) f += 1; if (!inside(x, y+1)) f -= 2; if (!inside(x+1, y)) f -= 1; return f; };
+  const ext = new Uint8Array(LW * LH), out = new Uint8Array(LW * LH);
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) if (!mask[y*LW+x])
+    for (let k = 1; k <= EXT; k++) if (inside(x - (k > 4 ? 2 : k > 2 ? 1 : 0), y - k)) { ext[y*LW+x] = k; break; }
+  const solid = (x, y) => x >= 0 && y >= 0 && x < LW && y < LH && (mask[y*LW+x] || ext[y*LW+x]);
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) if (!solid(x, y)) {
+    let o = false; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (Math.abs(dx) + Math.abs(dy) <= 3 && solid(x+dx, y+dy)) o = true;
+    if (o) out[y*LW+x] = 1; }
+  return { m: mask, inside, dist, facing, ext, out, solid };
+}
+const EXT = 6;
+const LET = makeLayer(L.m, EXT), TRI = makeLayer(L.tr, 3);
+// drip sources: bottom edges of the letters' depth
+const drips = [];
+for (let x = 0; x < LW; x++) for (let y = 1; y < LH - 1; y++) if (LET.solid(x, y) && !LET.solid(x, y+1)) {
+  if (hash(x * 7 + y * 131) < 0.07) drips.push({ x, y: y + 2, ph: hash(x + y * 9 + 3), sp: 0.6 + hash(x * 3 + y) * 0.8 }); }
+
+// ---------- timing ----------
+const T_RISE0 = 120, T_RISE1 = 1350, T_TEAL = 1250, T_GOLD0 = 1350, T_GOLD1 = 1900, T_END = 3000;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const easeOutBack = t => { const c1 = 0.4, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const mix = (a, b, k) => [a[0] + (b[0]-a[0])*k, a[1] + (b[1]-a[1])*k, a[2] + (b[2]-a[2])*k];
+
+// layout in art px
+const LX = Math.round((AW - LW) / 2);
+const WATER = VERT ? 292 : 166;                    // waterline (art y)
+const LY_FINAL = WATER - L.baseY - EXT - (VERT ? 8 : 5);        // lockup top when risen
+const LY_START = WATER + 2;                        // fully submerged
+
+const bg = document.createElement('canvas'); bg.width = AW; bg.height = AH;
+const fg = document.createElement('canvas'); fg.width = AW; fg.height = AH;
+const bgx = bg.getContext('2d'), fgx = fg.getContext('2d');
+
+function drawBackground(t) {
+  const img = bgx.createImageData(AW, AH), d = img.data;
+  for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) {
+    let c;
+    if (y < WATER) { const k = y / WATER; // sky: flat bands, black to abyss navy at the horizon
+      const band = Math.floor(k * 6) / 6; c = mix([1, 2, 6], [9, 14, 34], band * band); }
+    else { const k = (y - WATER) / (AH - WATER); c = mix([5, 9, 24], [1, 2, 6], Math.floor(k * 5) / 5);
+      // water swell lines
+      const wv = Math.sin(x * 0.11 + y * 0.9 + t * 0.0016) + Math.sin(x * 0.043 - t * 0.0011 + y);
+      if (wv > 1.55) c = mix(c, [16, 34, 70], 0.8); }
+    const i = (y * AW + x) * 4; d[i] = c[0]; d[i+1] = c[1]; d[i+2] = c[2]; d[i+3] = 255; }
+  bgx.putImageData(img, 0, 0);
+}
+
+function tealLevel(t) { return 0.25 + clamp(t / 700) * 0.4 + clamp((t - T_TEAL) / 300) * 0.35; }
+function goldAt(x, t) { // rim ignites left to right
+  const s = T_GOLD0 + (x / LW) * (T_GOLD1 - T_GOLD0 - 250); return clamp((t - s) / 250); }
+
+function tideFill(t) { // how high the glowing tide stands INSIDE the letters (0..1 of cap height)
+  const rise = clamp((t - 600) / 1300); const e = 1 - Math.pow(1 - rise, 3);
+  return 0.64 * e + (t > T_END ? 0.035 * Math.sin((t - T_END) / 700) : 0);
+}
+function glint(x, y, t) { const gp = ((t - T_GOLD1 - 500) % 3400 + 3400) % 3400, gx = gp / 1000 * (LW + 80) - 40;
+  return t > T_GOLD1 && Math.abs((x + y * 0.6) - gx) < 2.5; }
+function letterColor(x, y, t) {
+  const i = y * LW + x, dd = LET.dist[i], f = LET.facing(x, y);
+  const tl = tealLevel(t);
+  if (dd <= 1) { // GOLD RIM, 2 art px: lit top/left, deep bottom/right
+    const g = goldAt(x, t);
+    let lit;
+    if (dd === 0) lit = f > 0 ? C.goldHi : f < 0 ? C.goldLo : C.gold;
+    else lit = f > 0 ? C.gold : f < 0 ? C.goldMid : (LET.inside(x, y + 2) && !LET.inside(x, y - 2) ? C.gold : C.goldMid);
+    let c = mix(dd === 0 ? [120, 90, 36] : [70, 50, 20], lit, g);
+    if (glint(x, y, t) && f >= 0) c = [255, 255, 236];
+    return c;
+  }
+  if (dd === 2) return C.ink;
+  const ly = L.ly[i];
+  const surf = Math.round(GH * (1 - tideFill(t)) + Math.sin((x + LX) * 0.35 + t * 0.004) * 0.9);
+  if (ly < surf) { // dry upper face: abyss navy, bevel-lit top, teal inner-glow line along the rim
+    if (!LET.inside(x, y - 2)) return mix(C.navyHi, [70, 96, 170], 0.6);
+    if (!LET.inside(x, y - 4)) return C.navyHi;
+    if (dd === 3) return mix(C.navy, [40, 150, 170], tl);
+    if (surf - ly <= 2) return mix(C.navy, [20, 90, 110], tl);
+    return C.navy; }
+  const k = ly - surf;
+  if (k <= 1) return mix(C.navy, C.foam, tl);
+  if (k <= 5) return mix(C.navy, C.tealHot, tl);
+  if (dd === 3) return mix(C.navy, C.tealHot, tl * 0.9);
+  if (ly > GH - 6) return mix(C.navy, C.tealMid, tl);
+  return mix(C.navy, C.teal, tl);
+}
+function tridentColor(x, y, t) {
+  const i = y * LW + x, dd = TRI.dist[i], f = TRI.facing(x, y), g = clamp((t - T_GOLD0 + 250) / 500);
+  let c;
+  if (dd === 0) c = f > 0 ? C.goldHi : f < 0 ? C.goldLo : C.gold;
+  else { const spine = Math.abs(x + 0.5 - LW / 2) < 1.2; c = spine ? C.goldHi : (TRI.inside(x - 2, y) ? C.goldMid : C.gold); }
+  if (glint(x, y, t)) c = [255, 255, 236];
+  return mix(mix([40, 34, 22], C.goldLo, 0.3), c, g);
+}
+
+function drawLogo(t, ctx, offX, offY, clipY) {
+  // clipY: art y of the waterline (pixels at/below it are submerged)
+  const img = ctx.getImageData(0, 0, AW, AH), d = img.data;
+  const put = (X, Y, c) => { if (X < 0 || Y < 0 || X >= AW || Y >= AH) return; const i = (Y * AW + X) * 4;
+    d[i] = c[0]; d[i+1] = c[1]; d[i+2] = c[2]; d[i+3] = 255; };
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
+    const X = offX + x, Y = offY + y; if (Y >= clipY) continue;
+    const i = y * LW + x;
+    let c = null;
+    if (LET.m[i]) {
+      c = letterColor(x, y, t);
+      // wet streaks: just-emerged rows run with water (pale teal), fading in 450 ms
+      const wet = clamp(1 - (t - riseTimeFor(y)) / 500);
+      if (wet > 0 && LET.dist[i] > 2) c = mix(c, hash(x * 13) < 0.14 ? C.foam : C.teal, (hash(x * 13) < 0.14 ? 0.8 : 0.3) * wet);
+    } else if (LET.ext[i]) c = LET.ext[i] <= 1 ? [44, 64, 140] : LET.ext[i] <= 3 ? C.ext1 : C.ext2;
+    else if (LET.out[i]) c = C.ink;
+    else if (TRI.m[i]) c = tridentColor(x, y, t);
+    else if (TRI.ext[i]) c = [70, 38, 8];
+    else if (TRI.out[i]) c = C.ink;
+    if (c) put(X, Y, c);
+  }
+  ctx.putImageData(img, 0, 0);
+}
+// time when lockup row y (lockup-local) crossed the waterline
+function riseTimeFor(ly) {
+  // invert offY(t): find earliest time with LYt + ly < WATER; sample coarsely
+  for (let s = T_RISE0; s <= T_RISE1; s += 20) if (lockupY(s) + ly < WATER) return s;
+  return T_RISE1;
+}
+function lockupY(t) {
+  const k = clamp((t - T_RISE0) / (T_RISE1 - T_RISE0));
+  return Math.round(LY_START + (LY_FINAL - LY_START) * easeOutBack(k));
+}
+
+function drawWaterFX(t, offY) {
+  const img = fgx.createImageData(AW, AH), d = img.data;
+  const put = (X, Y, c, a = 1) => { X |= 0; Y |= 0; if (X < 0 || Y < 0 || X >= AW || Y >= AH) return; const i = (Y * AW + X) * 4;
+    d[i] = c[0]; d[i+1] = c[1]; d[i+2] = c[2]; d[i+3] = 255 * a; };
+  // underwater silhouette + reflection of the lockup (striped rows, wobbling)
+  for (let Y = WATER; Y < AH; Y++) {
+    const ry = Y - WATER; const wob = Math.round(Math.sin(Y * 0.7 + t * 0.006) * (1 + ry * 0.04));
+    if (ry % 2 === 1 && ry > 2) continue;
+    for (let x = 0; x < LW; x++) {
+      // submerged part (directly below) and mirror of the risen part
+      const subY = Y - offY; const mirY = (WATER - 1) - (Y - WATER) * 1 - offY;
+      let c = null, a = 0;
+      if (subY >= 0 && subY < LH && (LET.m[subY * LW + x] || TRI.m[subY * LW + x])) { c = LET.dist[subY*LW+x] < 3 ? C.teal : C.tealMid; a = (0.85 - ry * 0.006) * (0.5 + 0.5 * clamp(t / 400)); }
+      else if (mirY >= 0 && mirY < LH && (LET.m[mirY * LW + x] || TRI.m[mirY*LW+x]) && ry < 70) {
+        const dd = TRI.m[mirY*LW+x] && !LET.m[mirY*LW+x] ? 0 : LET.dist[mirY*LW+x]; c = dd === 0 ? [120, 92, 30] : dd < 3 ? C.tealMid : [12, 30, 60]; a = clamp(0.32 - ry * 0.006); }
+      if (c && a > 0.05) put(LX + x + wob, Y, c, a);
+    }
+  }
+  // waterline: a calm dark line with foam where the letters break it
+  const k = clamp((t - T_RISE0) / (T_RISE1 - T_RISE0));
+  for (let x = 0; x < AW; x++) {
+    const lx = x - LX; const cross = lx >= 0 && lx < LW && (() => { for (let y = 0; y < LH; y++) if ((LET.m[y*LW+lx] || TRI.m[y*LW+lx]) && offY + y >= WATER - 1 && offY + y <= WATER + 1) return true; return false; })();
+    const swell = Math.sin(x * 0.15 + t * 0.004) > 0.6;
+    if (cross) { put(x, WATER, C.foam, 0.9); put(x, WATER - 1, [150, 240, 230], 0.6); }
+    else put(x, WATER, swell ? [30, 70, 110] : [14, 28, 60], 1);
+  }
+  // splash ring while rising
+  if (t > T_RISE0 && t < T_RISE1 + 700) {
+    const p = clamp((t - T_RISE0) / (T_RISE1 + 700 - T_RISE0));
+    const r = 10 + p * (LW * 0.75), a = (1 - p);
+    for (let x = -r; x <= r; x += 1) { const X = AW / 2 + x;
+      const e = Math.abs(x) / r; if (e < 0.55) continue;
+      const Y = WATER + 1 + Math.round(Math.sqrt(Math.max(0, 1 - e * e)) * 5 * (0.4 + p));
+      if (hash(Math.round(X) * 3 + Math.round(p * 40)) < 0.7) put(X, Y, e > 0.9 ? C.foam : [80, 200, 200], a); }
+    // spray droplets thrown up off the waterline
+    for (let n = 0; n < 26; n++) {
+      const sx = LX + hash(n * 17) * LW, born = T_RISE0 + hash(n * 5) * (T_RISE1 - T_RISE0) * 0.8, age = (t - born) / 1000;
+      if (age < 0 || age > 0.9) continue;
+      const vy = -40 - hash(n * 11) * 50, vx = (hash(n * 23) - 0.5) * 30;
+      const X = sx + vx * age, Y = WATER + vy * age + 120 * age * age;
+      if (Y < WATER) { put(X, Y, hash(n) < 0.3 ? C.foam : [110, 235, 225], 1); put(X, Y + 1, [40, 150, 160], 0.8); }
+    }
+  }
+  // drips draining off the letters (dense right after a row emerges, rare in idle)
+  for (const dr of drips) {
+    const Y0 = offY + dr.y; if (Y0 >= WATER) continue;
+    const em = riseTimeFor(dr.y - 1);
+    const since = t - em;
+    if (since < 0) continue;
+    const period = since < 1400 ? 520 * dr.sp : 2600 + dr.sp * 2600;
+    const keep = since < 1400 ? 1 : (hash(dr.x * 5 + dr.y) < 0.45 ? 1 : 0);
+    if (!keep) continue;
+    const ph = ((since / period) + dr.ph) % 1;
+    const fallT = ph * period / 1000; const fy = 0.5 * 260 * fallT * fallT;
+    const X = LX + dr.x, Y = Y0 + (ph < 0.25 ? 0 : fy - 0.5 * 260 * Math.pow(0.25 * period / 1000, 2));
+    if (ph < 0.25) { put(X, Y0, [120, 235, 225], ph * 4); continue; } // bead swelling
+    if (Y < WATER) { put(X, Y, [150, 250, 240], 1); put(X, Y - 1, [60, 170, 175], 0.8); }
+    else if (Y < WATER + 4) { put(X - 1, WATER, C.foam, 0.8); put(X + 1, WATER, C.foam, 0.8); }
+  }
+  fgx.putImageData(img, 0, 0);
+}
+
+function frame(t) {
+  const offY = lockupY(t);
+  cx.imageSmoothingEnabled = false;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  if (!ALPHA) { drawBackground(t); cx.drawImage(bg, 0, 0, AW * S, AH * S); }
+  // soft abyss glow behind the letters (screen-res; stays outside the letters)
+  if (!ALPHA) {
+    const tl = tealLevel(t) * (t > T_END ? 1 + 0.08 * Math.sin((t - T_END) / 520) : 1) * (t > T_GOLD1 ? 1 + 1.4 * Math.exp(-(t - T_GOLD1) / 260) : 1);
+    const gx = AW * S / 2, gy = (offY + LH * 0.55) * S;
+    const rg = cx.createRadialGradient(gx, gy, 10, gx, gy, LW * S * 0.62);
+    rg.addColorStop(0, `rgba(25,211,197,${0.30 * tl})`); rg.addColorStop(0.5, `rgba(18,120,150,${0.12 * tl})`); rg.addColorStop(1, 'rgba(10,16,38,0)');
+    cx.fillStyle = rg; cx.fillRect(0, 0, cv.width, cv.height);
+    // light from below the surface
+    const wg = cx.createLinearGradient(0, (WATER - 40) * S, 0, (WATER + 30) * S);
+    wg.addColorStop(0, 'rgba(25,211,197,0)'); wg.addColorStop(0.55, `rgba(25,211,197,${0.10 * tl})`); wg.addColorStop(1, 'rgba(25,211,197,0)');
+    cx.fillStyle = wg; cx.fillRect(0, (WATER - 40) * S, cv.width, 70 * S);
+  }
+  fgx.clearRect(0, 0, AW, AH);
+  drawLogo(t, fgx, LX, offY, ALPHA ? 9999 : WATER);
+  cx.drawImage(fg, 0, 0, AW * S, AH * S);
+  if (!ALPHA) { drawWaterFX(t, offY); cx.drawImage(fg, 0, 0, AW * S, AH * S); }
+}
+
+window.LOGO = { frame, T_END, T_HOLD: 3400, AW, AH, S, ready: true };
+if (FREEZE !== null) frame(FREEZE);
+else { const t0 = performance.now(); const loop = () => { frame(performance.now() - t0); requestAnimationFrame(loop); }; loop(); }
+</script></body></html>

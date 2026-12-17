@@ -1,0 +1,60 @@
+JUDGE f1 | persona: creative director (shipped hit Roblox games) | context FULL | pack C | order C07 C08 C09 C01 C02 C03 C04 C05 C06
+Judged from the frame sheets and the audio text only (I cannot hear the voice or the sounds).
+
+C07 (6.8 s) chest, pearl that is an eye
+Works: the white flash at 0.0 and a chest already open; "a pearl that is looking back" (1.3-4.0) is a good line and the pearl rolling out and turning its pupil to camera (2.5-4.0) is the one real piece of animation.
+Does not: the chest is about a quarter of the frame width over a big empty brown floor; from 0.1 to 1.2 twelve frames are near identical. "PULL IT ANYWAY" (4.7) promises an event and the video cuts to the logo at 5.75. No payoff at all.
+Lost me: 1.0 (static chest), and I feel cheated at 5.7.
+Potential: N on its own. It shows a prop, not a game. I would need to see what the pearl does to the player.
+
+C08 (12.5 s) the screen cracks, the eye behind the fight
+Works: the ONLY video with real gameplay (captain, crew, damage numbers 151/105, enemies). The idea is strong and native to a UI-only game: the game's own screen breaks and something looks through. The eye growing from 3.0 to 7.75 is a proper escalation.
+Does not: the game is a landscape strip in the middle third of a vertical frame, with dead dark bars above and below, so the fighters are tiny. The crack is already there at 0.0, so "the screen cracks" is told, not seen: the best event of the video is missing. The end card runs 8.0 to 12.5: 4.5 s of logo, 36% of the video. Fatal for completion rate.
+Lost me: 8.3 (logo, nothing more is coming).
+Potential: Y. This is the only one that says "there is a game here and it has a secret". I need the fight filling the vertical frame and the crack happening on a hit.
+
+C09 (8.8 s) the eye opens, 26 million luck, CALAMITY
+Works: the best first second in the pack. The lid opens between 0.0 and 0.2, a red eye fills the frame, a counter races x3,518 -> x36,366 in one second, an orange flash at 0.4. Then scale: a tiny ship under the Lantern Maw (1.1-2.3), CALAMITY chest, "BEYOND MYTHICAL", the weapon, "1 in 80,000". This is the Roblox RNG language kids already read, and "I was fishing." (6.0) is a funny deadpan closer.
+Does not: too much in 5 s. The chest at 3.5-4.25 is cropped and cluttered (letters cut at the top, three text layers on top of each other). The stat card at 5.75-7.0 is unreadable at phone size. Near-black frames at 2.5-3.25. The caption "THE SEA GAVE ME" sits unfinished for 2.75 s while the voice has already said the number.
+Lost me: never; 3.0-3.25 is the weak spot.
+Potential: Y, the strongest. It sells the reward chain, which is what drives retention and Robux in this genre. But it advertises a reveal that the reference says is still lab-only: do not post it far ahead of being able to deliver it.
+
+C01 (8.8 s) "did the chest just move?" (with voice)
+Works: the Kraken chest design is good, and the voice escalation ("don't touch it" / "it is breathing" / "okay, it is definitely breathing") has comic timing. The zoom at 5.75 is the right instinct.
+Does not: it is dark purple on dark brown: at thumb-scroll speed it reads as a dark rectangle. The movement the voice asks about is invisible in the frames from 0.0 to 0.9; the question is asked about something I cannot see. "Don't touch it" twice (1.6-4.1) is 2.5 s of nothing. Then at 7.25 the chest just settles and the logo comes. No opening, no reward, no monster.
+Lost me: 2.9 (second "don't touch it", picture unchanged).
+Potential: N. A murky prop and a tease with no payoff. I need the chest to actually open.
+
+C02 (8.9 s) the same film without the voice
+Same pictures as C01, and the audio file lists no speech, only background noise. Everything that made C01 tolerable was the voice. With captions alone the 0.0-5.2 stretch is a still image with subtitles.
+Lost me: 1.0.
+Potential: N. Useful only as proof that the voice carries this one; drop it.
+
+C03 (11.6 s) the gold fish and its mom
+Works: the best VIDEO in the pack. Bright, saturated, readable in a tenth of a second: a one-eyed gold fish on a line fills the frame at 0.0. "1 IN 80,000" lands at 0.5 (rarity stated early: correct). It is a real joke with three beats and a twist: "it's looking at me" (1.8) / "wait, it's not looking at me" (3.5) / "that's its mom" (5.7), paid off with a scale reveal, a giant fish under a tiny boat (4.75-9.25), then "I put it back" (8.0). Shareable, commentable, rewatchable.
+Does not: 0.5-1.6 is eleven identical frames; the voice is silent 4.5-5.7 while the reveal happens (fine if the sound carries it, I cannot tell). The mom is washed-out grey-green and reads soft compared to the fish. End card 9.5-11.6 is 2 s: trim to 1.
+Lost me: never before 9.5.
+Potential: Y for the brand and the humour, with one warning: this sells fishing and a cute-creepy tone, and the game is a deck fight. Followers won by this will expect big sea creatures. That is an argument for building the sea-monster event, not against the video.
+
+C04 (6.3 s) gold fish, side view
+Works: clean and bright; "gold fish don't look at people" is a decent line; the pupil turning at 2.0-2.25 and the lid drop at 3.5-3.75 are nice small touches.
+Does not: the fish is small in the middle of sky, sea and a deck rail; 0.0 to 1.5 is sixteen frames of the same picture. It is C03 without the rarity, without the twist and without the scale. It ends on a statement and cuts to the logo at 5.25.
+Lost me: 1.2.
+Potential: N. Half of a joke.
+
+C05 (6.8 s) the same, opening on the eye
+Works: the cold open on the eye close-up (0.0-0.4) is a better first frame than C04's.
+Does not: at 0.5 it cuts BACK to the small wide fish, which deflates the hook it just made, and the voice does not start until 0.70, so the opening is silent. The close-up is then reused at 2.25, so the best picture is spent twice. Same missing payoff as C04.
+Lost me: 0.6 (the cut back to wide).
+Potential: N. The reorder does not fix a video that has no ending.
+
+C06 (8.0 s) the crate with an eye
+Works: the crate is well drawn, the green eye opening at 3.75-4.0 is a clear event, the blink at 6.25 is readable.
+Does not: the worst hook in the pack. 0.0 to 1.6 is a white line on dark blue: nothing. The crate arrives at 1.8, the eye at 3.75: that is three seconds too late. "The eye blinked" is the climax, and a blink is not a climax. Cut to logo at 7.0.
+Lost me: 0.4.
+Potential: N.
+
+OVERALL
+Best three: C03 (a complete joke with a twist and a scale reveal, bright, readable at 0.0), C09 (best hook; sells rarity, luck and loot, the thing Roblox kids chase), C08 (the only real gameplay and the smartest idea).
+Biggest problems: (1) Six of nine are a tease with no payoff: a thing has an eye, cut to logo. One note played nine times; only C03 and C09 finish. (2) Dead hooks: static or dark frames in the first 1.5 s (C06, C01, C02, C04), small subjects in big empty frames. (3) The game is absent: only C08 shows play, letterboxed tiny; two different logos (gold anchor, teal eye) and end cards up to 4.5 s.
+Make next: C08 rebuilt vertical with the crack happening on a hit at 0.3 and the eye attacking; C09 slowed by one beat with a readable card; a C03 series ("1 in 80,000" catches, each with a twist). One logo, one second.

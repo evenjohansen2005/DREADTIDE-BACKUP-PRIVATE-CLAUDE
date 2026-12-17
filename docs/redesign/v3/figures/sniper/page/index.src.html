@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sniper figure</title>
+<meta name="claude:search" content="Progress page for one game character, a small sniper figure with a long nose, a white hat with goggles, curly black hair and a big slingshot, made in Blender. It shows his rendered idle animation beside a live 3D view of the light version built for Roblox, pictures from all sides, the three crew figures side by side and in a ship cabin page, the numbers for the Roblox version and a list of what is still wrong.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports": {"three": "./lib/three.module.min.js", "three/addons/": "./lib/"}}</script>
+<style>
+:root{ /* a ship's logbook: paper, ink, brass for what needs an answer, coral for what is wrong, sea for what works; one reading column with wide pictures */
+  --paper:#f6f1e6; --card:#fffaf0; --ink:#1c2233; --soft:#55607a; --brass:#9a6a12; --fail:#b3402f; --good:#17705c; --line:#d9cfba;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Source Sans 3','Segoe UI',system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#121827;--card:#1a2236;--ink:#eef1f7;--soft:#a9b4cc;--brass:#ffc85a;--fail:#ff8b78;--good:#62dcc0;--line:#2c3854;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121827;--card:#1a2236;--ink:#eef1f7;--soft:#a9b4cc;--brass:#ffc85a;--fail:#ff8b78;--good:#62dcc0;--line:#2c3854;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--body)}
+main{max-width:860px;margin:0 auto;padding:36px 18px 80px;display:flex;flex-direction:column;gap:40px}
+h1{font:800 38px/1.08 var(--display);margin:0;text-wrap:balance}
+h2{font:800 25px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 18px/1.25 var(--display);margin:14px 0 4px}
+p{margin:0 0 12px;max-width:68ch}ul,ol{margin:0 0 12px;padding-left:22px;max-width:68ch}li{margin-bottom:6px}
+.lead{font-size:19px;color:var(--soft)}
+.status{border-left:5px solid var(--brass);background:var(--card);padding:14px 18px;border-radius:0 10px 10px 0}.status b{color:var(--brass)}
+figure{margin:0 0 12px}img,canvas{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:6px;max-width:68ch}
+.stage{background:#2a3550}
+.wrong li::marker{color:var(--fail)}.done li::marker{color:var(--good)}
+.q{background:var(--card);border:2px solid var(--brass);border-radius:12px;padding:16px 18px}.q ol{margin:0}
+.ask{color:var(--brass)}
+button{font:600 15px var(--body);padding:7px 12px;border-radius:8px;border:1.5px solid var(--brass);background:transparent;color:var(--brass);cursor:pointer}
+button[aria-pressed="true"]{background:var(--brass);color:var(--paper)}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.view{min-width:0}.view canvas{width:100%;aspect-ratio:2/3;touch-action:none}
+.view h3{margin-top:0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.btns span{font-size:14px;color:var(--soft);align-self:center;margin-right:2px}
+.facts{font-size:14.5px;color:var(--soft);margin:8px 0 0;min-height:1.5em}
+.note{font-size:15px;color:var(--soft)}
+</style></head><body><main>
+
+<header>
+  <h1>The Sniper</h1>
+  <p class="lead">The third crew member. Built from 22 reference pictures, with the swordsman as the bar and the recipe file from the Navigator's rebuild. 14 December.</p>
+  <div class="status"><b>Your verdict is the next step.</b> This is the first time he is shown. The live demo is unchanged. Nothing here has been inside Roblox Studio yet.</div>
+</header>
+
+<section>
+  <h2>The three, side by side</h2>
+  <figure><img src="three.jpg" alt="The swordsman, the navigator and the sniper side by side in cabin light"><figcaption>Same camera, same light. Three different bodies, faces and outlines.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Sprite and Roblox model, side by side</h2>
+  <div class="pair">
+    <div class="view">
+      <h3>Pictures rendered in Blender</h3>
+      <canvas id="sprite" class="stage" width="512" height="768" aria-label="The sniper's idle animation as rendered pictures"></canvas>
+      <div class="btns"><span>Frames</span>
+        <button type="button" data-mode="old" aria-pressed="false">16, held</button>
+        <button type="button" data-mode="step" aria-pressed="false">32, held</button>
+        <button type="button" data-mode="blend" aria-pressed="true">32, blended</button>
+      </div>
+      <p class="facts">"16, held" is the old choppy way, for comparison.</p>
+    </div>
+    <div class="view">
+      <h3>The Roblox model, drawn live</h3>
+      <canvas id="model" class="stage" width="384" height="576" aria-label="The light 3D model of the sniper, playing the same idle. Drag to turn it."></canvas>
+      <figure id="nogl" hidden><img src="still_model.jpg" alt="The Roblox model, still picture"><figcaption>This browser could not start the 3D view, so here is a still picture of the model.</figcaption></figure>
+      <div class="btns"><span>Light</span>
+        <button type="button" data-light="cabin" aria-pressed="true">Cabin</button>
+        <button type="button" data-light="studio" aria-pressed="false">Studio</button>
+        <button type="button" data-light="neutral" aria-pressed="false">Plain</button>
+      </div>
+      <div class="btns"><span>Size</span>
+        <button type="button" data-size="hero" aria-pressed="true">Full</button>
+        <button type="button" data-size="small" aria-pressed="false">Small</button>
+        <button type="button" id="wire" aria-pressed="false">Show triangles</button>
+        <button type="button" id="front">Front view</button>
+      </div>
+      <p class="facts" id="facts">Loading the model.</p>
+    </div>
+  </div>
+  <p style="margin-top:12px"><button type="button" id="pp">Pause</button></p>
+  <p class="note">Both run on one clock, so you can compare pose for pose. Drag the right one to turn him. It is the same file Roblox would import, drawn with no lights at all: everything you see is painted into its one texture. It is shown here by a web 3D viewer, so it is a preview and not a Roblox test.</p>
+</section>
+
+<section>
+  <h2>All round</h2>
+  <figure><img src="turn.jpg" alt="The sniper from the front, three-quarter and back"><figcaption>Front, three-quarter and back, full render.</figcaption></figure>
+  <figure><img src="face.jpg" alt="His face up close"><figcaption>The nose is real shape, not paint: it is the first thing a fan checks.</figcaption></figure>
+</section>
+
+<section>
+  <h2>How close he is</h2>
+  <div class="tw"><table>
+    <tr><th>Kept from the original</th><th>Ours</th></tr>
+    <tr><td>The long nose, bushy black curls tied behind the head, a white brimmed hat with goggles, yellow balloon trousers, a fur-topped belt with a pouch flap, red suspenders, a red satchel on a strap, a striped wrist band, the big black slingshot, the grin</td><td>The face, a cream sleeveless shirt (the original is bare-chested), the hat's shape, the slingshot's fittings, no emblem or number from the series</td></tr>
+  </table></div>
+  <p class="note">His idle habit: he laughs, his chest and head shake, and his raised fist rocks.</p>
+</section>
+
+<section>
+  <h2>In the cabin</h2>
+  <figure><img src="cabin.jpg" alt="The crew page with the three new figures"><figcaption>The test copy of the crew page with all three new figures. The Cook is still the old art. The live demo is not changed.</figcaption></figure>
+</section>
+
+<section>
+  <h2>The Roblox version</h2>
+  <figure><img src="match.jpg" alt="Two pairs of pictures: the full render beside the Roblox model, in cabin light and in studio light"><figcaption>In each pair the left one is the full render and the right one is the Roblox model. First pair: cabin light. Second pair: studio light.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th></th><th class="n">Full render</th><th class="n">Roblox, full</th><th class="n">Roblox, small</th></tr>
+    <tr><td>Triangles (Roblox allows 20,000 per mesh)</td><td class="n">%%FULL_TRI%%</td><td class="n">%%HERO_TRI%%</td><td class="n">%%SMALL_TRI%%</td></tr>
+    <tr><td>Texture</td><td class="n">none</td><td class="n">one, 1024 px</td><td class="n">one, 512 px</td></tr>
+    <tr><td>Outline matches the full render</td><td class="n"></td><td class="n">%%HERO_IOU%%</td><td class="n">%%SMALL_IOU%%</td></tr>
+    <tr><td>Colour difference from the full render</td><td class="n"></td><td class="n">%%HERO_DIFF%%</td><td class="n">%%SMALL_DIFF%%</td></tr>
+    <tr><td>Roblox rules checked by the machine</td><td class="n"></td><td class="n">%%HERO_PRE%%</td><td class="n">%%SMALL_PRE%%</td></tr>
+  </table></div>
+  <p class="note">%%BONES%% bones: the shared skeleton with two-joint fingers, plus one each for the satchel and the slingshot.</p>
+</section>
+
+<section>
+  <h2>Checked before you saw him</h2>
+  <ul class="done">
+    <li><b>Beside the swordsman</b> on the seven points: pose, face, hair, detail, materials, weight, a habit.</li>
+    <li><b>Clipping, measured:</b> his right arm against shirt, straps, belt and bag; the slingshot against hat, hair and head; his raised fist against the hat; in the pose and in all 32 poses of the idle.</li>
+    <li><b>The sprite frame:</b> his width is measured over every pose, and the camera is placed from that, so nothing is cut off.</li>
+    <li><b>The grip:</b> found by search, fingers and thumb touching the handle, none inside it.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Still wrong</h2>
+  <ul class="wrong">
+%%FAULTS%%
+  </ul>
+</section>
+
+<section class="q">
+  <h2><span class="ask">Questions</span></h2>
+  <ol>
+    <li>Is he right, and does he sit well with the other two?</li>
+    <li>His hat brim and slingshot are smaller than in the references so that he fits the frame. Too small?</li>
+    <li>Next is the Cook. Go ahead after your verdict?</li>
+  </ol>
+</section>
+
+</main>
+<script type="module" src="viewer.js"></script>
+</body></html>

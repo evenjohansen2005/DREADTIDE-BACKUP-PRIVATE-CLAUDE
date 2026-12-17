@@ -1,0 +1,12 @@
+D04 | 1.4 | 6 | 5 | 5 | N | N | N | 3.8 chest jolts up with a dark flash and IT BREATHES text | 0.8-1.9 chest barely moves, same frame repeats | -
+D05 | 1.4 | 4 | 4 | 4 | N | N | N | 3.8 chest pops out with a dark flash | 0.0-0.4 title card is plain text on a flat brown room | -
+D06 | 1.9 | 6 | 6 | 6 | N | Y | N | 3.5 eye turns and tracks you | 0.0-0.4 fish sits still on flat blue sea | the fish is watching me lol
+D07 | 2.8 | 6 | 6 | 6 | N | N | N | 3.2 ring pulses around the YOU CAN STAND text | 1.0-2.0 black hole just spins with no change | -
+D08 | 3.9 | 6 | 5 | 5 | N | N | N | 6.0-7.0 web-covered eye and BEHIND YOU zoom | 2.0-5.5 eye stares while the text repeats | -
+D09 | END | 8 | 7 | 8 | Y | Y | Y | 1.2-1.6 counter spins up into a sea monster silhouette | 5.8-7.0 I WAS FISHING card sits still on dark teal | 26 million luck?? how
+D01 | 5.2 | 5 | 6 | 6 | N | Y | Y | 3.6 white CUT flash and the sea splits | 4.7-5.6 PLEASE DO NOT DISCUSS sits still for a second | 77777 CRITICAL, the sea neck is cool
+D02 | 5.2 | 5 | 6 | 5 | N | N | N | 3.6 white CUT flash and the sea splits | 4.7-5.6 same frozen text, no voice, only an [intro] sound | -
+D03 | END | 6 | 7 | 7 | Y | Y | Y | 4.6-5.5 counter ticks down with x7 HITS | 0.0-0.3 dark sea and blur before any action | 52 to zero, let's go
+
+TOP | D09 | counter climbs fast, the sea monster reveal looks polished and punchy
+FIX | D01 | Cut the frozen 4.7-5.6s text hold and open on the counter at 0.0s

@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>REVEAL D2 THE BOLD (brief 140)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#07060E;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:820px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;cursor:pointer;background:#000}
+#bar{position:absolute;left:0;right:0;top:720px;height:100px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;justify-content:center;padding:3px 6px;box-sizing:border-box;background:#0B0A14}
+#bar button{font:inherit;font-size:17px;line-height:1;padding:3px 6px 4px;background:#1A1830;color:#F4ECD8;border:2px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#F4ECD8;color:#140C1C;box-shadow:inset 0 -3px #B8AC94}
+#bar .l{font-size:16px;color:#8A86A0;padding:4px 2px 0 8px}
+#pname{font-size:16px;color:#8A86A0;padding:4px 8px 0 8px}
+#loading{position:absolute;left:0;top:330px;width:1280px;text-align:center;font-size:40px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas><div id="loading">LOADING THE REVEAL</div>
+<div id="bar">
+ <span class="l">PATH</span><button data-k="path" data-v="1">1 REGULAR</button><button data-k="path" data-v="2">2 GOLD RARE</button><button data-k="path" data-v="3">3 DIAMOND EPIC</button><button data-k="path" data-v="4">4 THUNDER LEGENDARY</button><button data-k="path" data-v="5">5 KRAKEN MYTHICAL</button><button data-k="path" data-v="6">6 FIRST CALAMITY</button><button data-k="path" data-v="7">7 REGULAR TO MYTHICAL</button>
+ <span class="l">CHEST</span><button data-k="type" data-v="0">REGULAR</button><button data-k="type" data-v="1">GOLD</button><button data-k="type" data-v="2">DIAMOND</button><button data-k="type" data-v="3">RUBY</button><button data-k="type" data-v="4">DEEP-SEA</button><button data-k="type" data-v="5">KRAKEN'S</button>
+ <span class="l">FORCE</span><button data-k="forceTier" data-v="0">COM</button><button data-k="forceTier" data-v="1">UNC</button><button data-k="forceTier" data-v="2">RARE</button><button data-k="forceTier" data-v="3">EPIC</button><button data-k="forceTier" data-v="4">LEG</button><button data-k="forceTier" data-v="5">MYTH</button><button data-k="forceTier" data-v="6">CAL</button>
+ <span class="l">GRADE</span><button data-k="grade" data-v="0">F</button><button data-k="grade" data-v="1">E</button><button data-k="grade" data-v="2">D</button><button data-k="grade" data-v="3">C</button><button data-k="grade" data-v="4">B</button><button data-k="grade" data-v="5">A</button><button data-k="grade" data-v="6">S</button>
+ <span class="l">BLACK</span><button data-k="blk" data-v="shatter">SHATTER</button><button data-k="blk" data-v="eyelid">EYELID</button>
+ <span class="l">MYTHICAL</span><button data-k="myth" data-v="wood">WOODBLOCK</button><button data-k="myth" data-v="blood">BLOOD NIGHT</button>
+ <span class="l">FRAMES</span><button data-k="fre" data-v="true">ESCALATE</button><button data-k="fre" data-v="false">FLAT</button>
+ <span class="l">PREMIUM</span><button data-k="premium" data-v="off">OFF</button><button data-k="premium" data-v="rare">RARE</button><button data-k="premium" data-v="all">ALL</button>
+ <span class="l">1 IN N</span><button data-k="trophy" data-v="true">ON</button><button data-k="trophy" data-v="false">OFF</button>
+ <span class="l">SEALS</span><button data-k="tap" data-v="false">AUTO</button><button data-k="tap" data-v="true">TAP</button>
+ <button id="roll">ROLL A CHEST</button><span id="pname"></span><button id="replay">REPLAY</button><button id="skip">SKIP</button>
+</div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/820);s.style.transform='translate('+(-640*k)+'px,'+(-410*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="../../swarm/m4-weapons/base.js"></script><script src="../../swarm/m4-weapons/weapons.js"></script><script src="../../swarm/m4-weapons/arts.js"></script>
+<script src="../../swarm/m4-weapons/items_a.js"></script><script src="../../swarm/m4-weapons/items_b.js"></script><script src="../../swarm/m4-weapons/items_c.js"></script><script src="../../swarm/m4-weapons/items_d.js"></script>
+<script src="../../chest/finale2.js"></script>
+<script src="kit/util.js"></script><script src="kit/words.js"></script><script src="kit/timeline.js"></script><script src="kit/cam.js"></script><script src="kit/art.js"></script>
+<script src="kit/zone.js"></script><script src="kit/impact.js"></script><script src="kit/fx.js"></script><script src="kit/counter.js"></script><script src="kit/seals.js"></script>
+<script src="kit/actors.js"></script><script src="kit/cutin.js"></script><script src="kit/transitions.js"></script><script src="kit/weapon.js"></script>
+<script src="plan.js"></script><script src="reveal.js"></script>
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DREADTIDE logo L1 - THE WAVE</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;image-rendering:pixelated}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// DREADTIDE logo, direction 1: THE WAVE (brief 196). Every pixel is drawn by this code at ART resolution
+// and scaled by a whole number with nearest-neighbour. No fonts, no images, no sound.
+// default: 1280x720 frame = art 427x240 x3 (cropped 1 px)   ?v=1: 1080x1920 frame = art 270x480 x4
+// ?t=<ms> freezes the reveal at that time; ?alpha=1 the logo alone on transparent.
+const Q = new URLSearchParams(location.search);
+const VERT = Q.get('v') === '1';
+const ALPHA = Q.get('alpha') === '1';
+const TFIX = Q.has('t') ? +Q.get('t') : null;
+const S = VERT ? 4 : 3;
+const AW = VERT ? 270 : 427, AH = VERT ? 480 : 240;
+const FW = VERT ? 1080 : 1280, FH = VERT ? 1920 : 720;
+
+// ---------- palette: two lights (CALAMITY teal + foam), the rest is dark sea ----------
+const hex = h => { const n = parseInt(h.slice(1), 16); return (0xff000000 | ((n & 255) << 16) | (n & 0xff00) | (n >> 16)) >>> 0; };
+const C = {
+  OUT: hex('#04071A'),   // outline (navy-black)
+  D1: hex('#0B1026'),    // extrusion far (CALAMITY navy)
+  D2: hex('#0C2242'),
+  D3: hex('#0E3658'),    // extrusion near
+  DB: hex('#0A4F72'),    // deep water (letter feet)
+  TD: hex('#0B7D8E'),    // teal shadow
+  TM: hex('#11A8B2'),
+  T: hex('#19D3C5'),     // CALAMITY teal  (light 1)
+  TL: hex('#7AF0E2'),    // teal highlight
+  FS: hex('#A6E2E2'),    // foam shade
+  F: hex('#E8FFF9'),     // CALAMITY foam  (light 2)
+};
+
+// ---------- glyphs: chunky chamfered block letters, built from rectangles ----------
+function M(w, h) { return { w, h, d: new Uint8Array(w * h) }; }
+function fill(m, x, y, w, h, v = 1) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (i >= 0 && j >= 0 && i < m.w && j < m.h) m.d[j * m.w + i] = v; }
+function corner(m, cx, cy, n, dx, dy, v) { for (let a = 0; a < n; a++) for (let b = 0; b < n - a; b++) { const x = cx + dx * a, y = cy + dy * b; if (x >= 0 && y >= 0 && x < m.w && y < m.h) m.d[y * m.w + x] = v; } }
+function gD(w, h, st, sh) { const m = M(w, h); fill(m, 0, 0, w, h); corner(m, w - 1, 0, 14, -1, 1, 0); corner(m, w - 1, h - 1, 14, -1, -1, 0);
+  fill(m, st, sh, w - 2 * st, h - 2 * sh, 0); corner(m, w - st - 1, sh, 7, -1, 1, 1); corner(m, w - st - 1, h - sh - 1, 7, -1, -1, 1); return m; }
+function gR(w, h, st, sh) { const m = M(w, h); const bh = Math.round(h * 0.6); fill(m, 0, 0, w, bh); corner(m, w - 1, 0, 12, -1, 1, 0); corner(m, w - 1, bh - 1, 9, -1, -1, 0);
+  fill(m, st, sh, w - 2 * st, bh - sh - 9, 0); corner(m, w - st - 1, sh, 5, -1, 1, 1);
+  fill(m, 0, 0, st, h);
+  for (let y = bh - 4; y < h; y++) { const k = (y - (bh - 4)) / (h - bh + 3); fill(m, Math.round(w - st - 10 + k * 10), y, st + 1, 1); }
+  return m; }
+function gE(w, h, st, sh) { const m = M(w, h); fill(m, 0, 0, st, h); fill(m, 0, 0, w, sh); const my = Math.round(h / 2 - sh / 2); fill(m, 0, my, w - 6, sh - 1); fill(m, 0, h - sh, w, sh);
+  corner(m, w - 1, sh - 1, 4, -1, -1, 0); corner(m, w - 7, my + sh - 2, 3, -1, -1, 0); corner(m, w - 1, h - 1, 4, -1, -1, 0); return m; }
+function gA(w, h, st, sh) { const m = M(w, h); fill(m, 0, 0, w, h); const n = Math.round(w * 0.36); corner(m, 0, 0, n, 1, 1, 0); corner(m, w - 1, 0, n, -1, 1, 0);
+  const cy = Math.round(h * 0.56); fill(m, st, sh + 2, w - 2 * st, cy - sh - 2, 0); corner(m, st, sh + 2, 7, 1, 1, 1); corner(m, w - st - 1, sh + 2, 7, -1, 1, 1);
+  fill(m, st, cy + sh - 1, w - 2 * st, h, 0); return m; }
+function gT(w, h, st, sh) { const m = M(w, h); fill(m, 0, 0, w, sh); const sx = Math.round((w - st - 2) / 2); fill(m, sx, 0, st + 2, h);
+  corner(m, 0, sh - 1, 5, 1, -1, 0); corner(m, w - 1, sh - 1, 5, -1, -1, 0); return m; }
+function gI(w, h, st, sh) { const m = M(w, h); fill(m, 0, 0, w, h); return m; }
+const G = { D: gD, R: gR, E: gE, A: gA, T: gT, I: gI };
+
+// ---------- the logo sprite (built once) ----------
+// DREAD over TIDE; TIDE is the bigger word. Each letter wears a scalloped foam cap and its top rises
+// into a curling wave lip (the classic breaking-wave shape, hollow barrel and all); spray flies off the last E.
+const LW = 256, LH = 188;
+const L = { col: new Uint32Array(LW * LH), kind: new Uint8Array(LW * LH), rel: new Float32Array(LW * LH), face: new Int8Array(LW * LH) };
+function lay(word, widths, h, gap, top, st, sh) {
+  const tot = widths.reduce((a, b) => a + b, 0) + gap * (word.length - 1); let x = Math.round((LW - tot) / 2) - 5;
+  return [...word].map((ch, i) => { const o = { ch, x, y: top, w: widths[i], h, st, sh }; x += widths[i] + gap; return o; });
+}
+const LA = lay('DREAD', [45, 43, 37, 47, 45], 50, 3, 32, 14, 12);
+const LB = lay('TIDE', [58, 23, 56, 48], 58, 3, 112, 16, 13);
+const LETTERS = [...LA, ...LB];
+const liftA = x => Math.round(-5 * Math.sin(Math.PI * (x - 6) / (LW - 12)));   // DREAD bows up
+const liftB = x => Math.round(2.5 * Math.sin(Math.PI * 2 * (x - 40) / LW));   // TIDE rolls like a swell
+let SPRAY0 = null;
+
+function buildSprite() {
+  const W = LW, H = LH;
+  const face = new Int8Array(W * H).fill(-1), rel = new Float32Array(W * H), part = new Uint8Array(W * H); // 0 letter, 2 crest foam, 3 spray
+  const hollow = new Uint8Array(W * H);
+  const put = (x, y, li, r, p) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return; const k = y * W + x; if (face[k] >= 0 && part[k] === 0 && p !== 0) return; face[k] = li; rel[k] = r; part[k] = p; };
+  const capD = []; // per letter: foam-cap depth (in rel units) by column
+  LETTERS.forEach((Lt, li) => {
+    const m = G[Lt.ch](Lt.w, Lt.h, Lt.st, Lt.sh); const lift = li < 5 ? liftA : liftB;
+    for (let j = 0; j < m.h; j++) for (let i = 0; i < m.w; i++) if (m.d[j * m.w + i]) { const x = Lt.x + i; put(x, Lt.y + j + lift(x), li, j / m.h, 0); }
+    // the crest sits on the letter's top edge: span of row 1
+    let a = -1, b = -1; for (let i = 0; i < m.w; i++) if (m.d[m.w + i]) { if (a < 0) a = i; b = i; }
+    const small = Lt.ch === 'I';
+    const Hc = small ? 15 : 22, R = small ? 6.5 : 9.5;
+    const RX = R * 1.4; const xa = Lt.x + a, cx = Lt.x + b - RX * 0.55;
+    const top = x => Lt.y + lift(Math.min(Math.max(x, Lt.x), Lt.x + Lt.w - 1));
+    const cy = top(cx) - Hc + R;
+    // the back of the wave: a teal swell rising left to right into the curl, a foam ridge on top
+    for (let x = xa; x <= cx; x++) { const k = (x - xa) / Math.max(1, cx - xa); const p = Math.round((Hc - R) * Math.pow(k, 0.9));
+      for (let q = 1; q <= p; q++) put(x, top(x) - q, li, q, q > p - 2 ? 2 : 5); }
+    // the curl: a white hook (disc minus the barrel) wrapped around dark water
+    const bx = cx + RX * 0.42, by = cy + R * 0.62, br = R * 0.62;
+    for (let y = Math.floor(cy - R); y <= cy + R; y++) for (let x = Math.floor(cx - RX); x <= cx + RX + 1; x++) {
+      const dx = (x - cx) / 1.4, dy = y - cy; if (dx * dx + dy * dy > R * R || y >= top(x)) continue;
+      const ex = (x - bx) / 1.25, ey = y - by; const inB = ex * ex + ey * ey <= br * br;
+      if (!inB) put(x, y, li, 0, 2);
+    }
+    // the lip throws forward and down: a foam tongue hanging at the front of the barrel
+    const tx = Math.round(cx + RX * 0.9), ty = Math.round(cy + R * 0.15);
+    for (let j = 0; j < (small ? 3 : 5); j++) for (let i = -(small ? 1 : 2) + (j >> 1); i <= 0; i++) if (ty + j < top(tx + i)) put(tx + i, ty + j, li, 0, 2);
+  });
+  // spray off the last E: a fan of drops flung up and forward from its lip
+  const E = LETTERS[8]; const ex = E.x + E.w + 2, ey = E.y + liftB(E.x + E.w) - 12;
+  SPRAY0 = { x: ex, y: ey };
+  const drops = [[0, -2, 4], [6, -7, 4], [3, -14, 3], [11, -1, 3], [12, -12, 3], [9, -21, 3], [17, -6, 2], [18, -17, 2], [15, -26, 2], [-2, -10, 3], [-4, -19, 2], [2, -24, 2]];
+  for (const [dx, dy, r] of drops) for (let j = 0; j < r; j++) for (let i = 0; i < r; i++) { if (r >= 3 && (i == 0 || i == r - 1) && (j == 0 || j == r - 1)) continue; put(ex + dx + i, ey + dy + j, 8, 0, 3); }
+
+  // depth (extruded down and a little right) and a 3 px outline around everything
+  const DEP = 7; const ext = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (face[y * W + x] >= 0 && part[y * W + x] !== 3) for (let d = 1; d <= DEP; d++) { const xx = x + (d >> 2), yy = y + d; const k = yy * W + xx; if (yy < H && xx < W && face[k] < 0 && (!ext[k] || ext[k] > d)) ext[k] = d; }
+  const body = new Uint8Array(W * H); for (let k = 0; k < W * H; k++) body[k] = (face[k] >= 0 || ext[k]) ? 1 : 0;
+  const any = (x, y) => x >= 0 && y >= 0 && x < W && y < H && face[y * W + x] >= 0;
+  const isP = (x, y, p) => any(x, y) && part[y * W + x] === p;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const k = y * W + x; let c = 0, kind = 0;
+    if (face[k] >= 0) {
+      kind = 1; const li = face[k], r = rel[k], p = part[k];
+      if (p === 0) {
+        const Lt = LETTERS[li];
+        // scalloped foam cap: round bumps hanging down, one every 7 px
+        const cap = (Lt.ch === 'I' ? 0.15 : 0.14) + (2.2 * Math.sin((x - Lt.x) / 2.1 + li * 1.3) + 1.2 * Math.sin((x - Lt.x) / 5.3 + li)) / Lt.h;
+        const wv = 0.03 * Math.sin(x / 3.6 + li * 1.7);
+        if (r < cap) c = (r > cap - 1.2 / Lt.h) ? C.FS : C.F;
+        else if (r < cap + 0.06) c = C.TL;            // wet edge under the foam
+        else if (r + wv < 0.6) c = C.T;
+        else if (r + wv < 0.84) c = C.TM;
+        else c = C.TD;
+        if (c !== C.F && c !== C.FS) { // bevel lit from the upper left
+          if (!any(x - 1, y) || !any(x - 2, y)) c = c === C.TD ? C.TM : C.TL;
+          else if (!any(x + 1, y) || !any(x, y + 1) || !any(x + 2, y)) c = c === C.TL ? C.T : c === C.T ? C.TM : C.TD;
+        }
+      } else if (p === 5) { // the swell's water
+        c = !any(x - 1, y) ? C.TL : (!any(x + 1, y) ? C.TM : C.T);
+      } else if (p === 6) { // inside the barrel: deep, darker toward the eye of the curl
+        c = (!isP(x - 1, y, 6) || !isP(x, y - 1, 6)) ? C.D3 : (r < 0.55 ? C.D2 : C.TD);
+      } else if (p === 2) {
+        // crest foam: shaded underneath and on the right, the back of the wave shows a teal streak
+        const under = !any(x, y + 1) || hollow[(y + 1) * W + x] || (x + 1 < W && hollow[y * W + x + 1]);
+        c = under ? C.FS : C.F;
+        if (!under && !isP(x - 1, y, 2) && !isP(x - 1, y, 0)) c = C.FS;
+        if (!under && rel[k] >= 3 && rel[k] <= 4 && isP(x, y + 3, 2) === false && isP(x - 3, y, 2) === false) c = C.TL;
+      } else c = (!any(x, y + 1)) ? C.FS : C.F;
+    } else if (ext[k]) { kind = 3; const d = ext[k]; c = d <= 2 ? C.D3 : d <= 5 ? C.D2 : C.D1; }
+    else { // outline
+      let hit = 0; for (let dy = -3; dy <= 3 && !hit; dy++) for (let dx = -3; dx <= 3; dx++) { if (Math.abs(dx) + Math.abs(dy) > 4) continue; const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H && body[yy * W + xx]) { hit = 1; break; } }
+      if (hit) { kind = 2; c = C.OUT; }
+    }
+    L.col[k] = c; L.kind[k] = kind; L.rel[k] = part[k] === 0 ? rel[k] : 0; L.face[k] = face[k];
+  }
+  // a glint on each big letter (upper left), the shine that makes it pop
+  LETTERS.forEach((Lt, li) => { if (Lt.ch === 'I') return; const lift = li < 5 ? liftA : liftB; const x = Lt.x + 4, y = Lt.y + Math.round(Lt.h * 0.36) + lift(Lt.x + 4);
+    for (const [dx, dy] of [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [0, 6]]) { const k = (y + dy) * W + x + dx; if (L.kind[k] === 1) L.col[k] = C.F; } });
+}
+buildSprite();
+
+// ---------- frame ----------
+const cv = document.getElementById('c'); cv.width = FW; cv.height = FH;
+const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+const art = document.createElement('canvas'); art.width = AW; art.height = AH; const actx = art.getContext('2d');
+const img = actx.createImageData(AW, AH); const buf = new Uint32Array(img.data.buffer);
+const OX = Math.round((AW - LW) / 2) + 3, OY = VERT ? 128 : 22;
+const SEA = OY + LH + (VERT ? 6 : 4);    // horizon just under the logo: the logo stands on the sea
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const ease = t => { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); };
+function px(x, y, c) { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < AW && y < AH) buf[y * AW + x] = c; }
+
+// timeline (ms)
+const T_RISE0 = 120, T_RISE1 = 800, T_BREAK0 = 800, T_BREAK1 = 1750, T_HIT = 1750, T_SETTLE = 2450;
+const FX0 = VERT ? 46 : -26, FX1 = LW + 12;
+const frontX = t => t < T_BREAK0 ? FX0 : FX0 + (FX1 - FX0) * clamp((t - T_BREAK0) / (T_BREAK1 - T_BREAK0), 0, 1) ** 1.12; // sprite coords
+const passT = x => T_BREAK0 + Math.pow(clamp((x - FX0) / (FX1 - FX0), 0, 1), 1 / 1.12) * (T_BREAK1 - T_BREAK0);
+
+function sky(t) {
+  for (let y = 0; y < AH; y++) {
+    let c;
+    if (y < SEA) { const k = y / SEA; c = k < 0.3 ? hex('#02040C') : k < 0.55 ? hex('#040815') : k < 0.78 ? hex('#060D1F') : hex('#08132A'); }
+    else { const k = y - SEA; c = k < 2 ? hex('#0B2A40') : k < 12 ? hex('#08203A') : k < 40 ? hex('#061830') : hex('#041122'); }
+    buf.fill(c, y * AW, y * AW + AW);
+  }
+  for (let i = 0; i < 60; i++) { const x = (rnd(i + 100) * AW) | 0, y = (rnd(i + 200) * SEA * 0.8) | 0; if ((((t / 450) | 0) + i) % 9 !== 0) px(x, y, rnd(i) < 0.2 ? hex('#2A3E66') : hex('#18243F')); }
+}
+function glow(t) { // a slow burst of dark teal rays behind the logo, comes up after the wave breaks
+  const on = clamp((t - T_BREAK0 - 200) / 700, 0, 1); if (on <= 0) return;
+  const gx = OX + LW / 2, gy = OY + LH * 0.5; const rot = t / 9000; const N = 14;
+  const RMAX = (VERT ? 210 : 260) * (0.6 + 0.4 * on);
+  for (let y = 0; y < SEA; y++) for (let x = 0; x < AW; x++) {
+    const dx = (x - gx), dy = (y - gy) * 1.25; const d = Math.hypot(dx, dy); if (d > RMAX) continue;
+    const a = Math.atan2(dy, dx) + rot; const ray = ((a / (Math.PI * 2) * N) % 1 + 1) % 1 < 0.5;
+    const f = d / RMAX;
+    let c = 0;
+    if (ray) c = f < 0.45 ? hex('#0B2B48') : f < 0.75 ? hex('#09213A') : hex('#07182C');
+    else if (f < 0.42) c = hex('#08203A');
+    if (d < 34) c = hex('#0B2B48');
+    if (c) buf[y * AW + x] = c;
+  }
+}
+function seaGlints(t) { // the sea: rows of rolling swells, small near the horizon, big near us, each with a foam lip
+  const rows = VERT ? 9 : 5;
+  for (let i = 0; i < rows; i++) {
+    const yb = SEA + 3 + Math.round(i * (VERT ? 6 : 5) + i * i * (VERT ? 1.6 : 1.4));
+    const amp = 1 + i * 0.7, wl = 14 + i * 7, sp = (0.6 + i * 0.25) * (i % 2 ? -1 : 1);
+    const cBody = i < 2 ? hex('#071A30') : i < 5 ? hex('#08213A') : hex('#0A2944');
+    const cLip = i < 2 ? hex('#0E3A55') : i < 5 ? hex('#12506A') : hex('#176A80');
+    const cFoam = i < 3 ? hex('#145A70') : hex('#2A8C98');
+    for (let x = 0; x < AW; x++) {
+      const ph = x / wl * Math.PI * 2 + t / 1000 * sp + i * 1.7; const s = Math.sin(ph);
+      const y0 = Math.round(yb - amp * s);
+      for (let y = y0; y < AH; y++) { const d = y - y0; px(x, y, d === 0 ? C.OUT : d < 2 ? cLip : cBody); }
+      if (s > 0.8 && i > 1) px(x, y0 + 1, cFoam);
+    }
+  }
+}
+function reflection() {}
+
+function drawLogo(t, sx, sy, final) {
+  if (!final && t < T_BREAK0) return;
+  const fx = final ? 1e9 : frontX(t);
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
+    const k = y * LW + x; let c = L.col[k]; if (!c) continue;
+    if (x > fx) continue;                      // not yet written by the wave
+    if (!final && L.kind[k] === 1 && L.face[k] < 9 && L.rel[k] > 0) {   // fresh letters are all foam, it drains to the lip
+      const age = t - passT(x); const lvl = 1 - ease(age / 520);
+      if (L.rel[k] < lvl) c = L.rel[k] > lvl - 0.07 ? C.FS : C.F;
+    }
+    px(sx + x, sy + y, c);
+  }
+  if (final || t < T_SETTLE) return;
+  // idle: a slow foam glint slides along the letters every 2.8 s
+  const ph = ((t - T_SETTLE) % 2800) / 2800; const g = -30 + ph * (LW + 60);
+  for (let y = 0; y < LH; y++) { const gx = g - (y - 80) * 0.35; for (let x = Math.max(0, gx - 2 | 0); x <= Math.min(LW - 1, gx + 2); x++) {
+    const k = y * LW + x; if (L.kind[k] === 1 && (L.col[k] === C.T || L.col[k] === C.TM)) px(sx + x, sy + y, Math.abs(x - gx) < 1 ? C.F : C.TL); } }
+}
+
+// the wave: a breaker rises at the left, its lip throws right across the word; the letters are written out of
+// its back (drawn over it) and the back drains away into the sea
+function waveGeo(t, sx, sy) {
+  if (t < T_RISE0 || t > T_SETTLE + 200) return null;
+  const rise = ease((t - T_RISE0) / (T_RISE1 - T_RISE0));
+  const fall = ease((t - T_BREAK1 + 60) / 560);
+  let FX = sx + frontX(t); if (t > T_BREAK1) FX += (t - T_BREAK1) * 0.1;
+  const crest0 = sy + 10; const Hh = (SEA - crest0) * rise * (1 - fall); if (Hh < 1) return null;
+  const crest = SEA - Hh;
+  const BW = 40 + Hh * 0.9 + (t > T_BREAK0 ? 0 : 0), R = Math.max(3, Math.min(28, Hh * 0.2)), FW = R * 1.5;
+  const topAt = x => {
+    if (x <= FX) { const u = clamp((FX - x) / BW, 0, 1); return crest + (SEA - crest) * Math.pow(u, 1.7); }
+    const u = clamp((x - FX) / FW, 0, 1); return crest + (SEA - crest) * (1 - Math.pow(1 - u, 2.2));
+  };
+  return { FX, crest, Hh, BW, R, FW, fall, topAt };
+}
+function drawWaveBody(t, g) {
+  if (!g) return; const { FX, BW, FW, topAt } = g;
+  const deep = hex('#09304C'), mid = hex('#0B4A68'), lite = hex('#0E6E84');
+  for (let x = Math.max(0, FX - BW - 2 | 0); x < Math.min(AW, FX + FW + 2); x++) {
+    const top = Math.round(topAt(x)); if (top >= SEA) continue;
+    for (let y = Math.max(0, top); y <= SEA; y++) { const d = y - top; let c;
+      if (x <= FX) {
+        c = d < 2 ? C.F : d < 4 ? C.FS : d < 10 ? lite : d < 30 ? mid : deep;
+        if (d > 5 && ((x * 3 + y * 7 + (t / 45 | 0) * 5) % 29 < 2)) c = lite;           // foam streaks running down the back
+        if (d > 3 && (((x - FX) * 0.5 + y + (t / 30 | 0)) % 23 | 0) === 0) c = C.FS;
+      } else c = (SEA - y) < 3 ? C.F : (x - FX) < 4 ? hex('#072540') : deep;              // the face, in the shadow of the lip
+      px(x, y, c); }
+    px(x, top - 1, C.OUT);
+  }
+}
+function drawLip(t, g) {
+  if (!g) return; const { FX, crest, R, FW, topAt, Hh } = g;
+  const cx = FX + FW * 0.45, cy = crest + R * 0.98;
+  // the barrel: the dark tube under the lip
+  for (let y = cy - R | 0; y < cy + R * 1.2; y++) for (let x = FX - 2 | 0; x < cx + R; x++) if ((x - cx) ** 2 + ((y - cy) * 0.9) ** 2 < (R * 0.95) ** 2 && y >= topAt(x) - 1) px(x, y, hex('#061A30'));
+  // the lip: foam thrown over the top and down the front, tucking back in
+  for (let th = Math.PI * 0.85; th > -Math.PI * 0.75; th -= 0.012) {
+    const s = (Math.PI * 0.85 - th) / (Math.PI * 1.6); const r = R * (1 - 0.5 * s); const tk = 1 + R * 0.34 * (1 - s * 0.75);
+    const hx = cx + Math.cos(th) * r, hy = cy - Math.sin(th) * r;
+    for (let j = -tk; j <= tk; j++) for (let i = -tk; i <= tk; i++) if (i * i + j * j <= tk * tk) px(hx + i, hy + j, (th < 0.2 && j > tk * 0.35) ? C.FS : C.F);
+    px(hx, hy - tk - 1, th > 0 ? C.OUT : 0) ;
+  }
+  // spindrift blown back off the crest
+  for (let i = 0; i < 30; i++) { const k = (t / 40 | 0) * 31 + i; const a = 0.3 + rnd(k) * 2.2, r = 4 + rnd(k * 3) * (R + 18);
+    px(cx - 6 - Math.cos(a) * r * 1.5, crest - 3 - Math.sin(a) * r * 0.55, rnd(k + 7) < 0.6 ? C.F : C.TL); }
+  if (g.fall > 0) for (let x = 0; x < AW; x++) { if (Math.sin(x / 5 + t / 90) > 0.2 && rnd(x + (t / 120 | 0)) < 0.7 * (1 - g.fall * 0.7)) { px(x, SEA, C.F); px(x, SEA + 1, C.FS); } }
+}
+
+// the hit: the wave slams the last E, spray bursts off it
+function drawSpray(t, sx, sy) {
+  const ex = sx + SPRAY0.x, ey = sy + SPRAY0.y; const age = t - T_HIT;
+  if (age > 0 && age < 1500) {
+    // a plume: big drops thrown up and forward, a few heavy blobs, then they fall back
+    for (let i = 0; i < 120; i++) {
+      const ang = -Math.PI * (0.1 + rnd(i) * 0.62); const sp = 60 + rnd(i + 50) * 230; const s = age / 1000;
+      if (age > 500 + rnd(i + 2) * 900) continue;
+      const x = ex + Math.cos(ang) * sp * s, y = ey + Math.sin(ang) * sp * s + 260 * s * s;
+      const sz = rnd(i + 7) < 0.25 ? 4 : rnd(i + 8) < 0.5 ? 3 : 2; const c = rnd(i + 11) < 0.7 ? C.F : C.T;
+      for (let j = 0; j < sz; j++) for (let k = 0; k < sz; k++) if (!(sz > 2 && (j == 0 || j == sz - 1) && (k == 0 || k == sz - 1))) px(x + k, y + j, c);
+      px(x, y + sz, C.OUT); px(x + 1, y + sz, C.OUT);
+    }
+    // a white burst ring at the moment of impact
+    if (age < 180) { const r = 4 + age / 9; for (let a = 0; a < Math.PI * 2; a += 0.08) { const k = age < 90 ? 2 : 1; for (let q = 0; q < k; q++) px(ex - 4 + Math.cos(a) * (r + q), ey + 4 + Math.sin(a) * (r + q) * 0.8, C.F); } }
+  }
+  if (t > T_SETTLE) { // idle: now and then a drop falls from the E's lip
+    const ph = ((t - T_SETTLE) % 2100) / 2100; const x = ex - 3, y = ey + 6 + Math.round(ph * ph * 30);
+    if (ph < 0.75) { px(x, y, C.F); px(x, y + 1, C.FS); px(x + 1, y, C.FS); }
+  }
+}
+
+function render(t) {
+  buf.fill(0);
+  if (ALPHA) { drawLogo(t, OX, OY, true); }
+  else {
+    const age = t - T_HIT; let sh = 0, dy = 0; if (age > 0 && age < 320) { sh = Math.round(2 * Math.sin(age / 16) * (1 - age / 320)); dy = age < 100 ? 1 : 0; }
+    const sx = OX + sh, sy = OY + dy;
+    sky(t); if (t > T_BREAK0) glow(t); seaGlints(t);
+    if (t > T_BREAK0 + 300) reflection(t, sx, sy);
+    const g = waveGeo(t, sx, sy); drawWaveBody(t, g); drawLogo(t, sx, sy, false); drawLip(t, g); drawSpray(t, sx, sy);
+    if (age > 0 && age < 70) for (let k = 0; k < buf.length; k++) if (buf[k] === hex('#02040C') || buf[k] === hex('#040815')) buf[k] = hex('#0B2A44'); // one teal flash, not white
+  }
+  actx.putImageData(img, 0, 0);
+  ctx.clearRect(0, 0, FW, FH);
+  ctx.drawImage(art, 0, 0, AW * S, AH * S);
+}
+window.LOGO = { render, AW, AH, S };
+if (TFIX !== null) { render(TFIX); window.READY = true; }
+else { const t0 = performance.now(); const loop = () => { render(performance.now() - t0); requestAnimationFrame(loop); }; loop(); window.READY = true; }
+</script></body></html>

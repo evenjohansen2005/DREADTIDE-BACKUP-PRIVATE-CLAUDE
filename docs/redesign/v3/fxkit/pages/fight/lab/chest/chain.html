@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE CHEST CHAIN</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#0B0A14;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;cursor:pointer}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:0 8px 6px;box-sizing:border-box}
+#bar .row{display:flex;gap:6px;justify-content:center;align-items:stretch;height:34px}
+#bar button,#bar select{font:inherit;font-size:22px;line-height:1;padding:0 10px 2px;background:#1A1830;color:#F4ECD8;border:3px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer;white-space:nowrap}
+#bar select{padding:0 4px}
+#bar button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -3px #E07A10,inset 0 2px #FFF0A8}
+#bar .lab{align-self:center;font-size:22px;color:#C9C2DE;text-shadow:2px 2px #05030A;padding:0 2px 0 8px}
+#bar button.go{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -3px #E07A10,inset 0 2px #FFF0A8;padding:0 18px 2px}
+#bar .sn{align-self:center;font-size:22px;color:#8A84A6;text-shadow:2px 2px #05030A;padding-left:10px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas>
+<div id="bar">
+ <div class="row">
+  <button class="cv on" data-v="V1">V1 CHAIN</button><button class="cv" data-v="V3">V3 TAP UP</button>
+  <span class="lab">PACE</span><button class="pc" data-p="FAST">FAST</button><button class="pc on" data-p="FULL">FULL</button>
+  <span class="lab">CHEST</span><button class="vt on" data-k="tier" data-v="A">A FLASH</button><button class="vt" data-k="tier" data-v="B">B CRACK</button>
+  <span class="lab">LIGHT</span><button class="vt on" data-k="rar" data-v="A">A LID</button><button class="vt" data-k="rar" data-v="B">B BURST</button>
+  <span class="lab">GRADE</span><button class="vt on" data-k="grade" data-v="A">A STAMP</button><button class="vt" data-k="grade" data-v="B">B REEL</button>
+ </div>
+ <div class="row">
+  <select id="fT"><option value="R">CHEST: RANDOM</option><option value="0">REGULAR</option><option value="1">GOLD</option><option value="2">DIAMOND</option><option value="3">RUBY</option><option value="4">DEEP-SEA</option><option value="5">KRAKEN'S</option></select>
+  <select id="fU"><option value="R">UPGRADES: RANDOM</option><option value="0">UPGRADES 0</option><option value="1">UPGRADES 1</option><option value="2">UPGRADES 2</option></select>
+  <select id="fR"><option value="R">RARITY: RANDOM</option><option value="0">COMMON</option><option value="1">UNCOMMON</option><option value="2">RARE</option><option value="3">EPIC</option><option value="4">LEGENDARY</option><option value="5">MYTHICAL</option><option value="6">CALAMITY</option></select>
+  <select id="fG"><option value="R">GRADE: RANDOM</option><option value="0">F</option><option value="1">E</option><option value="2">D</option><option value="3">C</option><option value="4">B</option><option value="5">A</option><option value="6">S</option></select>
+  <button class="go" id="open">OPEN</button><button class="go" id="open36">OPEN 36</button><span class="sn">sample numbers</span>
+ </div>
+</div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script>
+<script src="../swarm/m4-weapons/base.js"></script><script src="../swarm/m4-weapons/weapons.js"></script><script src="../swarm/m4-weapons/arts.js"></script>
+<script src="../art/seaking/sculpt.js"></script><script src="../art/seaking/kit.js"></script>
+<script src="chain.js"></script>
+</body></html>

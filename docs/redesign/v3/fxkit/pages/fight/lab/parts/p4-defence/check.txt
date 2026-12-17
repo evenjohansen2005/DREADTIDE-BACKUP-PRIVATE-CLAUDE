@@ -1,0 +1,46 @@
+1 sidestep: 60 s waves 7 kills 21 blows 45 taken 1066 saved 563 (35%) hp 654 withoutBuild 91 procs {"DODGE":13} firstProc 2.48s
+2 vanish: 60 s waves 7 kills 17 blows 39 taken 1048 saved 402 (28%) hp 655 withoutBuild 253 procs {"VANISH":4,"DODGE":5} firstProc 9.43s
+3 block: 60 s waves 7 kills 17 blows 42 taken 1309 saved 260 (17%) hp 364 withoutBuild 104 procs {"BLOCK":18} firstProc 2.5s
+4 parry: 60 s waves 7 kills 17 blows 41 taken 1327 saved 235 (15%) hp 336 withoutBuild 101 procs {"PARRY!":4} firstProc 2.45s
+5 armour: 60 s waves 6 kills 40 blows 66 taken 535 saved 692 (56%) hp 952 withoutBuild 260 procs {"ARMOUR":31} firstProc 2.43s
+6 lifesteal: 60 s waves 7 kills 22 blows 44 taken 1898 saved 561 (23%) hp 501 withoutBuild 120 procs {"LIFESTEAL":38} firstProc 2.78s
+7 bubble: 60 s waves 7 kills 21 blows 43 taken 1636 saved 1256 (43%) hp 853 withoutBuild 0 procs {"SHIELD":14,"SHIELD BROKEN":2} firstProc 4.25s
+8 thorns: 60 s waves 6 kills 40 blows 58 taken 1034 saved 0 (0%) hp 566 withoutBuild 566 procs {"THORNS":58} firstProc 2.12s
+9 secondwind: 60 s waves 5 kills 10 blows 27 taken 2202 saved 196 (8%) hp 1 withoutBuild 0 procs {"SECOND WIND":1,"IMMUNE":1} firstProc 15.65s
+10 crewsave: 60 s waves 5 kills 10 blows 26 taken 1178 saved 524 (31%) hp 302 withoutBuild 0 procs {"BRAKKA!":7} firstProc 2.5s
+11 brace: 60 s waves 3 kills 3 blows 21 taken 975 saved 824 (46%) hp 178 withoutBuild 0 procs {"BRACE!":4} firstProc 15.52s
+12 smoke: 60 s waves 8 kills 22 blows 44 taken 784 saved 1214 (61%) hp 905 withoutBuild 120 procs {"SMOKE":25} firstProc 3.17s
+13 water: 60 s waves 5 kills 10 blows 25 taken 1305 saved 414 (24%) hp 175 withoutBuild 0 procs {"SPLASH":25} firstProc 2.77s
+14 fire: 60 s waves 9 kills 56 blows 51 taken 762 saved 248 (25%) hp 1000 withoutBuild 752 procs {"SCORCH":51} firstProc 2.13s
+15 iron: 60 s waves 6 kills 39 blows 65 taken 996 saved 718 (42%) hp 604 withoutBuild 0 procs {"GRIT":32} firstProc 2.33s
+16 regen: 60 s waves 7 kills 20 blows 45 taken 1872 saved 882 (32%) hp 621 withoutBuild 0 procs {"REGEN":52} firstProc 3.03s
+17 cap: 60 s waves 3 kills 3 blows 23 taken 1097 saved 800 (42%) hp 63 withoutBuild 0 procs {"CAPPED":5} firstProc 15.62s
+18 cutshot: 60 s waves 6 kills 23 blows 27 taken 992 saved 895 (47%) hp 566 withoutBuild 0 procs {"CUT!":22} firstProc 2.62s
+19 lucky: 60 s waves 8 kills 22 blows 46 taken 1364 saved 319 (19%) hp 450 withoutBuild 131 procs {"LUCKY!":12} firstProc 2.47s
+20 ledger: 60 s waves 7 kills 21 blows 43 taken 1008 saved 2047 (67%) hp 1000 withoutBuild 0 procs {"RECEIPT":43,"SHIELD BROKEN":2} firstProc 2.5s
+21 wall: 60 s waves 5 kills 10 blows 26 taken 1147 saved 711 (38%) hp 1 withoutBuild 0 procs {"-9%":1,"-13%":1,"-11%":1,"-27%":1,"-39%":1,"-45%":2,"-49%":1,"-50%":12} firstProc 5.13s
+1 sidestep: kills 3 hurt 5 procs {"DODGE":1} saved 14 taken 138 heroHp 982 withoutBuild 968
+2 vanish: kills 2 hurt 4 procs {} saved 0 taken 103 heroHp 897 withoutBuild 897
+3 block: kills 2 hurt 4 procs {"BLOCK":3} saved 37 taken 73 heroHp 927 withoutBuild 890
+4 parry: kills 2 hurt 4 procs {"PARRY!":1} saved 44 taken 63 heroHp 937 withoutBuild 893
+5 armour: kills 5 hurt 8 procs {"ARMOUR":3} saved 85 taken 51 heroHp 949 withoutBuild 864
+6 lifesteal: kills 3 hurt 4 procs {"LIFESTEAL":3} saved 46 taken 164 heroHp 1000 withoutBuild 954
+7 bubble: kills 2 hurt 4 procs {"SHIELD":1} saved 38 taken 124 heroHp 914 withoutBuild 876
+8 thorns: kills 5 hurt 7 procs {"THORNS":7} saved 0 taken 114 heroHp 886 withoutBuild 886
+9 secondwind: kills 1 hurt 3 procs {} saved 0 taken 199 heroHp 221 withoutBuild 221
+10 crewsave: kills 1 hurt 3 procs {"BRAKKA!":1} saved 40 taken 131 heroHp 869 withoutBuild 829
+11 brace: kills 2 hurt 2 procs {} saved 0 taken 33 heroHp 1000 withoutBuild 1000
+12 smoke: kills 3 hurt 4 procs {"SMOKE":2} saved 65 taken 69 heroHp 1000 withoutBuild 935
+13 water: kills 0 hurt 3 procs {"SPLASH":3} saved 51 taken 117 heroHp 883 withoutBuild 832
+14 fire: kills 6 hurt 6 procs {"SCORCH":6} saved 28 taken 85 heroHp 915 withoutBuild 887
+15 iron: kills 4 hurt 9 procs {"GRIT":9} saved 46 taken 153 heroHp 847 withoutBuild 801
+16 regen: kills 3 hurt 4 procs {"REGEN":3} saved 54 taken 115 heroHp 1000 withoutBuild 946
+17 cap: kills 2 hurt 3 procs {} saved 0 taken 40 heroHp 1000 withoutBuild 1000
+18 cutshot: kills 3 hurt 2 procs {"CUT!":3} saved 116 taken 78 heroHp 922 withoutBuild 806
+19 lucky: kills 3 hurt 4 procs {"LUCKY!":1} saved 12 taken 94 heroHp 1000 withoutBuild 988
+20 ledger: kills 3 hurt 3 procs {"RECEIPT":3} saved 84 taken 56 heroHp 1000 withoutBuild 916
+21 wall: kills 0 hurt 3 procs {"-9%":1} saved 4 taken 168 heroHp 472 withoutBuild 468
+viewport 1280x720 fps 61
+viewport 844x390 fps 61
+people errors []
+pageerror 0 console-error 0 failed-request 0 []

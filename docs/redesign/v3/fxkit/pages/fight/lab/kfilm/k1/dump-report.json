@@ -1,0 +1,83 @@
+{
+ "dur": 38100,
+ "frames": 1143,
+ "boot_ms": 102,
+ "render_ms_median": 3.599999999627471,
+ "render_ms_p95": 16.09999999962747,
+ "render_ms_max": 39.700000000186265,
+ "pageErrors": [],
+ "failed": [],
+ "kfilmErrors": [],
+ "shots": [
+  {
+   "i": 1,
+   "t0": 0,
+   "t1": 4200,
+   "name": "1-2 ESTABLISHING + THE TELL (wide, tilt down; the eye opens)",
+   "serves": "STILLNESS, then THE TELL: one teal eye"
+  },
+  {
+   "i": 2,
+   "t0": 4200,
+   "t1": 7600,
+   "name": "3 THE STAKES (insert): six chests, every one starts at COMMON",
+   "serves": "see how much better the chest is than a regular one"
+  },
+  {
+   "i": 3,
+   "t0": 7600,
+   "t1": 11000,
+   "name": "4 THE GIFT (wide, the camera tilts up with the arm and down again)",
+   "serves": "the kraken must feel like a GIFT; the reward is the character"
+  },
+  {
+   "i": 4,
+   "t0": 11000,
+   "t1": 12900,
+   "name": "5 CLOSE-UP: the arm sets it down gently",
+   "serves": "a landing held; the subject fills the frame"
+  },
+  {
+   "i": 5,
+   "t0": 12900,
+   "t1": 14400,
+   "name": "6 REACTION x3 (cut-in panels)",
+   "serves": "the crew reacts"
+  },
+  {
+   "i": 6,
+   "t0": 14400,
+   "t1": 16800,
+   "name": "7 THE HELD BREATH (extreme close-up, the beak lock)",
+   "serves": "anticipation: a delay ramp; every chest starts at COMMON"
+  },
+  {
+   "i": 7,
+   "t0": 16800,
+   "t1": 22300,
+   "name": "8 THE CLIMB: COMMON -> LEGENDARY, all CERTAIN (one continuous shot)",
+   "serves": "we could really see it going up; each rung adds to the same chest"
+  },
+  {
+   "i": 8,
+   "t0": 22300,
+   "t1": 26100,
+   "name": "9 MYTHICAL 1 in 2 (wide): the kraken lends its arms; the sea and the moon answer",
+   "serves": "the slowdown for the real gamble; the world reacts"
+  },
+  {
+   "i": 9,
+   "t0": 26100,
+   "t1": 34500,
+   "name": "10-11 THE LONGEST BREATH (CALAMITY 1 in 10) -> CALAMITY: the sea breaks (one shot; the zoom step is under the impact frame)",
+   "serves": "the longest held breath; CALAMITY = the sea breaking"
+  },
+  {
+   "i": 10,
+   "t0": 34500,
+   "t1": 38100,
+   "name": "12 THE LID BURSTS OPEN: the weapon's light rises (hold)",
+   "serves": "the end of the climb is the lid opening; hold on the light"
+  }
+ ]
+}

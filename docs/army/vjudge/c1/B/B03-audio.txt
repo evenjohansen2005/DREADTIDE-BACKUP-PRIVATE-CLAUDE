@@ -1,0 +1,5 @@
+B03: length 8.3 s; loudness I:         -14.4 LUFS Peak:       -1.4 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.24- 5.18 s: The great wave, it looked at me and said my name.
+ 5.96- 6.56 s: Grade S.
+ 6.58- 8.24 s: [wave crashing]

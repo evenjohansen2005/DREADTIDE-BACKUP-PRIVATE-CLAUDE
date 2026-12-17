@@ -1,0 +1,7 @@
+SLICE 7: NEW: four full flows (storyboards)
+real game -> boss -> chest -> reveal -> back
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f1/STORYBOARD.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f2/STORYBOARD.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f3/STORYBOARD.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/f4/STORYBOARD.png

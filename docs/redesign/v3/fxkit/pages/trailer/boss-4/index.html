@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DREADTIDE - OLD BEACON (boss entrance)</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#010207;height:100%;overflow:hidden}
+canvas{display:block;image-rendering:pixelated;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../fight/lab/art/seaking/sculpt.js"></script>
+<script src="crab.js"></script>
+<script>
+// ?v=1 native vertical 1080x1920 (default 16:9 1280x720); ?t=<ms> freezes that frame (deterministic); ?fit=0 real size; no ?t = loops live
+const Q = new URLSearchParams(location.search);
+const cv = document.getElementById('c');
+function fit() { if (Q.get('fit') === '0') return; const k = Math.min(innerWidth / cv.width, innerHeight / cv.height, 1); cv.style.width = (cv.width * k) + 'px'; cv.style.height = (cv.height * k) + 'px'; }
+CRAB.setup({ canvas: cv, vertical: Q.get('v') === '1' }).then(() => {
+  fit(); addEventListener('resize', fit);
+  if (Q.has('t')) { CRAB.draw(+Q.get('t')); window.READY = true; }
+  else { const t0 = performance.now(); (function loop() { CRAB.draw((performance.now() - t0) % (CRAB.LEN + 1200)); requestAnimationFrame(loop); })(); window.READY = true; }
+}).catch(e => { console.error(e && e.stack || e); });
+</script>
+</body></html>

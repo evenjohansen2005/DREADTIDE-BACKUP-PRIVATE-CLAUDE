@@ -1,0 +1,11 @@
+B04 | 1.5 | 4 | 4 | 4 | N | N | N | 0.0-0.2 "CALAMITY CHEST" text pops onto a dark black hole | 0.5-1.9 black hole just spins, nothing else moves; 2.0-4.8 still deck, slow | -
+B05 | END | 8 | 8 | 8 | Y | Y | Y | 2.2-2.8 LUCK multiplier counts up fast (x12,694 to x36,366) | 12.5-13.4 "Coming soon" end card sits static for a second | this chest keeps upgrading?? how is the number that big, what is Dread Tide
+B06 | 5.8 | 7 | 6 | 6 | Y | N | N | 0.0-0.8 big number counts up over fireworks, "I pressed" text | 5.0-8.0 same still fish, caption repeats, nothing moves | the fish is the funniest thing I have seen today
+B07 | 9.0 | 7 | 7 | 7 | Y | Y | Y | 5.5-7.7 293,444 OVERKILL, crew swarm, "boss did not survive" | 8.0-13.6 Dread Tide end card held for ages | how do 10 skills work in one turn
+B08 | 6.5 | 6 | 7 | 6 | Y | Y | Y | 2.75-3.5 giant eye with teeth opens | 0.0-1.5 title card and whale barely move; end card 6.5+ | the whale ate the moon?? rate it 0/10 lol
+B09 | END | 8 | 8 | 7 | Y | Y | Y | 0.0-1.0 red eye plus multiplier climbing x3,518 to x36,366 | 6.0-7.0 same fishing frame held under caption | the eye is creepy, is this game out yet
+B01 | 5.5 | 6 | 5 | 6 | N | N | N | 1.0-2.0 spiral tunnel closes in on the chest | 2.0-5.0 dark black hole circle, almost no change | -
+B02 | 4.0 | 6 | 5 | 5 | N | N | N | 0.0-0.7 spiral vortex pulls the chest in | 2.5-5.0 black hole sits still while the line plays | -
+B03 | 4.5 | 6 | 6 | 6 | N | N | N | 0.5-1.0 rarity names flash fast (Legendary, Mythical) | 3.25-5.5 same sword glint, caption repeats with no new image | -
+TOP | B09 | strongest hook: creepy eye plus climbing multiplier in first second, clear payoff
+FIX | B04 | cut the dead black-hole hold at 1.5-3.5 and open on the explosion or the chest

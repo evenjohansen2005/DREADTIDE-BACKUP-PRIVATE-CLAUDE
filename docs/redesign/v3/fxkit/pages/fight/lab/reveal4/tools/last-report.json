@@ -1,0 +1,260 @@
+{
+ "regular-common": {
+  "dur": 12905.560000000001,
+  "marks": {
+   "rung": {
+    "0": 2870
+   },
+   "type": {
+    "0": 1520
+   },
+   "grade": {
+    "1": 7217.6,
+    "2": 7724.6
+   },
+   "open": 4300,
+   "weapon": 5560,
+   "seal": 9195.560000000001,
+   "end0": 9525.560000000001,
+   "end": 12745.560000000001
+  },
+  "holds": [],
+  "frames": 52,
+  "errors": []
+ },
+ "gold-rare": {
+  "dur": 22925.12,
+  "marks": {
+   "rung": {
+    "0": 4520,
+    "1": 6646,
+    "2": 9716
+   },
+   "type": {
+    "0": 1520,
+    "1": 3170
+   },
+   "grade": {
+    "1": 15875.4,
+    "2": 16570.9,
+    "3": 17354.14
+   },
+   "open": 12376,
+   "weapon": 13636,
+   "seal": 19125.12,
+   "end0": 19545.12,
+   "end": 22765.12
+  },
+  "holds": [],
+  "frames": 92,
+  "errors": []
+ },
+ "diamond-epic": {
+  "dur": 28710.76,
+  "marks": {
+   "rung": {
+    "0": 6310,
+    "1": 7524,
+    "2": 10374,
+    "3": 13770
+   },
+   "type": {
+    "0": 1520,
+    "1": 2950,
+    "2": 4410
+   },
+   "grade": {
+    "1": 20504.1,
+    "2": 21222.35,
+    "3": 22031.21,
+    "4": 22930.68
+   },
+   "open": 16760,
+   "weapon": 18020,
+   "seal": 24820.76,
+   "end0": 25330.76,
+   "end": 28550.76
+  },
+  "holds": [],
+  "frames": 115,
+  "errors": []
+ },
+ "kraken-mythical": {
+  "dur": 41895.75,
+  "marks": {
+   "rung": {
+    "0": 12600,
+    "1": 13670,
+    "2": 15110,
+    "3": 16510,
+    "4": 18030,
+    "5": 23060
+   },
+   "type": {
+    "5": 10800
+   },
+   "grade": {
+    "1": 32033.5,
+    "2": 32797.25,
+    "3": 33657.35,
+    "4": 34613.799999999996,
+    "5": 35666.6
+   },
+   "open": 27800,
+   "weapon": 29060,
+   "seal": 37715.75,
+   "end0": 38515.75,
+   "end": 41735.75
+  },
+  "holds": [
+   {
+    "t0": 2300,
+    "t1": 2800,
+    "name": "the sea goes still (held breath before the eye)"
+   },
+   {
+    "t0": 21390,
+    "t1": 21590,
+    "name": "MYTHICAL: the impact frame (the picture freezes in two tones of crimson)"
+   }
+  ],
+  "frames": 168,
+  "errors": []
+ },
+ "kraken-calamity": {
+  "dur": 49542.899999999994,
+  "marks": {
+   "rung": {
+    "0": 12600,
+    "1": 13670,
+    "2": 15110,
+    "3": 16510,
+    "4": 18030,
+    "5": 23060,
+    "6": 33270
+   },
+   "type": {
+    "5": 10800
+   },
+   "grade": {
+    "1": 39538.2,
+    "2": 40324.7,
+    "3": 41210.42,
+    "4": 42195.36,
+    "5": 43279.52
+   },
+   "calBreak": 30370,
+   "calBlack": 29060,
+   "calCrack": 30210,
+   "calWide": 32070,
+   "open": 35060,
+   "weapon": 36320,
+   "seal": 45362.899999999994,
+   "end0": 46162.899999999994,
+   "end": 49382.899999999994
+  },
+  "holds": [
+   {
+    "t0": 2300,
+    "t1": 2800,
+    "name": "the sea goes still (held breath before the eye)"
+   },
+   {
+    "t0": 21390,
+    "t1": 21590,
+    "name": "MYTHICAL: the impact frame (the picture freezes in two tones of crimson)"
+   },
+   {
+    "t0": 27860,
+    "t1": 29610,
+    "name": "CALAMITY: the black screen (only the heart of the chest beats; planned held breath)"
+   }
+  ],
+  "frames": 199,
+  "errors": []
+ },
+ "grade-F": {
+  "power": 2320,
+  "oneIn": 1114,
+  "dur": 36663.5
+ },
+ "grade-S": {
+  "power": 4930,
+  "oneIn": 6683,
+  "dur": 41894.75
+ },
+ "motion-kraken-calamity": {
+  "frames": 1487,
+  "dur": 49542.899999999994,
+  "holds": [
+   {
+    "t0": 2300,
+    "t1": 2800,
+    "name": "the sea goes still (held breath before the eye)"
+   },
+   {
+    "t0": 21390,
+    "t1": 21590,
+    "name": "MYTHICAL: the impact frame (the picture freezes in two tones of crimson)"
+   },
+   {
+    "t0": 27860,
+    "t1": 29610,
+    "name": "CALAMITY: the black screen (only the heart of the chest beats; planned held breath)"
+   }
+  ],
+  "marks": {
+   "rung": {
+    "0": 12600,
+    "1": 13670,
+    "2": 15110,
+    "3": 16510,
+    "4": 18030,
+    "5": 23060,
+    "6": 33270
+   },
+   "type": {
+    "5": 10800
+   },
+   "grade": {
+    "1": 39538.2,
+    "2": 40324.7,
+    "3": 41210.42,
+    "4": 42195.36,
+    "5": 43279.52
+   },
+   "calBreak": 30370,
+   "calBlack": 29060,
+   "calCrack": 30210,
+   "calWide": 32070,
+   "open": 35060,
+   "weapon": 36320,
+   "seal": 45362.899999999994,
+   "end0": 46162.899999999994,
+   "end": 49382.899999999994
+  }
+ },
+ "motion-regular-common": {
+  "frames": 388,
+  "dur": 12905.560000000001,
+  "holds": [],
+  "marks": {
+   "rung": {
+    "0": 2870
+   },
+   "type": {
+    "0": 1520
+   },
+   "grade": {
+    "1": 7217.6,
+    "2": 7724.6
+   },
+   "open": 4300,
+   "weapon": 5560,
+   "seal": 9195.560000000001,
+   "end0": 9525.560000000001,
+   "end": 12745.560000000001
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,165 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes breathe{from{opacity:.10}to{opacity:.42}}
+@keyframes fxrise{0%{transform:translate(0,0);opacity:0}8%{opacity:var(--o)}75%{opacity:var(--o)}100%{transform:translate(var(--x),-790px);opacity:0}}
+@keyframes fxfall{0%{transform:translate(0,0);opacity:0}8%{opacity:var(--o)}75%{opacity:var(--o)}100%{transform:translate(var(--x),790px);opacity:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05060E; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- ============ the place: the Devil Tree. Everything in it moves as one camera ============ -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 640px 330px; {{cam}}">
+    <img src="{{shrine}}" alt="" style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 765px">
+    <img src="{{skySrc}}" alt="" style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 765px; transition: opacity .4s; {{skyStyle}}">
+    <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; {{wash}}"></div>
+
+    <!-- every roll you have not used hangs here as a fruit nobody has tasted yet -->
+    <sc-for list="{{hang}}" as="g" hint-placeholder-count="22">
+      <div style="position: absolute; width: 0; height: 0; transform-origin: 0 0; pointer-events: none; {{g.wrap}}">
+        <div style="position: absolute; left: -1px; top: 0; width: 2px; background: linear-gradient(180deg, rgba(40,26,70,.2), #6B4FA0); {{g.vine}}"></div>
+        <div style="position: absolute; width: 384px; height: 384px; transform-origin: 0 0; {{g.fruit}}"></div>
+        <div style="position: absolute; width: 384px; height: 384px; transform-origin: 0 0; background: #CDB8FF; {{g.glow}}"></div>
+      </div>
+    </sc-for>
+
+    <div style="position: absolute; border-radius: 50%; pointer-events: none; animation: turn 16s linear infinite; {{rays}}"></div>
+
+    <sc-for list="{{lots}}" as="l" hint-placeholder-count="10">
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; {{l.halo}}"></div>
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; box-sizing: border-box; {{l.ring}}"></div>
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; box-sizing: border-box; {{l.shock}}"></div>
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; box-sizing: border-box; {{l.shock2}}"></div>
+      <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; transform-origin: 199px 238px; pointer-events: none; {{l.box}}">
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.a}}"></div>
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.b}}"></div>
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.g}}"></div>
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.h}}"></div>
+      </div>
+      <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; transform-origin: 199px 238px; pointer-events: none; {{l.item}}"></div>
+      <div style="position: absolute; pointer-events: none; {{l.nameStyle}}">{{l.name}}</div>
+    </sc-for>
+
+    <sc-for list="{{sparks}}" as="k" hint-placeholder-count="20"><div style="position: absolute; pointer-events: none; border-radius: 2px; {{k.style}}"></div></sc-for>
+  </div>
+
+  <!-- what the fruit is made of takes over the page -->
+  <div style="position: absolute; inset: 0; pointer-events: none; transition: opacity .3s; {{edge}}"></div>
+  <sc-for list="{{fx}}" as="p" hint-placeholder-count="40"><div style="position: absolute; pointer-events: none; {{p.wrap}}"><div style="{{p.dot}}"></div></div></sc-for>
+
+  <!-- tap anywhere while it climbs to hurry it -->
+  <button aria-label="Skip ahead" onClick="{{skip}}" style="position: absolute; left: 0; top: 0; width: 1280px; height: 648px; background: transparent; border: 0; cursor: pointer; {{skipStyle}}"></button>
+
+  <!-- title -->
+  <div style="position: absolute; left: 34px; top: 28px; pointer-events: none">
+    <div style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #B9C6E2">FRUIT ROLLS</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 32px; letter-spacing: 1px; color: #FFC440; -webkit-text-stroke: 4px #2A1406; paint-order: stroke fill; margin-top: 2px">THE DEVIL TREE</div>
+  </div>
+
+  <!-- what you fight with now -->
+  <div style="position: absolute; left: 26px; top: 150px; width: 250px; padding: 14px 16px 14px; border-radius: 18px; background: linear-gradient(180deg, rgba(10,14,32,.86), rgba(6,8,22,.9)); border: 1.5px solid; transform-origin: 20% 30%; {{myStyle}}">
+    <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; color: #A9BBDB">YOU FIGHT WITH</div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px">
+      <div style="width: 72px; height: 72px; flex: none; {{myCell}}"></div>
+      <div>
+        <div style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.05; letter-spacing: .5px">{{myName}}</div>
+        <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; margin-top: 3px; {{myRarStyle}}">{{myRar}}</div>
+      </div>
+    </div>
+    <sc-for list="{{myMoves}}" as="w" hint-placeholder-count="3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(160,185,230,.16)">
+        <span style="font-size: 13px; font-weight: 800">{{w.name}}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 700; color: #C9D6EC; text-align: right">{{w.pct}}</span>
+      </div>
+    </sc-for>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(160,185,230,.3)">
+      <span style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; color: #A9BBDB">YOUR BIGGEST HIT</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; color: #FFE7A0">{{myDmg}}</span>
+    </div>
+    <div style="margin-top: 6px; font-size: 11px; font-weight: 700; color: #8E9BB8">Stash: {{stashText}}</div>
+  </div>
+
+  <!-- the ladder: every step up is rarer; your own fruit is a line on it -->
+  <div style="position: absolute; left: 1000px; top: 132px; width: 262px; height: 456px; border-radius: 18px; background: linear-gradient(180deg, rgba(10,14,32,.72), rgba(6,8,22,.8)); border: 1px solid rgba(160,185,230,.22); pointer-events: none"></div>
+  <div style="position: absolute; left: 1018px; top: 146px; font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2.5px; color: #C9D6EC; pointer-events: none">HOW HIGH WILL IT CLIMB</div>
+  <div style="position: absolute; left: 1097px; top: 176px; width: 3px; height: 372px; background: rgba(160,185,230,.22); border-radius: 2px; pointer-events: none"></div>
+  <div style="position: absolute; left: 1097px; width: 3px; border-radius: 2px; pointer-events: none; {{railFill}}"></div>
+  <sc-for list="{{rungs}}" as="r" hint-placeholder-count="7">
+    <div style="position: absolute; left: 1091px; width: 14px; height: 14px; border-radius: 3px; box-sizing: border-box; pointer-events: none; {{r.gem}}"></div>
+    <div style="position: absolute; left: 1122px; pointer-events: none; {{r.label}}">
+      <div style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 1.5px; font-weight: 700">{{r.name}}</div>
+      <div style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #C9D6EC; margin-top: 2px">{{r.odds}}</div>
+    </div>
+    <div style="position: absolute; left: 1214px; width: 36px; text-align: right; font-family: 'Luckiest Guy', cursive; font-size: 17px; pointer-events: none; {{r.tallyStyle}}">{{r.tally}}</div>
+  </sc-for>
+  <div style="position: absolute; left: 1010px; width: 72px; height: 26px; border-radius: 8px 3px 3px 8px; border: 1.5px solid; background: rgba(8,10,24,.92); display: flex; align-items: center; justify-content: center; gap: 4px; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 1.5px; font-weight: 700; pointer-events: none; transform-origin: 100% 50%; {{yoursStyle}}">{{yoursText}} <span style="font-size: 9px">▸</span></div>
+
+  <!-- the readout while it climbs -->
+  <div style="position: absolute; left: 340px; top: 474px; width: 600px; text-align: center; pointer-events: none; {{rdStyle}}">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 52px; line-height: 1; letter-spacing: 2px; -webkit-text-stroke: 5px #0A0C1C; paint-order: stroke fill">{{rdWord}}</div>
+    <div style="font-family: Michroma, sans-serif; font-size: 13px; letter-spacing: 5px; margin-top: 4px; color: #fff">{{rdOdds}}</div>
+    <div style="font-family: Michroma, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 3px; margin-top: 8px; color: #EEF2F8; text-shadow: 0 0 8px #05060E, 0 1px 3px #05060E; {{rdNoteStyle}}">{{rdNote}}</div>
+  </div>
+
+  <!-- a weak one: named, and gone -->
+  <sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 340px; top: 474px; width: 600px; text-align: center; pointer-events: none; {{popStyle}}">
+      <div style="font-family: 'Luckiest Guy', cursive; font-size: 30px; letter-spacing: 1px; -webkit-text-stroke: 4px #0A0C1C; paint-order: stroke fill">{{popName}}</div>
+      <div style="font-size: 12.5px; font-weight: 800; color: #C9D6EC; margin-top: 2px; text-shadow: 0 1px 6px #05060E">{{popNote}}</div>
+    </div>
+  </sc-if>
+
+  <!-- the reveal: what it is, what it lets you do, what it does to your damage -->
+  <sc-if value="{{showCard}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 652px; top: 172px; height: 24px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 2.5px; font-weight: 700; color: #0A0C1C; pointer-events: none; {{pillStyle}}">{{pillText}}</div>
+    <div style="position: absolute; left: 650px; top: 204px; width: 340px; font-family: 'Luckiest Guy', cursive; line-height: 1; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 5px #0A0C1C; paint-order: stroke fill; white-space: nowrap; pointer-events: none; {{nameStyle}}">{{nameText}}</div>
+    <div style="position: absolute; left: 652px; top: 266px; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; color: #C9D6EC; pointer-events: none">MOVES YOU GET</div>
+    <sc-for list="{{moves}}" as="m" hint-placeholder-count="3">
+      <div style="position: absolute; left: 652px; width: 332px; height: 44px; padding: 0 14px 0 12px; box-sizing: border-box; border-radius: 4px 12px 12px 4px; background: linear-gradient(90deg, rgba(8,10,24,.92), rgba(8,10,24,.7)); display: flex; align-items: center; justify-content: space-between; pointer-events: none; {{m.style}}">
+        <div><div style="font-size: 16px; font-weight: 900; letter-spacing: .2px">{{m.name}}</div><div style="font-size: 10.5px; font-weight: 700; color: #A9BBDB">{{m.fx}}</div></div>
+        <div style="font-family: 'Luckiest Guy', cursive; -webkit-text-stroke: 3px #0A0C1C; paint-order: stroke fill; {{m.pctStyle}}">{{m.pct}}</div>
+      </div>
+    </sc-for>
+    <sc-if value="{{hasPassive}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 652px; width: 332px; box-sizing: border-box; padding: 7px 12px; border-radius: 10px; border: 1.5px dashed; background: rgba(8,10,24,.8); font-size: 11.5px; font-weight: 800; pointer-events: none; {{passiveStyle}}">{{passive}}</div>
+    </sc-if>
+    <div style="position: absolute; left: 652px; width: 356px; pointer-events: none; {{deltaStyle}}">
+      <div style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #C9D6EC; text-shadow: 0 1px 6px #05060E">YOUR BIGGEST HIT</div>
+      <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 2px">
+        <span style="font-family: 'Roboto Mono', monospace; font-size: 15px; font-weight: 700; color: #8E9BB8">{{oldDmg}}</span><span style="color: #8E9BB8">▸</span>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; -webkit-text-stroke: 4px #0A0C1C; paint-order: stroke fill; display: inline-block; {{newDmgStyle}}">{{newDmg}}</span>
+        <span style="height: 22px; padding: 0 9px; border-radius: 11px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 900; {{deltaPctStyle}}">{{deltaPct}}</span>
+      </div>
+      <div style="font-size: 11px; font-weight: 800; color: #C9D6EC; margin-top: 3px; text-shadow: 0 1px 6px #05060E">{{verdict}}</div>
+      <div style="display: flex; gap: 10px; margin-top: 10px; transition: opacity .2s; pointer-events: auto; {{btnStyle}}">
+        <button class="buy" aria-label="Eat it: use this fruit" onClick="{{eat}}" style="height: 42px; padding: 0 22px; border-radius: 13px; font-family: 'Luckiest Guy', cursive; font-size: 19px; letter-spacing: 1px; box-shadow: 0 5px 0 rgba(0,0,0,.45); {{eatStyle}}">EAT IT</button>
+        <button class="buy" aria-label="Keep it in your stash" onClick="{{stashIt}}" style="height: 42px; padding: 0 18px; border-radius: 13px; font-family: 'Luckiest Guy', cursive; font-size: 17px; letter-spacing: 1px; background: rgba(10,14,30,.85); color: #EEF2F8; border: 2px solid rgba(160,185,230,.5); box-shadow: 0 5px 0 rgba(0,0,0,.45)">STASH</button>
+        <button class="buy" aria-label="Toss it" onClick="{{toss}}" style="height: 42px; padding: 0 18px; border-radius: 13px; font-family: 'Luckiest Guy', cursive; font-size: 17px; letter-spacing: 1px; box-shadow: 0 5px 0 rgba(0,0,0,.45); {{tossStyle}}">TOSS</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- roll -->
+  <sc-if value="{{showRoll}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 0; top: 578px; width: 1280px; display: flex; justify-content: center; gap: 14px; pointer-events: none">
+      <button class="buy" aria-label="Roll one fruit" onClick="{{roll}}" style="pointer-events: auto; width: 230px; height: 58px; border-radius: 18px; border: 3px solid #2A1406; background: linear-gradient(180deg, #FFE27A, #FFB428 55%, #D98A10); color: #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: .95; letter-spacing: 2px; box-shadow: 0 7px 0 #7A4A08, 0 14px 30px rgba(0,0,0,.5); animation: pulse 1.6s ease-in-out infinite">ROLL<div style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2px; margin-top: 3px">{{treeText}}</div></button>
+      <sc-if value="{{show10}}" hint-placeholder-val="{{ true }}">
+        <button class="buy" aria-label="Roll ten fruits at once" onClick="{{roll10}}" style="pointer-events: auto; width: 180px; height: 58px; border-radius: 18px; border: 2.5px solid #FFC440; background: rgba(10,12,28,.88); color: #FFE7A0; font-family: 'Luckiest Guy', cursive; font-size: 24px; letter-spacing: 1.5px; box-shadow: 0 7px 0 rgba(0,0,0,.5), 0 14px 30px rgba(0,0,0,.5)">{{roll10Text}}</button>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 570px; width: 1280px; display: flex; justify-content: center">
+      <button class="buy" aria-label="Put ten more fruits on the tree" onClick="{{more}}" style="height: 54px; padding: 0 26px; border-radius: 16px; border: 2.5px solid #FFC440; background: rgba(10,12,28,.9); color: #FFE7A0; font-family: 'Luckiest Guy', cursive; font-size: 20px; letter-spacing: 1px">THE TREE IS BARE · PUT 10 BACK</button>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; inset: 0; background: #fff; pointer-events: none; {{flash}}"></div>
+

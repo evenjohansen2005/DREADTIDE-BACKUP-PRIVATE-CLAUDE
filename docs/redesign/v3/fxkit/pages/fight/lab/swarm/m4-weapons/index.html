@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M4 WEAPONS</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace;color:#DCE6FF}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#lab{display:block;width:16px;height:9px;image-rendering:pixelated;background:#1B2350}
+#bar{flex:none;height:clamp(52px,11vh,76px);display:flex;gap:6px;align-items:stretch;padding:4px 6px 6px;box-sizing:border-box;background:#0A0E20;border-top:3px solid #05070F}
+#bar button{font:inherit;font-size:clamp(20px,4.2vh,30px);line-height:1;background:#131C40;color:#DCE6FF;border:3px solid #05070F;box-shadow:inset 0 -4px #0A1024,inset 0 3px #24336A;cursor:pointer;padding:0 12px 3px;min-width:52px;white-space:nowrap}
+#bar button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -4px #E07A10,inset 0 3px #FFF0A8}
+#name{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 10px;border-left:10px solid var(--r,#8E9CBC);background:#101632;overflow:hidden}
+#name b{font-weight:normal;font-size:clamp(20px,4.4vh,32px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#FFE27A}
+#name i{font-style:normal;font-size:clamp(15px,2.9vh,22px);line-height:1.05;color:#C9D6F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#num{position:absolute;right:8px;top:6px;font-size:clamp(16px,3.4vh,26px);color:#C9D6F0;text-shadow:0 3px #05070F;pointer-events:none}
+#loadw{position:absolute;left:30%;top:50%;width:40%;height:12px;border:3px solid #0A1226;background:#131C40}#load{height:100%;width:0;background:#FFD23C}
+</style></head><body>
+<div id="app"><div id="view"><canvas id="lab" width="1280" height="720"></canvas><div id="num"></div><div id="loadw"><div id="load"></div></div></div>
+<div id="bar"><button id="prev">&lt;</button><div id="name"><b>M4 WEAPONS</b><i>loading</i></div><button id="all" class="on">ALL</button><button id="next">&gt;</button></div></div>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="base.js"></script><script src="weapons.js"></script><script src="arts.js"></script><script src="items_a.js"></script><script src="items_b.js"></script><script src="items_c.js"></script><script src="items_d.js"></script><script src="page.js"></script>
+</body></html>

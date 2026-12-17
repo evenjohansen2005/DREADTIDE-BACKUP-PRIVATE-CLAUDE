@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>reveal4 chest lab</title>
+<style>html,body{margin:0;background:#8a5a34;}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="chest.js"></script>
+<script>
+var c=document.getElementById('c'),g=c.getContext('2d');g.imageSmoothingEnabled=false;
+var q=new URLSearchParams(location.search),K=+(q.get('k')||3),only=q.get('t');
+g.fillStyle='#7a4e2c';g.fillRect(0,0,1280,720);g.fillStyle='#2a1f3d';g.fillRect(0,0,1280,150);
+var off=document.createElement('canvas');off.width=1280/K|0;off.height=720/K|0;var o=off.getContext('2d');
+var T=CHEST4.TYPES;
+if(only){var i=T.findIndex(function(t){return t.id===only});CHEST4.draw(o,only,off.width*0.27,off.height-6,{rar:+(q.get('r')||0)});CHEST4.draw(o,only,off.width*0.73,off.height-6,{open:1,rar:+(q.get('r')||0)});}
+else T.forEach(function(t,i){var x=(i+0.5)*off.width/6;CHEST4.draw(o,t.id,x,off.height/2-8,{rar:i});CHEST4.draw(o,t.id,x,off.height-6,{open:1,rar:i+1});});
+g.drawImage(off,0,0,off.width,off.height,0,0,off.width*K,off.height*K);
+window.DONE=true;
+</script></body></html>

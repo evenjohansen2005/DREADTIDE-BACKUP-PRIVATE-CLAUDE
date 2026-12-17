@@ -1,0 +1,200 @@
+{
+ "kind": "bossauto",
+ "dur": 39.825,
+ "clicks": 0,
+ "shots": 4,
+ "errs": [],
+ "fps": 59.67656373590584,
+ "final": {
+  "mode": "reward",
+  "island": 1,
+  "kills": 10,
+  "total": 0,
+  "clock": 38.51,
+  "hero": {
+   "hp": 360,
+   "max": 1000,
+   "atk": 100
+  },
+  "foe": {
+   "id": "brasswick",
+   "boss": true,
+   "hp": 0,
+   "max": 3300,
+   "state": "fight",
+   "phase": 2,
+   "bounty": 50000
+  },
+  "white": false,
+  "tell": false,
+  "superReady": false,
+  "gauge": 0,
+  "rally": null,
+  "hold": false,
+  "card": "reward",
+  "went": null,
+  "stats": {
+   "beli": 50000,
+   "taps": 0,
+   "parries": 0,
+   "supers": 3,
+   "tapSupers": 0,
+   "duds": 0,
+   "hitsTaken": 5,
+   "crew": 0,
+   "killClock": []
+  },
+  "bossTime": 32.78,
+  "bossTimes": [
+   32.78189999999981
+  ],
+  "lost": 0,
+  "speed": 1,
+  "beli": 2550000,
+  "next": false,
+  "opt": {
+   "hud": "A",
+   "tell": "D",
+   "pay": "C"
+  },
+  "warm": 0,
+  "peopleErrors": []
+ },
+ "ev": [
+  {
+   "t": 0,
+   "type": "start",
+   "x": "farm"
+  },
+  {
+   "t": 1.16,
+   "type": "mode:intro",
+   "x": "brasswick"
+  },
+  {
+   "t": 4.78,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 6.97,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 8.15,
+   "type": "hitTaken",
+   "x": 875
+  },
+  {
+   "t": 11.84,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 13.07,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 14.24,
+   "type": "hitTaken",
+   "x": 750
+  },
+  {
+   "t": 16.62,
+   "type": "mode:turn",
+   "x": "brasswick"
+  },
+  {
+   "t": 17.8,
+   "type": "phase2",
+   "x": null
+  },
+  {
+   "t": 20.54,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 21.83,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 23.06,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 24.28,
+   "type": "hitTaken",
+   "x": 594
+  },
+  {
+   "t": 28.5,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 29.68,
+   "type": "hitTaken",
+   "x": 438
+  },
+  {
+   "t": 30.35,
+   "type": "mode:rally",
+   "x": "brasswick"
+  },
+  {
+   "t": 30.35,
+   "type": "rallyBall",
+   "x": 0
+  },
+  {
+   "t": 32.24,
+   "type": "rallyBall",
+   "x": 1
+  },
+  {
+   "t": 33.53,
+   "type": "mode:boss",
+   "x": "brasswick"
+  },
+  {
+   "t": 33.53,
+   "type": "hitTaken",
+   "x": 360
+  },
+  {
+   "t": 34.85,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 35.25,
+   "type": "mode:finish",
+   "x": "brasswick"
+  },
+  {
+   "t": 37.18,
+   "type": "mode:reward",
+   "x": "brasswick"
+  },
+  {
+   "t": 37.18,
+   "type": "card",
+   "x": "reward"
+  },
+  {
+   "t": 37.18,
+   "type": "bossEnd",
+   "x": {
+    "mode": "reward",
+    "bossTime": 32.78,
+    "hero": 360,
+    "heroMax": 1000
+   }
+  }
+ ]
+}

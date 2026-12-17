@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fight sounds: synth vs generated</title>
+<style>
+ body { background: #1b1a22; color: #e9e4d8; font: 15px/1.4 system-ui, sans-serif; margin: 24px 32px; }
+ h1 { font-size: 22px; margin: 0 0 4px; } p { margin: 0 0 14px; color: #b8b2a4; max-width: 900px; }
+ table { border-collapse: collapse; } th, td { padding: 5px 10px; border-bottom: 1px solid #333040; text-align: left; vertical-align: middle; }
+ th { font-size: 13px; color: #a39c8c; font-weight: 600; } tr.grp td { padding-top: 16px; color: #f0c878; font-weight: 700; border-bottom: 1px solid #5a5040; }
+ button { font: 600 14px system-ui; padding: 6px 14px; border-radius: 6px; border: 1px solid #555066; background: #2b2836; color: #e9e4d8; cursor: pointer; min-width: 96px; }
+ button:hover { background: #3a3648; } button.wired { border-color: #f0c878; background: #3d3320; }
+ .tag { font-size: 12px; color: #f0c878; margin-left: 6px; } .m { font-size: 12px; color: #8f8878; } .what { color: #cfc8b8; }
+</style></head><body>
+<h1>Fight sounds: two takes of each</h1>
+<p>Left: made in code (synth). Right: made by ElevenLabs (generated). The gold button with WIRED is the one the fight page plays now. Numbers: loudness (LUFS) and true peak (dB) of the take as it is on disk; score = the measurement used to choose (lower is cleaner). Space or Enter on a focused button plays it again.</p>
+<table id="t"><thead><tr><th>Sound</th><th>What it is for</th><th>Synth</th><th>Generated</th></tr></thead><tbody></tbody></table>
+<script>
+var GROUPS = [
+ ['Our hits', { cutlass_1: 'captain cutlass hit 1', cutlass_2: 'captain cutlass hit 2', cutlass_3: 'captain cutlass hit 3', crit: 'critical hit', gun_1: 'crew gun pop 1', gun_2: 'crew gun pop 2', counter: 'counter (after a dodge)', fincut: 'finishing cut', dodge: 'dodge swish' }],
+ ['Enemies', { enemyhit_1: 'enemy hits us 1', enemyhit_2: 'enemy hits us 2', enemyhit_3: 'enemy hits us 3', enemydeath_1: 'enemy death 1 (poof)', enemydeath_2: 'enemy death 2 (whistle + pop)', enemydeath_3: 'enemy death 3 (bloop + poof)' }],
+ ['Skills (cards)', { band_sweep: 'skill band sweep', sig_keel: 'card: Keel', sig_smoke: 'card: Smoke', sig_moon: 'card: Moon', sig_sky: 'card: Sky (ultimate)' }],
+ ['Boss', { boss_land: 'boss lands', boss_swing_1: 'boss swing 1', boss_swing_2: 'boss swing 2', boss_impact_1: 'boss impact 1', boss_impact_2: 'boss impact 2', boss_chainthrow_1: 'chain throw 1', boss_chainthrow_2: 'chain throw 2', boss_yank_1: 'chain yank 1', boss_yank_2: 'chain yank 2', boss_drag_1: 'chain drag 1', boss_drag_2: 'chain drag 2', boss_slamcharge: 'slam charge', boss_slamimpact: 'slam hit', boss_roar2: 'roar (stage 2)', boss_roar3: 'roar (stage 3)', death_cut: 'boss death: cut', death_pieces: 'boss death: pieces', death_splash: 'boss death: splash', thunder1: 'thunder near', thunder2: 'thunder far' }],
+ ['Rewards and frame', { heal: 'heal', coin: 'coin', cleared: 'wave clear', levelup: 'level up', defeat: 'defeat', click: 'button click' }]
+];
+var ac = null, cache = {};
+function playFile(url) {
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+  (cache[url] = cache[url] || fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return ac.decodeAudioData(b); }))
+    .then(function (buf) { var s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.8; s.buffer = buf; s.connect(g); g.connect(ac.destination); s.start(); });
+}
+function cell(n, kind, m, wired) {
+  var td = document.createElement('td'); if (!m) { td.innerHTML = '<span class="m">none</span>'; return td; }
+  var b = document.createElement('button'); b.textContent = 'PLAY ' + (kind === 'synth' ? 'SYNTH' : 'GEN'); if (wired) b.className = 'wired';
+  b.onclick = function () { playFile('snd/v2/' + kind + '/' + n + '.mp3'); }; td.appendChild(b);
+  if (wired) { var t = document.createElement('span'); t.className = 'tag'; t.textContent = 'WIRED'; td.appendChild(t); }
+  var s = document.createElement('div'); s.className = 'm'; s.textContent = m.LUFS + ' LUFS, ' + m.TP + ' dBTP, score ' + m.score; td.appendChild(s); return td;
+}
+fetch('snd/v2/measure.json').then(function (r) { return r.json(); }).then(function (M) {
+  var tb = document.querySelector('#t tbody');
+  GROUPS.forEach(function (g) {
+    var tr = document.createElement('tr'); tr.className = 'grp'; tr.innerHTML = '<td colspan="4"></td>'; tr.firstChild.textContent = g[0]; tb.appendChild(tr);
+    Object.keys(g[1]).forEach(function (n) { var r = M.sounds[n]; if (!r) return; var row = document.createElement('tr');
+      var a = document.createElement('td'); a.textContent = n; var b = document.createElement('td'); b.className = 'what'; b.textContent = g[1][n] + ' (' + r.len_s + ' s)';
+      row.appendChild(a); row.appendChild(b); row.appendChild(cell(n, 'synth', r.synth, r.wired === 'synth')); row.appendChild(cell(n, 'el', r.el, r.wired === 'el')); tb.appendChild(row); });
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,554 @@
+{
+ "kraken-calamity-9x16": {
+  "opts": {
+   "event": "none",
+   "variantKind": "none",
+   "stage": 15,
+   "seed": 7,
+   "clean": true,
+   "type": 5,
+   "rarity": 6,
+   "grade": 5,
+   "breathe": false
+  },
+  "frames": 1342,
+  "seconds": 44.73,
+  "size": "1080x1920",
+  "fps": 30,
+  "dur": 42726,
+  "luck": 26021529.547664944,
+  "oneIn": 80000,
+  "power": 11760,
+  "weapon": "THE GREAT WAVE",
+  "marks": {
+   "rung": {
+    "0": 8080,
+    "1": 9196,
+    "2": 10656,
+    "3": 12076,
+    "4": 13930,
+    "5": 18370,
+    "6": 30910
+   },
+   "type": {
+    "5": 6680
+   },
+   "grade": {
+    "1": 35368,
+    "2": 35792,
+    "3": 36260.8,
+    "4": 36774.4,
+    "5": 37332.8
+   },
+   "resolve": {
+    "5": 16880,
+    "6": 22590
+   },
+   "gresolve": {
+    "1": 35148,
+    "2": 35572,
+    "3": 36040.8,
+    "4": 36554.4,
+    "5": 37112.8,
+    "6": 37716
+   },
+   "beats": [
+    [
+     "kluck",
+     2.355647516939017,
+     5360
+    ],
+    [
+     "kluck",
+     9.2,
+     5530
+    ],
+    [
+     "kluck",
+     42.59259259259259,
+     5700
+    ],
+    [
+     "kluck",
+     221.31760318935656,
+     5870
+    ],
+    [
+     "kluck",
+     1346.8960404420873,
+     6040
+    ],
+    [
+     "kluck",
+     36366.19309193636,
+     6210
+    ],
+    [
+     "word",
+     0,
+     7700
+    ],
+    [
+     "charge",
+     1,
+     8080
+    ],
+    [
+     "word",
+     1,
+     8620
+    ],
+    [
+     "charge",
+     2,
+     9580
+    ],
+    [
+     "word",
+     2,
+     10080
+    ],
+    [
+     "charge",
+     3,
+     11040
+    ],
+    [
+     "word",
+     3,
+     11500
+    ],
+    [
+     "charge",
+     4,
+     12460
+    ],
+    [
+     "word",
+     4,
+     13230
+    ],
+    [
+     "charge",
+     5,
+     15980
+    ],
+    [
+     "luck",
+     102859.12696499033,
+     18015
+    ],
+    [
+     "word",
+     5,
+     17230
+    ],
+    [
+     "charge",
+     6,
+     20590
+    ],
+    [
+     "word",
+     6,
+     28310
+    ],
+    [
+     "luck",
+     3252691.193458118,
+     29335
+    ],
+    [
+     "punch",
+     6,
+     30410
+    ],
+    [
+     "luck",
+     26021529.547664944,
+     33385
+    ],
+    [
+     "shrink",
+     6,
+     34140
+    ],
+    [
+     "temper",
+     6,
+     34380
+    ]
+   ],
+   "breathe": false,
+   "kill": 400,
+   "calBreak": 24100,
+   "calBlack": 23320,
+   "calCrack": 24000,
+   "calDive": 25600,
+   "calWide": 27410,
+   "open": 31900,
+   "weapon": 33480,
+   "seal": 38516,
+   "end0": 39056,
+   "card": 39676,
+   "luckLand": 40736,
+   "end": 42576
+  },
+  "holds": [
+   {
+    "t0": 12680,
+    "t1": 13080,
+    "name": "LEGENDARY: the face (a full-screen cut-in, 0.4 s)"
+   },
+   {
+    "t0": 16880,
+    "t1": 17080,
+    "name": "MYTHICAL: the impact frame (the picture freezes in two tones of crimson)"
+   },
+   {
+    "t0": 22820,
+    "t1": 23580,
+    "name": "CALAMITY: the black screen (0.76 s; only the heart of the chest, beating twice)"
+   }
+  ],
+  "calm": [
+   {
+    "step": "COMMON",
+    "word": 7700,
+    "landed": 7890,
+    "next": "charge@8080",
+    "calm": 190
+   },
+   {
+    "step": "UNCOMMON",
+    "word": 8620,
+    "landed": 8810,
+    "next": "charge@9580",
+    "calm": 770
+   },
+   {
+    "step": "RARE",
+    "word": 10080,
+    "landed": 10270,
+    "next": "charge@11040",
+    "calm": 770
+   },
+   {
+    "step": "EPIC",
+    "word": 11500,
+    "landed": 11690,
+    "next": "charge@12460",
+    "calm": 770
+   },
+   {
+    "step": "LEGENDARY",
+    "word": 13230,
+    "landed": 13420,
+    "next": "charge@15980",
+    "calm": 2560
+   },
+   {
+    "step": "MYTHICAL",
+    "word": 17230,
+    "landed": 18015,
+    "next": "charge@20590",
+    "calm": 2575
+   },
+   {
+    "step": "CALAMITY",
+    "word": 28310,
+    "landed": 29335,
+    "next": "punch@30410",
+    "calm": 1075
+   },
+   {
+    "step": "PEAK CALAMITY + x26,021,529",
+    "landed": 33385,
+    "next": "shrink@34140",
+    "calm": 755
+   },
+   {
+    "step": "KRAKEN'S LUCK ladder (6 values)",
+    "first": 5360,
+    "each": 170
+   }
+  ],
+  "note": "times in ms of film time; calm = ms from a new rarity settled (word slam 190 ms) or its LUCK landed to the next beat (tools/beats.js); marks.beats = [kind, value, ms]"
+ },
+ "kraken-calamity-9x16-breathe": {
+  "opts": {
+   "event": "none",
+   "variantKind": "none",
+   "stage": 15,
+   "seed": 7,
+   "clean": true,
+   "type": 5,
+   "rarity": 6,
+   "grade": 5,
+   "breathe": true
+  },
+  "frames": 1406,
+  "seconds": 46.87,
+  "size": "1080x1920",
+  "fps": 30,
+  "dur": 44836,
+  "luck": 26021529.547664944,
+  "oneIn": 80000,
+  "power": 11760,
+  "weapon": "THE GREAT WAVE",
+  "marks": {
+   "rung": {
+    "0": 9730,
+    "1": 11156,
+    "2": 12616,
+    "3": 14036,
+    "4": 15890,
+    "5": 20330,
+    "6": 32870
+   },
+   "type": {
+    "5": 8330
+   },
+   "grade": {
+    "1": 37478,
+    "2": 37902,
+    "3": 38370.8,
+    "4": 38884.4,
+    "5": 39442.8
+   },
+   "resolve": {
+    "5": 18840,
+    "6": 24550
+   },
+   "gresolve": {
+    "1": 37258,
+    "2": 37682,
+    "3": 38150.8,
+    "4": 38664.4,
+    "5": 39222.8,
+    "6": 39826
+   },
+   "beats": [
+    [
+     "kluck",
+     2.355647516939017,
+     5360
+    ],
+    [
+     "kluck",
+     9.2,
+     5860
+    ],
+    [
+     "kluck",
+     42.59259259259259,
+     6360
+    ],
+    [
+     "kluck",
+     221.31760318935656,
+     6860
+    ],
+    [
+     "kluck",
+     1346.8960404420873,
+     7360
+    ],
+    [
+     "kluck",
+     36366.19309193636,
+     7860
+    ],
+    [
+     "word",
+     0,
+     9350
+    ],
+    [
+     "charge",
+     1,
+     10040
+    ],
+    [
+     "word",
+     1,
+     10580
+    ],
+    [
+     "charge",
+     2,
+     11540
+    ],
+    [
+     "word",
+     2,
+     12040
+    ],
+    [
+     "charge",
+     3,
+     13000
+    ],
+    [
+     "word",
+     3,
+     13460
+    ],
+    [
+     "charge",
+     4,
+     14420
+    ],
+    [
+     "word",
+     4,
+     15190
+    ],
+    [
+     "charge",
+     5,
+     17940
+    ],
+    [
+     "luck",
+     102859.12696499033,
+     19975
+    ],
+    [
+     "word",
+     5,
+     19190
+    ],
+    [
+     "charge",
+     6,
+     22550
+    ],
+    [
+     "word",
+     6,
+     30270
+    ],
+    [
+     "luck",
+     3252691.193458118,
+     31295
+    ],
+    [
+     "punch",
+     6,
+     32370
+    ],
+    [
+     "luck",
+     26021529.547664944,
+     35345
+    ],
+    [
+     "shrink",
+     6,
+     36250
+    ],
+    [
+     "temper",
+     6,
+     36490
+    ]
+   ],
+   "breathe": true,
+   "kill": 400,
+   "calBreak": 26060,
+   "calBlack": 25280,
+   "calCrack": 25960,
+   "calDive": 27560,
+   "calWide": 29370,
+   "open": 33860,
+   "weapon": 35440,
+   "seal": 40626,
+   "end0": 41166,
+   "card": 41786,
+   "luckLand": 42846,
+   "end": 44686
+  },
+  "holds": [
+   {
+    "t0": 14640,
+    "t1": 15040,
+    "name": "LEGENDARY: the face (a full-screen cut-in, 0.4 s)"
+   },
+   {
+    "t0": 18840,
+    "t1": 19040,
+    "name": "MYTHICAL: the impact frame (the picture freezes in two tones of crimson)"
+   },
+   {
+    "t0": 24780,
+    "t1": 25540,
+    "name": "CALAMITY: the black screen (0.76 s; only the heart of the chest, beating twice)"
+   }
+  ],
+  "calm": [
+   {
+    "step": "COMMON",
+    "word": 9350,
+    "landed": 9540,
+    "next": "charge@10040",
+    "calm": 500
+   },
+   {
+    "step": "UNCOMMON",
+    "word": 10580,
+    "landed": 10770,
+    "next": "charge@11540",
+    "calm": 770
+   },
+   {
+    "step": "RARE",
+    "word": 12040,
+    "landed": 12230,
+    "next": "charge@13000",
+    "calm": 770
+   },
+   {
+    "step": "EPIC",
+    "word": 13460,
+    "landed": 13650,
+    "next": "charge@14420",
+    "calm": 770
+   },
+   {
+    "step": "LEGENDARY",
+    "word": 15190,
+    "landed": 15380,
+    "next": "charge@17940",
+    "calm": 2560
+   },
+   {
+    "step": "MYTHICAL",
+    "word": 19190,
+    "landed": 19975,
+    "next": "charge@22550",
+    "calm": 2575
+   },
+   {
+    "step": "CALAMITY",
+    "word": 30270,
+    "landed": 31295,
+    "next": "punch@32370",
+    "calm": 1075
+   },
+   {
+    "step": "PEAK CALAMITY + x26,021,529",
+    "landed": 35345,
+    "next": "shrink@36250",
+    "calm": 905
+   },
+   {
+    "step": "KRAKEN'S LUCK ladder (6 values)",
+    "first": 5360,
+    "each": 500
+   }
+  ],
+  "note": "times in ms of film time; calm = ms from a new rarity settled (word slam 190 ms) or its LUCK landed to the next beat (tools/beats.js); marks.beats = [kind, value, ms]"
+ }
+}

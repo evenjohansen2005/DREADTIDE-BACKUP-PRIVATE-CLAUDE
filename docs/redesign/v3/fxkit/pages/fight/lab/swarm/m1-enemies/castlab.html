@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M1 cast lab</title><style>body{margin:0;background:#1B2350}canvas{image-rendering:pixelated}</style></head><body>
+<canvas id="c" width="1800" height="1200"></canvas>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script><script src="m1_cast.js"></script>
+<script>
+PEOPLE.ready(function () { M1CAST.install(); var c = document.getElementById('c'), g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.font = '14px monospace';
+  var list = M1CAST.list.filter(function (f) { return !f.own; }), anims = (location.search.match(/a=([a-z_,0-9]+)/) || [0, 'idle'])[1].split(','), k = 2, cols = 7;
+  var sc = document.createElement('canvas'); sc.width = 120; sc.height = 100; var s = sc.getContext('2d'); s.imageSmoothingEnabled = false;
+  list.forEach(function (f, i) { var x = (i % cols) * 250, y = Math.floor(i / cols) * 290; var h = PEOPLE.enemy(f.id);
+    anims.forEach(function (an, j) { var p = an.split('_'), a = p[0], t = +(p[1] || 1); s.clearRect(0, 0, 120, 100); PEOPLE.draw(s, h, 60, 90, { anim: a, tick: t, flip: true }); g.drawImage(sc, 0, 0, 120, 100, x + j * 120, y + 20, 120 * k / (anims.length > 1 ? 2 : 1), 100 * k / (anims.length > 1 ? 2 : 1)); });
+    g.fillStyle = f.elite ? '#C9A0FF' : '#FFD23C'; g.fillText(f.name, x + 4, y + 14); });
+  window.DONE = PEOPLE.errors.slice(); });
+</script></body></html>

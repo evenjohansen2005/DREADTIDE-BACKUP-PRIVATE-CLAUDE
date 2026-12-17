@@ -1,0 +1,9 @@
+# L3 THE ANCHOR-T (brief 196, direction 3), 2026-12-16
+
+**What:** DREADTIDE in chunky gold pixel letters on a gentle arc. The T of TIDE is a teal anchor-sword stabbed through the baseline into the sea. Glowing teal cracks run out from the cut through every letter. A dark burst of rays sits behind the word.
+**Reveal (3.3 s):** a teal pool glows on the water while the anchor drops (0-380 ms). Then the SLAM: a flash, a shake and a thick teal shockwave ring. Letters pop out from the impact (white flash, then a bounce) and the cracks race outward. Everything is in place by about 1.3 s. **Idle:** a bright pulse runs along the cracks, a glint sweeps down the anchor, the rays breathe, ripples roll out and motes drift.
+**Art resolution:** 320x180 (16:9) and 270x480 (9:16), scaled 4x nearest-neighbour to 1280x720 and 1080x1920. The letters are hand-built polygons, rasterised with no anti-aliasing (no font). Each has a 2-3 art px navy outline, a 4-6 px extrusion and a banded bevel.
+**Palette:** two lights. LEGENDARY gold (#FFD23C ramp, #FFF4B8 down to #FF8C1A) for the letters, and CALAMITY teal + foam (#19D3C5, #8FF5EA, #E8FFF9) for the anchor and cracks. Outline navy #060A18; sea and sky navy.
+**Files:** index.html (`?v=1`, `?t=ms`, `?alpha=1`), logo-16x9.png, logo-9x16.png, logo-alpha.png, reveal-16x9.mp4, reveal-9x16.mp4, sheet.png. `node shoot.js` regenerates all of them.
+**Proud of:** reads in one second at a 270x480 thumbnail. The anchor IS the T, so the symbol and the name are the same thing. The slam is a real anticipation, hit, hold.
+**Weak (honest):** the R is the weakest letter (small bowl). The cracks are 2-3 art px and read as scratches more than light at a glance. In 9:16 the anchor sits at the far left of TIDE, so the frame leans left. The glow in logo-alpha.png is translucent teal: it looks pale on a white background. The sea in the bottom 40% of the vertical frame is empty.

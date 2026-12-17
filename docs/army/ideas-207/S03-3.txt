@@ -1,0 +1,100 @@
+G06-02 | 4 | N | Cheesy gag, flat delivery
+G11-31 | 6 | Y | Big fish hook, funny deadpan
+G09-48 | 6 | Y | Sketch-to-whale transform satisfies
+G15-40 | 4 | N | Math quiz, boring
+G03-44 | 5 | Y | Overflow glitch is weird
+G12-45 | 6 | Y | Logo into vortex, instant spectacle
+G10-19 | 5 | Y | Rainbow flash pretty, rate format stale
+G16-01 | 5 | Y | Warden behind lookout, decent gag
+G05-19 | 6 | Y | Creeping fog and ticking clock
+G16-36 | 5 | Y | Bell shockwave neat, premise thin
+G10-43 | 5 | Y | Crash looks good, testing format stale
+G10-14 | 2 | N | Promo, begs for follows
+G16-12 | 6 | Y | Island with a judging face
+G13-08 | 5 | Y | Gold into dark hole, lore slow
+G02-28 | 6 | Y | Lantern Maw therapy skit, odd and funny
+G11-20 | 4 | N | Slow, nothing moves
+G12-04 | 5 | N | Creaking chest tiers, slow
+G05-11 | 7 | Y | Mystery door, leak feel hooks
+G14-30 | 4 | N | Chests look the same
+G10-04 | 7 | Y | Screen cracks then black, payoff fast
+G12-49 | 3 | N | Sliders, nothing happens
+G05-07 | 5 | N | Creepy but vague
+G03-40 | 4 | N | Abstract, no payoff
+G06-33 | 7 | Y | Red eye opening, clean and creepy
+G04-20 | 5 | Y | Glowing fruit pretty, weak line
+G05-16 | 6 | Y | Eye turns to camera, real hook
+G03-13 | 3 | N | Shop list, boring
+G17-30 | 7 | Y | Wave swallows screen, big stamp
+G15-28 | 3 | N | Confusing, dull
+G02-21 | 6 | Y | Fish through the crack, funny
+G02-09 | 7 | Y | Giant glowing monster under black sky
+G19-19 | 4 | N | Reaction only, nothing happens
+G11-40 | 5 | Y | Label flip fun, format tired
+G17-27 | 6 | Y | Bamboo rod vs giant, funny
+G15-48 | 3 | N | Comment reply, meh
+G16-43 | 5 | N | Tides reverse, ok but flat
+G04-13 | 4 | N | Light trails, meh
+G03-49 | 5 | Y | Ghost ship rising, fine
+G19-23 | 5 | N | Creepy but no visual event
+G07-22 | 3 | N | Pearl counter, boring
+G13-39 | 5 | N | Weapon reveal, dull
+G01-02 | 6 | Y | Card flip and fruit glow, fun
+G08-33 | 7 | Y | Eclipse versus, bold
+G17-18 | 4 | N | Testing format, weak
+G14-49 | 5 | Y | Damage slam good, backstory weak
+G19-30 | 4 | N | Reaction only
+G11-03 | 5 | N | Tier rate, fine
+G04-22 | 5 | Y | Gag reveal, quick
+G05-37 | 4 | N | Two names, no spark
+G05-06 | 6 | Y | Spot the ghost, creepy hook
+G09-31 | 3 | N | Black screen, boring
+G04-24 | 5 | Y | Shadow tugging line is tense
+G18-28 | 5 | Y | Teeth growing, odd and fun
+G15-44 | 6 | Y | Eclipse silhouette, creepy
+G14-23 | 5 | Y | Sparkly fish trio
+G08-43 | 4 | N | Wave cards, dull
+G11-46 | 6 | Y | Lights blink on in the dark
+G10-23 | 3 | N | Waiting, nothing shown
+G02-40 | 3 | N | Dry, nothing happens
+G13-09 | 6 | Y | Still boss, eerie slow turn
+G20-35 | 5 | Y | Cook gag, funny background
+G15-47 | 3 | N | Logo rate, meh
+G03-43 | 5 | N | Counter stacking, ok
+G03-26 | 4 | N | Number reveal, flat
+G09-42 | 5 | Y | Hard cut between bosses, ok
+G09-27 | 6 | Y | Eclipse in dusk sky, dev twist
+G15-43 | 5 | N | Satisfying reel, meh
+G20-24 | 6 | Y | Coins floating to lid, creepy
+G15-50 | 4 | N | Vague
+G10-07 | 6 | Y | Gold burst, satisfying
+G20-30 | 6 | Y | Six tiers, clear colour change
+G16-27 | 4 | N | Boot joke, weak
+G06-28 | 5 | N | Eh, meh
+G10-44 | 7 | Y | Boss on fishing line, big and funny
+G12-37 | 3 | N | Counting loop, dull
+G18-16 | 4 | N | Testing format, dark screen
+G16-22 | 6 | Y | Eye behind him, wave gag
+G08-13 | 5 | Y | Ranked list, crack ends it
+G09-38 | 6 | Y | Glow fills frame, rewind nice
+G02-01 | 5 | Y | Odd narrator, maw rising
+G12-44 | 6 | Y | Ghost bell answers, cool
+G20-19 | 7 | Y | Crack over HUD, meta and scary
+G02-25 | 7 | Y | Sea split in two, funny sit-down
+G09-50 | 4 | N | Bug montage, slight
+G20-02 | 5 | N | Stat reveal, flat
+G09-12 | 5 | Y | Number overflow gag
+G12-06 | 3 | N | Seal snap, unclear
+G01-26 | 5 | Y | Gold bubble, sweet
+G19-10 | 4 | N | Friend yelling, odd drawing
+G19-15 | 5 | Y | Calamity vortex is loud
+G06-14 | 6 | Y | Dive dims to black, nice
+G11-16 | 5 | Y | Hourglass meme, funny face
+G01-31 | 6 | Y | Depth strip, line sinks, clean
+G19-48 | 6 | Y | Scream plus ladder climb, fun
+G06-26 | 3 | N | Bread joke, TTS weak
+G14-43 | 7 | Y | Crack then ship splits, huge
+G14-39 | 5 | Y | Merge card gag
+G18-30 | 5 | N | Number and crack, ok
+G19-38 | 5 | Y | Crew steps back, funny
+G01-32 | 4 | N | Long setup, no hook

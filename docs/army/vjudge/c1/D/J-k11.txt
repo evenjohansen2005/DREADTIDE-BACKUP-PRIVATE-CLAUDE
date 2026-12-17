@@ -1,0 +1,11 @@
+D02 | 3.0 | 4 | 4 | 4 | N | N | N | 1.0-2.9 "the sea has a neck" deadpan line is funny | 0.0-2.0 dark pixel guys in rain, nothing moves | -
+D03 | END | 6 | 6 | 6 | N | N | N | 1.0 "52 boarders" counter starts, 5.5 hits x4 | 6.0-7.5 dark water and eyes, nothing happens | lol 52 boarders
+D04 | 6.2 | 6 | 7 | 7 | Y | N | N | 4.8 "DON'T ASK AGAIN" lands deadpan | 6.0-10.4 logo sits there too long | it breathes lmaooo
+D05 | 6.2 | 5 | 6 | 6 | N | N | N | 3.0 "IT BREATHES" repeats the joke | 0.0-0.5 title cut off at left edge; same video as D04 | ok the chest breathes
+D06 | END | 5 | 7 | 7 | Y | N | N | 3.5 the fish eye turns to the camera | 0.0-0.5 fish sits still, nothing moves | the eye turned lmao
+D07 | END | 6 | 6 | 7 | Y | N | N | 3.2 "you can stand next to it" with squeak, then tape rewinds | 6.0-7.0 logo fades in over black frames | not for long lmaooo
+D08 | 8.9 | 7 | 8 | 8 | Y | N | N | 2.1 "stop scrolling" aimed right at me | 8.8 logo cuts in just as the joke lands | not the problem lmao
+D09 | END | 7 | 7 | 7 | N | N | N | 0.0-1.9 multiplier numbers climbing, cannot look away | 7.3-8.5 logo card, nothing after the joke | i was fishing lmao
+D01 | 3.2 | 5 | 4 | 5 | N | N | N | 0.2-1.2 "the sea has a neck" deadpan | 2.0-3.0 same dark rain frames as D02, a duplicate | -
+TOP | D08 | talks straight to me and the jokes are deadpan
+FIX | D02 | open on the neck punchline at 0.0, not dark rain for 2 seconds

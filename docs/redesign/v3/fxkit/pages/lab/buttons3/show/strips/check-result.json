@@ -1,0 +1,73 @@
+{
+ "pageErrors": [],
+ "drawErrors": [],
+ "minFontStagePx": 24,
+ "minFontScreenPx": 28.5,
+ "takes": [
+  {
+   "take": 1,
+   "steps": [
+    "hover buy: buy",
+    "bought: true"
+   ],
+   "frames": 563,
+   "slowFrames": 0
+  },
+  {
+   "take": 2,
+   "steps": [
+    "hover ghost: ghost",
+    "try started: true",
+    "bought: true"
+   ],
+   "frames": 599,
+   "slowFrames": 0
+  },
+  {
+   "take": 3,
+   "steps": [
+    "hover buy: buy",
+    "try started: true",
+    "bought: true"
+   ],
+   "frames": 573,
+   "slowFrames": 0
+  },
+  {
+   "take": 4,
+   "steps": [
+    "hover sign: sign",
+    "try started: true",
+    "bought: true"
+   ],
+   "frames": 599,
+   "slowFrames": 0
+  },
+  {
+   "take": 5,
+   "steps": [
+    "hover open: open",
+    "night opened: true",
+    "hover buy: buy",
+    "bought: true"
+   ],
+   "frames": 431,
+   "slowFrames": 0
+  },
+  {
+   "take": 6,
+   "steps": [
+    "hover buy: buy",
+    "try started: true",
+    "bought: true"
+   ],
+   "frames": 574,
+   "slowFrames": 0
+  }
+ ],
+ "more": [
+  "take 1 NOT NOW: true, price still there: true",
+  "take 5 X closes: true",
+  "take 5 try from the night: true, back in the scene: true"
+ ]
+}

@@ -1,0 +1,11 @@
+model e569783  k=0.0809  2026-10-26T05:40:39Z
+flags: impossible 1, conflict 38, warning 3
+active: 3 PASS, 2 FAIL
+  arc3_cleared 0.3333 online h PASS; first_rebirth 10 day FAIL; arc13_cleared 2.383 day FAIL; prestige5_paradise 2.761 day PASS; final_arc 3.5 day PASS
+regular: 15 PASS, 8 FAIL
+  arc3_cleared 0.3 online h PASS; first_rebirth 0.6667 day FAIL; arc13_cleared 4.711 day FAIL; prestige5_paradise 5.622 day PASS; final_arc 6.033 day PASS
+idler: 3 PASS, 3 FAIL
+  arc3_cleared 0.3 online h PASS; first_rebirth never day FAIL; arc13_cleared 6.014 day FAIL; prestige5_paradise 7.026 day FAIL; final_arc 7.064 day PASS
+casual: 3 PASS, 3 FAIL
+  arc3_cleared 0.3 online h PASS; first_rebirth 1.5 day FAIL; arc13_cleared 5.733 day FAIL; prestige5_paradise 14.93 day PASS; final_arc 15.77 day FAIL
+wrote tools/sim/out/model-week-m8-p5.json and -summary.md

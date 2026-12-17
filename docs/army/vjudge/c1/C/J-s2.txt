@@ -1,0 +1,57 @@
+JUDGE s2 | persona: professional short-form editor (gaming TikTok) | context: SOME (small team, unreleased 2D pixel-art pirate Roblox game)
+
+C05 (6.8s, goldfish, short)
+Works: 0.0-0.4 extreme close-up of the fish eye is a real thumb-stopper; hard cut to the wide at 0.5 with caption "I caught a gold fish" synced to speech (0.7). Escalation "It's looking at me" at 2.0 with a punch-in is good. Sting at 5.3 lands. Length is right.
+Does not: 0.5-1.9 is a dead plateau, nearly static fish with the same caption for 1.4s (the weakest stretch). 3.0-3.9 mostly holds a static fish and a blink; the "gold fish don't look at people" line is a statement, not a turn. The explosion at 5.3 hides nothing, there is no payoff image, only the logo card. The end card is a bare logo, no gameplay.
+Lost interest: 1.2 (static hold after the opening cut).
+Investor: N. Pretty art but nothing shows a game, only a mascot gag. Need to see the actual loop (fight, chest, number growth).
+
+C06 (8.0s, crate with an eye)
+Works: the hook is the weakest of the pack in frames but the slow-burn is well built: line, tug, flash at 1.6, crate reveal, eye on the crate at 3.5, gasp at 5.5 plus the blink at 6.0-6.75 is a clean three-beat. Green caption colour change on "The crate has an eye" and "The eye blinked" guides the eye well. Sound design (gasp, then explosion) is the right instinct.
+Does not: 0.0-1.5 is a near-black frame with a thin line and tiny hook, nothing happens for 1.5s. That is a 1.5 s dead hook: most people swipe by 0.8. The caption sits low and in the same size as everything else until 5.5. Opens with a line-lowering action that is boring; start on the crate or the eye.
+Lost interest: 0.8 (dark, empty, small text). If the first 1.5s were cut, this would be a 7.
+Investor: N. A fishing mini-game vibe, no combat or progression visible.
+
+C07 (6.8s, chest, gold rubies pearl)
+Works: 0.0 flash into a lit chest with rays and sparkles is a decent opener (visual, 0.1s caption pops in). Gold/rubies/pearl line gives a three-item rhythm, the pearl rising out of the chest at 1.7-1.9 is a good "wait what" moment. The cut to black at 4.5 with the big eye and "Pull it anyway" is the best beat: tonal drop, strong commitment. Caption pacing matches the voice.
+Does not: 0.1-1.2 chest basically still, only small sparkles, and "Opened the chest" is generic hook copy. 1.2-1.9 same. Pearl turning into an eye is the real hook and arrives at 2.0, too late. Voice gap 4.0-4.7 is a dead beat. Ending on "Pull it anyway" then a logo with no final action: the cut away at 5.75 steals the payoff.
+Lost interest: 1.1 (chest static, generic line).
+Investor: N/maybe. Good atmosphere, pixel-art lighting is polished, but still no gameplay.
+
+C08 (12.5s, screen cracks, in-game fight)
+Works: the only one that shows the real game on screen: a fight with damage numbers (151, 105) in the first 0.5s, a web/crack overlay that grows, then the eye behind the glass. The concept "the screen cracks like glass" is the strongest creative idea. The eye looking back at 6.0-7.8 is a great reveal with escalating scale. Logo card at 8.0 has a clean end lockup (A Roblox game, coming soon, discord in bio).
+Does not: 12.5s is too long, and 3.5s (8.0-12.5) is a static end card: cut to 1.5s. 0.0-0.5 the fight is already mid-action with a white flash that is chaotic and unreadable at phone size. Captions are tiny (the text is smaller and thin) and "Behind the crack..." at 2.75-5.5 is a slow stretch with dim visuals. The real fight is small and the UI is dense, so the player cannot follow what it is.
+Lost interest: 2.5-2.75 (dark dead crack frame), then again at 8.5 on the end card.
+Investor: Y, with a caveat. It shows an actual combat loop with damage numbers, a character and a monster, and a horror twist. I would want 5 more seconds of the real game without the gimmick.
+
+C09 (8.8s, 26 million luck)
+Works: the best hook in the pack. 0.0 starts on a huge eye with a counter ticking x3,518 to x155,928 to x1.4M, a live number going up inside the first 2 seconds: people stay to see where it stops. Caption "THE SEA GAVE ME" is in place from frame 0 (needs no ramp). The monster silhouettes cutting by at 1.1-1.9 change the picture every 0.3s. Glass shatter at 2.0, then the chest show "CALAMITY / BEYOND MYTHICAL" at 3.5 with a x31.6 multiplier is exactly the gambling-reveal language of the genre. Final "I was fishing" at 6.0 is a good deadpan line, and the real-game stats panel at 5.75-7.0 shows an equip screen.
+Does not: the hook caption is cut off at the left edge at 0.0 ("THE SEA GAVE ME" clipped at frame 0, one frame, minor). 2.5-3.25 dark black stretch with the number frozen. 3.5-4.25 text is overcrowded: the "LAM / CALAMITY / BEYOND MYTHICAL" banner is cropped off the frame edge. Too many numbers (x6,154,978, x9,087,221, x26,021,529, 11,760) to read. The speech says "26 million luck" but the screen shows an x number, and there is no word for what happens.
+Lost interest: none before 3.0; I would stay to 3.0 and rewatch for the reveal.
+Investor: Y. Shows a loot/luck loop with escalating rarity tiers, a boss and a stats screen; the "1 in 80,000" numbers show a designed progression. Need to see: how the player gets there (the grind).
+
+C01 (8.8s, the chest is breathing)
+Works: dark pixel ship deck, a chest with tentacles and a lock that looks alive: strong visual premise. Dialogue structure is a classic horror-comedy escalation (did the chest just move / don't touch it / it is breathing / definitely breathing). Zoom in at 5.75 with the eyes opening on the chest and red caption colour is a good turn. Glass shatter at 7.5 as the end stinger.
+Does not: 0.0-1.9 only text changes; the chest hardly moves, and I cannot see the "move" the line talks about. "Did the chest just move?" has no visible movement in frames 0-1.4 (the chest is still). The line "Don't touch it" is said twice (1.6 and 2.9), 2.0-4.0 is a 2-second dead zone repeating the same caption. The zoom-in payoff only arrives at 5.75 (66% of the video). Black silhouette character at the left is unreadable.
+Lost interest: 2.0 (second "don't touch it" with nothing happening).
+Investor: N. No gameplay at all.
+
+C02 (8.9s, same as C01)
+The visuals are identical to C01 apart from the last card holding 0.1s longer. The audio file shows only "background noise" and "sound effect" with no speech detected between 0 and 3s, so this version may have no voice or a different, quieter voice; I could not judge the voice delivery and I treat it as C01 with a possibly weaker audio hook (nothing spoken for the first 3s would cost it). Same problems: static first 2s, repeated line, late payoff. Lost interest: 1.6. If the voice is indeed missing, this is clearly worse than C01 (about 2 points), because the text lines were written to be read with the voice.
+
+C03 (11.6s, goldfish and its mom)
+Works: the strongest story. Big saturated goldfish with a cyclops eye on frame 0, "1 IN 80,000" rarity tag at 0.5 (a nice hook for the genre), then the punch-in to the eye at 1.7 and the twist at 3.25 ("Wait. It's not looking at me.") re-directs, then the reveal that a giant mom fish is behind it at 5.0-5.75 is a real surprise with a good scale gag. "That's its mom" is a very good punchline line, "I put it back" is a perfect deadpan, then a splash. Beats change roughly every 1.5s and the scale reveal is cinematic. Best-written script of the pack.
+Does not: 4.75-5.25 the empty ocean with a tiny boat is quiet for 0.75s; the mom fish rises slowly from 5.0 to 7.5 (2.5s) with the same caption for 1.5s. 9.5-11.5 is a 2s+ static end card with a long glass-shatter sound that does not match what is on screen. Length 11.6s is on the long side: the card could be cut to 1.5s.
+Lost interest: none before 4.5, small dip 4.8-5.0.
+Investor: N/maybe. Great pixel art and character, shows no game systems; a good "fishing" fantasy but I cannot tell what the player does.
+
+C04 (6.3s, goldfish, shortest)
+Same idea as C05 with a different order: no extreme close-up at 0.0 but the wide fish on frame 0 with the caption from 0.1. Punch-in at 1.6-1.9 on the eye, "It's looking at me" at 1.8. The cut to the end at 5.25 with a fast logo is clean and short (6.3s, tight).
+Does not: 0.0-1.5 a static fish for 1.5s, the weakest hook of the fish set (the extreme close-up in C05 is a stronger frame 0 than this wide shot). The jump from 0.0 to 1.5 has no motion except the fish bobbing. The statement "Gold fish don't look at people" is not a joke. The explosion and logo hold 1s only, which is fine.
+Lost interest: 0.9 (static fish and same caption).
+Investor: N. Same as C05.
+
+OVERALL
+Best 3: C09 (a live counter, escalating tiers and real game UI inside 8.8s), C03 (a real story with a twist, scale reveal and punchline, best script), C08 (the only one showing actual combat, strongest concept).
+Biggest problems: (1) static hooks: C01/C02/C04/C05/C06/C07 hold one still image for 1.2-2s with a generic first line ("I caught", "Lowered the line", "Opened the chest"); the weird image (eye, pearl, breathing) is always held until 2-5s. Show the strangest frame at 0.0. (2) Almost no real gameplay except C08/C09, so none of the fish/chest videos sell a game, only a mascot. (3) End cards are too long (C08 3.5s, C03 2s) and the sound design on them is mismatched (shatter or explosion over a static logo). Also C02 seems to have no spoken audio.
+Make next: C09-style counter hook plus C03-style scripted twist, with 2s of real fight/chest gameplay and a 1.5s end card.

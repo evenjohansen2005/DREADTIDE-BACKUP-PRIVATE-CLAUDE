@@ -1,0 +1,52 @@
+{
+ "icons": {
+  "body": "/_blob/35f1b489fa76803b2e06561f5cf93ca6",
+  "armor": "/_blob/c1043cdd3ef52d05a2aca53221206b41",
+  "sight": "/_blob/a9122eb6680d32306fc3f15dbf223913",
+  "king": "/_blob/d47cb88df8368fb91966198c790c3ee2"
+ },
+ "props": {
+  "ball": "/_blob/682a863bcf28221fd04aa3b4c3a46987",
+  "bullet": "/_blob/18368507ceebb87c327473ba4e20941a",
+  "soldier": "/_blob/beae0bfd90c2711c22615939535449f4",
+  "captain": "/_blob/900a5998c767b1f2684d22824c941319",
+  "blind": "/_blob/23c5633858cbffeeb516e405bcdf5174"
+ },
+ "obj": {
+  "boulder": {
+   "s": "/_blob/b5c8a8d4ce1991f7be77b97754c28050",
+   "b": "/_blob/8767ae7942c21dfc17ba1bbe43e03e76",
+   "t": "/_blob/6315c5219dc5468a7ccd4996eb17e610"
+  },
+  "plate": {
+   "s": "/_blob/ba173c16e202b9abd72eed34f2409c26",
+   "b": "/_blob/4d60efb796ac0910c5ab107e1791dc60",
+   "t": "/_blob/0fb6dcf25c76bbf38c462c9b43ef5ef8"
+  },
+  "shield": {
+   "s": "/_blob/be3a2e1e39067b91aabe02d63fe794c1",
+   "b": "/_blob/88a190b6a8c9739cf1dee6d8172260f4",
+   "t": "/_blob/02b352d844b04e8436e0b209cab9ba98"
+  },
+  "mountain": {
+   "s": "/_blob/6ae07c6c5c0e1d7f8d46267a1e4ef52e",
+   "b": "/_blob/468c49397087b708e8cacce78d1e22dc",
+   "t": "/_blob/1c0d9f7a5aa389eb67e620e934ef4bcf"
+  },
+  "post": {
+   "s": "/_blob/0d61f92c7f42a09fcf015ae436db021d",
+   "b": "/_blob/a1dc652c29b0b22a484f40d74e24555e",
+   "t": "/_blob/5e787613c5203b185bdd4ca42c26f0f3"
+  },
+  "pillar": {
+   "s": "/_blob/5bc66c032bddfddec35c001ad989d947",
+   "b": "/_blob/b5fe7b00502fd9d21bea995f4d4598cc",
+   "t": "/_blob/64f76a5d7e01feb76f9460c389b344bb"
+  },
+  "meteor": {
+   "s": "/_blob/fbadbae8f67b33d865133fc5310a187e",
+   "b": "/_blob/5e5f42fc02263cbd821a86ba607d4d87",
+   "t": "/_blob/ab453743fbbd51ed464b0469d512fda0"
+  }
+ }
+}

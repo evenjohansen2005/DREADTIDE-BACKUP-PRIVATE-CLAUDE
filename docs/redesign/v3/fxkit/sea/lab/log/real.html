@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LOGPAGE harness</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#02040C}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#060A1C url(bg.png) 0 0/1280px 720px}#host{position:absolute;left:0;top:0;width:1280px;height:720px}</style></head><body>
+<div id="stage"><div id="host"></div></div>
+<script src="../../creatures.js"></script><script src="../../pix.js"></script>
+<script src="../../logpage.js"></script>
+<script>
+// a fake api with the mock-up's mid-game save. ?s=claim : the Reef has just been completed. ?s=gold : the Shallows gold set, one short. ?noui : without ui.js (always: it is not loaded here)
+var C=window.CREATURES,q=/[?&]s=(\w+)/.exec(location.search),mode=q?q[1]:'mid';
+var FIN=[['gold','GOLD','#FFD24A'],['diamond','DIAMOND','#BFF6FF'],['rainbow','RAINBOW','#FF7AD9'],['molten','MOLTEN','#FF8A2A'],['frozen','FROZEN','#9FE8FF'],['charged','CHARGED','#FFF26A'],['ghost','GHOST','#8CFFE0'],['bloodmoon','BLOODMOON','#FF3A4A'],['festive','FESTIVE','#7CF2B0'],['starlit','STARLIT','#A99CFF']].map(function(f){return {id:f[0],n:f[1],c:f[2]}});
+var have={sardine:[41,.4],eel:[17,2.1],bobber:[23,.3],flounder:[12,1.8],clown:[9,.2],paperboat:[6,.1],puffer:[14,1.2],parrot:[8,3.4],angel:[11,.9],grouper:[5,22],butterfly:[7,.6],crab:[3,1.5],cutlass:[6,4.8],squid:[4,7.5],barracuda:[2,19],lion:[3,1.1],shark:[2,410],angler:[1,12],koi:[1,6.6],kraken:[1,88]};
+var fins={sardine:['gold','diamond'],eel:['gold'],bobber:['gold','festive'],clown:['gold'],puffer:['gold'],angel:['gold'],parrot:['festive']};
+if(mode==='claim')have.keyfish=[1,2.2];
+if(mode==='gold'){fins.flounder=['gold'];fins.eel=['gold','diamond'];}
+if(mode==='goldclaim'){fins.flounder=['gold'];fins.paperboat=['gold'];}
+var log={};Object.keys(have).forEach(function(k){var v=[1];(fins[k]||[]).forEach(function(f){FIN.forEach(function(F,i){if(F.id===f)v[i+1]=1})});log[k]={n:have[k][0],best:have[k][1],v:v}});
+window.CLAIMS=[];window.SNDS=[];
+var api=window.API={log:log,kinds:C.list,
+ ZONE:[['SHALLOWS','#C3CBD8'],['REEF','#50D76E'],['OPEN BLUE','#3C96FF'],['TWILIGHT','#AF5AFF'],['THE WRECK','#FFB428'],['THE ABYSS','#FF3C6E'],['THE TRENCH','#E6ECF8'],['THE VENTS','#FF7A3A'],['THE GRAVEYARD','#8CFFE0'],['THE VOID','#A99CFF']].map(function(z){return {n:z[0],c:z[1]}}),
+ TIER:[['COMMON','#C3CBD8'],['UNCOMMON','#50D76E'],['RARE','#3C96FF'],['EPIC','#AF5AFF'],['LEGENDARY','#FFB428'],['MYTHICAL','#FF3C6E'],['SECRET','#FFFFFF']].map(function(z){return {n:z[0],c:z[1]}}),
+ finishes:FIN,reached:5,claimed:{'0:0':true},
+ sprite:function(k,m,w,fid){var b=C.box(k),u=w/(b.x1-b.x0),kpx=u*4/k.px>=3?3:2,c=PIX.frames(k,m,u,1,1,kpx).f[0];return fid?PIX.special(c,fid,3):c},
+ onClaim:function(z,f,r){CLAIMS.push([z,f,r])},onClose:function(){window.CLOSED=1},snd:function(n){SNDS.push(n)}};
+var z=/[?&]z=(\d)/.exec(location.search),f=/[?&]f=(\d+)/.exec(location.search);
+if(mode==='gold'||mode==='goldclaim')api.start={zone:0,finish:1};if(z||f)api.start={zone:z?+z[1]:1,finish:f?+f[1]:0};
+document.fonts.ready.then(function(){LOGPAGE.open(document.getElementById('host'),api);window.READY=1});
+</script></body></html>

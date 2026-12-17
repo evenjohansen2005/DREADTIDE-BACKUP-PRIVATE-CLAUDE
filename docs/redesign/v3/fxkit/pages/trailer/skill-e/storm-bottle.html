@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DREADTIDE skill: STORM IN A BOTTLE</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}html,body{margin:0;background:#000;overflow:hidden}#view{display:block;height:100vh;width:auto;margin:0 auto;image-rendering:pixelated}</style></head><body>
+<canvas id="view"></canvas>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script><script src="../../fight/lab/swarm/m1-enemies/m1_cast.js"></script><script src="kit.js"></script><script src="fx.js"></script>
+<script>
+/* STORM IN A BOTTLE (brief 244, skill-e). 4.7 s. The boarders are corked inside a giant glass bottle with a thunderstorm; the captain taps the glass. Invented skill, not in the game.
+   ?v=1 = native 9:16 (180 x 320 art px at 6x); default 16:9 (320 x 180 at 6x). ?t=<ms> = one frame.
+   0.00 a bottle as tall as the sky stands over the four boarders, a storm cloud inside, a bolt already striking (the hook frame)
+   0.24 name band STORM IN A BOTTLE! (MYTHICAL)
+   0.90-1.88 eight bolts, accelerating, each on ONE boarder at its own spot (x1..x8); the rain fills the bottle a step per hit, up to their necks
+   2.13-2.43 push in 2x on the captain: he pokes the glass with the cutlass (TAP.)   2.28-2.60 the cracks run across the glass
+   2.60 MEGA: the bottle bursts. 2 inverted frames, hit-stop 120 ms, shards, a flood, the cork goes up
+   2.70-3.15 the numbers fly into one that counts up      3.15 500,000 slams (gold)      4.0 the cork comes back down and bounces on the deck (the ending beat) */
+(function () {
+  var K = SKB, E = SKE, R = K.R, DUR = 4700;
+  var YEL = '#FFE83C', AMB = '#FFA41C', WHITE = '#FFFDE0', GLASS = '#CFF4FF', GLASS2 = '#7CC4F0', NIGHT = '#0B1634', WAT = '#1C56A8', WATL = '#8FD0FF', C = { hi: WHITE, mid: YEL, lo: AMB };
+  var L = {}, ME, FOES = [], HITS = [], SHARDS = [], TH = [900, 1100, 1280, 1440, 1580, 1700, 1800, 1880], DECO = [0, 470], MEGA = 2600, SLAM = 3150;
+  var STOPS = [[MEGA, 120], [SLAM + 120, 70]], gt = K.warp(STOPS), B = {}, TMP, TG;
+
+  /* ---------------- the bottle: a mask, the glass (outline + shines), built once */
+  function buildBottle(W, H) {
+    var cx = B.cx, hw = B.hw, bot = B.bot, bt = B.bodyTop, sh = B.sh, nh = B.nhw, nt = B.neckTop, pts = [], i, a;
+    pts.push([cx + hw - 5, bot], [cx + hw, bot - 5], [cx + hw, bt + sh]);
+    for (i = 1; i <= 8; i++) { a = i / 8 * Math.PI / 2; pts.push([cx + nh + (hw - nh) * Math.cos(a), bt + sh - sh * Math.sin(a)]); }
+    pts.push([cx + nh, nt + 5], [cx + nh + 3, nt + 5], [cx + nh + 3, nt]);
+    var left = pts.map(function (p) { return [2 * cx - p[0], p[1]]; }).reverse(), all = pts.concat(left);
+    var m = K.mk(W, H), mg = m.getContext('2d'); K.poly(mg, all, '#fff');
+    var d = mg.getImageData(0, 0, W, H).data, f = K.mk(W, H), fg = f.getContext('2d'), x, y;
+    function on(x, y) { return x >= 0 && y >= 0 && x < W && y < H && d[(y * W + x) * 4 + 3] > 0; }
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var o = on(x, y), n1 = on(x + 1, y) && on(x - 1, y) && on(x, y + 1) && on(x, y - 1), n2 = n1 && on(x + 2, y) && on(x - 2, y) && on(x, y + 2) && on(x, y - 2);
+      if (!o) { if (on(x + 1, y) || on(x - 1, y) || on(x, y + 1) || on(x, y - 1)) { fg.fillStyle = E.INK; fg.fillRect(x, y, 1, 1); } continue; }
+      if (!n1) { fg.fillStyle = GLASS; fg.fillRect(x, y, 1, 1); } else if (!n2) { fg.fillStyle = x < cx ? GLASS : GLASS2; fg.fillRect(x, y, 1, 1); } }
+    // shines: a long one on the left, a short one on the right, one on the neck, a thick base
+    fg.fillStyle = GLASS; fg.fillRect(cx - hw + 6, bt + sh + 6, 3, R((bot - bt - sh) * 0.42)); fg.fillRect(cx - hw + 6, bt + sh + 12 + R((bot - bt - sh) * 0.42), 3, 9); fg.fillRect(cx - hw + 11, bt + sh + 10, 1, R((bot - bt - sh) * 0.3));
+    fg.fillStyle = GLASS2; fg.fillRect(cx + hw - 8, bot - 46, 2, 30); fg.fillRect(cx - nh + 3, nt + 9, 2, Math.max(4, bt - nt - 14));
+    fg.fillStyle = GLASS2; fg.fillRect(cx - hw + 5, bot - 3, hw * 2 - 10, 1);
+    B.mask = m; B.front = f; B.ink = K.sil(f, E.INK); B.outline = all;
+    // shards: start on the outline, fly out from the middle
+    var r = K.rng(8); for (i = 0; i < 46; i++) { var p = all[Math.floor(r() * all.length)], q = all[Math.floor(r() * all.length)], u = r(), sx = K.lerp(p[0], q[0], u * 0.3), sy = K.lerp(p[1], q[1], u * 0.3), an = Math.atan2(sy - (bot - 50), sx - cx) + (r() - 0.5) * 0.8, sp = 0.08 + r() * 0.2;
+      SHARDS.push({ x: sx, y: sy, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 0.08, s: 3 + R(r() * 5), c: i % 3, rot: r() * 6 }); }
+  }
+
+  function boot(W, H, V) {
+    var P = window.PEOPLE; ME = P.avatar();
+    L.GY = V ? 250 : 160; L.M = 12; L.hx = V ? 22 : 96;
+    B.cx = V ? 118 : 228; B.hw = V ? 59 : 86; B.bot = L.GY + 5; B.bodyTop = V ? 96 : 50; B.sh = V ? 34 : 24; B.nhw = V ? 16 : 18; B.neckTop = V ? 40 : 14;
+    buildBottle(W, H); TMP = K.mk(W, H); TG = TMP.getContext('2d');
+    var xs = V ? [80, 105, 131, 156] : [166, 207, 249, 290];
+    FOES = E.foes(['m1_captain', 'm1_puffer', 'm1_barnacle', 'm1_kelp'], xs, [-3, 1, -4, 0]);
+    L.cloudY = B.bodyTop + B.sh + (V ? 6 : 2); L.count = V ? [28, 152] : [40, 74]; L.at = V ? [W / 2, 118] : [W / 2 + 44, 60];
+    var targ = [1, 3, 0, 2, 3, 1, 2, 0], r = K.rng(6);
+    TH.forEach(function (t, i) { var fo = FOES[targ[i]]; HITS.push({ t: t, px: fo.x + (i > 3 ? 3 : -2), py: L.GY + fo.dy - (i > 3 ? 36 : 26), x: fo.x, y: L.GY + fo.dy - 46, k: targ[i], num: 4000 + Math.round(r() * 4) * 1000 + Math.round(1 + r() * 8) * 111, i: i }); fo.hits.push(t); });
+    FOES.forEach(function (fo) { fo.launch = MEGA; fo.vx = (fo.i - 1.5) * 0.07; fo.vy = -(0.3 + K.hash(fo.i, 2, 1) * 0.14); });
+    L.tap = [B.cx - B.hw, L.GY - 30];
+  }
+
+  function bolt(g, x0, y0, x1, y1, seed, a) {
+    if (a < 0 || a > 190) return; var n = 5, pts = [[x0, y0]], i; for (i = 1; i < n; i++) pts.push([K.lerp(x0, x1, i / n) + (K.hash(i, seed, 3) - 0.5) * 16, K.lerp(y0, y1, i / n) + (K.hash(i, seed, 4) - 0.5) * 4]); pts.push([x1, y1]);
+    function draw(w, col) { for (i = 0; i < n; i++) K.line(g, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], w, col); }
+    if (a < 110) { draw(5, AMB); draw(3, YEL); draw(1, '#FFFFFF'); K.line(g, pts[2][0], pts[2][1], pts[2][0] + (K.hash(seed, 5, 1) - 0.5) * 26, pts[2][1] + 12, 1, YEL); } else draw(1, YEL);
+  }
+  function inner(g, fn) { TG.setTransform(1, 0, 0, 1, 0, 0); TG.globalAlpha = 1; TG.globalCompositeOperation = 'source-over'; TG.clearRect(0, 0, TMP.width, TMP.height); fn(TG); TG.globalCompositeOperation = 'destination-in'; TG.drawImage(B.mask, 0, 0); TG.globalCompositeOperation = 'source-over'; g.drawImage(TMP, 0, 0); }
+
+  function render(g, t, W, H, V) {
+    var gm = gt(t), GY = L.GY, M = L.M, list = [[MEGA, 9, 700], [SLAM + 120, 5, 320], [2290, 2, 160]]; HITS.forEach(function (h, i) { list.push([h.t, 2 + (i >> 2), 170]); });
+    var sh = K.shake(list, t), inv = t >= MEGA && t < MEGA + 66, zoom = (gm >= 2130 && gm < 2430) ? 2 : 1, bg = K.deck(W, H, GY, 'dusk', M), p = K.PALS.dusk, whole = gm < MEGA, k;
+    var nh = HITS.filter(function (h) { return h.t <= gm; }).length, last = nh ? HITS[nh - 1] : null, lvl = 5 + nh * 4.6; if (last) lvl -= (1 - K.eo(K.seg(gm, last.t, last.t + 160))) * 4.6;
+    var strike = null; HITS.forEach(function (h) { if (gm >= h.t && gm < h.t + 190) strike = h; }); var deco = null; DECO.forEach(function (d, i) { if (gm >= d && gm < d + 190) deco = { t: d, px: FOES[i + 1].x + 6, py: GY - 50, i: 20 + i }; });
+    var flashing = (strike && gm - strike.t < 70) || (deco && gm - deco.t < 70);
+    g.save(); g.translate(sh[0], sh[1]); E.cam(g, zoom, L.hx + (V ? 30 : 30), GY - 44, W, H);
+    g.drawImage(bg, -M, -M);
+    if (inv) E.fill(g, W, H, M, '#FFF6B0');
+    var mx = V ? 8 : 18; if (!inv) { K.mast(g, mx, GY, H, p); K.lantern(g, mx + 6, GY - 44, YEL, true); }
+    if (whole && !inv) {
+      // the night inside the glass, the cloud, the rain
+      inner(g, function (q) { q.globalAlpha = 0.86; q.fillStyle = flashing ? '#2A3A78' : NIGHT; q.fillRect(0, 0, W, H); q.globalAlpha = 1;
+        q.fillStyle = '#5A78C0'; for (k = 0; k < 44; k++) { var rx = B.cx - B.hw + K.hash(k, 1, 2) * B.hw * 2, ry = L.cloudY + ((K.hash(k, 2, 2) * 200 + gm * 0.32) % (GY - L.cloudY)); q.fillRect(R(rx - (ry - L.cloudY) * 0.12), R(ry), 1, 4); }
+        var cw = B.hw - 8; for (k = 0; k < 7; k++) { var cxk = B.cx - cw + k * cw / 3 + Math.sin(gm / 300 + k) * 2, rr = 10 + (k * 5 % 4) * 2; K.disc(q, cxk, L.cloudY + 3, rr, '#1E2748'); }
+        for (k = 0; k < 7; k++) { cxk = B.cx - cw + k * cw / 3 + Math.sin(gm / 300 + k) * 2; rr = 10 + (k * 5 % 4) * 2; K.disc(q, cxk, L.cloudY, rr - 1, flashing ? '#FFF6B0' : '#46558C'); K.disc(q, cxk - 2, L.cloudY - 3, rr - 4, flashing ? '#FFFFFF' : '#6E7EBC'); }
+        q.fillStyle = flashing ? '#FFE83C' : '#1E2748'; q.fillRect(B.cx - cw - 6, L.cloudY + 9, cw * 2 + 12, 2); });
+    }
+    // the captain: blade up conducting, then the poke (flurry_c = a thrust), then victory
+    var an = 'victory', tk = 5; if (gm >= 2200 && gm < SLAM) { an = 'flurry_c'; tk = Math.min(3, Math.floor((gm - 2200) / 40)); } else if (gm >= SLAM) { an = 'victory'; tk = Math.floor((gm - SLAM) / 100) % 12; }
+    if (inv) K.drawFig(g, ME, L.hx, GY, { anim: an, tick: tk, fill: E.INK }); else K.drawFig(g, ME, L.hx, GY, { anim: an, tick: tk, rim: YEL, rimDir: [[1, 0], [0, -1]] });
+    if (!inv && gm < 2200 && L.tip) { var px = L.hx + L.tip[0], py = GY + L.tip[1], pu = flashing ? 3 : (Math.floor(gm / 66) & 1); K.glow(g, px, py, 9 + pu * 2, AMB, 0.5, 3); g.fillStyle = YEL; g.fillRect(px - 4 - pu, py, 9 + 2 * pu, 1); g.fillRect(px, py - 4 - pu, 1, 9 + 2 * pu); K.disc(g, px, py, 1, '#FFFFFF'); }
+    // the boarders
+    E.drawFoes(g, FOES, gm, GY, inv ? { inv: 1 } : { rim: whole ? GLASS2 : YEL });
+    if (whole && !inv) {
+      // water (in front of the boarders), the bolts, then the glass itself
+      inner(g, function (q) { var top = B.bot - lvl; q.globalAlpha = 0.5; q.fillStyle = WAT; for (var x = B.cx - B.hw; x <= B.cx + B.hw; x++) { var wy = R(top + Math.sin(x / 8 + gm / 140) * 1.6); q.fillRect(x, wy, 1, B.bot - wy); }
+        q.globalAlpha = 1; for (x = B.cx - B.hw; x <= B.cx + B.hw; x++) { wy = R(top + Math.sin(x / 8 + gm / 140) * 1.6); q.fillStyle = ((x + R(gm / 90)) % 11) < 4 ? '#FFFFFF' : WATL; q.fillRect(x, wy, 1, 1); }
+        if (strike) { var a = gm - strike.t; bolt(q, strike.px + (K.hash(strike.i, 1, 7) - 0.5) * 30, L.cloudY + 8, strike.px, strike.py, strike.i, a); }
+        if (deco) bolt(q, deco.px - 10, L.cloudY + 8, deco.px, deco.py, deco.i, gm - deco.t);
+        if (flashing) { q.globalAlpha = 0.16; q.fillStyle = YEL; q.fillRect(0, 0, W, H); q.globalAlpha = 1; } });
+      HITS.forEach(function (h) { E.blast(g, h.px, h.py, 0.8, gm - h.t, B.bot - lvl, C, h.i + 1); });
+      g.drawImage(B.front, 0, 0);
+      // the cork
+      cork(g, B.cx, B.neckTop - 9 + (flashing ? -1 : 0));
+      // cracks from the poke
+      var ca = gm - 2290; if (ca >= 0) { for (k = 0; k < 7; k++) { var ang = -1.25 + k * 0.42, len = (V ? 96 : 120) * K.eo(K.seg(ca, k * 12, 250 + k * 12)) * (0.6 + K.hash(k, 3, 3) * 0.5), n = 6, x0 = L.tap[0], y0 = L.tap[1];
+          for (var j = 1; j <= n; j++) { var u = j / n, x1 = L.tap[0] + Math.cos(ang) * len * u + (K.hash(k, j, 5) - 0.5) * 9 * u * 2, y1 = L.tap[1] + Math.sin(ang) * len * u * 0.9 + (K.hash(k, j, 6) - 0.5) * 9; x1 = K.clamp(x1, B.cx - B.hw + 1, B.cx + B.hw - 2); y1 = Math.min(y1, B.bot - 2); if (len * u < 2) break; K.line(g, x0, y0, x1, y1, 1, '#FFFFFF'); x0 = x1; y0 = y1; } }
+        K.disc(g, L.tap[0], L.tap[1], 2, '#FFFFFF'); if (ca < 90) K.ring(g, L.tap[0], L.tap[1], 3 + ca * 0.1, 1, YEL); }
+    }
+    if (inv) { g.drawImage(B.ink, 0, 0); E.inkBurst(g, B.cx, GY - 40, V ? 66 : 60, 14); }
+    // the burst: lightning ball, shards, the flood, the cork flying
+    var la = gm - MEGA; if (la >= 0 && !inv) {
+      if (la < 520) { E.blast(g, B.cx, GY - 44, 3.6, la * 0.8, GY, C, 5); K.ring(g, B.cx, GY - 44, 20 + 90 * K.eo(la / 520), 4, la < 200 ? WHITE : YEL); }
+      if (la < 1500) { var fu = K.eo(K.seg(la, 0, 900)); K.ell(g, B.cx, GY + 3, B.hw * (0.9 + 1.5 * fu), 7 * (1 - K.seg(la, 300, 1500)) + 1, WAT); K.ell(g, B.cx, GY + 2, B.hw * (0.8 + 1.5 * fu), 3 * (1 - K.seg(la, 300, 1500)) + 0.5, WATL);
+        for (k = 0; k < 30; k++) { var an3 = -Math.PI * (0.06 + K.hash(k, 3, 4) * 0.88), sp = 0.1 + K.hash(k, 4, 4) * 0.2, dxp = B.cx + (K.hash(k, 5, 4) - 0.5) * B.hw * 1.6 + Math.cos(an3) * sp * la, dyp = GY - 6 + Math.sin(an3) * sp * la + 0.0003 * la * la; if (dyp > GY + 24) continue; g.fillStyle = k % 3 ? WATL : '#FFFFFF'; g.fillRect(R(dxp), R(dyp), 2, 2); } }
+      SHARDS.forEach(function (s, i) { var x = s.x + s.vx * la * 1.4, y = s.y + s.vy * la * 1.4 + 0.00022 * la * la; if (y > GY + 40 || la > 1500) return; var sz = s.s, c = Math.cos(s.rot + la * 0.012), sn = Math.sin(s.rot + la * 0.012);
+        K.poly(g, [[x + c * sz, y + sn * sz], [x - sn * sz * 0.5, y + c * sz * 0.5], [x - c * sz * 0.6, y - sn * sz * 0.6]], s.c === 0 ? '#FFFFFF' : s.c === 1 ? GLASS : GLASS2); });
+      if (la < 120) E.tint(g, W, H, M, YEL, 0.3);
+      // the cork: up and away, back down at 4.0 s, two bounces
+      var cx0 = B.cx, lx = L.hx + (V ? 34 : 40), cy;
+      if (la < 700) cork(g, cx0, B.neckTop - 9 - la * 0.5);
+      else if (gm > 3700) { var fa = gm - 3700, fx = lx, T1 = 300; if (fa < T1) cy = -20 + (GY - 8 + 20) * K.ei(fa / T1); else { var b = fa - T1, hgt = b < 280 ? 22 : b < 480 ? 9 : 0, bu = b < 280 ? b / 280 : b < 480 ? (b - 280) / 200 : 0; cy = GY - 8 - hgt * 4 * bu * (1 - bu); fx += Math.min(b, 480) * 0.02; if (b < 60) K.ring(g, fx, GY, 4 + b * 0.1, 1, WATL, 0.3); }
+        cork(g, R(fx), R(cy)); }
+    }
+    g.restore();
+    if (zoom === 2 && gm > 2280) K.text(g, 'TAP.', W / 2 + (V ? 10 : 0), (V ? 76 : 36), V ? 40 : 34, '#FFFFFF', YEL, { ow: 2 });
+    if (zoom === 1) E.numbers(g, t, gm, W, H, V, sh, { hits: HITS, count: L.count, merge: [2700, 2900], slam: SLAM, slamReal: SLAM + 120, total: 500000, at: L.at, label: V ? 'STORM IN A BOTTLE' : 'STORM IN A BOTTLE', c1: YEL, big: V ? 46 : 54 });
+    E.band(g, t, W, H, V, { a0: 240, a1: 1000, l1: 'STORM IN', l2: 'A BOTTLE!', one: 'STORM IN A BOTTLE!', c1: YEL, c2: '#3A3A14' });
+  }
+  function cork(g, x, y) { var w = B.nhw - 2; g.fillStyle = E.INK; g.fillRect(x - w - 2, y - 1, w * 2 + 4, 16); g.fillStyle = '#C89A5A'; g.fillRect(x - w - 1, y, w * 2 + 2, 14); g.fillStyle = '#8A5A34'; g.fillRect(x + w - 4, y, 5, 14); g.fillRect(x - w - 1, y + 11, w * 2 + 2, 3); g.fillStyle = '#E8C48A'; g.fillRect(x - w + 1, y + 1, 3, 9); g.fillStyle = '#8A5A34'; g.fillRect(x - 3, y + 4, 2, 1); g.fillRect(x + 2, y + 8, 2, 1); }
+  SKB.setup({ dur: DUR, render: render, boot: function (W, H, V) { boot(W, H, V); L.tip = E.tip(ME, 'victory', 5); } });
+})();
+</script></body></html>

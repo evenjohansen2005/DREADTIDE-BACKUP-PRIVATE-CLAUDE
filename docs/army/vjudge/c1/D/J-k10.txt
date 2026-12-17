@@ -1,0 +1,11 @@
+D01 | 1.4 | 6 | 5 | 5 | N | N | Y | 1.8 the white flash and the blade arc | 0.0-1.4 dark, banner sits still, nothing moves | -
+D02 | 1.4 | 5 | 5 | 4 | N | N | Y | 1.8 the same blade arc and flash | Same clip as D01, no voice line, only [intro] at 7.2 | -
+D03 | END | 6 | 7 | 7 | Y | Y | Y | 5.0 "x2 HITS" and the boarders count 38 to 3 to zero | 0.0-0.9 tiny figures and banner clutter, dark first second | Boarders to zero in six seconds, lol
+D04 | 1.9 | 4 | 4 | 4 | N | N | N | 4.75 "DON'T ASK AGAIN" and the eye glitch | 0.0-4.0 the chest barely moves, a text bubble covers it | -
+D05 | 1.9 | 4 | 4 | 4 | N | N | N | 4.75 "DON'T ASK AGAIN" and the eye glitch | Same chest as D04, title cut off at 0.0, nothing new | -
+D06 | 2.0 | 5 | 6 | 6 | Y | N | N | 4.2 the crate with an eye inside | 0.0-2.0 fish hardly moves, reply bubble covers it | the crate eyes are creepy, what is this
+D07 | 4.1 | 6 | 5 | 6 | N | N | Y | 0.0-0.4 the pulsing ring around the black hole | 2.0-4.0 static hole, "stand next to it" is only text | where do I stand, show me
+D08 | END | 8 | 8 | 8 | Y | Y | Y | 2.1 "Stop scrolling" and 6.0-6.8 the Lantern Maw | 8.0-9.0 Dread Tide logo flash, the chest text is tiny | ok the eye is creepy, what game is this
+D09 | END | 7 | 7 | 7 | Y | Y | Y | 3.0 the red gem and 3.5-4.5 the CALAMITY chest | 6.0-7.0 "I was fishing" over a flat sea, the number is tiny | 26 million luck is wild
+TOP | D08 | the eye talks to you directly, then the Lantern Maw pays off
+FIX | D04 | make the chest visibly breathe in the first second, not text saying it does

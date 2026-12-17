@@ -1,0 +1,100 @@
+G16-26 | 6 | Y | giant fish rising, funny
+G07-03 | 4 | N | slow, grown-up vibe
+G16-13 | 3 | N | boring setup, no payoff
+G02-46 | 8 | Y | big number, explosion
+G10-03 | 5 | Y | sea splitting, tired title
+G06-23 | 3 | N | too quiet, no hook
+G08-06 | 3 | N | confusing star system
+G16-09 | 5 | N | upgrade ladder ok
+G20-38 | 2 | N | dev log, boring
+G03-25 | 7 | Y | RNG reveal, gold S
+G10-12 | 6 | Y | eclipse whale, big
+G02-47 | 4 | N | snack joke confusing
+G02-13 | 5 | Y | creepy fish, slow
+G10-32 | 8 | Y | chest tiers, big RNG
+G17-40 | 3 | N | too deadpan, dull
+G11-21 | 4 | N | weird, no hook
+G10-16 | 8 | Y | one in 80k odds
+G04-26 | 5 | Y | fast list, eye hook
+G15-07 | 5 | N | quiz needs reading
+G09-34 | 3 | N | boring review
+G02-22 | 3 | N | confusing, long
+G07-42 | 4 | N | funny line, weak visual
+G19-32 | 6 | Y | giant kraken in sky
+G04-08 | 5 | N | junk payout, meh
+G09-11 | 3 | N | confusing mix
+G01-22 | 3 | N | long, no hook
+G13-20 | 5 | Y | mysterious but slow
+G14-17 | 7 | Y | lure bursts, big boss
+G18-13 | 4 | N | weak leak hook
+G07-30 | 5 | Y | split screen race
+G08-30 | 3 | N | gimmick unclear
+G07-07 | 4 | N | question, no pop
+G06-35 | 3 | N | dev-log math dull
+G01-27 | 7 | Y | rainbow fish, pixel cat
+G17-26 | 6 | Y | talking fruit, cute
+G04-50 | 4 | N | creepy, no payoff
+G14-02 | 6 | Y | big number slam
+G18-44 | 4 | N | cut to black, weak
+G09-33 | 5 | Y | hook to sword cool
+G05-25 | 6 | Y | giant fish, lantern
+G11-02 | 7 | Y | huge number, sea panics
+G02-29 | 4 | N | slow story
+G09-36 | 7 | Y | fish fills screen
+G05-10 | 4 | N | creepy, slow
+G08-16 | 4 | N | rating, meh
+G17-31 | 6 | Y | shockwave, boarders freeze
+G14-20 | 6 | Y | mythical flies up gold
+G13-16 | 5 | Y | boss faces cute
+G07-17 | 6 | Y | island face opens eyes
+G16-18 | 5 | Y | soup teeth funny
+G03-37 | 5 | N | chest reveal ok
+G05-41 | 4 | N | staring, no hook
+G01-50 | 3 | N | long, logo text
+G04-10 | 7 | Y | giant fish, boat tilts
+G06-34 | 4 | N | choice, dull visual
+G19-31 | 4 | N | weak creepy logo
+G01-43 | 6 | Y | two bosses clash
+G13-30 | 6 | Y | Sea King on rod
+G14-50 | 5 | Y | boarders vanish, counter
+G08-11 | 7 | Y | black hole chest
+G08-08 | 6 | Y | rainbow fish variants
+G02-12 | 4 | N | rambling, funny bit
+G11-39 | 4 | N | weird joke
+G18-42 | 5 | Y | fish lid cute
+G16-02 | 3 | N | slow creepy whisper
+G14-15 | 5 | N | comment bait ok
+G05-49 | 6 | Y | jump scare on reel
+G17-23 | 6 | Y | three fish, shine
+G17-33 | 7 | Y | 40 ships volley
+G09-40 | 3 | N | fail, boring
+G10-40 | 4 | N | secret unclear
+G10-24 | 8 | Y | big number, fireworks
+G02-15 | 5 | Y | silly hat fish
+G14-33 | 4 | N | ASMR, dark
+G12-40 | 2 | N | boring, no kid hook
+G09-29 | 4 | N | dev talk
+G15-13 | 6 | Y | hidden crate challenge
+G07-04 | 5 | N | relatable, weak visual
+G20-17 | 7 | Y | clean sea split
+G17-47 | 4 | N | long text
+G13-24 | 5 | Y | pearls turn to you
+G13-03 | 5 | Y | carved face opens
+G18-15 | 4 | N | scary, not for me
+G06-13 | 6 | Y | big number climbing
+G05-29 | 5 | Y | blank face fish
+G07-24 | 4 | N | dull versus
+G15-23 | 5 | Y | last chest black
+G17-29 | 7 | Y | crabs, rarity
+G13-13 | 3 | N | lore, text only
+G17-28 | 5 | N | tier list cards
+G02-45 | 4 | N | logo fight ok
+G07-44 | 6 | Y | huge weapon, big
+G12-48 | 3 | N | loop, no change
+G01-06 | 6 | Y | big number, one under
+G07-50 | 4 | N | sad challenge
+G09-47 | 4 | N | quiz, confusing
+G07-46 | 3 | N | text, comment reply
+G01-33 | 6 | Y | crate bursts, ghost fish
+G07-43 | 8 | Y | F to S RNG, crew screams
+G06-27 | 6 | Y | name in rarity banner

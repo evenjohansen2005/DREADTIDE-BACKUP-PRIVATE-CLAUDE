@@ -1,0 +1,23 @@
+C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\fruits7.py:154: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\fruits7.py:401: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new("w"); scene.world = world; world.use_nodes = True
+00:08.625  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_00.png'
+00:12.172  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_01.png'
+00:15.797  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_02.png'
+00:18.953  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_03.png'
+00:22.265  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_04.png'
+00:25.515  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_05.png'
+00:28.984  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_06.png'
+00:32.203  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_07.png'
+00:35.375  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_08.png'
+00:38.484  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_09.png'
+00:41.734  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_10.png'
+00:44.875  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\ice_11.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+done ice 12
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

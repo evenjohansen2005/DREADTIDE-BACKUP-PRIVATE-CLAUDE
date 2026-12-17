@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>UPGRADES: the dry dock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#0A0608;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}</style></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="upgrades.js"></script>
+<script>
+/* The page lives inside the game shell (pages/shared/SHELL-NOTES.md): the shell scales the stage and owns the top 60 and bottom 76 px.
+   ?fresh = a new player with nothing built   ?layout=right|left|drawer|tags (lab studies; right is the page)   ?seen = no first-visit hand */
+var q=location.search,lay=(/layout=(\w+)/.exec(q)||[])[1];if(/fresh/.test(q)){PLAYER.upgrades={};}
+if(/seen/.test(q)){try{localStorage.setItem('up_seen','1')}catch(e){}}
+function go(){SHELL.mount({page:'upgrades',stage:document.getElementById('stage'),fit:true,persist:true});PAGE_UPGRADES.open(document.getElementById('stage'),{layout:lay});if(/fresh/.test(q))PAGE_UPGRADES.test.fresh();window.UP_READY=1;}
+if(document.fonts&&document.fonts.load){document.fonts.load('24px "Jersey 25"').then(go,go)}else go();
+</script></body></html>

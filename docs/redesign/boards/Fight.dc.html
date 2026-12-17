@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fight</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.b-dark{background:linear-gradient(180deg,#2A3F64 0%,#1A2A46 100%);border:3px solid #060B16;border-radius:10px;box-shadow:0 4px 0 #060B16,inset 0 2px 0 rgba(255,255,255,.12);color:#EEF2F8}
+.key{font-family:Figtree,sans-serif;font-size:12px;font-weight:900;color:#C9D6EC;background:#0A1222;border:2px solid #2C4570;border-radius:6px;padding:0 5px;line-height:16px}
+/* Status chip: ImageLabel icon + UIStroke (green buff / red debuff) + two corner TextLabels */
+.st{position:relative;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.st .t{position:absolute;right:-5px;bottom:-6px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:999px;background:#0A1222;border:2px solid #04070F;font-size:10px;font-weight:900;color:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.st .x{position:absolute;left:-5px;top:-6px;height:15px;padding:0 3px;border-radius:999px;background:#FFC93F;border:2px solid #04070F;font-size:10px;font-weight:900;color:#2A1E14;display:flex;align-items:center}
+/* Skill card: ImageButton + UIGradient + UIStroke; role band; cooldown = Frame overlay + number */
+.sk{position:relative;width:150px;height:150px;border-radius:14px;border:3px solid #04070F;box-shadow:0 6px 0 #04070F,inset 0 2px 0 rgba(255,255,255,.14);display:flex;flex-direction:column;overflow:hidden;color:#EEF2F8;text-align:left}
+.sk .band{height:24px;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:11px;font-weight:900;letter-spacing:1.5px;color:#0B1020}
+.sk .nm{font-size:17px;font-weight:900;line-height:1.1;padding:8px 10px 0}
+.sk .fx{font-size:13px;font-weight:700;line-height:1.25;color:#C9D6EC;padding:4px 10px 0}
+.sk .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:0 10px 8px}
+.sk .pct{font-size:14px;font-weight:900;color:#FFD45C}
+@keyframes glow{0%,100%{box-shadow:0 6px 0 #04070F,0 0 0 3px rgba(255,196,64,.9),0 0 22px 4px rgba(255,196,64,.55)}50%{box-shadow:0 6px 0 #04070F,0 0 0 3px rgba(255,196,64,.5),0 0 34px 8px rgba(255,196,64,.25)}}
+@keyframes sweep{0%{transform:translateX(-160px) rotate(20deg)}60%,100%{transform:translateX(220px) rotate(20deg)}}
+@keyframes pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}30%{transform:scale(1.15) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+@keyframes intent{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes rage{0%{background-position:0 0}100%{background-position:28px 0}}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+
+  <!-- Arena art + scrims -->
+  <img src="{{arenaImg}}" alt="" style="position: absolute; left: -15%; bottom: 0; width: 130%; height: 130%; object-fit: cover; object-position: 50% 100%">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.55) 0%, rgba(6,10,20,.15) 30%, rgba(6,10,20,.2) 62%, rgba(6,10,20,.95) 82%)"></div>
+
+  <!-- Top strip: where you are, the turn, controls -->
+  <div style="position: absolute; top: 12px; left: 164px; right: 16px; height: 40px; display: flex; align-items: center; gap: 12px">
+    <div style="height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 999px; background: rgba(9,15,30,.82); border: 2px solid #04070F">
+      <span style="font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: #A8B8D2">ARC 4 · SEA RESTAURANT</span>
+      <span style="font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: #FFFFFF; background: #C9262E; border: 2px solid #3E0609; border-radius: 6px; padding: 0 6px">BOSS</span>
+    </div>
+    <div style="flex: 1"></div>
+    <button class="b-dark" disabled aria-label="Double speed unlocks after the first clear" style="height: 34px; padding: 0 12px; opacity: .55; font-size: 13px; font-weight: 900">x2</button>
+    <button class="b-dark" disabled aria-label="Auto fight unlocks after the first clear" style="height: 34px; padding: 0 12px; opacity: .55; font-size: 13px; font-weight: 900">AUTO</button>
+    <button class="b-dark" style="height: 34px; padding: 0 12px; font-size: 13px; font-weight: 900; color: #FF8A8E">FLEE</button>
+  </div>
+
+  <!-- Turn + order (Speed decides, every round) -->
+  <div style="position: absolute; left: 50%; top: 58px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px">
+    <span class="lg" style="font-size: 34px; line-height: 1; color: #FFFFFF">TURN 9</span>
+    <div style="display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: rgba(9,15,30,.82); border: 2px solid #04070F">
+      <span style="width: 26px; height: 26px; border-radius: 50%; overflow: hidden; border: 2px solid #46A0FF; position: relative; background: #1E3256"><img src="/_blob/4c96fbd20f8fce4a2473d19eb9583880" alt="" style="position: absolute; width: 62px; left: -18px; top: -1px"></span>
+      <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h10M8 1l4 4-4 4" stroke="#A8B8D2" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span style="width: 26px; height: 26px; border-radius: 50%; overflow: hidden; border: 2px solid #E83A40; position: relative; background: #3A0A10"><img src="/_blob/9df719fae508dd7c69575584f01186cd" alt="" style="position: absolute; width: 70px; left: -22px; top: -2px"></span>
+      <span style="font-size: 12px; font-weight: 800; color: #A8B8D2">You act first · SPD 220 vs 180</span>
+    </div>
+  </div>
+
+  <!-- PLAYER: nameplate, HP, statuses, Ultimate meter -->
+  <section aria-label="You" style="position: absolute; left: 36px; top: 64px; width: 360px; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: baseline; gap: 10px">
+      <span class="lg" style="font-size: 26px; color: #FFFFFF">APPLEPICKER</span>
+      <span style="font-size: 13px; font-weight: 800; color: #9DC4FF">Flame Fruit · Brawler</span>
+    </div>
+    <div style="position: relative; height: 26px; border-radius: 8px; background: #2A0E12; border: 3px solid #04070F; overflow: hidden">
+      <div style="position: absolute; inset: 0 26% 0 0; background: linear-gradient(180deg, #8FF0AE 0%, #3FCB72 45%, #23A055 100%)"></div>
+      <div style="position: absolute; top: 0; bottom: 0; left: 74%; width: 6%; background: #F0D060"></div>
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span class="lg2" style="font-size: 16px; color: #FFFFFF">3,840 / 5,200</span></div>
+    </div>
+    <div style="display: flex; gap: 10px; margin-top: 4px" aria-label="Your statuses">
+      <div class="st" title="Poison: 4% max HP per turn" style="background: linear-gradient(180deg,#5AD46A,#1E7A2E); border: 2px solid #E83A40">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z" fill="#B6F56A" stroke="#0B1020" stroke-width="2"></path><circle cx="9" cy="13" r="1.5" fill="#0B1020"></circle><circle cx="13" cy="13" r="1.5" fill="#0B1020"></circle></svg>
+        <span class="x">x2</span><span class="t">2</span>
+      </div>
+      <div class="st" title="Empower: +20% damage" style="background: linear-gradient(180deg,#FFB560,#C26A12); border: 2px solid #46D278">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2l6 7h-4v10H9V9H5z" fill="#FFF1C2" stroke="#0B1020" stroke-width="2" stroke-linejoin="round"></path></svg>
+        <span class="t">1</span>
+      </div>
+      <div style="display: flex; align-items: center; font-size: 13px; font-weight: 800; color: #FF8A8E">Poisoned: losing 208 HP a turn</div>
+    </div>
+  </section>
+
+  <!-- BOSS: nameplate, phase line, rage, statuses -->
+  <section aria-label="The Armored Pirate" style="position: absolute; right: 36px; top: 64px; width: 420px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+    <div style="display: flex; align-items: baseline; gap: 10px">
+      <span style="font-size: 13px; font-weight: 800; color: #FF9EA2">Phase 1 of 2</span>
+      <span class="lg" style="font-size: 28px; color: #FF5A60">THE ARMORED PIRATE</span>
+    </div>
+    <div style="position: relative; width: 100%; height: 26px; border-radius: 8px; background: #2A0E12; border: 3px solid #04070F; overflow: hidden">
+      <div style="position: absolute; inset: 0 38% 0 0; background: linear-gradient(180deg, #FF9A9E 0%, #EC4248 45%, #B81E26 100%)"></div>
+      <div style="position: absolute; top: 0; bottom: 0; left: 62%; width: 7%; background: rgba(255,255,255,.55)"></div>
+      <div style="position: absolute; top: -3px; bottom: -3px; left: 50%; width: 3px; background: #04070F"></div>
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span class="lg2" style="font-size: 16px; color: #FFFFFF">4,212 / 6,800</span></div>
+    </div>
+    <!-- Rage bar: rises a little every turn after the target length -->
+    <div style="display: flex; align-items: center; gap: 8px; width: 100%">
+      <span style="font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: #FFB560">RAGE</span>
+      <div style="flex: 1; position: relative; height: 12px; border-radius: 999px; background: #1A0A06; border: 2px solid #04070F; overflow: hidden">
+        <div style="position: absolute; inset: 0 70% 0 0; background: repeating-linear-gradient(115deg, #FF9628 0 8px, #FF6A1A 8px 14px); animation: rage .8s linear infinite"></div>
+      </div>
+      <span class="lg2" style="font-size: 16px; color: #FFB560">+12% DMG</span>
+    </div>
+    <div style="display: flex; gap: 10px; margin-top: 4px" aria-label="Boss statuses">
+      <div class="st" title="Slow: acts last" style="background: linear-gradient(180deg,#6FA8FF,#2A56B8); border: 2px solid #E83A40">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="5" y="2" width="12" height="3" rx="1" fill="#DDEFFF" stroke="#0B1020" stroke-width="1.6"></rect><rect x="5" y="17" width="12" height="3" rx="1" fill="#DDEFFF" stroke="#0B1020" stroke-width="1.6"></rect><path d="M7 5h8c0 4-3 4-3 6s3 2 3 6H7c0-4 3-4 3-6S7 9 7 5z" fill="#DDEFFF" stroke="#0B1020" stroke-width="1.6"></path></svg>
+        <span class="t">2</span>
+      </div>
+      <div class="st" title="Burn: damage each turn" style="background: linear-gradient(180deg,#FF8A3A,#C2261A); border: 2px solid #E83A40">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#FFD45C" stroke="#0B1020" stroke-width="2" stroke-linejoin="round"></path></svg>
+        <span class="x">x2</span><span class="t">3</span>
+      </div>
+      <div class="st" title="Exposed: takes +20% damage" style="background: linear-gradient(180deg,#B983FF,#5A2AB8); border: 2px solid #E83A40">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#FFFFFF" stroke-width="2.4"></circle><circle cx="11" cy="11" r="3" fill="#FFFFFF"></circle><path d="M11 1v4M11 17v4M1 11h4M17 11h4" stroke="#FFFFFF" stroke-width="2.4"></path></svg>
+        <span class="t">1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fighters: ViewportFrames with idle animation (renders from Studio) -->
+  <div style="position: absolute; left: 230px; top: 456px; width: 260px; height: 54px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(70,160,255,.45) 0%, rgba(70,160,255,0) 70%)"></div>
+  <img src="/_blob/ed9c18a312ab4d85a278008f5c9cf512" alt="Your avatar in a fighting stance" style="position: absolute; left: 254px; top: 176px; height: 312px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6)); animation: idle 2.4s ease-in-out infinite">
+
+  <div style="position: absolute; left: 760px; top: 452px; width: 330px; height: 62px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(232,58,64,.5) 0%, rgba(232,58,64,0) 70%)"></div>
+  <img src="/_blob/9df719fae508dd7c69575584f01186cd" alt="The Armored Pirate" style="position: absolute; left: 790px; top: 150px; height: 350px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6)); animation: idle 3s ease-in-out infinite">
+
+  <!-- Enemy intent: what it does next turn -->
+  <div style="position: absolute; left: 584px; top: 186px; width: 220px; animation: intent 1.8s ease-in-out infinite">
+    <div style="position: relative; background: linear-gradient(180deg,#3A0E14,#200608); border: 3px solid #E83A40; border-radius: 12px; padding: 8px 10px; box-shadow: 0 4px 0 #04070F">
+      <span style="font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: #FF9EA2">NEXT TURN</span>
+      <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="17" r="10" fill="#3A3A44" stroke="#0B1020" stroke-width="2"></circle><path d="M15 7V3M12 3h6" stroke="#0B1020" stroke-width="2.4"></path><path d="M9 16c2-3 10-3 12 0" stroke="#7ADB6A" stroke-width="2.4" fill="none"></path><circle cx="12" cy="19" r="1.6" fill="#7ADB6A"></circle><circle cx="18" cy="19" r="1.6" fill="#7ADB6A"></circle></svg>
+        <span style="font-size: 16px; font-weight: 900; line-height: 1.1">Poison Gas Bomb</span>
+      </div>
+      <div style="display: flex; gap: 6px; margin-top: 6px">
+        <span style="font-size: 11px; font-weight: 900; color: #0B1020; background: #7ADB6A; border-radius: 5px; padding: 1px 6px">POISON x2</span>
+        <span style="font-size: 11px; font-weight: 900; color: #FFFFFF; background: #5A1A20; border: 1px solid #E83A40; border-radius: 5px; padding: 0 6px">CAN'T DODGE</span>
+      </div>
+      <div style="position: absolute; right: 28px; bottom: -13px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 12px solid #E83A40"></div>
+    </div>
+  </div>
+
+  <!-- Last hit: flipbook burst + damage number (pops with Back easing) -->
+  <div style="position: absolute; left: 846px; top: 236px; animation: pop .6s cubic-bezier(.2,1.6,.4,1) both">
+    <svg width="160" height="120" viewBox="0 0 160 120" style="position: absolute; left: -36px; top: -34px" aria-hidden="true"><path d="M80 4l10 34 34-18-18 32 40 8-40 10 22 30-34-14-14 34-6-36-36 18 20-30-38-10 38-10-24-28 34 12z" fill="#FFE07A" stroke="#FF8A1A" stroke-width="3" stroke-linejoin="round" opacity=".92"></path></svg>
+    <span class="lg" style="position: relative; display: block; font-size: 22px; color: #FFE07A; -webkit-text-stroke-width: 3px">CRIT!</span>
+    <span class="lg" style="position: relative; display: block; font-size: 54px; line-height: .9; color: #FFFFFF; -webkit-text-stroke-width: 4px">1,284</span>
+  </div>
+
+  <!-- Last action line -->
+  <div style="position: absolute; left: 50%; top: 506px; transform: translateX(-50%); font-size: 14px; font-weight: 700; color: #DCE4F0; background: rgba(9,15,30,.8); border: 2px solid #04070F; border-radius: 999px; padding: 4px 14px; white-space: nowrap">
+    <b style="color: #FFFFFF">Street Barrage</b> hit for <b style="color: #FFE07A">1,284</b> · +35% vs Slowed · Ultimate charged
+  </div>
+
+  <!-- Skill bar: Basic + Specials + Ultimate -->
+  <div role="group" aria-label="Your skills" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 12px">
+
+    <button class="sk" style="background: linear-gradient(180deg,#2E3F5C,#18233A)">
+      <div class="band" style="background: #A8B4C8"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#0B1020"></circle></svg>BASIC</div>
+      <span class="key" style="position: absolute; right: 6px; top: 3px; background: rgba(11,16,32,.55); color: #FFFFFF; border-color: rgba(11,16,32,.6)">1</span>
+      <span class="nm">Jab</span>
+      <span class="fx">No cooldown. Builds Ultimate.</span>
+      <div class="ft"><span class="pct">110%</span><span style="font-size: 12px; font-weight: 800; color: #7FE3EA">+10 meter</span></div>
+    </button>
+
+    <button class="sk" style="background: linear-gradient(180deg,#1E4E5A,#11283A)">
+      <div class="band" style="background: #2CC9D3"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M5 2h5v5" stroke="#0B1020" stroke-width="2.2" fill="none"></path></svg>SETUP</div>
+      <span class="key" style="position: absolute; right: 6px; top: 3px; background: rgba(11,16,32,.55); color: #FFFFFF; border-color: rgba(11,16,32,.6)">2</span>
+      <span class="nm">Low Sweep</span>
+      <span class="fx">Slow 3 turns. Sets up Street Barrage.</span>
+      <div class="ft"><span class="pct">125%</span><span style="font-size: 12px; font-weight: 800; color: #A8B8D2">CD 3</span></div>
+      <div style="position: absolute; inset: 24px 0 0 0; background: rgba(6,10,20,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+        <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#2C4570" stroke-width="6"></circle><circle cx="27" cy="27" r="22" fill="none" stroke="#2CC9D3" stroke-width="6" stroke-dasharray="46 138" transform="rotate(-90 27 27)" stroke-linecap="round"></circle></svg>
+        <span class="lg2" style="position: absolute; font-size: 24px; color: #FFFFFF">2</span>
+      </div>
+    </button>
+
+    <button class="sk" style="background: linear-gradient(180deg,#5A3A12,#2E1C08); animation: glow 1.2s ease-in-out infinite; border-color: #4A2C04">
+      <div class="band" style="background: #FFC93F"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.5 3.5L11 5 8.5 7.5 9 11 6 9.3 3 11l.5-3.5L1 5l3.5-.5z" fill="#0B1020"></path></svg>PAYOFF</div>
+      <span class="key" style="position: absolute; right: 6px; top: 3px; background: rgba(11,16,32,.55); color: #FFFFFF; border-color: rgba(11,16,32,.6)">3</span>
+      <span class="nm">Street Barrage</span>
+      <span class="fx" style="color: #FFE7A0">+35% now: target is Slowed</span>
+      <div class="ft"><span class="pct" style="font-size: 16px">290%</span><span style="font-size: 12px; font-weight: 900; color: #06240F; background: #4CD67E; border-radius: 5px; padding: 0 6px">READY</span></div>
+    </button>
+
+    <button class="sk" style="background: linear-gradient(180deg,#2A3A6A,#141E3E)">
+      <div class="band" style="background: #6FA8FF"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l4.5 2v3c0 2.6-2 4.3-4.5 5-2.5-.7-4.5-2.4-4.5-5V3z" fill="#0B1020"></path></svg>DEFENSE</div>
+      <span class="key" style="position: absolute; right: 6px; top: 3px; background: rgba(11,16,32,.55); color: #FFFFFF; border-color: rgba(11,16,32,.6)">4</span>
+      <span class="nm">Brace</span>
+      <span class="fx">Guard 4 turns: take 25% less.</span>
+      <div class="ft"><span class="pct" style="color: #9DC4FF">GUARD</span><span style="font-size: 12px; font-weight: 800; color: #A8B8D2">CD 4</span></div>
+    </button>
+
+    <a href="Ultimate.dc.html" aria-label="Ultimate: Inferno, ready" style="position: relative; width: 176px; height: 172px; border-radius: 16px; border: 3px solid #4A2C04; text-decoration: none; color: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg,#B8261E 0%,#6A0E0A 100%); animation: glow 1s ease-in-out infinite">
+      <div style="height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: linear-gradient(90deg,#FFE07A,#FFB830); font-size: 12px; font-weight: 900; letter-spacing: 2px; color: #3A2205">
+        <svg width="13" height="13" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#3A2205"></path></svg>ULTIMATE
+      </div>
+      <span class="key" style="position: absolute; right: 8px; top: 4px; background: rgba(58,34,5,.25); color: #3A2205; border-color: #3A2205">5</span>
+      <img src="/_blob/d876ebe83522e3a6d2e6159ad782d069" alt="" style="position: absolute; right: -18px; bottom: -14px; width: 110px; opacity: .9; filter: drop-shadow(0 0 12px rgba(255,140,40,.8))">
+      <span class="lg" style="position: relative; font-size: 30px; line-height: 1; padding: 10px 12px 0; color: #FFE07A">INFERNO</span>
+      <span style="position: relative; font-size: 13px; font-weight: 800; padding: 4px 12px 0; color: #FFE7D0; max-width: 110px">Burn 3 turns + Exposed</span>
+      <div style="position: relative; margin-top: auto; padding: 0 12px 10px; display: flex; flex-direction: column; gap: 4px">
+        <div style="height: 10px; border-radius: 999px; background: #2A0606; border: 2px solid #04070F; overflow: hidden; width: 110px"><div style="height: 100%; width: 100%; background: linear-gradient(90deg,#FFB830,#FFE07A)"></div></div>
+        <span class="lg2" style="font-size: 16px; color: #FFE07A">READY · 385%</span>
+      </div>
+      <div style="position: absolute; top: -20px; left: 0; width: 46px; height: 230px; background: rgba(255,255,255,.28); animation: sweep 2.2s ease-in-out infinite"></div>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"arena":{"editor":"enum","options":["Ship deck", "Harbour square", "Marine courtyard", "Throne hall"],"default":"Ship deck"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const A = {"Ship deck": "/_blob/69f271804fb20a2df240333a27854866", "Harbour square": "/_blob/3c00d9d8f89ce4a55f86f11cc20fa6f5", "Marine courtyard": "/_blob/daec863a83e728ec20db58c7951dcba6", "Throne hall": "/_blob/4533c342598f42842dd1fbb8b11e29d0"};
+    // photo round 1 arenas (pick one in Tweaks); scaled up from the bottom so the floor meets the fighters' feet
+    return { arenaImg: A[this.props.arena] || A['Ship deck'] };
+  }
+}
+</script>
+</body>
+</html>

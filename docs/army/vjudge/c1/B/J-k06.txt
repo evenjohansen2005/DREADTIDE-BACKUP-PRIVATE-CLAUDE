@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+B06 | 6.5 | 6 | 6 | 5 | N | N | N | 0.0-1.6 big numbers climb to 99999 over the fighter | 6.0-8.4 fish sits still and just looks at me | -
+B07 | 7.0 | 7 | 8 | 7 | Y | N | Y | 0.6-1.5 huge damage numbers and lightning hits stack up | 7.0-7.8 anchor logo ad switch kills the fight momentum | how many skills in one turn lol
+B08 | 2.5 | 6 | 5 | 5 | N | N | N | 0.0-1.5 dark glowing whale with a ring looks cool | 1.6-2.5 text repeats and the whale barely moves | bro what boss is that
+B09 | 6.0 | 8 | 8 | 7 | Y | Y | Y | 0.0-1.2 eye multiplier climbs from x3,518 to x475,530 | 5.8-6.9 fishing eye just sits there | the eye is scary lol make the sea boss game
+B01 | 4.5 | 6 | 4 | 5 | N | N | N | 0.0-0.7 spinning vortex around the tentacle chest is pretty | 2.5-4.4 black hole just sits on the deck | -
+B02 | 4.5 | 6 | 4 | 5 | N | N | N | 0.0-0.7 same vortex and tentacle chest as the first one | 2.3-4.4 same static black hole, feels like a repeat of B01 | -
+B03 | 5.2 | 7 | 6 | 6 | N | N | Y | 0.2-0.9 weapon rarity flashes and the cool sword | 3.2-5.1 sword sits still on a teal circle | what is that sword lol
+B04 | 3.0 | 5 | 4 | 4 | N | N | N | 0.0-0.5 glowing black hole spins on the wood deck | 2.0-2.9 text only, nothing happens | -
+B05 | END | 7 | 8 | 8 | Y | Y | Y | 3.0-5.6 rarity climb from common to mythical with the luck counter | 6.5-7.5 black gap before the outro | comment the next idea, make a dread tide boss
+TOP | B05 | rarity climb plus comment bait, ends on a cliffhanger
+FIX | B05 | cut the black gap at 6.5s and open on the luck counter

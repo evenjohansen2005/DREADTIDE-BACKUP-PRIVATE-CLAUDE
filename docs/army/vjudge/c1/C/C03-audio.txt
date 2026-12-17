@@ -1,0 +1,10 @@
+C03: length 11.6 s; loudness I:         -15.3 LUFS Peak:       -1.4 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.14- 1.10 s: I caught a goldfish.
+ 1.84- 2.58 s: It's looking at me.
+ 3.50- 4.48 s: Wait, it's not looking at me.
+ 5.68- 6.66 s: That's its mom.
+ 6.68- 7.92 s: [water splashing]
+ 8.04- 8.74 s: I put it back.
+ 8.78-11.10 s: [glass shattering]
+11.10-11.54 s: [water splashing]

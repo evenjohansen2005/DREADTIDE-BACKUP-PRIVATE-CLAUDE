@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LOOP STORYBOARDS: THE HAUL, SHADOW AUTO, THE ON-RIDE PHOTO (brief 116)</title>
+<meta name="viewport" content="width=1400">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#0B0A14;color:#F4ECD8;font-family:'Jersey 25',monospace}
+#tabs{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:6px 8px;background:#0B0A14}
+#tabs button{font:inherit;font-size:22px;padding:2px 12px;background:#1A1830;color:#F4ECD8;border:3px solid #05030A;cursor:pointer}
+#tabs button.on{background:#E8A640;color:#1A1020}
+#tabs span{font-size:18px;color:#8A84A6;align-self:center;margin-left:12px}
+#sheets canvas{display:block;margin:0 auto 16px;cursor:zoom-in}
+#full{position:fixed;inset:0;background:rgba(5,3,10,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:5}
+#full canvas{width:1280px;height:720px;image-rendering:pixelated}
+#full div{font-size:24px;margin-top:6px}
+</style></head><body>
+<div id="tabs"><button data-s="haul" class="on">THE HAUL</button><button data-s="shadow">SHADOW AUTO</button><button data-s="photo">THE ON-RIDE PHOTO</button><span>stills only, on real fight frames (slice2 ?boss=1). Click a still to see it at 1280 x 720. Esc closes.</span></div>
+<div id="sheets"></div>
+<div id="full"><canvas id="fullc" width="1280" height="720"></canvas><div id="fullcap"></div></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script>
+<script src="../chest/evo/genome.js"></script><script src="../chest/evo/chestgen.js"></script><script src="../chest/evo/chestbig.js"></script>
+<script src="loopboards.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('sheets'), full = document.getElementById('full'), fc = document.getElementById('fullc'), cache = {};
+  function show(s) { document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.s === s); }); box.innerHTML = '';
+    var c = cache[s] || (cache[s] = LB.sheet(s)); c.dataset.n = s; box.appendChild(c); }
+  box.addEventListener('click', function (e) { var c = e.target; if (!c.dataset || !c.dataset.n) return; var r = c.getBoundingClientRect(), x = (e.clientX - r.left) * c.width / r.width, y = (e.clientY - r.top) * c.height / r.height;
+    (LB.hits[c.dataset.n] || []).forEach(function (h) { if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) { fc.getContext('2d').drawImage(LB.still(c.dataset.n, h.i), 0, 0); document.getElementById('fullcap').textContent = h.cap; full.style.display = 'flex'; } }); });
+  full.addEventListener('click', function () { full.style.display = 'none'; }); addEventListener('keydown', function (e) { if (e.key === 'Escape') full.style.display = 'none'; });
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { show(b.dataset.s); }; });
+  window.LBonready = function () { show('haul'); };
+  if (LB.ready) show('haul');
+})();
+</script>
+</body></html>

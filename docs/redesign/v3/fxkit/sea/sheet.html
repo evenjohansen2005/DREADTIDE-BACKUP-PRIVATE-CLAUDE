@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#0d2c52;font:700 15px Inter,system-ui,sans-serif;color:#fff}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas><script src="creatures.js"></script><script>
+var L = CREATURES.list, cols = 4, cw = 480, ch = 250, c = document.getElementById('c'); c.width = cols * cw; c.height = Math.ceil(L.length / cols) * ch; var x = c.getContext('2d');
+var g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, '#2ab7c4'); g.addColorStop(1, '#0a3d6e'); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+var TN = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHICAL', 'SECRET'], PH = +(location.hash.slice(1) || 0);
+L.forEach(function (s, i) {
+  var ox = (i % cols) * cw, oy = Math.floor(i / cols) * ch, b = CREATURES.box(s), u = Math.min(300 / (b.x1 - b.x0), 150 / (b.y1 - b.y0));
+  var fr = CREATURES.frames(s, 'col', u), f = fr.f[Math.floor(PH * fr.f.length) % fr.f.length]; x.drawImage(f, ox + 20, oy + 40 + (150 - fr.h) / 2);
+  var us = u * .4, fs = CREATURES.frames(s, 'sil', us), k = CREATURES.tinted ? null : null, sf = fs.f[Math.floor((PH + .5) * fs.f.length) % fs.f.length];
+  var t = document.createElement('canvas'); t.width = sf.width; t.height = sf.height; var tx = t.getContext('2d'); tx.fillStyle = '#062840'; tx.fillRect(0, 0, t.width, t.height); tx.globalCompositeOperation = 'destination-in'; tx.drawImage(sf, 0, 0);
+  x.drawImage(t, ox + 340, oy + 70);
+  if (!s.kind) { var gold = CREATURES.tinted(CREATURES.frames(s, 'col', us).f[0], '#FFC93C'); x.drawImage(gold, 0, 0, sf.width, sf.height, ox + 340, oy + 150, sf.width, sf.height); }
+  x.fillStyle = '#fff'; x.fillText((s.kind ? s.kind.toUpperCase() : TN[s.tier]) + '  ' + s.name, ox + 14, oy + 24);
+});
+document.title = 'ready';
+</script></body></html>

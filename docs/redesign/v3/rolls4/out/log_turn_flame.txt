@@ -1,0 +1,23 @@
+C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\fruits7.py:154: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\fruits7.py:401: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new("w"); scene.world = world; world.use_nodes = True
+00:06.640  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_00.png'
+00:09.828  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_01.png'
+00:12.968  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_02.png'
+00:15.859  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_03.png'
+00:19.250  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_04.png'
+00:22.203  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_05.png'
+00:25.078  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_06.png'
+00:28.015  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_07.png'
+00:31.031  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_08.png'
+00:33.953  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_09.png'
+00:36.922  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_10.png'
+00:40.125  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\turn\flame_11.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+done flame 12
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

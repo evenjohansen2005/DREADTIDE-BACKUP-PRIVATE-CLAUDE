@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CREW</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#0A0608;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/people.js"></script>
+<script src="art/pix.js"></script><script src="art/rigs.js"></script><script src="art/busts.js"></script><script src="art/mates.js"></script>
+<script src="crew.js"></script>
+<script>
+/* CREW inside the game shell. ALL DATA IS MOCK. Switches: ?sel=<mate id>  ?big=<mate id>  ?fast=1 (robots: no idle motion)  ?deck=a,b (who is on deck; first = in front)  ?fresh=1 (the demo player, no save)  ?dev=1 (the MOCK tag) */
+(function () {
+  var q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = v; });
+  function go() { PEOPLE.ready(function () { var im = new Image(); im.onload = function () { PAGE_CREW.open(document.getElementById('stage'), { plate: im, fresh: !!q.fresh, sel: q.sel, big: q.big, fast: !!q.fast, deck: q.deck ? q.deck.split(',') : null }); window.READY = true; }; im.src = 'art/deck-plate.png'; }); }
+  if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go();
+})();
+</script></body></html>

@@ -1,0 +1,9 @@
+A01 videos/loop/sent1/07-nobody-look-up.mp4
+A02 videos/loop/sent1/08-nobody-look-up-v2-whale-first.mp4
+A03 videos/loop/sent1/09-ate-the-moon.mp4
+A04 videos/loop/c1/E8/dont-turn-around.mp4
+A05 videos/loop/c1/E8/not-on-the-map.mp4
+A06 videos/loop/c1/E8/not-on-the-map-v2.mp4
+A07 videos/loop/c2/S3/ep1-outro.mp4
+A08 videos/loop/c2/S3/ep3-outro.mp4
+A09 videos/loop/c0/02-the-sea-gave-me.mp4

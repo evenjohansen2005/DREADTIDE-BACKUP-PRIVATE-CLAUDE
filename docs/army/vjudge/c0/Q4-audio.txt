@@ -1,0 +1,4 @@
+Q4: length 17.0 s; loudness I:         -15.3 LUFS Peak:       -3.0 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.14- 2.34 s: 15 skills, 15 seconds.
+14.86-16.76 s: Dread Tide, coming soon.

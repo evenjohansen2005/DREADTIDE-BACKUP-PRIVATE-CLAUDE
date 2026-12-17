@@ -1,0 +1,1 @@
+{"datamodel_type":"Client","actions":[{"action":"mouseButtonClick","mouse_button":"left","instance_path":"LocalPlayer.PlayerGui.PirateOdysseyUI.Frame.Header.Right.Settings"},{"action":"wait","wait_time_ms":1200}]}

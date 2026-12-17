@@ -1,0 +1,11 @@
+SLICE 35: rewards (older)
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/sheet.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/sheet_phone.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/card_flip.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/constellation.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/egg_hatch.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/h_cards.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/h_fireworks.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/swarm/m6-rewards/strips/h_keg.png

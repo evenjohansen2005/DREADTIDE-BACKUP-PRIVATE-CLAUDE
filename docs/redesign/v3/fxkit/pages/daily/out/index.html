@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DAILY: THE DAWN COVE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#05040C;overflow:hidden}#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}</style></head><body>
+<div id="stage"></div>
+<script src="state.js"></script>
+<script src="daily.js"></script>
+<script>
+/* The page full-stage at 1280 x 720. Address switches for people and robots:
+   ?day=1..7  ?streak=n  ?total=n  ?claimed=1  ?missed=1|2  ?grade=0..4  ?near=0|1  ?mystery=0..3  ?seed=n  ?mute=1  ?auto=ms (0 = the tide never opens it by itself) */
+(function () {
+  var st = document.getElementById('stage'), q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = +v; });
+  function fit() { var s = Math.min(innerWidth / 1280, innerHeight / 720); s = Math.max(.25, Math.floor(s * 4) / 4);   /* one art pixel is 4 px, so any quarter step keeps every art pixel a whole number of screen pixels (1920 x 1080 = 6 px) */ st.style.transform = 'scale(' + s + ')'; st.style.left = Math.round((innerWidth - 1280 * s) / 2) + 'px'; st.style.top = Math.round((innerHeight - 720 * s) / 2) + 'px'; }
+  addEventListener('resize', fit); fit();
+  var T = PAGE_DAILY.test, f = {}; ['grade', 'near', 'mystery', 'seed', 'mute'].forEach(function (k) { if (q[k] !== undefined) f[k] = q[k]; }); T.force(f);
+  if (q.auto !== undefined) T.KNOB.autoOpenMs = q.auto;
+  window.WENT = []; window.PAID = [];
+  function go() {
+    PAGE_DAILY.open(st, { go: function (p) { WENT.push(p); }, onReward: function (r) { PAID.push(r); } });
+    if (q.day !== undefined || q.streak !== undefined || q.total !== undefined || q.claimed || q.missed) T.set({ day: q.day, streak: q.streak, total: q.total, claimed: !!q.claimed, missed: q.missed || 0 });
+    window.READY = true;
+  }
+  if (document.fonts && document.fonts.load) Promise.race([document.fonts.load("32px 'Jersey 25'"), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go();
+})();
+</script></body></html>

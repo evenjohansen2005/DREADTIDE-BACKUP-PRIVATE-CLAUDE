@@ -1,0 +1,72 @@
+{
+ "len": 9720,
+ "beats": [
+  {
+   "name": "RARE word",
+   "ms": 120
+  },
+  {
+   "name": "click 1",
+   "ms": 500
+  },
+  {
+   "name": "click 5",
+   "ms": 1620
+  },
+  {
+   "name": "wind-up",
+   "ms": 1700
+  },
+  {
+   "name": "spin",
+   "ms": 2150
+  },
+  {
+   "name": "lands on 12, EPIC flood",
+   "ms": 2550
+  },
+  {
+   "name": "EPIC word",
+   "ms": 3250
+  },
+  {
+   "name": "click 13",
+   "ms": 4400
+  },
+  {
+   "name": "click 20",
+   "ms": 5600
+  },
+  {
+   "name": "wind-up (half turn back)",
+   "ms": 5660
+  },
+  {
+   "name": "big spin",
+   "ms": 6200
+  },
+  {
+   "name": "lands on 30, LEGENDARY flood",
+   "ms": 6900
+  },
+  {
+   "name": "LEGENDARY word",
+   "ms": 7620
+  }
+ ],
+ "freezes": [
+  {
+   "at": 2583,
+   "ms": 100
+  },
+  {
+   "at": 6933,
+   "ms": 120
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 293
+}

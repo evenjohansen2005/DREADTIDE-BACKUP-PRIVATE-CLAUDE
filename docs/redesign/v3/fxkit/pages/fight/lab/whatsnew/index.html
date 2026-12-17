@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8"><title>START HERE: what changed</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0E18;color:#E9E1CC;font-family:'Jersey 25',monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 28px 60px}
+h1{font-size:54px;line-height:1;margin:0 0 6px;color:#FFD36A;letter-spacing:1px}
+.when{font-size:22px;color:#8F97AD;margin-bottom:22px}
+.goal{display:flex;gap:22px;align-items:stretch;background:#141A2C;border:2px solid #2A3350;border-radius:10px;padding:18px 22px;margin-bottom:34px}
+.goal .big{font-size:30px;line-height:1.05;flex:1}
+.goal .big b{color:#FFD36A}
+.goal ol{margin:0;padding-left:22px;font-size:22px;line-height:1.25;color:#B9C0D3;flex:1}
+.card{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start;background:#121726;border:2px solid #232B45;border-radius:12px;padding:20px;margin-bottom:26px}
+.card .pic img{width:100%;display:block;border-radius:6px;image-rendering:pixelated;border:2px solid #000}
+.card .pic .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cap{font-size:18px;color:#8F97AD;margin:4px 0 10px}
+.n{display:inline-block;background:#FFD36A;color:#0B0E18;border-radius:6px;padding:0 10px;font-size:26px;margin-right:8px}
+h2{font-size:38px;line-height:1;margin:0 0 12px}
+.row{font-size:23px;line-height:1.2;margin:0 0 10px}
+.k{color:#7FA8FF}
+.good{color:#8EE09A}.bad{color:#FF8A7A}
+.q{margin-top:14px;background:#2A2140;border:2px solid #6E4FB0;border-radius:8px;padding:10px 14px;font-size:24px;color:#FFF}
+.sec{font-size:30px;color:#8F97AD;margin:44px 0 16px;border-top:2px solid #232B45;padding-top:18px}
+.ideas{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+.ideas img{width:100%;border-radius:6px;image-rendering:pixelated;border:2px solid #000}
+</style></head><body><div class="wrap">
+<h1>START HERE: WHAT CHANGED</h1>
+<div class="when">15 Dec 17:52 to 16 Dec. Changes on the fight page and the chest pages, newest last (10: THE REVEAL, REBUILT AS A FILM; 16 Dec also: after the boss the plate says BOSS IN 5 and the crew get up). Every picture is the real page.</div>
+
+<div class="goal">
+  <div class="big">What I am trying to do: make <b>this one fight page feel perfect</b>, then branch out (your plan, entry 108). Each change below aims at one of these five checks (Fable's proposal for "perfect", built from your 108; you have not said yes to it yet):</div>
+  <ol><li>you can follow every hit</li><li>the mobs feel dangerous</li><li>the boss's rage is unmistakable</li><li>hits land where the warning showed</li><li>you would keep playing</li></ol>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="spacing.png" alt="spacing A and B"><div class="cap">Top: A, wide (now the default). Bottom: B, the middle enemy one row back.</div></div>
+  <div><h2><span class="n">1</span>ENEMIES STAND APART</h2>
+    <div class="row"><span class="k">Where:</span> FIGHT (A) and DEPTH ROW (B)</div>
+    <div class="row"><span class="k">Look for:</span> three enemies side by side, none standing inside another. Before, they overlapped by up to a third.</div>
+    <div class="row good">Works: they stand 60 px apart (was 45).</div>
+    <div class="row bad">Still wrong in B: the back man lands full size, then shrinks.</div>
+    <div class="q">A or B?</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><div class="row" style="font-size:30px;padding:40px 10px;text-align:center;background:#0E1220;border:2px dashed #2A3350;border-radius:8px">Nothing to see here: the pictures are identical (480 sprites checked). The change is under the hood.</div></div>
+  <div><h2><span class="n">2</span>SMOOTHER HITS</h2>
+    <div class="row"><span class="k">Where:</span> FIGHT (and NO DIM, the same page without the dimming)</div>
+    <div class="row"><span class="k">Look for:</span> no stutter when hits land (your lag report, entry 139).</div>
+    <div class="row good">The two slow graphics jobs on every hit are gone (2.5 a second to 0.3; 26 to 0).</div>
+    <div class="row bad">I cannot feel it myself: my test browser has no graphics card. Only you can.</div>
+    <div class="q">Do hits feel smooth now?</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="weapons-held.png" alt="held weapons"><div class="cap">Held in the fight (each pair: rest, then its own clip).</div><img src="weapons-cards.png" alt="weapon cards"><div class="cap">The WEAPON card shows the weapon you hold.</div></div>
+  <div><h2><span class="n">3</span>YOUR WEAPONS, IN THE FIGHT</h2>
+    <div class="row"><span class="k">Where:</span> CUTLASS, STARGLASS, COMET, MAINMAST</div>
+    <div class="row"><span class="k">Look for:</span> the captain holds that weapon and swings it; when the WEAPON card fires, it plays that weapon's own move and its own death (entry 136: weapons tied to skills and deaths).</div>
+    <div class="row good">Four of the 36 weapons from the weapons lab are tabs and checked; the other 32 are wired the same way but not checked yet.</div>
+    <div class="row bad">Still wrong: the damage number covers the blade on contact; the Mainmast is too big in his hand; the Comet hangs low.</div>
+    <div class="q">Which weapon feels best?</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><div class="two"><div><img src="open-before.png" alt="before"><div class="cap">BEFORE: after his blow he reels the chain in and looks like he is still attacking.</div></div><div><img src="open-after.png" alt="after"><div class="cap">AFTER (A): he slumps, anchor down, gold rim.</div></div></div></div>
+  <div><h2><span class="n">4</span>THE BOSS CATCHES HIS BREATH</h2>
+    <div class="row"><span class="k">Where:</span> tab BOSS (starts right at the Warden).</div>
+    <div class="row"><span class="k">Look for:</span> after each blow he slumps for about a second with a gold rim: worn out, a breather before his next attack (your call, entry 145).</div>
+    <div class="row good">Done as you decided: look A kept; the x1.5 damage and the gold number are gone (since 20:50).</div>
+    <div class="row bad">Still a fair question: does the slump read as a breather at a glance?</div>
+    <div class="q">Does the breather read clearly?</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="boss-slam.png" alt="stage 3 slam"><div class="cap">Stage 3 slam: -524, the captain's bar from 89% to 41%.</div></div>
+  <div><h2><span class="n">5</span>THE BOSS HURTS NOW</h2>
+    <div class="row"><span class="k">Where:</span> BOSS A or BOSS B (or wait for the boss in FIGHT)</div>
+    <div class="row"><span class="k">Look for:</span> the Warden is the most dangerous thing on the page, and each of his 3 stages a bit worse (entry 103).</div>
+    <div class="row good">Measured: before, the boss was the LEAST dangerous part of the fight.</div>
+    <div class="row bad">Side effect: nothing heals the captain after a boss, so the next sea starts low.</div>
+    <div class="q">Heal fully after each boss?</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="../chest/card.png" alt="chest reveals"><div class="cap">Left: LEGENDARY, the weapon in his hand. Right: CALAMITY, the world turns to ink.</div></div>
+  <div><h2><span class="n">6</span>THE BOSS CHEST: 3 REVEALS</h2>
+    <div class="row"><span class="k">Where:</span> tab CHEST. Pick A, B or C, then a rarity or ROLL.</div>
+    <div class="row"><span class="k">Look for:</span> the light leaking from the chest climbs the colours and stops at the truth; then the weapon flies into the captain's hand (entry 146).</div>
+    <div class="row good">Works: the show grows from 0.8 s (COMMON) to 6 s (CALAMITY), measured; real weapons from the weapons lab.</div>
+    <div class="row bad">Still wrong: B's chest is small far out at sea; the ink moment is a still picture for 2 s.</div>
+    <div class="q">You picked A, SLAM (entry 152). Next: a bigger chest and a better final card.</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="plunder.png" alt="plunder"><div class="cap">The Warden is dead: the chest climbs to gold, opens, the sabre flies into his hand, the stamp; bottom right: a gunner's drop glints on its way to the bag.</div></div>
+  <div><h2><span class="n">7</span>THE LOOP CLOSES: PLUNDER</h2>
+    <div class="row"><span class="k">Where:</span> tab PLUNDER (the fight page with the chest switched on).</div>
+    <div class="row"><span class="k">Look for:</span> kill the Warden: a chest slams onto the deck and its light climbs; a weapon rarer than yours goes straight into the captain's hand and the WEAPON card becomes it. Sometimes an enemy drops what he holds; it flies to the sea bag (top right). Tap the bag, tap a weapon to hold it.</div>
+    <div class="row good">Works: fight, chest, new weapon in hand, next wave swings it, its own card move. 10,000 test chests match the table.</div>
+    <div class="row bad">Still wrong: the stamp is a framed plate over the fight; drops are small and quick; the bag only holds, nothing more to do with a spare weapon yet. A chest comes with EVERY boss (~36 an hour), so reveals are short; chest tiers, a F-to-S grade climb and a new readable CALAMITY are next (your entry 153).</div>
+    <div class="q">Does this loop make you want the next boss?</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="hero-card.png" alt="the hero path"><div class="cap">Left: the flare reaches LEGENDARY, the whole ship turns gold. Right: the TEST CUT: one charge through straw, barrel, crate, log, rock and anchor; it stops at the cannon: grade A.</div></div>
+  <div><h2><span class="n">9</span>HERO: THE NEW WAY (ONE PATH, CRAFTED)</h2>
+    <div class="row"><span class="k">Where:</span> tab HERO. Press OPEN (a Gold chest to LEGENDARY A). The other buttons play an UNCOMMON B and a RARE D.</div>
+    <div class="row"><span class="k">Look for:</span> things HAPPENING instead of words: the camera follows a flare up the mast, each lantern floods the sails with its colour, it sputters, then kicks to LEGENDARY; the grade is how far the weapon cuts. Every result stays on screen at least half a second (your 162).</div>
+    <div class="row good">Works: the camera, the holds (measured: nothing under 0.5 s), the world reacting.</div>
+    <div class="row bad">Honest (strict): the art is still MID quality: the chest is small, the sails change colour as flat blocks, the targets and their cut are too small to feel. Judge the TIMING and the CAMERA here, not the art; bigger chests are being made.</div>
+    <div class="q">Is this pace right: too slow, too fast, or good?</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="../chest/chain2-card.png" alt="the chest show"><div class="cap">A Kraken's chest, grown on the deck, rolling MYTHICAL: LUCK x10,000.</div></div>
+  <div><h2><span class="n">8</span>THE CHEST SHOW (THE OLD WAY, SLOWED DOWN)</h2>
+    <div class="row"><span class="k">Where:</span> tab CHEST SHOW. Press OPEN. The FORCE buttons pick the chest, a storm, the rarity or the grade.</div>
+    <div class="row"><span class="k">Changed:</span> your "INSANELY too fast" (162): every result now stays on screen long enough to read (each rarity about 1 s, the last grade letter 1.2 s); the Kraken's beak, the storm planks, the rainbow and the colours fixed.</div>
+    <div class="row bad">Still wrong: this is the OLD way: words tell the story and the grade is the letter climb you called horrendous. The NEW way is tab HERO (card 9). A Gold LEGENDARY with a storm now takes about 24 s.</div></div>
+</div>
+
+<div class="card">
+  <div class="pic"><img src="reveal3-card.png" alt="reveal v3"><div class="cap">The Gold film, in order: the chest fills the frame, the lock holds its breath, LEGENDARY in slow motion, the grade A gets its own shot, the weapon card, then the captain's face.</div></div>
+  <div><h2><span class="n">10</span>THE REVEAL, REBUILT AS A FILM</h2>
+    <div class="row"><span class="k">Where:</span> tab REVEAL GOLD (a Gold chest to LEGENDARY A, about 8 s) and tab REVEAL COMMON (a Regular chest, about 1.5 s, for contrast). Tap after 1 s to skip; REPLAY at the end.</div>
+    <div class="row"><span class="k">Changed:</span> rebuilt from your 162 and 165 and from the new research (sent in chat): the news comes FIRST (gold light + the chest ladder, 2 of 6); the chest fills half the screen; a held breath at the lock, then one frozen beat; each step up adds one layer (EPIC floods purple, LEGENDARY gets slow motion and black bars); the grade is its own close-up in silver (no longer a rarity colour); the result is held, then the captain reacts.</div>
+    <div class="row good">Measured: every result held long enough to read (no two things to read closer than 0.6 s); chest 46% of the screen height; at most 2 big flashes a second; all art on the game's pixel grid.</div>
+    <div class="row bad">Still wrong (strict): the polearm clue is a stand-in, not the real lance; the LEGENDARY shot is wider than the EPIC one before it; the common cutlass is still smallish; one version of each beat (no variety yet). Not in the fight yet: you said reveals first, staging later (159).</div>
+    <div class="q">Does this feel like a film now, or what is missing?</div></div>
+</div>
+
+<div class="sec">NOT IN THE GAME YET: two ideas for you to judge</div>
+<div class="ideas">
+  <div><img src="maw-colours.png" alt="Lantern Maw colours"><div class="cap">The Lantern Maw in 4 colours (deep, blood, gold, ghost), made with the upgraded monster tool.</div><div class="q">Favourite colour?</div></div>
+  <div><img src="gear-contrast.png" alt="gear contrast"><div class="cap">5 gear items blend into the dusk sky. Three fixes; my pick is C: a thin warm sunset rim on every figure.</div><div class="q">Warm rim on every figure: yes or no?</div></div>
+</div>
+</div></body></html>

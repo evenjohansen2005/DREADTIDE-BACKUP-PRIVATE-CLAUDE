@@ -1,0 +1,29 @@
+WCutlass|a curved pirate cutlass with a brass hand guard
+WKatana|a single katana with a black wrapped hilt and round guard
+WIronMace|a heavy iron mace with a spiked round head
+WPipe|a thick steel pipe used as a club with bandage tape on the grip
+WSlingshot|a big wooden slingshot with a leather pouch
+WWeatherStaff|a blue segmented fighting staff made of three linked metal rods
+WDualKatana|two katanas crossed in an X
+WSaber|an elegant navy saber with a gold basket hilt
+WSoulCane|a black walking cane with a skull handle that hides a thin blade
+WTrident|a steel trident with three sharp prongs
+WTripleKatana|three katanas fanned out, one white hilt, one black hilt, one red hilt
+WSharkSaw|a big sword with a jagged shark tooth saw blade
+WDragonTrident|a trident with a dragon head carved at the base of the prongs
+WFlintlock|an old flintlock pistol with a polished wooden grip
+WSeaKingFang|a huge curved blade made from a giant sea monster fang
+WAdmiralsBlade|a long straight navy admiral sword with a gold and white hilt
+WWarlordPistol|an ornate golden pistol with engravings
+WBlackBlade|an enormous black great sword with a cross shaped guard and a jeweled pommel
+WCrystalCannon|a hand cannon made of glowing blue sea crystal
+WDragonSlayer|a massive flaming great sword with a dragon wing guard
+WCrystalJitte|a metal jitte truncheon with a glowing blue crystal tip
+WCrystalClaw|a clawed gauntlet with long blue crystal talons
+WGoldenHook|a big golden hook prosthetic on a leather cuff
+WDivineStaff|a tall golden staff with a ring of small drums at the top
+WLeopardClaws|a pair of clawed gloves with leopard spots
+WShockwaveGauntlet|a heavy metal gauntlet with glowing cracks and shockwave rings
+WShadowCane|a dark purple cane wrapped in shadowy wisps
+WMagmaFist|a molten rock gauntlet glowing with lava cracks
+WBuddhaStaff|a golden staff topped with a radiant halo ring

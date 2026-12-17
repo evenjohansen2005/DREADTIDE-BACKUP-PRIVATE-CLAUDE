@@ -1,0 +1,239 @@
+[
+ {
+  "id": "01-hype-trap",
+  "file": "01-hype-trap.mp3",
+  "mood": "hype trap drums",
+  "bpm": 80.7,
+  "length": 20.09,
+  "loudness_lufs": -14.58,
+  "true_peak_db": -0.16,
+  "good_for": [
+   "fast-cut skill/loot montages",
+   "counters",
+   "hype openers"
+  ],
+  "note": "like the 15-skills bed; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "02-shanty-stomp",
+  "file": "02-shanty-stomp.mp3",
+  "mood": "sea-shanty stomps and claps",
+  "bpm": 73.8,
+  "length": 20.04,
+  "loudness_lufs": -14.7,
+  "true_peak_db": 0.47,
+  "good_for": [
+   "pirate-flavoured montages",
+   "crew/ship scenes"
+  ],
+  "note": "stomp-clap groove; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "03-pirate-fiddle",
+  "file": "03-pirate-fiddle.mp3",
+  "mood": "pirate fiddle + modern drums",
+  "bpm": 123.0,
+  "length": 20.04,
+  "loudness_lufs": -10.49,
+  "true_peak_db": -0.31,
+  "good_for": [
+   "gameplay highlights",
+   "combat",
+   "sailing"
+  ],
+  "note": "fiddle lead, modern beat; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "04-funny-pizzicato",
+  "file": "04-funny-pizzicato.mp3",
+  "mood": "pizzicato + tuba comedy",
+  "bpm": 99.4,
+  "length": 20.04,
+  "loudness_lufs": -15.42,
+  "true_peak_db": -1.67,
+  "good_for": [
+   "deadpan jokes",
+   "fails",
+   "funny text-on-screen"
+  ],
+  "note": "use under deadpan voice; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "05-eerie-musicbox",
+  "file": "05-eerie-musicbox.mp3",
+  "mood": "eerie music box",
+  "bpm": 117.5,
+  "length": 20.09,
+  "loudness_lufs": -26.41,
+  "true_peak_db": -14.06,
+  "good_for": [
+   "creepy lore",
+   "mystery",
+   "ghost ship"
+  ],
+  "note": "sparse, leave room for voice; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "06-horror-drone",
+  "file": "06-horror-drone.mp3",
+  "mood": "drone + heartbeat",
+  "bpm": 172.3,
+  "length": 20.11,
+  "loudness_lufs": -12.12,
+  "true_peak_db": -1.71,
+  "good_for": [
+   "horror build",
+   "sea monster reveals",
+   "dread"
+  ],
+  "note": "cut to silence before the jump/hit; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "07-boss-epic",
+  "file": "07-boss-epic.mp3",
+  "mood": "epic orchestral rise",
+  "bpm": 143.6,
+  "length": 20.04,
+  "loudness_lufs": -15.06,
+  "true_peak_db": -1.83,
+  "good_for": [
+   "boss reveals",
+   "boss fights"
+  ],
+  "note": "swell peaks late, align hit to peak; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "08-lofi-fishing",
+  "file": "08-lofi-fishing.mp3",
+  "mood": "lo-fi chill",
+  "bpm": 80.7,
+  "length": 20.09,
+  "loudness_lufs": -14.82,
+  "true_peak_db": -1.61,
+  "good_for": [
+   "fishing",
+   "relaxing gameplay",
+   "idle clips"
+  ],
+  "note": "low energy, keep very quiet; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "09-chiptune-adventure",
+  "file": "09-chiptune-adventure.mp3",
+  "mood": "8-bit chiptune adventure",
+  "bpm": 112.3,
+  "length": 20.04,
+  "loudness_lufs": -12.09,
+  "true_peak_db": -0.44,
+  "good_for": [
+   "pixel-art showcase",
+   "retro-feel",
+   "exploration"
+  ],
+  "note": "matches the pixel look; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "10-suspense-ticking",
+  "file": "10-suspense-ticking.mp3",
+  "mood": "suspense ticking",
+  "bpm": 80.7,
+  "length": 20.04,
+  "loudness_lufs": -15.85,
+  "true_peak_db": 0.19,
+  "good_for": [
+   "counter climbing",
+   "countdowns",
+   "will-it-drop"
+  ],
+  "note": "tick drives pacing; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "11-fanfare-rare",
+  "file": "11-fanfare-rare.mp3",
+  "mood": "triumphant fanfare",
+  "bpm": 161.5,
+  "length": 20.04,
+  "loudness_lufs": -10.52,
+  "true_peak_db": -0.7,
+  "good_for": [
+   "rare drop",
+   "level-up",
+   "win moment"
+  ],
+  "note": "good as short payoff; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "12-tycoon-bouncy",
+  "file": "12-tycoon-bouncy.mp3",
+  "mood": "Roblox tycoon bouncy",
+  "bpm": 117.5,
+  "length": 20.04,
+  "loudness_lufs": -12.36,
+  "true_peak_db": -0.26,
+  "good_for": [
+   "upgrades",
+   "money/progression",
+   "beginner tips"
+  ],
+  "note": "upbeat and light; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "13-calamity-synth",
+  "file": "13-calamity-synth.mp3",
+  "mood": "dark synth calamity",
+  "bpm": 80.7,
+  "length": 20.04,
+  "loudness_lufs": -12.2,
+  "true_peak_db": -1.13,
+  "good_for": [
+   "disasters",
+   "storms",
+   "apocalyptic events"
+  ],
+  "note": "pairs with screen shake; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "14-playful-whistle",
+  "file": "14-playful-whistle.mp3",
+  "mood": "playful whistling",
+  "bpm": 95.7,
+  "length": 20.04,
+  "loudness_lufs": -13.74,
+  "true_peak_db": -1.42,
+  "good_for": [
+   "wholesome/funny moments",
+   "casual vlog feel"
+  ],
+  "note": "light, friendly; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "15-raid-war-drums",
+  "file": "15-raid-war-drums.mp3",
+  "mood": "war drums",
+  "bpm": 86.1,
+  "length": 20.09,
+  "loudness_lufs": -11.87,
+  "true_peak_db": -0.01,
+  "good_for": [
+   "raid",
+   "crew-vs-crew",
+   "boss-rush"
+  ],
+  "note": "aggressive, hit hard on beats; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ },
+ {
+  "id": "16-ocean-pad",
+  "file": "16-ocean-pad.mp3",
+  "mood": "ambient ocean pad",
+  "bpm": 89.1,
+  "length": 20.09,
+  "loudness_lufs": -15.76,
+  "true_peak_db": -4.72,
+  "good_for": [
+   "intro/outro",
+   "calm scenes",
+   "voice-heavy videos"
+  ],
+  "note": "easy bed under long narration; BPM is an onset estimate (may be half/double); loop = short fades, not sample-perfect"
+ }
+]

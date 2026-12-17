@@ -1,0 +1,86 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Figtree:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.1)}.buy:active{transform:translateY(2px) scale(.96)}
+.soft{transition:filter .14s}.soft:hover{filter:brightness(1.2)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.num{font-family:'Luckiest Guy',cursive;line-height:1;white-space:nowrap}
+.cap{font-family:Michroma,sans-serif;font-weight:700;line-height:1;white-space:nowrap}
+.card{position:absolute;box-sizing:border-box;border-radius:16px;background:linear-gradient(180deg,rgba(16,26,56,.96),rgba(8,13,30,.97));border:1px solid rgba(255,214,130,.28);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.art{position:absolute;background-size:contain;background-repeat:no-repeat;background-position:center}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(ellipse 900px 560px at 26% 30%, #1A2A58, #0B1330 58%, #050814); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the shop: one bundle put forward, two more beside it, then everything that can be bought on its own. All art is drawn; no 3D canvas -->
+  <div class="num" style="position: absolute; left: 28px; top: 22px; font-size: 34px; letter-spacing: 1.5px; color: #FFC440; text-shadow: 0 3px 0 #3A2206">PREMIUM SHOP</div>
+  <sc-for list="{{pays}}" as="py" hint-placeholder-count="2">
+    <button class="soft num" aria-label="Choose how to pay" onClick="{{py.tap}}" style="position: absolute; top: 18px; height: 40px; border-radius: 12px; padding: 0 16px; font-size: 14.5px; letter-spacing: .8px; {{py.style}}">{{py.name}}</button>
+  </sc-for>
+  <div style="position: absolute; left: 842px; top: 16px; width: 410px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1.5px dashed rgba(255,214,130,.7); background: rgba(255,196,64,.08); {{giftBox}}">
+    <div class="art" style="left: 10px; top: 6px; width: 30px; height: 30px; {{giftIcon}}"></div>
+    <div class="num" style="position: absolute; left: 50px; top: 7px; font-size: 13.5px; letter-spacing: .6px; {{giftHeadStyle}}">{{giftHead}}</div>
+    <div style="position: absolute; left: 50px; top: 25px; font-size: 11.5px; font-weight: 700; white-space: nowrap; color: #C9D6EC">{{giftSay}}</div>
+  </div>
+
+  <!-- the bundle put forward -->
+  <button class="soft" aria-label="See what is in this bundle" onClick="{{b0Tap}}" style="position: absolute; left: 28px; top: 70px; width: 520px; height: 230px; box-sizing: border-box; border-radius: 18px; padding: 0; text-align: left; color: #EEF2F8; background: linear-gradient(135deg, #5A3A0A, #2A1A06 55%, #1A1004); {{b0Box}}">
+    <div style="position: absolute; left: 276px; top: 2px; width: 240px; height: 230px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,102,.5), rgba(255,214,102,0) 66%); {{b0Glow}}"></div>
+    <div class="art" style="left: 286px; top: 22px; width: 220px; height: 190px; {{b0Art}}"></div>
+    <div class="num" style="position: absolute; left: 20px; top: 18px; height: 22px; line-height: 23px; padding: 0 10px; border-radius: 6px; font-size: 12px; letter-spacing: .6px; background: #FFC440; color: #2A1406">BEST VALUE</div>
+    <div class="num" style="position: absolute; left: 124px; top: 18px; height: 22px; line-height: 23px; padding: 0 10px; border-radius: 6px; font-size: 12px; letter-spacing: .6px; background: #2FAE62; color: #062010">{{b0Save}}</div>
+    <div class="num" style="position: absolute; left: 20px; top: 52px; font-size: 30px; letter-spacing: 1px; color: #fff; text-shadow: 0 3px 0 #1A1004">{{b0Name}}</div>
+    <sc-for list="{{b0Lines}}" as="bl" hint-placeholder-count="3">
+      <div style="position: absolute; left: 20px; height: 26px; {{bl.box}}">
+        <div class="art" style="left: 0; top: 0; width: 26px; height: 26px; {{bl.icon}}"></div>
+        <div style="position: absolute; left: 36px; top: 4px; font-size: 15px; font-weight: 800; white-space: nowrap; color: #FFF3D0">{{bl.text}}</div>
+      </div>
+    </sc-for>
+  </button>
+  <button class="buy num" aria-label="Buy this bundle (demo)" onClick="{{b0Buy}}" style="position: absolute; left: 48px; top: 232px; width: 214px; height: 56px; border-radius: 14px; padding: 0; {{b0BuyStyle}}">
+    <div style="font-size: 22px; letter-spacing: 1px; {{b0PriceStyle}}">{{b0Price}}</div>
+    <div style="font-family: Figtree, sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 0; margin-top: 3px; {{bonusNote}}">+ first purchase bonus</div>
+  </button>
+
+  <!-- the two beside it -->
+  <sc-for list="{{sides}}" as="sd" hint-placeholder-count="2">
+    <button class="soft card" aria-label="See what is in this bundle" onClick="{{sd.tap}}" style="left: 564px; width: 688px; height: 109px; padding: 0; text-align: left; color: #EEF2F8; {{sd.box}}">
+      <div class="art" style="left: 16px; top: 8px; width: 112px; height: 96px; {{sd.art}}"></div>
+      <div class="num" style="position: absolute; left: 146px; top: 20px; font-size: 22px; letter-spacing: .8px; color: #fff">{{sd.name}}</div>
+      <div style="position: absolute; left: 146px; top: 50px; font-size: 13.5px; font-weight: 700; white-space: nowrap; color: #C9D6EC">{{sd.say}}</div>
+      <div class="num" style="position: absolute; left: 146px; top: 76px; height: 20px; line-height: 21px; padding: 0 9px; border-radius: 6px; font-size: 11.5px; letter-spacing: .6px; background: #2FAE62; color: #062010">{{sd.save}}</div>
+    </button>
+    <button class="buy num" aria-label="Buy this bundle (demo)" onClick="{{sd.buy}}" style="position: absolute; left: 1084px; width: 148px; height: 46px; border-radius: 13px; font-size: 19px; letter-spacing: 1px; {{sd.buyStyle}}">{{sd.price}}</button>
+  </sc-for>
+
+  <!-- the passes: always on the page -->
+  <div class="num" style="position: absolute; left: 28px; top: 311px; font-size: 15px; letter-spacing: 1px; color: #FFC440">GAME PASSES</div>
+  <div style="position: absolute; left: 150px; top: 312px; font-size: 12.5px; font-weight: 700; color: #A9BBDB; white-space: nowrap">{{passSay}}</div>
+  <sc-for list="{{goods}}" as="gd" hint-placeholder-count="8">
+    <div class="card" style="width: 297px; height: 100px; {{gd.box}}">
+      <div style="position: absolute; left: 12px; top: 12px; width: 50px; height: 50px; border-radius: 50%; box-sizing: border-box; {{gd.coin}}">
+        <div style="position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #24345E, #0A1028 75%)"></div>
+        <div class="art" style="inset: 11px; {{gd.icon}}"></div>
+      </div>
+      <div class="num" style="position: absolute; left: 74px; top: 11px; font-size: 15px; letter-spacing: .6px; color: #fff">{{gd.name}}</div>
+      <div style="position: absolute; left: 74px; top: 30px; width: 212px; font-size: 12px; font-weight: 700; line-height: 1.28; color: #C9D6EC">{{gd.say}}</div>
+      <button class="buy num" aria-label="Buy this (demo)" onClick="{{gd.buy}}" style="position: absolute; left: 74px; top: 66px; width: 140px; height: 25px; border-radius: 8px; font-size: 12px; letter-spacing: .8px; {{gd.buyStyle}}">{{gd.price}}</button>
+    </div>
+  </sc-for>
+
+  <!-- the things you use up: always on the page too -->
+  <div class="num" style="position: absolute; left: 28px; top: 553px; font-size: 15px; letter-spacing: 1px; color: #FFC440">REROLLS AND BELI</div>
+  <div style="position: absolute; left: 198px; top: 554px; font-size: 12.5px; font-weight: 700; color: #A9BBDB; white-space: nowrap">{{itemSay}}</div>
+  <sc-for list="{{items}}" as="it" hint-placeholder-count="7">
+    <div class="card" style="top: 574px; width: 168px; height: 74px; border-radius: 13px; {{it.box}}">
+      <div style="position: absolute; left: 8px; top: 9px; width: 38px; height: 38px; border-radius: 50%; box-sizing: border-box; {{it.coin}}">
+        <div style="position: absolute; inset: 3px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #24345E, #0A1028 75%)"></div>
+        <div class="art" style="inset: 9px; {{it.icon}}"></div>
+      </div>
+      <div class="num" style="position: absolute; left: 54px; top: 9px; width: 108px; font-size: 11.5px; letter-spacing: .4px; white-space: normal; line-height: 1.08; color: #fff">{{it.name}}</div>
+      <button class="buy num" aria-label="Buy this (demo)" onClick="{{it.buy}}" style="position: absolute; left: 54px; top: 42px; width: 104px; height: 23px; border-radius: 7px; font-size: 11px; letter-spacing: .6px; {{it.buyStyle}}">{{it.price}}</button>
+    </div>
+  </sc-for>

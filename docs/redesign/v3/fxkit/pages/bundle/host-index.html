@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pirate Incremental: the game so far</title>
+<meta name="claude:search" content="A pixel-art pirate idle game prototype with three pages in one shell: fishing from a pier, a dry dock where ship upgrades are bought, and a beach with daily rewards. A bottom bar and a page map switch between them. Looping background music with volume sliders.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#070b16;overflow:hidden;font-family:system-ui,sans-serif}
+#f{position:fixed;left:50%;top:50%;width:1280px;height:720px;border:0;transform-origin:50% 50%}
+#vb{position:fixed;left:6px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:6px;border:2px solid #f2c14e;background:#101a36cc;color:#ffe9a8;font-size:17px;line-height:30px;text-align:center;cursor:pointer;z-index:5;opacity:.55;user-select:none}
+#vb:hover{opacity:1}
+#vp{position:fixed;left:46px;top:50%;margin-top:-62px;width:210px;padding:10px 12px;border-radius:6px;border:2px solid #f2c14e;background:#101a36f2;color:#ffe9a8;font-size:13px;z-index:5;display:none}
+#vp label{display:block;margin:4px 0 2px;letter-spacing:1px}#vp input{width:100%}
+</style></head><body>
+<iframe id="f" src="fxkit/pages/upgrades/index.html" allow="autoplay; fullscreen"></iframe>
+<div id="vb" title="Volume">&#9835;</div>
+<div id="vp"><label>MUSIC</label><input id="vm" type="range" min="0" max="100"><label>SOUND EFFECTS</label><input id="vs" type="range" min="0" max="100"></div>
+<script>
+/* The host stays while pages change inside the frame, so the music never restarts. Volume thinking: docs/research/2026-12-14-brainstorm-9-volume.md */
+(function () {
+  var KEY = 'pirateVol2', f = document.getElementById('f'), c; try { c = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { c = {}; }
+  if (c.music == null) c.music = 0.45; if (c.sfx == null) c.sfx = 1; if (c.musicOn == null) c.musicOn = true; if (c.sfxOn == null) c.sfxOn = true;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { } }
+  /* ONE SIZE FOR EVERY PAGE (owner entry 66): the frame is always 1280 x 720 and the HOST scales it to the window, as big as fits. Before, each page scaled itself by its own rule (Upgrades never, Daily in whole steps, Fishing smoothly), so they came out in three sizes. */
+  function fitF() { var k = Math.min(innerWidth / 1280, innerHeight / 720); f.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; window.pirateScale = k; } fitF(); addEventListener('resize', fitF);
+  var SRC = 'music/trance1.webm', A = new Audio(SRC), B = new Audio(SRC), cur = A, other = B, started = false, duck = 0, lvl = -100, lvlAt = 0, fadeIn = 0, XF = 4;
+  A.preload = B.preload = 'auto'; A.volume = B.volume = 0;
+  function start() { if (started) return; var p = cur.play(); if (p && p.then) p.then(function () { started = true; }).catch(function () { }); else started = true; }
+  addEventListener('pointerdown', start, true);
+  addEventListener('message', function (e) { var d = e.data; if (!d || !d.pirate) return;
+    if (d.gesture) start(); if (d.lvl != null) { lvl = d.lvl; lvlAt = performance.now(); }
+    if (d.set) { c.musicOn = d.music; c.sfxOn = d.sound; save(); push(); } });
+  function push() { try { f.contentWindow.postMessage({ pirateHost: 1, sfx: c.sfx, sfxOn: c.sfxOn }, '*'); } catch (e) { } }
+  f.addEventListener('load', push);
+  var t0 = performance.now();
+  setInterval(function () {
+    var now = performance.now(), dt = (now - t0) / 1000; t0 = now; if (!started) return;
+    fadeIn = Math.min(1, fadeIn + dt / 3); /* the music never starts at full level: three seconds up */
+    var l = now - lvlAt < 400 ? lvl : -100, want = Math.max(0, Math.min(1, (l + 26) / 14)) * 0.6; /* ordinary effects (measured -45 to -22 dB on the fishing page) leave the music alone; only peaks above -26 dB dip it, by up to 60% (8 dB) at -12 dB */
+    duck += (want - duck) * Math.min(1, dt / (want > duck ? 0.08 : 1.4)); /* down fast, back slowly */
+    var base = (c.musicOn ? c.music : 0) * fadeIn * (1 - duck) * (document.hidden ? 0 : 1), d = cur.duration || 0, left = d ? d - cur.currentTime : 99, k = 1;
+    if (d && left < XF) { if (other.paused) { other.currentTime = 0; other.volume = 0; var p = other.play(); if (p && p.catch) p.catch(function () { }); } k = Math.max(0, left / XF); other.volume = Math.min(1, base * (1 - k)); }
+    cur.volume = Math.min(1, base * k);
+    if (d && (left <= 0.05 || cur.ended)) { cur.pause(); var x = cur; cur = other; other = x; }
+  }, 50);
+  window.pirateMusic = function () { return { started: started, vol: +cur.volume.toFixed(3), t: +cur.currentTime.toFixed(1), duck: +duck.toFixed(2), lvl: lvl }; }; /* test hook */
+  var vb = document.getElementById('vb'), vp = document.getElementById('vp'), vm = document.getElementById('vm'), vs = document.getElementById('vs');
+  vm.value = c.music * 100; vs.value = c.sfx * 100;
+  vb.onclick = function () { vp.style.display = vp.style.display === 'block' ? 'none' : 'block'; };
+  vm.oninput = function () { c.music = vm.value / 100; c.musicOn = true; save(); }; vs.oninput = function () { c.sfx = vs.value / 100; c.sfxOn = true; save(); push(); };
+})();
+</script>
+</body></html>

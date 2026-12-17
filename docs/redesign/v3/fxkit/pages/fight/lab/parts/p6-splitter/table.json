@@ -1,0 +1,2009 @@
+[
+ {
+  "key": "s1/lanternS",
+  "name": "LANTERN SNUFF",
+  "real": 1040,
+  "hits": 1,
+  "before": 0,
+  "death": "split",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s1/lanternF",
+  "name": "LANTERN SNUFF",
+  "real": 1470,
+  "hits": 2,
+  "before": 1,
+  "death": "split",
+  "asHit": "yes",
+  "stands": true,
+  "x": 150,
+  "needs": []
+ },
+ {
+  "key": "s1/scissorS",
+  "name": "SCISSOR SNAP",
+  "real": 950,
+  "hits": 1,
+  "before": 0,
+  "death": "split",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s1/scissorF",
+  "name": "SCISSOR SNAP",
+  "real": 1680,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 150,
+  "needs": []
+ },
+ {
+  "key": "s1/keelS",
+  "name": "KEEL BREAKER",
+  "real": 1260,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s1/keelF",
+  "name": "KEEL BREAKER",
+  "real": 2700,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 150,
+  "needs": []
+ },
+ {
+  "key": "s1/tetherS",
+  "name": "GULL'S TETHER",
+  "real": 1224,
+  "hits": 4,
+  "before": 3,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 134,
+  "needs": []
+ },
+ {
+  "key": "s1/tetherF",
+  "name": "GULL'S TETHER",
+  "real": 2164,
+  "hits": 4,
+  "before": 3,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 202,
+  "needs": []
+ },
+ {
+  "key": "s1/needleS",
+  "name": "NEEDLEPOINT",
+  "real": 1835,
+  "hits": 8,
+  "before": 7,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 157,
+  "needs": []
+ },
+ {
+  "key": "s1/needleF",
+  "name": "NEEDLEPOINT",
+  "real": 2665,
+  "hits": 9,
+  "before": 8,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 163,
+  "needs": []
+ },
+ {
+  "key": "s1/boomerangS",
+  "name": "BOOMERANG GULLS",
+  "real": 1435,
+  "hits": 2,
+  "before": 1,
+  "death": "split",
+  "asHit": "yes",
+  "stands": true,
+  "x": 153,
+  "needs": []
+ },
+ {
+  "key": "s1/boomerangF",
+  "name": "BOOMERANG GULLS",
+  "real": 1805,
+  "hits": 3,
+  "before": 2,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 153,
+  "needs": []
+ },
+ {
+  "key": "s1/stillS",
+  "name": "STILL WATER",
+  "real": 1430,
+  "hits": 1,
+  "before": 0,
+  "death": "split",
+  "asHit": "weak",
+  "stands": true,
+  "x": 142,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s1/stillF",
+  "name": "STILL WATER",
+  "real": 2180,
+  "hits": 3,
+  "before": 2,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 154,
+  "needs": []
+ },
+ {
+  "key": "s1/moonwellS",
+  "name": "MOONWELL",
+  "real": 1210,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s1/moonwellF",
+  "name": "MOONWELL",
+  "real": 2700,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 150,
+  "needs": []
+ },
+ {
+  "key": "s1/treasureS",
+  "name": "TREASURE MARK",
+  "real": 910,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s1/treasureF",
+  "name": "TREASURE MARK",
+  "real": 2120,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 150,
+  "needs": []
+ },
+ {
+  "key": "s1/ribbonS",
+  "name": "TIDE RIBBON",
+  "real": 1316,
+  "hits": 6,
+  "before": 5,
+  "death": "split",
+  "asHit": "yes",
+  "stands": true,
+  "x": 178,
+  "needs": []
+ },
+ {
+  "key": "s1/ribbonF",
+  "name": "TIDE RIBBON",
+  "real": 1916,
+  "hits": 7,
+  "before": 6,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 178,
+  "needs": []
+ },
+ {
+  "key": "s1/senderS",
+  "name": "RETURN TO SENDER",
+  "real": 1500,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s1/senderF",
+  "name": "RETURN TO SENDER",
+  "real": 2708,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s2/kegkick_s",
+  "name": "KEG KICK",
+  "real": 900,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s2/kegkick_f",
+  "name": "KEG KICK",
+  "real": 1790,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 156,
+  "needs": []
+ },
+ {
+  "key": "s2/drumroll_s",
+  "name": "DRUMROLL KNUCKLES",
+  "real": 1644,
+  "hits": 14,
+  "before": 13,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 150,
+  "needs": []
+ },
+ {
+  "key": "s2/drumroll_f",
+  "name": "DRUMROLL KNUCKLES",
+  "real": 2444,
+  "hits": 15,
+  "before": 13,
+  "death": "launch",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s2/anchorheel_s",
+  "name": "ANCHOR HEEL",
+  "real": 1550,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s2/anchorheel_f",
+  "name": "ANCHOR HEEL",
+  "real": 2180,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s2/riptide_s",
+  "name": "RIPTIDE THROW",
+  "real": 1520,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 116,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye",
+   "at the kill moment the foe is off his spot (x 50): settles back by kit"
+  ]
+ },
+ {
+  "key": "s2/riptide_f",
+  "name": "RIPTIDE THROW",
+  "real": 2410,
+  "hits": 2,
+  "before": 1,
+  "death": "pop",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s2/mastkick_s",
+  "name": "MAST RICOCHET",
+  "real": 1310,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s2/mastkick_f",
+  "name": "MAST RICOCHET",
+  "real": 1995,
+  "hits": 3,
+  "before": 2,
+  "death": "split",
+  "asHit": "yes",
+  "stands": true,
+  "x": 160,
+  "needs": []
+ },
+ {
+  "key": "s2/tollpalm_s",
+  "name": "TOLLING PALM",
+  "real": 1240,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s2/tollpalm_f",
+  "name": "TOLLING PALM",
+  "real": 1920,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s2/quickdraw_s",
+  "name": "QUICKDRAW",
+  "real": 1057,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s2/quickdraw_f",
+  "name": "QUICKDRAW",
+  "real": 1287,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 156,
+  "needs": []
+ },
+ {
+  "key": "s2/deadeye_s",
+  "name": "DEADEYE",
+  "real": 2039,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s2/deadeye_f",
+  "name": "DEADEYE",
+  "real": 2879,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 158,
+  "needs": []
+ },
+ {
+  "key": "s2/smokefan_s",
+  "name": "SMOKE FAN",
+  "real": 1730,
+  "hits": 7,
+  "before": 6,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 162,
+  "needs": []
+ },
+ {
+  "key": "s2/smokefan_f",
+  "name": "SMOKE FAN",
+  "real": 1730,
+  "hits": 7,
+  "before": 6,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 162,
+  "needs": []
+ },
+ {
+  "key": "s2/recoil_s",
+  "name": "RECOIL ROCKET",
+  "real": 1600,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s2/recoil_f",
+  "name": "RECOIL ROCKET",
+  "real": 2400,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 214,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s2/harpoon_s",
+  "name": "HARPOON REEL",
+  "real": 1400,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 130,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s2/harpoon_f",
+  "name": "HARPOON REEL",
+  "real": 2060,
+  "hits": 3,
+  "before": 2,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 152,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s2/bombjuggle_s",
+  "name": "BOMB JUGGLE",
+  "real": 2360,
+  "hits": 3,
+  "before": 2,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 156,
+  "needs": []
+ },
+ {
+  "key": "s2/bombjuggle_f",
+  "name": "BOMB JUGGLE",
+  "real": 3220,
+  "hits": 3,
+  "before": 2,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 156,
+  "needs": []
+ },
+ {
+  "key": "s2/powdertrail_s",
+  "name": "POWDER TRAIL",
+  "real": 1740,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 136,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s2/powdertrail_f",
+  "name": "POWDER TRAIL",
+  "real": 2380,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 136,
+  "needs": []
+ },
+ {
+  "key": "s2/powderfist_s",
+  "name": "POWDER FIST",
+  "real": 1460,
+  "hits": 3,
+  "before": 2,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 160,
+  "needs": []
+ },
+ {
+  "key": "s2/powderfist_f",
+  "name": "POWDER FIST",
+  "real": 2460,
+  "hits": 4,
+  "before": 3,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 165,
+  "needs": []
+ },
+ {
+  "key": "s2/barrelbowl_s",
+  "name": "BARREL BOWL",
+  "real": 1528,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 160,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "3 foes in the clip: maps to a crowd of 3"
+  ]
+ },
+ {
+  "key": "s2/barrelbowl_f",
+  "name": "BARREL BOWL",
+  "real": 2708,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 160,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "3 foes in the clip: maps to a crowd of 3"
+  ]
+ },
+ {
+  "key": "s2/bola_s",
+  "name": "CHAIN-SHOT BOLA",
+  "real": 1840,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s2/bola_f",
+  "name": "CHAIN-SHOT BOLA",
+  "real": 2460,
+  "hits": 4,
+  "before": 3,
+  "death": "pop",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s2/skyfire_s",
+  "name": "SKYFIRE SALUTE",
+  "real": 1970,
+  "hits": 2,
+  "before": 0,
+  "death": "launch",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s2/skyfire_f",
+  "name": "SKYFIRE SALUTE",
+  "real": 4370,
+  "hits": 2,
+  "before": 0,
+  "death": "launch",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s3/wireS",
+  "name": "LIVE WIRE",
+  "real": 1370,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 174,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/wireF",
+  "name": "LIVE WIRE",
+  "real": 1980,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 174,
+  "needs": []
+ },
+ {
+  "key": "s3/forgeS",
+  "name": "FORGE FLOOR",
+  "real": 1510,
+  "hits": 1,
+  "before": 0,
+  "death": "sink",
+  "asHit": "weak",
+  "stands": true,
+  "x": 170,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/forgeF",
+  "name": "FORGE FLOOR",
+  "real": 2460,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 170,
+  "needs": []
+ },
+ {
+  "key": "s3/iceS",
+  "name": "BLACK ICE",
+  "real": 1360,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 174,
+  "needs": []
+ },
+ {
+  "key": "s3/iceF",
+  "name": "BLACK ICE",
+  "real": 1950,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 204,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s3/bilgeS",
+  "name": "BILGE FLOOD",
+  "real": 1420,
+  "hits": 1,
+  "before": 0,
+  "death": "sink",
+  "asHit": "weak",
+  "stands": true,
+  "x": 174,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/bilgeF",
+  "name": "BILGE FLOOD",
+  "real": 2020,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 214,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s3/hourglassS",
+  "name": "HOURGLASS",
+  "real": 1740,
+  "hits": 1,
+  "before": 0,
+  "death": "sink",
+  "asHit": "weak",
+  "stands": true,
+  "x": 174,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/hourglassF",
+  "name": "HOURGLASS",
+  "real": 2530,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 174,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s3/smokeS",
+  "name": "SMOKE DOUBLES",
+  "real": 1430,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 160,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/smokeF",
+  "name": "SMOKE DOUBLES",
+  "real": 2010,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 174,
+  "needs": []
+ },
+ {
+  "key": "s3/lighthouseS",
+  "name": "LIGHTHOUSE",
+  "real": 1680,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 174,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/lighthouseF",
+  "name": "LIGHTHOUSE",
+  "real": 2170,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 174,
+  "needs": []
+ },
+ {
+  "key": "s3/quakeS",
+  "name": "ROLLING DECK",
+  "real": 1650,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 174,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/quakeF",
+  "name": "ROLLING DECK",
+  "real": 2240,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 248,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye",
+   "at the kill moment the foe is off his spot (x 267): settles back by kit"
+  ]
+ },
+ {
+  "key": "s3/pressureS",
+  "name": "PRESSURE",
+  "real": 1090,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 164,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s3/pressureF",
+  "name": "PRESSURE",
+  "real": 1480,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 138,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s3/lodestoneS",
+  "name": "LODESTONE",
+  "real": 1280,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 174,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s3/lodestoneF",
+  "name": "LODESTONE",
+  "real": 1910,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 174,
+  "needs": []
+ },
+ {
+  "key": "s4/bubbleS",
+  "name": "BUBBLE BELL",
+  "real": 1520,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/bubbleF",
+  "name": "BUBBLE BELL",
+  "real": 2280,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/portholeS",
+  "name": "PORTHOLE",
+  "real": 1480,
+  "hits": 3,
+  "before": 2,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 146,
+  "needs": []
+ },
+ {
+  "key": "s4/portholeF",
+  "name": "PORTHOLE",
+  "real": 2430,
+  "hits": 4,
+  "before": 3,
+  "death": "shatter",
+  "asHit": "fix",
+  "stands": true,
+  "x": 146,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/inkwellS",
+  "name": "INKWELL",
+  "real": 1480,
+  "hits": 1,
+  "before": 0,
+  "death": "split",
+  "asHit": "weak",
+  "stands": true,
+  "x": 170,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s4/inkwellF",
+  "name": "INKWELL",
+  "real": 2180,
+  "hits": 4,
+  "before": 3,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 176,
+  "needs": []
+ },
+ {
+  "key": "s4/bottleS",
+  "name": "SHIP IN A BOTTLE",
+  "real": 1470,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 184,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/bottleF",
+  "name": "SHIP IN A BOTTLE",
+  "real": 2570,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 184,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/glassS",
+  "name": "LOOKING GLASS",
+  "real": 1300,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s4/glassF",
+  "name": "LOOKING GLASS",
+  "real": 2820,
+  "hits": 6,
+  "before": 5,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/riggerS",
+  "name": "RIGGER'S HAND",
+  "real": 1440,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s4/riggerF",
+  "name": "RIGGER'S HAND",
+  "real": 2400,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 150,
+  "needs": []
+ },
+ {
+  "key": "s4/shadeS",
+  "name": "LANTERN SHADE",
+  "real": 1430,
+  "hits": 1,
+  "before": 0,
+  "death": "split",
+  "asHit": "weak",
+  "stands": true,
+  "x": 158,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s4/shadeF",
+  "name": "LANTERN SHADE",
+  "real": 2330,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 158,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/weightS",
+  "name": "DEADWEIGHT",
+  "real": 1700,
+  "hits": 4,
+  "before": 3,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/weightF",
+  "name": "DEADWEIGHT",
+  "real": 2890,
+  "hits": 5,
+  "before": 4,
+  "death": "shatter",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/pageS",
+  "name": "FOLDING PAGE",
+  "real": 1890,
+  "hits": 5,
+  "before": 3,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/pageF",
+  "name": "FOLDING PAGE",
+  "real": 2780,
+  "hits": 5,
+  "before": 4,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/diceS",
+  "name": "LOADED PIP",
+  "real": 1770,
+  "hits": 5,
+  "before": 4,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 170,
+  "needs": []
+ },
+ {
+  "key": "s4/diceF",
+  "name": "LOADED PIP",
+  "real": 4080,
+  "hits": 6,
+  "before": 5,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 172,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/springS",
+  "name": "BACKSPRING",
+  "real": 3450,
+  "hits": 4,
+  "before": 3,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 156,
+  "needs": [
+   "time runs backwards (piecewise timeline): the bar refills in the rewind"
+  ]
+ },
+ {
+  "key": "s4/springF",
+  "name": "BACKSPRING",
+  "real": 4490,
+  "hits": 5,
+  "before": 4,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 159,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "time runs backwards (piecewise timeline): the bar refills in the rewind"
+  ]
+ },
+ {
+  "key": "s4/seamS",
+  "name": "SEAM RIPPER",
+  "real": 2520,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 152,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s4/seamF",
+  "name": "SEAM RIPPER",
+  "real": 3280,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 152,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s5/krakenS",
+  "name": "KRAKEN GRIP",
+  "real": 2345,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 130,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "foe path after the kill is frozen; checked by eye",
+   "at the kill moment the foe is off his spot (x 46): settles back by kit"
+  ]
+ },
+ {
+  "key": "s5/krakenF",
+  "name": "KRAKEN GRIP",
+  "real": 3625,
+  "hits": 4,
+  "before": 3,
+  "death": "star",
+  "asHit": "fix",
+  "stands": true,
+  "x": 130,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye",
+   "at the kill moment the foe is off his spot (x 42): settles back by kit"
+  ]
+ },
+ {
+  "key": "s5/tbirdS",
+  "name": "THUNDERBIRD",
+  "real": 2215,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 178,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s5/tbirdF",
+  "name": "THUNDERBIRD",
+  "real": 3135,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 178,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/crabS",
+  "name": "CRAB GUARD",
+  "real": 2265,
+  "hits": 1,
+  "before": 0,
+  "death": "split",
+  "asHit": "weak",
+  "stands": true,
+  "x": 172,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/crabF",
+  "name": "CRAB GUARD",
+  "real": 2775,
+  "hits": 2,
+  "before": 1,
+  "death": "lab",
+  "asHit": "fix",
+  "stands": true,
+  "x": 210,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/serpentS",
+  "name": "SEA SERPENT",
+  "real": 2675,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 172,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s5/serpentF",
+  "name": "SEA SERPENT",
+  "real": 3935,
+  "hits": 5,
+  "before": 4,
+  "death": "lab",
+  "asHit": "fix",
+  "stands": true,
+  "x": 214,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/packS",
+  "name": "WOLF PACK",
+  "real": 2065,
+  "hits": 5,
+  "before": 4,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 188,
+  "needs": []
+ },
+ {
+  "key": "s5/packF",
+  "name": "WOLF PACK",
+  "real": 3305,
+  "hits": 5,
+  "before": 4,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 188,
+  "needs": []
+ },
+ {
+  "key": "s5/whaleS",
+  "name": "WHALE FALL",
+  "real": 2585,
+  "hits": 1,
+  "before": 0,
+  "death": "shatter",
+  "asHit": "weak",
+  "stands": true,
+  "x": 176,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s5/whaleF",
+  "name": "WHALE FALL",
+  "real": 3235,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 176,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/snapS",
+  "name": "SNAP CLAW",
+  "real": 2110,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 216,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s5/snapF",
+  "name": "SNAP CLAW",
+  "real": 2905,
+  "hits": 3,
+  "before": 2,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 222,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/pufferS",
+  "name": "PUFFER BOUNCE",
+  "real": 2195,
+  "hits": 2,
+  "before": 1,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 177,
+  "needs": []
+ },
+ {
+  "key": "s5/pufferF",
+  "name": "PUFFER BOUNCE",
+  "real": 2875,
+  "hits": 4,
+  "before": 3,
+  "death": "star",
+  "asHit": "yes",
+  "stands": true,
+  "x": 184,
+  "needs": []
+ },
+ {
+  "key": "s5/anglerS",
+  "name": "ANGLER LURE",
+  "real": 2735,
+  "hits": 1,
+  "before": 0,
+  "death": "lab",
+  "asHit": "weak",
+  "stands": true,
+  "x": 130,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/anglerF",
+  "name": "ANGLER LURE",
+  "real": 2675,
+  "hits": 1,
+  "before": 0,
+  "death": "lab",
+  "asHit": "weak",
+  "stands": true,
+  "x": 130,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/sharkS",
+  "name": "SHARK DECK",
+  "real": 2735,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 178,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s5/sharkF",
+  "name": "SHARK DECK",
+  "real": 3065,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 194,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/chimeraS",
+  "name": "CHIMERA SHIFT",
+  "real": 3100,
+  "hits": 2,
+  "before": 1,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 178,
+  "needs": [
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/chimeraF",
+  "name": "CHIMERA SHIFT",
+  "real": 3895,
+  "hits": 3,
+  "before": 2,
+  "death": "lab",
+  "asHit": "fix",
+  "stands": true,
+  "x": 184,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "foe path after the kill is frozen; checked by eye"
+  ]
+ },
+ {
+  "key": "s5/squidS",
+  "name": "INK SQUID",
+  "real": 2382,
+  "hits": 4,
+  "before": 3,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 189,
+  "needs": []
+ },
+ {
+  "key": "s5/squidF",
+  "name": "INK SQUID",
+  "real": 3262,
+  "hits": 5,
+  "before": 4,
+  "death": "shatter",
+  "asHit": "yes",
+  "stands": true,
+  "x": 190,
+  "needs": []
+ },
+ {
+  "key": "s6/wideS",
+  "name": "WIDESCREEN CRUSH",
+  "real": 2540,
+  "hits": 3,
+  "before": 2,
+  "death": "pop",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s6/wideF",
+  "name": "WIDESCREEN CRUSH",
+  "real": 3120,
+  "hits": 4,
+  "before": 3,
+  "death": "pop",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s6/horizonS",
+  "name": "HORIZON CUT",
+  "real": 2817,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s6/horizonF",
+  "name": "HORIZON CUT",
+  "real": 3634,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s6/glassS",
+  "name": "FOURTH WALL",
+  "real": 2630,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s6/glassF",
+  "name": "FOURTH WALL",
+  "real": 3330,
+  "hits": 2,
+  "before": 1,
+  "death": "sink",
+  "asHit": "fix",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check"
+  ]
+ },
+ {
+  "key": "s6/wrapS",
+  "name": "WORLD WRAP",
+  "real": 2850,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 146,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/wrapF",
+  "name": "WORLD WRAP",
+  "real": 3220,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 146,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/dayS",
+  "name": "FULL DAY",
+  "real": 2990,
+  "hits": 1,
+  "before": 0,
+  "death": "star",
+  "asHit": "weak",
+  "stands": true,
+  "x": 148,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s6/dayF",
+  "name": "FULL DAY",
+  "real": 3980,
+  "hits": 1,
+  "before": 1,
+  "death": null,
+  "asHit": "fix",
+  "stands": false,
+  "x": 142,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/tearS",
+  "name": "TORN PAGE",
+  "real": 2700,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 138,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/tearF",
+  "name": "TORN PAGE",
+  "real": 3160,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 138,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/orbitS",
+  "name": "ORBIT",
+  "real": 2760,
+  "hits": 1,
+  "before": 1,
+  "death": null,
+  "asHit": "fix",
+  "stands": false,
+  "x": 142,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/orbitF",
+  "name": "ORBIT",
+  "real": 3800,
+  "hits": 1,
+  "before": 1,
+  "death": null,
+  "asHit": "fix",
+  "stands": false,
+  "x": 142,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/reelS",
+  "name": "LAST REEL",
+  "real": 3000,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 142,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/reelF",
+  "name": "LAST REEL",
+  "real": 3620,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 142,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/bitsS",
+  "name": "BIT CRUSH",
+  "real": 2720,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 140,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/bitsF",
+  "name": "BIT CRUSH",
+  "real": 2840,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 140,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/comicS",
+  "name": "SPLASH PAGE",
+  "real": 2750,
+  "hits": 1,
+  "before": 0,
+  "death": "split",
+  "asHit": "weak",
+  "stands": true,
+  "x": 150,
+  "needs": [
+   "one blow = the kill: as a HIT it is a single stagger"
+  ]
+ },
+ {
+  "key": "s6/comicF",
+  "name": "SPLASH PAGE",
+  "real": 3270,
+  "hits": 1,
+  "before": 1,
+  "death": null,
+  "asHit": "fix",
+  "stands": false,
+  "x": 142,
+  "needs": [
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/bashS",
+  "name": "BUTTON BASH",
+  "real": 2940,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": true,
+  "x": 142,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ },
+ {
+  "key": "s6/bashF",
+  "name": "BUTTON BASH",
+  "real": 3720,
+  "hits": 0,
+  "before": 0,
+  "death": null,
+  "asHit": "no",
+  "stands": false,
+  "x": 142,
+  "needs": [
+   "no hit on the foe through Clip.hit (the clip draws its own blow)",
+   "the skill draws the foe itself for a while (T.own): hide/return needs a hand check",
+   "no kill in the clip: the kit adds a launch death on the last hit"
+  ]
+ }
+]

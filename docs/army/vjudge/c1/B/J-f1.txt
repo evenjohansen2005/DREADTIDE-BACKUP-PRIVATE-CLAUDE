@@ -1,0 +1,57 @@
+JUDGE f1 | persona: creative director who has launched hit Roblox games | context: FULL | pack c1/B
+Order judged: B07 B08 B09 B01 B02 B03 B04 B05 B06. Judged from frame sheets + transcripts (not heard).
+
+B07 (13.6 s) "Ten skills. One turn."
+Works: damage number on screen at 0.1 s, a new skill and a new colour every ~0.5 s, the counter climbing 0 -> 293,444, and a clean deadpan payoff ("Okay. The boss did not survive." 6.8 s). This is the only video in the pack that shows the actual fight and the skill variety. It sells the game.
+Does not: full-white/full-cream flash frames at 0.1, 0.6, 1.4, 2.75, 3.5, 5.25 are harsh and hide the art; the boss is never seen alive before 6.0 s, so "survives" has no face to it; the caption sits on top of the fighters. "One turn" is not how the game plays (real-time auto).
+Lost interest: 9.0 s, the logo. The end card runs 9.0-13.6 = 4.6 s, a third of the video, with no sound listed.
+Potential: Y. Skills look varied and loud. I need to see what I DO, not only what the game does.
+
+B08 (11.1 s) "Rating every boss #2: The Black Sun Whale"
+Works: the series frame ("rating every boss") is a real format; the eye opening at 2.75 s is the one strong image; "it ate the moon" is a good line.
+Does not: the first second is a black disc on a dark teal field, low contrast, nothing readable at thumb speed; the whale at 0.4-2.0 is a dark shape on dark. The joke "??/10" is weak and the rating never lands. No gameplay, no player, no scale reference (no ship next to it). The whale is not in the game: this advertises something that does not exist.
+Lost interest: 6.5 s. End card 6.5-11.1 = 4.6 s = 41% of the runtime. Unacceptable.
+Potential: N on this evidence. A mood picture, not a game. Put the ship beside it and let it hit something.
+
+B09 (8.8 s) "The sea gave me 26 million luck."
+Works: best hook in the pack. An eye opens in 0.2 s, red on black, with a counter already racing (x3,518 -> x36,366 in 1 s). Counter never stops; every cut raises it; CALAMITY reveal at 3.5 s; punchline "I was fishing." at 6.0 s is short and funny. Tight length, end card only ~1.5 s.
+Does not: 5.75-7.0 s is a HUD screenshot with 6-pixel text; nobody reads "1 in 80,000 chests", which is the brag. 3.0-3.25 red gem on black is a dead beat. Different logo (eye and tentacle) from the anchor logo in the other videos: pick one.
+Lost interest: none.
+Potential: Y. Luck multiplier + rarity ladder is a system kids understand in one look. I need the weapon doing something after.
+
+B01 (8.8 s) "The calamity chest opened. A small black hole sat on my deck. Fine."
+Works: the Kraken chest in a teal spiral is a strong first frame (0.0 s); "Fine." is the right tone.
+Does not: the subject SHRINKS. From 1.0 to 5.0 s the chest goes from a third of the frame to a speck inside a growing black disc. Four seconds of a black circle. Then the whole payoff (CALAMITY, x26,021,529, The Great Wave) is crammed into 5.25-7.5 s in a band that is a third of the screen height, with the rest dark green.
+Lost interest: 2.5 s.
+Potential: weak Y. The chest art is good; the video hides it.
+
+B02 (8.8 s)
+Frame for frame the same picture as B01; only the last sound effect is placed differently (glass until 8.74 vs explosion from 6.96). Same verdict, same 2.5 s. If this is an A/B of the sting, I cannot tell them apart from the sheet; the longer glass tail under the logo (B02) is probably the weaker one because nothing shatters on screen then. Do not post both.
+
+B03 (8.3 s) "The Great Wave. It looked at me and said my name. Grade S."
+Works: the eye cut at 2.0-3.0 s; GRADE S in gold at 6.0 s; short end card (~1 s).
+Does not: it is a still picture of an item for 5 of 8 seconds. The weapon reads as a cane or a tentacle, not a blade, so "CALAMITY" has to do all the work. The flash of six other weapons at 0.5-1.0 with "WAIT FOR THE LAST ONE" comes AFTER the last one was already shown at 0.0: the tease is backwards. "Said my name": nothing on screen does that. Nobody swings it.
+Lost interest: 4.0 s (second static hold).
+Potential: N alone. An item card is not a game. Show one swing.
+
+B04 (8.2 s) Black hole on the deck
+Worst of the pack. One static shot for 7.2 s: a black hole about 15% of the frame width on a dark brown deck, under a dark purple sky. The only motion is caption changes and a thin ring at 4.25 and 7.0. No chest, no reward, no character. The joke from B01 without the art.
+Lost interest: 1.0 s (the frame has not changed since 0.0).
+Potential: N. This is the "small thing in a big dark frame" failure exactly. Kill it.
+
+B05 (13.4 s) "Testing your Roblox game ideas #1: a chest that never stops upgrading"
+Works: the best FORMAT here. A comment as the brief, a numbered series, a climb the viewer can count (UNCOMMON 3.5, RARE 3.75, EPIC 4.25, LEGENDARY 4.75, MYTHICAL 5.25, CALAMITY 7.75, The Great Wave 9.0), the captain's shocked face at 4.5 s (the only human reaction in the whole pack), "Okay, stop. It did not stop.", and a call to comment at 11.1 s that feeds the next video.
+Does not: the first 2 s are the weakest part: the action is a strip about 20% of the screen height, the comment bubble is unreadably small, and the top and bottom thirds are empty purple. Through the whole video the picture uses only the middle band. If the comment is not a real one, do not fake it; ask for real ones.
+Lost interest: none after 3.0 s; a real risk of losing people at 0.5-2.0 s.
+Potential: Y, the strongest. A rarity ladder that keeps going is the hook of the game, and the format builds a community before launch.
+
+B06 (15.3 s) "I pressed Skyfire Salute. 99,999. ... The fish is just looking at me."
+Works: number on screen at 0.0 s and climbing; the captain is big and clear; three-beat joke (crew screamed 4.2, sky screamed 5.5, fish did not 7.4) with a close-up at 9.0 s. The fish is the only thing in the pack with personality. Kids quote this.
+Does not: 99999 sits unchanged from 1.1 to 3.75 s (2.6 s of a frozen number); the fish is smooth vector art beside pixel art, a style break; the fish holds for 3.75 s; then a 4.5 s end card (10.75-15.3).
+Lost interest: 10.75 s, the logo.
+Potential: Y for tone. A game with a deadpan fish has a voice. Skill names (Skyfire Salute) are good.
+
+OVERALL
+Best three: B09 (eye + racing counter at 0.0 s, no dead beat, 8.8 s), B05 (a repeatable comment-driven series with a readable climb and a face), B07 (the only real fight; skills look like a game).
+Biggest problems: (1) End cards of 4.5 s on B06, B07, B08: 30-41% of the runtime is a silent logo, which wrecks completion. Cap at 1.2 s. (2) The picture is small and dark: the action sits in a third of a vertical frame (B01, B02, B04, B05) or is dark on dark (B04, B08). (3) One asset, five videos: Calamity / x26,021,529 / Great Wave appears in B01, B02, B03, B05, B09, and B01 = B02. The feed will look like one post. Also: two logos, and reveals without anyone using the loot.
+Make next: B05 as a weekly series with real comments, full-bleed vertical; and one clip that joins the pieces: boss overkill (B07) -> chest climb (B09) -> the new weapon's first swing. That clip is the game.

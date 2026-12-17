@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SKILLS: the captain's loadout</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}</style>
+<link rel="stylesheet" href="skills.css"></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/rarity.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="skills.js"></script>
+<script>
+/* The page lives inside the game shell (pages/shared/SHELL-NOTES.md): the shell scales the stage and owns the top 60 and bottom 76 px.
+   ?fresh = the demo loadout (KEEL, SMOKE, MOONWELL, SKYFIRE)   ?sel=<skill id> = open with that skill selected   ?mute=1 = no sound */
+var q = location.search;
+if (/fresh/.test(q)) { try { sessionStorage.removeItem('shellPlayer'); } catch (e) { } }
+function go() {
+  SHELL.mount({ page: 'skills', stage: document.getElementById('stage'), fit: true, persist: !/fresh/.test(q) });
+  PAGE_SKILLS.open(document.getElementById('stage'), { sel: (/sel=([a-z]+)/.exec(q) || [])[1], mute: /mute=1/.test(q), fresh: /fresh/.test(q) });
+  window.SK_READY = 1;
+}
+if (document.fonts && document.fonts.load) document.fonts.load('24px "Jersey 25"').then(go, go); else go();
+</script></body></html>

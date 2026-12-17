@@ -1,0 +1,4 @@
+{"raw":"/tmp/claude-0/s/856526756403/scratchpad/rg/raw/boss","out":"films/boss-fight","frames":"/tmp/claude-0/s/856526756403/scratchpad/rg/raw/out-boss","from":300,"to":12300,"pan":200,
+ "note":"v2 (the weakest-clip fix): shot / reverse shot at 2x-3x instead of 8 s of 1.5x wide; v1 keys were [[0,z3],[800,z1.5],[3850,z3 cx470],[4700,z1.5],[10550,z3],[11450,z1.5]]",
+ "keys":[[0,{"z":3}],[800,{"z":1.5}],[2450,{"z":2,"cx":820}],[3450,{"z":3,"cx":470}],[4600,{"z":2,"cx":800}],[5000,{"z":2,"cx":560,"cut":true}],
+         [5700,{"z":2,"cx":820,"cut":true}],[6650,{"z":1.5}],[7500,{"z":2,"cx":820}],[9500,{"z":2,"cx":660,"cut":true}],[10550,{"z":3}],[11450,{"z":1.5,"cx":720}]]}

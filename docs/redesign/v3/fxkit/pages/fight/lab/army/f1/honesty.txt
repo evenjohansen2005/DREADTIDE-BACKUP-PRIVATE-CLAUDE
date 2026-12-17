@@ -1,0 +1,3 @@
+{"pair":"USU vs USS","seal":3,"snapMs":19240,"framesCompared":1179,"identicalFrames":1155,"firstDiffMs":19250,"pass":true}
+{"pair":"USU vs SUU","seal":1,"snapMs":14340,"framesCompared":885,"identicalFrames":861,"firstDiffMs":14350,"pass":true}
+{"pair":"USU vs UUU","seal":2,"snapMs":17240,"framesCompared":1059,"identicalFrames":1035,"firstDiffMs":17250,"pass":true}

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>STORE</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#0A0608;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}</style></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/people.js"></script>
+<script src="../fight/lab/reveal4v2/chest.js"></script>   <!-- the game's own chests (CHEST4), read only -->
+<script src="../crew/art/pix.js"></script>   <!-- the pixel rasteriser the ROLLS page draws its fruits with (the fruit drawing is copied into treasury.js) -->
+<script src="treasury.js"></script>
+<script>
+/* STORE (the Treasury) inside the game shell. What is bought goes to PLAYER.items (fxkit/game/DATA-CONTRACT.md); gem prices are paid, Robux are never charged (demo).
+   Switches: ?cat=featured|gems|passes|fruits|boosts|looks (also ?tab=)  ?feat=0|1|2  ?item=<id> (opens its panel)  ?opt=<n>  ?odds=1 (its DETAILS)
+   ?owned=vip,quick  ?region=1 (a restricted player: paid random items are not sold)  ?fast=1  ?noshell=1  ?fresh=1 (the demo player, no save)  ?gems=N  ?dev=1 (the DEMO banner) */
+(function () {
+  var q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = v; });
+  function go() { PEOPLE.ready(function () { PAGE_TREASURY.test.fast = !!q.fast; PAGE_TREASURY.open(document.getElementById('stage'), { noshell: !!q.noshell, fresh: !!q.fresh, gems: q.gems, cat: q.cat || q.tab, feat: q.feat, item: q.item, opt: q.opt, odds: q.odds, owned: q.owned, region: q.region }); window.READY = true; }); }
+  if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go();
+})();
+</script></body></html>

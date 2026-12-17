@@ -1,0 +1,4 @@
+X1 | look 7 | readable on a phone N | feels like a Roblox game N | memorable Y | Creepy eye cool, tentacle covers D
+X2 | look 8 | readable on a phone Y | feels like a Roblox game Y | memorable Y | Anchor glow is sick, I'd play
+PICK | X2 | Clearer title, anchor fits fishing games, brighter colors, more Roblox
+FIX | X2 | Make the small A ROBLOX GAME and DISCORD IN BIO text bigger for phones

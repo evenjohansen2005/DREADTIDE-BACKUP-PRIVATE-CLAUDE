@@ -1,0 +1,288 @@
+{
+ "figure": "navigator",
+ "size": "hero",
+ "triangles": 18704,
+ "vertices": 10305,
+ "limit": 20000,
+ "max_bones_on_a_vertex": 4,
+ "bones": 46,
+ "deform_bones": 45,
+ "texture": 1024,
+ "texture_islands": 144,
+ "texture_used": 0.594,
+ "texture_overlap": 0.0002,
+ "rays_that_found_the_detailed_figure": {
+  "cabin": 1.0,
+  "studio": 1.0,
+  "neutral": 1.0
+ },
+ "animation_frames_at_30": 97,
+ "animated_channels": {
+  "rotation_quaternion": 40
+ },
+ "files": {
+  "glb": 1823924,
+  "fbx": 2310748
+ },
+ "parts": [
+  {
+   "part": "GEO-body_female_stylized",
+   "before": 8292,
+   "after": 2200
+  },
+  {
+   "part": "head",
+   "before": 5746,
+   "after": 1400
+  },
+  {
+   "part": "ear",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "ear.001",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "hair",
+   "before": 124708,
+   "after": 7200
+  },
+  {
+   "part": "top",
+   "before": 3104,
+   "after": 1900
+  },
+  {
+   "part": "stripeN",
+   "before": 268,
+   "after": 268
+  },
+  {
+   "part": "stripe0",
+   "before": 444,
+   "after": 300
+  },
+  {
+   "part": "stripe1",
+   "before": 516,
+   "after": 338
+  },
+  {
+   "part": "stripeS",
+   "before": 344,
+   "after": 300
+  },
+  {
+   "part": "skirt",
+   "before": 4480,
+   "after": 1500
+  },
+  {
+   "part": "belt",
+   "before": 896,
+   "after": 220
+  },
+  {
+   "part": "buckle",
+   "before": 256,
+   "after": 120
+  },
+  {
+   "part": "pouch",
+   "before": 196,
+   "after": 90
+  },
+  {
+   "part": "pouchflap",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "clasp",
+   "before": 196,
+   "after": 24
+  },
+  {
+   "part": "maptube",
+   "before": 96,
+   "after": 96
+  },
+  {
+   "part": "tubecap",
+   "before": 96,
+   "after": 60
+  },
+  {
+   "part": "tubecap.001",
+   "before": 96,
+   "after": 60
+  },
+  {
+   "part": "boot.L",
+   "before": 532,
+   "after": 300
+  },
+  {
+   "part": "cuff.L",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "bootfoot.L",
+   "before": 728,
+   "after": 300
+  },
+  {
+   "part": "sole.L",
+   "before": 140,
+   "after": 70
+  },
+  {
+   "part": "heel.L",
+   "before": 80,
+   "after": 40
+  },
+  {
+   "part": "bootbtn.L",
+   "before": 196,
+   "after": 24
+  },
+  {
+   "part": "boot.R",
+   "before": 532,
+   "after": 300
+  },
+  {
+   "part": "cuff.R",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "bootfoot.R",
+   "before": 728,
+   "after": 300
+  },
+  {
+   "part": "sole.R",
+   "before": 140,
+   "after": 70
+  },
+  {
+   "part": "heel.R",
+   "before": 80,
+   "after": 40
+  },
+  {
+   "part": "bootbtn.R",
+   "before": 196,
+   "after": 24
+  },
+  {
+   "part": "bangle",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "strap",
+   "before": 112,
+   "after": 90
+  },
+  {
+   "part": "dial",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "glass",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "staff0",
+   "before": 80,
+   "after": 80
+  },
+  {
+   "part": "staff1",
+   "before": 80,
+   "after": 80
+  },
+  {
+   "part": "staff2",
+   "before": 80,
+   "after": 80
+  },
+  {
+   "part": "staffjoint",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "staffjoint.001",
+   "before": 196,
+   "after": 60
+  },
+  {
+   "part": "staffend",
+   "before": 196,
+   "after": 40
+  },
+  {
+   "part": "staffend.001",
+   "before": 196,
+   "after": 40
+  }
+ ],
+ "bone_names": [
+  "Root",
+  "LowerTorso",
+  "UpperTorso",
+  "Neck",
+  "Head",
+  "LeftClavicle",
+  "LeftUpperArm",
+  "LeftLowerArm",
+  "LeftHand",
+  "LeftThumb",
+  "LeftThumb2",
+  "LeftIndex",
+  "LeftIndex2",
+  "LeftMiddle",
+  "LeftMiddle2",
+  "LeftRing",
+  "LeftRing2",
+  "LeftPinky",
+  "LeftPinky2",
+  "Staff",
+  "RightClavicle",
+  "RightUpperArm",
+  "RightLowerArm",
+  "RightHand",
+  "RightThumb",
+  "RightThumb2",
+  "RightIndex",
+  "RightIndex2",
+  "RightMiddle",
+  "RightMiddle2",
+  "RightRing",
+  "RightRing2",
+  "RightPinky",
+  "RightPinky2",
+  "Hair1",
+  "Hair2",
+  "LeftUpperLeg",
+  "LeftLowerLeg",
+  "LeftFoot",
+  "LeftToe",
+  "RightUpperLeg",
+  "RightLowerLeg",
+  "RightFoot",
+  "RightToe",
+  "Skirt",
+  "Tube"
+ ],
+ "seconds": 355.1
+}

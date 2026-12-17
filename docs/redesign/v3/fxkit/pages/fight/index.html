@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>FIGHT</title>
+<style>html,body{margin:0;height:100%;background:#05070F;overflow:hidden;touch-action:manipulation}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden}</style></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/people.js"></script>
+<script src="rules.js"></script>
+<script src="fight.js"></script>
+<script>
+/* FIGHT round three, "WANTED DECK", inside the shell. The scene runs to the top edge (top:'clear'); the page keeps out of the dock (bottom 76 px).
+   ?seed=11 picks the dice. Robots: window.FIGHT.state(), FIGHT.rects(), FIGHT.test.* (see NOTES.md). */
+var stage = document.getElementById('stage');
+PAGE_FIGHT.open(stage, {});
+SHELL.mount({ page: 'fight', stage: stage, fit: true, top: 'clear', persist: true });
+</script></body></html>

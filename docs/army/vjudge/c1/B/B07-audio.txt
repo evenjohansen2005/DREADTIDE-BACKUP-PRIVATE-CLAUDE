@@ -1,0 +1,6 @@
+B07: length 13.6 s; loudness I:         -15.1 LUFS Peak:       -2.2 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.26- 1.44 s: 10 skills in one turn.
+ 2.04- 3.66 s: Let's see if the boss survives.
+ 3.66- 6.68 s: [glass shatters]
+ 6.78- 8.54 s: Okay, the boss did not survive.

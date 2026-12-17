@@ -1,0 +1,11 @@
+B03 | 1.6 | 4 | 5 | 5 | N | N | N | 2.1 giant eye opens and "it looked at me" | 0.0-1.5 same sword on teal, text too small | wait what did it say
+B04 | 2.6 | 3 | 4 | 4 | N | N | N | 4.4 "Fine." then explosion | 0.0-2.0 the dark circle barely moves | lol a black hole on a deck
+B05 | END | 6 | 6 | 5 | N | N | N | 9.2 "26 million?" with numbers exploding | 7.5 black empty screen with one dot | 26 million?? how
+B06 | 6.8 | 6 | 6 | 5 | N | N | N | 0.0-0.8 gold number counting up in a big gold circle | 6.0-8.0 same fish line on a dead screen | -
+B07 | 7.0 | 6 | 6 | 6 | N | N | N | 4.7 MASTER hit with big white light | 7.0-7.5 logo appears over plain sea | 10 skills in one turn is insane
+B08 | 6.0 | 7 | 7 | 6 | Y | N | N | 1.4 "It ate the moon" with the eye | 6.0 logo slides in, plain | the whale ate the moon lmao
+B09 | 7.4 | 7 | 6 | 6 | Y | N | N | 0.0-0.6 orange eye and x3,518 climbing fast | 5.9-6.7 "I was fishing" on flat teal screen | the sea gave me what
+B01 | 4.5 | 7 | 6 | 5 | N | N | N | 0.5-1.4 swirl pulls into the chest | 2.3-4.5 the black hole just sits there | -
+B02 | 4.6 | 7 | 6 | 4 | N | N | N | 0.5-1.4 swirl pulls into the chest | 2.3-4.6 same black hole, nothing moves | -
+TOP | B08 | whale eats the moon, eye and question marks keep me watching.
+FIX | B05 | cut the empty black frame at 7.5 and jump straight to the 26 million number.

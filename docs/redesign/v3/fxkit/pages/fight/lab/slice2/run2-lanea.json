@@ -1,0 +1,125 @@
+{
+ "pics": {
+  "a-strip-dash": {
+   "at": 5.402,
+   "from_ms": 0
+  },
+  "a-strip-heavy": {
+   "at": 12.785,
+   "from_ms": 0
+  },
+  "a-strip-skill": {
+   "at": 14.619,
+   "from_ms": 650
+  },
+  "a-defeat": {
+   "newBest": true,
+   "prevBest": 3,
+   "btn": {
+    "x": 490,
+    "y": 445,
+    "r": 790,
+    "b": 497
+   },
+   "crew": [
+    {
+     "b": 422,
+     "r": 632
+    },
+    {
+     "b": 422,
+     "r": 974
+    }
+   ],
+   "stamp": {
+    "x": 795,
+    "y": 94,
+    "r": 976,
+    "b": 164
+   },
+   "best": {
+    "x": 693,
+    "y": 145,
+    "r": 796,
+    "b": 162
+   },
+   "gear": "22px"
+  }
+ },
+ "contract": {
+  "deathPicks": 5,
+  "causes": {
+   "crit": 1,
+   "plain": 1,
+   "last": 3
+  },
+  "deathDrawCalls": 47,
+  "arrivePicks": 12,
+  "arriveAtCalls": 90,
+  "world": {
+   "back": 1032,
+   "deck": 1032,
+   "front": 1032,
+   "sail": 45
+  },
+  "worldPhases": [
+   "wave",
+   "boss",
+   "sail"
+  ],
+  "sailSeas": [
+   1,
+   2
+  ],
+  "events": [
+   "band",
+   "boss_break",
+   "boss_contact",
+   "boss_dead",
+   "boss_death",
+   "boss_in",
+   "boss_land",
+   "boss_move",
+   "boss_stage",
+   "card",
+   "cleared",
+   "coin",
+   "coin_land",
+   "crew_shot",
+   "crewdown",
+   "crewup",
+   "guard",
+   "heal",
+   "heavy",
+   "hit",
+   "hurt",
+   "kill",
+   "levelup",
+   "reward",
+   "runstart",
+   "sail",
+   "thunder",
+   "wave"
+  ],
+  "xdeathLogged": 5,
+  "extOff": [],
+  "loopErrors": 0,
+  "wave": 6,
+  "reachedSail": true,
+  "pageErrors": 0
+ },
+ "throwing": {
+  "extOff": [
+   "world",
+   "arrive",
+   "death"
+  ],
+  "loopErrors": 0,
+  "wave": 3,
+  "kills": 6,
+  "reachedWave3": true,
+  "pageErrors": 0
+ },
+ "loopErrors": [],
+ "pageErrors": []
+}

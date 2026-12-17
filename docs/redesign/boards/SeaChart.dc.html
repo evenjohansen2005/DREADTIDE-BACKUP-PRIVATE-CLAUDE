@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sea Chart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Fondamento&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.map{font-family:Fondamento,serif;color:#3A2614}
+.b-red{background:linear-gradient(180deg,#FF8A8E 0%,#EC4248 48%,#B81E26 100%);border:3px solid #3E0609;border-radius:12px;box-shadow:0 6px 0 #3E0609,inset 0 3px 0 rgba(255,255,255,.45);color:#FFFFFF}
+.b-dark{background:linear-gradient(180deg,#2A3F64 0%,#1A2A46 100%);border:3px solid #060B16;border-radius:10px;box-shadow:0 4px 0 #060B16,inset 0 2px 0 rgba(255,255,255,.12);color:#EEF2F8}
+.pill{background:rgba(9,15,30,.82);border:2px solid #04070F;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.card{background:linear-gradient(180deg,rgba(30,48,80,.96),rgba(16,27,48,.96));border:2px solid #04070F;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 0 rgba(0,0,0,.35)}
+.key{font-family:Figtree,sans-serif;font-size:12px;font-weight:900;color:#C9D6EC;background:#0A1222;border:2px solid #2C4570;border-radius:6px;padding:0 5px;line-height:16px}
+/* Map pins: ImageButton + TextLabel ribbon (Fondamento) */
+.rib{position:absolute;transform:translate(-50%,0);white-space:nowrap;font-family:Fondamento,serif;font-size:15px;color:#3A2614;background:#F4E8CC;border:2px solid #3A2614;border-radius:3px;padding:1px 10px;box-shadow:0 2px 0 rgba(58,38,20,.5)}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes sail{0%,100%{transform:translate(-50%,-50%) rotate(-4deg)}50%{transform:translate(-50%,-56%) rotate(3deg)}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/20389e168a5e40af6f713c3a393515e5" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <div style="position: absolute; inset: 0; background: rgba(6,10,20,.78)"></div>
+
+  <!-- Top bar (same component as Home) -->
+  <header style="position: absolute; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 164px">
+    <div class="pill" style="height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 4px">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg,#3A5A8C,#1E3256); border: 2px solid #FFC440; overflow: hidden; position: relative"><img src="/_blob/4c96fbd20f8fce4a2473d19eb9583880" alt="" style="position: absolute; width: 96px; left: -28px; top: -2px"></div>
+      <div style="display: flex; flex-direction: column; line-height: 1.05">
+        <span style="font-size: 16px; font-weight: 900">ApplePicker</span>
+        <span style="font-size: 12px; font-weight: 800; color: #FF8A8E; letter-spacing: .5px">ROOKIE · LV 24</span>
+      </div>
+    </div>
+    <div style="flex: 1"></div>
+    <div class="pill" style="position: relative; height: 40px; display: flex; align-items: center; padding: 0 12px 0 40px; margin-left: 14px; min-width: 150px; box-sizing: border-box">
+      <img src="/_blob/0806f85d47696dd822ff387f42d6f49b" alt="" style="position: absolute; left: -14px; top: -8px; width: 52px; height: 52px; object-fit: contain">
+      <span class="lg2" style="flex: 1; font-size: 20px; color: #FFD45C">48.2M</span>
+    </div>
+    <div class="pill" style="position: relative; height: 40px; display: flex; align-items: center; padding: 0 12px 0 40px; margin-left: 14px; min-width: 120px; box-sizing: border-box">
+      <img src="/_blob/d0f6cc0b47f8e85766466e57ab4bf72f" alt="" style="position: absolute; left: -12px; top: -7px; width: 50px; height: 50px; object-fit: contain">
+      <span class="lg2" style="flex: 1; font-size: 20px; color: #9DF0F5">320</span>
+    </div>
+  </header>
+
+  <!-- Mode switch + sea region -->
+  <div style="position: absolute; left: 24px; top: 72px; width: 810px; height: 40px; display: flex; align-items: center; gap: 12px">
+    <div role="tablist" aria-label="Fight mode" style="display: flex; background: rgba(9,15,30,.9); border: 2px solid #04070F; border-radius: 12px; padding: 3px; gap: 3px">
+      <button role="tab" aria-selected="true" style="height: 30px; padding: 0 18px; border-radius: 9px; border: 2px solid #3E0609; background: linear-gradient(180deg,#FF6E73,#C9262E); color: #FFFFFF; font-size: 14px; font-weight: 900; letter-spacing: 1px">STORY</button>
+      <button role="tab" aria-selected="false" style="height: 30px; padding: 0 18px; border-radius: 9px; border: 0; background: transparent; color: #A8B8D2; font-size: 14px; font-weight: 900; letter-spacing: 1px">DUNGEON</button>
+    </div>
+    <div style="flex: 1"></div>
+    <button class="b-dark" aria-label="Previous sea" disabled style="width: 36px; height: 32px; opacity: .45; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" stroke="#EEF2F8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <span class="lg2" style="font-size: 22px; color: #EEF2F8; width: 150px; text-align: center">EAST BLUE</span>
+    <button class="b-dark" aria-label="Next sea: Grand Line (locked)" style="height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: #A8B8D2">
+      <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#A8B8D2"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#A8B8D2" stroke-width="1.8" fill="none"></path></svg>
+      Grand Line
+    </button>
+  </div>
+
+  <!-- The chart: one ImageLabel; route, pins and labels are UI on top -->
+  <section aria-label="Sea Chart" style="position: absolute; left: 24px; top: 120px; width: 810px; height: 508px; border-radius: 6px; overflow: hidden; border: 3px solid #1A0F06; box-shadow: 0 0 0 3px #6B4A26, 0 0 0 6px #1A0F06, 0 10px 0 6px rgba(0,0,0,.4)">
+    <img src="/_blob/0f8a10e129e981e0b3ab8faaf9fd1d25" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+
+    <!-- Route: sailed = solid red, ahead = moving dashes -->
+    <svg viewBox="0 0 880 552" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+      <path d="M112 402 C 150 340, 200 320, 250 286 C 270 230, 200 190, 168 140 C 240 120, 330 150, 396 214" fill="none" stroke="#9A2A1E" stroke-width="4" stroke-linecap="round"></path>
+      <path d="M396 214 C 450 270, 470 330, 528 380 C 600 350, 640 300, 676 236 C 720 190, 750 175, 790 166" fill="none" stroke="#9A2A1E" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" opacity=".7" style="animation: dash 1.2s linear infinite"></path>
+      <g fill="#9A2A1E"><path d="M776 160l16 6-16 6z"></path></g>
+    </svg>
+
+    <!-- Cleared islands: wax seal + name ribbon -->
+    <div style="position: absolute; left: 12.7%; top: 72.8%">
+      <div style="position: absolute; transform: translate(-50%,-50%); width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E25A4E, #8E1E16); border: 2px solid #3A0A06; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="#F4E8CC" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <span class="rib" style="top: 20px">East Blue Dawn</span>
+    </div>
+    <div style="position: absolute; left: 28.4%; top: 51.8%">
+      <div style="position: absolute; transform: translate(-50%,-50%); width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E25A4E, #8E1E16); border: 2px solid #3A0A06; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="#F4E8CC" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <span class="rib" style="top: 20px">Clown Harbor</span>
+    </div>
+    <div style="position: absolute; left: 19.1%; top: 25.4%">
+      <div style="position: absolute; transform: translate(-50%,-50%); width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E25A4E, #8E1E16); border: 2px solid #3A0A06; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="#F4E8CC" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <span class="rib" style="top: 20px">Quiet Shore</span>
+    </div>
+
+    <!-- Current: Sea Restaurant (selected) -->
+    <div style="position: absolute; left: 45%; top: 38.8%">
+      <div style="position: absolute; left: 0; top: 0; width: 70px; height: 70px; border-radius: 50%; border: 4px solid #FFC93F; animation: ring 1.6s ease-out infinite"></div>
+      <button aria-label="Sea Restaurant, selected" style="position: absolute; transform: translate(-50%,-50%); width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE7A0, #E89A1C); border: 3px solid #3A2205; box-shadow: 0 3px 0 #3A2205; display: flex; align-items: center; justify-content: center">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 14h16l-2 6H7z" fill="#7A4A1C" stroke="#3A2205" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8 14V8h10v6" fill="#F4E8CC" stroke="#3A2205" stroke-width="1.8"></path><path d="M7 8l6-4 6 4z" fill="#C8352E" stroke="#3A2205" stroke-width="1.8" stroke-linejoin="round"></path><path d="M11 10h4v4h-4z" fill="#FFC93F"></path></svg>
+      </button>
+      <span class="rib" style="top: 30px; font-size: 17px; background: #FFE7A0; border-color: #3A2205">Sea Restaurant</span>
+    </div>
+
+    <!-- Your ship, sailing the route (ViewportFrame: Ship model) -->
+    <div style="position: absolute; left: 38.2%; top: 27.6%; animation: sail 3s ease-in-out infinite">
+      <img src="/_blob/6b28f9c4b6aaa5f11316bc414c849ee3" alt="Your ship" style="width: 74px; filter: drop-shadow(0 4px 2px rgba(58,38,20,.55))">
+    </div>
+
+    <!-- Locked islands -->
+    <div style="position: absolute; left: 60%; top: 68.8%">
+      <div style="position: absolute; transform: translate(-50%,-50%); width: 30px; height: 30px; border-radius: 50%; background: #5A4A36; border: 2px solid #2A1E14; display: flex; align-items: center; justify-content: center"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#E8DCC0"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#E8DCC0" stroke-width="1.8" fill="none"></path></svg></div>
+      <span class="rib" style="top: 20px; color: #6E5A40; background: #E4D6B6; border-color: #6E5A40">Fishman Fortress</span>
+    </div>
+    <div style="position: absolute; left: 76.8%; top: 42.8%">
+      <div style="position: absolute; transform: translate(-50%,-50%); width: 30px; height: 30px; border-radius: 50%; background: #5A4A36; border: 2px solid #2A1E14; display: flex; align-items: center; justify-content: center"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#E8DCC0"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#E8DCC0" stroke-width="1.8" fill="none"></path></svg></div>
+      <span class="rib" style="top: 20px; color: #6E5A40; background: #E4D6B6; border-color: #6E5A40">Execution Port</span>
+    </div>
+
+    <!-- Map lettering -->
+    <span class="map" style="position: absolute; left: 4%; top: 4.5%; font-size: 30px; letter-spacing: 6px; opacity: .85">EAST BLUE</span>
+    <span class="map" style="position: absolute; left: 4.2%; top: 11.5%; font-size: 14px; letter-spacing: 2px; opacity: .7">Weakest of the four seas</span>
+    <span class="map" style="position: absolute; right: 2.5%; top: 34%; font-size: 15px; letter-spacing: 2px; color: #F4E8CC; writing-mode: vertical-rl">REVERSE MOUNTAIN</span>
+    <span class="map" style="position: absolute; right: 3%; bottom: 8%; font-size: 22px; letter-spacing: 6px; color: #F4E8CC; writing-mode: vertical-rl">THE RED LINE</span>
+  </section>
+
+  <!-- Island panel -->
+  <aside aria-label="Sea Restaurant" class="card" style="position: absolute; right: 24px; top: 72px; width: 398px; height: 556px; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+    <div style="position: relative; height: 140px; border-radius: 10px; overflow: hidden; border: 2px solid #04070F; background: #10305A">
+      <img src="/_blob/20389e168a5e40af6f713c3a393515e5" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%">
+      <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,12,24,.88) 0%, rgba(8,12,24,.35) 55%, rgba(8,12,24,0) 75%)"></div>
+      <div style="position: absolute; left: 12px; bottom: 8px; display: flex; flex-direction: column">
+        <span style="font-size: 12px; font-weight: 900; letter-spacing: 2px; color: #7FE3EA">ARC 4 · EAST BLUE</span>
+        <span class="lg" style="font-size: 34px; line-height: 1; color: #FFC93F">SEA RESTAURANT</span>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: #C9D6EC">A floating restaurant under siege by an armored pirate's armada.</p>
+
+    <!-- New mechanic callout (arc teaching ladder) -->
+    <div style="display: flex; align-items: center; gap: 10px; background: rgba(40,200,210,.12); border: 2px solid #1E8E98; border-radius: 10px; padding: 8px 10px">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#7ADB6A" stroke="#0B1020" stroke-width="2"></circle><path d="M9 11c2-3 8-3 10 0M8 17c3 3 9 3 12 0" stroke="#2E6B1E" stroke-width="2.2" fill="none" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.6" fill="#0B1020"></circle><circle cx="17" cy="14" r="1.6" fill="#0B1020"></circle></svg>
+      <div style="display: flex; flex-direction: column; line-height: 1.25">
+        <span style="font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: #7FE3EA">NEW HERE</span>
+        <span style="font-size: 14px; font-weight: 800">Poison gas. Bring a Cleanse.</span>
+      </div>
+    </div>
+
+    <!-- Stages -->
+    <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+      <li style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px; border-radius: 10px; background: rgba(70,210,120,.10); border: 2px solid #1F6E3C">
+        <span style="width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(180deg,#7BEA9F,#2DB463); border: 2px solid #0A3A1C; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" stroke="#06240F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        <span style="flex: 1; font-size: 15px; font-weight: 800">Armada First Mate</span>
+        <span style="font-size: 13px; font-weight: 800; color: #7BEA9F">CLEARED</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 10px; border-radius: 10px; background: rgba(232,58,64,.16); border: 2px solid #E83A40; box-shadow: 0 0 0 3px rgba(232,58,64,.18)">
+        <span class="lg2" style="width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(180deg,#FF8A8E,#C9262E); border: 2px solid #3E0609; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #FFFFFF">2</span>
+        <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-size: 15px; font-weight: 900">Shield Commander</span>
+          <span style="font-size: 12px; font-weight: 700; color: #A8B8D2">2,600 HP · hits for 95</span>
+        </div>
+        <span style="font-size: 12px; font-weight: 900; color: #06240F; background: #4CD67E; border: 2px solid #0A3A1C; border-radius: 6px; padding: 1px 6px">FAIR</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px; border-radius: 10px; background: rgba(9,15,30,.6); border: 2px solid #2C4570">
+        <span style="width: 26px; height: 26px; border-radius: 50%; background: #2A0A0E; border: 2px solid #E83A40; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5 0-8 3.2-8 7.4 0 2.6 1.3 4.2 3 5.1V19h10v-3.5c1.7-.9 3-2.5 3-5.1C20 6.2 17 3 12 3z" fill="#F4E8CC"></path><circle cx="8.8" cy="11" r="2" fill="#2A0A0E"></circle><circle cx="15.2" cy="11" r="2" fill="#2A0A0E"></circle></svg></span>
+        <span style="flex: 1; font-size: 15px; font-weight: 800; color: #C9D6EC">The Armored Pirate</span>
+        <span style="font-size: 12px; font-weight: 900; color: #FF8A8E; letter-spacing: 1px">BOSS</span>
+      </li>
+    </ol>
+
+    <!-- First clear rewards -->
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: #A8B8D2">FIRST CLEAR</span>
+      <span style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 900; color: #FFD45C; background: rgba(255,196,64,.12); border: 2px solid #6A4A10; border-radius: 999px; padding: 2px 10px 2px 4px"><svg width="18" height="18" viewBox="0 0 46 46" aria-hidden="true"><ellipse cx="23" cy="23" rx="19" ry="17" fill="#FFC93F" stroke="#0B1020" stroke-width="3"></ellipse></svg>9,000</span>
+      <span style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 900; color: #FF8A8E; background: rgba(232,58,64,.12); border: 2px solid #6A1A1E; border-radius: 999px; padding: 2px 10px">16,000 bounty</span>
+    </div>
+
+    <div style="flex: 1"></div>
+    <div style="display: flex; gap: 10px; align-items: center">
+      <button class="b-red" style="flex: 1; height: 60px; display: flex; align-items: center; justify-content: center; gap: 12px">
+        <span class="lg2" style="font-size: 28px; color: #FFFFFF; -webkit-text-stroke: 3px #3E0609; text-shadow: 0 3px 0 #3E0609">FIGHT</span>
+        <span class="key" style="color: #FFFFFF; background: rgba(0,0,0,.25); border-color: #3E0609">F</span>
+      </button>
+      <button class="b-dark" disabled aria-label="Auto fight unlocks after the first clear" style="width: 84px; height: 54px; opacity: .55; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">
+        <span style="font-size: 14px; font-weight: 900">AUTO</span>
+        <span style="font-size: 11px; font-weight: 700; color: #A8B8D2">after clear</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Bottom nav: hotkeys 1-5 as today, More opens the drawer -->
+  <nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: linear-gradient(180deg, #16243E, #0C1628); border-top: 3px solid #04070F; box-shadow: inset 0 1px 0 rgba(255,255,255,.1); display: flex; justify-content: center; align-items: stretch; gap: 4px">
+    <a href="Main.dc.html" style="position: relative; width: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #C9D6EC">
+      <span class="key" style="position: absolute; top: 6px; right: 10px">1</span>
+      <img src="/_blob/cf2695699d1a8d1ed10239381eae7f5d" alt="" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5))">
+      <span class="lg2" style="font-size: 16px; color: #C9D6EC">HOME</span>
+    </a>
+    <a href="SeaChart.dc.html" aria-current="page" style="position: relative; width: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #FF8A8E; background: linear-gradient(180deg, rgba(232,58,64,.25), rgba(232,58,64,0)); border-top: 4px solid #E83A40; margin-top: -3px">
+      <span class="key" style="position: absolute; top: 6px; right: 10px">2</span>
+      <img src="/_blob/3f0b560a2d8d36474ca72dbb32fcca5b" alt="" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5))">
+      <span class="lg2" style="font-size: 16px; color: #FF8A8E">FIGHT</span>
+    </a>
+    <a href="#" style="position: relative; width: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #C9D6EC">
+      <span class="key" style="position: absolute; top: 6px; right: 10px">3</span>
+      <img src="/_blob/6fd91faa489a348f2b8587faf22464ab" alt="" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5))">
+      <span class="lg2" style="font-size: 16px; color: #C9D6EC">JOBS</span>
+    </a>
+    <a href="Rerolls.dc.html" style="position: relative; width: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #C9D6EC">
+      <span class="key" style="position: absolute; top: 6px; right: 10px">4</span>
+      <span style="position: absolute; top: 6px; left: 28px; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #FFC93F; border: 2px solid #04070F; color: #2A1E14; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center">3</span>
+      <img src="/_blob/4e457654b0d4c283809e9190df467ba6" alt="" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5))">
+      <span class="lg2" style="font-size: 16px; color: #C9D6EC">REROLLS</span>
+    </a>
+    <a href="#" style="position: relative; width: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #C9D6EC">
+      <span class="key" style="position: absolute; top: 6px; right: 10px">5</span>
+      <img src="/_blob/6759e5fd6547729b64d5e09ed48a4af5" alt="" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5))">
+      <span class="lg2" style="font-size: 16px; color: #C9D6EC">TRAIN</span>
+    </a>
+    <a href="#" style="position: relative; width: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: #C9D6EC">
+      <span style="position: absolute; top: 8px; right: 30px; width: 12px; height: 12px; border-radius: 50%; background: #FFC93F; border: 2px solid #04070F"></span>
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="#3A5A8C" stroke="#0B1020" stroke-width="2.4"><rect x="4" y="4" width="11" height="11" rx="3"></rect><rect x="19" y="4" width="11" height="11" rx="3"></rect><rect x="4" y="19" width="11" height="11" rx="3"></rect><rect x="19" y="19" width="11" height="11" rx="3" fill="#FFC93F"></rect></g></svg>
+      <span class="lg2" style="font-size: 16px; color: #C9D6EC">MORE</span>
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

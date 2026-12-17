@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><title>sculpt kit maker</title>
+<style>html,body{margin:0;background:#06070D}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="sculpt.js"></script><script src="kit.js"></script><script src="recipes.js"></script><script src="kings.js"></script><script src="labdraw.js"></script>
+<script>
+/* dev page (brief 085): builds one recipe as a sheet. ?r=crab (rows = colourways, columns = poses, plus the views row) or ?r=maw (rows = colourways, one rest view).
+   Art is drawn at 2x, nearest neighbour; labels in Jersey 25. window.RESULT holds the bake times and the sheet as a data URL (sheet.js saves it). */
+(async function () {
+  var r = (location.search.match(/r=(\w+)/) || [0, 'crab'])[1], Z = 2, PAD = 14, LAB = 34, now = function () { return performance.now(); };
+  var ff = new FontFace('Jersey 25', "url('../../../../shared/jersey25.woff2')"); await ff.load(); document.fonts.add(ff);
+  var cells = [], cols = 0, times = {}, title = '';
+  function cellOf(cv, sx, sy, sw, sh, label) { return { cv: cv, sx: sx, sy: sy, sw: sw, sh: sh, label: label }; }
+  if (r === 'crab') {
+    var R = RECIPES.crab, rc = R.recipe, wayN = Object.keys(R.ways), poseN = Object.keys(R.poses), img = {}, t0 = now(), G = {};
+    poseN.forEach(function (pn) { G[pn] = KIT.geo(rc, R.poses[pn], { yaw: 0 }); });
+    wayN.forEach(function (wn) { SCULPT.recolor = KIT.recolor(R.ways[wn]); poseN.forEach(function (pn) { img[wn + '/' + pn] = KIT.bake(G[pn], rc); }); });
+    SCULPT.recolor = null; times.crabSet = Math.round(now() - t0); times.crabImages = wayN.length * poseN.length;
+    var t1 = now(), vimg = R.views.map(function (v) { return KIT.bake(KIT.geo(rc, R.poses.idle, v), rc); }); times.crabViews = Math.round(now() - t1);
+    /* one crop for every cell (all bakes share the recipe bounds), so poses line up */
+    var bb = [1e9, 1e9, -1, -1]; Object.keys(img).map(function (k) { return img[k]; }).concat(vimg).forEach(function (o) { var b = KIT.crop(o.cv); bb = [Math.min(bb[0], b[0]), Math.min(bb[1], b[1]), Math.max(bb[2], b[2]), Math.max(bb[3], b[3])]; });
+    bb = [bb[0] - 4, bb[1] - 4, bb[2] + 4, bb[3] + 4];
+    wayN.forEach(function (wn) { poseN.forEach(function (pn) { cells.push(cellOf(img[wn + '/' + pn].cv, bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1], wn.toUpperCase() + ' - ' + pn.toUpperCase())); }); });
+    R.views.forEach(function (v, i) { cells.push(cellOf(vimg[i].cv, bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1], 'DEEP - IDLE - ' + v.name.toUpperCase())); });
+    cols = poseN.length; title = R.label; times.crabArtPx = (bb[2] - bb[0] - 8) + ' x ' + (bb[3] - bb[1] - 8);
+    /* checks: background px between the claws and the nearest leg (claws and legs drawn alone, yaw 0), and contrast per colourway (2nd / 98th lum percentile) */
+    times.clawLegGapPx = {}; poseN.forEach(function (pn) { var a = KIT.geo(rc, R.poses[pn], { yaw: 0 }, ['claw']).s, b = KIT.geo(rc, R.poses[pn], { yaw: 0 }, ['leg']).s, best = 99;
+      for (var y = 0; y < a.h; y++) for (var x = 0; x < a.w; x++) { if (a.M[y * a.w + x] < 0) continue; for (var dy = -12; dy <= 12; dy++) for (var dx = -12; dx <= 12; dx++) { var X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= a.w || Y >= a.h || b.M[Y * a.w + X] < 0) continue; var d = Math.max(Math.abs(dx), Math.abs(dy)) - 1; if (d < best) best = d; } }
+      times.clawLegGapPx[pn] = best === 99 ? '>12' : best; });
+    times.lum = {}; wayN.forEach(function (wn) { var cv = img[wn + '/idle'].cv, d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, L = [];
+      for (var i = 0; i < d.length; i += 4) if (d[i + 3]) L.push(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]); L.sort(function (p, q) { return p - q; });
+      var lo = L[Math.floor(L.length * 0.02)], hi = L[Math.floor(L.length * 0.98)]; times.lum[wn] = Math.round(lo) + '..' + Math.round(hi); });
+  } else if (r === 'vs') {   /* the crab's DEEP idle next to the Maw's DEEP rest, same pixel scale */
+    var RC = RECIPES.crab, ci = KIT.bake(KIT.geo(RC.recipe, RC.poses.idle, { yaw: 0 }), RC.recipe), cb = KIT.crop(ci.cv);
+    var mk = KINGS.build('angler'), mc = document.createElement('canvas'); mc.width = 700; mc.height = 392; var mg = mc.getContext('2d'); mg.imageSmoothingEnabled = false; LAB_DRAW(mg, mk, 420, 380);
+    var cc = document.createElement('canvas'); cc.width = 660; cc.height = 392; var cg = cc.getContext('2d'); cg.fillStyle = '#05060C'; cg.fillRect(0, 0, 660, 392);
+    cg.drawImage(ci.cv, cb[0], cb[1], cb[2] - cb[0], cb[3] - cb[1], Math.round((660 - (cb[2] - cb[0])) / 2), 392 - 40 - (cb[3] - cb[1]), cb[2] - cb[0], cb[3] - cb[1]);
+    cells.push(cellOf(cc, 0, 0, 660, 392, 'REEF CRAB (KIT TEST) - DEEP - IDLE')); cells.push(cellOf(mc, 40, 0, 660, 392, 'THE LANTERN MAW - DEEP - REST'));
+    cols = 2; title = 'SAME PIXEL SCALE (2x): crab ' + (cb[2] - cb[0]) + ' x ' + (cb[3] - cb[1]) + ' art px';
+  } else {
+    var MW = RECIPES.maw.ways, t2 = now();
+    Object.keys(MW).forEach(function (wn) { SCULPT.recolor = KIT.recolor(MW[wn]); var K = KINGS.build('angler'); SCULPT.recolor = null;
+      var cv = document.createElement('canvas'); cv.width = 700; cv.height = 392; var g = cv.getContext('2d'); g.imageSmoothingEnabled = false; LAB_DRAW(g, K, 420, 380);
+      cells.push(cellOf(cv, 40, 0, 660, 392, wn.toUpperCase() + ' - REST')); });
+    times.mawRecoloured = Math.round(now() - t2); times.mawBuilds = Object.keys(MW).length; cols = 1; title = 'THE LANTERN MAW - 4 COLOURWAYS (kings.js unchanged, SCULPT.recolor)';
+  }
+  var cw = Math.max.apply(null, cells.map(function (c) { return c.sw; })) * Z + PAD * 2, ch = Math.max.apply(null, cells.map(function (c) { return c.sh; })) * Z + PAD * 2 + LAB, rows = Math.ceil(cells.length / cols), TOP = 54;
+  var c = document.getElementById('c'); c.width = cw * cols; c.height = ch * rows + TOP; var g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.fillStyle = '#07080F'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#C8D2DC'; g.font = "34px 'Jersey 25'"; g.textBaseline = 'top'; g.fillText(title, PAD, 12);
+  cells.forEach(function (cl, i) { var x = (i % cols) * cw, y = TOP + Math.floor(i / cols) * ch;
+    g.fillStyle = '#0D1019'; g.fillRect(x + 4, y + 4, cw - 8, ch - 8);
+    g.drawImage(cl.cv, cl.sx, cl.sy, cl.sw, cl.sh, x + PAD, y + PAD + LAB, cl.sw * Z, cl.sh * Z);
+    g.fillStyle = '#E8E0C8'; g.font = "28px 'Jersey 25'"; g.fillText(cl.label, x + PAD, y + PAD); });
+  window.RESULT = { r: r, times: times, w: c.width, h: c.height, url: c.toDataURL('image/png') };
+  document.title = 'done ' + JSON.stringify(times); window.DONE = true;
+})().catch(function (e) { console.error(e && e.stack || e); window.DONE = true; });
+</script></body></html>

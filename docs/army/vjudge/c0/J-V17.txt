@@ -1,0 +1,9 @@
+K3 | 4.0 | 7 | 6 | N | N | - | Rarity ladder keeps coming; ending is plain logo.
+B2 | 2.5 | 5 | 5 | N | N | wait what is the eye lol | Creepy eye hooks; too dark, slow, no payoff.
+M8 | END | 7 | 7 | Y | N | rate the lantern maw 100/10 | Boss rating joke is fun; middle drags.
+Q4 | END | 8 | 8 | Y | Y | 99999 WHAT what skill is that | Damage numbers escalate nonstop; too many skills.
+R7 | END | 9 | 8 | Y | Y | 26 MILLION LUCK WHAT | Multiplier counter climbs insanely; chest reveal rules.
+W6 | 9.0 | 6 | 6 | N | N | wait 26 million on the chest?? | Big numbers, but same screen repeats forever.
+T5 | END | 8 | 7 | Y | N | mythical, guessing mythical | Guess-the-rarity bait makes me comment; rushed ending.
+BEST | R7 | Multiplier counter climbs nonstop; 26 million luck payoff lands
+FIX | B2 | Cut the black frames; flash the eye and a big number instantly.

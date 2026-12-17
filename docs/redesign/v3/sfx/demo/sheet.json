@@ -1,0 +1,243 @@
+{
+ "tap": {
+  "file": "s_tap.wav",
+  "len": 0.2,
+  "peak": -1.0,
+  "loud": -28.5,
+  "kb": 17
+ },
+ "hover": {
+  "file": "s_hover.wav",
+  "len": 0.12,
+  "peak": -1.0,
+  "loud": -34.9,
+  "kb": 10
+ },
+ "deal": {
+  "file": "s_deal.wav",
+  "len": 0.2,
+  "peak": -1.0,
+  "loud": -20.8,
+  "kb": 17
+ },
+ "open": {
+  "file": "s_open.wav",
+  "len": 0.6,
+  "peak": -1.2,
+  "loud": -20.0,
+  "kb": 51
+ },
+ "deny": {
+  "file": "s_deny.wav",
+  "len": 0.22,
+  "peak": -1.0,
+  "loud": -32.5,
+  "kb": 18
+ },
+ "coin": {
+  "file": "s_coin.wav",
+  "len": 0.16,
+  "peak": -1.0,
+  "loud": -29.5,
+  "kb": 13
+ },
+ "pour": {
+  "file": "s_pour.mp3",
+  "len": 1.862,
+  "peak": -1.0,
+  "loud": -22.0,
+  "kb": 30
+ },
+ "claim": {
+  "file": "s_claim.wav",
+  "len": 0.9,
+  "peak": -11.2,
+  "loud": -20.0,
+  "kb": 77
+ },
+ "buy": {
+  "file": "s_buy.wav",
+  "len": 0.85,
+  "peak": -4.8,
+  "loud": -20.0,
+  "kb": 73
+ },
+ "levelup": {
+  "file": "s_levelup.wav",
+  "len": 1.15,
+  "peak": -7.9,
+  "loud": -20.0,
+  "kb": 99
+ },
+ "plink": {
+  "file": "s_plink.wav",
+  "len": 0.36,
+  "peak": -5.9,
+  "loud": -20.0,
+  "kb": 31
+ },
+ "crit": {
+  "file": "s_crit.wav",
+  "len": 0.75,
+  "peak": -8.4,
+  "loud": -20.0,
+  "kb": 64
+ },
+ "seg": {
+  "file": "s_seg.wav",
+  "len": 0.14,
+  "peak": -1.0,
+  "loud": -25.3,
+  "kb": 12
+ },
+ "lock": {
+  "file": "s_lock.wav",
+  "len": 1.1,
+  "peak": -6.4,
+  "loud": -20.0,
+  "kb": 94
+ },
+ "rise": {
+  "file": "s_rise.mp3",
+  "len": 2.8,
+  "peak": -11.0,
+  "loud": -20.0,
+  "kb": 44
+ },
+ "print": {
+  "file": "s_print.wav",
+  "len": 0.4,
+  "peak": -1.0,
+  "loud": -30.4,
+  "kb": 34
+ },
+ "reel": {
+  "file": "s_reel.wav",
+  "len": 1.7,
+  "peak": -1.0,
+  "loud": -26.1,
+  "kb": 146
+ },
+ "stamp": {
+  "file": "s_stamp.wav",
+  "len": 0.16,
+  "peak": -1.0,
+  "loud": -31.4,
+  "kb": 13
+ },
+ "iris": {
+  "file": "s_iris.wav",
+  "len": 0.62,
+  "peak": -6.5,
+  "loud": -20.0,
+  "kb": 53
+ },
+ "title": {
+  "file": "s_title.wav",
+  "len": 1.3,
+  "peak": -5.0,
+  "loud": -20.0,
+  "kb": 112
+ },
+ "bell": {
+  "file": "s_bell.wav",
+  "len": 1.35,
+  "peak": -9.5,
+  "loud": -20.0,
+  "kb": 116
+ },
+ "launch": {
+  "file": "s_launch.mp3",
+  "len": 1.95,
+  "peak": -1.0,
+  "loud": -22.7,
+  "kb": 31
+ },
+ "boss": {
+  "file": "s_boss.wav",
+  "len": 1.4,
+  "peak": -3.5,
+  "loud": -20.0,
+  "kb": 120
+ },
+ "hit": {
+  "file": "s_hit.wav",
+  "len": 0.45,
+  "peak": -1.0,
+  "loud": -36.7,
+  "kb": 38
+ },
+ "hitp": {
+  "file": "s_hitp.wav",
+  "len": 0.458,
+  "peak": -1.0,
+  "loud": -22.9,
+  "kb": 39
+ },
+ "shatter": {
+  "file": "s_shatter.wav",
+  "len": 1.7,
+  "peak": -1.0,
+  "loud": -23.5,
+  "kb": 146
+ },
+ "roar": {
+  "file": "s_roar.wav",
+  "len": 1.1,
+  "peak": -1.9,
+  "loud": -20.0,
+  "kb": 94
+ },
+ "star": {
+  "file": "s_star.wav",
+  "len": 0.75,
+  "peak": -9.4,
+  "loud": -20.0,
+  "kb": 64
+ },
+ "comet": {
+  "file": "s_comet.wav",
+  "len": 0.5,
+  "peak": -8.9,
+  "loud": -20.0,
+  "kb": 43
+ },
+ "constel": {
+  "file": "s_constel.wav",
+  "len": 1.4,
+  "peak": -7.8,
+  "loud": -20.0,
+  "kb": 120
+ },
+ "coin2": {
+  "file": "s_coin2.wav",
+  "len": 0.2,
+  "peak": -1.0,
+  "loud": -21.1,
+  "kb": 17
+ },
+ "coin3": {
+  "file": "s_coin3.wav",
+  "len": 0.25,
+  "peak": -1.0,
+  "loud": -28.2,
+  "kb": 21
+ },
+ "sea": {
+  "file": "s_sea.wav",
+  "len": 10.0,
+  "kb": 861
+ },
+ "theme": {
+  "file": "s_theme.mp3",
+  "len": 84.0,
+  "peak": -4.9,
+  "kb": 1313
+ },
+ "sail": {
+  "file": "s_sail.mp3",
+  "len": 84.0,
+  "peak": -4.4,
+  "kb": 1313
+ }
+}

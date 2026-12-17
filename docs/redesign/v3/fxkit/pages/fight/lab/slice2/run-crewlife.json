@@ -1,0 +1,76 @@
+{
+ "when": "2026-12-15T14:56:13.906Z",
+ "errors": {
+  "page": [],
+  "console": [],
+  "request": [],
+  "demo": []
+ },
+ "keysLogged": 32,
+ "cadence": {
+  "starts": [
+   {
+    "who": "wren",
+    "at": 20000,
+    "ms": 900
+   },
+   {
+    "who": "sorrel",
+    "at": 31500,
+    "ms": 900
+   },
+   {
+    "who": "wren",
+    "at": 40000,
+    "ms": 900
+   },
+   {
+    "who": "sorrel",
+    "at": 51500,
+    "ms": 900
+   },
+   {
+    "who": "wren",
+    "at": 60000,
+    "ms": 900
+   },
+   {
+    "who": "sorrel",
+    "at": 71500,
+    "ms": 900
+   }
+  ],
+  "overlap": 0,
+  "wrenHits": [
+   140,
+   220,
+   300,
+   380,
+   460
+  ],
+  "heal": {
+   "atMs": 500,
+   "pct": 0.18,
+   "all": true
+  }
+ },
+ "pumpsIn13sOfCrits": 3,
+ "bright": {
+  "fighters": 249,
+  "extras": {
+   "captainRest": 242,
+   "wrenSpin": 184,
+   "broadside": {
+    "outsideTracer80": 209,
+    "tracer80": 255
+   },
+   "bottle": 219
+  }
+ },
+ "notes": {
+  "between": "three wave clears in a row; the rotation picks captain, WREN, SORREL; one idle each",
+  "broadside": "",
+  "bottle": "",
+  "bossland": ""
+ }
+}

@@ -1,0 +1,11 @@
+B04 | 5.5 | 6 | 5 | 5 | N | N | N | 2.0 black hole appears on my deck | 3.3-4.4 "Fine." and nothing moves | -
+B05 | END | 7 | 7 | 7 | Y | Y | Y | 0.0 kraken chest with tentacles, instant | 3.0-4.0 UPGRADE text, slow | wait is the kraken a boss??
+B06 | 9.9 | 6 | 5 | 6 | N | N | N | 7.3 fish stares at me, creepy | 2.0-4.0 crew screams, drags | the fish is looking at me lol
+B07 | 8.4 | 6 | 6 | 6 | N | N | N | 3.7 glass shatters, boss does not survive | 7.0-8.4 logo card just sits there | -
+B08 | 6.8 | 7 | 8 | 8 | Y | Y | Y | 2.2 giant eye with teeth opens | 0.0-1.0 whale shape only, slow start | the eye!! make the whale a boss in the game
+B09 | END | 8 | 7 | 8 | Y | Y | Y | 0.0 red monster eye, numbers climbing | 7.3-8.8 Dread Tide logo just sits there | what is the sea monster, is it in the game
+B01 | 5.2 | 5 | 5 | 5 | N | N | N | 2.0 spiral and black hole zoom in | 0.0-1.0 chest looks like a toy | -
+B02 | 5.2 | 5 | 4 | 4 | N | N | N | 2.3 black hole sits on my deck | 1.0-2.0 same as B01, feels copied | -
+B03 | 4.2 | 5 | 7 | 6 | N | N | N | 2.0 giant red eye stares at me | 3.2-5.8 same sword, nothing moves | the eye thing is creepy, more eyes please
+TOP | B08 | giant teeth eye and a whale boss, creepy, I need the next one
+FIX | B02 | Stop copying B01; put a monster reveal inside the black hole.

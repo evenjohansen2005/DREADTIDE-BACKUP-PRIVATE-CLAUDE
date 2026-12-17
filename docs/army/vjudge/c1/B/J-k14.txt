@@ -1,0 +1,11 @@
+B05 | END | 4 | 6 | 6 | N | N | Y | 5.0 red MYTHICAL flash with numbers climbing fast | 0.0-1.9 small dark chest, tiny text, nothing big happens | kraken chest pls
+B06 | 7.4 | 7 | 7 | 7 | N | N | Y | 0.8 the 99999 number and sparkles blow up | 7.3-9.8 a fish sits there doing nothing | 99999 damage??
+B07 | END | 8 | 7 | 8 | Y | Y | Y | 6.5 the boss health bar drops to zero with a big crash | 8.6-13.6 the Dread Tide logo sits too long | boss part 2 pls
+B08 | END | 6 | 6 | 7 | Y | Y | Y | 2.5-3.8 the glowing eye opens and I want to know what it is | 1.0-2.2 whale barely moves and 4.2 is a dark empty screen | what is the whale rating
+B09 | END | 8 | 8 | 8 | Y | Y | Y | 0.0-0.8 the huge red eye opening with numbers climbing | 6.0-7.5 a fish sits still with I WAS FISHING text | the eye is scary
+B01 | END | 7 | 7 | 7 | Y | N | Y | 1.0-1.5 the spiral sucks into the black hole | 4.0-5.0 the black hole just sits and does nothing new | what does the black hole do
+B02 | 4.2 | 6 | 5 | 6 | N | N | Y | 1.0-1.5 the spiral sucks into the black hole | 2.3-4.2 same shots as B01 and the hole sits still | seen this one already
+B03 | 5.0 | 6 | 7 | 6 | N | N | Y | 2.2-3.0 the giant red eye opens and looks at me | 3.2-5.0 the sword sits still while the same text repeats | -
+B04 | 2.4 | 5 | 4 | 4 | N | N | N | 4.2-5.0 the black hole pulses a little | 0.0-2.0 the black hole sits on a plain deck, nothing moves | -
+TOP | B09 | huge red eye opens with numbers climbing, instant monster hook
+FIX | B04 | make the black hole spin and pull the chest in during the first second

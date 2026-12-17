@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BAIT harness</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#02040C}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#060A1C url(../log/bg.png) 0 0/1280px 720px}#host{position:absolute;left:0;top:0;width:1280px;height:720px}</style></head><body>
+<div id="stage"><div id="host"></div></div>
+<script src="../../bait.js"></script>
+<script>
+// a fake api. ?s=mid (default): a mid-game purse. ?s=new: a new player (9 pearls, nothing owned, nothing on). ?s=rich: everything owned, the Siren's Tear found.
+var q=/[?&]s=(\w+)/.exec(location.search),mode=q?q[1]:'mid';
+var ST=window.ST={pearls:137,owned:{crust:12,shrimp:3,sinker:1,dynamite:2,tin:4,grub:1},on:'shrimp'};
+if(mode==='new')ST={pearls:9,owned:{},on:null};
+if(mode==='rich'){ST={pearls:123456,owned:{},on:'tear'};BAIT.list.forEach(function(b,i){ST.owned[b.id]=3+i*7});}
+window.ST=ST;window.SNDS=[];window.CALLS=[];
+var api=window.API={pearls:function(){return ST.pearls},owned:ST.owned,equipped:function(){return ST.on},
+ onBuy:function(id,n){var c=BAIT.cost(id,n);CALLS.push(['buy',id,n]);if(ST.pearls<c)return false;ST.pearls-=c;ST.owned[id]=(ST.owned[id]||0)+n;return true},
+ onEquip:function(id){CALLS.push(['equip',id]);ST.on=id},onClose:function(){window.CLOSED=1},
+ fmt:function(n){return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':String(n)},snd:function(n,v,p){SNDS.push([n,v,p])}};
+document.fonts.ready.then(function(){BAIT.open(document.getElementById('host'),api);window.READY=1});
+</script></body></html>

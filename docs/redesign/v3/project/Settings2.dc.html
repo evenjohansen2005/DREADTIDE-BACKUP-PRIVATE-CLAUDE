@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: the chart table</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.2)}.soft:active{transform:scale(.95)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.wood{background: linear-gradient(180deg, #5A3A1C, #3A2410); border: 3px solid #23150A; box-shadow: 0 14px 26px rgba(20,12,4,.55), inset 0 2px 0 rgba(255,220,160,.25), inset 0 -3px 0 rgba(0,0,0,.35); border-radius: 18px; box-sizing: border-box}
+.brass{background: conic-gradient(from 40deg, #FFF3C8, #B8862A, #FFE9A8, #6E4C10, #FFF3C8, #B8862A, #FFF3C8)}
+.cap{font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2.5px; font-weight: 700; color: #E9C98A}
+.big{font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; line-height: 1; color: #FFF3D0}
+.say{font-size: 12.5px; font-weight: 800; line-height: 1.3; color: #F1DDB4}
+</style>
+</helmet>
+<div id="shell" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- Settings is a popup, not a page: the page you were on stays behind it, darkened. The X closes it. No 3D canvas on this board -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: 100% 100%; {{bgStyle}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 55; background: #04060E; {{scrimStyle}}"></div>
+  <button class="buy" aria-label="Open the settings again" onClick="{{openTap}}" style="position: absolute; left: 520px; top: 300px; width: 240px; height: 60px; z-index: 56; border-radius: 18px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 3px solid #2A1406; box-shadow: 0 6px 0 #7A4A08, 0 0 26px rgba(255,180,40,.6); font-family: 'Luckiest Guy', cursive; font-size: 22px; letter-spacing: 1px; {{openStyle}}">OPEN SETTINGS</button>
+
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 60; transform-origin: 50% 38%; {{popStyle}}">
+    <div style="position: absolute; left: 60px; top: 26px; width: 1160px; height: 482px; box-sizing: border-box; border-radius: 28px; border: 6px solid #23150A; background-size: cover; background-position: center; box-shadow: 0 30px 70px rgba(0,0,0,.75), inset 0 0 0 2px rgba(255,220,160,.35); {{chartStyle}}"></div>
+    <div style="position: absolute; left: 66px; top: 32px; width: 1148px; height: 470px; border-radius: 22px; background: radial-gradient(ellipse at 50% 40%, rgba(20,12,4,0) 45%, rgba(20,12,4,.5) 100%); pointer-events: none"></div>
+    <div style="position: absolute; left: 60px; top: 44px; width: 1160px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 50px; line-height: 1; letter-spacing: 4px; color: #FFF3D0; -webkit-text-stroke: 7px #23150A; paint-order: stroke fill; pointer-events: none">SETTINGS</div>
+    <button class="buy" aria-label="Close the settings" onClick="{{closeTap}}" style="position: absolute; left: 1138px; top: 40px; width: 62px; height: 62px; border-radius: 50%; padding: 0; background: linear-gradient(180deg,#FF7A6A,#D8342A 55%,#8A140E); border: 4px solid #23150A; box-shadow: 0 5px 0 #4A0A06, 0 0 18px rgba(255,90,70,.5)">
+      <div style="position: absolute; left: 13px; top: 25px; width: 28px; height: 6px; border-radius: 3px; background: #FFF3D0; transform: rotate(45deg)"></div>
+      <div style="position: absolute; left: 13px; top: 25px; width: 28px; height: 6px; border-radius: 3px; background: #FFF3D0; transform: rotate(-45deg)"></div>
+    </button>
+    <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; transform: translate(64px, -29px) scale(.9)">
+  <!-- SOUND: two slides. Drag the brass knob, or tap anywhere on the rail -->
+  <div class="wood" style="position: absolute; left: 26px; top: 172px; width: 400px; height: 226px">
+    <div class="cap" style="position: absolute; left: 22px; top: 16px">SOUND</div>
+    <sc-for list="{{slides}}" as="s" hint-placeholder-count="2">
+      <div style="position: absolute; left: 22px; width: 356px; height: 84px; {{s.style}}">
+        <div class="big" style="position: absolute; left: 0; top: 0; font-size: 21px">{{s.name}}</div>
+        <div class="big" style="position: absolute; right: 0; top: 0; font-size: 21px; {{s.valStyle}}">{{s.val}}</div>
+        <div style="position: absolute; left: 0; top: 34px; width: 356px; height: 16px; border-radius: 8px; background: #1A0F06; box-shadow: inset 0 3px 5px rgba(0,0,0,.8), 0 1px 0 rgba(255,220,160,.2)"></div>
+        <div style="position: absolute; left: 3px; top: 37px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #B8780E, #FFE27A); box-shadow: 0 0 10px rgba(255,200,80,.7); {{s.fill}}"></div>
+        <div class="brass" style="position: absolute; top: 23px; width: 38px; height: 38px; margin-left: -19px; border-radius: 50%; box-shadow: 0 5px 8px rgba(0,0,0,.6), inset 0 0 0 3px rgba(60,36,8,.55); pointer-events: none; {{s.knob}}"></div>
+        <button aria-label="Set this volume" onClick="{{s.tap}}" style="position: absolute; left: -8px; top: 16px; width: 372px; height: 52px; border: 0; padding: 0; background: transparent; cursor: ew-resize; touch-action: none; {{s.rail}}"></button>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- THE REBIRTH QUESTION: one lever -->
+  <div class="wood" style="position: absolute; left: 26px; top: 412px; width: 400px; height: 150px">
+    <div class="cap" style="position: absolute; left: 22px; top: 16px">BEFORE A REBIRTH</div>
+    <div class="big" style="position: absolute; left: 22px; top: 34px; font-size: 21px">{{rebName}}</div>
+    <div class="say" style="position: absolute; left: 22px; top: 62px; width: 218px">{{rebSay}}</div>
+    <button class="soft" aria-label="Ask before a rebirth: on or off" onClick="{{rebTap}}" style="position: absolute; right: 22px; top: 44px; width: 118px; height: 58px; border-radius: 29px; border: 3px solid #23150A; padding: 0; box-shadow: inset 0 4px 8px rgba(0,0,0,.7); {{rebTrack}}">
+      <div class="brass" style="position: absolute; top: 4px; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 5px 8px rgba(0,0,0,.6), inset 0 0 0 3px rgba(60,36,8,.55); {{rebKnob}}"></div>
+    </button>
+  </div>
+
+  <!-- THE ROLL WARNING: a dial. The needle points at the worst thing the game may throw away without asking -->
+  <div class="wood" style="position: absolute; left: 446px; top: 172px; width: 400px; height: 390px">
+    <div class="cap" style="position: absolute; left: 22px; top: 16px">ASK BEFORE ROLLING AWAY</div>
+    <div class="brass" style="position: absolute; left: 96px; top: 76px; width: 208px; height: 208px; border-radius: 50%; box-shadow: 0 10px 18px rgba(0,0,0,.6)"></div>
+    <div style="position: absolute; left: 110px; top: 90px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #223058, #070A1C 75%); box-shadow: inset 0 6px 14px rgba(0,0,0,.8)"></div>
+    <sc-for list="{{gems}}" as="g" hint-placeholder-count="6">
+      <button class="soft" aria-label="Ask from this rarity up" onClick="{{g.tap}}" style="position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; padding: 0; {{g.style}}"></button>
+      <div style="position: absolute; width: 90px; font-family: 'Luckiest Guy', cursive; font-size: 10.5px; line-height: 1; letter-spacing: .4px; white-space: nowrap; pointer-events: none; {{g.label}}">{{g.name}}</div>
+    </sc-for>
+    <div style="position: absolute; left: 196px; top: 112px; width: 8px; height: 70px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #FF5A5A, #FFE7A0); box-shadow: 0 0 12px rgba(255,120,80,.9); transform-origin: 50% 100%; pointer-events: none; {{needle}}"></div>
+    <div class="brass" style="position: absolute; left: 182px; top: 162px; width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,.7); pointer-events: none"></div>
+    <div class="big" style="position: absolute; left: 22px; right: 22px; top: 304px; text-align: center; font-size: 21px; {{dialNameStyle}}">{{dialName}}</div>
+    <div class="say" style="position: absolute; left: 30px; right: 30px; top: 332px; text-align: center">{{dialSay}}</div>
+  </div>
+
+  <!-- A CODE: type it, press the seal -->
+  <div class="wood" style="position: absolute; left: 866px; top: 172px; width: 388px; height: 186px">
+    <div class="cap" style="position: absolute; left: 22px; top: 16px">A CODE FROM THE CREW</div>
+    <input id="code" aria-label="Promo code" placeholder="type it here" maxlength="24" style="position: absolute; left: 22px; top: 38px; width: 230px; height: 46px; border-radius: 10px; box-sizing: border-box; padding: 0 14px; border: 3px solid #23150A; background: linear-gradient(180deg, #F6E8C8, #E2CEA4); color: #23150A; font-family: 'Luckiest Guy', cursive; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; outline: none">
+    <button class="buy" aria-label="Redeem the code" onClick="{{codeTap}}" style="position: absolute; right: 22px; top: 38px; width: 100px; height: 46px; border-radius: 23px; background: radial-gradient(circle at 35% 30%, #FF7A6A, #B02A20 70%); color: #FFF3D0; border: 3px solid #5A1408; box-shadow: 0 5px 0 #5A1408; font-family: 'Luckiest Guy', cursive; font-size: 16px; letter-spacing: 1px">REDEEM</button>
+    <div class="say" style="position: absolute; left: 22px; right: 22px; top: 98px; height: 34px; {{codeSayStyle}}">{{codeSay}}</div>
+    <button class="soft" aria-label="Demo: put a code in" onClick="{{codeDemo}}" style="position: absolute; left: 22px; top: 142px; height: 28px; padding: 0 12px; border-radius: 9px; background: rgba(20,12,4,.6); color: #E9C98A; border: 1.5px dashed rgba(233,201,138,.6); font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 1.5px; font-weight: 700">DEMO: WRITE "TRYME" FOR ME</button>
+  </div>
+
+  <!-- THE LOG: your save, and where the crew meets -->
+  <div class="wood" style="position: absolute; left: 866px; top: 372px; width: 388px; height: 190px">
+    <div class="cap" style="position: absolute; left: 22px; top: 16px">THE SHIP'S LOG</div>
+    <div class="big" style="position: absolute; left: 22px; top: 34px; font-size: 21px; {{saveStyle}}">{{saveName}}</div>
+    <div class="say" style="position: absolute; left: 22px; right: 22px; top: 62px">{{saveSay}}</div>
+    <div style="position: absolute; left: 22px; right: 22px; top: 104px; height: 2px; background: rgba(233,201,138,.25)"></div>
+    <div class="say" style="position: absolute; left: 22px; right: 22px; top: 114px">News and bug reports live on the crew's Discord:</div>
+    <div class="big" style="position: absolute; left: 22px; top: 134px; font-size: 17px; color: #9FC2FF">discord.gg/MfPBzW5tNu</div>
+    <div style="position: absolute; right: 22px; top: 162px; font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 700; color: #B89A66">{{version}}</div>
+  </div>
+
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 26px; top: 520px; width: 1228px; z-index: 61; text-align: center; font-size: 14px; font-weight: 900; color: #FFF3D0; pointer-events: none">{{footSay}}</div>
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.A = {"chart": "/_blob/d4b3c794b1cb45a595b2f84fea23320d", "behind": "/_blob/6b3d1d690d30f71bc7215693795909b3", "sfx": {"ui_tap": "/_blob/1ce2b38cf6ba9aa4d316697ae69d1506", "roll_start": "/_blob/baf9b9db33f2ca6cec6f0d68632b568c", "ring_lock": "/_blob/19c0841721af5a66946ddfa4a68c110a", "hum": "/_blob/056e52f72cf1fe20faf1d516ed577901", "reveal_low": "/_blob/14705d687f15988be0969ec1569402db", "ding": "/_blob/453bac4e804963f7dfab8c897b6f4f38", "reveal_rare": "/_blob/f9ae34ff0b201cb7f09998491b7d7579", "reveal_epic": "/_blob/288e281cdb64355c546a5e8f139d47ce", "reveal_legend": "/_blob/fd1c7003b07ea1b4bf6ffbe25e432974", "reveal_mythic": "/_blob/82a17d9ea473e30f67d25e691c9968d8", "heartbeat": "/_blob/e5694d457665304990e481f90dc13419", "cut": "/_blob/109d65033d55efddd508afac789c53b5", "morph": "/_blob/a92f05cc1f5cd299fd8910bf92b2b3bc", "ignite": "/_blob/40a4bd79c1891753441012c654666497", "drum": "/_blob/ef3de6587636a210467fc978b1b9c66b", "hit": "/_blob/a815fcae6123424c7a4be92853f7abfd", "glory": "/_blob/32776c6c6b6c96808744ca93243b4e25", "el_bomb": "/_blob/c9983841b68bd73b4f2d660db26509fe", "el_flower": "/_blob/15a57d470a8b0e69b533e8eef711defe", "el_ice": "/_blob/b733e8bc225f786d3bad4c983803b966", "el_fire": "/_blob/55af862b49462bb37e90f60ec98629e5", "el_dark": "/_blob/4c0eb281f1afc523893f70f754f0f9f2", "el_bolt": "/_blob/6d3ba0d840c3e9830a9fd12e88a05c9f", "stash": "/_blob/6b106dad710eb77f584c082080c92661", "eat": "/_blob/c0c31991eb671834379c2f21d3e1515c", "power": "/_blob/48ba821a1f19502f5afad0b64625741a", "letgo": "/_blob/415caa1e26ae302b8d9c88b70d0476b5", "unlock": "/_blob/fbdfac9df0440b0785bf552aebe831ce", "coins": "/_blob/6838592b39a281fc57ac078c104dcf11", "luck_on": "/_blob/3b9cacf1e61941fa3be21c5dca1f574f", "slam": "/_blob/051db2db4dbd300d92311e7986107b51", "horn": "/_blob/4ddce63459683a1c630ee3cf141c4494", "music": "/_blob/87c6add741a2d5185c1d5cb78ac78cfd", "fanfare": "/_blob/aa56bee6cee687bb2303c230f8602f69", "plop": "/_blob/c2ced6a455e55b03c671ca1d59e2a27d", "splash": "/_blob/331db5bfe2e0a67d085fd2e92a500f5c", "reel": "/_blob/0212d80df011e89ea62dbd9abda3ea00", "cast": "/_blob/4c3060098281ce6c85df9f101e3668f5"}};
+    // the game's settings (docs/game/15-pages-now.md, Settings): two volumes, ask before a rebirth, and from which rarity up a roll must ask before it replaces what you hold
+    this.RAR = [['NEVER ASK', '#8FA0C2'], ['UNCOMMON', '#7BF0A4'], ['RARE', '#5AB4FF'], ['EPIC', '#C77DFF'], ['LEGENDARY', '#FFC440'], ['MYTHICAL', '#FF5A5A']];
+    this.K = { saveEvery: 60, version: 'Prototype v0.1  ·  save v7', demoCode: 'TRYME' };
+    this.vol = [70, 80]; this.ask = true; this.from = 2; this.used = {}; this.code = { text: 'A code is good once on each save.', good: 0, at: -9999 }; this.sinceSave = 12; this.savedAt = -9999; this.dragging = -1; this.volAt = [-9999, -9999];
+    this.clock = 0; this.lastReal = 0; this.stage = 'idle'; this.MUSIC = 0.5 * this.vol[0] / 100; this.musicBackAt = -1; this.cues = []; this.gp = [];
+    var self = this;
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 5 ? '#FFC440' : '#A8B8D2') }; });
+    this.open = true; this.openAt = -1000; this.onClose = function (e) { self.grab(e); if (self.open) { self.open = false; self.openAt = self.clock; self.snd('letgo', 0.4); } }; this.onOpen = function (e) { self.grab(e); if (!self.open) { self.open = true; self.openAt = self.clock; self.snd('unlock', 0.4); } };
+    this.onSlide = [0, 1].map(function (i) { return function (e) { self.grab(e); if (e && e.clientX !== undefined && e.target && e.target.getBoundingClientRect) { var r = e.target.getBoundingClientRect(); self.setVol(i, (e.clientX - r.left) / r.width * 372 - 8); } }; });
+    this.onReb = function (e) { self.grab(e); self.ask = !self.ask; self.snd('ring_lock', 0.45, self.ask ? 1.15 : 0.85); };
+    this.onGem = [0, 1, 2, 3, 4, 5].map(function (i) { return function (e) { self.grab(e); self.from = i; self.snd('ring_lock', 0.4, 0.9 + 0.08 * i); }; });
+    this.onCode = function (e) { self.grab(e); self.redeem(); };
+    this.onCodeDemo = function (e) { self.grab(e); var box = self.box(); if (box) box.value = self.K.demoCode; self.snd('ui_tap', 0.35); };
+  }
+  grab(e) {
+    if (e) this.auInit();
+    if (this.cv && this.cv.isConnected) return;
+    var root = e && e.target && e.target.getRootNode ? e.target.getRootNode() : null, cv = null, self = this;
+    if (root && root.querySelector) cv = root.querySelector('#shell');
+    if (!cv && typeof document !== 'undefined') cv = document.getElementById('shell') || document.querySelector('#shell');
+    if (!cv) return;
+    this.cv = cv;      // no 3D canvas here: the shell is where a drag on a slide is followed
+    // the panels are drawn at 0.9 inside the popup: a touch is put back into their own space
+    var at = function (ev) { var r = cv.getBoundingClientRect(); return [((ev.clientX - r.left) * 1280 / (r.width || 1280) - 64) / 0.9, ((ev.clientY - r.top) * 720 / (r.height || 720) + 29) / 0.9]; }, up = function () { self.dragging = -1; };
+    if (cv.addEventListener) { cv.addEventListener('pointerdown', function (ev) { if (!self.open) return; var p = at(ev); if (p[0] > 36 && p[0] < 416) { var i = p[1] > 224 && p[1] < 284 ? 0 : p[1] > 308 && p[1] < 368 ? 1 : -1; if (i >= 0) { self.auInit(); self.dragging = i; self.setVol(i, p[0] - 48); } } });
+      cv.addEventListener('pointermove', function (ev) { if (self.dragging >= 0) self.setVol(self.dragging, at(ev)[0] - 48); }); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pointerup', up);
+  }
+    // (no stage engine: the Settings board is plain interface, it draws nothing in 3D)
+
+    // ---- sound. Recorded effects and music (ElevenLabs; cut and levelled by sfx_make.py), played through WebAudio so they can be layered, pitched and ducked.
+  // In Roblox: one Sound per cue with Volume and PlaybackSpeed, the music and the hum as looped Sounds, the ducking as a tween on a SoundGroup's Volume.
+  auInit() {                       // runs when the page opens, so every sound is loaded before the first roll; a browser only lets a click START audio, so each click calls it again to wake it
+    if (this.au) { if (this.au.state === 'suspended') this.au.resume(); return; }
+    if (this.auOff || this.props.sound === false) return;
+    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+    if (!AC || typeof fetch === 'undefined' || !this.A.sfx) { this.auOff = true; return; }
+    var ac = new AC(), self = this, out = ac.createGain(), clip = ac.createWaveShaper(), names = Object.keys(this.A.sfx), curve = new Float32Array(1025);
+    for (var i = 0; i < 1025; i++) { var x = (i - 512) / 512; curve[i] = Math.tanh(x * 1.4) / Math.tanh(1.4); }
+    // no compressor: the browser's one adds make-up gain, which made every quiet sound loud. A plain gain, and a soft clip only for the moment many layers land on one frame.
+    out.gain.value = 0.7; clip.curve = curve; clip.oversample = '2x'; out.connect(clip); clip.connect(ac.destination);
+    this.au = ac; this.auBuf = {}; this.auLoops = {};
+    this.auFx = ac.createGain(); this.auFx.gain.value = 0.85; this.auFx.connect(out);
+    this.auBed = ac.createGain(); this.auBed.gain.value = 1; this.auBed.connect(out);
+    this.auDbg = { want: names.length, got: 0, err: null, played: 0, peak: 0, now: 0 }; try { window.__rollsAudio = this.auDbg; } catch (e) {}
+    this.auAn = ac.createAnalyser(); this.auAn.fftSize = 2048; clip.connect(this.auAn); this.auArr = new Float32Array(2048);      // a meter on what really leaves the page: I cannot hear it, so I measure it
+    names.forEach(function (k) {
+      fetch(self.A.sfx[k]).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+        .then(function (buf) { self.auBuf[k] = buf; self.auDbg.got++; if (k === 'music' && self.stage !== 'hush' && self.musicBackAt < 0) self.loop('music', self.MUSIC, 1, 2.5); })
+        .catch(function (e) { self.auDbg.err = k + ': ' + e; });
+    });
+  }
+  auMeter() { var d = this.auDbg, a = this.auArr, pk = 0; this.auAn.getFloatTimeDomainData(a); for (var i = 0; i < a.length; i++) { var v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; } d.now = pk; if (pk > d.peak) d.peak = pk; d.state = this.au.state; d.stage = this.stage; }
+  snd(k, vol, rate, delay) {       // one shot: which sound, how loud, how fast (speed is also pitch), seconds from now
+    if (!this.A.sfx || !this.A.sfx[k]) return;                    // an element with no sound of its own is simply silent
+    if (this.cues.length < 900) this.cues.push([Math.round(this.clock + (delay || 0) * 1000), k]);
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    if (ac.state === 'suspended') ac.resume();
+    var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.playbackRate.value = rate || 1; g.gain.value = vol === undefined ? 1 : vol;
+    s.connect(g); g.connect(this.auFx); s.start(ac.currentTime + (delay || 0)); this.auDbg.played++;
+  }
+  loop(k, vol, rate, fade) {       // a bed (the music, the hum of the climb): starts it, or glides its volume and speed
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    var L = this.auLoops[k], t = ac.currentTime;
+    if (!L) { if (!(vol > 0)) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.loop = true; g.gain.value = 0.0001; s.connect(g); g.connect(this.auBed); s.start(); L = this.auLoops[k] = { s: s, g: g }; }
+    L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(Math.max(0.0001, vol), t, Math.max(0.01, (fade === undefined ? 0.15 : fade) / 3));
+    L.s.playbackRate.cancelScheduledValues(t); L.s.playbackRate.setTargetAtTime(rate || 1, t, 0.08);
+  }
+
+  box() { var r = this.cv && this.cv.querySelector ? this.cv.querySelector('#code') : null; return r; }
+  setVol(i, x) {   // x: pixels along the 356-pixel rail
+    var v = Math.max(0, Math.min(100, Math.round(x / 356 * 100))); if (v === this.vol[i]) return; this.vol[i] = v; this.volAt[i] = this.clock;
+    if (i === 0) { this.MUSIC = 0.5 * v / 100; this.loop('music', Math.max(0.0001, this.MUSIC), 1, 0.15); } else if (this.clock - (this.tickAt || 0) > 90) { this.tickAt = this.clock; this.snd('ding', 0.5 * v / 100, 1.1); }
+  }
+  redeem() {   // the game's rule: upper-cased, spaces removed, good once on each save
+    var box = this.box(), raw = box ? String(box.value || '') : '', code = raw.toUpperCase().replace(/\s+/g, '');
+    if (!code) this.code = { text: 'Write a code first.', good: -1, at: this.clock };
+    else if (this.used[code]) this.code = { text: code + ' is already spent on this save.', good: -1, at: this.clock };
+    else if (code === this.K.demoCode) { this.used[code] = 1; this.code = { text: code + ': +5 of every roll. (A demo code, it opens nothing in the real game.)', good: 1, at: this.clock }; if (box) box.value = ''; }
+    else this.code = { text: code + ' opens nothing. Check the spelling.', good: -1, at: this.clock };
+    this.snd(this.code.good > 0 ? 'unlock' : 'ui_tap', 0.45, this.code.good > 0 ? 1 : 0.6); if (this.code.good > 0) this.snd('coins', 0.4, 1, 0.1);
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.lastReal = performance.now();
+    this.iv = setInterval(function () { self.tick(); }, 16); this.auInit();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.au) { try { this.au.close(); } catch (e) {} this.au = null; } }
+  tick() {
+    var real = performance.now(), dtm = Math.min(60, real - this.lastReal); this.lastReal = real;
+    this.clock += dtm; this.grab(null);
+    this.sinceSave += dtm / 1000; if (this.sinceSave >= this.K.saveEvery) { this.sinceSave = 0; this.savedAt = this.clock; }
+    if (this.musicBackAt >= 0 && this.clock >= this.musicBackAt) { this.musicBackAt = -1; this.loop('music', this.MUSIC, 1, 3); }
+    if (this.au) this.auMeter();
+    this.setState({ t: this.clock });
+  }
+  state3d() { return { fx: [] }; }      // nothing is drawn in 3D on this board
+  renderVals() {
+    this.setup();
+    var self = this, c = this.clock, t = c / 1000, cl = function (x) { return Math.max(0, Math.min(1, x)); }, R = this.RAR, f = this.from, sk = cl(1 - (c - this.savedAt) / 1200), ok = this.open ? cl((c - this.openAt) / 220) : cl(1 - (c - this.openAt) / 180), ck = cl(1 - (c - this.code.at) / 500);
+    var slides = ['MUSIC', 'EVERY OTHER SOUND'].map(function (n, i) { var v = self.vol[i], pk = cl(1 - (c - self.volAt[i]) / 250);
+      return { name: n, val: v === 0 ? 'OFF' : String(v), valStyle: 'color:' + (v === 0 ? '#B89A66' : '#FFE7A0') + ';transform:scale(' + (1 + 0.15 * pk).toFixed(3) + ');transform-origin:100% 50%', style: 'top:' + (40 + i * 88) + 'px', fill: 'width:' + Math.max(0, 350 * v / 100).toFixed(1) + 'px', knob: 'left:' + (356 * v / 100).toFixed(1) + 'px;transform:scale(' + (self.dragging === i ? 1.18 : 1) + ')', tap: self.onSlide[i], rail: '' }; });
+    var gems = R.map(function (g, i) { var th = (-120 + i * 48) * 0.017453, x = 200 + 96 * Math.sin(th), y = 180 - 96 * Math.cos(th), on = i === f, asks = f > 0 && i >= f;
+      return { tap: self.onGem[i], name: g[0], style: 'left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;border:3px solid ' + (on ? '#fff' : '#23150A') + ';background:radial-gradient(circle at 35% 28%,#fff,' + g[1] + ' 45%,#1A1030 130%);box-shadow:0 4px 8px rgba(0,0,0,.6)' + (on ? ',0 0 18px ' + g[1] : asks ? ',0 0 10px ' + g[1] + '99' : '') + (f > 0 && i < f && i > 0 ? ';filter:saturate(.3) brightness(.6)' : ''),
+        label: (i < 2 ? 'left:' + (x - 120).toFixed(1) + 'px;text-align:right;top:' + (y - 5).toFixed(1) : i > 3 ? 'left:' + (x + 30).toFixed(1) + 'px;text-align:left;top:' + (y - 5).toFixed(1) : 'left:' + (x - 45).toFixed(1) + 'px;text-align:center;top:' + (y - 40).toFixed(1)) + 'px;color:' + (on ? '#fff' : asks ? g[1] : '#8FA0C2') }; });
+    var name = f === 0 ? 'NEVER ASK' : R[f][0] + ' OR BETTER', left = Math.max(0, Math.round(this.sinceSave));
+    return {
+      tabs: this.tabs, slides: slides, gems: gems, bgStyle: 'background-image:url(' + this.A.behind + ')', chartStyle: 'background-image:url(' + this.A.chart + ')', scrimStyle: 'opacity:' + (0.6 * ok).toFixed(3) + (ok < 0.01 ? ';pointer-events:none' : ''), popStyle: ok < 0.01 ? 'display:none' : 'opacity:' + ok.toFixed(3) + ';transform:scale(' + (0.9 + 0.1 * ok).toFixed(4) + ')', closeTap: this.onClose, openTap: this.onOpen, openStyle: this.open || ok > 0.2 ? 'display:none' : '',
+      rebName: this.ask ? 'ASK ME FIRST' : 'DO NOT ASK', rebSay: this.ask ? 'A rebirth will stop and check with you before anything starts over.' : 'A rebirth begins the moment you tell it to. No second look.', rebTap: this.onReb,
+      rebTrack: 'background:' + (this.ask ? 'linear-gradient(180deg,#1E7A3A,#0B3A1A)' : 'linear-gradient(180deg,#3A2410,#1A0F06)'), rebKnob: 'left:' + (this.ask ? 66 : 4) + 'px;transition:left .18s cubic-bezier(.2,1.6,.4,1)',
+      needle: 'transform:rotate(' + (-120 + f * 48) + 'deg);transition:transform .35s cubic-bezier(.2,1.5,.4,1)', dialName: name, dialNameStyle: 'color:' + R[f][1],
+      dialSay: f === 0 ? 'A roll replaces what you hold without a word. Fast, and you can lose something good.' : 'Before a roll replaces anything ' + R[f][0].charAt(0) + R[f][0].slice(1).toLowerCase() + ' or better, the game stops and asks you.',
+      codeTap: this.onCode, codeDemo: this.onCodeDemo, codeSay: this.code.text, codeSayStyle: 'color:' + (this.code.good > 0 ? '#9FF0B8' : this.code.good < 0 ? '#FFB0A0' : '#F1DDB4') + ';transform:scale(' + (1 + 0.04 * ck).toFixed(3) + ');transform-origin:0 50%',
+      saveName: left < 2 ? 'KEPT JUST NOW' : 'KEPT ' + left + ' S AGO', saveStyle: 'color:' + (sk > 0 ? '#9FF0B8' : '#FFF3D0'), saveSay: 'The game keeps your save every minute, and again the moment you leave.', version: this.K.version,
+      footSay: this.dragging >= 0 ? 'Let go where it sounds right.' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

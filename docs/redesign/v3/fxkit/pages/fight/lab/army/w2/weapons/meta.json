@@ -1,0 +1,323 @@
+{
+ "common": {
+  "name": "THE DECKHAND'S HOOK",
+  "w": 25,
+  "h": 48,
+  "grip": [
+   12,
+   38
+  ],
+  "guard_y": 34,
+  "bbox": [
+   9,
+   0,
+   21,
+   46
+  ],
+  "len_art_px": 47,
+  "len_screen_px_at_6": 282
+ },
+ "uncommon": {
+  "name": "THE SEA-GLASS MACHETE",
+  "w": 25,
+  "h": 50,
+  "grip": [
+   11,
+   43
+  ],
+  "guard_y": 38,
+  "bbox": [
+   7,
+   1,
+   18,
+   49
+  ],
+  "len_art_px": 49,
+  "len_screen_px_at_6": 294
+ },
+ "rare": {
+  "name": "THE NARWHAL RAPIER",
+  "w": 25,
+  "h": 53,
+  "grip": [
+   12,
+   47
+  ],
+  "guard_y": 43,
+  "bbox": [
+   5,
+   0,
+   19,
+   52
+  ],
+  "len_art_px": 53,
+  "len_screen_px_at_6": 318
+ },
+ "epic": {
+  "name": "THE BROADSIDE MAUL",
+  "w": 27,
+  "h": 52,
+  "grip": [
+   13,
+   45
+  ],
+  "guard_y": 40,
+  "bbox": [
+   0,
+   0,
+   23,
+   51
+  ],
+  "len_art_px": 52,
+  "len_screen_px_at_6": 312
+ },
+ "legendary": {
+  "name": "THE NOONBLADE",
+  "w": 29,
+  "h": 54,
+  "grip": [
+   14,
+   47
+  ],
+  "guard_y": 43,
+  "bbox": [
+   0,
+   0,
+   28,
+   53
+  ],
+  "len_art_px": 54,
+  "len_screen_px_at_6": 324
+ },
+ "mythical": {
+  "name": "THE KRAKEN'S OATH",
+  "w": 25,
+  "h": 56,
+  "grip": [
+   12,
+   48
+  ],
+  "guard_y": 44,
+  "bbox": [
+   2,
+   0,
+   22,
+   55
+  ],
+  "len_art_px": 56,
+  "len_screen_px_at_6": 336
+ },
+ "calamity": {
+  "name": "THE GREAT WAVE, FROZEN",
+  "w": 29,
+  "h": 57,
+  "grip": [
+   12,
+   53
+  ],
+  "guard_y": 50,
+  "bbox": [
+   3,
+   0,
+   27,
+   56
+  ],
+  "len_art_px": 57,
+  "len_screen_px_at_6": 342
+ },
+ "alt/mythical-v2-moontide": {
+  "w": 25,
+  "h": 56,
+  "grip": [
+   12,
+   47
+  ],
+  "guard_y": 43,
+  "bbox": [
+   6,
+   1,
+   18,
+   54
+  ]
+ },
+ "alt/calamity-v1-twigs": {
+  "w": 27,
+  "h": 57,
+  "grip": [
+   13,
+   52
+  ],
+  "guard_y": 49,
+  "bbox": [
+   4,
+   0,
+   23,
+   56
+  ]
+ },
+ "alt/calamity-v2-deepwithin": {
+  "w": 27,
+  "h": 57,
+  "grip": [
+   13,
+   50
+  ],
+  "guard_y": 46,
+  "bbox": [
+   2,
+   0,
+   24,
+   56
+  ]
+ },
+ "alt/calamity-v3-kris": {
+  "w": 27,
+  "h": 57,
+  "grip": [
+   13,
+   53
+  ],
+  "guard_y": 50,
+  "bbox": [
+   4,
+   0,
+   22,
+   56
+  ]
+ },
+ "alt/epic-v2-slingshot": {
+  "w": 25,
+  "h": 52,
+  "grip": [
+   12,
+   45
+  ],
+  "guard_y": 40,
+  "bbox": [
+   0,
+   0,
+   24,
+   51
+  ]
+ },
+ "alt/epic-v3-deepU": {
+  "w": 27,
+  "h": 52,
+  "grip": [
+   13,
+   45
+  ],
+  "guard_y": 40,
+  "bbox": [
+   0,
+   0,
+   25,
+   51
+  ]
+ },
+ "alt/epic-v4-smile": {
+  "w": 27,
+  "h": 52,
+  "grip": [
+   13,
+   45
+  ],
+  "guard_y": 40,
+  "bbox": [
+   0,
+   0,
+   26,
+   51
+  ]
+ },
+ "alt/rare-v2": {
+  "w": 25,
+  "h": 53,
+  "grip": [
+   12,
+   47
+  ],
+  "guard_y": 43,
+  "bbox": [
+   5,
+   0,
+   19,
+   52
+  ]
+ },
+ "alt/rare-v3-thin": {
+  "w": 25,
+  "h": 53,
+  "grip": [
+   12,
+   47
+  ],
+  "guard_y": 43,
+  "bbox": [
+   5,
+   0,
+   19,
+   52
+  ]
+ },
+ "alt/uncommon-v1": {
+  "w": 25,
+  "h": 49,
+  "grip": [
+   11,
+   41
+  ],
+  "guard_y": 37,
+  "bbox": [
+   7,
+   1,
+   18,
+   48
+  ]
+ },
+ "alt/rare-v1": {
+  "w": 25,
+  "h": 52,
+  "grip": [
+   12,
+   46
+  ],
+  "guard_y": 42,
+  "bbox": [
+   2,
+   0,
+   23,
+   51
+  ]
+ },
+ "alt/epic-v1-trident": {
+  "w": 25,
+  "h": 53,
+  "grip": [
+   12,
+   46
+  ],
+  "guard_y": 41,
+  "bbox": [
+   0,
+   0,
+   23,
+   52
+  ]
+ },
+ "alt/legendary-v1": {
+  "w": 25,
+  "h": 54,
+  "grip": [
+   12,
+   47
+  ],
+  "guard_y": 43,
+  "bbox": [
+   5,
+   1,
+   19,
+   53
+  ]
+ }
+}

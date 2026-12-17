@@ -1,0 +1,100 @@
+G05-12 | 7 | Y | spine cracking is gross, cool
+G10-28 | 7 | Y | blinking island, creepy, want more
+G17-49 | 5 | N | poll fun, shots meh
+G15-33 | 6 | N | spot games fun, slow start
+G09-06 | 3 | N | tester faces boring
+G20-41 | 4 | N | dev talk, lobby joke weak
+G15-41 | 5 | Y | ghost ship rising, no chest
+G08-38 | 5 | N | depth list, nothing happens
+G16-33 | 7 | Y | eye on crate, creepy and funny
+G07-20 | 6 | Y | dead ship joke, good hook
+G19-44 | 6 | N | good tension, no payoff yet
+G16-04 | 6 | N | funny ending, slow setup
+G09-35 | 3 | N | logos are boring
+G11-29 | 5 | N | sea rising nice, rest flat
+G08-39 | 4 | N | boot joke, meh
+G15-03 | 6 | Y | eye in storm, creepy
+G20-44 | 4 | N | clever-ish but drags
+G05-09 | 8 | Y | screen crack, eye behind glass
+G05-17 | 7 | Y | moon gone, great line
+G19-33 | 6 | Y | two skills mashed, loud
+G17-37 | 3 | N | guessing gimmick, "sorry" cringe
+G07-09 | 3 | N | dev console looks unfinished
+G02-16 | 3 | N | testing tips, not for me
+G03-45 | 5 | N | chest ASMR satisfying, long
+G20-13 | 4 | N | pearl explainer, slow
+G17-32 | 6 | Y | fast weapon sweep, good pause bait
+G19-26 | 4 | N | generic chest reaction
+G10-20 | 7 | Y | underdog giant fish, good
+G06-29 | 8 | Y | ghost ship, fishing tension
+G14-04 | 7 | Y | sea splitting, frozen crowd
+G20-50 | 4 | N | fake news bit, meh
+G13-05 | 6 | N | lighthouse lure ominous, slow
+G02-48 | 5 | N | dry, small payoff
+G04-38 | 6 | N | eclipse nice, short
+G15-15 | 4 | N | cards confusing, versus weak
+G13-19 | 5 | N | challenge, boring to watch
+G18-26 | 7 | Y | giant shadow over deck
+G08-10 | 4 | N | versus weak
+G19-04 | 7 | Y | crew turning slowly, creepy
+G08-31 | 4 | N | number joke, not impressive
+G05-23 | 8 | Y | gold fish eye tracks me
+G14-05 | 7 | Y | dark caption, mass fall
+G20-18 | 5 | N | dark frame good, cringe line
+G16-47 | 3 | N | sketches, no payoff
+G09-21 | 5 | N | chest upgrade, okay
+G20-43 | 3 | N | text only, boring
+G06-25 | 4 | N | voice gimmick confusing
+G17-19 | 7 | Y | red eye opens, creepy
+G11-43 | 6 | Y | glow leaking from mouth, funny
+G17-05 | 5 | N | grade guess, ok
+G15-31 | 3 | N | vs with no visuals
+G04-48 | 8 | Y | black hole on deck
+G04-27 | 4 | N | obvious, dave-like
+G14-19 | 4 | N | stat explainer, boring
+G09-28 | 5 | N | scared chest, weak
+G06-06 | 5 | N | funny name, odd visual
+G17-43 | 6 | Y | slow-mo hit, cool
+G03-05 | 4 | N | near miss, "laughing" cringe
+G04-42 | 3 | N | logo meme, cringe
+G13-06 | 6 | Y | pearl with a face, creepy
+G20-47 | 4 | N | quiet, satisfying, flat
+G03-16 | 4 | N | counter, meh
+G20-34 | 3 | N | self-hype, cringe
+G09-03 | 4 | N | wip boss, meh
+G01-41 | 4 | N | boss does nothing, boring
+G14-46 | 5 | N | boarders watching, mild
+G10-08 | 6 | Y | countdown tension, good
+G13-02 | 7 | Y | fishing tug, mystery
+G07-29 | 4 | N | glitchy, weak
+G01-36 | 4 | N | confusing joke
+G08-14 | 6 | N | creepy, but still
+G14-12 | 6 | N | weather line funny, big wave
+G19-12 | 4 | N | random reaction
+G17-12 | 3 | N | Dave again, meh
+G12-41 | 4 | N | flat loop
+G02-23 | 5 | N | "my fleet" cringe, ghosts ok
+G12-28 | 4 | N | bland loop, no words
+G10-49 | 4 | N | tier lists everywhere
+G13-40 | 5 | N | bow funny, odd
+G12-19 | 3 | N | just a number
+G16-29 | 6 | Y | fish winks, funny
+G11-45 | 4 | N | joke, meh
+G07-14 | 4 | N | cringe-ish explainer
+G20-37 | 5 | N | fake leak, decent
+G12-29 | 5 | N | bar loop ok
+G16-23 | 4 | N | dark joke, slow
+G16-41 | 6 | N | violet glow, unclear
+G18-47 | 7 | Y | second sun, creepy
+G11-30 | 5 | N | review joke cringe
+G08-22 | 5 | N | montage ends on crack
+G16-19 | 5 | N | cradling vortex, funny
+G08-09 | 3 | N | rating, boring
+G01-12 | 6 | Y | island cries, funny horror
+G05-46 | 6 | Y | flickering unfinished door, mystery
+G05-30 | 7 | Y | teeth in lantern light
+G13-37 | 8 | Y | pearl looks back, eclipse
+G07-15 | 6 | Y | sealed skill tease
+G18-19 | 4 | N | fake leak, self-admitted
+G17-35 | 7 | Y | door waits, wave, weird good
+G09-20 | 6 | Y | boss falls upward, funny

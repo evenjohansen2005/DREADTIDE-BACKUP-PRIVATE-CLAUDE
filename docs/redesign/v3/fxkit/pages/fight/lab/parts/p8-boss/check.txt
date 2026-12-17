@@ -1,0 +1,21 @@
+id | live s | live boss hp | sim: seconds to kill boss 1 | taken in fight 1 | hp left if no heal | second winds 60s | kills 60s | cards 60s | specials
+entrance | 6 | 5600 | 37.4 | 675 | 325 | 0 | 1 | 11 | boss_ready,tell,dodge
+segments | 6 | 5485 | 35.8 | 400 | 600 | 0 | 1 | 13 | boss_ready,tell,dodge
+beam | 6 | 5405 | 37.4 | 675 | 325 | 0 | 1 | 12 | boss_ready,tell,dodge
+open | 6 | 5593 | 32 | 625 | 375 | 0 | 1 | 13 | boss_ready,tell,open
+guard | 6 | 5784 | 27.8 | 325 | 675 | 0 | 1 | 12 | boss_ready,break,tell
+interrupt | 6 | 5549 | 25.9 | 100 | 900 | 0 | 1 | 10 | boss_ready,tell,interrupt
+phase | 6 | 5612 | 41.4 | 1370 | -370 | 1 | 1 | 12 | boss_ready,tell,phase,dodge,second_wind
+enrage | 6 | 5569 | 40.6 | 953 | 47 | 1 | 1 | 12 | boss_ready,tell,enrage,dodge,second_wind
+finishers | 6 | 5603 | 45.3 | 975 | 25 | 1 | 1 | 7 | boss_ready,tell,finish_ready,finisher,second_wind
+payout | 6 | 5542 | 39.5 | 675 | 325 | 0 | 1 | 12 | boss_ready,tell,dodge
+rewind | 6 | 5458 | 45.4 | 950 | 50 | 1 | 1 | 12 | boss_ready,tell,rewind,second_wind
+eye | 6 | 5453 | 21.4 | 350 | 650 | 0 | 2 | 12 | boss_ready,eye_open,tell,dodge
+adds | 6 | 5539 | 45.2 | 270 | 730 | 0 | 1 | 13 | boss_ready,tell,dodge,adds,shield_broken
+last | 6 | 5607 | 37.7 | 855 | 145 | 1 | 1 | 7 | boss_ready,tell,finish_ready,finisher,last,second_wind,dodge
+toll | 6 | 5551 | 41.4 | 700 | 300 | 0 | 1 | 13 | boss_ready,toll,tell,dodge
+par | 6 | 5514 | 39.5 | 950 | 50 | 1 | 1 | 12 | boss_ready,tell,second_wind,stars_1
+body | 6 | 5514 | 37.4 | 925 | 75 | 1 | 1 | 12 | boss_ready,tell,second_wind
+full | 6 | 5692 | 29.5 | 729 | 271 | 0 | 1 | 10 | boss_ready,tell,dodge,open,finish_ready,finisher,phase,last
+fps 61
+pageerror 0 console-error 0 failed-request 0 P8.errors 0

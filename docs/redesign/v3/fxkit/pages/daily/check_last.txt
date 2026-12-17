@@ -1,0 +1,34 @@
+2026-12-17T04:48:53.200Z
+ok   opens on the main screen, day 3
+ok   no word under 22 px (smallest 24 px, 9 words)
+ok   every word inside the page
+ok   tomorrow is teased on the main screen
+ok   no test buttons without ?dev=1
+ok   every thing on the page answers a tap (11 of 11: week plate, buoy, the two far chests, the captain)
+ok   those taps claimed nothing
+ok   a real click on HAUL IT UP! claims day 3 (GOLD CHEST = 8 HOURS OF AFK GAIN = 400K at the placeholder rate, 10 gems), paid at the tap
+ok   the film ends by itself (5510 ms); coins and gems are in the counters (2900000, 50 gems)
+ok   after: tomorrow teased, a real come-back time on the button
+ok   a second click pays nothing
+ok   a tap on the prize itself claims it (day 5, DIAMOND CHEST)
+ok   a tap after one second skips to the slam (1274 -> 3072 ms)
+ok   regular: pays right; its haul lasts 2400 ms to the slam, 4860 ms in all
+ok   luck: pays right; its haul lasts 2850 ms to the slam, 5810 ms in all
+ok   gold: pays right; its haul lasts 2750 ms to the slam, 5510 ms in all
+ok   diamond: pays right; its haul lasts 3100 ms to the slam, 6160 ms in all
+ok   ruby: pays right; its haul lasts 4050 ms to the slam, 7510 ms in all
+ok   kraken: pays right; its haul lasts 8250 ms to the slam, 13010 ms in all
+ok   the bigger the prize, the longer its haul (regular < gold < diamond < ruby < kraken)
+ok   the KRAKEN'S day is an event: 8250 ms before it lands
+ok   day 15 of 30: two hauls, the day prize and then the DEEP-SEA CHEST (12820 ms)
+ok   five moments of every kind drawn, no error
+ok   the saved player opens unclaimed (day 3, streak 2)
+ok   after a reload the day is still claimed (streak 3, total 3)
+ok   a claimed day cannot be claimed again after the reload
+ok   the alternative take (?alt=1) opens, words inside and 22 px or more
+ok   the alternative take claims too
+ok   ?dev=1 shows the 5 test buttons
+ok   no DICE on the page: the daily pays GEMS
+ok   no weapon promise anywhere; the hoards say what they hold (AFK GAIN, REROLL + LOCK, the KRAKEN'S list)
+ok   0 page errors, 0 console errors, 0 failed requests
+32/32 checks pass

@@ -1,0 +1,100 @@
+G16-14 | 6 | Y | creepy chest good morning line
+G10-48 | 4 | N | dev log, boring start
+G01-35 | 5 | Y | toast boss is funny
+G02-42 | 4 | N | boot joke, seen it
+G19-27 | 3 | N | face reaction, nothing happens
+G14-27 | 4 | Y | vortex ok, stop scrolling cringe
+G18-11 | 5 | N | kid voice, mild
+G09-45 | 6 | Y | snap moment hits
+G05-44 | 7 | Y | glass break hook, cool
+G14-34 | 7 | Y | crowned fish with a grudge
+G01-39 | 5 | N | too long to read
+G13-04 | 6 | Y | timer hook, tense
+G07-18 | 4 | N | wordy, nothing shown
+G12-14 | 3 | N | just a pop, empty
+G09-37 | 6 | Y | creepy island face
+G01-19 | 7 | Y | black hole in palm, creepy
+G07-02 | 3 | N | jealous bit, nothing shown
+G16-08 | 5 | N | ticking counter ok
+G08-37 | 3 | N | tier lists are old
+G11-14 | 6 | Y | black frame, red eye, creepy
+G01-08 | 8 | Y | 500 eyes, creepy hook
+G06-07 | 5 | N | shop slow, mythical ok
+G02-14 | 4 | N | shop complaint, meh
+G15-17 | 3 | N | vague, no visual
+G03-38 | 7 | Y | door in dark, mystery odds
+G20-08 | 5 | N | ASMR fishing, gold flash fine
+G04-37 | 5 | N | line is boring
+G12-43 | 4 | N | too short, nothing happens
+G10-50 | 2 | N | text only, begging vibe
+G01-47 | 4 | N | vs with no payoff
+G18-50 | 6 | Y | sea inverts, weird cool
+G12-46 | 3 | N | counting is boring
+G12-21 | 6 | Y | silent then boom works
+G15-45 | 5 | N | leak style, glitch ok
+G09-18 | 3 | N | boot again
+G20-20 | 5 | N | damage number mild
+G04-18 | 6 | Y | sea split visual
+G20-14 | 3 | N | boot again, dumb
+G13-21 | 4 | N | wordy, cringe your turn
+G19-46 | 4 | N | boring reaction
+G12-09 | 3 | N | ASMR boring
+G14-11 | 6 | Y | boarders bubbles, weird
+G08-40 | 4 | N | vague leak
+G18-46 | 3 | N | Dave bit annoying
+G18-09 | 5 | N | ghost ship ok, log confusing
+G18-41 | 7 | Y | fish face through glass
+G08-15 | 6 | Y | big effects versus
+G19-41 | 5 | N | reaction ok, no hook
+G06-48 | 5 | N | versus, no hook
+G01-49 | 3 | N | logo boring, joke weak
+G05-48 | 6 | Y | red eye on fish, creepy
+G11-08 | 3 | N | money bit, meh
+G04-34 | 5 | N | two things, meh
+G06-15 | 4 | N | begging for comments feel
+G12-07 | 5 | Y | counter click satisfying
+G13-17 | 5 | N | bell fine, guess bit weak
+G10-42 | 5 | N | mix ok, short
+G15-42 | 4 | N | boring guess
+G01-42 | 5 | Y | stare cut creepy, long
+G14-07 | 6 | Y | cracking glass meme funny
+G19-20 | 3 | N | boring
+G19-37 | 4 | N | scream reaction, cringe
+G14-32 | 6 | Y | ghost fleet in fog
+G04-15 | 2 | N | casting loop, boring
+G06-31 | 6 | Y | two cracks, nice
+G04-12 | 3 | N | tier list boring
+G10-26 | 3 | N | boarder, nothing happens
+G10-41 | 5 | Y | glitch text, fake feel
+G15-39 | 4 | N | timer ok, dull
+G04-44 | 6 | Y | cracks plus fish
+G09-39 | 4 | N | funeral dumb
+G11-48 | 3 | N | wordy
+G03-18 | 3 | N | frozen counter, dull
+G01-09 | 7 | Y | galleon giant, stew funny
+G19-13 | 7 | Y | eclipse whale, freeze funny
+G19-43 | 4 | N | screaming at sea, cringe
+G13-42 | 5 | N | lighthouse bobber neat
+G05-42 | 6 | Y | calm crew meme, funny
+G07-40 | 5 | N | split busy, confusing
+G17-25 | 3 | N | boot again
+G12-39 | 2 | N | boring
+G15-25 | 4 | N | fire captain, meh
+G02-33 | 7 | Y | creepy name twist
+G02-08 | 5 | N | face bait creepy, slow
+G04-21 | 4 | N | mood with fish
+G06-39 | 4 | N | begging rule
+G05-50 | 7 | Y | whisper name, horror
+G02-50 | 6 | Y | bath monster silly
+G18-48 | 4 | N | testing, meh
+G03-22 | 3 | N | boring
+G08-04 | 6 | Y | versus, big numbers
+G06-44 | 2 | N | bad TTS, boring
+G11-13 | 6 | Y | boss yawns, funny
+G17-46 | 5 | N | text overlay, kraken creepy
+G07-32 | 5 | N | chain joke, mild
+G11-15 | 7 | Y | island turns, creepy funny
+G10-45 | 5 | N | lightning reveal ok
+G07-27 | 6 | Y | giant fish scale
+G18-39 | 4 | N | lore confusing
+G03-36 | 4 | N | number and hull, meh

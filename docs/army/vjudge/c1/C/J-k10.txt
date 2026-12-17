@@ -1,0 +1,25 @@
+PERSONA: 15-year-old boy, plays Anime Pixel Legends and anime tower defense, knows a good 2D Roblox game, harsh critic.
+CONTEXT: FULL.
+
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+C01 | 2.4 | 4 | 5 | 4 | N | N | N | 6.0 the dark monster tentacles fill the frame and "DEFINITELY BREATHING" hits | 0.0-2.0 text over a chest that does not move, just "DID THE CHEST" repeated | wait the chest is actually breathing
+C02 | 2.4 | 4 | 4 | 3 | N | N | N | 6.0 the monster fills the frame, same as C01 but louder | 2.9-7.0 only Italian background hum, no voice, dead air | -
+C03 | 9.5 | 7 | 7 | 7 | Y | Y | N | 5.6 "THAT'S ITS MOM" the giant fish rises out of the sea, a real twist | 1.8-2.0 fish just stares at the camera, nothing happens | the mom is so big lmaooo
+C04 | 1.4 | 3 | 4 | 4 | N | N | N | 4.8 the explosion and the DREAD TIDE anchor logo land | 0.0-1.6 the fish hovers in place with a long caption, no motion | -
+C05 | 2.4 | 6 | 5 | 4 | N | N | N | 0.1-0.4 the close-up of the big golden eye is striking | 0.8-2.0 same fish bobbing on the same spot, the caption repeats | -
+C06 | 7.0 | 6 | 6 | 6 | N | Y | N | 3.5 "THE CRATE HAS AN EYE" and the eye blinks, a good gag | 0.1-1.1 dark blue water and a line, nothing moves | the crate has an EYE lol
+C07 | 5.8 | 6 | 7 | 7 | Y | Y | Y | 1.8 the glowing pearl rolls out and looks back at you | 0.2-0.9 "OPENED THE CHEST" text repeats with no new event | the pearl is looking back is WILD
+C08 | 8.0 | 8 | 7 | 7 | Y | Y | Y | 6.0-7.0 the giant teal eye looms over the fight | 8.0-12.5 the DREAD TIDE logo sits still for four seconds | the eye is so creepy
+C09 | END | 8 | 8 | 8 | Y | Y | Y | 1.2-2.0 the multiplier climbs fast up to the eye and the glowing lure | 7.5-8.8 the logo holds too long at the end | the luck counter got me
+TOP | C09 | the multiplier counting up fast into the eye hooks in one second
+TOP | C07 | the pearl rolling out and looking back is a clean payoff
+TOP | C08 | the giant eye and the cracked screen feel like a real horror game
+FIX | C01 | the chest should open or do something visible in the first second, not just text
+FIX | C02 | add a voice or a sound hit in the first three seconds, not dead hum
+FIX | C03 | cut the static fish stare at 1.8-2.0 and go straight to the mom reveal
+FIX | C04 | start with the explosion or a fish moving, not a hovering fish
+FIX | C05 | keep the close-up eye longer and cut the repeated bobbing caption
+FIX | C06 | make the crate's eye pop in the first second, before the long line-lowering
+FIX | C07 | cut the "OPENED THE CHEST" repeats and show the pearl sooner
+FIX | C08 | shorten the logo hold to one second so the eye keeps the energy
+FIX | C09 | keep the logo to one second so the climbing counter stays the ending

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TACKLE harness</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#02040C;color:#fff;font-family:'Jersey 25',sans-serif}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#060A1C url(../log/bg.png) 0 0/1280px 720px}#host{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+#obtn{position:absolute;left:20px;top:330px;height:56px;padding:0 18px;background:#1B2A5A;border:4px solid #05070F;font-size:30px;display:flex;align-items:center;cursor:pointer}
+#tools{padding:10px;display:flex;flex-wrap:wrap;gap:8px}#tools button{font:24px 'Jersey 25';padding:4px 10px}</style></head><body>
+<div id="stage"><div id="obtn">BAIT</div><div id="host"></div></div><div id="tools"></div>
+<script src="../../bait.js"></script><script src="../../tackle.js"></script>
+<script>
+// A fake page with the SAME api bait.js gets from sea.js. ?s=mid (default) | new (0 pearls, nothing owned) | poor (5 pearls) | rich | deep (at the last zone) | found (the two hidden baits owned).
+// ?old=1 opens the old BAIT box with the same api (for the before / after word count). ?closed: do not open.
+var q=/[?&]s=(\w+)/.exec(location.search),mode=q?q[1]:'mid',old=/[?&]old=1/.test(location.search);
+window.LOG=[];window.SNDS=[];window.CLOSED=0;
+var S=window.S={pearls:137,bait:{crust:12,shrimp:3,sinker:1,dynamite:2,tin:4,grub:1},baitOn:'shrimp',reached:2};
+if(mode==='new')S={pearls:0,bait:{},baitOn:null,reached:0};
+if(mode==='poor')S={pearls:5,bait:{worm:1},baitOn:null,reached:1};
+if(mode==='rich')S={pearls:9999,bait:{crust:40,star:2},baitOn:'star',reached:5};
+if(mode==='deep')S={pearls:400,bait:{},baitOn:null,reached:9};
+if(mode==='found')S={pearls:60,bait:{grub:2,tear:0,sinker:5},baitOn:'sinker',reached:3};
+window.S=S;
+var host=document.getElementById('host');
+var api=window.API={pearls:function(){return S.pearls},owned:S.bait,equipped:function(){return S.baitOn},reached:function(){return S.reached},zones:10,
+ fmt:function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',')},snd:function(n){SNDS.push(n)},
+ onClose:function(){CLOSED++;host.style.pointerEvents='none'},onEquip:function(id){LOG.push(['equip',id]);S.baitOn=id},
+ onBuy:function(id,n){var b=BAIT.get(id);n=n||1;if(!b||!b.buyable||S.pearls<b.price*n){LOG.push(['refused',id,n]);return false}S.pearls-=b.price*n;S.bait[id]=(S.bait[id]||0)+n;if(!S.baitOn)S.baitOn=id;LOG.push(['buy',id,n,b.price*n]);return true}};
+function open_(){host.style.pointerEvents='auto';(old?BAIT:TACKLE).open(host,api)}
+document.getElementById('obtn').onclick=open_;
+[['+50 pearls',function(){S.pearls+=50}],['0 pearls',function(){S.pearls=0}],['use one (a cast)',function(){if(S.baitOn&&S.bait[S.baitOn]>0)S.bait[S.baitOn]--}],['find tear',function(){S.bait.tear=(S.bait.tear||0)+1}],['zone +1',function(){S.reached=Math.min(9,S.reached+1)}],['freeze 0',function(){TACKLE.test.seek(0)}],['run',function(){TACKLE.test.seek(null)}]].forEach(function(a){var b=document.createElement('button');b.textContent=a[0];b.onclick=a[1];document.getElementById('tools').appendChild(b)});
+document.fonts.ready.then(function(){if(!/[?&]closed/.test(location.search))open_();window.READY=1});
+</script></body></html>

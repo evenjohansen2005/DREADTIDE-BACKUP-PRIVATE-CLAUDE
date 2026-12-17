@@ -1,0 +1,11 @@
+A05 | 1.6 | 6 | 3 | 5 | N | N | N | 6.5-8.3 the 1,111 then 2,222 luck counter over the crowd | 0.4-2.6 static door, NOT ON THE MAP, nothing moves | what is behind the 7th door??
+A06 | 1.6 | 6 | 3 | 4 | N | N | N | 6.5-8.3 the 1,111 then 2,222 luck counter over the crowd | 0.4-2.6 static door again, same as the last one | -
+A07 | 2.4 | 3 | 5 | 5 | N | N | N | 4.0-4.3 green beams and explosions, IT SHOT AT ME | 0.0-2.0 dim gray, only the text changes | 8/10 lol what is the rating for
+A08 | 8.4 | 6 | 7 | 6 | Y | N | N | 2.8-3.6 the red eye opens, IT'S LOOKING AT ME creeps | 8.4-12.9 Dread Tide coming soon ad, no game shown | its looking at me
+A09 | END | 8 | 9 | 8 | Y | Y | Y | 0.0-1.2 counter races from 3,518 up into the millions | 5.9-7.0 counter stuck on 26,021,529 while he talks, nothing moves | WAIT 26 MILLION LUCK HOW
+A01 | 1.5 | 5 | 4 | 5 | N | N | N | 1.3-1.9 the whale slides in from the edge of the eclipse | 0.6-1.5 same line on a black circle, repeated | is that a whale?? the black hole
+A02 | 1.5 | 5 | 4 | 4 | N | N | N | 0.0-0.4 the whale body is already in frame at the start | 0.6-1.5 same line on a black circle, repeated | -
+A03 | 2.2 | 4 | 5 | 5 | Y | N | N | 4.9-5.9 the whale tail rises in front of the dark moon, THE WHALE IS THE MOON NOW | 0.3-1.6 moon slowly goes dark, nothing else moves | the whale is the moon now?? explain
+A04 | END | 3 | 6 | 7 | Y | Y | N | 2.5-4.5 red DO NOT TURN AROUND, the ghost ship keeps coming | 0.0-2.2 dark screen, same line repeated | wait they are waving back??
+TOP | A09 | the luck counter climbs into millions and I stop for it
+FIX | A09 | Cut the frozen middle stretch; keep the counter climbing until the reveal.

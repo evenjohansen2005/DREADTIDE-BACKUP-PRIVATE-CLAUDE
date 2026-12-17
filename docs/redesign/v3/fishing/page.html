@@ -1,0 +1,72 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.3)}.soft:active{transform:scale(.94)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: 100% 100%; {{bgStyle}}"></div>      <!-- the painting as a plain picture: seen until the live stage has started, and if it cannot start -->
+  <!-- the pier at sunset, with living water. Tap the water to cast and to hook -->
+  <canvas id="gx" width="1280" height="720" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; cursor: pointer"></canvas>
+
+  <!-- the line, the float, the ring that closes when something bites, and the catch coming out of the water -->
+  <sc-for list="{{segs}}" as="g" hint-placeholder-count="10"><div style="position: absolute; height: 1.6px; background: rgba(255,246,225,.82); transform-origin: 0 50%; pointer-events: none; {{g.style}}"></div></sc-for>
+  <div style="position: absolute; width: 18px; height: 24px; margin: -16px 0 0 -9px; border-radius: 50% 50% 46% 46%; background: linear-gradient(180deg, #F0392B 0 52%, #FAF6EC 52% 100%); border: 1.5px solid #2A1406; box-shadow: inset -3px -2px 0 rgba(0,0,0,.18), 0 2px 5px rgba(0,0,0,.35); pointer-events: none; {{floatStyle}}"></div>
+  <div style="position: absolute; border-radius: 50%; box-sizing: border-box; pointer-events: none; {{ringOut}}"></div>
+  <div style="position: absolute; border-radius: 50%; box-sizing: border-box; pointer-events: none; {{ringIn}}"></div>
+  <div style="position: absolute; font-family: 'Luckiest Guy', cursive; font-size: 54px; line-height: 1; color: #fff; -webkit-text-stroke: 6px #B81E12; paint-order: stroke fill; pointer-events: none; {{bangStyle}}">!</div>
+  <div style="position: absolute; width: 160px; height: 160px; margin: -80px 0 0 -80px; background-size: 640px 320px; pointer-events: none; {{catchStyle}}"></div>
+
+  <!-- what you just caught -->
+  <div style="position: absolute; left: 400px; top: 150px; width: 480px; text-align: center; pointer-events: none; {{plate}}">
+    <div style="display: inline-flex; align-items: center; height: 22px; padding: 0 12px; border-radius: 11px; font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 2.5px; font-weight: 700; color: #0A0C1C; {{pillStyle}}">{{pillText}}</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 44px; line-height: 1; letter-spacing: 1.5px; color: #fff; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill; white-space: nowrap; margin-top: 6px; {{nameStyle}}">{{nameText}}</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1; letter-spacing: 1px; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; white-space: nowrap; margin-top: 6px; {{gainStyle}}">{{gainText}}</div>
+  </div>
+
+  <sc-for list="{{nums}}" as="n" hint-placeholder-count="3"><div style="position: absolute; font-family: 'Luckiest Guy', cursive; line-height: 1; letter-spacing: 1px; white-space: nowrap; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; pointer-events: none; {{n.style}}">{{n.text}}</div></sc-for>
+
+  <!-- your Beli -->
+  <div style="position: absolute; left: 22px; top: 12px; display: flex; align-items: center; gap: 10px; pointer-events: none">
+    <div style="width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF1B0, #FFC440 45%, #B8780E); border: 2.5px solid #5A3606; box-shadow: 0 0 16px rgba(255,196,64,.6); {{coinStyle}}"></div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; letter-spacing: 1px; color: #FFE7A0; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; transform-origin: 0 50%; {{walStyle}}">{{walText}}</div>
+  </div>
+
+  <!-- the streak: every catch pays more, up to double; an old boot breaks it -->
+  <div style="position: absolute; left: 22px; top: 66px; width: 236px; height: 70px; border-radius: 14px; box-sizing: border-box; border: 1.5px solid; backdrop-filter: blur(5px); {{stBox}}">
+    <div style="position: absolute; left: 12px; top: 8px; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; color: #A9BBDB">CATCH STREAK</div>
+    <div style="position: absolute; left: 12px; top: 22px; font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1; transform-origin: 0 60%; {{stNumStyle}}">{{stNum}}</div>
+    <div style="position: absolute; right: 12px; top: 24px; font-family: 'Luckiest Guy', cursive; font-size: 19px; line-height: 1; {{stBonusStyle}}">{{stBonus}}</div>
+    <div style="position: absolute; left: 12px; top: 54px; width: 212px; height: 7px; border-radius: 4px; background: rgba(160,185,230,.18)"><div style="height: 7px; border-radius: 4px; {{stFill}}"></div></div>
+  </div>
+
+  <!-- what is biting: every catch there is, your real odds, what it pays you -->
+  <sc-for list="{{tiles}}" as="c" hint-placeholder-count="8">
+    <div style="position: absolute; top: 10px; width: 116px; height: 66px; border-radius: 12px; box-sizing: border-box; border: 1.5px solid; backdrop-filter: blur(5px); {{c.box}}">
+      <div style="position: absolute; left: 3px; top: 9px; width: 48px; height: 48px; background-size: 192px 96px; {{c.pic}}"></div>
+      <div style="position: absolute; left: 54px; top: 8px; width: 60px; font-family: Michroma, sans-serif; font-size: 6.5px; letter-spacing: .6px; font-weight: 700; line-height: 1.15; {{c.nameStyle}}">{{c.name}}</div>
+      <div style="position: absolute; left: 54px; top: 29px; font-family: 'Luckiest Guy', cursive; font-size: 13px; line-height: 1; color: #fff; white-space: nowrap">{{c.odds}}</div>
+      <div style="position: absolute; left: 54px; top: 46px; font-family: 'Roboto Mono', monospace; font-size: 9.5px; font-weight: 700; white-space: nowrap; {{c.payStyle}}">{{c.pay}}</div>
+    </div>
+  </sc-for>
+
+  <!-- what you do -->
+  <div style="position: absolute; left: 300px; top: 572px; width: 680px; display: flex; justify-content: center; align-items: center; gap: 12px">
+    <div style="position: relative; width: 112px; height: 60px; border-radius: 14px; box-sizing: border-box; background: rgba(10,14,30,.85); border: 1.5px solid rgba(160,185,230,.3)">
+      <div style="position: absolute; left: 0; top: 6px; width: 110px; text-align: center; font-family: Michroma, sans-serif; font-size: 6.5px; letter-spacing: 1.5px; font-weight: 700; color: #8FA0C2">LAST CATCHES</div>
+      <sc-for list="{{hist}}" as="h" hint-placeholder-count="12"><div style="position: absolute; width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; {{h.style}}"></div></sc-for>
+    </div>
+    <button class="buy" aria-label="Cast your line, or hook the fish" onClick="{{act}}" style="position: relative; width: 300px; height: 62px; border-radius: 18px; overflow: hidden; font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: .95; letter-spacing: 2px; {{actStyle}}"><div style="position: absolute; left: 0; top: 0; height: 62px; background: rgba(255,255,255,.22); {{coolFill}}"></div><div style="position: relative">{{actText}}<div style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2px; margin-top: 3px">{{actSub}}</div></div></button>
+    <button class="buy" aria-label="Auto-fish game pass" onClick="{{auto}}" style="width: 112px; height: 60px; border-radius: 14px; font-family: 'Luckiest Guy', cursive; font-size: 19px; line-height: 1; letter-spacing: 1px; box-shadow: 0 6px 0 rgba(0,0,0,.45); {{autoStyle}}">{{autoText}}<div style="font-family: Michroma, sans-serif; font-size: 6.5px; letter-spacing: 1px; font-weight: 700; margin-top: 5px">{{autoSub}}</div></button>
+  </div>
+
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 340px; top: 544px; width: 600px; text-align: center; font-size: 13px; font-weight: 800; color: #FFF3D0; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E; pointer-events: none">{{tipText}}</div>
+  </sc-if>

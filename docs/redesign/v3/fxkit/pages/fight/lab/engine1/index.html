@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIGHT ENGINE v1</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#1A0E1C;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#view{position:absolute;left:0;top:0;image-rendering:pixelated;cursor:pointer}
+#lab{display:none}
+#dev{position:absolute;left:0;top:0;right:0;height:15px;display:flex;gap:2px;padding:0 2px;z-index:5;font:10px/13px monospace;overflow:hidden;opacity:.82}
+#dev button{font:10px/11px monospace;padding:0 3px;height:13px;margin:1px 0;border:1px solid #05070F;background:#20284A;color:#DCE6FF;cursor:pointer;white-space:nowrap}
+#dev button.on{background:#FFC83A;color:#3A1A02}
+#dev button.k{background:#3A1E2A;color:#FFB0A0}
+</style><link rel="preload" as="script" href="../../../shared/builder/maker.js"><link rel="preload" as="script" href="../../../shared/builder/stamps.js"><link rel="preload" as="script" href="../../../shared/builder/art.js"><link rel="preload" as="script" href="../../../shared/builder/pd_art.js"><link rel="preload" as="script" href="../../../shared/builder/rig.js"><link rel="preload" as="script" href="../../../shared/builder/data.js"><link rel="preload" as="script" href="../../../shared/builder/boss.js"><link rel="preload" as="script" href="../../../shared/builder/chibi.js"></head><body>
+<canvas id="view"></canvas><canvas id="lab" width="2" height="2"></canvas><div id="dev"></div>
+<script>
+/* First frame within milliseconds: the deck at golden hour is painted before any script file arrives (brief 066 MUST FIX 4). */
+(function(){var v=document.getElementById('view'),w=innerWidth,h=innerHeight;v.width=w;v.height=h;var g=v.getContext('2d');
+var gy=Math.round(h*0.72);var bands=[['#2A1630',0],['#4A1E36',0.18],['#7A2C3A',0.32],['#C2543A',0.44],['#F0904A',0.52]];
+bands.forEach(function(b){g.fillStyle=b[0];g.fillRect(0,Math.round(gy*b[1]),w,gy);});g.fillStyle='#FFD27A';g.beginPath();g.arc(w*0.7,gy*0.6,h*0.06,0,7);g.fill();
+g.fillStyle='#3A2A4A';g.fillRect(0,Math.round(gy*0.62),w,gy);g.fillStyle='#2A1A24';g.fillRect(0,gy-Math.round(h*0.05),w,Math.round(h*0.05));g.fillStyle='#6B4428';g.fillRect(0,gy,w,h-gy);
+window.FIGHT_T0=performance.now();})();
+/* load everything in order without blocking the first paint; lanes (card clips) come second, behind the running fight */
+(function(){var B='../',S='../../../shared/',SW='../swarm/';
+var base=[S+'state.js',S+'people.js',B+'dojo/engine.js',SW+'m1-enemies/m1_cast.js','../../../lab/icons/final/icons.js','presets.js','engine.js'];
+var lanes=[B+'dojo/labclips.js',B+'dojo/clips.js',B+'dojo/clips2.js',B+'dojo/skills.js',SW+'s1-blades/kit.js',SW+'s1-blades/blades_a.js',SW+'s1-blades/blades_b.js',SW+'s2-body-powder/kit.js',SW+'s2-body-powder/items1.js',SW+'s2-body-powder/items2.js',SW+'s2-body-powder/items3.js',
+SW+'s3-element/kit.js',SW+'s3-element/elements_a.js',SW+'s3-element/elements_b.js',SW+'s5-beast/kit.js',SW+'s5-beast/beast_core.js',SW+'s5-beast/beasts_a.js',SW+'s5-beast/beasts_b.js',SW+'s5-beast/beasts_c.js',B+'parts/p6-splitter/kit.js'];
+function load(list,done){var n=list.length;list.forEach(function(src){var s=document.createElement('script');s.src=src;s.async=false;s.onload=function(){if(--n===0&&done)done();};s.onerror=function(){window.FIGHT_LOADERR=(window.FIGHT_LOADERR||[]).concat(src);if(--n===0&&done)done();};document.body.appendChild(s);});}
+window.FIGHT_LOAD_LANES=function(cb){load(lanes,cb);};
+load(base);})();
+</script>
+</body></html>

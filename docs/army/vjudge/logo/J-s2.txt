@@ -1,0 +1,4 @@
+X1 | look 6 | readable on a phone Y | feels like a Roblox game N | memorable Y | Creepy eye, tentacle, decent but dark
+X2 | look 8 | readable on a phone Y | feels like a Roblox game Y | memorable Y | Anchor-T slam, punchy, instantly branded
+PICK | X2 | Anchor-as-T is a unique icon, gold/teal pops, hook lands in 0.5s.
+FIX | X2 | Fill the empty lower third: move text up or enlarge the anchor.

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DREADTIDE logo L5 - THE WOODBLOCK</title>
+<style>
+html,body{margin:0;background:#07050a;height:100%;overflow:hidden}
+canvas{display:block;margin:0 auto;image-rendering:pixelated;max-width:100vw;max-height:100vh;object-fit:contain}
+</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// DREADTIDE logo, direction 5: THE WOODBLOCK. Code-drawn pixel art.
+// Art is built at low resolution (320x180 wide / 270x480 tall) and drawn at a whole 4x scale.
+// URL: ?v=1 vertical 1080x1920, default 1280x720. ?t=<ms> freezes time. ?alpha=1 logo only, transparent.
+const Q = new URLSearchParams(location.search);
+const VERT = Q.get('v') === '1';
+const ALPHA = Q.get('alpha') === '1';
+const FREEZE = Q.has('t') ? +Q.get('t') : null;
+const SC = 4;                       // screen px per art px
+const AW = VERT ? 270 : 320, AH = VERT ? 480 : 180;
+const W = AW * SC, H = AH * SC;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+
+// ---- palette: two lights (BONE, CRIMSON) + dark ink ----
+const P = {
+  ink: '#14070b',      // outline / carved cuts (very dark, hue-shifted, never #000)
+  inkSoft: '#2a0d14',
+  bone: '#f2e6c8',     // light 1
+  boneHi: '#fff6dc',
+  boneLo: '#c9b48c',
+  crim: '#c8102e',     // light 2 (deep crimson, kept apart from MYTHICAL #FF2E63)
+  crimHi: '#e8283f',
+  crimLo: '#7a0a1e',
+  crimDk: '#4a0614',
+};
+const hex = h => [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const PC = {}; for (const k in P) PC[k] = hex(P[k]);
+
+// deterministic random
+function rng(seed){ let s = seed>>>0 || 1; return () => { s ^= s<<13; s>>>=0; s ^= s>>17; s ^= s<<5; s>>>=0; return s/4294967296; }; }
+function hash(x,y,s=0){ let h = (x*374761393 + y*668265263 + s*982451653)>>>0; h = (h^(h>>>13))*1274126177>>>0; return ((h^(h>>>16))>>>0)/4294967296; }
+
+// ---- mask helpers ----
+function M(w,h){ return {w,h,d:new Uint8Array(w*h)}; }
+const get = (m,x,y) => (x<0||y<0||x>=m.w||y>=m.h) ? 0 : m.d[y*m.w+x];
+function set(m,x,y,v=1){ if(x>=0&&y>=0&&x<m.w&&y<m.h) m.d[y*m.w+x]=v; }
+function dilate(m, r, shape='sq'){ const o=M(m.w,m.h); for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){ if(!m.d[y*m.w+x]) continue; for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){ if(shape==='dia'&&Math.abs(i)+Math.abs(j)>r) continue; set(o,x+i,y+j);} } return o; }
+function dilXY(m, rx, ry){ const o=M(m.w,m.h); for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){ if(!m.d[y*m.w+x]) continue; for(let j=-ry;j<=ry;j++)for(let i=-rx;i<=rx;i++) set(o,x+i,y+j);} return o; }
+function or(a,b){ const o=M(a.w,a.h); for(let i=0;i<o.d.length;i++) o.d[i]=a.d[i]|b.d[i]; return o; }
+function sub(a,b){ const o=M(a.w,a.h); for(let i=0;i<o.d.length;i++) o.d[i]=a.d[i]&&!b.d[i]?1:0; return o; }
+function shift(m,dx,dy){ const o=M(m.w,m.h); for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++) if(m.d[y*m.w+x]) set(o,x+dx,y+dy); return o; }
+function polyIn(pts,x,y){ let c=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [xi,yi]=pts[i],[xj,yj]=pts[j]; if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; }
+function fillPoly(m,pts,v=1){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const[p,q] of pts){x0=Math.min(x0,p);x1=Math.max(x1,p);y0=Math.min(y0,q);y1=Math.max(y1,q);} for(let y=Math.floor(y0);y<=y1;y++)for(let x=Math.floor(x0);x<=x1;x++) if(polyIn(pts,x+.5,y+.5)) set(m,x,y,v); }
+function fillEll(m,cx,cy,rx,ry,v=1){ for(let y=Math.floor(cy-ry-1);y<=cy+ry+1;y++)for(let x=Math.floor(cx-rx-1);x<=cx+rx+1;x++){ const dx=(x+.5-cx)/rx, dy=(y+.5-cy)/ry; if(dx*dx+dy*dy<=1) set(m,x,y,v);} }
+
+// ---- glyph skeleton from the game's own font (Jersey 25), thresholded to 1-bit, then hand-built on top ----
+function textMask(str, capH, track){
+  // render big, find cap height, re-render at the right size, threshold hard
+  const t = document.createElement('canvas'); const tx = t.getContext('2d');
+  let fs = capH * 1.6;
+  for (let k=0;k<3;k++){
+    t.width = 1200; t.height = 300; tx.clearRect(0,0,1200,300);
+    tx.font = `${fs}px J25`; tx.textBaseline = 'alphabetic'; tx.fillStyle='#fff';
+    tx.fillText('E', 10, 250);
+    const id = tx.getImageData(0,0,1200,300).data; let top=999,bot=-1;
+    for(let y=0;y<300;y++)for(let x=0;x<200;x++) if(id[(y*1200+x)*4+3]>127){ top=Math.min(top,y); bot=Math.max(bot,y); }
+    const h = bot-top+1; fs = fs * capH / h;
+  }
+  // per-letter so tracking is controlled in art px
+  const letters = [];
+  let total = 0;
+  for (const ch of str){
+    t.width = 400; t.height = 300; tx.clearRect(0,0,400,300);
+    tx.font = `${fs}px J25`; tx.fillStyle='#fff'; tx.textBaseline='alphabetic'; tx.fillText(ch, 20, 250);
+    const id = tx.getImageData(0,0,400,300).data; let x0=999,x1=-1,y0=999,y1=-1;
+    for(let y=0;y<300;y++)for(let x=0;x<400;x++) if(id[(y*400+x)*4+3]>127){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+    const m = M(x1-x0+1, capH);
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++) if(id[(y*400+x)*4+3]>127) set(m,x-x0,y-(250-capH+1));
+    letters.push({ch,m}); total += m.w;
+  }
+  total += track*(str.length-1);
+  return {letters,total,capH};
+}
+
+// ---- the logo, built once per layout ----
+// returns {cv (art-res canvas, transparent), w, h, seal:{x,y,r}}
+function buildLogo(layout){
+  const L = layout;   // {lines:[{str,capH,track,arc}], gap, padX, padTop, sealR}
+  const lineMasks = L.lines.map(ln => ({...ln, tm:textMask(ln.str, ln.capH, ln.track)}));
+  const innerW = Math.max(...lineMasks.map(l => l.tm.total + l.fatX*2*l.str.length));
+  const Wd = innerW + L.padX*2 + 20, Hd = L.padTop + lineMasks.reduce((a,l)=>a+l.capH+l.arc+l.fatY*2,0) + L.gap*(lineMasks.length-1) + L.padBot + 20;
+  const face = M(Wd,Hd);
+  let y = L.padTop;
+  const lineBoxes = [];
+  for (const l of lineMasks){
+    const lw = l.tm.total + l.fatX*2*l.str.length;
+    let x = Math.round((Wd - lw)/2);
+    const lm = M(Wd,Hd);
+    for (const {ch,m} of l.tm.letters){
+      // chunk the skeleton: fatten, then square the corners
+      let fm = M(m.w + l.fatX*2, m.h + l.fatY*2);
+      for(let yy=0;yy<m.h;yy++)for(let xx=0;xx<m.w;xx++) if(get(m,xx,yy)) for(let j=0;j<=l.fatY*2;j++)for(let i=0;i<=l.fatX*2;i++) set(fm,xx+i,yy+j);
+      // woodcut chisel nicks: small triangular bites on outer edges
+      const r = rng(ch.charCodeAt(0)*31 + x);
+      for (let k=0;k<2;k++){
+        const ex = Math.floor(r()*fm.w), ey = Math.floor(r()*fm.h);
+        // find nearest edge pixel by walking to the left/top
+        if (r()<.5){ // bite into top edge
+          let yy=0; while(yy<fm.h && !get(fm,ex,yy)) yy++;
+          if (yy<fm.h-6){ set(fm,ex,yy,0); set(fm,ex+1,yy,0); set(fm,ex,yy+1,0); }
+        } else {
+          let xx=fm.w-1; while(xx>=0 && !get(fm,xx,ey)) xx--;
+          if (xx>4 && ey>3 && ey<fm.h-3){ set(fm,xx,ey,0); set(fm,xx,ey+1,0); set(fm,xx-1,ey,0); }
+        }
+      }
+      for(let yy=0;yy<fm.h;yy++)for(let xx=0;xx<fm.w;xx++) if(get(fm,xx,yy)) set(lm, x+xx, y+yy);
+      x += fm.w + l.track;
+    }
+    // arc: bow the line upward in the middle (whole art px per column)
+    const ax0 = Math.round((Wd - lw)/2), ax1 = ax0 + lw;
+    for(let xx=0;xx<Wd;xx++){
+      const u = (xx - ax0)/(ax1-ax0)*2-1; const off = Math.round(l.arc*(1 - Math.min(1,u*u)));
+      for(let yy=0;yy<Hd;yy++) if(get(lm,xx,yy)) set(face,xx,yy+l.arc-off);
+    }
+    lineBoxes.push({y0:y, y1:y+l.capH+l.fatY*2+l.arc, x0:ax0, x1:ax1});
+    y += l.capH + l.fatY*2 + l.arc + L.gap;
+  }
+
+  // layers
+  const D = L.depth;
+  let ext = M(Wd,Hd); for(let k=1;k<=D;k++) ext = or(ext, shift(face, 0, k));
+  ext = sub(ext, face);
+  const body = or(face, ext);
+  const out1 = sub(dilate(body,1,'sq'), body);
+  const outAll = sub(dilate(body,L.outline,'dia'), body);
+  // the carved crimson block (the print plate) behind the word: rough-edged slab
+  const slab = M(Wd,Hd);
+  const sr = rng(77);
+  for (const b of lineBoxes){
+    const x0 = b.x0 - L.slabX, x1 = b.x1 + L.slabX, y0 = b.y0 - L.slabY, y1 = b.y1 + D + L.slabY;
+    const pts=[];
+    // top edge, jagged (chisel)
+    for(let xx=x0; xx<=x1; xx+=6) pts.push([xx, y0 + Math.round(sr()*2)]);
+    pts.push([x1+2, y0+3]); pts.push([x1+L.slabPoint, (y0+y1)/2]); pts.push([x1+2, y1-3]);
+    for(let xx=x1; xx>=x0; xx-=6) pts.push([xx, y1 - Math.round(sr()*2)]);
+    pts.push([x0-2, y1-3]); pts.push([x0-L.slabPoint, (y0+y1)/2]); pts.push([x0-2, y0+3]);
+    fillPoly(slab, pts);
+  }
+  const slabOut = sub(dilate(slab,2,'dia'), slab);
+
+  // the seal (symbol): skull whose jaw is a breaking wave, in a crimson disc
+  const sealR = L.sealR, scx = Math.round(Wd/2), scy = L.sealY;
+  const seal = M(Wd,Hd); fillEll(seal, scx, scy, sealR, sealR);
+  const sealRing = sub(seal, (()=>{const m=M(Wd,Hd); fillEll(m,scx,scy,sealR-5,sealR-5); return m;})());
+  const sealOut = sub(dilate(seal,2,'dia'), seal);
+  const sealRingIn = (()=>{const m=M(Wd,Hd); fillEll(m,scx,scy,sealR-5,sealR-5); const n=M(Wd,Hd); fillEll(n,scx,scy,sealR-5,sealR-5); return sub(dilate(n,1,'dia'), n);})();
+  const skull = M(Wd,Hd), skDark = M(Wd,Hd), skShade = M(Wd,Hd);
+  const s = sealR/22; // design units: seal radius 22
+  const U = (u,v) => [scx + u*s, scy + v*s];
+  // skull in the upper part of the seal
+  fillEll(skull, ...U(0,-7), 11*s, 9.5*s);
+  fillPoly(skull, [U(-7.5,-2),U(7.5,-2),U(6,6),U(-6,6)]);
+  // eye sockets, slanted inward = dread
+  fillPoly(skDark, [U(-9.5,-8),U(-1.5,-5),U(-2,-0.5),U(-8,-0.5),U(-9.8,-4)]);
+  fillPoly(skDark, [U(9.5,-8),U(1.5,-5),U(2,-0.5),U(8,-0.5),U(9.8,-4)]);
+  fillPoly(skDark, [U(0,0),U(1.8,3.2),U(-1.8,3.2)]);
+  for (let k=-2;k<=2;k++) fillPoly(skDark, [U(k*2.4-0.45,4.4),U(k*2.4+0.45,4.4),U(k*2.4+0.45,6.5),U(k*2.4-0.45,6.5)]);
+  // carved hatch on the skull's right cheek
+  for (let k=0;k<3;k++) fillPoly(skShade, [U(5.5+k*1.7,-14+k),U(6.4+k*1.7,-14+k),U(6.4+k*1.7,-3-k),U(5.5+k*1.7,-3-k)]);
+  // the wave: a woodcut crest (dark water body, a thick bone foam band on top, foam claws at the curl)
+  const wave = M(Wd,Hd), waveDark = M(Wd,Hd), foam = M(Wd,Hd);
+  // all inside the inner disc (radius ~16.5 design units)
+  fillPoly(wave, [U(-18,13.5),U(-11,12),U(-4,11.6),U(2,10.2),U(5.5,7.5),U(8,10),U(18,11),U(18,22),U(-18,22)]);
+  fillEll(wave, ...U(9.6,6.4), 5.4*s, 4.9*s);
+  fillPoly(wave, [U(5.5,7.5),U(6,3.5),U(9,1.5),U(10,7)]);
+  // foam band = the wave minus itself shifted down
+  const down = shift(wave, 0, Math.max(2, Math.round(2.4*s)));
+  for (let i=0;i<foam.d.length;i++) foam.d[i] = wave.d[i] && !down.d[i] ? 1:0;
+  // the curl: a dark tube inside the crest, opening to the lower left
+  fillEll(waveDark, ...U(10.2,7.4), 2.6*s, 2.3*s);
+  fillPoly(waveDark, [U(8,8),U(10.5,9),U(9.4,11.4),U(6.6,10.4)]);
+  // foam lip rolling over the tube + claws
+  fillEll(foam, ...U(12.6,5.2), 2.4*s, 2.6*s);
+  for (const [u,v] of [[7.4,11.2],[5.2,10.4]]) fillPoly(foam, [U(u-1.2,v-1.2),U(u+1.2,v-1.2),U(u,v+2)]);
+  // second swell in bone
+  fillPoly(foam, [U(-16,17.5),U(-8,15.6),U(0,16.2),U(6,14.8),U(6,16.4),U(0,17.8),U(-8,17.2),U(-16,19.2)]);
+  const waveOut = sub(dilate(or(or(wave,foam),waveDark),1,'dia'), or(or(wave,foam),waveDark));
+  const sealDisc = M(Wd,Hd); fillEll(sealDisc, scx, scy, sealR-6, sealR-6);
+  const waveIn = M(Wd,Hd); for(let i=0;i<waveIn.d.length;i++) waveIn.d[i] = (wave.d[i]||foam.d[i]||waveDark.d[i]) && sealDisc.d[i] ? 1:0;
+  const skullIn = M(Wd,Hd); for(let i=0;i<skullIn.d.length;i++) skullIn.d[i] = skull.d[i] && !waveIn.d[i] ? 1:0;
+  const skullOut = sub(dilate(skullIn,1,'dia'), skullIn);
+
+  const allM = or(or(dilate(body,L.outline,'dia'), dilate(slab,2,'dia')), dilate(seal,2,'dia'));
+  const shadow = sub(or(shift(allM,2,4), shift(allM,3,6)), allM);
+  const allW = or(dilate(body,L.outline,'dia'), dilate(slab,2,'dia'));
+  const shadowW = sub(or(shift(allW,2,4), shift(allW,3,6)), allW);
+  // ---- paint ----
+  const paint = (WS) => {
+  const c = document.createElement('canvas'); c.width=Wd; c.height=Hd;
+  const x = c.getContext('2d'); const im = x.createImageData(Wd,Hd); const px = im.data;
+  const put = (i,col) => { px[i*4]=col[0]; px[i*4+1]=col[1]; px[i*4+2]=col[2]; px[i*4+3]=255; };
+  // shading rules for the face, by row inside each line
+  const rowOf = yy => { for(const b of lineBoxes) if (yy>=b.y0-2 && yy<=b.y1+2) return (yy-b.y0)/(b.y1-b.y0); return 0; };
+  const topEdge = sub(face, shift(face,0,1));   // face px with nothing above
+  for (let yy=0; yy<Hd; yy++) for (let xx=0; xx<Wd; xx++){
+    const i = yy*Wd+xx;
+    if ((WS ? shadow : shadowW).d[i]) { put(i, [9,3,6]); px[i*4+3] = 235; }
+    // slab
+    if (slabOut.d[i]) put(i, PC.ink);
+    if (slab.d[i]){
+      // carved gouge texture on the block: long horizontal gouges, ink dark crimson
+      const gy = yy % 4, gw = hash(Math.floor(xx/9), yy, 3);
+      let col = PC.crim;
+      if (gy===0 && gw<.55) col = PC.crimLo;
+      if (!get(slab,xx,yy-1) || !get(slab,xx,yy-2)) col = PC.crimHi;
+      if (!get(slab,xx,yy+1) || !get(slab,xx,yy+2) || !get(slab,xx,yy+3)) col = PC.crimLo;
+      put(i, col);
+    }
+    // seal
+    if (WS && sealOut.d[i]) put(i, PC.ink);
+    if (WS && seal.d[i]){ put(i, PC.crim); if (sealRing.d[i]) put(i, sealRingIn.d[i] ? PC.ink : PC.bone); }
+    if (outAll.d[i]) put(i, PC.ink);
+    if (ext.d[i]){
+      // extrusion side: crimson dark, with carved vertical gouges
+      put(i, (hash(xx,0,9)<.25) ? PC.crimDk : PC.crimLo);
+    }
+    if (face.d[i]){
+      const r = rowOf(yy);
+      let col = PC.bone;
+      // woodcut hatching: carved lines in the lower part, lengthening toward the bottom
+      if (r > .70){
+        const band = Math.floor((yy) / 2);
+        if (yy % 2 === 0){
+          const cov = (r - .70) / .30; // 0..1
+          if (hash(Math.floor(xx/ (3+Math.floor((1-cov)*6))), band, 5) < .15 + cov*.55) col = PC.boneLo;
+        }
+      }
+      if (topEdge.d[i] || !get(face,xx-1,yy)) col = PC.boneHi;
+      put(i, col);
+    }
+  }
+  // seal content on top
+  if (WS) for (let i=0;i<Wd*Hd;i++){
+    if (skullOut.d[i] && sealDisc.d[i] && !waveIn.d[i]) put(i, PC.ink);
+    if (skullIn.d[i] && sealDisc.d[i]){ put(i, PC.bone); if (skShade.d[i]) put(i, PC.boneLo); if (skDark.d[i]) put(i, PC.ink); }
+    if (waveOut.d[i] && sealDisc.d[i] && !waveIn.d[i]) put(i, PC.ink);
+    if (waveIn.d[i]){ put(i, PC.inkSoft); if (foam.d[i]) put(i, PC.bone); if (waveDark.d[i] && !get(foam,i%Wd,(i/Wd|0))) put(i, PC.ink); }
+  }
+  x.putImageData(im,0,0); return c; };
+  const c = paint(true), cw = paint(false);
+  return {cv:c, cvWord:cw, w:Wd, h:Hd, seal:{x:scx,y:scy,r:sealR}, face, lineBoxes,
+          sealMask: or(or(seal,sealOut),M(Wd,Hd)), wordMask: or(or(body,outAll), or(slab,slabOut))};
+}
+
+const LAYOUT_WIDE = { lines:[{str:'DREADTIDE', capH:36, track:3, arc:7, fatX:1, fatY:0}],
+  gap:0, padX:14, padTop:54, padBot:6, depth:5, outline:2, slabX:9, slabY:6, slabPoint:9, sealR:28, sealY:28 };
+const LAYOUT_TALL = { lines:[{str:'DREAD', capH:58, track:4, arc:7, fatX:2, fatY:0},{str:'TIDE', capH:58, track:4, arc:7, fatX:2, fatY:0}],
+  gap:16, padX:10, padTop:74, padBot:6, depth:7, outline:2, slabX:8, slabY:6, slabPoint:8, sealR:36, sealY:38 };
+
+let LOGO = null;
+// ---- background (art res) ----
+function drawBG(ctx, t, ink){
+  ctx.fillStyle = '#0d070a'; ctx.fillRect(0,0,AW,AH);
+  // faint wood grain of the printing block: long dark streaks (flat, on grid)
+  for (let y=0;y<AH;y++){
+    for (let x=0;x<AW;x++){
+      const n = Math.sin(y*0.35 + Math.sin(x*0.02 + y*0.05)*3);
+      if (n > .93 && hash(Math.floor(x/7),y,1) < .7){ ctx.fillStyle='#140a0e'; ctx.fillRect(x,y,1,1); }
+    }
+  }
+}
+
+function frame(t){
+  // timeline (ms)
+  const T_DROP = 60, T_HIT = 380, T_SEAL = 1100, T_SEALHIT = 1350;
+  g.setTransform(1,0,0,1,0,0);
+  g.clearRect(0,0,W,H);
+  const art = document.createElement('canvas'); art.width=AW; art.height=AH; const a = art.getContext('2d');
+  if (!ALPHA) drawBG(a, t);
+  const L = LOGO;
+  const lx = Math.round((AW - L.w)/2), ly = Math.round((AH - L.h)/2) + (VERT ? -10 : 2);
+  // camera shake (whole screen px multiples of art px)
+  let shx=0, shy=0;
+  const shake = (t0, amp, dur) => { const k = (t - t0)/dur; if (k>=0 && k<1){ const d = amp*(1-k)*(1-k); shx += Math.round(Math.sin(t*0.09)*d)*SC; shy += Math.round(Math.cos(t*0.13)*d)*SC; } };
+  shake(T_HIT, 4, 420); shake(T_SEALHIT, 2, 300);
+
+  // soft crimson pool of light behind the print (smooth allowed, 4 flat rings, outside letters)
+  const glowK = t < T_HIT ? 0 : Math.min(1, (t-T_HIT)/400);
+  const idle = t > 2200 ? 0.5+0.5*Math.sin((t-2200)/700) : 0;
+  if (!ALPHA && glowK > 0){
+    const cx = lx + L.w/2, cy = ly + L.h/2 + 6;
+    const rings = [[1.25,.08],[1.05,.10],[0.85,.12],[0.65,.12]];
+    for (const [rr,al] of rings){
+      a.fillStyle = `rgba(200,16,46,${al*glowK*(0.85+0.15*idle)})`;
+      a.beginPath(); a.ellipse(cx, cy, L.w*0.5*rr, L.h*0.45*rr, 0, 0, Math.PI*2); a.fill();
+    }
+  }
+  // woodcut sunburst: alternating carved rays in dark crimson, flat art px, slow turn in idle
+  if (!ALPHA && glowK > 0){
+    const cx = lx + L.w/2, cy = ly + (VERT ? L.h*0.42 : L.h*0.55);
+    const rot = t > 2200 ? (t-2200)/40000 : 0;
+    const rays = 20, rad = Math.hypot(AW,AH);
+    const reach = rad * (0.25 + 0.75*Math.min(1, glowK*1.4));
+    const col = ['#3a0a16','#2a0710'];
+    for (let y=0;y<AH;y++) for (let x=0;x<AW;x++){
+      const dx=x+.5-cx, dy=(y+.5-cy), d=Math.hypot(dx,dy); if (d>reach) continue;
+      const ang=(Math.atan2(dy,dx)/(Math.PI*2)+1+rot)%1;
+      if (Math.floor(ang*rays*2)%2) continue;
+      const far = d/rad; if (hash(x,y,41) < far*1.3-0.25) continue;   // rays dissolve toward the edges, like worn ink
+      a.fillStyle = far < .35 ? col[0] : col[1]; a.fillRect(x,y,1,1);
+    }
+  }
+  // upscale art layer
+  g.imageSmoothingEnabled = false;
+  g.drawImage(art, 0,0, W,H);
+
+  // ---- the stamp: before the hit, the block falls toward the paper (whole scales 9..5 px per art px), dark ----
+  const lcv = L.cv;
+  if (t < T_DROP) { /* darkness, held breath */
+    drawLetterbox(t);
+    return;
+  }
+  if (t < T_HIT){
+    const k = (t - T_DROP)/(T_HIT - T_DROP);           // 0..1
+    const s = [9,8,7,7,6,6,5,5][Math.min(7, Math.floor(k*k*8))];
+    // shadow on the paper under the falling block, growing darker
+    const cxs = W/2, cys = (ly + L.h/2)*SC;
+    const dw = L.w*s, dh = L.h*s;
+    g.globalAlpha = 0.45 + 0.55*k;
+    g.drawImage(silhouette(), Math.round(cxs - dw/2), Math.round(cys - dh/2 - (1-k)*40), dw, dh);
+    g.globalAlpha = 1;
+    drawLetterbox(t);
+    return;
+  }
+  // ---- after the hit: the print, ink settling in ----
+  const settle = Math.min(1, (t - T_HIT)/650);
+  const printed = inkedPrint(settle, t);
+  // punch: one frame at 5x then 4x (whole scales only)
+  const s = (t - T_HIT) < 70 ? 5 : SC;
+  const dw = L.w*s, dh = L.h*s;
+  const ox = Math.round(lx*SC + L.w*SC/2 - dw/2) + shx, oy = Math.round(ly*SC + L.h*SC/2 - dh/2) + shy;
+  // the seal is part of the print, but it is stamped second
+  g.drawImage(printed.word, ox, oy, dw, dh);
+  if (t >= T_SEAL){
+    if (t < T_SEALHIT){
+      const k = (t - T_SEAL)/(T_SEALHIT - T_SEAL);
+      const ss = [10,9,8,7,6,5][Math.min(5, Math.floor(k*k*6))];
+      const sw = L.w*ss, sh = L.h*ss;
+      const cx = (lx + L.seal.x)*SC, cy = (ly + L.seal.y)*SC;
+      g.globalAlpha = 0.5 + 0.5*k;
+      g.drawImage(sealSil(), Math.round(cx - L.seal.x*ss), Math.round(cy - L.seal.y*ss) - Math.round((1-k)*30), sw, sh);
+      g.globalAlpha = 1;
+    } else {
+      const s2 = (t - T_SEALHIT) < 70 ? 5 : SC;
+      const sset = Math.min(1, (t - T_SEALHIT)/450);
+      const sc2 = sealPrint(sset, t);
+      const cx = (lx + L.seal.x)*SC + shx, cy = (ly + L.seal.y)*SC + shy;
+      g.drawImage(sc2, Math.round(cx - L.seal.x*s2), Math.round(cy - L.seal.y*s2), L.w*s2, L.h*s2);
+    }
+  }
+  // ink splatter particles (solid art px on the grid)
+  drawSplats(t, T_HIT, lx, ly, 40, 1);
+  drawSplats(t, T_SEALHIT, lx, ly, 18, 2);
+  // idle: a slow light sweep over the bone face + an ink drip under the block
+  if (t > 2300) drawIdle(t, lx, ly);
+  drawLetterbox(t);
+}
+function drawLetterbox(t){ /* none: the frame stays clean for overlaying */ }
+
+let _sil=null, _sealSil=null;
+function silhouette(){
+  if (_sil) return _sil; const L=LOGO; const c=document.createElement('canvas'); c.width=L.w; c.height=L.h; const x=c.getContext('2d');
+  const im=x.createImageData(L.w,L.h); for(let i=0;i<L.w*L.h;i++) if(L.wordMask.d[i]){ im.data[i*4]=122; im.data[i*4+1]=10; im.data[i*4+2]=30; im.data[i*4+3]=255; }
+  x.putImageData(im,0,0); return _sil=c;
+}
+function sealSil(){
+  if (_sealSil) return _sealSil; const L=LOGO; const c=document.createElement('canvas'); c.width=L.w; c.height=L.h; const x=c.getContext('2d');
+  const im=x.createImageData(L.w,L.h); for(let i=0;i<L.w*L.h;i++) if(L.sealMask.d[i]){ im.data[i*4]=122; im.data[i*4+1]=10; im.data[i*4+2]=30; im.data[i*4+3]=255; }
+  x.putImageData(im,0,0); return _sealSil=c;
+}
+// the print with partial ink transfer: pixels appear by a fixed noise threshold as the ink settles
+let _full=null;
+function fullData(){ if(_full) return _full; const L=LOGO; _full = L.cv.getContext('2d').getImageData(0,0,L.w,L.h); return _full; }
+function inkedPrint(k, t){
+  const L=LOGO, src=fullData(); const c=document.createElement('canvas'); c.width=L.w; c.height=L.h; const x=c.getContext('2d');
+  const im=x.createImageData(L.w,L.h); const d=im.data, s=src.data;
+  const e = 1 - Math.pow(1-k, 2.2);
+  for(let y=0;y<L.h;y++)for(let xx=0;xx<L.w;xx++){
+    const i=y*L.w+xx; if (L.sealMask.d[i] && !L.wordMask.d[i]) continue;
+    if (L.sealMask.d[i] && L.wordMask.d[i] && !LOGO._sealDone) { /* seal area of the word shows word only before the seal hits */ }
+    if (!s[i*4+3]) continue;
+    // ink coverage noise in 2x2 clumps (woodblock grain), outline always printed first
+    const n = hash(xx>>1, y>>1, 11)*0.7 + hash(xx,y,12)*0.3;
+    const isInk = s[i*4]<60 && s[i*4+1]<40;
+    let on = isInk ? (n < e*1.6+0.35) : (n < e);
+    if (!on) continue;
+    let r=s[i*4], gg=s[i*4+1], b=s[i*4+2];
+    // fresh ink is wet: for the first moments, the bone reads as crimson-stained
+    if (k < .55 && !isInk && hash(xx>>1,y>>1,13) > k*1.8){ r = PC.crimHi[0]; gg = PC.crimHi[1]; b = PC.crimHi[2]; }
+    d[i*4]=r; d[i*4+1]=gg; d[i*4+2]=b; d[i*4+3]=255;
+  }
+  x.putImageData(im,0,0); return {word:c};
+}
+function sealPrint(k, t){
+  const L=LOGO, src=fullData(); const c=document.createElement('canvas'); c.width=L.w; c.height=L.h; const x=c.getContext('2d');
+  const im=x.createImageData(L.w,L.h); const d=im.data, s=src.data; const e = 1 - Math.pow(1-k, 2);
+  for(let i=0;i<L.w*L.h;i++){
+    if (!L.sealMask.d[i] || !s[i*4+3]) continue;
+    const xx=i%L.w, y=(i/L.w)|0;
+    const n = hash(xx>>1, y>>1, 21)*0.7 + hash(xx,y,22)*0.3;
+    const isInk = s[i*4]<60 && s[i*4+1]<40;
+    if (!(isInk ? n < e*1.6+0.4 : n < e)) continue;
+    d[i*4]=s[i*4]; d[i*4+1]=s[i*4+1]; d[i*4+2]=s[i*4+2]; d[i*4+3]=255;
+  }
+  x.putImageData(im,0,0); return c;
+}
+// splats: ink droplets thrown out by the slam, fall and stick (art-px blocks)
+function drawSplats(t, t0, lx, ly, n, seed){
+  if (t < t0) return; const L=LOGO; const r = rng(seed*99+7); const dt = (t - t0)/1000;
+  for (let k=0;k<n;k++){
+    const ang = r()*Math.PI*2, sp = 40 + r()*110, sz = 1 + Math.floor(r()*2.2);
+    const ex = seed===1 ? (r()-.5)*L.w*0.95 : (r()-.5)*L.seal.r*1.6;
+    const ey = seed===1 ? (r()-.5)*L.h*0.5 + 10 : L.seal.y - L.h/2;
+    const stop = 0.18 + r()*0.22;             // droplets land and stick
+    const tt = Math.min(dt, stop);
+    const px = L.w/2 + ex + Math.cos(ang)*sp*tt, py = L.h/2 + ey + Math.sin(ang)*sp*tt*0.7 + 120*tt*tt;
+    const fade = dt < stop ? 1 : Math.max(0, 1 - (dt-stop)/0.9);
+    if (fade <= 0) continue;
+    const X = Math.round(lx + px), Y = Math.round(ly + py);
+    g.fillStyle = dt < stop ? P.crimHi : (fade > .5 ? P.crimLo : P.crimDk);
+    g.fillRect(X*SC, Y*SC, sz*SC, sz*SC);
+  }
+}
+function drawIdle(t, lx, ly){
+  const L = LOGO, src = fullData().data;
+  // sheen: a 3-px diagonal band of lighter bone sliding across the face every 3.2 s
+  const per = 3200, ph = ((t - 2300) % per) / per;
+  const bx = -40 + ph*(L.w + 120);
+  g.fillStyle = P.boneHi;
+  for (let y=0;y<L.h;y++) for (let x=0;x<L.w;x++){
+    const i=y*L.w+x; if (!L.face.d[i]) continue;
+    const dd = (x + y*0.6) - bx; if (dd < 0 || dd >= 4) continue;
+    g.fillRect((lx+x)*SC, (ly+y)*SC, SC, SC);
+  }
+  // one ink drip creeping from the block's lower edge
+  const dp = ((t - 2300) % 2600)/2600;
+  const lb = L.lineBoxes[L.lineBoxes.length-1];
+  const dx = Math.round(lb.x0 + (lb.x1-lb.x0)*0.73);
+  let dy0 = lb.y1 + 10; while (dy0 < L.h-1 && fullData().data[(dy0*L.w+dx)*4+3]) dy0++;
+  const len = Math.floor(Math.min(1, dp*1.6)*5);
+  g.fillStyle = P.crimLo;
+  for (let k=0;k<len;k++) g.fillRect((lx+dx)*SC, (ly+dy0+k)*SC, SC, SC);
+  if (dp > .62){ const fy = dy0 + 5 + Math.floor((dp-.62)*40); g.fillStyle=P.crimLo; g.fillRect((lx+dx)*SC,(ly+fy)*SC,SC,SC*2); }
+}
+
+// ---- boot ----
+const font = new FontFace('J25', 'url(../../../shared/jersey25.woff2)');
+font.load().then(f => {
+  document.fonts.add(f);
+  LOGO = buildLogo(VERT ? LAYOUT_TALL : LAYOUT_WIDE);
+  window.LOGO_SIZE = {w:LOGO.w, h:LOGO.h, aw:AW, ah:AH};
+  if (FREEZE !== null){ frame(FREEZE); window.READY = true; return; }
+  const t0 = performance.now();
+  const loop = () => { frame(performance.now() - t0); requestAnimationFrame(loop); };
+  loop(); window.READY = true;
+});
+window.renderAt = t => frame(t);
+</script>
+</body></html>

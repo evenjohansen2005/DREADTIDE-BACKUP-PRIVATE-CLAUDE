@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AUTO FISH: show it working (button tournament, family SHOW)</title>
+<style>
+@font-face { font-family: 'J'; src: url('../../../shared/jersey25.woff2') format('woff2'); }
+html, body { margin: 0; height: 100%; background: #0b0d1a; overflow: hidden; font-family: 'J', monospace; }
+#bar { position: absolute; left: 0; top: 0; right: 0; height: 44px; display: flex; gap: 6px; align-items: center; padding: 0 8px; background: #141a33; z-index: 2; }
+#bar button { font-family: 'J', monospace; font-size: 24px; line-height: 30px; padding: 2px 12px; background: #232c55; color: #e8ecff; border: 3px solid #3d4a85; cursor: pointer; }
+#bar button.on { background: #fcc444; color: #3a2200; border-color: #fff1b8; }
+#bar .r { margin-left: auto; color: #8f9bd0; font-size: 22px; }
+#st { position: absolute; image-rendering: pixelated; cursor: default; }
+</style></head><body>
+<div id="bar"></div>
+<canvas id="st" width="1280" height="720"></canvas>
+<script src="../../../shared/state.js"></script>
+<script src="../../../shared/people.js"></script>
+<script src="show.js"></script>
+</body></html>

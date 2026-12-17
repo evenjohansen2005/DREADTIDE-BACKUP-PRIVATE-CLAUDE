@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fishing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.card{border-radius:16px;border:2px solid #04070F;background:linear-gradient(180deg,rgba(20,50,80,.94),rgba(10,26,44,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 0 rgba(0,0,0,.4)}
+@keyframes bobber{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes catchPop{0%{transform:scale(.4) rotate(-20deg);opacity:0}50%{transform:scale(1.12) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes ray{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/ee3993280fbc0008e25e4b9964c6d9be" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+  <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,10,20,.2) 0%, rgba(6,10,20,.35) 45%, rgba(6,10,20,.9) 62%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div style="position: absolute; left: 48px; top: 80px; display: flex; flex-direction: column">
+    <span class="lg" style="font-size: 44px; line-height: 1; color: #FFC93F">FISHING</span>
+    <span style="font-size: 15px; font-weight: 700; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0,0,0,.6)">Cast every 3 seconds. Streaks pay up to double.</span>
+  </div>
+
+  <!-- Last catch pops in -->
+  <section aria-label="Last catch: Golden Fish" style="position: absolute; left: 150px; top: 168px; width: 420px; height: 280px; display: flex; flex-direction: column; align-items: center">
+    <div style="position: absolute; top: 0; width: 240px; height: 240px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,214,90,.4) 0deg 8deg, rgba(255,214,90,0) 8deg 24deg); animation: ray 10s linear infinite; -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%)"></div>
+    <img src="/_blob/5bff225a590b57e45f60ade8e7ed49f7" alt="" style="position: relative; width: 160px; margin-top: 30px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6)); animation: catchPop .5s cubic-bezier(.2,1.5,.4,1) both">
+    <span class="lg" style="position: relative; font-size: 30px; color: #FFE07A; margin-top: 8px">GOLDEN FISH!</span>
+    <span class="lg2" style="position: relative; font-size: 26px; color: #FFFFFF">+32M BELI</span>
+  </section>
+
+  <!-- Cast -->
+  <div style="position: absolute; left: 150px; top: 470px; width: 420px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: rgba(9,15,30,.85); border: 2px solid #22324F">
+      <span class="cap" style="color: #FFB060">STREAK 12</span>
+      <div style="width: 160px; height: 10px; border-radius: 999px; background: #0A1222; overflow: hidden"><div style="width: 60%; height: 100%; background: linear-gradient(90deg,#FFB060,#FF6A1A)"></div></div>
+      <span class="lg2" style="font-size: 17px; color: #FFB060">x1.6</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button style="height: 68px; padding: 0 34px; border-radius: 14px; border: 3px solid #06343C; background: linear-gradient(180deg,#7CEAF0,#2CC9D3 50%,#1497A6); box-shadow: 0 6px 0 #06343C, inset 0 3px 0 rgba(255,255,255,.5); display: flex; align-items: center; gap: 12px">
+        <img src="/_blob/20ec01f1123ebcacc73c1eaf6b4fefca" alt="" style="width: 40px; animation: bobber 1.4s ease-in-out infinite">
+        <span class="lg2" style="font-size: 32px; color: #FFFFFF; -webkit-text-stroke: 3px #06343C; text-shadow: 0 3px 0 #06343C">CAST</span>
+        <span style="font-size: 12px; font-weight: 900; color: #06262C; background: rgba(255,255,255,.4); border: 2px solid #06343C; border-radius: 6px; padding: 0 5px">F</span>
+      </button>
+      <button style="height: 52px; padding: 0 14px; border-radius: 12px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 4px 0 #060B16; color: #EEF2F8; display: flex; flex-direction: column; align-items: flex-start; justify-content: center">
+        <span style="font-size: 14px; font-weight: 900">AUTO-FISH</span>
+        <span style="font-size: 11px; font-weight: 800; color: #FFC93F">Game pass</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Catch table -->
+  <section class="card" aria-label="What you can catch" style="position: absolute; right: 40px; top: 84px; width: 470px; height: 548px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="cap">WHAT'S BITING</span><span style="font-size: 12px; font-weight: 800; color: #A8B8D2">Beli × 20 for your progress</span></div>
+    <sc-for list="{{fish}}" as="f" hint-placeholder-count="8">
+      <div style="{{f.row}}">
+        <img src="{{f.img}}" alt="" style="width: 46px; height: 46px; object-fit: contain; filter: {{f.filter}}">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 15px; font-weight: 900">{{f.name}}</span>
+          <span style="{{f.rarStyle}}">{{f.rar}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 1px">
+          <span style="font-size: 14px; font-weight: 900; color: #FFD45C">{{f.pay}}</span>
+          <span style="font-size: 12px; font-weight: 800; color: #A8B8D2">{{f.odds}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // real table: BuildCalculator.rollFishCatch (weights at luck 0)
+    const R = { Common: '#B4BCC8', Uncommon: '#5AD77A', Rare: '#5AA6FF', Epic: '#C08AFF', Legendary: '#FFC040', Mythical: '#FF5C82' };
+    const F = [
+      ['Old Boot', '/_blob/e7cef4915f91ab450293e0e0d4be3bd4', 'Common', 'nothing', '14.9%'],
+      ['Small Fish', '/_blob/b61685069de52d7f3ebfe1f51a6e34f9', 'Uncommon', '200K', '47.1%'],
+      ['Reef Fish', '/_blob/942c093153132f3c6e35c53ca358a5af', 'Rare', '1M', '22.3%'],
+      ['Big Fish', '/_blob/82ef877901b7648eb74b4744212919e2', 'Epic', '4M', '11.2%'],
+      ['Golden Fish', '/_blob/5bff225a590b57e45f60ade8e7ed49f7', 'Legendary', '20M', '3.1%'],
+      ['Supply Crate', '/_blob/356c85928bcf4676c346c0aec41495dd', 'Mythical', 'Style or Weapon reroll', '0.74%'],
+      ['Treasure Chest', '/_blob/6fd91faa489a348f2b8587faf22464ab', 'Mythical', '10M + reroll + gear chance', '0.37%'],
+      ['Devil Fruit', '/_blob/d876ebe83522e3a6d2e6159ad782d069', 'Mythical', 'Fruit reroll', '0.37%'],
+    ];
+    const fish = F.map(([name, img, rar, pay, odds]) => ({
+      name, img, rar, pay, odds, filter: rar === 'Mythical' ? 'drop-shadow(0 0 8px #FF5C82)' : 'drop-shadow(0 3px 2px rgba(0,0,0,.5))',
+      rarStyle: 'font-size:12px;font-weight:900;color:' + R[rar],
+      row: 'display:flex;align-items:center;gap:12px;height:56px;padding:0 10px;border-radius:10px;background:rgba(9,15,30,.6);border:2px solid ' + (name === 'Golden Fish' ? '#C88A1A' : '#22324F'),
+    }));
+    return { fish };
+  }
+}
+</script>
+</body>
+</html>

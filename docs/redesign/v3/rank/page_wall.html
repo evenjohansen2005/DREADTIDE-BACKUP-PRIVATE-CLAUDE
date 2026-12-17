@@ -1,0 +1,100 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&amp;family=Special+Elite&amp;family=Kalam:wght@700&amp;family=Luckiest+Guy&amp;family=Michroma&amp;family=Figtree:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.1)}.buy:active{transform:translateY(3px) scale(.96)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.print{font-family:Merriweather,Georgia,serif;font-weight:900;line-height:1;white-space:nowrap;color:#2A1A10}
+.type{font-family:'Special Elite',monospace;line-height:1;white-space:nowrap;color:#2A1A10}
+.hand{font-family:Kalam,cursive;font-weight:700;color:#2A1A10}
+.sheetlink{border:0;background:transparent;padding:0;font-family:'Special Elite',monospace;font-size:12px;color:#2A1A10;text-decoration:underline;text-underline-offset:3px}
+.sheetlink:hover{color:#A3271C}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;box-shadow:0 3px 4px rgba(0,0,0,.55)}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #17100C; color: #EAD9B0; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the Navy's wall under one lamp. Wood, paper, pins and pencil are drawn for this page; nothing here is a photograph. No 3D canvas -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: 100% 100%; {{wallStyle}}"></div>
+
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: radial-gradient(ellipse 820px 540px at 40% 42%, rgba(255,214,140,.09), rgba(255,214,140,0) 60%), radial-gradient(ellipse 1000px 640px at 50% 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,.34) 100%); pointer-events: none; z-index: 8"></div>
+  <!-- the board's name, painted on the wood -->
+  <div class="print" style="position: absolute; left: 44px; top: 32px; font-size: 36px; letter-spacing: 1.5px; color: #EAD9B0; text-shadow: 0 2px 0 rgba(0,0,0,.6)">{{title}}</div>
+  <div class="type" style="position: absolute; left: 46px; top: 80px; font-size: 13.5px; color: rgba(234,217,176,.74)">{{under}}</div>
+
+  <!-- the posters: the three most wanted, and yours. One design, drawn at 292 x 412 and scaled -->
+  <sc-for list="{{posters}}" as="po" hint-placeholder-count="4">
+    <button aria-label="Look at this poster" onClick="{{po.tap}}" style="position: absolute; width: 292px; height: 412px; border: 0; padding: 0; background: transparent; transform-origin: 50% 50%; {{po.box}}">
+      <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.35); box-shadow: 0 12px 16px 3px rgba(0,0,0,.6)"></div>
+      <div style="position: absolute; inset: 0; background-size: 100% 100%; {{po.paper}}"></div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 55px; letter-spacing: 2px">WANTED</div>
+      <div style="position: absolute; left: 22px; top: 90px; width: 248px; height: 168px; box-sizing: border-box; border: 2.5px solid #2A1A10; overflow: hidden; {{po.sky}}">
+        <div style="position: absolute; background-repeat: no-repeat; {{po.photo}}"></div>
+        <div style="position: absolute; inset: 0; box-shadow: inset 0 0 22px rgba(60,36,14,.55); background: rgba(226,207,163,.14)"></div>
+        <div class="type" style="position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: 13px; {{po.noPhoto}}">no photograph on file</div>
+      </div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 267px; text-align: center; font-size: 12.5px; letter-spacing: 5.5px; padding-left: 5px">DEAD OR ALIVE</div>
+      <div class="print" style="position: absolute; left: 0; right: 0; top: 288px; height: 36px; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; {{po.nameStyle}}">{{po.name}}</div>
+      <div style="position: absolute; left: 0; right: 0; top: 330px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px">
+        <div class="print" style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #2A1A10; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; flex: none; {{po.markStyle}}">B</div>
+        <div class="print" style="{{po.numStyle}}">{{po.num}}</div>
+      </div>
+      <div style="position: absolute; left: 22px; right: 22px; top: 372px; height: 0; border-top: 1.5px solid #2A1A10"></div>
+      <div class="print" style="position: absolute; left: 22px; top: 381px; font-size: 11px; letter-spacing: 2.4px">{{po.rankTitle}}</div>
+      <div class="type" style="position: absolute; right: 22px; top: 381px; font-size: 10.5px">{{po.rankNo}}</div>
+      <div class="pin" style="left: 139px; top: -5px; {{po.pin}}"></div>
+      <div style="position: absolute; left: 8px; top: 74px; width: 52px; height: 52px; border-radius: 50%; box-sizing: border-box; {{po.seal}}">
+        <div style="position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(42,26,16,.55)"></div>
+        <div style="position: absolute; left: 13px; top: 17px; width: 22px; height: 15px; background: rgba(42,26,16,.82); clip-path: polygon(0 100%, 0 20%, 25% 62%, 50% 0, 75% 62%, 100% 20%, 100% 100%)"></div>
+      </div>
+      <div class="print" style="position: absolute; left: 30px; top: 196px; height: 40px; line-height: 40px; padding: 0 14px; font-size: 22px; letter-spacing: 3px; color: #A3271C; border: 3.5px solid #A3271C; border-radius: 6px; transform-origin: 50% 50%; pointer-events: none; {{po.stampStyle}}">{{po.stamp}}</div>
+    </button>
+  </sc-for>
+
+  <!-- the clerk's note about you -->
+  <div style="position: absolute; left: 798px; top: 122px; width: 158px; height: 150px; transform: rotate(2.2deg); z-index: 5">
+    <div style="position: absolute; inset: 6px 5px 3px 5px; background: rgba(0,0,0,.35); box-shadow: 0 9px 12px 2px rgba(0,0,0,.55)"></div>
+    <div style="position: absolute; inset: 0; background-size: 100% 100%; {{scrapStyle}}"></div>
+    <div class="hand" style="position: absolute; left: 15px; top: 24px; width: 130px; font-size: 16.5px; line-height: 1; white-space: nowrap">{{noteHead}}</div>
+    <div class="hand" style="position: absolute; left: 15px; top: 50px; width: 130px; font-size: 14px; line-height: 1.24">{{noteBody}}</div>
+    <div class="pin" style="left: 72px; top: -5px; background: radial-gradient(circle at 35% 30%, #F4DC9A, #C9A14A 55%, #6E5216)"></div>
+  </div>
+
+  <!-- the bulletin: every place below the three -->
+  <sc-for list="{{tabs3}}" as="tb" hint-placeholder-count="3">
+    <button class="type" aria-label="Show this ranking" onClick="{{tb.tap}}" style="position: absolute; top: 82px; width: 82px; height: 34px; border: 0; padding: 0 0 9px 0; z-index: 3; border-radius: 6px 6px 0 0; font-size: 12.5px; {{tb.style}}">{{tb.name}}</button>
+  </sc-for>
+  <div style="position: absolute; left: 962px; top: 104px; width: 274px; height: 470px; transform: rotate(.7deg); transform-origin: 50% 0; z-index: 4">
+    <div style="position: absolute; inset: 8px 6px 4px 6px; background: rgba(0,0,0,.35); box-shadow: 0 12px 16px 3px rgba(0,0,0,.6)"></div>
+    <div style="position: absolute; inset: 0; background-size: 100% 100%; {{sheetStyle}}"></div>
+    <div class="print" style="position: absolute; left: 0; right: 0; top: 24px; text-align: center; font-size: 11px; letter-spacing: 3.2px; padding-left: 3px">NAVY HEADQUARTERS</div>
+    <div class="type" style="position: absolute; left: 0; right: 0; top: 43px; text-align: center; font-size: 12px">{{sheetHead}}</div>
+    <div style="position: absolute; left: 20px; right: 20px; top: 62px; height: 2px; border-top: 1.5px solid #2A1A10; border-bottom: 1px solid #2A1A10"></div>
+    <sc-for list="{{rows}}" as="rw" hint-placeholder-count="14">
+      <div style="position: absolute; left: 20px; width: 234px; height: 24px; {{rw.box}}">
+        <div class="type" style="position: absolute; left: 0; width: 20px; top: 7px; text-align: right; font-size: 12.5px; {{rw.ink}}">{{rw.rank}}</div>
+        <div style="position: absolute; left: 30px; right: 0; top: 17px; height: 0; border-top: 1.5px dotted rgba(42,26,16,.45); {{rw.lead}}"></div>
+        <div class="type" style="position: absolute; left: 30px; top: 7px; font-size: 12.5px; padding-right: 5px; {{rw.nameStyle}}">{{rw.name}}</div>
+        <div class="type" style="position: absolute; right: 0; top: 7px; font-size: 12.5px; padding-left: 5px; {{rw.valStyle}}">{{rw.val}}</div>
+        <div class="print" style="position: absolute; left: 0; right: 0; top: 9px; text-align: center; font-size: 9px; letter-spacing: 2.6px; {{rw.sepStyle}}">{{rw.sep}}</div>
+      </div>
+    </sc-for>
+    <div style="position: absolute; left: 6px; width: 262px; height: 27px; box-sizing: border-box; border: 2.5px solid #A3271C; border-radius: 50%; pointer-events: none; {{ringA}}"></div>
+    <div style="position: absolute; left: 9px; width: 258px; height: 25px; box-sizing: border-box; border: 1.5px solid #A3271C; border-radius: 50%; pointer-events: none; {{ringB}}"></div>
+    <div class="print" style="position: absolute; left: 118px; height: 26px; line-height: 26px; padding: 0 10px; font-size: 14px; letter-spacing: 3px; color: #A3271C; border: 3px solid #A3271C; border-radius: 5px; pointer-events: none; {{passStyle}}">PASSED</div>
+    <button class="sheetlink" aria-label="Earlier places" onClick="{{upTap}}" style="position: absolute; left: 20px; top: 430px; {{upStyle}}">higher up</button>
+    <button class="sheetlink" aria-label="Back to my line" onClick="{{backTap}}" style="position: absolute; left: 108px; top: 430px; {{backStyle}}">my line</button>
+    <button class="sheetlink" aria-label="Later places" onClick="{{downTap}}" style="position: absolute; right: 20px; top: 430px; {{downStyle}}">further down</button>
+    <div class="pin" style="left: 20px; top: 8px; background: radial-gradient(circle at 35% 30%, #F4DC9A, #C9A14A 55%, #6E5216)"></div>
+    <div class="pin" style="right: 20px; top: 8px; background: radial-gradient(circle at 35% 30%, #F4DC9A, #C9A14A 55%, #6E5216)"></div>
+  </div>
+  <!-- the thread from your poster to the line you have to pass -->
+  <div style="position: absolute; height: 0; border-top: 2px solid #A3271C; transform-origin: 0 50%; box-shadow: 0 3px 3px rgba(0,0,0,.5); pointer-events: none; {{threadStyle}}"></div>
+
+  <!-- the one piece of the game's own chrome: the way to climb -->
+  <button class="buy" aria-label="Demo: add to your number" onClick="{{demoTap}}" style="position: absolute; left: 1004px; top: 592px; width: 232px; height: 54px; z-index: 9; border-radius: 15px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 3px solid #2A1406; box-shadow: 0 5px 0 #7A4A08, 0 10px 18px rgba(0,0,0,.5); padding: 0">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1; letter-spacing: 1px">{{demoText}}</div>
+    <div style="font-size: 10.5px; font-weight: 800; margin-top: 3px; color: #4A2A06">{{demoSub}}</div>
+  </button>

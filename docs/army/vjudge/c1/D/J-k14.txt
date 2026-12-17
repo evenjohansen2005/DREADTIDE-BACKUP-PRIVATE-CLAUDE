@@ -1,0 +1,12 @@
+D05 | 2.3 | 4 | 5 | 5 | N | N | N | 3.7 the chest opens to a purple eye | 0.0-2.2 chest just sits there, text does nothing | make a chest that has teeth
+D06 | 7.3 | 4 | 5 | 6 | Y | N | Y | 5.8 the eyeball pops out of the chest | 0.0-0.4 fish just floats, nothing moves | everything looks back lol
+D07 | 5.6 | 5 | 6 | 6 | Y | N | Y | 3.3 "you can stand" circle pulses | 1.5-2.2 same spin, nothing new | how do u stand next to a black hole
+D08 | 9.2 | 7 | 7 | 7 | Y | Y | Y | 7.0 "BEHIND YOU" jump cut to the monster | 2.0-4.5 talking text, too slow | BEHIND YOU LOL
+D09 | 7.4 | 8 | 8 | 8 | Y | Y | Y | 0.0-1.9 numbers race up over the giant eye | 6.0-7.0 "I was fishing" stands still | 26 MILLION LUCK WHAT
+D01 | 5.8 | 5 | 6 | 6 | N | N | Y | 1.8 the white slash cuts the sea neck | 2.0-3.0 "today it is cut" holds on the same frame | WHOA SEA NECK
+D02 | 3.0 | 5 | 4 | 4 | N | N | Y | 1.8 the white slash cuts the sea neck | 2.0-3.0 no voice, same still scene | -
+D03 | 7.8 | 6 | 7 | 7 | Y | Y | Y | 4.7-5.7 "x7 hits" and the count drops 52 to 38 to 3 | 0.5-0.9 fighters stand still before the count | x7 HITS WOW
+D04 | 2.3 | 4 | 5 | 5 | N | N | N | 3.7 the chest opens to a purple eye | 0.0-2.2 chest just sits there, text does nothing | make a chest that has teeth
+TOP | D09 | the number race and glass shatter hit in under one second
+FIX | D05 | show the chest opening in the first second, not at 3.7 s
+NOTE | D04 has the same sheet and audio as D05 (scored the same). D02 has the same frames as D01 but almost no speech, so it scored lower.

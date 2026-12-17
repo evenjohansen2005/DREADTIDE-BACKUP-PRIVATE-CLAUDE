@@ -1,0 +1,347 @@
+[
+ {
+  "name": "fish_normal_swim",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 2,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 8,
+  "note": "normal sardine, faces RIGHT (flip for left); cells 0-1 of row 0"
+ },
+ {
+  "name": "fry_normal_swim",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 2,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 10,
+  "note": "normal small fry for the far layer; cells 2-3 of row 0"
+ },
+ {
+  "name": "fish_normal_leap",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 3,
+  "row": 0,
+  "col": 4,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 0,
+  "note": "normal leap poses rising / level / diving; cells 4-6 of row 0 (startFrame 4), pick by the arc slope"
+ },
+ {
+  "name": "fish_gold_swim",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 2,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 8,
+  "note": "gold sardine, faces RIGHT (flip for left); cells 0-1 of row 1"
+ },
+ {
+  "name": "fry_gold_swim",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 2,
+  "row": 1,
+  "col": 2,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 10,
+  "note": "gold small fry for the far layer; cells 2-3 of row 1"
+ },
+ {
+  "name": "fish_gold_leap",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 3,
+  "row": 1,
+  "col": 4,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 0,
+  "note": "gold leap poses rising / level / diving; cells 4-6 of row 1 (startFrame 4), pick by the arc slope"
+ },
+ {
+  "name": "fish_red_swim",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 2,
+  "row": 2,
+  "col": 0,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 8,
+  "note": "red sardine, faces RIGHT (flip for left); cells 0-1 of row 2"
+ },
+ {
+  "name": "fry_red_swim",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 2,
+  "row": 2,
+  "col": 2,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 10,
+  "note": "red small fry for the far layer; cells 2-3 of row 2"
+ },
+ {
+  "name": "fish_red_leap",
+  "file": "shoal_fish.png",
+  "frameW": 12,
+  "frameH": 12,
+  "frames": 3,
+  "row": 2,
+  "col": 4,
+  "anchor": [
+   6,
+   6
+  ],
+  "fps": 0,
+  "note": "red leap poses rising / level / diving; cells 4-6 of row 2 (startFrame 4), pick by the arc slope"
+ },
+ {
+  "name": "sparkle_gold",
+  "file": "shoal_sparkle.png",
+  "frameW": 7,
+  "frameH": 7,
+  "frames": 4,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   3,
+   3
+  ],
+  "fps": 12,
+  "note": "glint that pops on gold fish: play 0-1-2-3-2-1-0"
+ },
+ {
+  "name": "sparkle_red",
+  "file": "shoal_sparkle.png",
+  "frameW": 7,
+  "frameH": 7,
+  "frames": 4,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   3,
+   3
+  ],
+  "fps": 12,
+  "note": "ember glint for the red shoal"
+ },
+ {
+  "name": "whale_normal_swim",
+  "file": "shoal_whale.png",
+  "frameW": 88,
+  "frameH": 44,
+  "frames": 2,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   44,
+   26
+  ],
+  "fps": 3,
+  "note": "normal humpback, faces RIGHT; frames 0-1 = fluke up/down"
+ },
+ {
+  "name": "whale_normal_blow",
+  "file": "shoal_whale.png",
+  "frameW": 88,
+  "frameH": 44,
+  "frames": 1,
+  "row": 0,
+  "col": 2,
+  "anchor": [
+   44,
+   26
+  ],
+  "fps": 0,
+  "note": "normal humpback blowing a spout"
+ },
+ {
+  "name": "whale_gold_swim",
+  "file": "shoal_whale.png",
+  "frameW": 88,
+  "frameH": 44,
+  "frames": 2,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   44,
+   26
+  ],
+  "fps": 3,
+  "note": "gold humpback, faces RIGHT; frames 0-1 = fluke up/down"
+ },
+ {
+  "name": "whale_gold_blow",
+  "file": "shoal_whale.png",
+  "frameW": 88,
+  "frameH": 44,
+  "frames": 1,
+  "row": 1,
+  "col": 2,
+  "anchor": [
+   44,
+   26
+  ],
+  "fps": 0,
+  "note": "gold humpback blowing a spout"
+ },
+ {
+  "name": "whale_red_swim",
+  "file": "shoal_whale.png",
+  "frameW": 88,
+  "frameH": 44,
+  "frames": 2,
+  "row": 2,
+  "col": 0,
+  "anchor": [
+   44,
+   26
+  ],
+  "fps": 3,
+  "note": "red humpback, faces RIGHT; frames 0-1 = fluke up/down"
+ },
+ {
+  "name": "whale_red_blow",
+  "file": "shoal_whale.png",
+  "frameW": 88,
+  "frameH": 44,
+  "frames": 1,
+  "row": 2,
+  "col": 2,
+  "anchor": [
+   44,
+   26
+  ],
+  "fps": 0,
+  "note": "red humpback blowing a spout"
+ },
+ {
+  "name": "kraken_eye",
+  "file": "kraken_eye.png",
+  "frameW": 224,
+  "frameH": 144,
+  "frames": 6,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   112,
+   78
+  ],
+  "fps": 0,
+  "note": "THE PICK. The MYTHICAL guest: the kraken's RED eye opening inside the sea wall. Frames: 0 closed, 1 the crack (a burning seam), 2 opening, 3 OPEN (hold), 4 GLINT (pupil slams thin + star flare), 5 closing (heavy lid). Suggested: 0(300) 1(250) 2(120) 3(hold) 4(2 frames) 3 ... 5(150) 1(100) 0. Anchor = the iris centre; place at about (440,118) inside blood_wall frame 2. Water flows around it (animated per frame); the border melts into the wall palette."
+ },
+ {
+  "name": "kraken_eye_varB",
+  "file": "kraken_eye_varB.png",
+  "frameW": 224,
+  "frameH": 144,
+  "frames": 6,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   112,
+   78
+  ],
+  "fps": 0,
+  "note": "variation B (alternative iris). The MYTHICAL guest: the kraken's RED eye opening inside the sea wall. Frames: 0 closed, 1 the crack (a burning seam), 2 opening, 3 OPEN (hold), 4 GLINT (pupil slams thin + star flare), 5 closing (heavy lid). Suggested: 0(300) 1(250) 2(120) 3(hold) 4(2 frames) 3 ... 5(150) 1(100) 0. Anchor = the iris centre; place at about (440,118) inside blood_wall frame 2. Water flows around it (animated per frame); the border melts into the wall palette."
+ },
+ {
+  "name": "kraken_eye_varC",
+  "file": "kraken_eye_varC.png",
+  "frameW": 224,
+  "frameH": 144,
+  "frames": 6,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   112,
+   78
+  ],
+  "fps": 0,
+  "note": "variation C (alternative iris). The MYTHICAL guest: the kraken's RED eye opening inside the sea wall. Frames: 0 closed, 1 the crack (a burning seam), 2 opening, 3 OPEN (hold), 4 GLINT (pupil slams thin + star flare), 5 closing (heavy lid). Suggested: 0(300) 1(250) 2(120) 3(hold) 4(2 frames) 3 ... 5(150) 1(100) 0. Anchor = the iris centre; place at about (440,118) inside blood_wall frame 2. Water flows around it (animated per frame); the border melts into the wall palette."
+ },
+ {
+  "name": "kraken_arm_left",
+  "file": "kraken_arm.png",
+  "frameW": 136,
+  "frameH": 320,
+  "frames": 3,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   58,
+   320
+  ],
+  "fps": 0,
+  "note": "LEFT framing arm, poses rise / tall / coil (swap under a shake, or play 0-1-2 at 6 fps as it rises). Anchor = the root, place it at about (28, 380) so the rail and screen edge hide the root."
+ },
+ {
+  "name": "kraken_arm_right",
+  "file": "kraken_arm.png",
+  "frameW": 136,
+  "frameH": 320,
+  "frames": 3,
+  "row": 1,
+  "col": 0,
+  "anchor": [
+   77,
+   320
+  ],
+  "fps": 0,
+  "note": "RIGHT framing arm (natively lit, NOT a flip: the moon rim stays on the upper-left). Place the anchor at about (612, 380)."
+ },
+ {
+  "name": "kraken_shadow",
+  "file": "kraken_shadow.png",
+  "frameW": 360,
+  "frameH": 96,
+  "frames": 4,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   180,
+   48
+  ],
+  "fps": 6,
+  "note": "the body passing UNDER the red shoal, swimming LEFT (mantle first). Semi-transparent in 2 hard alpha steps: draw it UNDER the fish and over the sea; slide it right-to-left ~40 px/s. Faint red eye glint at the head."
+ }
+]

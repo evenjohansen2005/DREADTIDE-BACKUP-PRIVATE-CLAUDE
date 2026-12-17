@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bottom nav</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Main" style="width: 1280px; height: 80px; box-sizing: border-box; background: linear-gradient(180deg, #16243E, #0C1628); border-top: 3px solid #04070F; box-shadow: inset 0 1px 0 rgba(255,255,255,.1); display: flex; justify-content: center; align-items: stretch; gap: 4px; font-family: Figtree, system-ui, sans-serif; color: #C9D6EC">
+  <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+    <a href="{{it.href}}" aria-current="{{it.current}}" style="{{it.style}}">
+      <sc-if value="{{it.hasKey}}" hint-placeholder-val="{{ true }}">
+        <span style="position: absolute; top: 6px; right: 10px; font-size: 12px; font-weight: 900; color: #C9D6EC; background: #0A1222; border: 2px solid #2C4570; border-radius: 6px; padding: 0 5px; line-height: 16px">{{it.key}}</span>
+      </sc-if>
+      <sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}">
+        <span style="{{it.badgeStyle}}">{{it.badge}}</span>
+      </sc-if>
+      <sc-if value="{{it.hasIcon}}" hint-placeholder-val="{{ true }}">
+        <img src="{{it.icon}}" alt="" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5))">
+      </sc-if>
+      <sc-if value="{{it.isMore}}" hint-placeholder-val="{{ false }}">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="#3A5A8C" stroke="#0B1020" stroke-width="2.4"><rect x="4" y="4" width="11" height="11" rx="3"></rect><rect x="19" y="4" width="11" height="11" rx="3"></rect><rect x="4" y="19" width="11" height="11" rx="3"></rect><rect x="19" y="19" width="11" height="11" rx="3" fill="#FFC93F"></rect></g></svg>
+      </sc-if>
+      <span style="{{it.labelStyle}}">{{it.label}}</span>
+    </a>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","fight","jobs","rerolls","train","more"],"default":"home"},"$preview":{"width":1280,"height":80}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const stroke = "font-family:'Luckiest Guy',cursive;font-size:16px;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020;";
+    const accent = { fight: ['#FF8A8E', '#E83A40', 'rgba(232,58,64,.25)'] };
+    const defs = [
+      { id: 'home', label: 'HOME', key: '1', href: 'Main.dc.html', icon: '/_blob/cf2695699d1a8d1ed10239381eae7f5d' },
+      { id: 'fight', label: 'FIGHT', key: '2', href: 'SeaChart.dc.html', icon: '/_blob/3f0b560a2d8d36474ca72dbb32fcca5b' },
+      { id: 'jobs', label: 'JOBS', key: '3', href: 'Jobs.dc.html', icon: '/_blob/6fd91faa489a348f2b8587faf22464ab' },
+      { id: 'rerolls', label: 'REROLLS', key: '4', href: 'Rerolls.dc.html', icon: '/_blob/4e457654b0d4c283809e9190df467ba6', badge: '3' },
+      { id: 'train', label: 'TRAIN', key: '5', href: 'Train.dc.html', icon: '/_blob/6759e5fd6547729b64d5e09ed48a4af5' },
+      { id: 'more', label: 'MORE', key: '', href: 'More.dc.html', dot: true },
+    ];
+    const items = defs.map(d => {
+      const on = d.id === active;
+      const [fg, bar, glow] = accent[d.id] || ['#FFD45C', '#FFC93F', 'rgba(255,196,64,.22)'];
+      return {
+        href: d.href, label: d.label, key: d.key, icon: d.icon,
+        hasKey: !!d.key, hasIcon: !!d.icon, isMore: d.id === 'more',
+        current: on ? 'page' : 'false',
+        hasBadge: !!d.badge || !!d.dot, badge: d.badge || '',
+        badgeStyle: d.dot
+          ? 'position:absolute;top:8px;right:30px;width:12px;height:12px;border-radius:50%;background:#FFC93F;border:2px solid #04070F'
+          : 'position:absolute;top:6px;left:28px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#FFC93F;border:2px solid #04070F;color:#2A1E14;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center',
+        style: 'position:relative;width:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;' +
+          (on ? `background:linear-gradient(180deg,${glow},rgba(0,0,0,0));border-top:4px solid ${bar};margin-top:-3px` : ''),
+        labelStyle: stroke + 'color:' + (on ? fg : '#C9D6EC'),
+      };
+    });
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

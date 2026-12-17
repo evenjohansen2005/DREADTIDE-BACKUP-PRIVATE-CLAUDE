@@ -1,0 +1,11 @@
+SLICE 42: the real fight page (slice2) + picks part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/a-defeat.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/a-strip-dash.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/a-strip-heavy.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/a-strip-skill.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-rest.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-stage1.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-stage2.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/slice2/b1-stage3.png

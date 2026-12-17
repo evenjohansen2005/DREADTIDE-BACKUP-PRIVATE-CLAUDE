@@ -1,0 +1,80 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.35)}.soft:active{transform:scale(.94)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the hall of names. No 3D canvas on this board -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: 100% 100%; {{bgStyle}}"></div>
+  <!-- three alcoves, three boards: the lit one is the one you are reading -->
+  <sc-for list="{{alcoves}}" as="a" hint-placeholder-count="3">
+    <div style="position: absolute; top: 96px; width: 230px; height: 350px; margin-left: -115px; border-radius: 115px 115px 8px 8px; mix-blend-mode: screen; pointer-events: none; {{a.glow}}"></div>
+    <button class="soft" aria-label="Read this board" onClick="{{a.tap}}" style="position: absolute; top: 108px; width: 176px; height: 34px; margin-left: -88px; border-radius: 10px; font-family: 'Luckiest Guy', cursive; font-size: 15px; letter-spacing: 1px; {{a.style}}">{{a.name}}</button>
+  </sc-for>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: linear-gradient(180deg, rgba(4,5,12,.55), rgba(4,5,12,0) 14%, rgba(4,5,12,0) 72%, rgba(4,5,12,.7)); pointer-events: none"></div>
+
+  <div style="position: absolute; left: 24px; top: 12px; pointer-events: none">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; letter-spacing: 2px; color: #FFE7A0; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill">THE HALL OF NAMES</div>
+    <div style="font-size: 13.5px; font-weight: 800; color: #FFF3D0; margin-top: 2px; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E">{{seasonText}}</div>
+  </div>
+  <div style="position: absolute; left: 960px; top: 16px; width: 302px; text-align: right; font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 700; color: #C9D6EC; text-shadow: 0 1px 6px #05060E; pointer-events: none">{{refreshText}}</div>
+
+  <!-- the three at the top, on the steps -->
+  <sc-for list="{{top}}" as="p" hint-placeholder-count="3">
+    <div style="position: absolute; pointer-events: none; {{p.style}}">
+      <div style="position: absolute; left: 10%; right: 10%; bottom: -4%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.75), rgba(0,0,0,0) 70%)"></div>
+      <div style="position: absolute; inset: 0; background-repeat: no-repeat; {{p.fig}}"></div>
+      <div style="position: absolute; left: 50%; top: 101%; width: 176px; margin-left: -88px; padding: 6px 0 7px; border-radius: 10px; box-sizing: border-box; text-align: center; {{p.plate}}">
+        <div style="font-family: Michroma, sans-serif; font-size: 7px; letter-spacing: 2px; font-weight: 700; {{p.tierStyle}}">{{p.tier}}</div>
+        <div style="font-family: 'Luckiest Guy', cursive; font-size: 15px; line-height: 1; letter-spacing: .5px; margin-top: 3px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px">{{p.name}}</div>
+        <div style="font-family: 'Luckiest Guy', cursive; font-size: 19px; line-height: 1; letter-spacing: .5px; margin-top: 3px; white-space: nowrap; {{p.valStyle}}">{{p.val}}</div>
+      </div>
+    </div>
+  </sc-for>
+  <div style="position: absolute; width: 58px; height: 44px; background-repeat: no-repeat; background-size: 406px 116px; background-position: -290px 0; filter: drop-shadow(0 0 12px rgba(255,200,80,.9)); pointer-events: none; {{crownStyle}}"></div>
+
+  <!-- the rest of the wall, twelve at a time -->
+  <div style="position: absolute; left: 20px; top: 152px; width: 318px; height: 488px; border-radius: 16px; box-sizing: border-box; background: rgba(6,8,18,.84); border: 1.5px solid rgba(255,196,64,.4); backdrop-filter: blur(5px)">
+    <div style="position: absolute; left: 16px; top: 12px; font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1; letter-spacing: 1px; color: #FFE7A0">{{listTitle}}</div>
+    <button class="soft" aria-label="Higher places" onClick="{{upTap}}" style="position: absolute; right: 52px; top: 7px; width: 34px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.07); color: #FFE7A0; border: 1.5px solid rgba(255,196,64,.5); font-size: 13px; {{upStyle}}">&#9650;</button>
+    <button class="soft" aria-label="Lower places" onClick="{{downTap}}" style="position: absolute; right: 12px; top: 7px; width: 34px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.07); color: #FFE7A0; border: 1.5px solid rgba(255,196,64,.5); font-size: 13px; {{downStyle}}">&#9660;</button>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+      <div style="position: absolute; left: 10px; width: 298px; height: 33px; border-radius: 8px; box-sizing: border-box; {{r.style}}">
+        <div style="position: absolute; left: 8px; top: 7px; width: 30px; font-family: 'Luckiest Guy', cursive; font-size: 16px; line-height: 1.2; {{r.rankStyle}}">{{r.rank}}</div>
+        <div style="position: absolute; left: 44px; top: 4px; font-family: 'Luckiest Guy', cursive; font-size: 13.5px; line-height: 1; letter-spacing: .3px; color: #fff; white-space: nowrap">{{r.name}}</div>
+        <div style="position: absolute; left: 44px; top: 19px; font-family: Michroma, sans-serif; font-size: 6.5px; letter-spacing: 1.5px; font-weight: 700; {{r.tierStyle}}">{{r.tier}}</div>
+        <div style="position: absolute; right: 10px; top: 8px; font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 700; color: #FFE7A0">{{r.val}}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- your climb: the two above you, you, the two behind you -->
+  <div style="position: absolute; left: 944px; top: 152px; width: 318px; height: 488px; border-radius: 16px; box-sizing: border-box; background: rgba(6,8,18,.84); border: 1.5px solid rgba(255,196,64,.55); backdrop-filter: blur(5px)">
+    <div style="position: absolute; left: 16px; top: 12px; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2.5px; font-weight: 700; color: #A9BBDB">YOUR CLIMB</div>
+    <div style="position: absolute; left: 16px; top: 26px; font-family: 'Luckiest Guy', cursive; font-size: 46px; line-height: 1; letter-spacing: 1px; color: #FFE7A0; transform-origin: 0 60%; {{meStyle}}">{{meRank}}</div>
+    <div style="position: absolute; right: 16px; top: 30px; text-align: right"><div style="font-family: Michroma, sans-serif; font-size: 7px; letter-spacing: 2px; font-weight: 700; {{meTierStyle}}">{{meTier}}</div><div style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1; margin-top: 4px; color: #fff">{{meVal}}</div></div>
+    <div style="position: absolute; left: 16px; top: 80px; right: 16px; height: 36px; font-size: 13px; font-weight: 800; line-height: 1.3; color: #FFF3D0">{{gapText}}</div>
+    <div style="position: absolute; left: 16px; top: 120px; width: 286px; height: 8px; border-radius: 4px; background: rgba(160,185,230,.2)"><div style="height: 8px; border-radius: 4px; background: linear-gradient(90deg, #FFB428, #FFE27A); {{gapBar}}"></div></div>
+    <sc-for list="{{climb}}" as="q" hint-placeholder-count="5">
+      <div style="position: absolute; left: 12px; width: 294px; height: 46px; border-radius: 10px; box-sizing: border-box; {{q.style}}">
+        <div style="position: absolute; left: 10px; top: 12px; width: 40px; font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; {{q.rankStyle}}">{{q.rank}}</div>
+        <div style="position: absolute; left: 56px; top: 8px; font-family: 'Luckiest Guy', cursive; font-size: 15px; line-height: 1; letter-spacing: .3px; white-space: nowrap; {{q.nameStyle}}">{{q.name}}</div>
+        <div style="position: absolute; left: 56px; top: 27px; font-size: 10.5px; font-weight: 800; white-space: nowrap; {{q.noteStyle}}">{{q.note}}</div>
+        <div style="position: absolute; right: 10px; top: 14px; font-family: 'Roboto Mono', monospace; font-size: 14px; font-weight: 700; color: #FFE7A0">{{q.val}}</div>
+      </div>
+    </sc-for>
+    <button class="buy" aria-label="Demo: earn more" onClick="{{demoTap}}" style="position: absolute; left: 16px; bottom: 14px; width: 286px; height: 44px; border-radius: 12px; background: rgba(10,14,30,.9); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.55); font-family: 'Luckiest Guy', cursive; font-size: 14px; line-height: 1; letter-spacing: .5px">{{demoText}}<div style="font-family: Michroma, sans-serif; font-size: 6.5px; letter-spacing: 1.5px; font-weight: 700; margin-top: 4px; color: #8FA0C2">DEMO: THE GAME HAS NO SUCH BUTTON</div></button>
+  </div>
+
+  <!-- the moment you pass someone -->
+  <div style="position: absolute; left: 340px; top: 572px; width: 600px; text-align: center; pointer-events: none; {{passStyle}}">
+    <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 4px; font-weight: 700; color: #FFE7A0; text-shadow: 0 1px 6px #05060E">YOU PASSED</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 40px; line-height: 1; letter-spacing: 2px; margin-top: 3px; color: #fff; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill; text-shadow: 0 0 30px rgba(255,180,40,.9)">{{passName}}</div>
+  </div>

@@ -1,0 +1,49 @@
+PERSONA: TikTok growth strategist for small game studios. CONTEXT: FULL (goal: win followers before launch with organic posts).
+
+B04 (8.2 s)
+Works: a clear single image (a black hole with a teal ring on a ship deck), a dry deadpan voice, a "Fine." beat at 4.4 s with a shake and a flash, and an explosion pay-off into the DREAD TIDE card at 7.25 s. It is a decent joke.
+Does not work: the first 2 s are one static picture with captions swapping (CALAMITY CHEST at 0.1 s, OPENED at 1.0 s). "Calamity chest" means nothing to a cold viewer, there is no motion and no question. The deck background is the dullest of the three black-hole versions, so the visual does not match the line "a small black hole".
+Lost interest: 1.0 s (the caption swap is the only change). Follows: low, it is a one-liner with no series tag and no reason to come back.
+
+B05 (13.4 s)
+Works: this is the best format in the pack. It is a reply to a comment ("make a chest that never stops upgrading"), tagged "Testing your Roblox game ideas #1". That is a repeatable series with a built-in return reason, and the viewer's own idea gets used. The chest is already moving in the first frames, and the voice promises a payoff ("Common, rare, legendary, mythical. Okay, stop. It did not stop."). The ladder is readable on screen and the luck counter keeps climbing, which holds retention to the end. The ending asks for comments ("Comment the next idea") and then shows the logo. That is the only real CTA in the pack, and it feeds the next episode.
+Does not work: the first 0.5 s is a washed-out flash with a tiny chest and a lot of small text, and the comment card is hard to read on a phone. The ladder (3.0-7.0 s) is fast but you cannot read the numbers. There is a dead stretch around 10.8-12.5 s where the numbers have stopped.
+Lost interest: none before 10.5 s; a casual viewer leaves near 11.5 s. Follows: yes, because of the series plus the comment hook.
+
+B06 (15.3 s)
+Works: a score counting up to 99999 in the first second is a strong, simple hook (hook of the "big number"). The structure then goes to comedy: crew screamed, sky screamed, the fish did not scream, "the fish is just looking at me". The fish with the side eye is the best character moment in the pack and the thing a viewer would quote in comments.
+Does not work: at 4.0-5.0 s the picture jumps to a bright daytime crew line-up that has nothing to do with the fireworks scene, so it reads as a cut to a different video. The voice and the picture are out of sync at 0.5-2.8 s (the captions keep repeating "NINETY-NINE THOUSAND" while the number is already on screen). At 15.3 s it is too long for this much content, and the last 4.5 s are only the end card.
+Lost interest: 6.5 s (the sky scene fades out and the fish scene is slow to start). Follows: maybe; the fish makes it a character but nothing says "more of this".
+
+B07 (13.6 s)
+Works: "10 skills in one turn. Let's see if the boss survives." is a clear promise with a countdown on the screen (1/10 to 10/10) and real game footage with a health bar and a rising damage number (600, 999, 7200, 12800, 99999). The shot sequence changes colour every 0.3 s, which is high energy. The glass-shatter sound plus "Okay, the boss did not survive." is a good deadpan ending, and the boss visibly crumbles, so the viewer gets the answer they were promised.
+Does not work: at 0.1 s the first frame is a blank white-out; the "TEN SKILLS. ONE TURN." caption covers the character. The skills go by too fast to read, so a viewer cannot tell them apart. The last 5 s are the logo card, which is too long (the video loses 1/3 of its length to a card nobody needs after 2 s).
+Lost interest: none; the viewer leaves at 9.0 s on the logo. Follows: yes for gameplay fans; this is the one that shows the game plays itself.
+
+B08 (11.1 s)
+Works: "Rating Every Boss #2" is another series tag, and the Black Sun Whale is the most striking image in the pack (a black sun behind a glowing whale). The hook line "It ate the moon" is good and short. "Can't rate that. ??/10" is a clean punchline with a comment bait: people will argue the rating.
+Does not work: there is no gameplay at all, so it sells art, not a game. There is no ask, such as "which boss next?", and the 0.0 s frame has a tiny caption on a dark picture. Between 5.5 and 10.1 s the glass-shatter noise runs on with no new information.
+Lost interest: 5.5 s (the joke has landed; the rest is the card). Follows: medium; the series label is a good move.
+
+B09 (8.8 s)
+Works: the red eye opening in the first 0.3 s is a real thumb-stopper, and the luck number racing from x3,518 to x36,366 in 1 s fits "The sea gave me 26 million luck". The cut to the final chest and the line "I was fishing." is a good small joke and a real reason for the whole thing.
+Does not work: the middle (1.1-3.0 s) is dark and muddled; it is not clear what the number is. The chest screen at 3.5-4.5 s is crowded, and the weapon reveal at 4.5 s is under 1 s. A viewer has no idea what game this is until the logo at 7.25 s.
+Lost interest: 3.0 s (the screen goes black with only a dim red gem). Follows: medium.
+
+B01 (8.8 s)
+Works: the chest shrinks into a spinning teal spiral that then becomes a black hole; it is motion from frame 1, which is much better than B04 for the hook. "The Calamity" at 0.1 s is slammed in. The black hole grows to fill the screen between 2.0 and 5.0 s, which makes the line "a small black hole" funny because it is not small.
+Does not work: "The Calamity" and "Chest opened" are lore words, not hooks. The audio is the same as B04, so it is a repeat, not a new idea. The jump from the black hole to a cluttered chest screen (5.25 s) loses the energy.
+Lost interest: 5.25 s. Follows: low-medium. B01 and B02 look the same on the sheet and differ only in a few tenths of a second of sound timing; post only one.
+
+B02 (8.8 s)
+Same pictures as B01 frame for frame; the glass-shatter runs 3 s (5.74-8.74 s) with the explosion right at the end, so the finish is quieter than B01. Verdict: no real difference, and the explosion lands later and weaker than in B01 or B04. Lost interest: 5.25 s as in B01. Follows: low. Drop it.
+
+B03 (8.3 s)
+Works: a weapon on a spinning sunburst is a clean, readable image; the quick 0.5-1.0 s flash through weapons ("49 weapons") is a nice hint of depth. "Grade S" at 5.96 s is a payoff for the people who know what grades are.
+Does not work: the voice line "The great wave, it looked at me and said my name" runs almost 5 s over a mostly still picture of a sword, with a cut to an eye at 2.0-3.0 s that does not explain anything. No stakes, no number, no question. The weapon is shown without the weapon being used.
+Lost interest: 2.0 s. Follows: low. It is a nice item card, not a TikTok.
+
+OVERALL (max 150 words)
+Best three: B05 (series, comment reply, a counter that keeps climbing, and the only call to action), B07 (a promise, a visible countdown, real gameplay, a deadpan payoff), B06 (a number hook plus the side-eye fish).
+Biggest problems: (1) 3-5 s of every video is a logo card, so a third of the length is dead; cut it to 1.5 s. (2) Hooks use lore words ("calamity", "great wave") that mean nothing to a cold viewer; use a number, a danger or a question. (3) Four of nine are near-copies (B01, B02, B04, B09 pattern), and only B05 and B08 carry a series tag.
+Make next: "Testing your Roblox game ideas #2" from a real comment, plus gameplay of boss fights with a clear ask ("which boss next?"). Pin the Discord link.

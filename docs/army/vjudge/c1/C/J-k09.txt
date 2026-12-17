@@ -1,0 +1,21 @@
+PERSONA: 14-year-old girl. Hates fake "play now" game ads. Likes indie pixel art. Follows small devs. CONTEXT: NONE.
+
+C09 | 7.2 | 6 | 5 | 5 | N | N | N | 0.0 the giant red eye with a multiplier ticking up | 6.0-7.2 "I was fishing" sits still on a static frame | -
+C01 | 5.6 | 7 | 7 | 7 | N | N | N | 1.0 "did the chest just move?" then the tentacles wake up | 2.0-3.8 "don't touch it" holds on the same frame | wait the chest is alive lol
+C02 | 3.9 | 7 | 6 | 5 | N | N | N | 0.0-1.5 same chest hook, text is clear | no spoken voice, only Italian background noise, so the joke doesn't land | -
+C03 | END | 6 | 8 | 8 | Y | N | N | 3.2 "wait." then 5.7 "that's its mom" reveal | 9.5-11.5 the "a roblox game coming soon" card kills the laugh | no way its mom lmaooo
+C04 | 3.6 | 5 | 5 | 4 | N | N | N | 2.0 the close-up eye looking at me | 3.4-4.7 same stationary fish while the caption repeats | -
+C05 | 4.0 | 6 | 5 | 5 | N | N | N | 0.0-0.4 the huge eye fish opens the video | 4.0-5.5 static fish, the caption repeats, nothing happens | -
+C06 | 1.0 | 4 | 7 | 6 | Y | N | N | 3.5 the crate has an eye, green text pops | 0.0-1.0 the line lowers and nothing moves | the crate has an EYE
+C07 | 5.6 | 7 | 7 | 7 | N | N | N | 1.1 the pearl pops out of the chest | 4.5-5.7 same eyeball and "pull it anyway" text, slow | -
+C08 | 8.0 | 7 | 6 | 7 | N | N | N | 1.0-1.9 the screen cracks like glass, damage numbers fly | 2.8-4.0 "behind the crack" text drags, the sea eye is still | that eye is creepy in a good way
+
+TOP | C03 | the goldfish reveal and "that's its mom" joke land in under 6 seconds
+TOP | C01 | "did the chest just move?" is a strong, funny first second
+TOP | C03 | the video makes you want to share it, ends on the Dread Tide card
+
+FIX | C03 | cut the "a roblox game coming soon" card and end on the mom reveal
+FIX | C06 | start the video on the eye reveal instead of the slow line drop
+FIX | C04 | add motion to the fish in the first 2 seconds, it sits still
+
+OVERALL | Best: C03, C01, C08 (C03 has the best joke, C01 the best hook, C08 the best pixel art and sense of a game). Biggest problems: the ad card at the end of almost every video ("a roblox game", "coming soon", "discord in bio") reads like an ad to me; too many videos hold one still frame for 1-2 seconds; C02 has no voice, so it does not work.

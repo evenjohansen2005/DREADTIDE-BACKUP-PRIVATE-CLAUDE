@@ -1,0 +1,190 @@
+{
+ "kind": "boss2tap",
+ "dur": 29.882,
+ "clicks": 8,
+ "shots": 3,
+ "errs": [],
+ "fps": 59.98719499553842,
+ "final": {
+  "mode": "reward",
+  "island": 2,
+  "kills": 10,
+  "total": 0,
+  "clock": 29.91,
+  "hero": {
+   "hp": 1000,
+   "max": 1000,
+   "atk": 100
+  },
+  "foe": {
+   "id": "leviathan",
+   "boss": true,
+   "hp": 0,
+   "max": 4600,
+   "state": "fight",
+   "phase": 2,
+   "bounty": 120000
+  },
+  "white": false,
+  "tell": false,
+  "superReady": false,
+  "gauge": 7,
+  "rally": null,
+  "hold": false,
+  "card": "reward",
+  "went": null,
+  "stats": {
+   "beli": 120000,
+   "taps": 8,
+   "parries": 6,
+   "supers": 2,
+   "tapSupers": 2,
+   "duds": 0,
+   "hitsTaken": 0,
+   "crew": 0,
+   "killClock": []
+  },
+  "bossTime": 24.22,
+  "bossTimes": [
+   24.223949999999963
+  ],
+  "lost": 0,
+  "speed": 1,
+  "beli": 2620000,
+  "next": false,
+  "opt": {
+   "hud": "A",
+   "tell": "D",
+   "pay": "C"
+  },
+  "warm": 0,
+  "peopleErrors": []
+ },
+ "ev": [
+  {
+   "t": 0.36,
+   "type": "start",
+   "x": "intro"
+  },
+  {
+   "t": 4.42,
+   "type": "mode:boss",
+   "x": "leviathan"
+  },
+  {
+   "t": 6.56,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 6.98,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 9.95,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 11.53,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 11.85,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 12.34,
+   "type": "mode:turn",
+   "x": "leviathan"
+  },
+  {
+   "t": 15.26,
+   "type": "mode:boss",
+   "x": "leviathan"
+  },
+  {
+   "t": 15.26,
+   "type": "phase2",
+   "x": null
+  },
+  {
+   "t": 15.69,
+   "type": "superTapped",
+   "x": null
+  },
+  {
+   "t": 17.87,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 18.24,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 20.82,
+   "type": "mode:rally",
+   "x": "leviathan"
+  },
+  {
+   "t": 20.82,
+   "type": "rallyBall",
+   "x": 0
+  },
+  {
+   "t": 22.49,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 22.68,
+   "type": "rallyBall",
+   "x": 1
+  },
+  {
+   "t": 23.92,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 24.1,
+   "type": "rallyBall",
+   "x": 2
+  },
+  {
+   "t": 25.07,
+   "type": "parry",
+   "x": null
+  },
+  {
+   "t": 25.33,
+   "type": "mode:finish",
+   "x": "leviathan"
+  },
+  {
+   "t": 27.25,
+   "type": "mode:reward",
+   "x": "leviathan"
+  },
+  {
+   "t": 27.25,
+   "type": "card",
+   "x": "reward"
+  },
+  {
+   "t": 27.25,
+   "type": "bossEnd",
+   "x": {
+    "mode": "reward",
+    "bossTime": 24.22,
+    "hero": 1000,
+    "heroMax": 1000
+   }
+  }
+ ]
+}

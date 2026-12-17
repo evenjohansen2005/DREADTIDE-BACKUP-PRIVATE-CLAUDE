@@ -1,0 +1,521 @@
+{
+ "clicks": 60,
+ "dead": [],
+ "answers": [
+  {
+   "name": "MODES opens",
+   "ok": true,
+   "ms": 85
+  },
+  {
+   "name": "mode story (locked)",
+   "ok": true,
+   "ms": 68
+  },
+  {
+   "name": "mode horde (locked)",
+   "ok": true,
+   "ms": 51
+  },
+  {
+   "name": "mode bossrush (locked)",
+   "ok": true,
+   "ms": 17
+  },
+  {
+   "name": "mode endless closes",
+   "ok": true,
+   "ms": 15
+  },
+  {
+   "name": "MODES opens again",
+   "ok": true,
+   "ms": 38
+  },
+  {
+   "name": "X closes",
+   "ok": true,
+   "ms": 40
+  },
+  {
+   "name": "MODES opens again",
+   "ok": true,
+   "ms": 7
+  },
+  {
+   "name": "outside closes",
+   "ok": true,
+   "ms": 16
+  },
+  {
+   "name": "MODES opens again",
+   "ok": true,
+   "ms": 34
+  },
+  {
+   "name": "PAUSE on",
+   "ok": true,
+   "ms": 17
+  },
+  {
+   "name": "PLAY (pause off)",
+   "ok": true,
+   "ms": 14
+  },
+  {
+   "name": "STATS opens",
+   "ok": true,
+   "ms": 13
+  },
+  {
+   "name": "STATS X closes",
+   "ok": true,
+   "ms": 5
+  },
+  {
+   "name": "STATS opens again",
+   "ok": true,
+   "ms": 10
+  },
+  {
+   "name": "STATS chip closes",
+   "ok": true,
+   "ms": 4
+  },
+  {
+   "name": "SETTINGS opens",
+   "ok": true,
+   "ms": 14
+  },
+  {
+   "name": "drag master",
+   "ok": true
+  },
+  {
+   "name": "drag music",
+   "ok": true
+  },
+  {
+   "name": "drag sfx",
+   "ok": true
+  },
+  {
+   "name": "mute on",
+   "ok": true,
+   "ms": 75
+  },
+  {
+   "name": "mute off",
+   "ok": true,
+   "ms": 61
+  },
+  {
+   "name": "mute on again",
+   "ok": true,
+   "ms": 65
+  },
+  {
+   "name": "switch shake",
+   "ok": true,
+   "ms": 71
+  },
+  {
+   "name": "switch numbers",
+   "ok": true,
+   "ms": 63
+  },
+  {
+   "name": "code field focus",
+   "ok": true,
+   "ms": 65
+  },
+  {
+   "name": "CLAIM",
+   "ok": true,
+   "ms": 15
+  },
+  {
+   "name": "SETTINGS X closes",
+   "ok": true,
+   "ms": 7
+  },
+  {
+   "name": "SETTINGS opens again",
+   "ok": true,
+   "ms": 17
+  },
+  {
+   "name": "captain chip opens",
+   "ok": true,
+   "ms": 18
+  },
+  {
+   "name": "swatch hair 1",
+   "ok": true,
+   "ms": 30
+  },
+  {
+   "name": "swatch hair 2",
+   "ok": true,
+   "ms": 17
+  },
+  {
+   "name": "swatch hair 3",
+   "ok": true,
+   "ms": 18
+  },
+  {
+   "name": "swatch hair 4",
+   "ok": true,
+   "ms": 17
+  },
+  {
+   "name": "swatch hair 5",
+   "ok": true,
+   "ms": 49
+  },
+  {
+   "name": "swatch hair 0",
+   "ok": true,
+   "ms": 15
+  },
+  {
+   "name": "swatch skin 1",
+   "ok": true,
+   "ms": 37
+  },
+  {
+   "name": "swatch skin 2",
+   "ok": true,
+   "ms": 15
+  },
+  {
+   "name": "swatch skin 3",
+   "ok": true,
+   "ms": 50
+  },
+  {
+   "name": "swatch skin 4",
+   "ok": true,
+   "ms": 65
+  },
+  {
+   "name": "swatch skin 5",
+   "ok": true,
+   "ms": 14
+  },
+  {
+   "name": "swatch skin 0",
+   "ok": true,
+   "ms": 18
+  },
+  {
+   "name": "swatch shirt 1",
+   "ok": true,
+   "ms": 16
+  },
+  {
+   "name": "swatch shirt 2",
+   "ok": true,
+   "ms": 19
+  },
+  {
+   "name": "swatch shirt 3",
+   "ok": true,
+   "ms": 29
+  },
+  {
+   "name": "swatch shirt 4",
+   "ok": true,
+   "ms": 15
+  },
+  {
+   "name": "swatch shirt 5",
+   "ok": true,
+   "ms": 52
+  },
+  {
+   "name": "swatch shirt 0",
+   "ok": true,
+   "ms": 19
+  },
+  {
+   "name": "swatch scarf 1",
+   "ok": true,
+   "ms": 13
+  },
+  {
+   "name": "swatch scarf 2",
+   "ok": true,
+   "ms": 14
+  },
+  {
+   "name": "swatch scarf 3",
+   "ok": true,
+   "ms": 14
+  },
+  {
+   "name": "swatch scarf 4",
+   "ok": true,
+   "ms": 17
+  },
+  {
+   "name": "swatch scarf 5",
+   "ok": true,
+   "ms": 13
+  },
+  {
+   "name": "swatch scarf 0",
+   "ok": true,
+   "ms": 13
+  },
+  {
+   "name": "swatch hair-4",
+   "ok": true,
+   "ms": 15
+  },
+  {
+   "name": "swatch shirt-2",
+   "ok": true,
+   "ms": 13
+  },
+  {
+   "name": "swatch scarf-2",
+   "ok": true,
+   "ms": 13
+  },
+  {
+   "name": "DONE closes",
+   "ok": true,
+   "ms": 17
+  }
+ ],
+ "bestLine": "BEST WAVE 1",
+ "escapeCloses": true,
+ "pauseFreezes": 0.016000000000000014,
+ "stats": {
+  "dps": 76,
+  "kills": 9,
+  "dealt": 2874,
+  "taken": 567,
+  "big": 300,
+  "skills": 5
+ },
+ "chipText": "76",
+ "statsPanel": [
+  "TIME0:32",
+  "KILLS9",
+  "DAMAGE DEALT3,095",
+  "DAMAGE TAKEN567",
+  "BIGGEST HIT300",
+  "SKILLS USED5"
+ ],
+ "crewJobs": [
+  "GUNNER",
+  "HEAL 7s"
+ ],
+ "settings": {
+  "before": {
+   "master": 70,
+   "music": 50,
+   "sfx": 80,
+   "shake": true,
+   "numbers": true
+  },
+  "after": {
+   "master": 25,
+   "music": 90,
+   "sfx": 55,
+   "shake": false,
+   "numbers": false
+  },
+  "events": [
+   "slice-volume",
+   "slice-volume",
+   "slice-volume",
+   "slice-mute",
+   "slice-mute",
+   "slice-mute",
+   "slice-opts",
+   "slice-opts"
+  ]
+ },
+ "codeValue": "PIRATE123GOLD",
+ "gapUnchangedByTyping": true,
+ "msgGone": true,
+ "rows": [
+  "HAIR",
+  "SKIN",
+  "SHIRT",
+  "SCARF"
+ ],
+ "failedFamilies": [],
+ "families": {
+  "hair": {
+   "base": 0.503921568627451,
+   "lo": -0.19019607843137254,
+   "hi": 0.14901960784313728,
+   "steps": 3
+  },
+  "skin": {
+   "base": 0.7333333333333334,
+   "lo": -0.20392156862745103,
+   "hi": 0.08039215686274503,
+   "steps": 3
+  },
+  "shirt": {
+   "base": 0.8980392156862744,
+   "lo": -0.25098039215686274,
+   "hi": 0.02941176470588247,
+   "steps": 3
+  },
+  "scarf": {
+   "base": 0.37254901960784315,
+   "lo": -0.1411764705882353,
+   "hi": 0.18823529411764706,
+   "steps": 3
+  }
+ },
+ "look": {
+  "hair": 4,
+  "skin": 0,
+  "shirt": 2,
+  "scarf": 2
+ },
+ "realNext": false,
+ "intent": {
+  "on": true,
+  "name": "NEXT:SLAM",
+  "fill": "35.2%"
+ },
+ "intentFlash": "rgb(255, 60, 110)",
+ "geom": {
+  "pieces": {
+   "modes": {
+    "x": 556,
+    "y": 84,
+    "w": 168,
+    "h": 30
+   },
+   "intent": {
+    "x": 728,
+    "y": 86,
+    "w": 316,
+    "h": 26
+   },
+   "gear": {
+    "x": 944,
+    "y": 8,
+    "w": 116,
+    "h": 60
+   },
+   "settingsPanel": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "pause": {
+    "x": 250,
+    "y": 8,
+    "w": 96,
+    "h": 60
+   },
+   "stats": {
+    "x": 1072,
+    "y": 84,
+    "w": 196,
+    "h": 28
+   },
+   "statsPanel": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "crew0": {
+    "x": 8,
+    "y": 548,
+    "w": 137,
+    "h": 34
+   },
+   "crew1": {
+    "x": 151,
+    "y": 548,
+    "w": 137,
+    "h": 34
+   },
+   "modesPanel": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "customPanel": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "h-rib": {
+    "x": 440,
+    "y": 120,
+    "w": 400,
+    "h": 36
+   },
+   "h-warn": {
+    "x": 344,
+    "y": 120,
+    "w": 592,
+    "h": 38
+   }
+  },
+  "inBand": [],
+  "overlaps": [],
+  "cards": [
+   {
+    "x": 306,
+    "y": 520,
+    "w": 230,
+    "h": 118
+   },
+   {
+    "x": 548,
+    "y": 520,
+    "w": 230,
+    "h": 118
+   },
+   {
+    "x": 790,
+    "y": 520,
+    "w": 230,
+    "h": 118
+   },
+   {
+    "x": 1032,
+    "y": 519,
+    "w": 230,
+    "h": 118
+   }
+  ],
+  "hp": {
+   "x": 8,
+   "y": 586,
+   "w": 280,
+   "h": 52
+  },
+  "offStage": []
+ },
+ "clipped": [],
+ "loopErrors": [],
+ "bad": {
+  "pageerror": 0,
+  "console": 0,
+  "failed": 0,
+  "list": {
+   "pageerror": [],
+   "console": [],
+   "failed": []
+  }
+ }
+}

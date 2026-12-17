@@ -1,0 +1,27 @@
+v4 r4 F vs E: resolve 957 ms, first different frame 966.7 ms OK
+v4 r4 E vs D: resolve 1656 ms, first different frame 1666.7 ms OK
+v4 r4 D vs C: resolve 2418 ms, first different frame 2433.3 ms OK
+v4 r4 C vs B: resolve 3242 ms, first different frame 3250.0 ms OK
+v4 r4 B vs A: resolve 4128 ms, first different frame 4133.3 ms OK
+v4 r4 A vs S: resolve 5077 ms, first different frame 5083.3 ms OK
+v4 r6 F vs E: resolve 982 ms, first different frame 983.3 ms OK
+v4 r6 E vs D: resolve 1710 ms, first different frame 1716.7 ms OK
+v4 r6 D vs C: resolve 2504 ms, first different frame 2516.7 ms OK
+v4 r6 C vs B: resolve 3364 ms, first different frame 3366.7 ms OK
+v4 r6 B vs A: resolve 4290 ms, first different frame 4300.0 ms OK
+v4 r6 A vs S: resolve 5282 ms, first different frame 5283.3 ms OK
+v5 r4 F vs E: resolve 1099 ms, first different frame 1100.0 ms OK
+v5 r4 E vs D: resolve 1875 ms, first different frame 1883.3 ms OK
+v5 r4 D vs C: resolve 2698 ms, first different frame 2700.0 ms OK
+v5 r4 C vs B: resolve 3568 ms, first different frame 3583.3 ms OK
+v5 r4 B vs A: resolve 4484 ms, first different frame 4500.0 ms OK
+v5 r4 A vs S: resolve 5447 ms, first different frame 5450.0 ms OK
+v5 r6 F vs E: resolve 1128 ms, first different frame 1133.3 ms OK
+v5 r6 E vs D: resolve 1936 ms, first different frame 1950.0 ms OK
+v5 r6 D vs C: resolve 2793 ms, first different frame 2800.0 ms OK
+v5 r6 C vs B: resolve 3700 ms, first different frame 3716.7 ms OK
+v5 r6 B vs A: resolve 4656 ms, first different frame 4666.7 ms OK
+v5 r6 A vs S: resolve 5662 ms, first different frame 5666.7 ms OK
+60 pairs, 0 bad, 0 errors []
+
+[exited with code 0]

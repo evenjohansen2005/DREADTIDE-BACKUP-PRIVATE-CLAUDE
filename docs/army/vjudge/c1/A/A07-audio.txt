@@ -1,0 +1,8 @@
+A07: length 11.2 s; loudness I:         -15.0 LUFS Peak:       -3.1 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.14- 1.24 s: The Damned Galleon.
+ 1.26- 1.48 s: Great boat.
+ 3.56- 4.22 s: Green fire.
+ 4.52- 5.26 s: It shot at me.
+ 6.04- 6.84 s: 8 out of 10.
+ 6.86- 9.80 s: [explosion]

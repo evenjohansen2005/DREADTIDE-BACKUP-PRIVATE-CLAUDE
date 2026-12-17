@@ -1,0 +1,12 @@
+A01 | 2.6 | 6 | 4 | 5 | N | N | N | 1.2 whale slides in from the side | 0.3-1.9 same glowing eye and same words again and again, nothing moves | -
+A02 | 2.4 | 6 | 4 | 4 | N | N | N | 0.0 whale ship already in frame, big and dark | 0.5-2.0 eclipse eye with the same caption repeated, boring | whale is a ship lol
+A03 | 3.3 | 6 | 5 | 6 | N | N | N | 0.1-1.5 moon gets eaten by a black circle | 1.1-3.3 rumbling sound with the same two words, then the eye pops up and nothing happens | the moon is gone?? wait
+A04 | 6.5 | 3 | 4 | 5 | Y | N | Y | 2.5-3.8 DO NOT TURN AROUND in red, creepy | 0.0-2.0 green skull ship and the same words, dark and slow | they are waving lmaooo
+A05 | 3.6 | 6 | 5 | 6 | Y | Y | Y | 0.0-0.3 red swirl door with silhouettes fighting | 2.0-3.5 NOT ON THE MAP and NOBODY BUILT IT repeated over a door | 1,111 2,222 numbers!!
+A06 | 3.6 | 6 | 5 | 5 | N | N | Y | 0.0-0.3 same red swirl door with silhouettes | 2.0-3.5 same door and same words as A05, feels like a copy | seen this already
+A07 | 6.0 | 4 | 6 | 5 | N | N | Y | 1.0-2.0 BIG BOAT. text on a still green boss | 0.0-1.0 dark grey and the boss just sits there, text barely moves | green fire lol
+A08 | 8.2 | 6 | 6 | 6 | N | N | Y | 1.0-1.2 red eye opens, big and scary | 8.2-12.9 Dread Tide logo sits there with COMING SOON for ages | please stop looking at me lmaooo
+A09 | 7.4 | 8 | 7 | 7 | Y | Y | Y | 0.0-0.7 numbers count up super fast over the eye | 6.0-7.2 I WAS FISHING on the same frame for over a second | 26 MILLION LUCK WHAT
+TOP | A09 | the counter races up under a giant eye, instant brainrot energy
+TOP | A05 | silhouettes, a locked door and damage numbers pay off the mystery
+FIX | A09 | cut the I WAS FISHING hold and end on the chest explosion instead

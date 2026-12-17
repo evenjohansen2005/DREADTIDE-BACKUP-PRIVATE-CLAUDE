@@ -1,0 +1,7 @@
+A02: length 8.1 s; loudness I:         -15.5 LUFS Peak:       -1.1 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.22- 3.00 s: Okay, the Eclipse Whale just showed up.
+ 3.16- 4.10 s: Nobody look up.
+ 5.40- 5.88 s: Too late.
+ 5.90- 8.02 s: [glass shatters]
+ 8.08- 8.08 s: [explosion]

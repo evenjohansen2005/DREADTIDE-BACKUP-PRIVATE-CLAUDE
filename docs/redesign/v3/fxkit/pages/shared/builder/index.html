@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BUILDER: the dressing room</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; background: #0b0f1c; height: 100%; display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: 'Jersey 25', monospace; color: #f3eee0; user-select: none; }
+#scene { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; }
+.b { position: absolute; box-sizing: border-box; background: #2a1c12; border: 4px solid #0e0906; box-shadow: inset 0 4px 0 #5a3c22, inset 0 -4px 0 #1a100a; color: #f3eee0; font: 24px 'Jersey 25', monospace; padding: 0 10px; height: 40px; line-height: 30px; cursor: pointer; white-space: nowrap; text-align: center; }
+.b:hover { background: #3a2818; } .b.on { background: #6a4a22; box-shadow: inset 0 4px 0 #b98a3a, inset 0 -4px 0 #3a2410; }
+#items { position: absolute; left: 0; top: 548px; width: 1280px; height: 92px; display: flex; gap: 4px; padding: 0 8px; box-sizing: border-box; align-items: center; }
+#items .it { position: relative; flex: 1 1 0; min-width: 0; height: 84px; box-sizing: border-box; background: #2a1c12; border: 4px solid #0e0906; cursor: pointer; overflow: hidden; }
+#items .it canvas { position: absolute; left: 2px; top: 2px; image-rendering: pixelated; }
+#items .it span { position: absolute; left: 70px; right: 2px; top: 6px; font-size: 21px; line-height: 21px; white-space: normal; }
+#items .it.on { background: #5a3e1e; } #items .it:hover { background: #3a2818; }
+#tabs { position: absolute; left: 8px; top: 504px; display: flex; gap: 4px; } #tabs .b, #anims .b, #who .b { position: static; }
+#anims { position: absolute; right: 8px; top: 64px; display: flex; gap: 4px; } #who { position: absolute; left: 8px; top: 64px; display: flex; gap: 4px; }
+#who2 { position: absolute; left: 8px; top: 108px; display: flex; gap: 4px; } #who2 .b { position: static; }
+#foeb { position: absolute; right: 8px; top: 108px; display: flex; gap: 4px; } #foeb .b { position: static; }
+#tag { position: absolute; left: 0; width: 1280px; top: 156px; text-align: center; font-size: 30px; text-shadow: 4px 4px 0 #0b0f1c; pointer-events: none; }
+</style></head><body>
+<div id="stage"><canvas id="scene" width="320" height="180"></canvas><div id="tag"></div>
+<div id="who"></div><div id="who2"></div><div id="anims"></div><div id="tabs"></div><div id="foeb"></div><div id="items"></div></div>
+<script src="maker.js"></script><script src="stamps.js"></script><script src="art.js"></script><script src="rig.js"></script><script src="pd_art.js"></script><script src="data.js"></script><script src="boss.js"></script><script src="room.js"></script>
+</body></html>

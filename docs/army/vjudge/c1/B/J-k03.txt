@@ -1,0 +1,11 @@
+B03 | 4.2 | 5 | 5 | 5 | N | N | N | 2.0-2.9 the giant eye opens, that is sick | 0.0-1.5 no numbers, just a wiggly sword | -
+B04 | 1.6 | 2 | 3 | 3 | N | N | N | 4.8 the explosion, finally something moves | 0.0-1.9 nothing moves, the chest just sits there | -
+B05 | END | 7 | 8 | 8 | Y | Y | Y | 9.2 "26 million?" with the number racing from x1 to x26M | 0.0-0.8 the tiny chat box is unreadable | how do i get 26 million luck
+B06 | 8.4 | 7 | 7 | 6 | N | N | Y | 0.8-1.6 the 99999 counter and Skyfire Salute | 8.4-10.3 the fish just stares, no payoff | -
+B07 | END | 8 | 8 | 8 | Y | Y | Y | 1.0-3.7 the damage climbs 640 to 12800 | 9.0-10.5 the Dread Tide logo just sits there | ten skills in one turn?? 293k
+B08 | 3.0 | 5 | 6 | 6 | N | Y | Y | 2.0-2.5 the eye opens on the whale, good | 0.0-1.9 a static whale for two seconds | -
+B09 | END | 9 | 8 | 8 | Y | Y | Y | 0.0-2.8 the multiplier counts up to 3 million | 6.0-8.8 the Dread Tide logo is pure ad | 26 million luck from a sea monster??
+B01 | 4.5 | 6 | 5 | 6 | N | N | Y | 5.2-6.0 the numbers climb to 26,021,529 | 2.0-4.5 the black hole sits still for ages | -
+B02 | 4.5 | 6 | 5 | 5 | N | N | Y | 5.2-6.0 the numbers climb to 26,021,529 | 2.0-4.5 same black hole, the logo is cut off at 8.0 | -
+TOP | B09 | the multiplier counts to 3 million in 3 seconds, big numbers hook at once
+FIX | B04 | show a number exploding in the first second, not a chest sitting still

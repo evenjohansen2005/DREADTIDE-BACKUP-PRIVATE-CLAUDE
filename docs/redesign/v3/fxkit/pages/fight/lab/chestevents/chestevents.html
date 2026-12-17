@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CHEST EVENTS (brief 124)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#0B0A14;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#bar{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;gap:4px;align-items:stretch;justify-content:center;padding:0 6px 4px;box-sizing:border-box;flex-wrap:nowrap}
+#bar button{font:inherit;font-size:18px;line-height:1;padding:0 8px 2px;background:#1A1830;color:#F4ECD8;border:3px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer}
+#bar button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -3px #E07A10,inset 0 2px #FFF0A8}
+#bar .sep{width:8px}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas><div id="bar"></div></div>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../chest/chests.js"></script>
+<script src="../chest/evo/genome.js"></script><script src="../chest/evo/chestgen.js"></script><script src="../chest/evo/chestbig.js"></script>
+<script src="chestevents.js"></script>
+<script>
+/* CHEST EVENTS lab page (brief 124). The fight deck (chest/deck-*.png, read-only) as a 640 x 360 art canvas.
+   GAME size: the whole art canvas at 2x, chests.js GOLD B (50 x 31 art px) on the deck. REVEAL size: a 320 x 180 window of the same art canvas
+   at 4x (a whole-scene camera push), with the CHESTBIG gold B bake (82 x 57 art px) to prove the aura layers sit on ANY chest bitmap.
+   Plays: the event's intro (its cause), then its aura, looping. URL: ?ev=thunder|...|stackA|stackB&size=game|reveal&chest=gold|regular|big&t=ms (a still).
+   window.CE = { ready(), render(spec), sil(spec), auraArt(spec), boxes } for the shoot scripts. */
+(function () {
+  var Q = new URLSearchParams(location.search), V = document.getElementById('view'), g = V.getContext('2d'); g.imageSmoothingEnabled = false;
+  var art = document.createElement('canvas'); art.width = 640; art.height = 360; var a = art.getContext('2d'); a.imageSmoothingEnabled = false;
+  var IMG = {}, n = 0; ['sky', 'ship', 'us', 'deck'].forEach(function (k) { var im = new Image(); im.onload = function () { n++; }; im.src = '../chest/deck-' + k + '.png'; IMG[k] = im; });
+  var STACKS = { stackA: ['thunder', 'festive'], stackB: ['sunken', 'moonlit'] };
+  var NAMES = { stackA: 'THUNDERSTRUCK + FESTIVE', stackB: 'SUNKEN + MOONLIT' };
+  /* ---- chest bitmaps ---- */
+  function crop(c) { var x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+    for (var y = 0; y < c.height; y++) for (var i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 0) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    var o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, -x0, -y0); return o; }
+  function fromChests(type, take) {   // the pixel chest WITHOUT its idle glow (a proxy drops the additive glow fills) and without its floor shadow
+    var c = document.createElement('canvas'); c.width = 160; c.height = 120; var x = c.getContext('2d');
+    var P = new Proxy(x, { get: function (o, k) { if (k === 'fillRect' || k === 'drawImage') return function () { if (o.globalCompositeOperation === 'lighter') return; return o[k].apply(o, arguments); }; var v = o[k]; return typeof v === 'function' ? v.bind(o) : v; }, set: function (o, k, v) { o[k] = v; return true; } });
+    CHESTS.draw(P, type, take, 80, 100, 1 / 6, 0, 'closed', { noShadow: true }); return crop(c); }
+  function fromBig(wg, hg) { var i = GENOME.seedNames.indexOf('gold B'), G = GENOME.parse(GENOME.seeds[i]); if (wg !== undefined) G.w = wg; if (hg !== undefined) G.h = hg; var B = CHESTBIG.bake(G), c = document.createElement('canvas'); c.width = B.cv.width; c.height = B.cv.height; c.getContext('2d').drawImage(B.cv, 0, 0); return crop(c); }
+  var CH = {}, GROW = [];
+  function chest(k) { if (CH[k]) return CH[k]; if (k === 'gold') CH[k] = fromChests('gold', 'B'); else if (k === 'regular') CH[k] = fromChests('regular', 'A'); else if (k === 'big') CH[k] = fromBig(); else if (/^grow\d$/.test(k)) CH[k] = fromBig([0, 4, 8, 12, 16][+k[4]], [1, 2, 3, 4, 5][+k[4]]); return CH[k]; }
+  /* ---- the scene and the box ---- */
+  var CX = 250;
+  function scene(top) { return { top: top, horizon: 156, rail: 199, deckTop: 222, back: function (c) { c.drawImage(IMG.sky, 0, 0); }, mid: function (c) { c.drawImage(IMG.ship, 0, 0); c.drawImage(IMG.us, 0, 0); }, front: function (c) { c.drawImage(IMG.deck, 0, 0); } }; }
+  function boxFor(spec) {
+    var size = spec.size || 'game', ck = spec.chest || (size === 'reveal' ? 'big' : 'gold'), img = chest(ck), floor = size === 'reveal' ? 284 : 290;
+    var win = size === 'reveal' ? { x: CX - 160, y: 118, w: 320, h: 180, k: 4 } : { x: 0, y: 0, w: 640, h: 360, k: 2 };
+    return { box: { x: CX - Math.round(img.width / 2), y: floor - img.height, w: img.width, h: img.height, img: img, scene: scene(win.y) }, win: win };
+  }
+  function evList(ev) { return STACKS[ev] || ev; }
+  function introMs(ev) { var L = evList(ev); return Array.isArray(L) ? 0 : CHEV.byId[L].ms; }
+  /* ---- one frame: spec = { ev, t, size, chest, mode: 'auto'|'aura', hud } ---- */
+  var lastLuck = {}, punchAt = {};
+  function render(spec) {
+    var ev = spec.ev || 'thunder', L = evList(ev), t = spec.t || 0, B = boxFor(spec), box = B.box, W = B.win, r;
+    a.setTransform(1, 0, 0, 1, 0, 0); a.globalAlpha = 1; a.globalCompositeOperation = 'source-over'; a.clearRect(0, 0, 640, 360);
+    if (Array.isArray(L) || spec.mode === 'aura') { box.scene.back(a); box.scene.mid(a); box.scene.front(a); var p = CHEV.aura(a, L, t, box); r = { dx: p.dx, dy: p.dy, luck: CHEV.luckOf(L) }; }
+    else r = CHEV.intro(a, L, t, box);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(art, W.x, W.y, W.w, W.h, 0, 0, 1280, 720);
+    if (spec.hud !== false) hud(ev, r.luck, t, spec);
+    r.box = { x: (box.x - W.x) * W.k, y: (box.y - W.y) * W.k, w: box.w * W.k, h: box.h * W.k }; r.win = W; r.chestH = box.h; r.share = box.h / W.h;
+    return r;
+  }
+  /* the placeholder luck meter: a pill at the top; the number punches when it changes; the event's name confirms it AFTER the jump */
+  function hud(ev, luck, t, spec) {
+    var key = ev + '/' + (spec.size || 'game'); if (lastLuck[key] !== luck) { punchAt[key] = t; lastLuck[key] = luck; }
+    var L = evList(ev), first = Array.isArray(L) ? null : CHEV.byId[L], jumpT = first ? first.hits[0] + 200 : -1e9, since = t - (punchAt[key] || -1e9);
+    if (first) since = (function () { var last = -1e9; first.hits.forEach(function (h) { if (t >= h + 200) last = h + 200; }); return t - last; })();
+    var pk = since >= 0 && since < 160 ? 1 + 0.35 * (1 - since / 160) : 1, txt = 'LUCK x' + luck;
+    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = Math.round(40 * pk) + "px 'Jersey 25'";
+    var w = g.measureText(txt).width + 36; g.fillStyle = 'rgba(11,10,20,0.78)'; g.fillRect(640 - w / 2, 18, w, 52); g.fillStyle = '#0B0A14'; g.fillRect(640 - w / 2, 66, w, 4);
+    g.lineWidth = 6; g.strokeStyle = '#0B0A14'; g.strokeText(txt, 640, 44); g.fillStyle = luck > 1 ? (first ? first.col : '#F4ECD8') : '#F4ECD8'; g.fillText(txt, 640, 44);
+    var name = Array.isArray(L) ? NAMES[ev] : first.name, show = Array.isArray(L) || t >= jumpT;
+    if (show) { g.font = "28px 'Jersey 25'"; g.lineWidth = 5; g.strokeText(name, 640, 92); g.fillStyle = '#F4ECD8'; g.fillText(name, 640, 92); }
+    g.restore();
+  }
+  /* ---- the silhouette test: the share of the chest's own outline pixels still visible after the aura's FRONT layers ---- */
+  var sc = document.createElement('canvas'); sc.width = 640; sc.height = 360; var sx = sc.getContext('2d');
+  function sil(spec) {
+    var ev = spec.ev, L = evList(ev), B = boxFor(spec).box, Q = CHEV.analyze(B.img), P = CHEV.poseOf(L, spec.t);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, 640, 360);
+    var X = B.x + P.dx, Y = B.y + P.dy; sx.drawImage(B.img, X, Y); CHEV._layers(L, spec.t, B, 'front')(sx); CHEV.outline(sx, B, P); CHEV._layers(L, spec.t, B, 'over')(sx);
+    var d = sx.getImageData(0, 0, 640, 360).data, cd = Q.data, ok = 0;
+    var hid = []; Q.perim.forEach(function (p) { var i = ((Y + p[1]) * 640 + X + p[0]) * 4, j = (p[1] * Q.w + p[0]) * 4; if (Math.abs(d[i] - cd[j]) + Math.abs(d[i + 1] - cd[j + 1]) + Math.abs(d[i + 2] - cd[j + 2]) < 30) ok++; else hid.push(p); });
+    return { hidden: spec.debug ? hid : undefined, share: ok / Q.perim.length, n: Q.perim.length, bands: Q.bands.length, metal: Q.metal.length };
+  }
+  /* ---- the aura art alone (no scene, no chest) at art resolution: for pixlint ---- */
+  function auraArt(spec) { var L = evList(spec.ev), B = boxFor(spec).box; sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, 640, 360); CHEV._layers(L, spec.t, B, 'front')(sx); CHEV._layers(L, spec.t, B, 'over')(sx);
+    var x0 = B.x - 30, y0 = B.y - 40; var o = document.createElement('canvas'); o.width = B.w + 60; o.height = B.h + 60; o.getContext('2d').drawImage(sc, -x0, -y0); return o.toDataURL('image/png'); }
+  /* ---- live play: the intro, then 3 s of aura, looping ---- */
+  var cur = { ev: Q.get('ev') || 'thunder', size: Q.get('size') || 'game', chest: Q.get('chest') || null }, still = Q.has('t') ? +Q.get('t') : null, t0 = performance.now(), ready = false;
+  function restart() { t0 = performance.now(); lastLuck = {}; }
+  var bar = document.getElementById('bar');
+  CHEV.ids.concat(['stackA', 'stackB']).forEach(function (id) { var b = document.createElement('button'); b.textContent = id === 'stackA' ? 'THUNDER+FESTIVE' : id === 'stackB' ? 'SUNKEN+MOON' : CHEV.byId[id].name; b.dataset.ev = id; b.onclick = function () { cur.ev = id; restart(); sync(); }; bar.appendChild(b); });
+  var sep = document.createElement('div'); sep.className = 'sep'; bar.appendChild(sep);
+  ['game', 'reveal'].forEach(function (z) { var b = document.createElement('button'); b.textContent = z === 'game' ? 'GAME 2x' : 'REVEAL 4x'; b.dataset.sz = z; b.onclick = function () { cur.size = z; restart(); sync(); }; bar.appendChild(b); });
+  function sync() { bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.ev === cur.ev || b.dataset.sz === cur.size); }); }
+  sync();
+  function loop(now) {
+    if (ready) { var t = still !== null ? still : now - t0, ms = introMs(cur.ev), per = ms + 3000; if (still === null && t > per) { restart(); t = 0; }
+      render({ ev: cur.ev, t: t, size: cur.size, chest: cur.chest || undefined }); }
+    requestAnimationFrame(loop);
+  }
+  (document.fonts ? document.fonts.load("40px 'Jersey 25'") : Promise.resolve()).then(function () { var w = setInterval(function () { if (n === 4) { clearInterval(w); ['gold', 'regular', 'big'].forEach(chest); for (var i = 0; i < 5; i++) chest('grow' + i); ready = true; } }, 30); });
+  requestAnimationFrame(loop);
+  window.CE = { ready: function () { return ready; }, render: function (s) { still = -1; return render(s); }, sil: sil, auraArt: auraArt, stacks: STACKS, introMs: introMs,
+    sizes: function () { var o = {}; ['gold', 'regular', 'big', 'grow0', 'grow1', 'grow2', 'grow3', 'grow4'].forEach(function (k) { var c = chest(k); o[k] = [c.width, c.height]; }); return o; },
+    frame: function () { return V.toDataURL('image/png'); }, stop: function () { still = 0; ready = false; } };
+})();
+</script></body></html>

@@ -1,0 +1,100 @@
+G14-03 | 7 | Y | big number, suggestion joke
+G03-35 | 5 | N | two numbers, meh
+G16-31 | 6 | Y | fruit, "no, you" funny
+G19-09 | 5 | Y | Reel it IN is try-hard
+G14-48 | 5 | N | calm chest is funny, unclear
+G03-48 | 5 | N | eclipse cool, TTS slow
+G20-40 | 5 | N | scroll bait, cook joke ok
+G17-38 | 6 | Y | awkward stare, suspense
+G04-41 | 3 | N | logo, boring
+G19-40 | 6 | Y | captain face, panic funny
+G15-27 | 3 | N | boring quiz
+G08-03 | 6 | Y | bilge joke, tier list
+G18-14 | 4 | N | tiny secret, small
+G14-22 | 3 | N | rod comparison, boring
+G12-26 | 4 | N | satisfying, nothing funny
+G02-17 | 7 | Y | lost a leg, funny story
+G02-31 | 7 | Y | boat on chin, absurd
+G07-35 | 5 | N | door story, meh
+G05-36 | 5 | N | monster needs no light, creepy-ish
+G19-21 | 6 | Y | slow blink is funny
+G14-45 | 4 | N | logo, boring
+G11-33 | 6 | Y | meme, fish stares
+G18-45 | 4 | N | weak mix
+G10-27 | 4 | N | vague teaser
+G07-13 | 5 | N | rating joke ok
+G15-10 | 5 | N | quiet, clever-ish
+G19-18 | 6 | Y | captain sits, funny
+G19-45 | 6 | Y | creepy-funny bubble
+G11-10 | 8 | Y | sandwich caught kraken, absurd
+G13-46 | 7 | Y | whale eats sun, meme
+G08-19 | 6 | Y | ranked boarders, funny lines
+G01-23 | 5 | N | fish paying me, ok
+G18-01 | 7 | Y | rubber duck warden, funny leak
+G20-06 | 7 | Y | chest narrator, funny
+G05-22 | 3 | N | dev-log, boring
+G15-37 | 4 | N | vague
+G16-48 | 6 | Y | report card, funny
+G12-01 | 4 | N | lid bounce, nothing to say
+G17-11 | 7 | Y | boarders roast you, funny
+G10-21 | 2 | N | boring quest
+G12-31 | 3 | N | no words, nothing
+G17-15 | 5 | N | creepy, meh
+G13-34 | 6 | Y | face does not flinch, funny clash
+G03-50 | 4 | N | luck number weird
+G16-34 | 6 | Y | rules, crying, kraken pop
+G04-45 | 6 | Y | fast montage, nice
+G15-11 | 4 | N | pause dare, cringe-ish
+G07-34 | 5 | N | calm rain nice, slow
+G03-34 | 5 | N | cracked screen, meh
+G13-33 | 5 | N | try-yourself, cringe
+G13-50 | 4 | N | roasting, confusing
+G03-30 | 5 | N | tier list again
+G14-47 | 6 | Y | fish fly out, big
+G08-34 | 6 | Y | chest escalation, black screen
+G09-26 | 4 | N | dev-log, mild
+G11-37 | 7 | Y | quiet crate, absurd
+G16-20 | 7 | Y | crab explodes, funny
+G05-43 | 5 | N | guess game, ok
+G04-11 | 4 | N | confusing
+G12-25 | 4 | N | bell loop, nothing
+G01-15 | 7 | Y | slow clam, funny
+G02-43 | 5 | N | tea shelf, cute
+G10-15 | 3 | N | begging for comments
+G09-14 | 4 | N | progress, meh
+G20-42 | 4 | N | question bait
+G01-29 | 5 | N | whisper secret, ok
+G18-37 | 4 | N | oil trail, meh
+G16-49 | 5 | N | bug joke, ok
+G15-36 | 5 | N | game show, ok
+G13-18 | 7 | Y | creepy lantern face, funny
+G19-22 | 6 | Y | awkward crew silence, funny
+G18-02 | 5 | N | creepy teaser
+G20-33 | 5 | N | blink-twice try-hard
+G03-20 | 6 | Y | luck rant, good
+G20-32 | 7 | Y | not my lawyer, funny
+G04-43 | 4 | N | fish keeps swimming, meh
+G03-29 | 5 | N | dice pick side, ok
+G09-16 | 5 | N | sad fish joke
+G11-05 | 6 | Y | testing roblox, funny spin
+G19-50 | 5 | N | sad-happy ending, ok
+G18-22 | 5 | N | economy joke
+G18-03 | 5 | N | creepy rule
+G14-01 | 6 | Y | skill hype, boarders drop
+G04-07 | 4 | N | rate, no words, meh
+G17-45 | 7 | Y | logo says not yet, funny
+G02-37 | 7 | Y | regret speedrun, funny
+G09-13 | 4 | N | fake-out, meh
+G10-06 | 5 | N | boot joke, comment bait
+G16-46 | 7 | Y | bug chaos, funny
+G05-03 | 5 | N | creepy eye
+G05-35 | 6 | Y | skeleton hand, weird
+G06-36 | 6 | Y | stomps please, funny
+G17-10 | 4 | N | long story
+G18-27 | 6 | Y | negative pearls, funny
+G12-32 | 4 | N | ASMR, nothing
+G11-47 | 6 | Y | gossip pearl, funny
+G07-49 | 5 | N | bad choice joke, ok
+G15-30 | 4 | N | pause bait
+G06-37 | 6 | Y | fast montage, faster joke
+G11-18 | 5 | N | chest no respect, ok

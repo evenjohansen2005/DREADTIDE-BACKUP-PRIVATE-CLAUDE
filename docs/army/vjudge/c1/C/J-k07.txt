@@ -1,0 +1,20 @@
+PERSONA: 13-year-old girl, plays Pet Simulator 99, collector, loves shiny/rainbow variants and showing off rare things. CONTEXT: FULL.
+ORDER: C07 C08 C09 C01 C02 C03 C04 C05 C06
+
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+C07 | 1.2 | 4 | 6 | 5 | N | N | N | 2.4 the pearl eye looks back at you | 0.0-1.2 the chest sits still while OPENED THE CHEST repeats | -
+C08 | 7.9 | 6 | 7 | 6 | Y | N | Y | 0.8-1.6 the cracks spread like real glass with damage numbers | 8.0-12.5 the DREAD TIDE logo sits still for 4 s | the eye is watching you
+C09 | END | 8 | 8 | 8 | Y | Y | Y | 0.0-1.9 the luck number climbs from x3,518 to x1,469,625 | 6.0-7.0 I was fishing over a still eye | 26 million luck how
+C01 | 2.0 | 5 | 6 | 5 | N | N | N | 4.2-5.2 the chest breathes and OKAY turns red | 0.0-1.0 the chest does nothing while DID THE CHEST repeats | is it a mimic lol
+C02 | 2.0 | 5 | 6 | 4 | N | N | N | 6.0-7.0 red DEFINITELY BREATHING over the tentacles | 2.9-7.0 no voice, only background noise (audio labels are Italian) | -
+C03 | END | 7 | 8 | 8 | Y | Y | Y | 5.5-6.0 the huge mom fish eye shows up | 0.8-1.6 the same goldfish sits with the same caption | thats so funny, wait its mom
+C04 | 3.2 | 4 | 5 | 5 | N | N | N | 1.7-1.9 the fish turns and the big eye shows | 0.0-1.5 the fish just swims in place | -
+C05 | 3.2 | 6 | 5 | 5 | N | N | N | 0.0-0.4 the huge close-up eye | 0.5-1.6 I CAUGHT A GOLD FISH repeats with nothing moving | -
+C06 | 1.0 | 3 | 6 | 6 | Y | N | Y | 3.6-4.0 the crate sprouts a green eye with green text | 0.0-1.1 dark water and one thin line while LOWERED THE LINE shows | the crate has an eye lol
+
+TOP | C09 | the luck number counting up grabs you and reads as pure Pet Sim luck
+FIX | C09 | cut the 1 s fishing caption hold so the chest payoff lands sooner
+
+OVERALL NOTES (as a 13-year-old collector):
+- The videos with a number, a creature or a reveal I can show off (C09, C03, C06) keep me. Ones where the picture sits still for a second (C01, C02, C07, C04) make me swipe.
+- C02 has no voice and Italian audio labels. It looks like a copy of C01 and I would not rewatch it.

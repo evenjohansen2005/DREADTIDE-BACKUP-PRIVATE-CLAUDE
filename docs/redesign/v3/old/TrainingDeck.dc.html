@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training: the training deck</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}.buy:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.96)}
+.card{transition:transform .2s cubic-bezier(.2,1.7,.4,1)}.card:hover{transform:translateY(-6px)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+@keyframes zone{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(var(--d));opacity:1}}
+@keyframes pour{to{background-position:0 16px}}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
+@keyframes floatUp{0%{transform:translateY(10px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(-70px) scale(1);opacity:0}}
+@keyframes drift{from{transform:translate(-30px,-10px)}to{transform:translate(30px,14px)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes pulseG{0%,100%{box-shadow:0 6px 0 #4A2C04,0 0 0 0 rgba(255,196,64,.6)}50%{box-shadow:0 6px 0 #4A2C04,0 0 0 16px rgba(255,196,64,0)}}
+</style>
+</helmet>
+<div onMouseMove="{{move}}" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(1100px 760px at 26% 50%, #182C52 0%, #0C1424 55%, #05080F 100%); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <div style="position: absolute; left: -60px; top: 60px; width: 760px; height: 600px; {{aura}}; animation: drift 24s ease-in-out infinite alternate"></div>
+  <div style="position: absolute; inset: 0; {{skyShift}}">
+    <sc-for list="{{sky}}" as="s" hint-placeholder-count="30"><div style="{{s.style}}"></div></sc-for>
+  </div>
+
+  <!-- header: the same power equation as the star chart -->
+  <div style="position: absolute; left: 28px; top: 12px; display: flex; flex-direction: column; animation: drop .45s cubic-bezier(.2,1.4,.4,1) both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #8FA3C6">TRAINING</span>
+    <h1 style="margin: 0; font-family: 'Luckiest Guy', cursive; font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: 1px; color: #FFC440; -webkit-text-stroke: 3px #2A1406; paint-order: stroke fill">TRAINING DECK</h1>
+  </div>
+  <div style="position: absolute; left: 330px; top: 14px; display: flex; align-items: center; gap: 8px; animation: drop .45s cubic-bezier(.2,1.4,.4,1) .08s both">
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(10,18,34,.8); border: 1.5px solid rgba(120,150,200,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #8FA3C6">BUILD</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #DCE4F0">×6.20</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(40,28,6,.86); border: 1.5px solid #FFC440; {{trainChip}}"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #FFE7A0">TRAINING</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #FFC440">×{{trainText}}</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(10,18,34,.8); border: 1.5px solid rgba(120,150,200,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #8FA3C6">LEGACY</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #DCE4F0">×1.69</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">=</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 16px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,196,64,.26), rgba(255,196,64,.08)); border: 1.5px solid rgba(255,196,64,.7)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #FFE7A0">YOUR POWER</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1.05; color: #FFFFFF; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">×{{powerText}}</span></div>
+  </div>
+
+  <!-- ============ your body: what training actually changes ============ -->
+  <div style="position: absolute; left: 28px; top: 92px; width: 272px; height: 540px; box-sizing: border-box; padding: 16px 18px; border-radius: 20px; background: linear-gradient(180deg, rgba(14,24,46,.88), rgba(9,15,30,.92)); border: 1.5px solid rgba(120,150,200,.38); display: flex; flex-direction: column; align-items: center; gap: 10px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .2s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #8FA3C6">YOUR BODY</span>
+    <div style="position: relative; width: 130px; height: 200px; flex: none">
+      <div style="position: absolute; left: 0; top: 0; width: 130px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, rgba(40,200,210,.16), rgba(40,200,210,0))"></div>
+      <span style="position: absolute; left: 47px; top: 6px; width: 36px; height: 34px; border-radius: 6px; {{partHead}}"></span>
+      <span style="position: absolute; left: 34px; top: 44px; width: 62px; height: 70px; border-radius: 6px; {{partChest}}"></span>
+      <span style="position: absolute; left: 12px; top: 44px; width: 19px; height: 72px; border-radius: 6px; {{partArm}}"></span>
+      <span style="position: absolute; left: 99px; top: 44px; width: 19px; height: 72px; border-radius: 6px; {{partArm}}"></span>
+      <span style="position: absolute; left: 34px; top: 118px; width: 29px; height: 76px; border-radius: 6px; {{partLeg}}"></span>
+      <span style="position: absolute; left: 67px; top: 118px; width: 29px; height: 76px; border-radius: 6px; {{partLeg}}"></span>
+    </div>
+    <div style="width: 100%; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{stats}}" as="x" hint-placeholder-count="4">
+        <div style="{{x.row}}">
+          <span style="{{x.dot}}"></span>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2px; color: #8FA3C6">{{x.label}}</span>
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; line-height: 1; color: #FFFFFF">{{x.now}}</span>
+          </div>
+          <span style="{{x.nextStyle}}">{{x.next}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; font-weight: 700; text-align: center; color: #A8B8D2">The glowing parts are what this training makes stronger.</span>
+  </div>
+
+  <!-- ============ the deck: your character trains, and the weight is the proof ============ -->
+  <div style="position: absolute; left: 320px; top: 84px; width: 480px; text-align: center; animation: up .4s ease-out .15s both">
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1.1; letter-spacing: 1px; color: #FFFFFF; -webkit-text-stroke: 2.5px #0A1222; paint-order: stroke fill; display: inline-block; {{levelPop}}">{{headText}}</span>
+    <div style="font-size: 14px; font-weight: 800; {{featStyle}}">{{featText}}</div>
+  </div>
+  <div style="position: absolute; left: 340px; top: 520px; width: 440px; height: 3px; background: linear-gradient(90deg, rgba(255,196,64,0), rgba(255,196,64,.7), rgba(255,196,64,0))"></div>
+  <div style="position: absolute; left: 470px; top: 506px; width: 180px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0))"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 0; pointer-events: none">
+    <div style="position: absolute; {{fx}}"></div>
+    <div style="position: absolute; {{heroStyle}}"><img src="/_blob/de7bd2d57db309507870a4064fb3dc28" alt="Your character, training" style="height: 250px; display: block"></div>
+    <div style="position: absolute; {{propStyle}}">
+      <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true"><path d="{{propD}}" fill-rule="evenodd" fill="{{propFill}}" stroke="#0A1222" stroke-width="2.5" stroke-linejoin="round"></path><path d="{{propLight}}" fill="rgba(255,255,255,.3)"></path><path d="{{propDark}}" fill="rgba(0,0,0,.3)"></path></svg>
+    </div>
+  </div>
+  <sc-if value="{{showNext}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 664px; top: 372px; width: 124px; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none">
+      <svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true" style="opacity: .5"><path d="{{nextD}}" fill-rule="evenodd" fill="rgba(150,172,214,.22)" stroke="#8FA3C6" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"></path></svg>
+      <span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #8FA3C6">NEXT TO LIFT</span>
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 17px; line-height: 1; color: #FFE07A">{{nextText}}</span>
+    </div>
+  </sc-if>
+  <!-- the measure: a real-world number for what this level means -->
+  <div style="position: absolute; left: 332px; top: 344px; width: 132px; box-sizing: border-box; padding: 9px 8px; border-radius: 12px; background: rgba(6,10,20,.7); border: 1.5px solid rgba(255,196,64,.5); display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center">
+    <span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #FFE7A0">{{measureLabel}}</span>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 25px; line-height: 1; color: #FFFFFF; display: inline-block; {{levelPop}}">{{measureText}}</span>
+    <span style="font-size: 11px; font-weight: 800; color: #A8B8D2">{{measureNote}}</span>
+  </div>
+  <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 440px; top: 250px; width: 240px; height: 240px; border-radius: 50%; border: 4px solid #FFFFFF; box-shadow: 0 0 40px #FFE07A; pointer-events: none; animation: ring .7s ease-out both"></div>
+  </sc-if>
+  <sc-for list="{{toasts}}" as="w" hint-placeholder-count="0"><div style="{{w.style}}">{{w.text}}</div></sc-for>
+
+  <!-- timing: press at the top of the lift -->
+  <div style="position: absolute; left: 380px; top: 538px; width: 360px; height: 16px; border-radius: 10px; background: rgba(6,10,20,.85); border: 2px solid #0A1222; overflow: hidden">
+    <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 20%; background: linear-gradient(90deg, #F0A21E, #FFF3B0); animation: zone 1s ease-in-out infinite"></div>
+    <div style="position: absolute; top: 0; bottom: 0; width: 10px; border-radius: 6px; background: #FFFFFF; box-shadow: 0 0 12px #FFFFFF; {{marker}}"></div>
+  </div>
+  <div style="position: absolute; left: 380px; top: 560px; width: 360px; display: flex; align-items: center; justify-content: center; gap: 5px">
+    <sc-for list="{{reps}}" as="r" hint-placeholder-count="10"><span style="{{r.style}}"></span></sc-for>
+    <span style="margin-left: 8px; font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 12px; color: #C9D6EC">{{repText}}</span>
+  </div>
+  <div style="position: absolute; left: 380px; top: 584px; width: 360px; display: flex; align-items: center; gap: 12px">
+    <button class="buy" aria-label="Press at the top of the lift for a perfect rep" onMouseDown="{{press}}" onTouchStart="{{press}}" style="flex: 1; height: 54px; border-radius: 14px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; animation: pulseG 1.8s ease-in-out infinite">
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 26px; letter-spacing: 1.5px; color: #2A1406">{{verb}}</span>
+      <span style="font-size: 11px; font-weight: 800; color: #5A3A08">{{verbNote}}</span>
+    </button>
+    <div style="width: 104px; display: flex; flex-direction: column; align-items: center; line-height: 1.05">
+      <span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #8FA3C6">A REP COUNTS</span>
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 28px; {{streakStyle}}">×{{streakText}}</span>
+      <span style="font-size: 10.5px; font-weight: 800; color: #A8B8D2">{{streakNote}}</span>
+    </div>
+  </div>
+
+  <!-- ============ the four trainings, and what is coming ============ -->
+  <div style="position: absolute; left: 820px; top: 92px; width: 434px; display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .3s both">
+    <sc-for list="{{rack}}" as="r" hint-placeholder-count="4">
+      <button class="card" aria-label="{{r.aria}}" onClick="{{r.pick}}" style="{{r.style}}">
+        <svg width="50" height="50" viewBox="0 0 100 100" aria-hidden="true" style="flex: none"><path d="{{r.d}}" fill-rule="evenodd" fill="{{r.fill}}"></path></svg>
+        <span style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0">
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1; letter-spacing: .5px; {{r.nameStyle}}">{{r.name}}</span>
+          <span style="font-size: 12.5px; font-weight: 700; text-align: left; color: #C9D6EC">{{r.what}}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1; {{r.lvStyle}}">{{r.lv}}</span><span style="font-size: 11px; font-weight: 900; white-space: nowrap; {{r.subStyle}}">{{r.sub}}</span></span>
+      </button>
+    </sc-for>
+    <div style="margin-top: 2px; padding: 12px 16px; border-radius: 14px; background: rgba(6,10,20,.6); border: 1px solid rgba(120,150,200,.25); display: flex; flex-direction: column; gap: 7px">
+      <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 3px; color: #FFC440">COMING UP</span>
+      <sc-for list="{{goals}}" as="g" hint-placeholder-count="3"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 13px; color: #FFE07A; width: 64px; flex: none">{{g.at}}</span><span style="font-size: 13.5px; font-weight: 800; color: #EEF2F8">{{g.text}}</span></div></sc-for>
+    </div>
+  </div>
+
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+  <div style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 190px 50px rgba(0,0,0,.55)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.mx = 0; this.my = 0; this.sx = 0; this.sy = 0; this.seq = 0; this.flip = -9999; this.pop = 0; this.toastList = []; this.lnExtra = 0; this.lnShown = 0;
+    this.hit = 1240; this.hp = 18400; this.crit = 27; this.dodge = 18; this.phase = 0; this.streak = 0; this.used = false; this.good = false; this.pulse = 0;
+    var self = this, K = 0.5523;
+    var circ = function (x, y, r) { var k = K * r; return 'M' + (x + r) + ' ' + y + ' C' + (x + r) + ' ' + (y + k) + ' ' + (x + k) + ' ' + (y + r) + ' ' + x + ' ' + (y + r) + ' C' + (x - k) + ' ' + (y + r) + ' ' + (x - r) + ' ' + (y + k) + ' ' + (x - r) + ' ' + y + ' C' + (x - r) + ' ' + (y - k) + ' ' + (x - k) + ' ' + (y - r) + ' ' + x + ' ' + (y - r) + ' C' + (x + k) + ' ' + (y - r) + ' ' + (x + r) + ' ' + (y - k) + ' ' + (x + r) + ' ' + y + ' Z'; };
+    var rect = function (a, b, c, d) { return 'M' + a + ' ' + b + ' L' + c + ' ' + b + ' L' + c + ' ' + d + ' L' + a + ' ' + d + ' Z'; };
+    // the things you train with: drawn here, modelled in Blender later
+    this.G = {
+      boulder: 'M18 80 L6 54 L18 26 L44 10 L74 16 L94 42 L90 70 L68 90 L36 92 Z',
+      anchor: circ(50, 14, 10) + ' ' + circ(50, 14, 4.5) + ' ' + rect(45, 22, 55, 84) + ' ' + rect(28, 32, 72, 41) + ' M8 60 L22 44 L28 62 C32 76 40 82 50 82 C60 82 68 76 72 62 L78 44 L92 60 L84 62 C80 82 66 94 50 94 C34 94 20 82 16 62 Z',
+      cannon: circ(7, 70, 6) + ' M12 56 L88 60 L88 86 L12 90 Z ' + rect(88, 52, 98, 94) + ' ' + rect(30, 57.5, 35, 88.5) + ' ' + rect(60, 59, 65, 87),
+      plate: rect(16, 8, 84, 92) + ' ' + circ(28, 20, 4) + ' ' + circ(72, 20, 4) + ' ' + circ(28, 80, 4) + ' ' + circ(72, 80, 4) + ' ' + circ(50, 50, 16) + ' ' + circ(50, 50, 8),
+      ball: circ(50, 54, 36) + ' ' + rect(46, 6, 54, 20) + ' ' + circ(36, 42, 7),
+      crown: 'M10 76 L14 28 L34 52 L50 20 L66 52 L86 28 L90 76 Z ' + rect(10, 82, 90, 92),
+      boat: 'M4 58 L96 58 L82 88 L18 88 Z ' + rect(47, 8, 53, 58) + ' M56 12 L88 52 L56 52 Z'
+    };
+    this.L = { boulder: 'M18 26 L44 10 L74 16 L58 36 L30 42 Z' };
+    this.D = { boulder: 'M36 92 L68 90 L90 70 L62 60 L40 72 Z'
+    };
+    // id, name, plain name, what it trains, colour, level, reps done, mode, verb, feats by level, per-axis gain
+    this.list = [
+      { id: 'phy', name: 'BODY', plain: 'STRENGTH', what: 'Hit harder, more health', c: '#FFC440', level: 19, reps: 5, mode: 'over', verb: 'LIFT!', note: 'press at the top of the lift', ln: 0.0344, open: true, parts: ['arm', 'chest', 'leg'],
+        feats: [[0, 'boulder', 'You can lift a boulder'], [20, 'anchor', "You can lift a ship's anchor"], [25, 'cannon', 'You can lift a cannon'], [35, 'boat', 'You can lift a whole boat']] },
+      { id: 'arm', name: 'ARMOR HAKI', plain: 'HARDENED FISTS', what: 'Hit much harder, crit more', c: '#E83A40', level: 11, reps: 8, mode: 'front', verb: 'STRIKE!', note: 'press as your fist lands', ln: 0.0291, open: true, parts: ['arm'],
+        feats: [[0, 'plate', 'Your fist dents an iron plate'], [15, 'plate', 'Your fist cracks an iron plate'], [30, 'plate', 'Your fist goes through steel']] },
+      { id: 'obs', name: 'SIGHT HAKI', plain: 'SEEING IT COMING', what: 'More enemy hits miss you', c: '#28C8D2', level: 10, reps: 2, mode: 'front', verb: 'DODGE!', note: 'press as the ball reaches you', ln: 0, open: true, parts: ['head'],
+        feats: [[0, 'ball', 'You dodge a cannonball you can see'], [15, 'ball', 'You dodge one with your eyes shut'], [30, 'ball', 'You dodge a bullet']] },
+      { id: 'con', name: "KING'S HAKI", plain: 'THE WILL OF A KING', what: 'Big hit and health; shakes the enemy', c: '#9B5CF6', level: 0, reps: 0, mode: 'front', verb: 'ROAR!', note: 'press when the crown is highest', ln: 0.0721, open: false, lock: 'Opens at Body 25', parts: ['head', 'chest'],
+        feats: [[0, 'crown', 'Weak enemies faint when you look at them'], [10, 'crown', 'Strong enemies freeze for a moment']] }
+    ];
+    this.sel = 'phy'; this.pick = {};
+    this.list.forEach(function (g) {
+      self.pick[g.id] = function () {
+        if (!g.open) { self.say(560, 230, g.lock, '#FF9A9D', 24); self.blip(120, 0.18, 'square', 0.05); self.forceUpdate(); return; }
+        if (self.sel === g.id) return;
+        self.sel = g.id; self.streak = 0; self.phase = 0; self.used = false; self.good = false; self.blip(260, 0.2, 'triangle', 0.06); self.blip(390, 0.25, 'sine', 0.04); self.forceUpdate();
+      };
+    });
+    var seed = 9, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, i;
+    this.sky = [];
+    for (i = 0; i < 80; i++) { var d = (1 + rnd() * 2.2).toFixed(1); this.sky.push({ style: 'position:absolute;left:' + Math.round(rnd() * 1280) + 'px;top:' + Math.round(rnd() * 640) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:#DCE8FF;animation:tw ' + (2 + rnd() * 4).toFixed(1) + 's ease-in-out ' + (rnd() * 3).toFixed(1) + 's infinite alternate' }); }
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 4 ? '#FFC440' : '#A8B8D2') }; });
+    this.onMove = function (e) { var r = e.currentTarget.getBoundingClientRect(); self.mx = ((e.clientX - r.left) / r.width - 0.5) * 2; self.my = ((e.clientY - r.top) / r.height - 0.5) * 2; };
+    this.onPress = function (e) { if (e && e.preventDefault) e.preventDefault(); self.pressNow(); };
+  }
+  now() { return performance.now() - (this.t0 || performance.now()); }
+  cur() { var s = this.sel; return this.list.filter(function (g) { return g.id === s; })[0]; }
+  need(g) { return 10 + Math.floor(g.level / 10) * 2; }
+  lift() { return 0.5 - 0.5 * Math.cos(2 * Math.PI * this.phase); }
+  say(x, y, text, color, size) { this.toastList.push({ id: ++this.seq, x: x, y: y, text: text, color: color || '#FFE07A', size: size || 30, t: this.now() }); }
+  blip(freq, dur, type, vol) {
+    if (this.props.sound === false) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      this.ac = this.ac || new AC();
+      var o = this.ac.createOscillator(), g = this.ac.createGain(), n = this.ac.currentTime;
+      o.type = type; o.frequency.setValueAtTime(freq, n);
+      g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+      o.connect(g); g.connect(this.ac.destination); o.start(n); o.stop(n + dur);
+    } catch (err) {}
+  }
+  // a press at the top is a perfect rep: it counts double, and a run of them climbs to 2.75 (the game's active bonus)
+  worth() { return this.streak > 0 ? 1.75 + 0.25 * this.streak : 1; }
+  pressNow() {
+    if (this.used) return;
+    this.used = true;
+    var m = this.lift(), g = this.cur();
+    if (m >= 0.8) { this.good = true; this.streak = Math.min(4, this.streak + 1); this.pulse = 1; this.say(560, 190, this.streak > 1 ? 'PERFECT ×' + this.worth().toFixed(2) : 'PERFECT!', '#FFE07A', 34); this.blip(660 + this.streak * 70, 0.16, 'triangle', 0.08); this.addReps(g, this.worth() - 1); }
+    else { this.streak = 0; this.say(560, 200, m < 0.5 ? 'TOO EARLY' : 'ALMOST', '#A8B8D2', 24); this.blip(160, 0.14, 'square', 0.04); }
+  }
+  // one full movement is one rep, pressed or not; a movement without a perfect press ends the run
+  endRep() { if (!this.good) this.streak = 0; this.good = false; this.used = false; this.addReps(this.cur(), 1); }
+  measure(g) {
+    if (g.id === 'phy') { var kg = 100 * Math.pow(1.09, g.level); return ['IT WEIGHS', kg >= 1000 ? (kg / 1000).toFixed(1) + ' TONS' : Math.round(kg) + ' KG', 'heavier every level']; }
+    if (g.id === 'arm') return ['THE PLATE IS', (2 + g.level) + ' CM', 'of solid iron'];
+    if (g.id === 'obs') return ['THE BALL FLIES AT', (60 + g.level * 6) + ' KM/H', 'faster every level'];
+    return ['ENEMIES FEEL IT', (3 + g.level * 3) + ' M', 'away from you'];
+  }
+  addReps(g, n) { g.reps += n; while (g.reps >= this.need(g)) { g.reps -= this.need(g); this.levelUp(g); } }
+  levelUp(g) {
+    var before = this.feat(g)[1];
+    g.level++; this.flip = this.now(); this.pop = 1; this.lnExtra += g.ln;
+    if (g.id === 'phy') { this.hit *= 1.04; this.hp *= 1.03; var k = this.list[3]; if (g.level >= 25 && !k.open) { k.open = true; this.say(560, 150, "KING'S HAKI UNLOCKED", '#E4D0FF', 28); } }
+    if (g.id === 'arm') { this.hit *= 1.06; this.crit += 0.5; }
+    if (g.id === 'obs') this.dodge += 1;
+    if (g.id === 'con') { this.hit *= 1.10; this.hp *= 1.05; }
+    this.say(560, 280, '+1 LEVEL', '#FFFFFF', 40);
+    if (this.feat(g)[1] !== before) this.say(560, 150, 'NEW FEAT!', '#7BF0A4', 32);
+    this.blip(784, 0.35, 'triangle', 0.07); this.blip(1175, 0.45, 'triangle', 0.06); this.blip(1568, 0.5, 'sine', 0.05);
+  }
+  feat(g) { var f = g.feats[0]; g.feats.forEach(function (x) { if (g.level >= x[0]) f = x; }); return f; }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.t0 = performance.now(); this.last = 0;
+    this.iv = setInterval(function () {
+      var t = self.now(), dt = Math.min(0.1, (t - self.last) / 1000); self.last = t;
+      self.sx += (self.mx - self.sx) * 0.12; self.sy += (self.my - self.sy) * 0.12; self.pop *= 0.9; self.pulse *= 0.85;
+      self.phase += dt / 1.7;
+      if (self.phase >= 1) { self.phase -= 1; self.endRep(); self.blip(220, 0.06, 'sine', 0.03); }
+      self.toastList = self.toastList.filter(function (b) { return t - b.t < 1100; });
+      self.setState({ t: t });
+    }, 33);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    this.setup();
+    var self = this, st = this.state || {}, t = st.t || 0, g = this.cur(), m = this.lift(), i;
+    var big = function (x) { return x >= 1000 ? Math.round(x).toLocaleString('en-US') : x % 1 ? x.toFixed(1) : String(x); };
+    var f = this.feat(g), need = this.need(g), ph = this.phase, ms = this.measure(g);
+    // the character is 250 px tall and stands on y 522; in the picture its hands are 29 px below the top of its head
+    var size = 104, hx = 496, kx = 1, ky = 1, px = 0, py = 0, pz = 3, rot = 0, alpha = 1, fx = 'display:none';
+    if (g.mode === 'over') {
+      // squat under the weight, then push it up: the weight rides on the hands, behind the head
+      size = Math.min(160, 118 * (1 + 0.012 * g.level)); ky = 1 - 0.12 * (1 - m); kx = 1 + 0.05 * (1 - m);
+      px = 560 - size / 2; py = 522 - 221 * ky + 24 - 18 * Math.max(0, (m - 0.6) / 0.4) - size; pz = 1;
+    } else if (g.id === 'arm') {
+      var hit = Math.max(0, (m - 0.85) / 0.15);
+      hx = 496 + 70 * m; px = 690 + 10 * hit; py = 320; rot = 5 * hit;
+      fx = 'left:646px;top:332px;width:84px;height:84px;border-radius:50%;z-index:4;background:radial-gradient(closest-side,#FFFFFF,' + g.c + ' 45%,rgba(0,0,0,0) 72%);opacity:' + hit.toFixed(2) + ';transform:scale(' + (0.5 + hit).toFixed(2) + ')';
+    } else if (g.id === 'obs') {
+      // a cannonball crosses at head height; the character ducks under it
+      size = 60; ky = 1 - 0.28 * m; kx = 1 + 0.08 * m; px = 760 - 460 * ph; py = 250; alpha = Math.min(1, 5 * Math.min(ph, 1 - ph));
+      fx = 'left:' + (px + 40).toFixed(1) + 'px;top:270px;width:130px;height:20px;border-radius:10px;background:linear-gradient(90deg,' + g.c + 'BB,rgba(0,0,0,0));opacity:' + alpha.toFixed(2);
+    } else {
+      // the crown rises, then the roar spreads out as a ring
+      var q = Math.max(0, (ph - 0.5) / 0.5);
+      size = 76; kx = ky = 1 + 0.05 * m; px = 560 - 38; py = 190 - 14 * m;
+      fx = 'left:440px;top:290px;width:240px;height:240px;border-radius:50%;border:4px solid ' + g.c + ';box-shadow:0 0 34px ' + g.c + ';opacity:' + (ph > 0.5 ? (1 - q) * 0.95 : 0).toFixed(2) + ';transform:scale(' + (0.35 + 1.5 * q).toFixed(2) + ')';
+    }
+    var nf = null; g.feats.forEach(function (x) { if (!nf && x[0] > g.level && x[1] !== f[1]) nf = x; });
+    var on = function (part) { return g.parts.indexOf(part) >= 0; }, glow = 0.55 + 0.45 * m;
+    var part = function (name) { return on(name) ? 'background:' + g.c + ';opacity:' + glow.toFixed(2) + ';box-shadow:0 0 ' + (10 + 16 * m).toFixed(0) + 'px ' + g.c : 'background:rgba(150,172,214,.22)'; };
+    var up = { hit: g.id === 'phy' ? 1.04 : g.id === 'arm' ? 1.06 : g.id === 'con' ? 1.10 : 0, hp: g.id === 'phy' ? 1.03 : g.id === 'con' ? 1.05 : 0, crit: g.id === 'arm' ? 0.5 : 0, dodge: g.id === 'obs' ? 1 : 0 };
+    var row = function (label, now, next, act) { return { label: label, now: now, next: act ? '→ ' + next : '', row: 'display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:' + (act ? 'rgba(255,255,255,.07)' : 'transparent') + ';border:1.5px solid ' + (act ? g.c : 'rgba(120,150,200,.18)'), dot: 'width:10px;height:10px;border-radius:50%;flex:none;background:' + (act ? g.c : '#51607F') + (act ? ';box-shadow:0 0 10px ' + g.c : ''), nextStyle: "font-family:'Luckiest Guy',cursive;font-size:17px;color:#7FE9F0;white-space:nowrap" }; };
+    var stats = [row('YOUR BASIC HIT', big(this.hit), big(this.hit * (up.hit || 1)), !!up.hit), row('YOUR HEALTH', big(this.hp), big(this.hp * (up.hp || 1)), !!up.hp), row('HITS THAT ARE CRITICAL', big(this.crit) + '%', big(this.crit + up.crit) + '%', !!up.crit), row('ENEMY HITS THAT MISS YOU', big(this.dodge) + '%', big(this.dodge + up.dodge) + '%', !!up.dodge)];
+    var reps = [];
+    for (i = 0; i < need; i++) reps.push({ style: 'width:' + (need > 12 ? 13 : 17) + 'px;height:9px;border-radius:4px;background:' + (i < Math.floor(g.reps + 0.001) ? g.c : 'rgba(255,255,255,.13)') + (i < Math.floor(g.reps + 0.001) ? ';box-shadow:0 0 8px ' + g.c : '') });
+    var rack = this.list.map(function (r) {
+      var act = r.id === self.sel, rf = self.feat(r);
+      return { pick: self.pick[r.id], d: self.G[rf[1]], fill: r.open ? r.c : '#51607F', name: r.name, what: r.what, aria: r.name + (r.open ? ', level ' + r.level : ', locked'),
+        lv: r.open ? 'LV ' + r.level : 'LOCKED', sub: r.open ? (act ? 'TRAINING NOW' : 'paused') : r.lock,
+        style: 'width:100%;height:76px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 16px;border-radius:14px;background:' + (act ? 'rgba(40,28,6,.92)' : 'rgba(12,22,42,.88)') + ';border:' + (act ? '2.5px solid ' + r.c : '1.5px solid rgba(120,150,200,.3)') + (act ? ';box-shadow:0 0 24px ' + r.c + '55' : '') + (r.open ? '' : ';opacity:.75'),
+        nameStyle: 'color:' + (r.open ? '#FFFFFF' : '#8FA3C6'), lvStyle: 'color:' + (r.open ? r.c : '#8FA3C6'), subStyle: 'color:' + (act ? '#FFE07A' : r.open ? '#A8B8D2' : '#FF9A9D') };
+    });
+    var goals = [];
+    g.feats.forEach(function (x) { if (x[0] > g.level) goals.push({ at: 'LV ' + x[0], text: x[2] }); });
+    if (g.id === 'phy' && g.level < 25) goals.push({ at: 'LV 25', text: "King's Haki opens" });
+    goals.sort(function (x, y) { return parseInt(x.at.slice(3), 10) - parseInt(y.at.slice(3), 10); }); goals = goals.slice(0, 2);
+    goals.push({ at: 'ALWAYS', text: 'It keeps training while you are away, at half speed' });
+    this.lnShown += (this.lnExtra - this.lnShown) * 0.14;
+    var train = 23.7 * Math.exp(this.lnShown), num = function (v) { return v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 100 ? v.toFixed(0) : v.toFixed(1); };
+    var toasts = this.toastList.map(function (b) { return { text: b.text, style: 'position:absolute;left:' + (b.x - 200) + 'px;top:' + b.y + 'px;width:400px;text-align:center;pointer-events:none;font-family:Luckiest Guy,cursive;font-size:' + b.size + 'px;color:' + b.color + ';-webkit-text-stroke:3px #0A1222;paint-order:stroke fill;animation:floatUp 1.05s ease-out both' }; });
+    var mult = this.worth();
+    return {
+      move: this.onMove, press: this.onPress, sky: this.sky, tabs: this.tabs, stats: stats, reps: reps, rack: rack, goals: goals, toasts: toasts,
+      skyShift: 'transform:translate(' + (-this.sx * 12).toFixed(1) + 'px,' + (-this.sy * 8).toFixed(1) + 'px)',
+      aura: 'background:radial-gradient(closest-side,' + g.c + '33,' + g.c + '00)',
+      partHead: part('head'), partChest: part('chest'), partArm: part('arm'), partLeg: part('leg'),
+      headText: g.plain + ' · LEVEL ' + g.level, levelPop: 'transform:scale(' + (1 + 0.3 * this.pop).toFixed(3) + ')',
+      featText: f[2], featStyle: 'color:' + g.c,
+      heroStyle: 'left:' + hx.toFixed(1) + 'px;top:272px;z-index:2;transform:scale(' + kx.toFixed(3) + ',' + ky.toFixed(3) + ');transform-origin:50% 100%;filter:drop-shadow(0 0 ' + (8 + 20 * this.pulse).toFixed(0) + 'px ' + g.c + ')',
+      propStyle: 'left:' + px.toFixed(1) + 'px;top:' + py.toFixed(1) + 'px;width:' + size.toFixed(0) + 'px;height:' + size.toFixed(0) + 'px;z-index:' + pz + ';opacity:' + alpha.toFixed(2) + ';transform:rotate(' + rot.toFixed(1) + 'deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))',
+      propD: this.G[f[1]], propLight: this.L[f[1]] || '', propDark: this.D[f[1]] || '', propFill: g.id === 'phy' ? '#8C97AE' : g.c, fx: fx,
+      showNext: g.mode === 'over' && !!nf, nextD: nf ? this.G[nf[1]] : '', nextText: nf ? 'LEVEL ' + nf[0] : '',
+      measureLabel: ms[0], measureText: ms[1], measureNote: ms[2], verbNote: g.note,
+      streakNote: this.streak >= 4 ? 'the most it can be' : this.streak > 0 ? 'keep hitting the gold' : 'hit the gold: ×2',
+      flash: t - this.flip < 700 && t > 800,
+      marker: 'left:' + (m * 350).toFixed(1) + 'px', repText: Math.floor(g.reps + 0.001) + ' / ' + need + ' reps', verb: g.verb,
+      streakText: mult.toFixed(2), streakStyle: 'color:' + (this.streak > 0 ? '#FFE07A' : '#8FA3C6') + ';-webkit-text-stroke:2px #0A1222;paint-order:stroke fill;display:inline-block;transform:scale(' + (1 + 0.3 * this.pulse).toFixed(3) + ')',
+      trainText: num(train), powerText: num(6.2 * 1.69 * train),
+      trainChip: 'transform:scale(' + (1 + 0.14 * this.pop).toFixed(3) + ');box-shadow:0 0 ' + (30 * this.pop).toFixed(0) + 'px rgba(255,196,64,.9)'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+ "len": 8800,
+ "beats": [
+  {
+   "name": "RARE word",
+   "ms": 120
+  },
+  {
+   "name": "crowbars jammed",
+   "ms": 400
+  },
+  {
+   "name": "heave 1",
+   "ms": 1000
+  },
+  {
+   "name": "heave 2",
+   "ms": 1850
+  },
+  {
+   "name": "lid CRACKS, EPIC flood",
+   "ms": 2600
+  },
+  {
+   "name": "EPIC word",
+   "ms": 3280
+  },
+  {
+   "name": "captain runs in",
+   "ms": 4280
+  },
+  {
+   "name": "crouch (held breath)",
+   "ms": 5130
+  },
+  {
+   "name": "leap",
+   "ms": 5680
+  },
+  {
+   "name": "KICK, lid flies open, LEGENDARY flood",
+   "ms": 5830
+  },
+  {
+   "name": "LEGENDARY word",
+   "ms": 6700
+  }
+ ],
+ "freezes": [
+  {
+   "at": 2633,
+   "ms": 80
+  },
+  {
+   "at": 5896,
+   "ms": 120
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 265
+}

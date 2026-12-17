@@ -1,0 +1,100 @@
+G06-02 | 5 | N | cheese cannon is random, meh
+G11-31 | 6 | Y | giant fish, boat is bait, funny
+G09-48 | 4 | N | sketch story is slow
+G15-40 | 3 | N | math questions, boring
+G03-44 | 6 | Y | broken big numbers, fun
+G12-45 | 5 | Y | logo black hole is cool, no story
+G10-19 | 7 | Y | rainbow fish, I want rainbow
+G16-01 | 4 | N | screaming lookout, nothing happens
+G05-19 | 5 | N | fog and clock, ok spooky
+G16-36 | 4 | N | bell ring, nothing happens
+G10-43 | 7 | Y | one in 80000 vs skill, nice
+G10-14 | 2 | N | discord begging, cringe
+G16-12 | 4 | N | island face, weird
+G13-08 | 5 | N | creepy gold lore, kinda cool
+G02-28 | 6 | Y | fish in therapy, funny
+G11-20 | 4 | N | pearl story too long
+G12-04 | 5 | N | creaky chest, dull
+G05-11 | 7 | Y | secret door, I want to know
+G14-30 | 6 | N | guess game, I'd pick kraken's
+G10-04 | 7 | Y | screen crack secret, awesome
+G12-49 | 2 | N | sliders, no video, boring
+G05-07 | 4 | N | bell ring, nothing shown
+G03-40 | 5 | N | luck number guess, ok
+G06-33 | 5 | Y | creepy eye opens, ok
+G04-20 | 6 | Y | devil fruit on hook, want it
+G05-16 | 3 | N | begging for comments
+G03-13 | 4 | N | rod lineup, boring
+G17-30 | 8 | Y | grade S weapon, huge wave, awesome
+G15-28 | 4 | N | spot game, slow
+G02-21 | 6 | Y | screen crack and fish, funny
+G02-09 | 6 | Y | giant anglerfish, big, nice
+G19-19 | 6 | N | devil fruit reaction, nice but slow
+G11-40 | 6 | Y | chest lied, common vs mythical funny
+G17-27 | 7 | Y | bamboo rod vs sea king, funny
+G15-48 | 3 | N | comment reply, meh
+G16-43 | 4 | N | compass story, meh
+G04-13 | 3 | N | rod sounds, boring
+G03-49 | 5 | N | ghost ship, luck question, ok
+G19-23 | 5 | N | creepy gold, meh
+G07-22 | 4 | N | pearls cry, rate list boring
+G13-39 | 7 | Y | grade S weapon reveal, yes
+G01-02 | 7 | Y | fruit card glowing, want to see
+G08-33 | 6 | Y | eclipse vs warden, cool
+G17-18 | 6 | N | rod vs kraken, cool, score it
+G14-49 | 6 | Y | 90000 slam, big numbers
+G19-30 | 3 | N | sad captain, meh
+G11-03 | 7 | Y | climbing to kraken's, nice
+G04-22 | 5 | N | fake out coins, ok
+G05-37 | 6 | Y | two bosses versus, nice
+G05-06 | 6 | Y | guess the ghost, creepy fun
+G09-31 | 3 | N | black screen mistake, boring
+G04-24 | 4 | N | line tugging, meh
+G18-28 | 5 | N | counting teeth, ok
+G15-44 | 4 | N | text only, slow
+G14-23 | 7 | Y | gold diamond rainbow, I want
+G08-43 | 4 | N | rating waves, boring
+G11-46 | 5 | N | fish with my hat, ok funny
+G10-23 | 2 | N | begging, nothing shown
+G02-40 | 3 | N | dry wet fish, boring
+G13-09 | 5 | N | spooky boss, slow
+G20-35 | 4 | N | cook frying, meh
+G15-47 | 2 | N | rate logo, boring
+G03-43 | 7 | Y | luck climbs to millions, want end
+G03-26 | 8 | Y | 26 million luck, big numbers, yes
+G09-42 | 5 | N | two bosses cut, ok
+G09-27 | 6 | Y | eclipse whale in sky, nice
+G15-43 | 4 | N | reel sound, nice but slow
+G20-24 | 4 | N | creepy talk, confusing
+G15-50 | 5 | N | versus, meh
+G10-07 | 5 | N | gold glow, meh
+G20-30 | 7 | Y | six tiers, big, want to see
+G16-27 | 5 | N | junk boot pays, funny
+G06-28 | 5 | N | ghost ship, fishing meh
+G10-44 | 6 | Y | boss on fishing line, funny
+G12-37 | 3 | N | counting loop, boring
+G18-16 | 4 | N | testing, dark, meh
+G16-22 | 4 | N | creepy eye, slow
+G08-13 | 5 | N | skill names, funny ending
+G09-38 | 7 | Y | mythical rolled, glow, yes
+G02-01 | 5 | N | dave is weird, funny
+G12-44 | 5 | N | bell answers, cool
+G20-19 | 6 | Y | crack over HUD, creepy
+G02-25 | 7 | Y | sea splits, cool
+G09-50 | 3 | N | montage, boring
+G20-02 | 7 | Y | millions luck, big number
+G09-12 | 6 | Y | luck overflow, big numbers, funny
+G12-06 | 3 | N | seal, nothing
+G01-26 | 5 | N | bubble, slow
+G19-10 | 4 | N | screaming face, meh
+G19-15 | 6 | Y | calamity vortex, screaming, fun
+G06-14 | 5 | N | depth dive, meh
+G11-16 | 3 | N | late, boring
+G01-31 | 4 | N | list, too much talk
+G19-48 | 7 | Y | chest climbs, screaming, fun
+G06-26 | 5 | N | bread lol, tts voice
+G14-43 | 6 | Y | ship splits, crack, cool
+G14-39 | 5 | N | meme, zero boarders
+G18-30 | 5 | N | hull crack, ok
+G19-38 | 6 | Y | weapon from crate, fun
+G01-32 | 4 | N | not eating it, boring

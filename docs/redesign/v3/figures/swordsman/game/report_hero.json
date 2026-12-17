@@ -1,0 +1,316 @@
+{
+ "size": "hero",
+ "triangles": 18440,
+ "vertices": 9932,
+ "limit": 20000,
+ "max_bones_on_a_vertex": 4,
+ "bones": 35,
+ "deform_bones": 34,
+ "texture": 1024,
+ "texture_islands": 124,
+ "texture_used": 0.587,
+ "texture_overlap": 0.0004,
+ "rays_that_found_the_detailed_figure": {
+  "cabin": 0.999,
+  "studio": 0.999,
+  "neutral": 0.999
+ },
+ "animation_frames_at_30": 97,
+ "animated_channels": {
+  "rotation_quaternion": 54
+ },
+ "files": {
+  "glb": 1742800,
+  "fbx": 2079436
+ },
+ "parts": [
+  {
+   "part": "GEO-body_male_stylized",
+   "before": 6910,
+   "after": 2400
+  },
+  {
+   "part": "head",
+   "before": 6354,
+   "after": 1600
+  },
+  {
+   "part": "ear",
+   "before": 196,
+   "after": 108
+  },
+  {
+   "part": "ear.001",
+   "before": 196,
+   "after": 108
+  },
+  {
+   "part": "hair",
+   "before": 78396,
+   "after": 4400
+  },
+  {
+   "part": "trousers",
+   "before": 3160,
+   "after": 420
+  },
+  {
+   "part": "coat",
+   "before": 3704,
+   "after": 3200
+  },
+  {
+   "part": "collar",
+   "before": 336,
+   "after": 200
+  },
+  {
+   "part": "skirt",
+   "before": 4480,
+   "after": 1800
+  },
+  {
+   "part": "wrap",
+   "before": 160,
+   "after": 110
+  },
+  {
+   "part": "toggle",
+   "before": 80,
+   "after": 40
+  },
+  {
+   "part": "toggle.001",
+   "before": 80,
+   "after": 40
+  },
+  {
+   "part": "toggle.002",
+   "before": 80,
+   "after": 40
+  },
+  {
+   "part": "sash",
+   "before": 1120,
+   "after": 420
+  },
+  {
+   "part": "knot",
+   "before": 196,
+   "after": 70
+  },
+  {
+   "part": "sashtail",
+   "before": 96,
+   "after": 90
+  },
+  {
+   "part": "sashtail.001",
+   "before": 96,
+   "after": 90
+  },
+  {
+   "part": "boot.L",
+   "before": 532,
+   "after": 300
+  },
+  {
+   "part": "cuff.L",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "bootfoot.L",
+   "before": 728,
+   "after": 300
+  },
+  {
+   "part": "sole.L",
+   "before": 140,
+   "after": 70
+  },
+  {
+   "part": "boot.R",
+   "before": 532,
+   "after": 300
+  },
+  {
+   "part": "cuff.R",
+   "before": 112,
+   "after": 110
+  },
+  {
+   "part": "bootfoot.R",
+   "before": 728,
+   "after": 300
+  },
+  {
+   "part": "sole.R",
+   "before": 140,
+   "after": 70
+  },
+  {
+   "part": "armband",
+   "before": 112,
+   "after": 112
+  },
+  {
+   "part": "bandknot",
+   "before": 196,
+   "after": 50
+  },
+  {
+   "part": "bandtail",
+   "before": 80,
+   "after": 44
+  },
+  {
+   "part": "bandtail.001",
+   "before": 80,
+   "after": 44
+  },
+  {
+   "part": "swA_saya",
+   "before": 760,
+   "after": 200
+  },
+  {
+   "part": "swA_band",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swA_band.001",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swA_tip",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swA_tsuba",
+   "before": 96,
+   "after": 60
+  },
+  {
+   "part": "swA_tsuka",
+   "before": 220,
+   "after": 110
+  },
+  {
+   "part": "swA_kashira",
+   "before": 196,
+   "after": 36
+  },
+  {
+   "part": "swB_saya",
+   "before": 760,
+   "after": 200
+  },
+  {
+   "part": "swB_band",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swB_band.001",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swB_tip",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swB_tsuba",
+   "before": 24,
+   "after": 24
+  },
+  {
+   "part": "swB_tsuka",
+   "before": 220,
+   "after": 110
+  },
+  {
+   "part": "swB_kashira",
+   "before": 196,
+   "after": 36
+  },
+  {
+   "part": "swC_saya",
+   "before": 760,
+   "after": 200
+  },
+  {
+   "part": "swC_band",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swC_band.001",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swC_tip",
+   "before": 80,
+   "after": 36
+  },
+  {
+   "part": "swC_tsuba",
+   "before": 48,
+   "after": 48
+  },
+  {
+   "part": "swC_tsuka",
+   "before": 220,
+   "after": 110
+  },
+  {
+   "part": "swC_kashira",
+   "before": 196,
+   "after": 36
+  }
+ ],
+ "bone_names": [
+  "Root",
+  "LowerTorso",
+  "UpperTorso",
+  "Neck",
+  "Head",
+  "LeftClavicle",
+  "LeftUpperArm",
+  "LeftLowerArm",
+  "LeftHand",
+  "LeftThumb",
+  "LeftIndex",
+  "LeftMiddle",
+  "LeftRing",
+  "LeftPinky",
+  "BandEnd",
+  "RightClavicle",
+  "RightUpperArm",
+  "RightLowerArm",
+  "RightHand",
+  "RightThumb",
+  "RightIndex",
+  "RightMiddle",
+  "RightRing",
+  "RightPinky",
+  "LeftUpperLeg",
+  "LeftLowerLeg",
+  "LeftFoot",
+  "LeftToe",
+  "RightUpperLeg",
+  "RightLowerLeg",
+  "RightFoot",
+  "RightToe",
+  "Skirt",
+  "SashEnd0",
+  "SashEnd1"
+ ],
+ "seconds": 310.9
+}

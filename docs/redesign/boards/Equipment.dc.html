@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gear</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.card{border-radius:16px;border:2px solid #04070F;background:linear-gradient(180deg,rgba(20,44,64,.94),rgba(10,22,36,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 0 rgba(0,0,0,.4)}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/46c6298e5901cc653dfb99767e8c6172" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,12,20,.55) 0%, rgba(6,12,20,.6) 50%, rgba(6,12,20,.92) 58%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div style="position: absolute; left: 40px; top: 76px; display: flex; align-items: center; gap: 6px">
+    <span class="lg" style="font-size: 40px; line-height: 1; color: #7FE3EA; margin-right: 14px">GEAR</span>
+    <a href="Equipment.dc.html" role="tab" aria-selected="true" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #06343C; background: linear-gradient(180deg,#7CEAF0,#1497A6); box-shadow: 0 4px 0 #06343C; color: #06262C; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center">LOADOUT</a>
+    <a href="GearShop.dc.html" role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 4px 0 #060B16; color: #EEF2F8; font-size: 14px; font-weight: 900; text-decoration: none; display: flex; align-items: center">SHOP</a>
+  </div>
+
+  <!-- Paper doll -->
+  <section aria-label="Your loadout" style="position: absolute; left: 40px; top: 132px; width: 660px; height: 500px">
+    <div style="position: absolute; left: 230px; top: 330px; width: 200px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(40,200,210,.45), rgba(40,200,210,0) 70%)"></div>
+    <div style="position: absolute; left: 190px; top: 40px; width: 280px; height: 280px; border-radius: 50%; border: 2px dashed rgba(40,200,210,.35); animation: spin 40s linear infinite"></div>
+    <img src="/_blob/4c96fbd20f8fce4a2473d19eb9583880" alt="Your avatar" style="position: absolute; left: 236px; top: 40px; height: 330px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6)); animation: idle 3s ease-in-out infinite">
+    <sc-for list="{{slots}}" as="s" hint-placeholder-count="4">
+      <div style="{{s.pos}}">
+        <img src="{{s.icon}}" alt="" style="width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 3px 2px rgba(0,0,0,.5))">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+          <span class="cap" style="font-size: 11px">{{s.slot}}</span>
+          <span style="font-size: 15px; font-weight: 900">{{s.name}}</span>
+          <span style="{{s.rarStyle}}">{{s.rar}}</span>
+          <span style="font-size: 12px; font-weight: 800; color: #DCE4F0">{{s.fx}}</span>
+        </div>
+      </div>
+    </sc-for>
+    <div style="position: absolute; left: 150px; right: 150px; bottom: 6px; display: flex; justify-content: center; gap: 8px">
+      <span style="font-size: 14px; font-weight: 900; color: #FF8A8E; background: rgba(9,15,30,.85); border: 2px solid #6A1A1E; border-radius: 999px; padding: 4px 12px">+48% DMG</span>
+      <span style="font-size: 14px; font-weight: 900; color: #7BEA9F; background: rgba(9,15,30,.85); border: 2px solid #1F6E3C; border-radius: 999px; padding: 4px 12px">+32% HP</span>
+      <span style="font-size: 14px; font-weight: 900; color: #FFD45C; background: rgba(9,15,30,.85); border: 2px solid #6A4A10; border-radius: 999px; padding: 4px 12px">+8% Crit</span>
+    </div>
+  </section>
+
+  <!-- Vault -->
+  <aside class="card" aria-label="Gear vault" style="position: absolute; right: 40px; top: 84px; width: 520px; height: 548px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <span class="cap">VAULT · 7 ITEMS</span>
+      <div style="flex: 1"></div>
+      <button style="height: 28px; padding: 0 10px; border-radius: 999px; border: 2px solid #7FE3EA; background: rgba(127,227,234,.18); color: #FFFFFF; font-size: 12px; font-weight: 900">ALL</button>
+      <button style="height: 28px; padding: 0 10px; border-radius: 999px; border: 2px solid #2C4570; background: transparent; color: #C9D6EC; font-size: 12px; font-weight: 900">HAT</button>
+      <button style="height: 28px; padding: 0 10px; border-radius: 999px; border: 2px solid #2C4570; background: transparent; color: #C9D6EC; font-size: 12px; font-weight: 900">ARMOR</button>
+      <button style="height: 28px; padding: 0 10px; border-radius: 999px; border: 2px solid #2C4570; background: transparent; color: #C9D6EC; font-size: 12px; font-weight: 900">BOOTS</button>
+      <button style="height: 28px; padding: 0 10px; border-radius: 999px; border: 2px solid #2C4570; background: transparent; color: #C9D6EC; font-size: 12px; font-weight: 900">ACCESSORY</button>
+    </div>
+    <sc-for list="{{vault}}" as="v" hint-placeholder-count="7">
+      <div style="{{v.row}}">
+        <img src="{{v.icon}}" alt="" style="width: 50px; height: 50px; object-fit: contain; filter: {{v.filter}}">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 15px; font-weight: 900">{{v.name}}</span>
+          <span style="font-size: 12px; font-weight: 800; color: #A8B8D2"><span style="{{v.rarStyle}}">{{v.rar}}</span> · {{v.slot}} · {{v.src}}</span>
+        </div>
+        <span style="font-size: 13px; font-weight: 900; color: #DCE4F0; width: 130px; text-align: right">{{v.fx}}</span>
+        <sc-if value="{{v.on}}" hint-placeholder-val="{{ false }}"><span style="width: 70px; text-align: center; font-size: 11px; font-weight: 900; color: #7BEA9F">EQUIPPED</span></sc-if>
+        <sc-if value="{{v.off}}" hint-placeholder-val="{{ true }}"><button style="width: 70px; height: 32px; border-radius: 8px; border: 2px solid #06343C; background: linear-gradient(180deg,#7CEAF0,#1497A6); box-shadow: 0 2px 0 #06343C; color: #06262C; font-size: 12px; font-weight: 900">EQUIP</button></sc-if>
+      </div>
+    </sc-for>
+  </aside>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = { Hat: '/_blob/1c3838872f6e29d9a039b4170cad91f1', Armor: '/_blob/42a04332baf611d31640a970afc94389', Boots: '/_blob/e58a5bcd16c8aa081abf11901858742b', Accessory: '/_blob/e6d0371d6b454920d14d586a65b4ebe8' };
+    const R = { Common: '#B4BCC8', Uncommon: '#5AD77A', Rare: '#5AA6FF', Epic: '#C08AFF', Legendary: '#FFC040' };
+    // real items: Pools.lua equipment (store + fishing chest)
+    const eq = [
+      ['HAT', "Captain's Hat", 'Epic', '+22% DMG', 'Hat', 'left:0;top:24px'],
+      ['ARMOR', 'Pirate Coat', 'Rare', '+10% HP, +10% DMG', 'Armor', 'left:0;top:150px'],
+      ['BOOTS', 'War Boots', 'Epic', '+22% HP', 'Boots', 'left:0;top:276px'],
+      ['ACCESSORY', "Captain's Compass", 'Epic', '+16% DMG, +8% Crit', 'Accessory', 'right:0;top:150px'],
+    ];
+    const slots = eq.map(([slot, name, rar, fx, k, at]) => ({
+      slot, name, rar, fx, icon: I[k],
+      rarStyle: 'font-size:12px;font-weight:900;color:' + R[rar],
+      pos: 'position:absolute;' + at + ';width:220px;height:104px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:14px;border:2px solid ' + R[rar] + ';background:linear-gradient(180deg,rgba(20,44,64,.95),rgba(10,22,36,.95));box-shadow:0 0 14px ' + R[rar] + '55,0 5px 0 rgba(0,0,0,.4)',
+    }));
+    const V = [
+      ["Captain's Hat", 'Epic', 'Hat', 'Shop', '+22% DMG', true], ['Pirate Coat', 'Rare', 'Armor', 'Shop', '+10% HP +10% DMG', true],
+      ['War Boots', 'Epic', 'Boots', 'Shop', '+22% HP', true], ["Captain's Compass", 'Epic', 'Accessory', 'Fishing chest', '+16% DMG +8% Crit', true],
+      ['Deep Sea Rod', 'Rare', 'Accessory', 'Fishing chest', '+14% DMG +6 SPD', false], ['Marine Coat', 'Uncommon', 'Armor', 'Shop', '+16% HP', false],
+      ['Battered Cap', 'Common', 'Hat', 'Shop', '+4% DMG', false],
+    ];
+    const vault = V.map(([name, rar, slot, src, fx, on]) => ({
+      name, rar, slot, src, fx, on, off: !on, icon: I[slot], filter: rar === 'Common' ? 'grayscale(.6)' : 'none',
+      rarStyle: 'color:' + R[rar] + ';font-weight:900',
+      row: 'display:flex;align-items:center;gap:10px;height:62px;padding:0 10px;border-radius:10px;background:rgba(9,15,30,.6);border:2px solid ' + (on ? '#1F6E3C' : '#22324F'),
+    }));
+    return { slots, vault };
+  }
+}
+</script>
+</body>
+</html>

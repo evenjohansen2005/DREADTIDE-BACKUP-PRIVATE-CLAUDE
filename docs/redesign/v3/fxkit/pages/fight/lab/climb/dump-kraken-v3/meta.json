@@ -1,0 +1,132 @@
+{
+ "len": 16532,
+ "beats": [
+  {
+   "name": "the chest lands",
+   "ms": 420
+  },
+  {
+   "name": "KRAKEN'S CHEST x10,000 flies into LUCK",
+   "ms": 700
+  },
+  {
+   "name": "COMMON (start) word",
+   "ms": 1340
+  },
+  {
+   "name": "charge -> UNCOMMON (CERTAIN)",
+   "ms": 1890
+  },
+  {
+   "name": "PULSE UNCOMMON (certain)",
+   "ms": 2310
+  },
+  {
+   "name": "UNCOMMON word",
+   "ms": 2672
+  },
+  {
+   "name": "charge -> RARE (CERTAIN)",
+   "ms": 3272
+  },
+  {
+   "name": "PULSE RARE (certain)",
+   "ms": 3622
+  },
+  {
+   "name": "RARE word",
+   "ms": 3984
+  },
+  {
+   "name": "charge -> EPIC (CERTAIN)",
+   "ms": 4544
+  },
+  {
+   "name": "PULSE EPIC (certain)",
+   "ms": 4824
+  },
+  {
+   "name": "EPIC word",
+   "ms": 5186
+  },
+  {
+   "name": "charge -> LEGENDARY (CERTAIN)",
+   "ms": 5706
+  },
+  {
+   "name": "PULSE LEGENDARY (certain)",
+   "ms": 5926
+  },
+  {
+   "name": "LEGENDARY word",
+   "ms": 6288
+  },
+  {
+   "name": "charge -> MYTHICAL (1 in 2)",
+   "ms": 6768
+  },
+  {
+   "name": "TAP (MYTHICAL)",
+   "ms": 8868
+  },
+  {
+   "name": "PULSE MYTHICAL",
+   "ms": 9288
+  },
+  {
+   "name": "MYTHICAL word",
+   "ms": 10082
+  },
+  {
+   "name": "charge -> CALAMITY (1 in 10)",
+   "ms": 11732
+  },
+  {
+   "name": "the BREAK: the light goes out",
+   "ms": 13232
+  },
+  {
+   "name": "dark, silence held (planned)",
+   "ms": 13982
+  },
+  {
+   "name": "the sea opens",
+   "ms": 14732
+  }
+ ],
+ "freezes": [
+  {
+   "at": 453,
+   "ms": 60
+  },
+  {
+   "at": 2343,
+   "ms": 40
+  },
+  {
+   "at": 3655,
+   "ms": 40
+  },
+  {
+   "at": 4857,
+   "ms": 40
+  },
+  {
+   "at": 5959,
+   "ms": 40
+  },
+  {
+   "at": 9055,
+   "ms": 200
+  },
+  {
+   "at": 9321,
+   "ms": 120
+  }
+ ],
+ "err": [],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "failed": [],
+ "frames": 497
+}

@@ -1,0 +1,100 @@
+G13-26 | 6 | Y | tooth receipt is actually funny
+G04-01 | 4 | N | looks like a tutorial
+G06-50 | 4 | N | comment fish gimmick, confusing
+G07-26 | 6 | Y | the cat is funny
+G04-39 | 6 | Y | ghost ship chase, spooky
+G09-25 | 3 | N | before-after, no hook
+G04-25 | 5 | N | reel zone, seen it
+G10-33 | 3 | N | locked teaser, nothing happens
+G12-13 | 4 | N | hum hum, nothing happens
+G14-09 | 7 | Y | ten flashes, boss dies, satisfying
+G05-02 | 6 | Y | creepy quiet sea, red eye
+G10-18 | 7 | Y | staring fish, makes me stay
+G14-31 | 6 | Y | sea split, bored crew, funny
+G15-04 | 4 | N | counting game, I'd skip
+G01-34 | 3 | N | dull self-roast, no hook
+G17-01 | 5 | N | too much text, pearls joke weak
+G06-12 | 4 | N | TTS gimmick, cringe-adjacent
+G19-01 | 6 | Y | Maw looking at me, good panic
+G16-32 | 3 | N | boot joke too slow
+G09-30 | 2 | N | ASMR, nothing happens, scroll
+G16-50 | 3 | N | asks me to answer, begging
+G06-19 | 5 | N | text-only, confusing
+G15-26 | 4 | N | pause bait, I'd skip
+G09-17 | 6 | Y | rainbow fish, big payoff
+G04-23 | 6 | Y | red eye in reflection, creepy
+G15-24 | 3 | N | testing bit, boring
+G03-15 | 7 | Y | big monster, reel snaps, hype
+G17-14 | 5 | Y | funny but confusing mix
+G18-38 | 4 | N | lore, too slow
+G20-27 | 4 | N | ranking list, long
+G01-18 | 6 | Y | counting number, tension
+G06-09 | 5 | Y | chest tease, meh
+G11-36 | 4 | N | tier list, boring
+G13-23 | 4 | N | counting, weird
+G06-20 | 3 | N | dull gold bubble
+G15-29 | 4 | N | count game, meh
+G17-44 | 4 | N | clue thing, confusing
+G06-17 | 4 | N | price tag gag, meh
+G03-39 | 6 | Y | ghost cannons, five chests, nice
+G11-44 | 3 | N | confusing mix
+G03-11 | 5 | Y | dock reaction, okay
+G14-24 | 6 | Y | Sea King big, hype
+G11-38 | 3 | N | nothing happens, boring
+G13-47 | 5 | Y | eye opening, creepy-ish
+G19-14 | 6 | Y | captain panic, funny
+G17-07 | 5 | Y | fourth wall crack looks cool
+G01-17 | 6 | Y | chest looks back, funny
+G17-36 | 4 | N | begs me to pick a round
+G19-02 | 5 | Y | big number, reaction, a bit cringe
+G02-06 | 4 | N | wordy, too long
+G12-05 | 3 | N | too little to hold me
+G04-19 | 3 | N | shallow meme
+G13-27 | 4 | N | just a rod glow
+G01-01 | 6 | Y | bored crew is funny
+G16-03 | 4 | N | weird story, confusing
+G17-13 | 6 | Y | ghost offended, funny
+G05-18 | 5 | Y | stone face island, okay
+G02-24 | 3 | N | wordy, confusing
+G03-27 | 4 | N | confusing luck joke
+G07-01 | 5 | Y | crew comic, relatable
+G17-09 | 4 | N | rod list, meh
+G01-28 | 6 | Y | boat as bait, funny
+G02-49 | 5 | Y | smug fish, slow but funny
+G05-33 | 6 | Y | flat sea, big silhouette
+G17-34 | 4 | N | lights gag, weak
+G08-23 | 3 | N | rating pearls, boring
+G11-06 | 5 | Y | screen crack, relatable
+G07-41 | 6 | Y | black hole chest, huge
+G12-23 | 4 | N | just a sweep
+G20-25 | 4 | N | Q and A, begging
+G02-07 | 5 | Y | rod glow ladder, fine
+G01-16 | 5 | Y | three captains weird, ok
+G01-40 | 3 | N | idle boss, nothing happens
+G20-22 | 5 | Y | spooky ship, okay
+G09-07 | 5 | Y | progress timeline, I'd stay a bit
+G06-43 | 4 | N | pearls, meh
+G01-45 | 6 | Y | fishing a boss, silly, fun
+G11-09 | 4 | N | split screen, weak
+G11-28 | 6 | Y | sock bait, funny
+G19-36 | 7 | Y | horror on deck, crew breathes back
+G02-32 | 3 | N | too long, not funny
+G09-49 | 4 | N | mistake gag, weak
+G12-38 | 3 | N | coin counter, nothing
+G10-02 | 4 | N | quit bait, slow
+G04-29 | 4 | N | crew flinch, slow
+G12-30 | 4 | N | quiet ASMR
+G18-06 | 5 | Y | pixel face winks, okay
+G16-37 | 4 | N | confusing, slow
+G15-16 | 4 | N | asks me is it a lot, weak
+G11-01 | 5 | Y | bouncing chest, Calamity glow
+G20-07 | 4 | N | fake news funny but long
+G17-02 | 6 | Y | Sea King bite, hype
+G11-12 | 3 | N | begging question
+G14-35 | 5 | Y | classic, okay
+G19-35 | 7 | Y | whale eye through cracks, creepy
+G12-16 | 5 | Y | counter loop, satisfying
+G07-45 | 4 | N | captain look, confusing
+G06-01 | 4 | N | begging for comments
+G05-24 | 6 | Y | rainbow fish knows, creepy
+G14-16 | 3 | N | testing again, dull

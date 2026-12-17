@@ -1,0 +1,84 @@
+{
+ "fails": [],
+ "errors": [],
+ "afterEquip": {
+  "card": "THE NOONBLADE",
+  "key": "wpn",
+  "br": {
+   "up": false,
+   "out": false,
+   "claim": false,
+   "pausedByUs": false,
+   "muted": false,
+   "weapon": "rustcut",
+   "cards": {},
+   "got": 1,
+   "last": "c2_legendary",
+   "power": 48
+  },
+  "mul": 4.7871355387816905,
+  "eq": "c2_legendary",
+  "weapons": [
+   "rustcut RUSTED CUTLASS F 48",
+   "c2_legendary THE NOONBLADE D 1100"
+  ]
+ },
+ "viaSkills": {
+  "card": "THE NOONBLADE",
+  "key": "wpn",
+  "br": {
+   "up": false,
+   "out": false,
+   "claim": false,
+   "pausedByUs": false,
+   "muted": false,
+   "weapon": "c2_legendary",
+   "cards": {
+    "weapon": "keel:true",
+    "fruit": "gulls:false",
+    "ultimate": "sky:true"
+   },
+   "got": 0,
+   "power": 1100
+  },
+  "mul": 4.7871355387816905,
+  "eq": "c2_legendary",
+  "weapons": [
+   "rustcut RUSTED CUTLASS F 48",
+   "c2_legendary THE NOONBLADE D 1100"
+  ]
+ },
+ "armory": {
+  "eq": "c2_legendary",
+  "weapons": [
+   "rustcut",
+   "c2_legendary"
+  ],
+  "saysName": true
+ },
+ "back": {
+  "card": "THE NOONBLADE",
+  "key": "wpn",
+  "br": {
+   "up": false,
+   "out": false,
+   "claim": false,
+   "pausedByUs": false,
+   "muted": false,
+   "weapon": "c2_legendary",
+   "cards": {
+    "weapon": "keel:true",
+    "fruit": "gulls:false",
+    "ultimate": "sky:true"
+   },
+   "got": 0,
+   "power": 1100
+  },
+  "mul": 4.7871355387816905,
+  "eq": "c2_legendary",
+  "weapons": [
+   "rustcut RUSTED CUTLASS F 48",
+   "c2_legendary THE NOONBLADE D 1100"
+  ]
+ }
+}

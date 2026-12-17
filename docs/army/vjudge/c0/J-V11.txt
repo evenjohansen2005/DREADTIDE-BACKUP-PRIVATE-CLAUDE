@@ -1,0 +1,9 @@
+R7 | END | 8 | 7 | Y | N | 26 million luck, no way | best: numbers climbing fast; worst: fishing part random
+B2 | END | 7 | 7 | Y | N | what is that thing under the water | creepy eye hook; slow dark middle
+M8 | END | 7 | 7 | N | Y | which boss is the ??/10 tell me | boss ratings fun; ??/10 cliffhanger; ending repetitive
+Q4 | END | 8 | 8 | Y | Y | 99999 DAMAGE WHAT | huge numbers every second; fast, a bit messy
+K3 | END | 9 | 9 | Y | Y | 0.001% DROP RATE WHAT | rare drop tiers; pixel weapons; instant hook
+W6 | 19.5 | 6 | 6 | N | N | 26 million, same number again? | numbers escalate, but way too long and repetitive
+T5 | END | 8 | 8 | Y | Y | my guess is MYTHICAL | guess-before-it-stops hook; luck numbers climb
+BEST | K3 | rare tiers, 0.001 percent drop rate, pixel weapons, instant hook
+FIX | W6 | Cut to under 12 seconds; show the guess result early.

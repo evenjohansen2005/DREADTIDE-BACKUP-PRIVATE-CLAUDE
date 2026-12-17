@@ -1,0 +1,78 @@
+{
+ "name": "old-gold-epic",
+ "url": "http://127.0.0.1:8765/fxkit/pages/fight/lab/slice2/index.html?chest=2&c2type=1&c2rarity=3&c2grade=3&c2seed=7&c2var=none",
+ "frames": 944,
+ "fps": 30,
+ "seconds": 31.5,
+ "killAt": 2.033,
+ "claimClickAt": 5.4,
+ "cardAt": 20.2,
+ "choiceAt": 23.967,
+ "backAt": 24.467,
+ "firstBlowAt": 28.467,
+ "killToCard_s": 18.167,
+ "killToClaim_s": 3.367,
+ "plan": {
+  "type": "GOLD CHEST",
+  "rarity": "EPIC",
+  "grade": "C",
+  "luck": 4672.95237897563,
+  "oneIn": 271,
+  "stage": 5,
+  "seed": 7,
+  "choice": "equip",
+  "claimed": "button",
+  "killToTake": 2233,
+  "killToClaim": 3400,
+  "killToCard": 18167,
+  "claimToCard": 14767,
+  "cardToChoice": 3800
+ },
+ "held": {
+  "id": "epic",
+  "name": "THE DROWNED ANCHOR",
+  "power": 462,
+  "rarity": 3,
+  "grade": 3
+ },
+ "weaponCard": {
+  "name": "THE DROWNED ANCHOR",
+  "word": "ANCHOR",
+  "isNew": false,
+  "hasPic": true
+ },
+ "pageErrors": [],
+ "chest2Errors": [],
+ "sliceErrors": [],
+ "extErrors": [],
+ "log": [
+  [
+   "c2_on",
+   1
+  ],
+  [
+   "c2_roll",
+   "GOLD CHEST > EPIC C stage 5 seed 7"
+  ],
+  [
+   "c2_take",
+   "GOLD CHEST"
+  ],
+  [
+   "c2_claim",
+   "button"
+  ],
+  [
+   "c2_card",
+   "EPIC C x4,672 1 in 271"
+  ],
+  [
+   "c2_choice",
+   "equip"
+  ],
+  [
+   "c2_done",
+   "equip"
+  ]
+ ]
+}

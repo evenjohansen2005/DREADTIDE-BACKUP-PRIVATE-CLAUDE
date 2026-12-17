@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<canvas id="lab" width="1280" height="720" style="display:none"></canvas><canvas id="out"></canvas>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="base.js"></script><script src="weapons.js"></script><script src="arts.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () { PEOPLE.ready(function () { DJ.boot(function () {
+  var ids = Object.keys(M4ART).filter(function (k) { return M4ART[k].parts; }), out = document.getElementById('out'), cw = 120, ch = 70, cols = 6;
+  out.width = cols * cw; out.height = ids.length * ch; var X = out.getContext('2d'); X.fillStyle = '#26306A'; X.fillRect(0, 0, out.width, out.height);
+  ids.forEach(function (id, i) { var d = M4ART[id], big = d.big ? 0.5 : 1; [[90,0,0],[90,1,1],[45,0.5,2],[135,0,3],[0,1,0],[100,0.6,1]].forEach(function (q, j) {
+    var x0 = j * cw, y0 = i * ch; if (d.big) { X.save(); X.translate(x0 + 10, y0 + 35); X.scale(0.5, 0.5); M4.drawW(X, d, 0, 0, q[0], q[1], q[2]); X.restore(); } else M4.drawW(X, d, x0 + 30, y0 + 40, q[0], q[1], q[2]); });
+    X.fillStyle = '#FFD23C'; X.font = '9px monospace'; X.fillText(id, 2, i * ch + 9); });
+  window.DONE = 1; }); }); });
+</script></body></html>

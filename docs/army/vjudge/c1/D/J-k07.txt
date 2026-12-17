@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+D07 | 5.9 | 6 | 6 | 5 | N | N | N | 4.4 "YOU CAN STAND" text over the ring | 6.0-10.6 Dread Tide logo card, nothing moves | wait can u actually stand next to it
+D08 | 7.0 | 7 | 7 | 6 | Y | N | Y | 0.0-1.0 giant red eye with HELLO and the eye turns | 7.0-8.7 "BEHIND YOU" cut then the logo card drags on | is this a pet
+D09 | END | 9 | 8 | 8 | Y | Y | Y | 0.0-1.9 the luck number ticks up x3,518 to x1,469,625 | 6.0-7.2 "I was fishing" over a dull eye | 26 million luck?? how
+D01 | 3.8 | 5 | 6 | 5 | N | N | Y | 4.3 CRITICAL 77,777 pops with the big number | 0.0-1.9 dark rainy pixels, text crawls | -
+D02 | 3.8 | 5 | 5 | 4 | N | N | N | 4.3 CRITICAL 77,777 pops | 0.0-2.0 same dark rain as D01, and no voice line to hold on | -
+D03 | END | 7 | 8 | 8 | Y | Y | Y | 2.0-2.6 damage numbers 111 and 150 on the hits | 6.0-7.7 "zero left" then the empty deck and logo | 52 borders zero left lol
+D04 | 2.4 | 5 | 5 | 5 | N | N | N | 2.5-3.5 "IT BREATHES." with the chest lines moving | 0.0-2.0 chest nearly still, text is tiny | -
+D05 | 2.3 | 5 | 5 | 5 | N | N | N | 2.5-3.5 "IT BREATHES." with the chest lines moving | 0.0-2.0 same still chest as D04 under a slow title | the chest is cute
+D06 | 5.5 | 6 | 7 | 6 | Y | N | N | 3.5-3.7 the fish eye rolls to the side | 0.0-0.9 the fish just sits there | the fish eye oh no
+TOP | D09 | the luck number ticks up fast and the pop makes me stay
+FIX | D05 | Start the chest breathing at 0.0s and cut the slow title card

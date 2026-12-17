@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE LOG - final mockup (A + E + C merged)</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+<style>
+.rail{height:54px;margin-bottom:4px;position:relative;display:flex;align-items:center;padding:0 12px 4px 14px;font-size:28px;cursor:pointer}
+.rail .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:#05070F}.rail .bar i{display:block;height:100%}
+.rail.on{outline:4px solid #FFC440;outline-offset:-4px;z-index:1}
+.rail.on:after{content:'';position:absolute;right:-16px;top:15px;border:12px solid transparent;border-left-color:#FFC440;border-right:0}
+.tag{font-size:24px;padding:2px 8px;margin-left:auto}
+.kc{position:relative;width:211px;height:188px;flex:none}
+.kc .nm{position:absolute;left:6px;right:6px;bottom:6px;height:46px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;line-height:22px}
+.kc .top{position:absolute;left:10px;right:10px;top:6px;font-size:22px;display:flex;justify-content:space-between}
+.kc .bx{position:absolute;left:6px;right:6px;top:32px;height:100px;display:flex;align-items:center;justify-content:center}
+.kc.miss{animation:bob 1s steps(2) infinite}
+.kc.miss:after{content:'';position:absolute;inset:-18px;outline:4px dashed #FFE27A;outline-offset:-6px}
+.fd{position:absolute;left:8px;bottom:56px;display:flex;gap:3px}.fd i{width:16px;height:16px;border:2px solid #05070F}
+.lad{flex:1;height:104px;position:relative;display:flex;align-items:center;gap:10px;padding:0 10px;cursor:pointer;background:#0B1330}
+.lad.on{outline:4px solid #FFC440;outline-offset:-4px;background:#24336A}
+.lad .ar{position:absolute;left:-13px;top:38px;font-size:28px;color:#5E6E98;z-index:2}
+.rays{position:absolute;left:50%;top:44%;width:420px;height:420px;margin:-210px;background:repeating-conic-gradient(rgba(124,242,154,.28) 0 15deg,transparent 15deg 30deg);animation:spin 6s steps(48) infinite;-webkit-mask:radial-gradient(#000 20%,transparent 68%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style></head><body>
+<div id="stage"></div>
+<script src="../../creatures.js"></script><script src="../../pix.js"></script><script src="../../ui.js"></script>
+<script src="log.js"></script>
+<script>
+(function(){
+var L=LOG,el=L.el,Z=L.Z,FIN=L.FIN,C=window.CREATURES,TN=['COMMON','UNCOMMON','RARE','EPIC','LEGENDARY','MYTHICAL','SECRET'];
+var SHORT={normal:'+10% BELI',gold:'x2 BELI',diamond:'+1 LUCK',rainbow:'ROD SKIN',festive:'+5 ROLLS'};
+var deep=['#1B4E96','#184486','#143872','#17285E','#141C4A','#110F36','#0B0B26','#0B0B26','#0B0B26','#0B0B26'];
+var st=document.getElementById('stage'),sel,fin;
+function ready(){var a=[];Z.forEach(function(z){FIN.forEach(function(f){if(z.reached&&L.done(z,f.id)&&!L.claimed[z.i+f.id])a.push([z,f])})});return a}
+function render(){st.innerHTML='';var t=L.total(),F=L.fin(fin),fc=fin==='normal'?sel.c:F.c,rd=ready();
+ var s=el('div','px abs','left:20px;top:14px;width:1240px;height:692px');st.appendChild(s);var r=el('div','in');s.appendChild(r);
+ // ---- the one total
+ r.innerHTML='<div class="abs ol" style="left:30px;top:20px;font-size:52px;color:#FFC440">THE LOG</div>'+
+ '<div class="abs" style="left:226px;top:16px;height:64px;display:flex;align-items:center;gap:14px"><div class="ol" style="font-size:48px">'+t.pct+'%</div><div><div class="grey" style="font-size:24px;margin-bottom:4px">'+t.n+' OF '+t.of+' KINDS</div><div style="width:200px;height:20px;background:#05070F;padding:4px"><div style="width:'+t.pct+'%;height:100%;background:#FFC440"></div></div></div>'+
+ '<div class="pxd" style="height:60px;width:306px;position:relative;margin-left:8px"><div class="in c nw" style="font-size:28px">TOTAL BONUS&nbsp;<span class="grn">+10% BELI</span></div></div>'+
+ (rd.length?'<div class="pxb glow" style="height:60px;width:216px;position:relative"><div class="in c nw ol2" style="font-size:28px">'+rd.length+' PRIZE READY!</div></div>':'')+'</div>'+
+ '<div class="pxr abs" style="right:22px;top:16px;width:64px;height:64px"><div class="in c" style="font-size:38px">X</div></div>';
+ // ---- the zones, surface at the top, the Void at the bottom
+ var rail=el('div','abs','left:24px;top:94px;width:292px');r.appendChild(rail);
+ Z.forEach(function(z,i){var n=L.cnt(z),m=z.kinds.length-n,on=z===sel,cl=rd.some(function(q){return q[0]===z}),d=el('div','rail'+(on?' on':''),'background:'+deep[i]+';border-left:10px solid '+(z.reached?z.c:'#26315C'));
+  d.innerHTML=z.reached?'<span class="ol2" style="color:'+z.c+'">'+z.n+'</span>'+(cl?'<span class="tag glow" style="background:#2FCB66;color:#fff">CLAIM!</span>':L.done(z)?'<span class="tag grn">DONE</span>':m===1?'<span class="tag" style="background:#FFE27A;color:#0A1024">1 TO GO</span>':'<span class="tag">'+n+'/'+z.kinds.length+'</span>')+'<div class="bar"><i style="width:'+(n/z.kinds.length*100)+'%;background:'+z.c+'"></i></div>'
+   :'<span class="dim">???</span><span class="tag dim">LOCKED</span><div class="bar"></div>';
+  if(z.reached)d.onclick=function(){sel=z;fin='normal';render()};rail.appendChild(d)});
+ // ---- the zone's page
+ var p=el('div','abs','left:340px;top:94px;width:876px;height:578px');r.appendChild(p);
+ var n=L.cnt(sel,fin),tot=sel.kinds.length,m=tot-n,done=m===0,cl=L.claimed[sel.i+fin];
+ p.innerHTML='<div style="display:flex;align-items:center;gap:16px;height:58px"><div class="ol nw" style="font-size:'+(fin!=='normal'?44:54)+'px;color:'+sel.c+'">'+L.the(sel)+'</div>'+(fin!=='normal'?'<div class="ol nw" style="font-size:44px;color:'+F.c+'">'+F.n+' SET</div>':'')+
+  '<div class="nw" style="margin-left:auto;font-size:'+(fin!=='normal'?30:36)+'px;color:'+(done?'#7CF29A':m===1?'#FFE27A':'#fff')+'">'+(done?(cl?'SET COMPLETE':'SET COMPLETE!'):m===1?n+' OF '+tot+' · ONLY 1 TO GO!':n+' OF '+tot+' · '+m+' TO GO')+'</div></div>'+
+  '<div id="g" style="display:flex;flex-wrap:wrap;gap:10px 10px;margin-top:10px;height:386px;align-content:flex-start"></div><div id="ld" style="display:flex;gap:6px;margin-top:10px"></div>';
+ var g=p.querySelector('#g'),firstMiss=true;
+ sel.kinds.forEach(function(sp){var lg=L.log[sp.id],own=L.owns(sp,fin),known=!!lg,d=el('div','pxd kc'),i=el('div','in');d.appendChild(i);
+  if(own)d.style.borderImageSource=L.frame({line:'#05070F',trim:fin==='normal'?L.TIERC[sp.tier]:F.c,hi:'#24336A',face:fin==='normal'?'#131C40':'#1A2550',lo:'#0A1024'});
+  var bx=el('div','bx');bx.appendChild(L.spr(sp,own?fin:known?'#2E3F7C':'#1C2A55',186,96,3));i.appendChild(bx);
+  i.appendChild(el('div','nm','color:'+(own?'#fff':known?'#8E9DC4':'#5E6E98'),known?sp.name.toUpperCase():'???'));
+  if(own){i.appendChild(el('div','top grey','','<span>x'+lg.n+'</span><span>'+L.kg(lg.best)+'</span>'));
+   if(fin==='normal'){var fd=el('div','fd');FIN.slice(1).forEach(function(f){if(lg.v[f.id])fd.appendChild(el('i','','background:'+(f.id==='rainbow'?'linear-gradient(90deg,#FF4A6A,#FFF26A,#5AC8FF)':f.c)))});i.appendChild(fd)}}
+  else{i.appendChild(el('div','top','color:'+(m===1?'#FFE27A':L.TIERC[sp.tier]),'<span>'+(known?'NO '+F.n+' YET':TN[sp.tier])+'</span>'));if(m===1&&firstMiss){d.className+=' miss';firstMiss=false}}
+  g.appendChild(d)});
+ // the prize sits in the grid as the last slot: the empty spot and what it pays are side by side
+ var pz=el('div',(done&&!cl?'pxc':'pxd')+' kc','width:'+(sel.kinds.length%4===3?211:432)+'px'),pi=el('div','in','overflow:hidden');pz.appendChild(pi);g.appendChild(pz);
+ if(!done)pz.style.borderImageSource=L.frame({line:'#05070F',trim:'#2FCB66',hi:'#24336A',face:'#10283A',lo:'#0A1024'});
+ var wide=sel.kinds.length%4!==3,chest=C.list.filter(function(s){return s.id===(cl?'chest_open':'chest')})[0];
+ if(done&&!cl)pi.appendChild(el('div','rays'));
+ var cb=el('div','abs c','left:6px;top:'+(wide?26:30)+'px;width:'+(wide?170:199)+'px;height:'+(wide?120:62)+'px');cb.appendChild(L.spr(chest,'col',wide?150:90,wide?110:58,3));pi.appendChild(cb);if(!done)cb.style.filter='brightness(.75)';
+ var tx=el('div','abs','left:'+(wide?178:6)+'px;right:6px;top:'+(wide?16:4)+'px;text-align:'+(wide?'left':'center'));pi.appendChild(tx);
+ var rw=L.rew(sel,fin),rw2=wide?rw.replace(' IN ','<br>IN '):SHORT[fin];
+ tx.innerHTML='<div style="font-size:26px;color:'+(done&&!cl?'#4A2402':'#FFE27A')+'">'+(cl?'YOU GOT':done?'YOUR PRIZE':'THE PRIZE')+'</div>'+(wide?'<div class="'+(done&&!cl?'':'grn')+'" style="font-size:30px;line-height:30px;margin-top:6px;'+(done&&!cl?'color:#0A1024':'')+'">'+rw2+'</div>':'');
+ if(!wide)pi.appendChild(el('div','abs c','left:0;right:0;top:94px;font-size:28px;color:'+(done&&!cl?'#0A1024':'#7CF29A'),rw2));
+ var bt=el('div','abs '+(cl?'':done?'pxb glow':'pxo'),'left:'+(wide?178:8)+'px;right:8px;bottom:8px;height:'+(wide?58:54)+'px');bt.innerHTML='<div class="in c nw '+(done&&!cl?'ol2':'')+'" style="font-size:'+(done&&!cl?38:26)+'px;color:'+(cl?'#7CF29A':done?'#fff':'#A9BBDB')+'">'+(cl?'CLAIMED':done?'CLAIM!':m===1?'CATCH 1 MORE':'CATCH '+m+' MORE')+'</div>';pi.appendChild(bt);
+ if(done&&!cl)bt.onclick=function(){L.claimed[sel.i+fin]=1;render()};
+ // ---- the ladder: the same zone again, in gold, diamond, rainbow, festive
+ var ld=p.querySelector('#ld');
+ FIN.forEach(function(f,i){var k=L.cnt(sel,f.id),dn=k===tot,c2=L.claimed[sel.i+f.id],d=el('div','lad'+(f.id===fin?' on':''));if(i)d.appendChild(el('div','ar','','▶'));
+  d.appendChild(L.medal(f.id,dn?2:k?1:0,4));
+  d.insertAdjacentHTML('beforeend','<div><div class="nw '+(f.id==='rainbow'?'rb':'')+'" style="font-size:26px;'+(f.id==='rainbow'?'':'color:'+f.c)+'">'+f.n+'</div><div class="nw" style="font-size:26px;margin:3px 0;color:'+(dn?'#7CF29A':tot-k===1?'#FFE27A':k?'#fff':'#5E6E98')+'">'+(dn?(c2?'DONE':'CLAIM!'):k+' OF '+tot)+'</div><div class="nw '+(k?'grn':'dim')+'" style="font-size:22px">'+SHORT[f.id]+'</div></div>');
+  d.onclick=function(){fin=f.id;render()};ld.appendChild(d)});
+}
+document.fonts.ready.then(function(){var q=/[?&]z=(\d)/.exec(location.search),f=/[?&]f=(\w+)/.exec(location.search);
+ sel=Z[q?+q[1]:L.mode==='gold'?0:1];fin=f?f[1]:L.mode==='gold'?'gold':'normal';render();window.READY=1});
+})();
+</script></body></html>

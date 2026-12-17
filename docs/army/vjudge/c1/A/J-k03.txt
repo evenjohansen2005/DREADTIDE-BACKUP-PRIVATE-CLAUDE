@@ -1,0 +1,15 @@
+A03 | 4.0 | 6 | 6 | 6 | N | N | Y | 2.1 the whale turns into the moon with a boom | 1.0-3.4 rumbling and a text-only eye, nothing big happens | -
+A04 | 2.2 | 4 | 4 | 4 | N | N | N | 5.7 "Turned around" and the crew is the same as us | 0.0-2.2 a dark boat that does not move, text only | -
+A05 | 4.4 | 7 | 5 | 6 | N | N | Y | 7.7 the 1,111 damage numbers pop out of the door | 2.0-5.5 the door just sits there with the same text | -
+A06 | 4.4 | 7 | 5 | 5 | N | N | Y | 6.5 "HERE IT IS" and the monsters come out | 2.0-5.5 same door and same text as before, nothing new | -
+A07 | 1.6 | 5 | 6 | 6 | N | N | Y | 6.0 the 8/10 rating pops with a boom | 0.0-1.9 grey screen and BIG BOAT text, very slow | 8/10 lol
+A08 | 8.2 | 6 | 7 | 7 | Y | Y | Y | 1.0 the eye snaps open red | 8.2-12.9 the same DREAD TIDE logo for too long | the eye is creepy lol
+A09 | END | 9 | 8 | 9 | Y | Y | Y | 0.0-1.9 the x3,518 numbers climb like a slot machine to x1,469,625 | 7.3-8.8 the logo end card, nothing new happens | WHAT 26 MILLION LUCK
+A01 | 2.4 | 6 | 5 | 5 | N | N | Y | 5.5 "too late" and the glass breaks | 0.5-2.0 black circle and the same ECLIPSE WHALE text | -
+A02 | 2.4 | 6 | 5 | 5 | N | N | Y | 5.5 "too late" and the glass breaks | 0.5-2.0 black circle and the same ECLIPSE WHALE text, nearly the same as A01 | -
+TOP | A09 | the numbers climb fast, 26 million luck is a real hook
+TOP | A08 | the eye snaps open red and the staring makes it creepy
+TOP | A05 | the door reveal ends with big 1,111 damage numbers
+FIX | A09 | cut the logo end card and go straight to the next big number
+FIX | A04 | start on the turn-around reveal, not the static boat for two seconds
+FIX | A01 | drop the static eclipse text and show the whale in the first second

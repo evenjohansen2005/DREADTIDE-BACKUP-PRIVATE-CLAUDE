@@ -1,0 +1,541 @@
+{
+ "thunder/game": {
+  "motion": "run7/dump-thunder-game: 85 frames, 2800 ms | focal motion mean 4.3% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 5.199999809265137,
+  "sal": [
+   "6",
+   "1",
+   "5.37"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "thunder/reveal": {
+  "motion": "run7/dump-thunder-reveal: 85 frames, 2800 ms | focal motion mean 6.1% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 12.800000190734863,
+  "sal": [
+   "32",
+   "15",
+   "2.18"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "festive/game": {
+  "motion": "run7/dump-festive-game: 79 frames, 2600 ms | focal motion mean 1.3% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 0.10000000149011612,
+  "sal": [
+   "3",
+   "1",
+   "3.00"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "festive/reveal": {
+  "motion": "run7/dump-festive-reveal: 79 frames, 2600 ms | focal motion mean 2.1% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 0.6000000238418579,
+  "sal": [
+   "35",
+   "15",
+   "2.38"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "moonlit/game": {
+  "motion": "run7/dump-moonlit-game: 85 frames, 2800 ms | focal motion mean 3.4% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 6.0,
+  "sal": [
+   "4",
+   "1",
+   "3.56"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "moonlit/reveal": {
+  "motion": "run7/dump-moonlit-reveal: 85 frames, 2800 ms | focal motion mean 3.8% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 4.5,
+  "sal": [
+   "36",
+   "15",
+   "2.43"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "sunken/game": {
+  "motion": "run7/dump-sunken-game: 91 frames, 3000 ms | focal motion mean 3.9% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 0.20000000298023224,
+  "sal": [
+   "4",
+   "1",
+   "3.28"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "sunken/reveal": {
+  "motion": "run7/dump-sunken-reveal: 91 frames, 3000 ms | focal motion mean 7.2% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 0.6000000238418579,
+  "sal": [
+   "30",
+   "15",
+   "2.05"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "storm/game": {
+  "motion": "run7/dump-storm-game: 73 frames, 2400 ms | focal motion mean 3.3% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 0.30000001192092896,
+  "sal": [
+   "3",
+   "1",
+   "2.61"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "storm/reveal": {
+  "motion": "run7/dump-storm-reveal: 73 frames, 2400 ms | focal motion mean 5.5% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 1.5,
+  "sal": [
+   "31",
+   "15",
+   "2.09"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "golden/game": {
+  "motion": "run7/dump-golden-game: 79 frames, 2600 ms | focal motion mean 1.6% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 4.099999904632568,
+  "sal": [
+   "3",
+   "1",
+   "2.59"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "golden/reveal": {
+  "motion": "run7/dump-golden-reveal: 79 frames, 2600 ms | focal motion mean 0.9% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 5.099999904632568,
+  "sal": [
+   "32",
+   "15",
+   "2.17"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "gulls/game": {
+  "motion": "run7/dump-gulls-game: 85 frames, 2800 ms | focal motion mean 1.7% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 0.4000000059604645,
+  "sal": [
+   "3",
+   "1",
+   "2.52"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "gulls/reveal": {
+  "motion": "run7/dump-gulls-reveal: 85 frames, 2800 ms | focal motion mean 2.2% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 0.8999999761581421,
+  "sal": [
+   "30",
+   "15",
+   "2.03"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "kraken/game": {
+  "motion": "run7/dump-kraken-game: 91 frames, 3000 ms | focal motion mean 2.0% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 4.5,
+  "sal": [
+   "4",
+   "1",
+   "3.52"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.08611111111111111
+ },
+ "kraken/reveal": {
+  "motion": "run7/dump-kraken-reveal: 91 frames, 3000 ms | focal motion mean 3.2% px/frame | still runs >= 400 ms: 0 (0 ms = 0% of the time) | hard cuts: 0",
+  "stills": [],
+  "flipsMax1s": 0,
+  "maxJump": 4.300000190734863,
+  "sal": [
+   "32",
+   "15",
+   "2.20"
+  ],
+  "grid": "grid 100%/100%",
+  "share": 0.32222222222222224
+ },
+ "_pixlint": {
+  "auraart-festive-big-0.png": {
+   "file": "run7/auraart-festive-big-0.png",
+   "size_art_px": [
+    169,
+    118
+   ],
+   "object_px": 1622,
+   "colours": 33,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#9cb0d0",
+    "#4e5a7a",
+    "#dce8f8"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.023,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.17,
+   "light_r_dir": 0.34,
+   "light_dir_deg": 270,
+   "pillow_suspect": false
+  },
+  "auraart-festive-gold-0.png": {
+   "file": "run7/auraart-festive-gold-0.png",
+   "size_art_px": [
+    110,
+    91
+   ],
+   "object_px": 568,
+   "colours": 29,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#9cb0d0",
+    "#4e5a7a",
+    "#8a88a8"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.076,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.34,
+   "light_r_dir": -0.22,
+   "light_dir_deg": 90,
+   "pillow_suspect": true
+  },
+  "auraart-golden-big-0.png": {
+   "file": "run7/auraart-golden-big-0.png",
+   "size_art_px": [
+    169,
+    118
+   ],
+   "object_px": 301,
+   "colours": 4,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#ffb060",
+    "#ffc46a",
+    "#ffd9a0"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.086,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.03,
+   "light_r_dir": 0.31,
+   "light_dir_deg": 75,
+   "pillow_suspect": false
+  },
+  "auraart-golden-gold-0.png": {
+   "file": "run7/auraart-golden-gold-0.png",
+   "size_art_px": [
+    110,
+    91
+   ],
+   "object_px": 126,
+   "colours": 4,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#ffc46a",
+    "#ffb060",
+    "#ffd9a0"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.183,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.23,
+   "light_r_dir": 0.07,
+   "light_dir_deg": 345,
+   "pillow_suspect": false
+  },
+  "auraart-gulls-big-0.png": {
+   "file": "run7/auraart-gulls-big-0.png",
+   "size_art_px": [
+    169,
+    118
+   ],
+   "object_px": 1356,
+   "colours": 11,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#2a2e3a",
+    "#eca422",
+    "#ffe470"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.006,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.5,
+   "light_r_dir": 0.2,
+   "light_dir_deg": 270,
+   "pillow_suspect": true
+  },
+  "auraart-gulls-gold-0.png": {
+   "file": "run7/auraart-gulls-gold-0.png",
+   "size_art_px": [
+    110,
+    91
+   ],
+   "object_px": 370,
+   "colours": 11,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#2a2e3a",
+    "#eca422",
+    "#ffe470"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.011,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.59,
+   "light_r_dir": -0.17,
+   "light_dir_deg": 90,
+   "pillow_suspect": true
+  },
+  "auraart-kraken-big-0.png": {
+   "file": "run7/auraart-kraken-big-0.png",
+   "size_art_px": [
+    169,
+    118
+   ],
+   "object_px": 230,
+   "colours": 13,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#bc5060",
+    "#ef8ab6",
+    "#f08bb6"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.0,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.23,
+   "light_r_dir": -0.46,
+   "light_dir_deg": 90,
+   "pillow_suspect": false
+  },
+  "auraart-kraken-gold-0.png": {
+   "file": "run7/auraart-kraken-gold-0.png",
+   "size_art_px": [
+    110,
+    91
+   ],
+   "object_px": 61,
+   "colours": 12,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#bc5060",
+    "#f08cb8",
+    "#f08bb6"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.213,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.24,
+   "light_r_dir": -0.32,
+   "light_dir_deg": 120,
+   "pillow_suspect": false
+  },
+  "auraart-moonlit-big-0.png": {
+   "file": "run7/auraart-moonlit-big-0.png",
+   "size_art_px": [
+    169,
+    118
+   ],
+   "object_px": 29,
+   "colours": 3,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#d8d4ff",
+    "#fffbea",
+    "#b8b4e8"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.207,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.24,
+   "light_r_dir": -0.13,
+   "light_dir_deg": 270,
+   "pillow_suspect": false
+  },
+  "auraart-moonlit-gold-0.png": {
+   "file": "run7/auraart-moonlit-gold-0.png",
+   "size_art_px": [
+    110,
+    91
+   ],
+   "object_px": 15,
+   "colours": 3,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#b8b4e8",
+    "#d8d4ff",
+    "#fffbea"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 1.0,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.0,
+   "light_r_dir": 0.16,
+   "light_dir_deg": 90,
+   "pillow_suspect": false
+  },
+  "auraart-storm-big-0.png": {
+   "file": "run7/auraart-storm-big-0.png",
+   "error": "no object pixels"
+  },
+  "auraart-storm-gold-0.png": {
+   "file": "run7/auraart-storm-gold-0.png",
+   "error": "no object pixels"
+  },
+  "auraart-sunken-big-0.png": {
+   "file": "run7/auraart-sunken-big-0.png",
+   "size_art_px": [
+    169,
+    118
+   ],
+   "object_px": 671,
+   "colours": 8,
+   "outline_dark_share": 0.839,
+   "edge_top_colours": [
+    "#1a201c",
+    "#727e6c",
+    "#a0aa90"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.013,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": -0.41,
+   "light_r_dir": -0.09,
+   "light_dir_deg": 60,
+   "pillow_suspect": false
+  },
+  "auraart-sunken-gold-0.png": {
+   "file": "run7/auraart-sunken-gold-0.png",
+   "size_art_px": [
+    110,
+    91
+   ],
+   "object_px": 121,
+   "colours": 8,
+   "outline_dark_share": 0.64,
+   "edge_top_colours": [
+    "#1a201c",
+    "#727e6c",
+    "#a898d8"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.215,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": -0.5,
+   "light_r_dir": -0.34,
+   "light_dir_deg": 90,
+   "pillow_suspect": false
+  },
+  "auraart-thunder-big-0.png": {
+   "file": "run7/auraart-thunder-big-0.png",
+   "size_art_px": [
+    169,
+    118
+   ],
+   "object_px": 482,
+   "colours": 4,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#8a4cff",
+    "#bfeaff",
+    "#4fc3ff"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.008,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.53,
+   "light_r_dir": 0.07,
+   "light_dir_deg": 285,
+   "pillow_suspect": true
+  },
+  "auraart-thunder-gold-0.png": {
+   "file": "run7/auraart-thunder-gold-0.png",
+   "size_art_px": [
+    110,
+    91
+   ],
+   "object_px": 139,
+   "colours": 3,
+   "outline_dark_share": 0.0,
+   "edge_top_colours": [
+    "#4fc3ff",
+    "#bfeaff"
+   ],
+   "pure_black_edge": false,
+   "orphan_share": 0.022,
+   "doubles": 0,
+   "doubles_per_100_edge": 0.0,
+   "pillow_r_edge": 0.37,
+   "light_r_dir": 0.03,
+   "light_dir_deg": 105,
+   "pillow_suspect": true
+  }
+ }
+}

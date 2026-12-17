@@ -1,0 +1,50 @@
+G15-01 | Guess the rarity before the chest opens | Guess the rarity. Pause here. Wrong. Mythical. Your luck is x26 million and you still blinked. | Chest tiers climb from REGULAR to MYTHICAL while the luck counter ticks up | GUESS | Deadpan
+G15-02 | Pause the video on the weapon you want | Freeze on whichever one you would grab. Good. Now you are the captain of nothing. | Weapon grid of pixel weapons with the cursor hovering over the Maelstrom Edge | PAUSE | Text-only
+G15-03 | If you see the eye you are lucky | Look at the top corner. See the eye? Congratulations, you are lucky. Probably. | A giant eye opening in a dark storm sea | SPOT | Whisper
+G15-04 | Count the tentacles before the wave hits | Count them. One, two, three. Stop. You missed nine. Everybody misses nine. | Kraken tentacles rising under a storm sea at dusk | COUNT | Deadpan
+G15-05 | Spot the Calamity hidden in this chest | There is one black hole in this frame. Find it before the timer runs out. | A chest opening with a tiny black-hole vortex on the lid | SPOT | Kid
+G15-06 | Pause to see your pirate | Pause now. This is your pirate. He has a face. Nobody gave him a face. | Captain and two crew frozen on deck at dusk with idle pixel breathing | PAUSE | Dave-bad
+G15-07 | Guess the depth from the fish | Shallows, Reef, Open Blue, Twilight, Wreck, Abyss, Trench. Guess which depth this fish came from. | Cut-through sea with a fish sliding past depth labels | GUESS | Deadpan
+G15-08 | Which pearl bait would you buy | Pearls cost you everything. Pick the bait. You are not allowed to pick the cheap one. | Bait shop with pearl prices and the cursor on the expensive bait | CHOICE | Text-only
+G15-09 | Spot the Gold fish in the shoal | Shoal of twenty. One has gold scales. You have three seconds. Go. | Fish school swimming in a cut-through sea with one gold fish flashing | SPOT | Hype-whisper
+G15-10 | Count the rods on the dock | Count the rods. Bamboo, Brass, Coral, Storm. Now count the one you cannot afford. | Fishing dock with rods lined up and the Prism Rod aura pulsing | COUNT | Deadpan
+G15-11 | Stop the video on the perfect hook | Stop it right here, when the bar lights up. Miss it and the fish is gone forever. | Reel bar with a PERFECT hook flash and line tension | PAUSE | Whisper
+G15-12 | Guess the boss from its eye | Only the eye is visible. Name the sea king. Nobody has to comment. Just think it. | Lantern Maw red eye in black water with a slow zoom | GUESS | Deadpan
+G15-13 | Spot the hidden crate in the wave | There is a crate in this wave. Most people do not see it. Zoom in. | A wave with a crate half-submerged and a slow push-in | SPOT | Kid
+G15-14 | Pause for the skill name | Pause on the banner. Read it. Now read it again slower. That is a Fourth Wall. | Fourth Wall skill with the screen cracking like glass | PAUSE | TTS
+G15-15 | Guess which skill kills first | Two skills, one captain, four cards. Which one finishes the boarders? Pause. Answer. | Split screen with two skills firing at a boarding crew | VERSUS | Deadpan
+G15-16 | Pause on the damage number | Freeze on that number. Keel Breaker, twelve thousand eight hundred. Is that a lot? | Damage number 12800 floating over a boarding crew | PAUSE | Dave-bad
+G15-17 | Count how many chests the Warden dropped | Count the chests. Then count them again, because you will not believe the first count. | Boss dropping a stack of chests while the luck counter cuts in | COUNT | Deadpan
+G15-18 | Spot the Warden in the thumbnail | The boss is somewhere in this frame. Freeze. Find the Harbour Warden. | Harbour Warden hidden in a dusk storm sea panorama | SPOT | Whisper
+G15-19 | Guess the tier before the lid opens | Guess the tier. Regular, Gold, Diamond, Ruby, Deep-Sea, Kraken. Lid opens. Pause. | Chest climbing tiers with the lid cracking open to light | GUESS | Hype
+G15-20 | Would you have pulled the lever | The tide is rising and the lever is right there. Would you pull it? Pause and answer. | A Calamity black-hole vortex swirling around a lever | CHOICE | Deadpan
+G15-21 | Pick your pirate from the crew | Two crew, one captain. Pick the one you would lose first. Pause. Good choice, he is the one who lives. | Crew lineup on deck with one figure highlighted | CHOICE | Text-only
+G15-22 | Testing your Roblox game ideas on a stranger | We are testing the combat on someone who has never played it. Watch them hit Tide Breaker. | Stranger-POV screen recording of the first Tide Breaker hit | TESTING | Deadpan
+G15-23 | Testing your Roblox games: the chest luck | Testing the luck system. Chest one, chest two, chest three. Chest four is a Calamity. | Four chest openings in a row, the last one black | TESTING | Dave-bad
+G15-24 | Testing your Roblox game: does the fish pay | Testing if the fish pays. Testing the Prism Rod. Testing it again. It pays. Mostly. | Prism Rod aura while a fish pays out with multiplier text | TESTING | Deadpan
+G15-25 | Testing your Roblox games with a bad tutorial | We tested the tutorial on my cousin. He pressed everything. The captain is still on fire. | Captain with a burning deck during a tutorial mishap | TESTING | Kid
+G15-26 | Pause the video on the boarder you would fight | Freeze on the boarder. Drowned sailor, clockwork man, or fishfolk. Pick one. Pause. | Four boarder types lined up on the deck | PAUSE | Text-only
+G15-27 | Guess the sea king's weight | Guess how heavy the Lantern Maw is. Wrong. The number is on screen. Pause it. | Sea King weight stat popping up over the sea | GUESS | Deadpan
+G15-28 | Spot the one thing that moves | Everything here is still except one thing. Find it. It moves on frame four. | Dusk deck with one flag flapping and everything else frozen | SPOT | Whisper
+G15-29 | Count the frames the screen cracks | Count the cracks. Fourth Wall cracks four times. Each crack is a different skill. | Screen cracking in four stages during Fourth Wall | COUNT | Deadpan
+G15-30 | Stop on the mythical fish | Pause when the fish flashes. If you caught it, you are lying. Pause on the flash. | Mythical fish flashing in the Trench | PAUSE | Hype-whisper
+G15-31 | Which depth would kill you first | Shallows or Trench. Which one kills you first. Pause and tell yourself the answer. | Split cut-through sea with Shallows versus Trench | VERSUS | Deadpan
+G15-32 | Guess the Giant fish size | Guess its length. Now look at the tiny crew. Yes, that is the crew. Pause. | Giant fish beside a tiny two-person boat | GUESS | Deadpan
+G15-33 | Spot the golden bubble | Golden bubble rising in the sea. Tap pause the second you see it. Too late. | Golden bubble rising through a cut-through sea | SPOT | Whisper
+G15-34 | Fishing and the Calamity tier | Fishing in the Trench, the chest rolls Calamity. Guess the fish, then guess the luck. | Trench fishing cuts into a black-hole chest reveal | MIX | Deadpan
+G15-35 | A boss tier list read by Dave | Tier list of bosses, best to worst. Dave reads it. Dave is ranking his own boss. | Tier list board with boss portraits while Dave reads | MIX | Dave-bad
+G15-36 | Weapon grades F to S as a game show | Weapon grades F to S, one per second. Spin the wheel. Stop. Pause. Sorry, F. | Weapon grade wheel spinning through the grade labels | MIX | Hype
+G15-37 | The Grandfather Atoll reads your luck | The Grandfather Atoll with a face asks for your luck number. Answer. Now pause. | Atoll face with eyelids dropping over a chest | MIX | Whisper
+G15-38 | Lights Out with a quiz | Lights Out goes off, then the question. Which pixel in the dark is the captain? | Screen fades to black with one captain sprite left visible | MIX | Kid
+G15-39 | A rod upgrade as a challenge | One rod, one challenge, one upgrade. Can you fish with Bamboo down to the Trench? Pause. | Bamboo rod sinking into the Trench with a timer | CHALLENGE | Deadpan
+G15-40 | Pearls as a math question | You have some pearls. A bait costs more. What is left? Pause, answer, screenshot. | Pearl counter and bait price subtracting on screen | QUIZ | Deadpan
+G15-41 | Beat the Galleon without a chest | No chest drops, no luck. Can you beat the Damned Galleon? Pause when it sinks. | Damned Galleon rising behind the ship at dusk | CHALLENGE | Hype
+G15-42 | One shot, guess the damage | One hit, one number. Guess it before it appears. Pause. Wrong. Keep guessing. | Skill hit with a blank damage field counting up | GUESS | Deadpan
+G15-43 | Reel clicks until the fish | Listen to the reel. Click, click, click. Pause on the click that lands the fish. | Close reel spinning with line tension and a fish breaking the surface | ASMR | Whisper
+G15-44 | The Black Sun Whale in four lines | The sun went black. Something enormous opened its eye. Pause. Which one of you is it? | Black eclipse whale silhouette over a dark ocean | STORY | Text-only
+G15-45 | Fake leak: the Seventh Door in the code | Leaked from the code: a seventh door. Pause on the list. Nobody knows what it opens. | Code-style screen listing THE SEVENTH DOOR with a glitch | FAKE-LEAK | TTS
+G15-46 | Rate the Kraken logo as a stranger | Rate this logo out of ten, no mercy. Pause, then tell me the number you would say. | Kraken logo spinning on a dark background | RATE | Deadpan
+G15-47 | Rate the anchor T logo | Anchor T logo, one to ten. Say your number. Pause. Mine is the same, you just did not pause. | Anchor-T logo emerging from storm waves | RATE | Deadpan
+G15-48 | A fan guessed the chest | A viewer guessed the tier. They were wrong. Pause on the reveal. Read the reply. | Chest reveal with an overlay saying wrong guess | COMMENT-REPLY | Kid
+G15-49 | Dev-log: the Warden had one bad frame | Build day: the Warden drew one frame too late. Pause on it. Fix it, or keep it. | Harbour Warden animation with a stuttering frame | DEV-LOG | Deadpan
+G15-50 | Two crews, one luck number | Two crews, one luck number, the same chest. Pause on the winner. Tell me who looks scared. | Two crews facing each other with the luck counter above them | VERSUS | Hype-whisper

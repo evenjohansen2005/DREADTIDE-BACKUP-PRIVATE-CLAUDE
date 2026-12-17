@@ -1,0 +1,11 @@
+SLICE 11: NEW: kraken films and luck/grade/climb tests
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/kfilm/k1/dump/f0001-0ms.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/kfilm/k1/dump/f0002-33ms.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/kfilm/k1/dump/f0003-67ms.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/kfilm/k1/dump/f0004-100ms.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/luck/luck-eye-v1-mid.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/luck/luck-eye-v1-rest.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/grade/grade-FvsS.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/grade/grade-sheet.png

@@ -1,0 +1,9 @@
+D08: length 13.4 s; loudness I:         -15.0 LUFS Peak:       -2.8 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.18- 0.48 s: Hello.
+ 1.16- 1.68 s: Yes, you.
+ 2.10- 2.76 s: Stop scrolling.
+ 2.84- 3.64 s: I can see your thumb.
+ 4.34- 5.58 s: Your thumb is not the problem.
+ 6.00- 8.84 s: The Lantern Maw has been behind you since chest number three.
+ 8.86-13.20 s: [dramatic music]

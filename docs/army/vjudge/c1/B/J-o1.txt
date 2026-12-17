@@ -1,0 +1,59 @@
+JUDGE o1 | PERSONA: investor / publisher scout for Roblox games | CONTEXT: FULL (read GAME-REFERENCE.md) | order: B06 B07 B08 B09 B01 B02 B03 B04 B05
+
+B06 (15.3 s)
+Works: 0.0-1.6 a damage counter races 69,074 -> 99,999 over the captain while fireworks go off. It is a clean power-fantasy hook. At 4.25-5.0 the crew screaming with "!" marks is funny.
+Does not work: four different looks in 10 s (night deck, a daylight deck drawn in another style, an empty sky, a smooth fish that is not pixel art). 5.25-6.5 is a near-empty sky. The fish sits still from 6.75 to 10.5. The static end card runs 4.5 s (10.75-15.3, 30% of the video).
+Lost interest: 7.5 (the fish just sits there).
+Potential: N. It shows a skill name and a big number, but no fight, no enemy hit and no reason the number matters. Need: Skyfire Salute landing on boarders on the deck.
+
+B07 (13.6 s)
+Works: the only real combat in the pack. It has the Harbour Warden's HP bar, a running damage total (0 -> 293,444), a 1/10 to 10/10 counter and ten distinct skill effects, and the boss crumples at 6.5-7.0 under OVERKILL. It proves effect depth and a power curve.
+Does not work: every skill plays in a different place and light, so it reads as a clip montage instead of one fight. White flash frames at 0.1, 0.6, 1.4, 2.75, 3.5 and 5.25 strobe (also a photosensitivity risk). "10 skills in one turn" misdescribes a real-time game with 4 cards. The unexplained whale at 5.5. Bodies lie still 7.25-8.75, then a 4.6 s end card.
+Lost interest: 7.5.
+Potential: Y. Need: the same fight as one continuous shot on one deck, with the player's card press visible.
+
+B08 (11.1 s)
+Works: the strongest single image of the nine: a black sun with a constellation whale crossing it, then the giant eye at 2.75. "Rating every boss #2" is a series format people follow for.
+Does not work: this boss is not in the game (one boss is built; the sea monsters are art only), so the video sells a promise. No ship or player gives scale, so it does not read as a game. 2.0-2.5 is near-black, then a flat green frame. The rating dodges with "??/10". The end card covers 6.5-11.1, 41% of the runtime.
+Lost interest: 2.0.
+Potential: Y for world/IP, N for gameplay. Need: the whale next to the ship and crew, and something the player does to it.
+
+B09 (8.8 s)
+Works: the best hook. A red slit eye opens at 0.1 while a multiplier races x3,518 -> x1.47M in 2 s. Then come the CALAMITY chest, THE GREAT WAVE and a "1 in 80,000 chests" card. The "I was fishing" punchline ties it to the approved fishing page.
+Does not work: 1.1-1.3 and 2.5-3.25 are dark, almost empty frames. The item card at 5.75-7.0 is a tiny split screen that cannot be read on a phone. The video says fishing but never shows it. It uses a second, different logo (red eye + tentacle instead of the gold anchor).
+Lost interest: none before the end card (a dip at 2.5).
+Potential: Y as a reward hook. Worry: it reads as one more luck/RNG game, a crowded genre, and the fight (the real core) is missing.
+
+B01 (8.8 s)
+Works: a clean pixel Kraken chest in a teal vortex, moving from the first frame. The explosion lands on x26,021,529 at about 7.0. The end card is only about 1 s.
+Does not work: the chest SHRINKS for 5 s, the opposite of escalation. 3.25-5.0 is only a growing black disc. The words say "sat on my deck", but no deck appears. The payoff at 5.25 is a small split-screen clip reused from B05 and B09.
+Lost interest: 3.5.
+Potential: N. It shows one chest tier, not a game. Need: the chest arriving after a boss fight.
+
+B02 (8.8 s)
+The picture matches B01 frame for frame; only the sound differs. The glass shatter runs 5.74-8.74 and the explosion comes at 8.78, after the payoff, so the x26M moment at about 7.0 gets no hit.
+Lost interest: 3.5.
+Potential: N, and weaker than B01. Posting both would put the same video out twice.
+
+B03 (8.3 s)
+Works: the Great Wave blade is big, centred and readable pixel art. 0.5-1.0 flicks through six lower weapons with "45/49 weapons", which hints at a real collection. The eye opening at 2.0-3.0 is strong.
+Does not work: the six weapons last 0.1 s each, too short to read. 3.25-7.0 is the same still blade with glints for almost 4 s. "Said my name" never pays off. Grade S at 6.0 is plain text with nothing happening.
+Lost interest: 4.0.
+Potential: Partial. A 49-weapon collection is sellable. Need: the blade in the captain's hand, doing damage.
+
+B04 (8.2 s)
+Works: the only one of the three black-hole videos where the picture matches the words: a small black hole sits on the dusk pixel deck. The deadpan voice suits it.
+Does not work: 0.0-4.0 is essentially one still frame. The hole fills a small part of the frame. There is no chest, no reward and no payoff; it ends on nothing. It has the quietest mix (-16.4 LUFS).
+Lost interest: 1.2.
+Potential: N. It is mood, not a game.
+
+B05 (13.4 s)
+Works: the most complete pitch. A viewer comment ("make a chest that never stops upgrading") becomes "Testing your Roblox game ideas #1". It shows the real deck, a row of six chest types and the full ladder UNCOMMON -> RARE -> EPIC -> LEGENDARY -> MYTHICAL -> CALAMITY with a colour for each tier. It adds the captain's anime reaction at 4.5, POWER 11,760 + EQUIP NOW, and a "comment the next idea" call. The comment format grows followers.
+Does not work: the first 2 s are a busy, mostly still frame, and the comment bubble is too small to read. The split screen halves everything. 7.5 is black and 7.75 is a white flash.
+Lost interest: none (a dip at 0.5-2.0).
+Potential: Y. It shows a system: chest types, rarity, grade, power and equip. Need: what the equipped weapon changes in the next fight.
+
+OVERALL
+Best: B05 shows a system and invites the audience in. B07 is the only real combat: a boss, damage, a power curve. B09 has the strongest hook: the eye plus a racing multiplier. Unique: the ladder past MYTHICAL to CALAMITY, and the sea-monster art.
+Problems: 1) Almost no gameplay. The fight is the game, yet 7 of 9 sell the chest reveal (lab-only) or a whale boss that does not exist. I cannot tell what a player does each minute or why they return. 2) Recycled and inconsistent: the same x26,021,529 clip appears in B01, B02, B05 and B09; B01 = B02; there are two logos; B06 and B08 use art that is not pixel. 3) Dead time: 4.5 s end cards (30-41% of B06-B08), still stretches, flash frames. "26 million luck" and "1 in 80,000" read as gambling to kids.
+Next: one continuous 12 s take on the deck: a wave, the Warden falls, the chest opens, the weapon is equipped, and the next fight is visibly stronger. One logo, end card under 1 s.

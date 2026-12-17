@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+A04 | 3.4 | 4 | 5 | 6 | N | N | Y | 5.7 turned around, the crew is waving back | 0.0-2.4 dark static galleon, the text just sits there | -
+A05 | 3.0 | 6 | 5 | 6 | N | N | N | 0.0-0.3 red door, shadow crowd piles in | 1.0-3.6 same door, nothing moves | -
+A06 | 3.0 | 6 | 5 | 5 | N | N | N | 0.0-0.3 red door, shadow crowd piles in | 1.0-3.6 same door, looks identical to A05 | -
+A07 | 3.2 | 5 | 6 | 6 | N | N | Y | 3.5-4.5 green energy shots fired at the camera | 0.0-2.0 washed-out grey, title cards, nothing alive | is that a boss fight
+A08 | 7.6 | 6 | 7 | 7 | Y | N | Y | 3.0-3.8 the giant eye snaps open and glows | 0.0-1.9 lantern on black, rating text too tiny to read | the eye is so creepy
+A09 | 7.3 | 8 | 7 | 8 | Y | Y | Y | 0.0-1.9 multiplier counts up fast over the eye | 7.3-8.8 static Dread Tide logo end card | wait the number keeps going up??
+A01 | 3.4 | 5 | 6 | 5 | N | N | Y | 1.3 whale slides in from the right edge | 0.0-0.5 black circle with teal glow, slow start | -
+A02 | 3.0 | 6 | 5 | 5 | N | N | N | 0.0 whale and mast already on screen, readable | 0.5-1.5 black eclipse with slow text | -
+A03 | 4.2 | 6 | 6 | 6 | Y | N | N | 0.0-1.2 moon eaten by black, smooth fade | 3.3-4.5 eye in a circle, text only, nothing moves | the whale is the moon now lol
+TOP | A09 | the counting multiplier is a real hook and it pulls you to the end
+FIX | A05 | the door sits still for 3 seconds, so animate the 7 or the glow during the text

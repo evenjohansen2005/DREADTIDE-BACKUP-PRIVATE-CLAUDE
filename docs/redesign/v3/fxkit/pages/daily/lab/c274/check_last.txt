@@ -1,0 +1,53 @@
+2026-12-17T02:54:19.042Z
+ok   haul: opens on the main screen
+ok   haul: no word under 22 px (smallest 24)
+ok   haul: every word inside the page box
+ok   haul: tomorrow is teased on the main screen
+ok   haul: a real click on the button claims day 3 (GOLD CHEST, 250K, 3 dice)
+ok   haul: the film ends by itself (5900 ms) and the coins are in the counter (2750000)
+ok   haul: after the claim: tomorrow teased, the come-back time on the button
+ok   haul: a second click pays nothing
+ok   haul: day 4 pays LUCK x1.5 for 20 chests (film 5900 ms)
+ok   haul: day 7 pays the RUBY CHEST (film 7320 ms, longer than GOLD)
+ok   haul: a bigger prize gets a longer show (7320 > 5900 ms)
+ok   haul: day 15 of 30 adds the DEEP-SEA CHEST (film 5190 ms)
+ok   haul: day 30 of 30 pays the KRAKEN'S CHEST (film 8740 ms, longer than GOLD)
+ok   haul: a bigger prize gets a longer show (8740 > 5900 ms)
+ok   haul: opens already claimed
+ok   haul: an already claimed day cannot be claimed again
+ok   haul: 0 page errors, 0 console errors, 0 failed requests
+ok   chart: opens on the main screen
+ok   chart: no word under 22 px (smallest 22)
+ok   chart: every word inside the page box
+ok   chart: tomorrow is teased on the main screen
+ok   chart: a real click on the button claims day 3 (GOLD CHEST, 250K, 3 dice)
+ok   chart: the film ends by itself (5820 ms) and the coins are in the counter (2750000)
+ok   chart: after the claim: tomorrow teased, the come-back time on the button
+ok   chart: a second click pays nothing
+ok   chart: day 4 pays LUCK x1.5 for 20 chests (film 5820 ms)
+ok   chart: day 7 pays the RUBY CHEST (film 7220 ms, longer than GOLD)
+ok   chart: a bigger prize gets a longer show (7220 > 5820 ms)
+ok   chart: day 15 of 30 adds the DEEP-SEA CHEST (film 5120 ms)
+ok   chart: day 30 of 30 pays the KRAKEN'S CHEST (film 8620 ms, longer than GOLD)
+ok   chart: a bigger prize gets a longer show (8620 > 5820 ms)
+ok   chart: opens already claimed
+ok   chart: an already claimed day cannot be claimed again
+ok   chart: 0 page errors, 0 console errors, 0 failed requests
+ok   shareout: opens on the main screen
+ok   shareout: no word under 22 px (smallest 22)
+ok   shareout: every word inside the page box
+ok   shareout: tomorrow is teased on the main screen
+ok   shareout: a real click on the button claims day 3 (GOLD CHEST, 250K, 3 dice)
+ok   shareout: the film ends by itself (4470 ms) and the coins are in the counter (2750000)
+ok   shareout: after the claim: tomorrow teased, the come-back time on the button
+ok   shareout: a second click pays nothing
+ok   shareout: day 4 pays LUCK x1.5 for 20 chests (film 4470 ms)
+ok   shareout: day 7 pays the RUBY CHEST (film 5630 ms, longer than GOLD)
+ok   shareout: a bigger prize gets a longer show (5630 > 4470 ms)
+ok   shareout: day 15 of 30 adds the DEEP-SEA CHEST (film 3890 ms)
+ok   shareout: day 30 of 30 pays the KRAKEN'S CHEST (film 6790 ms, longer than GOLD)
+ok   shareout: a bigger prize gets a longer show (6790 > 4470 ms)
+ok   shareout: opens already claimed
+ok   shareout: an already claimed day cannot be claimed again
+ok   shareout: 0 page errors, 0 console errors, 0 failed requests
+51/51 checks pass

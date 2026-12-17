@@ -1,0 +1,12 @@
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+D06 | 0.8 | 3 | 2 | 3 | N | N | N | 0.5-0.8 the comment pops up over the fish | 0.0-0.8 the fish sits totally still, nothing moves | -
+D07 | 4.2 | 5 | 4 | 4 | N | N | N | 5.5 "not for long" text with the ring pulsing | 0.0-2.0 the black hole barely changes | -
+D08 | 8.7 | 6 | 6 | 6 | N | N | N | 7.0 "BEHIND YOU" cut to the web-covered eye | 2.0-3.0 "stop scrolling" talked over the same still eye | -
+D09 | END | 8 | 7 | 7 | Y | Y | Y | 0.0-0.8 the x number climbs fast as the eye opens | 6.0-7.0 "I was fishing" over a still eye | what is the x number
+D01 | END | 6 | 8 | 7 | Y | Y | Y | 1.8 white slash cuts the sea monster | 2.0-3.0 "today it is" text over still water | tidal guillotine is sick
+D02 | END | 6 | 7 | 6 | N | N | N | 1.8 white slash cuts the sea monster | 2.0-3.0 no voice, same still scene | -
+D03 | END | 8 | 8 | 8 | Y | Y | Y | 1.0 hit flash with the 75 counter | 2.0-2.8 two guys stand around while talking | wait is this a real game
+D04 | 2.2 | 4 | 4 | 4 | N | N | N | 3.75 flash to the glowing eye | 0.0-2.4 the chest barely moves | -
+D05 | 2.2 | 5 | 4 | 4 | N | N | N | 0.0-0.3 big title text over the chest | 0.8-2.5 the chest barely moves | -
+TOP | D03 | fight starts on frame one, combo hits and countdown numbers
+FIX | D03 | Cut the standing talk at 2-3s; start the first hit sooner.

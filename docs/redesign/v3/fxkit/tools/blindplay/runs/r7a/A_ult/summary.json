@@ -1,0 +1,2267 @@
+{
+ "run": "A_ult",
+ "plan": "ult",
+ "wallS": 281,
+ "end": {
+  "T": 146431,
+  "coins": 376,
+  "mode": "farm",
+  "voyage": 2,
+  "sea": 2,
+  "kings": 1,
+  "slots": {
+   "style": "style",
+   "weapon": "weapon",
+   "fruit": "fruit",
+   "ult": "kraken"
+  },
+  "choice": false,
+  "stronger": false,
+  "chest": null,
+  "maw": null,
+  "lv": {
+   "guns": 2,
+   "galley": 2,
+   "bunks": 2
+  },
+  "ready": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "brig": 4,
+  "ship": "fog:beaten",
+  "ships": 8,
+  "finale": false
+ },
+ "pageErrors": [],
+ "cov": {
+  "tap barrel:open": 1,
+  "tap fruit:fire": 23,
+  "tap room:guns:deny": 1,
+  "tap buy:deny": 25,
+  "UPGRADE buy:deny": 25,
+  "tap counter:coins": 4,
+  "tap room:galley:deny": 2,
+  "tap room:bunks:deny": 4,
+  "tap style:fire": 44,
+  "tap room:brig:brig": 15,
+  "tap room:hold:hold": 15,
+  "tap weapon:fire": 22,
+  "tap room:guns:bought": 2,
+  "tap room:guns:busy": 2,
+  "tap goal:chart": 4,
+  "tap ult:fire": 14,
+  "tap room:guns:act": 9,
+  "tap room:galley:bought": 1,
+  "tap room:galley:busy": 1,
+  "tap ship:hint": 4,
+  "tap room:guns:wait": 4,
+  "tap room:galley:act": 13,
+  "tap room:bunks:bought": 1,
+  "tap room:bunks:busy": 2,
+  "tap room:bunks:act": 10,
+  "tap dodge:dodged": 1,
+  "tap buy:bought": 2,
+  "UPGRADE buy:bought": 2,
+  "tap chest:late": 1,
+  "tap chest:opened": 1,
+  "tap buy:choose": 1,
+  "tap ult:swap": 1,
+  "tap stronger:read": 1,
+  "tap sail:sail": 1
+ },
+ "roomCov": {
+  "guns|0": [
+   "deny",
+   "bought"
+  ],
+  "galley|0": [
+   "deny",
+   "bought"
+  ],
+  "bunks|0": [
+   "deny",
+   "bought"
+  ],
+  "brig|0": [
+   "brig"
+  ],
+  "hold|0": [
+   "hold"
+  ],
+  "guns|0(buying)": [
+   "busy"
+  ],
+  "guns|1": [
+   "act",
+   "wait",
+   "bought"
+  ],
+  "galley|0(buying)": [
+   "busy"
+  ],
+  "galley|1": [
+   "act"
+  ],
+  "bunks|0(buying)": [
+   "busy"
+  ],
+  "bunks|1": [
+   "act",
+   "busy"
+  ],
+  "guns|1(buying)": [
+   "busy"
+  ],
+  "guns|2": [
+   "act",
+   "wait"
+  ],
+  "galley|2": [
+   "act"
+  ],
+  "bunks|2": [
+   "act"
+  ]
+ },
+ "events": [
+  {
+   "T": 1199,
+   "kind": "barrel",
+   "n": "tap"
+  },
+  {
+   "T": 1199,
+   "kind": "tap",
+   "n": "barrel:open"
+  },
+  {
+   "T": 2719,
+   "kind": "legendary",
+   "n": "SAND FRUIT"
+  },
+  {
+   "T": 4063,
+   "kind": "fruitLand"
+  },
+  {
+   "T": 4095,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 4815,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 5535,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 6175,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 7567,
+   "kind": "openDone",
+   "n": 7567
+  },
+  {
+   "T": 7599,
+   "kind": "tap",
+   "n": "room:guns:deny"
+  },
+  {
+   "T": 7679,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 7759,
+   "kind": "tap",
+   "n": "counter:coins"
+  },
+  {
+   "T": 8927,
+   "kind": "tap",
+   "n": "room:galley:deny"
+  },
+  {
+   "T": 10175,
+   "kind": "captain",
+   "n": "officer"
+  },
+  {
+   "T": 10287,
+   "kind": "tap",
+   "n": "room:bunks:deny"
+  },
+  {
+   "T": 10367,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 10495,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 11535,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 11615,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 11695,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 11839,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 12559,
+   "kind": "capleap"
+  },
+  {
+   "T": 12639,
+   "kind": "afford",
+   "n": "guns1"
+  },
+  {
+   "T": 12991,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 13903,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 14095,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 14367,
+   "kind": "buy",
+   "n": "guns1:tap"
+  },
+  {
+   "T": 14367,
+   "kind": "tap",
+   "n": "room:guns:bought"
+  },
+  {
+   "T": 14591,
+   "kind": "tap",
+   "n": "room:guns:busy"
+  },
+  {
+   "T": 14671,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 15263,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 15647,
+   "kind": "capdown",
+   "n": "officer"
+  },
+  {
+   "T": 15711,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 15727,
+   "kind": "job",
+   "n": "guns1"
+  },
+  {
+   "T": 15919,
+   "kind": "tap",
+   "n": "room:galley:deny"
+  },
+  {
+   "T": 16831,
+   "kind": "tap",
+   "n": "goal:chart"
+  },
+  {
+   "T": 17311,
+   "kind": "tap",
+   "n": "room:bunks:deny"
+  },
+  {
+   "T": 17455,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 17647,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 18687,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 19087,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 19295,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 19743,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 19823,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 20031,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 20047,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 20047,
+   "kind": "brig",
+   "n": "officer"
+  },
+  {
+   "T": 20047,
+   "kind": "afford",
+   "n": "galley1"
+  },
+  {
+   "T": 20239,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 20559,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 21279,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 21359,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 21519,
+   "kind": "skill",
+   "n": "ult:tap"
+  },
+  {
+   "T": 21951,
+   "kind": "captain",
+   "n": "lampcharm"
+  },
+  {
+   "T": 22719,
+   "kind": "buy",
+   "n": "galley1:tap"
+  },
+  {
+   "T": 22719,
+   "kind": "tap",
+   "n": "room:galley:bought"
+  },
+  {
+   "T": 22943,
+   "kind": "tap",
+   "n": "room:galley:busy"
+  },
+  {
+   "T": 23151,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 23311,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 23807,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 23887,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 24079,
+   "kind": "job",
+   "n": "galley1"
+  },
+  {
+   "T": 24287,
+   "kind": "tap",
+   "n": "room:bunks:deny"
+  },
+  {
+   "T": 24495,
+   "kind": "capleap"
+  },
+  {
+   "T": 24511,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 24687,
+   "kind": "meal"
+  },
+  {
+   "T": 25135,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 25663,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 25871,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 26223,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 26271,
+   "kind": "tap",
+   "n": "ship:hint"
+  },
+  {
+   "T": 26591,
+   "kind": "heal"
+  },
+  {
+   "T": 26703,
+   "kind": "capdown",
+   "n": "lampcharm"
+  },
+  {
+   "T": 26991,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 27263,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 27535,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 27855,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 28319,
+   "kind": "tap",
+   "n": "room:guns:wait"
+  },
+  {
+   "T": 29679,
+   "kind": "meal"
+  },
+  {
+   "T": 29679,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 30079,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 30799,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 31007,
+   "kind": "tap",
+   "n": "room:bunks:deny"
+  },
+  {
+   "T": 31103,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 31103,
+   "kind": "brig",
+   "n": "lampcharm"
+  },
+  {
+   "T": 31135,
+   "kind": "heal"
+  },
+  {
+   "T": 31167,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 31535,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 31871,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 32271,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 32351,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 33007,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 33023,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 33727,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 33807,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 33967,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 33967,
+   "kind": "captain",
+   "n": "warder"
+  },
+  {
+   "T": 34463,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 35135,
+   "kind": "skill",
+   "n": "ult:tap"
+  },
+  {
+   "T": 35183,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 35327,
+   "kind": "tap",
+   "n": "counter:coins"
+  },
+  {
+   "T": 35919,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 36031,
+   "kind": "meal"
+  },
+  {
+   "T": 36159,
+   "kind": "afford",
+   "n": "bunks1"
+  },
+  {
+   "T": 36511,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 36591,
+   "kind": "capleap"
+  },
+  {
+   "T": 36847,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 36863,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 37567,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 37807,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 37839,
+   "kind": "buy",
+   "n": "bunks1:tap"
+  },
+  {
+   "T": 37839,
+   "kind": "tap",
+   "n": "room:bunks:bought"
+  },
+  {
+   "T": 37935,
+   "kind": "heal"
+  },
+  {
+   "T": 38063,
+   "kind": "tap",
+   "n": "room:bunks:busy"
+  },
+  {
+   "T": 38991,
+   "kind": "capdown",
+   "n": "warder"
+  },
+  {
+   "T": 39199,
+   "kind": "job",
+   "n": "bunks1"
+  },
+  {
+   "T": 39231,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 39439,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 39823,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 39967,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 40815,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 40895,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 41103,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 41919,
+   "kind": "meal"
+  },
+  {
+   "T": 42255,
+   "kind": "tap",
+   "n": "room:guns:wait"
+  },
+  {
+   "T": 43391,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 43391,
+   "kind": "brig",
+   "n": "warder"
+  },
+  {
+   "T": 43487,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 43503,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 43631,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 43823,
+   "kind": "heal"
+  },
+  {
+   "T": 44031,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 44367,
+   "kind": "tap",
+   "n": "goal:chart"
+  },
+  {
+   "T": 44575,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 44975,
+   "kind": "mate"
+  },
+  {
+   "T": 44975,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 45311,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 45311,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 46031,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 46303,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 46479,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 46479,
+   "kind": "captain",
+   "n": "officer"
+  },
+  {
+   "T": 46767,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 47423,
+   "kind": "skill",
+   "n": "ult:tap"
+  },
+  {
+   "T": 47679,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 48079,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 48431,
+   "kind": "meal"
+  },
+  {
+   "T": 49055,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 49087,
+   "kind": "capleap"
+  },
+  {
+   "T": 49327,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 49343,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 50303,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 50335,
+   "kind": "heal"
+  },
+  {
+   "T": 50383,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 51007,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 51039,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 51391,
+   "kind": "capdown",
+   "n": "officer"
+  },
+  {
+   "T": 51759,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 51839,
+   "kind": "mate"
+  },
+  {
+   "T": 51839,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 52111,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 52223,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 53215,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 53423,
+   "kind": "tap",
+   "n": "ship:hint"
+  },
+  {
+   "T": 54415,
+   "kind": "afford",
+   "n": "guns2"
+  },
+  {
+   "T": 54591,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 54671,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 54751,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 55071,
+   "kind": "meal"
+  },
+  {
+   "T": 55391,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 55791,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 55791,
+   "kind": "brig",
+   "n": "officer"
+  },
+  {
+   "T": 55855,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 55919,
+   "kind": "buy",
+   "n": "guns2:tap"
+  },
+  {
+   "T": 55919,
+   "kind": "tap",
+   "n": "room:guns:bought"
+  },
+  {
+   "T": 56143,
+   "kind": "tap",
+   "n": "room:guns:busy"
+  },
+  {
+   "T": 56223,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 56815,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 56975,
+   "kind": "heal"
+  },
+  {
+   "T": 57279,
+   "kind": "job",
+   "n": "guns2"
+  },
+  {
+   "T": 57471,
+   "kind": "meal"
+  },
+  {
+   "T": 57471,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 57551,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 57711,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 58271,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 58799,
+   "kind": "mate"
+  },
+  {
+   "T": 58799,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 58879,
+   "kind": "skill",
+   "n": "ult:tap"
+  },
+  {
+   "T": 58879,
+   "kind": "captain",
+   "n": "lampcharm"
+  },
+  {
+   "T": 58927,
+   "kind": "heal"
+  },
+  {
+   "T": 59007,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 59727,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 59951,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 60127,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 60271,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 61487,
+   "kind": "capleap"
+  },
+  {
+   "T": 61503,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 61647,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 61663,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 62495,
+   "kind": "tap",
+   "n": "counter:coins"
+  },
+  {
+   "T": 62703,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 62847,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 63327,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 63343,
+   "kind": "meal"
+  },
+  {
+   "T": 63695,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 63807,
+   "kind": "capdown",
+   "n": "lampcharm"
+  },
+  {
+   "T": 64223,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 64303,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 64447,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 64639,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 65247,
+   "kind": "heal"
+  },
+  {
+   "T": 65551,
+   "kind": "mate"
+  },
+  {
+   "T": 65551,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 66159,
+   "kind": "flagship"
+  },
+  {
+   "T": 66911,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 67247,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 67967,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 68207,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 68207,
+   "kind": "brig",
+   "n": "lampcharm"
+  },
+  {
+   "T": 68239,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 68271,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 68319,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 68719,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 69439,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 69551,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 69583,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 70175,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 70335,
+   "kind": "meal"
+  },
+  {
+   "T": 70495,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 70495,
+   "kind": "captain",
+   "n": "brasswick"
+  },
+  {
+   "T": 70895,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 70975,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 71567,
+   "kind": "tap",
+   "n": "goal:chart"
+  },
+  {
+   "T": 71647,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 72143,
+   "kind": "skill",
+   "n": "ult:tap"
+  },
+  {
+   "T": 72239,
+   "kind": "heal"
+  },
+  {
+   "T": 72303,
+   "kind": "mate"
+  },
+  {
+   "T": 72303,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 72383,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 73327,
+   "kind": "capleap"
+  },
+  {
+   "T": 73487,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 73503,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 73631,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 74223,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 74687,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 75007,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 75999,
+   "kind": "capdown",
+   "n": "brasswick"
+  },
+  {
+   "T": 76367,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 76447,
+   "kind": "meal"
+  },
+  {
+   "T": 76447,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 76527,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 77247,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 77503,
+   "kind": "finale",
+   "n": "pullback"
+  },
+  {
+   "T": 77711,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 77919,
+   "kind": "afford",
+   "n": "galley2"
+  },
+  {
+   "T": 77983,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 78351,
+   "kind": "heal"
+  },
+  {
+   "T": 78703,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 79039,
+   "kind": "mate"
+  },
+  {
+   "T": 79039,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 79439,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 80111,
+   "kind": "maw",
+   "n": "rise"
+  },
+  {
+   "T": 80735,
+   "kind": "bounty",
+   "n": 100
+  },
+  {
+   "T": 80735,
+   "kind": "brig",
+   "n": "brasswick"
+  },
+  {
+   "T": 82511,
+   "kind": "meal"
+  },
+  {
+   "T": 82527,
+   "kind": "maw",
+   "n": "fight"
+  },
+  {
+   "T": 82543,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 84415,
+   "kind": "heal"
+  },
+  {
+   "T": 85455,
+   "kind": "mawatk",
+   "n": "wind"
+  },
+  {
+   "T": 86959,
+   "kind": "mawhit",
+   "n": 0
+  },
+  {
+   "T": 89439,
+   "kind": "meal"
+  },
+  {
+   "T": 91343,
+   "kind": "heal"
+  },
+  {
+   "T": 94799,
+   "kind": "mawatk",
+   "n": "wind"
+  },
+  {
+   "T": 95215,
+   "kind": "dodge"
+  },
+  {
+   "T": 95215,
+   "kind": "tap",
+   "n": "dodge:dodged"
+  },
+  {
+   "T": 95967,
+   "kind": "meal"
+  },
+  {
+   "T": 96303,
+   "kind": "mawhit",
+   "n": "dodged"
+  },
+  {
+   "T": 97871,
+   "kind": "heal"
+  },
+  {
+   "T": 102015,
+   "kind": "meal"
+  },
+  {
+   "T": 103919,
+   "kind": "heal"
+  },
+  {
+   "T": 104143,
+   "kind": "mawatk",
+   "n": "wind"
+  },
+  {
+   "T": 104191,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 104911,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 105631,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 105647,
+   "kind": "mawhit",
+   "n": 36
+  },
+  {
+   "T": 106351,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 106623,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 106623,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 106703,
+   "kind": "buy",
+   "n": "galley2:tap"
+  },
+  {
+   "T": 106703,
+   "kind": "tap",
+   "n": "buy:bought"
+  },
+  {
+   "T": 106783,
+   "kind": "tap",
+   "n": "ship:hint"
+  },
+  {
+   "T": 107119,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 107199,
+   "kind": "maw",
+   "n": "dead"
+  },
+  {
+   "T": 107839,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 107983,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 108063,
+   "kind": "job",
+   "n": "galley2"
+  },
+  {
+   "T": 108575,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 108671,
+   "kind": "meal"
+  },
+  {
+   "T": 108799,
+   "kind": "chest",
+   "n": "surface"
+  },
+  {
+   "T": 108847,
+   "kind": "tap",
+   "n": "chest:late"
+  },
+  {
+   "T": 109311,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 109391,
+   "kind": "tap",
+   "n": "room:guns:wait"
+  },
+  {
+   "T": 110047,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 110575,
+   "kind": "heal"
+  },
+  {
+   "T": 110767,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 110799,
+   "kind": "chest",
+   "n": "deck"
+  },
+  {
+   "T": 110847,
+   "kind": "chest",
+   "n": "open:tap:kraken"
+  },
+  {
+   "T": 110847,
+   "kind": "tap",
+   "n": "chest:opened"
+  },
+  {
+   "T": 110863,
+   "kind": "afford",
+   "n": "bunks2"
+  },
+  {
+   "T": 110927,
+   "kind": "meal"
+  },
+  {
+   "T": 110927,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 111007,
+   "kind": "buy",
+   "n": "bunks2:tap"
+  },
+  {
+   "T": 111007,
+   "kind": "tap",
+   "n": "buy:bought"
+  },
+  {
+   "T": 111535,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 112255,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 112335,
+   "kind": "tap",
+   "n": "room:bunks:busy"
+  },
+  {
+   "T": 112367,
+   "kind": "roll",
+   "n": "epic:kraken"
+  },
+  {
+   "T": 112367,
+   "kind": "job",
+   "n": "bunks2"
+  },
+  {
+   "T": 112383,
+   "kind": "heal"
+  },
+  {
+   "T": 112991,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 113711,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 113791,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 114447,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 114671,
+   "kind": "choice",
+   "n": "open"
+  },
+  {
+   "T": 114719,
+   "kind": "tap",
+   "n": "buy:choose"
+  },
+  {
+   "T": 115039,
+   "kind": "swap",
+   "n": "ult:ult>kraken"
+  },
+  {
+   "T": 115039,
+   "kind": "tap",
+   "n": "ult:swap"
+  },
+  {
+   "T": 115119,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 115199,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 115279,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 115439,
+   "kind": "meal"
+  },
+  {
+   "T": 115551,
+   "kind": "stronger",
+   "n": "open"
+  },
+  {
+   "T": 117343,
+   "kind": "heal"
+  },
+  {
+   "T": 119055,
+   "kind": "tap",
+   "n": "stronger:read"
+  },
+  {
+   "T": 119279,
+   "kind": "voyage",
+   "n": 2
+  },
+  {
+   "T": 119279,
+   "kind": "sea",
+   "n": 2
+  },
+  {
+   "T": 119279,
+   "kind": "tap",
+   "n": "sail:sail"
+  },
+  {
+   "T": 119887,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 120063,
+   "kind": "meal"
+  },
+  {
+   "T": 120239,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 120367,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 120447,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 120527,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 120591,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 120607,
+   "kind": "tap",
+   "n": "counter:coins"
+  },
+  {
+   "T": 120943,
+   "kind": "bounty",
+   "n": 100
+  },
+  {
+   "T": 121135,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 121391,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 121791,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 121871,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 121967,
+   "kind": "heal"
+  },
+  {
+   "T": 122447,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 122591,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 123119,
+   "kind": "mate"
+  },
+  {
+   "T": 123119,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 123327,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 123615,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 124047,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 124447,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 124591,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 124751,
+   "kind": "meal"
+  },
+  {
+   "T": 124799,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 125263,
+   "kind": "skill",
+   "n": "ult=kraken:tap"
+  },
+  {
+   "T": 125263,
+   "kind": "captain",
+   "n": "officer"
+  },
+  {
+   "T": 125519,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 125791,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 126255,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 126463,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 126655,
+   "kind": "heal"
+  },
+  {
+   "T": 127167,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 127439,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 127711,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 127711,
+   "kind": "capleap"
+  },
+  {
+   "T": 128543,
+   "kind": "meal"
+  },
+  {
+   "T": 128543,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 128623,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 129279,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 129519,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 129679,
+   "kind": "tap",
+   "n": "goal:chart"
+  },
+  {
+   "T": 129999,
+   "kind": "heal"
+  },
+  {
+   "T": 130159,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 130239,
+   "kind": "mate"
+  },
+  {
+   "T": 130239,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 130895,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 131167,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 131551,
+   "kind": "capdown",
+   "n": "officer"
+  },
+  {
+   "T": 131615,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 131695,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 132351,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 132383,
+   "kind": "skill",
+   "n": "ult=kraken:tap"
+  },
+  {
+   "T": 132687,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 132719,
+   "kind": "meal"
+  },
+  {
+   "T": 133023,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 133103,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 133775,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 134399,
+   "kind": "tap",
+   "n": "room:guns:wait"
+  },
+  {
+   "T": 134623,
+   "kind": "heal"
+  },
+  {
+   "T": 134927,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 134943,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 135647,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 135727,
+   "kind": "meal"
+  },
+  {
+   "T": 135727,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 135951,
+   "kind": "bounty",
+   "n": 30
+  },
+  {
+   "T": 135951,
+   "kind": "brig",
+   "n": "officer"
+  },
+  {
+   "T": 136015,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 136703,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 137103,
+   "kind": "mate"
+  },
+  {
+   "T": 137103,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 137183,
+   "kind": "heal"
+  },
+  {
+   "T": 137823,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 137871,
+   "kind": "skill",
+   "n": "ult=kraken:tap"
+  },
+  {
+   "T": 138479,
+   "kind": "tap",
+   "n": "room:brig:brig"
+  },
+  {
+   "T": 138815,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 139055,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 139151,
+   "kind": "tap",
+   "n": "ship:hint"
+  },
+  {
+   "T": 139551,
+   "kind": "tap",
+   "n": "weapon:fire"
+  },
+  {
+   "T": 139823,
+   "kind": "tap",
+   "n": "room:hold:hold"
+  },
+  {
+   "T": 139999,
+   "kind": "skill",
+   "n": "weapon:tap"
+  },
+  {
+   "T": 139999,
+   "kind": "captain",
+   "n": "lampcharm"
+  },
+  {
+   "T": 140207,
+   "kind": "meal"
+  },
+  {
+   "T": 140735,
+   "kind": "tap",
+   "n": "buy:deny"
+  },
+  {
+   "T": 141199,
+   "kind": "tap",
+   "n": "room:guns:act"
+  },
+  {
+   "T": 141663,
+   "kind": "tap",
+   "n": "fruit:fire"
+  },
+  {
+   "T": 141775,
+   "kind": "skill",
+   "n": "fruit:tap"
+  },
+  {
+   "T": 142111,
+   "kind": "heal"
+  },
+  {
+   "T": 142575,
+   "kind": "meal"
+  },
+  {
+   "T": 142575,
+   "kind": "tap",
+   "n": "room:galley:act"
+  },
+  {
+   "T": 142719,
+   "kind": "tap",
+   "n": "style:fire"
+  },
+  {
+   "T": 143439,
+   "kind": "skill",
+   "n": "style:tap"
+  },
+  {
+   "T": 143439,
+   "kind": "capleap"
+  },
+  {
+   "T": 143439,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 143903,
+   "kind": "mate"
+  },
+  {
+   "T": 143903,
+   "kind": "tap",
+   "n": "room:bunks:act"
+  },
+  {
+   "T": 144031,
+   "kind": "heal"
+  },
+  {
+   "T": 144175,
+   "kind": "tap",
+   "n": "ult:fire"
+  },
+  {
+   "T": 144383,
+   "kind": "skill",
+   "n": "ult=kraken:tap"
+  },
+  {
+   "T": 144383,
+   "kind": "tap",
+   "n": "view:ship:ship"
+  },
+  {
+   "T": 144895,
+   "kind": "tap",
+   "n": "view:deck:deck"
+  },
+  {
+   "T": 145407,
+   "kind": "tap",
+   "n": "view:split:split"
+  },
+  {
+   "T": 145919,
+   "kind": "tap",
+   "n": "view:split:auto"
+  },
+  {
+   "T": 146271,
+   "kind": "capdown",
+   "n": "lampcharm"
+  }
+ ]
+}

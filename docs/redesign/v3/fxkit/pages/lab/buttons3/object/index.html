@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUTTON TOURNAMENT: the offer is an object in the world</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../../../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:"Jersey 25",monospace}
+#bar{position:absolute;left:0;right:0;top:0;height:48px;display:flex;gap:6px;align-items:center;padding:0 8px;background:#0B0F22;border-bottom:2px solid #232B55;box-sizing:border-box}
+#bar button{font:22px "Jersey 25",monospace;color:#C8D0F0;background:#18204A;border:2px solid #2E3A78;padding:2px 10px;cursor:pointer;height:38px}
+#bar button.on{background:#F4ECFF;color:#140C1C;border-color:#FFFFFF}
+#bar #info{margin-left:auto;color:#8A94C0;font-size:22px;white-space:nowrap}
+#stage{position:absolute;left:0;right:0;top:48px;bottom:0}
+#cv{position:absolute;left:50%;top:50%;width:1280px;height:720px;image-rendering:pixelated;transform-origin:50% 50%}</style></head><body>
+<div id="bar"></div>
+<div id="stage"><canvas id="cv" width="1280" height="720"></canvas></div>
+<script src="../../../shared/state.js"></script>
+<script src="../../../shared/people.js"></script>
+<script src="object.js"></script>
+<script>
+/* BUTTON TOURNAMENT, family OBJECT (brief 025, seat toy-maker). A toy: no money, no Roblox calls. Take switch 1..7 on top; RESET un-buys.
+   Robots: window.LAB (freeze, set, state, hot, center, takes), window.LAB_READY. NOTES.md says what each take is trying to prove. */
+function fit() { var st = document.getElementById('stage'), c = document.getElementById('cv'), s = Math.min(st.clientWidth / 1280, st.clientHeight / 720); c.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+addEventListener('resize', fit); fit();
+var fontP = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]) : Promise.resolve();
+fontP.then(function () { PEOPLE.ready(function () { LAB.start(document.getElementById('cv'), document.getElementById('bar')); }); });
+</script></body></html>

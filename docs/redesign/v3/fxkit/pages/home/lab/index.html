@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>home hall concepts (lab)</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#05070F}canvas{display:block;width:1280px;height:720px;image-rendering:pixelated}</style>
+<canvas id="c"></canvas><script src="hall.js"></script><script src="scenes.js"></script>
+<script>var n=(location.search.match(/s=(\w+)/)||[0,'c01'])[1];document.fonts.load("24px 'Jersey 25'").then(function(){return document.fonts.ready}).then(function(){HALL.render(n,document.getElementById('c'));window.DONE=document.fonts.check("24px 'Jersey 25'")?'font':'nofont';}).catch(function(e){window.DONE='err '+e});</script>

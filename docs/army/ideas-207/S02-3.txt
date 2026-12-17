@@ -1,0 +1,100 @@
+G12-03 | 5 | Y | satisfying coin sort, no hook
+G11-24 | 6 | Y | crab bit is funny
+G19-03 | 6 | Y | wave splitting looks big
+G15-21 | 4 | N | static lineup, bait question
+G09-41 | 4 | N | flicker bug, who cares
+G10-39 | 5 | N | creepy but slow
+G13-28 | 5 | N | sinking glow nice, slow
+G03-41 | 3 | N | rate bait, static number
+G11-34 | 5 | N | good line, nothing moves
+G05-32 | 6 | Y | backwards counter is weird enough
+G03-14 | 3 | N | dev-log, boring
+G12-27 | 4 | N | logo drop, nothing happens
+G08-01 | 5 | Y | monster rising, rating joke dull
+G01-46 | 4 | N | too many words, confusing
+G16-17 | 4 | N | small joke, no payoff
+G13-38 | 6 | Y | black hole chest is intense
+G18-21 | 5 | N | secret rule, flat visual
+G17-48 | 5 | N | creak ASMR nice, weird ending
+G15-19 | 6 | Y | tier ladder I can play
+G12-22 | 4 | Y | glass crack cool, unclear point
+G02-19 | 3 | N | long, dull Dave narration
+G10-35 | 7 | Y | fire on deck, challenge hooks me
+G03-24 | 6 | Y | combo good, "just watch it" lazy
+G17-21 | 6 | Y | giant fish under boat, funny
+G18-05 | 6 | Y | fake-leak hook, creepy
+G02-39 | 4 | N | too long, boss is fine
+G09-23 | 4 | N | sad sea, slow fill
+G02-44 | 3 | N | wordy accountant joke
+G20-03 | 5 | Y | ranking hook, glowing top one
+G01-21 | 6 | Y | versus with glowing wave blade
+G18-49 | 5 | N | blink cut fun, rule unclear
+G07-10 | 5 | Y | eye opens, console shot cringe
+G04-32 | 7 | Y | speed ramp, rod bending hard
+G10-38 | 6 | Y | timing rings snap, satisfying
+G13-14 | 5 | N | eerie but slow
+G06-21 | 3 | N | bad TTS, comment reply cringe
+G19-17 | 4 | N | funny but kid voice
+G03-02 | 5 | N | guess decent, too many numbers
+G05-20 | 5 | Y | fish turning heads is cute
+G14-44 | 6 | Y | eye opens in dark, fake-leak
+G12-18 | 4 | N | short ASMR, nothing happens
+G16-45 | 5 | Y | screen crack plus wink
+G15-34 | 5 | N | confusing mix of two things
+G05-31 | 4 | N | "don't eat it" cute, no visual
+G18-07 | 5 | N | flat menu, mild joke
+G10-09 | 6 | Y | black hole maxes luck, tease
+G02-41 | 3 | N | long chain of consequences
+G07-36 | 6 | Y | logo as boss, intriguing
+G04-02 | 6 | Y | bubbles reversing, red eye
+G04-49 | 3 | N | UI slide, nothing to see
+G01-48 | 5 | Y | burning ships, too long
+G03-07 | 4 | N | rarity bar, dev-log flat
+G12-11 | 5 | Y | bell per depth satisfying
+G12-36 | 5 | N | cute peek loop, small
+G15-32 | 7 | Y | tiny crew under giant fish
+G19-29 | 4 | N | new-player faces, meh
+G02-02 | 4 | N | Dave voice cringe
+G16-42 | 5 | Y | friendly fire joke, sail burns
+G16-06 | 4 | N | riddle joke, unclear
+G01-30 | 5 | N | boot joke long
+G06-32 | 4 | N | comment-section boss cringe
+G02-34 | 5 | Y | tea gone is funny
+G07-12 | 5 | N | weapon sweep ok, no stakes
+G16-07 | 4 | N | coin deal, flat
+G03-28 | 6 | Y | chest from crest, one frame
+G03-06 | 5 | Y | hidden luck bar lift
+G01-07 | 5 | N | dead crewman memorable, dry
+G15-02 | 3 | N | pause bait, text-only
+G09-32 | 2 | N | napkin math, boring
+G08-46 | 5 | Y | exploding fish number is funny
+G06-10 | 3 | N | bad TTS, cringe
+G18-34 | 6 | Y | name-plate calamity, creepy
+G20-10 | 7 | Y | bobber, shadow, suspense
+G16-35 | 4 | N | joke, no visual hook
+G20-01 | 6 | Y | game talks to viewer, eye fills
+G05-40 | 5 | Y | beacon beam, dark head rises
+G02-27 | 4 | N | waving joke, Dave voice
+G16-40 | 4 | N | key and humming, slow
+G13-35 | 5 | Y | boss out of crack, bad TTS
+G19-06 | 4 | N | "bro" cringe
+G19-08 | 7 | Y | giant eye locks onto rod
+G14-42 | 6 | Y | weapon speed sweep, fast
+G08-17 | 4 | N | versus fruit, no visual
+G04-35 | 5 | Y | chest to rod, funny line
+G10-10 | 4 | N | seventh door, vague
+G06-46 | 5 | Y | logo cracks, damage pops
+G09-09 | 6 | Y | big anglerfish, self-deprecating
+G05-27 | 6 | Y | timing miss, eye close-up
+G06-05 | 5 | N | comment boss, unclear
+G10-29 | 4 | N | begging for bio link
+G13-49 | 5 | Y | portraits falling, dark
+G16-44 | 3 | N | black frame joke, flat
+G16-16 | 5 | N | beacon swims, story unclear
+G13-48 | 4 | N | Roblox ad feel, cringe
+G18-40 | 5 | Y | split health bar, aura
+G06-16 | 3 | N | ping, nothing happens
+G18-23 | 6 | Y | fish turns head to camera
+G13-29 | 5 | N | coin on hook, slow
+G11-07 | 5 | Y | fish swapped mid-swing, funny
+G01-37 | 5 | N | "I am sorry" bit, long

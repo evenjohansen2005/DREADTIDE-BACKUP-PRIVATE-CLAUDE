@@ -1,0 +1,336 @@
+{
+ "rows": [
+  {
+   "page": "fight",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "fishing",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 5
+  },
+  {
+   "page": "armory",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "skills",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "rolls",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "crew",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "daily",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "pass",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "store",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "ranks",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "guild",
+   "win": "1920x1080",
+   "stage": "1920x1080",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1920,
+   "smooth": 0
+  },
+  {
+   "page": "fight",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "fishing",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 5
+  },
+  {
+   "page": "armory",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "skills",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "rolls",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "crew",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "daily",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "pass",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "store",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "ranks",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "guild",
+   "win": "1500x760",
+   "stage": "1351x760",
+   "at": "74,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1351,
+   "smooth": 0
+  },
+  {
+   "page": "fight",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "fishing",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 5
+  },
+  {
+   "page": "armory",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "skills",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "rolls",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "crew",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "daily",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "pass",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "store",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "ranks",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  },
+  {
+   "page": "guild",
+   "win": "1280x720",
+   "stage": "1280x720",
+   "at": "0,0",
+   "fills": true,
+   "centred": true,
+   "dockW": 1280,
+   "smooth": 0
+  }
+ ],
+ "fails": [],
+ "errors": []
+}

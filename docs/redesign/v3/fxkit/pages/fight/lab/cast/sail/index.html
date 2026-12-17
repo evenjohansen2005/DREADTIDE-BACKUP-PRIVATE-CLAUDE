@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE SHIP SAILS THROUGH THEM</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace;touch-action:manipulation}
+/* Phone first: the 422 x 195 world fills 844 x 390 at 2x; HUD and taps sit inside the 733 x 313 safe area. Larger windows get the largest whole scale. */
+#toy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;image-rendering:pixelated;background:#152048}
+#loadw{position:absolute;left:50%;top:50%;width:300px;height:10px;margin:-5px 0 0 -150px;border:3px solid #0A1226;background:#131C40}#load{height:100%;width:0;background:#FFD23C}
+</style></head><body>
+<canvas id="toy" width="844" height="390"></canvas>
+<div id="loadw"><div id="load"></div></div>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script><script src="art.js"></script><script src="toy.js"></script>
+</body></html>

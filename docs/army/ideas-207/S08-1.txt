@@ -1,0 +1,100 @@
+G13-26 | 5 | Y | funny, but where's the pet
+G04-01 | 4 | N | pretty drop, no reason to stay
+G06-50 | 6 | Y | comments as fish, neat idea
+G07-26 | 6 | Y | cat on keyboard, a pet!
+G04-39 | 4 | N | ghost ship, seen it before
+G09-25 | 4 | N | before and after, boring
+G04-25 | 5 | Y | tense, the clang is loud
+G10-33 | 3 | N | locked teaser, meh
+G12-13 | 4 | N | just humming, nothing happens
+G14-09 | 7 | Y | ten skills, boss dies, satisfying
+G05-02 | 6 | Y | blinking eye, kinda scary
+G10-18 | 6 | Y | fish stares at camera, creepy
+G14-31 | 6 | Y | sea cut in half is wild
+G15-04 | 4 | N | counting is boring
+G01-34 | 3 | N | long, nothing to see
+G17-01 | 7 | Y | mythical! I want to see it
+G06-12 | 6 | Y | bad voice and the crying eye, funny
+G19-01 | 6 | Y | the eye looking at me, creepy
+G16-32 | 4 | N | boot is funny, old guy boring
+G09-30 | 3 | N | breathing sea, boring
+G16-50 | 5 | N | logo fight, eh
+G06-19 | 4 | N | text stuff, hard to read
+G15-26 | 4 | N | pause on what though
+G09-17 | 7 | Y | rainbow fish, haven't tested it lol
+G04-23 | 6 | Y | red eye in the reflection, cool
+G15-24 | 4 | N | testing text, meh
+G03-15 | 8 | Y | big fish fight, reel snaps!
+G17-14 | 6 | Y | whale ate the sun, rating joke
+G18-38 | 4 | N | lore, confusing
+G20-27 | 6 | Y | boot ranked fifth lol
+G01-18 | 8 | Y | 26 million counting, huge number
+G06-09 | 7 | Y | calamity chest, want to see
+G11-36 | 5 | N | tier lists are everywhere
+G13-23 | 5 | N | counting crew, meh
+G06-20 | 4 | N | gold comment, boring
+G15-29 | 4 | N | counting cracks, meh
+G17-44 | 4 | N | confusing mystery
+G06-17 | 5 | N | price tag joke, eh
+G03-39 | 8 | Y | five chests at once, every rarity!
+G11-44 | 4 | N | confusing menu ship
+G03-11 | 7 | Y | giant fish broke the line!
+G14-24 | 6 | Y | Sea King rising, big
+G11-38 | 4 | N | secret spot, just wet
+G13-47 | 5 | N | second eye is weird, eh
+G19-14 | 5 | N | ghost ship, seen it
+G17-07 | 4 | N | candle lamps, confusing
+G01-17 | 6 | Y | mythical, chest looks back
+G17-36 | 5 | N | round counter, meh
+G19-02 | 8 | Y | 12800! big number, big face
+G02-06 | 5 | N | numbers, lie down, eh
+G12-05 | 3 | N | blink, nothing
+G04-19 | 5 | N | crate loop, eh
+G13-27 | 6 | Y | prism rod plus the Maw
+G01-01 | 6 | Y | crew bored, funny
+G16-03 | 4 | N | hat talk, weird
+G17-13 | 6 | Y | one hit, ghost offended lol
+G05-18 | 5 | N | stone face island, ok
+G02-24 | 3 | N | confusing doors
+G03-27 | 5 | N | luck as fish, weird
+G07-01 | 5 | N | cook snoring, long
+G17-09 | 5 | N | tier list again
+G01-28 | 7 | Y | ship slides, fish drags boat
+G02-49 | 5 | N | fish blinking, hmm
+G05-33 | 6 | Y | Sea King awake, creepy
+G17-34 | 4 | N | lights out, nothing big
+G08-23 | 3 | N | pearls math, boring
+G11-06 | 4 | N | screen cracks, dumb
+G07-41 | 8 | Y | black hole chest! calamity!
+G12-23 | 5 | N | pretty glide, no hook
+G20-25 | 4 | N | question card, confusing
+G02-07 | 6 | Y | rods glow up, I love upgrades
+G01-16 | 5 | N | three captains, confusing
+G01-40 | 3 | N | boring layout
+G20-22 | 4 | N | ghost waits, boring
+G09-07 | 5 | N | timeline is fine
+G06-43 | 6 | Y | Sea King plus pearls
+G01-45 | 5 | N | rod fighting boss, confusing
+G11-09 | 6 | Y | rod versus rod, aura
+G11-28 | 6 | Y | sock bait, glowing lure
+G19-36 | 7 | Y | monster on deck, crew horror
+G02-32 | 4 | N | bell, boat sad, eh
+G09-49 | 5 | N | mistakes, eh
+G12-38 | 5 | N | counter, short
+G10-02 | 4 | N | story, whisper, slow
+G04-29 | 4 | N | crew runs, eh
+G12-30 | 3 | N | bell ASMR, boring
+G18-06 | 6 | Y | tiny face winks, zoom!
+G16-37 | 4 | N | sky falls, eh
+G15-16 | 5 | N | is that a lot? eh
+G11-01 | 6 | Y | bouncing chest, luck millions
+G20-07 | 6 | Y | crab reporter, funny
+G17-02 | 6 | Y | first cast on Maw, pearls
+G11-12 | 5 | N | pick one, eh
+G14-35 | 5 | N | turning around, eh
+G19-35 | 5 | N | whale eye, eh
+G12-16 | 7 | Y | fifty chests, counter climbs
+G07-45 | 3 | N | weird portrait, eh
+G06-01 | 6 | Y | comments pick the boss name
+G05-24 | 7 | Y | rainbow fish, aurora ripple, pretty
+G14-16 | 4 | N | testing, broken, confusing

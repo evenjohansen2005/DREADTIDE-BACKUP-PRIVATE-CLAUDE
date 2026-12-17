@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Combat effects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.fx{position:absolute;pointer-events:none}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-10px,5px)}40%{transform:translate(9px,-6px)}60%{transform:translate(-6px,3px)}80%{transform:translate(4px,-2px)}}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes lunge{0%,100%{transform:translateX(0)}30%{transform:translateX(-20px)}55%{transform:translateX(330px)}70%{transform:translateX(320px)}}
+@keyframes recoil{0%,40%,100%{transform:translateX(0);filter:none}50%{transform:translateX(26px);filter:brightness(2.2)}70%{transform:translateX(8px)}}
+@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1}55%{transform:translate(480px,-20px) scale(1);opacity:1}60%{opacity:0}100%{opacity:0}}
+@keyframes ring{0%,50%{transform:translate(-50%,-50%) scale(.1);opacity:0}55%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+@keyframes burst{0%,52%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:0}58%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.4) rotate(40deg);opacity:0}}
+@keyframes flame{0%,55%{transform:translateY(0) scaleY(.2);opacity:0}65%{opacity:1}100%{transform:translateY(-90px) scaleY(1.2);opacity:0}}
+@keyframes dmg{0%,55%{transform:translateY(0) scale(.3);opacity:0}65%{transform:translateY(-10px) scale(1.25);opacity:1}80%{transform:translateY(-16px) scale(1)}100%{transform:translateY(-40px) scale(1);opacity:0}}
+@keyframes bolt{0%,40%{opacity:0}45%,52%{opacity:1}48%{opacity:.3}60%,100%{opacity:0}}
+@keyframes flash{0%,44%{opacity:0}47%{opacity:.85}60%,100%{opacity:0}}
+@keyframes slash{0%,30%{clip-path:inset(0 100% 0 0);opacity:1}45%{clip-path:inset(0 0 0 0);opacity:1}70%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes bubble{0%,50%{transform:translateY(0) scale(.2);opacity:0}60%{opacity:.9}100%{transform:translateY(-120px) scale(1);opacity:0}}
+@keyframes tint{0%,52%{opacity:0}60%{opacity:.6}100%{opacity:0}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; animation: {{shake}}">
+    <img src="/_blob/30492baa498a3a4195ac81f79d33de27" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.5), rgba(6,10,20,.2) 40%, rgba(6,10,20,.92) 80%)"></div>
+    <div style="position: absolute; left: 210px; top: 170px; animation: {{lunge}}"><img src="/_blob/ed9c18a312ab4d85a278008f5c9cf512" alt="Your avatar" style="height: 300px; animation: idle 2.4s ease-in-out infinite"></div>
+    <div style="position: absolute; left: 820px; top: 150px; animation: {{recoil}}">
+      <img src="/_blob/9df719fae508dd7c69575584f01186cd" alt="The Armored Pirate" style="height: 340px; animation: idle 3s ease-in-out infinite">
+      <sc-if value="{{on}}" hint-placeholder-val="{{ false }}"><div class="fx" style="{{tintStyle}}"></div></sc-if>
+    </div>
+
+    <sc-if value="{{on}}" hint-placeholder-val="{{ false }}">
+      <div class="fx" style="inset: 0">
+        <!-- projectile -->
+        <sc-if value="{{hasShot}}" hint-placeholder-val="{{ false }}"><div class="fx" style="{{shotStyle}}"></div></sc-if>
+        <!-- lightning bolt from the sky -->
+        <sc-if value="{{isBolt}}" hint-placeholder-val="{{ false }}">
+          <svg class="fx" width="160" height="420" viewBox="0 0 160 420" style="left: 880px; top: 0; animation: bolt 1s linear both" aria-hidden="true"><polyline points="90,0 60,110 100,130 50,260 95,280 70,420" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"></polyline><polyline points="90,0 60,110 100,130 50,260 95,280 70,420" fill="none" stroke="#7FE3FF" stroke-width="22" stroke-linejoin="round" opacity=".45"></polyline></svg>
+          <div class="fx" style="inset: 0; background: #E8F6FF; animation: flash 1s linear both"></div>
+        </sc-if>
+        <!-- sword slashes -->
+        <sc-if value="{{isSlash}}" hint-placeholder-val="{{ false }}">
+          <div class="fx" style="left: 840px; top: 190px; width: 260px; height: 260px; border-radius: 50%; border-top: 10px solid #FFFFFF; transform: rotate(-30deg); filter: drop-shadow(0 0 10px #CFE8FF); animation: slash 1s ease-out both"></div>
+          <div class="fx" style="left: 850px; top: 220px; width: 240px; height: 240px; border-radius: 50%; border-bottom: 8px solid #FFFFFF; transform: rotate(25deg); filter: drop-shadow(0 0 10px #CFE8FF); animation: slash 1s ease-out .1s both"></div>
+        </sc-if>
+        <!-- impact ring + burst -->
+        <div class="fx" style="{{ringStyle}}"></div>
+        <div class="fx" style="{{burstStyle}}"></div>
+        <!-- element extras: flames, shards or bubbles -->
+        <sc-for list="{{bits}}" as="b" hint-placeholder-count="6"><div class="fx" style="{{b.style}}"></div></sc-for>
+        <!-- damage -->
+        <div class="fx" style="left: 900px; top: 190px; animation: dmg 1.1s ease-out both">
+          <span class="lg" style="display: block; font-size: 20px; color: {{color}}">{{tag}}</span>
+          <span class="lg" style="display: block; font-size: 56px; line-height: .9; color: #FFFFFF; -webkit-text-stroke-width: 4px">{{dmg}}</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="position: absolute; left: 40px; top: 24px; display: flex; flex-direction: column">
+    <span class="lg" style="font-size: 34px; line-height: 1; color: #FFFFFF">COMBAT EFFECTS</span>
+    <span style="font-size: 14px; font-weight: 700; color: #C9D6EC">One effect per element, reused by every skill of that element. In Roblox: Blender-rendered flipbooks + tweens.</span>
+  </div>
+
+  <div role="group" aria-label="Play an effect" style="position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 12px">
+    <sc-for list="{{btns}}" as="b" hint-placeholder-count="6">
+      <button onClick="{{b.play}}" style="{{b.style}}">
+        <span style="font-size: 11px; font-weight: 900; letter-spacing: 1.5px; opacity: .85">{{b.el}}</span>
+        <span style="font-size: 17px; font-weight: 900">{{b.name}}</span>
+        <span style="font-size: 12px; font-weight: 700; opacity: .85">{{b.note}}</span>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { fx: null }; this.t = null; }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); }
+  fire(fx) {
+    clearTimeout(this.t); clearTimeout(this.t2);
+    this.setState({ fx: null });
+    this.t2 = setTimeout(() => this.setState({ fx }), 30);
+    this.t = setTimeout(() => this.setState({ fx: null }), 1300);
+  }
+  renderVals() {
+    const E = {
+      fire: { el: 'FIRE', name: 'Flame Fist', note: 'Burn 3 turns', c: '#FF7A2A', bg: 'linear-gradient(180deg,#FF9A4A,#C2361A)', bd: '#4A1004', dmg: '1,284', tag: 'BURN!' },
+      ice: { el: 'ICE', name: 'Ice Lance', note: 'Shards + frost', c: '#8FE8FF', bg: 'linear-gradient(180deg,#B8F2FF,#3AA8D8)', bd: '#08344A', dmg: '962', tag: 'CHILLED' },
+      bolt: { el: 'LIGHTNING', name: 'Thunder Strike', note: 'Sky bolt + flash', c: '#FFE34A', bg: 'linear-gradient(180deg,#FFF08A,#E0B21A)', bd: '#4A3A04', dmg: '1,530', tag: 'SHOCK!' },
+      slash: { el: 'SLASH', name: 'Twin Cut', note: 'Blade arcs', c: '#DCEBFF', bg: 'linear-gradient(180deg,#E8F0FF,#8AA0C8)', bd: '#1A2440', dmg: '1,105', tag: 'CRIT!' },
+      punch: { el: 'IMPACT', name: 'Street Barrage', note: 'Dash + shockwave', c: '#FFC93F', bg: 'linear-gradient(180deg,#FFE7A0,#F0A21E)', bd: '#4A2C04', dmg: '2,210', tag: 'SMASH!' },
+      poison: { el: 'POISON', name: 'Toxic Cloud', note: 'Bubbles + ticks', c: '#9BF27A', bg: 'linear-gradient(180deg,#B8F590,#3A9A2A)', bd: '#0E3A0A', dmg: '640', tag: 'POISON x2' },
+    };
+    const fx = this.state.fx, e = fx ? E[fx] : null, cx = 960, cy = 330;
+    const bits = [];
+    if (fx === 'fire') for (let i = 0; i < 7; i++) bits.push({ style: `left:${cx - 70 + i * 22}px;top:${cy - 10 + (i % 2) * 20}px;width:22px;height:60px;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 70%,#FFF0A0,#FF8A20 50%,rgba(255,60,20,0) 75%);animation:flame .9s ease-out ${(i % 3) * 0.06}s both` });
+    if (fx === 'ice') for (let i = 0; i < 8; i++) { const a = i * 45; bits.push({ style: `left:${cx}px;top:${cy}px;width:16px;height:70px;margin:-35px 0 0 -8px;background:linear-gradient(180deg,#FFFFFF,#8FE8FF 60%,rgba(60,160,220,0));clip-path:polygon(50% 0,100% 30%,50% 100%,0 30%);transform-origin:50% 100%;transform:rotate(${a}deg) translateY(-40px);animation:burst .9s ease-out both` }); }
+    if (fx === 'poison') for (let i = 0; i < 9; i++) bits.push({ style: `left:${cx - 80 + (i * 37) % 160}px;top:${cy + 40}px;width:${14 + (i % 3) * 8}px;height:${14 + (i % 3) * 8}px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E0FFC0,#6ACD4A 60%,#2A7A1A);animation:bubble 1.1s ease-out ${(i % 4) * 0.08}s both` });
+    const shotByFx = {
+      fire: `left:420px;top:300px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#FFF8C0,#FF9A2A 45%,rgba(255,60,20,0) 70%);box-shadow:-40px 0 40px 10px rgba(255,120,40,.5);animation:fly 1s ease-in both`,
+      ice: `left:420px;top:310px;width:90px;height:26px;background:linear-gradient(90deg,rgba(140,230,255,0),#FFFFFF);clip-path:polygon(0 40%,80% 0,100% 50%,80% 100%,0 60%);animation:fly .9s ease-in both`,
+      poison: `left:420px;top:300px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#D8FFB0,#5ABD3A 55%,rgba(40,120,20,0) 72%);animation:fly 1s ease-in both`,
+    };
+    const tints = { fire: '#FF5A20', ice: '#7FE3FF', bolt: '#FFF08A', slash: '#FFFFFF', punch: '#FFE0A0', poison: '#7ADB4A' };
+    const btns = Object.keys(E).map(k => ({
+      el: E[k].el, name: E[k].name, note: E[k].note, play: () => this.fire(k),
+      style: `width:170px;height:84px;border-radius:14px;border:3px solid ${E[k].bd};background:${E[k].bg};box-shadow:0 5px 0 ${E[k].bd}${fx === k ? ',0 0 0 3px #FFFFFF' : ''};color:${E[k].bd};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px`,
+    }));
+    return {
+      on: !!e, btns, bits,
+      hasShot: !!shotByFx[fx], shotStyle: shotByFx[fx] || '',
+      isBolt: fx === 'bolt', isSlash: fx === 'slash',
+      ringStyle: e ? `left:${cx}px;top:${cy}px;width:260px;height:260px;border-radius:50%;border:8px solid ${e.c};box-shadow:0 0 30px ${e.c};animation:ring 1s ease-out both` : '',
+      burstStyle: e ? `left:${cx}px;top:${cy}px;width:220px;height:220px;background:conic-gradient(from 0deg,${e.c} 0 12deg,rgba(0,0,0,0) 12deg 45deg,${e.c} 45deg 57deg,rgba(0,0,0,0) 57deg 90deg,${e.c} 90deg 102deg,rgba(0,0,0,0) 102deg 135deg,${e.c} 135deg 147deg,rgba(0,0,0,0) 147deg 180deg,${e.c} 180deg 192deg,rgba(0,0,0,0) 192deg 225deg,${e.c} 225deg 237deg,rgba(0,0,0,0) 237deg 270deg,${e.c} 270deg 282deg,rgba(0,0,0,0) 282deg 315deg,${e.c} 315deg 327deg,rgba(0,0,0,0) 327deg 360deg);border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 18%,#000 22%,transparent 70%);mask:radial-gradient(circle,transparent 18%,#000 22%,transparent 70%);animation:burst .9s ease-out both` : '',
+      tintStyle: e ? `inset:0;background:${tints[fx]};mix-blend-mode:color;animation:tint 1.1s ease-out both;-webkit-mask:url(/_blob/9df719fae508dd7c69575584f01186cd) center/contain no-repeat;mask:url(/_blob/9df719fae508dd7c69575584f01186cd) center/contain no-repeat` : '',
+      color: e ? e.c : '#FFFFFF', dmg: e ? e.dmg : '', tag: e ? e.tag : '',
+      shake: e && (fx === 'punch' || fx === 'bolt') ? 'shake .4s ease-out .5s both' : 'none',
+      lunge: fx === 'punch' || fx === 'slash' ? 'lunge .9s ease-in-out both' : 'none',
+      recoil: e ? 'recoil 1s ease-out both' : 'none',
+    };
+  }
+}
+</script>
+</body>
+</html>

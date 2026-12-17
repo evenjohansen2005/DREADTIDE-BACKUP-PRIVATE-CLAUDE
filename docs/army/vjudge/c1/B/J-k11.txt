@@ -1,0 +1,11 @@
+B02 | 5.2 | 6 | 4 | 5 | N | N | N | 0.0-1.5 the chest spins into a black hole | 3.4-5.0 same black hole, nothing new happens | -
+B03 | 7.0 | 7 | 6 | 5 | N | N | N | 2.0-2.5 the eye staring at me | 3.2-5.8 sword repeats CALAMITY with no change | the sword said my name lol
+B04 | 3.2 | 5 | 3 | 3 | N | N | N | 0.0-0.6 small muddy chest and black hole | 2.0-3.8 same words on a flat brown deck | -
+B05 | 12.9 | 7 | 6 | 6 | Y | N | N | 9.2-9.6 "26 million?" the numbers finally make sense | 0.0-0.5 too many tiny icons to read | 26 million?? stop
+B06 | 10.5 | 6 | 7 | 6 | Y | N | N | 8.0-9.2 "the fish is just looking at me" deadpan | 10.5-15.0 dread tide endcard sits for ages | the fish is literally looking at me
+B07 | 10.5 | 7 | 5 | 5 | N | N | N | 2.0-2.8 "let's see if the boss survives" with glass | 8.6-10.5 "did not survive" card just sits there | -
+B08 | 9.6 | 7 | 6 | 6 | Y | N | N | 0.9-1.5 "it ate the moon" and the whale is scary | 4.0-5.0 question marks over the same whale | it ate the moon lmaooo
+B09 | 8.2 | 8 | 6 | 6 | Y | N | N | 0.0-1.9 numbers climbing on the eye | 6.0-7.0 "I was fishing" on a dark pier, nothing moves | i was fishing lmao
+B01 | 5.5 | 6 | 4 | 4 | N | N | N | 0.0-1.4 spinning chest into a black hole | 4.0-5.5 same as B02, same words, feels like a repeat | -
+TOP | B09 | numbers climbing on a scary eye, then a deadpan line
+FIX | B04 | Show climbing numbers like B09 instead of the same flat chest text.

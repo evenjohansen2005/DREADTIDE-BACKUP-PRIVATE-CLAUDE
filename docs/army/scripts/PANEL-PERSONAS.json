@@ -1,0 +1,1252 @@
+[
+{
+"n": 1,
+"age": 9,
+"g": "boy",
+"plays": [
+"Dead Rails",
+"Arsenal and shooters"
+],
+"habits": [
+"only follows accounts that make them laugh",
+"has the sound on, loves funny voices"
+],
+"order": [
+"S06",
+"S07",
+"S09",
+"S04",
+"S02",
+"S03",
+"S05",
+"S01",
+"S10",
+"S08"
+]
+},
+{
+"n": 2,
+"age": 9,
+"g": "boy",
+"plays": [
+"Dead Rails",
+"tycoons and simulators"
+],
+"habits": [
+"loves monsters and scary stuff",
+"is a little impatient and easily bored"
+],
+"order": [
+"S09",
+"S04",
+"S07",
+"S01",
+"S08",
+"S02",
+"S03",
+"S05",
+"S06",
+"S10"
+]
+},
+{
+"n": 3,
+"age": 10,
+"g": "kid",
+"plays": [
+"Brookhaven roleplay",
+"Pet Simulator 99"
+],
+"habits": [
+"comments a lot",
+"loves monsters and scary stuff"
+],
+"order": [
+"S05",
+"S08",
+"S06",
+"S03",
+"S01",
+"S02",
+"S10",
+"S07",
+"S09",
+"S04"
+]
+},
+{
+"n": 4,
+"age": 10,
+"g": "girl",
+"plays": [
+"horror games like Doors",
+"Arsenal and shooters"
+],
+"habits": [
+"watches with the sound OFF most of the time",
+"loves big numbers and rare drops"
+],
+"order": [
+"S06",
+"S07",
+"S10",
+"S03",
+"S08",
+"S09",
+"S01",
+"S02",
+"S04",
+"S05"
+]
+},
+{
+"n": 5,
+"age": 10,
+"g": "girl",
+"plays": [
+"Bee Swarm Simulator",
+"horror games like Doors"
+],
+"habits": [
+"is into memes and brainrot humour",
+"only follows accounts that make them laugh"
+],
+"order": [
+"S09",
+"S08",
+"S03",
+"S05",
+"S02",
+"S10",
+"S01",
+"S07",
+"S06",
+"S04"
+]
+},
+{
+"n": 6,
+"age": 10,
+"g": "kid",
+"plays": [
+"Brookhaven roleplay",
+"Sol's RNG and other aura/RNG games"
+],
+"habits": [
+"comments a lot",
+"loves monsters and scary stuff"
+],
+"order": [
+"S04",
+"S06",
+"S10",
+"S07",
+"S09",
+"S01",
+"S02",
+"S05",
+"S08",
+"S03"
+]
+},
+{
+"n": 7,
+"age": 11,
+"g": "girl",
+"plays": [
+"Brookhaven roleplay",
+"Dead Rails"
+],
+"habits": [
+"hates fake 'play now' game ads",
+"likes pixel art and indie games"
+],
+"order": [
+"S04",
+"S05",
+"S09",
+"S06",
+"S08",
+"S03",
+"S01",
+"S07",
+"S10",
+"S02"
+]
+},
+{
+"n": 8,
+"age": 11,
+"g": "girl",
+"plays": [
+"Blox Fruits",
+"horror games like Doors"
+],
+"habits": [
+"comments a lot",
+"watches with the sound OFF most of the time"
+],
+"order": [
+"S04",
+"S10",
+"S08",
+"S07",
+"S03",
+"S02",
+"S05",
+"S01",
+"S09",
+"S06"
+]
+},
+{
+"n": 9,
+"age": 11,
+"g": "girl",
+"plays": [
+"anime fighting and tower defense games",
+"fishing and collecting games"
+],
+"habits": [
+"comments a lot",
+"watches Roblox YouTubers every day"
+],
+"order": [
+"S08",
+"S05",
+"S09",
+"S07",
+"S10",
+"S03",
+"S01",
+"S06",
+"S04",
+"S02"
+]
+},
+{
+"n": 10,
+"age": 11,
+"g": "kid",
+"plays": [
+"Blox Fruits",
+"Dead Rails"
+],
+"habits": [
+"finds anything that looks like an ad cringe",
+"is a little impatient and easily bored"
+],
+"order": [
+"S06",
+"S01",
+"S10",
+"S03",
+"S04",
+"S09",
+"S02",
+"S08",
+"S05",
+"S07"
+]
+},
+{
+"n": 11,
+"age": 11,
+"g": "girl",
+"plays": [
+"horror games like Doors",
+"Dead Rails"
+],
+"habits": [
+"loves big numbers and rare drops",
+"is a little impatient and easily bored"
+],
+"order": [
+"S07",
+"S06",
+"S09",
+"S02",
+"S01",
+"S10",
+"S04",
+"S08",
+"S05",
+"S03"
+]
+},
+{
+"n": 12,
+"age": 11,
+"g": "boy",
+"plays": [
+"fishing and collecting games",
+"Bee Swarm Simulator"
+],
+"habits": [
+"swipes in under 2 seconds if nothing happens",
+"watches Roblox YouTubers every day"
+],
+"order": [
+"S07",
+"S06",
+"S10",
+"S03",
+"S01",
+"S04",
+"S02",
+"S09",
+"S08",
+"S05"
+]
+},
+{
+"n": 13,
+"age": 12,
+"g": "girl",
+"plays": [
+"Dead Rails",
+"Bee Swarm Simulator"
+],
+"habits": [
+"loves big numbers and rare drops",
+"likes pixel art and indie games"
+],
+"order": [
+"S06",
+"S08",
+"S07",
+"S03",
+"S01",
+"S05",
+"S04",
+"S10",
+"S02",
+"S09"
+]
+},
+{
+"n": 14,
+"age": 12,
+"g": "girl",
+"plays": [
+"tycoons and simulators",
+"Blox Fruits"
+],
+"habits": [
+"finds anything that looks like an ad cringe",
+"swipes in under 2 seconds if nothing happens"
+],
+"order": [
+"S03",
+"S08",
+"S06",
+"S02",
+"S10",
+"S01",
+"S07",
+"S04",
+"S09",
+"S05"
+]
+},
+{
+"n": 15,
+"age": 12,
+"g": "girl",
+"plays": [
+"Grow a Garden",
+"anime fighting and tower defense games"
+],
+"habits": [
+"likes pixel art and indie games",
+"hates fake 'play now' game ads"
+],
+"order": [
+"S09",
+"S08",
+"S10",
+"S02",
+"S07",
+"S05",
+"S03",
+"S04",
+"S01",
+"S06"
+]
+},
+{
+"n": 16,
+"age": 12,
+"g": "boy",
+"plays": [
+"Blox Fruits",
+"Bee Swarm Simulator"
+],
+"habits": [
+"comments a lot",
+"watches Roblox YouTubers every day"
+],
+"order": [
+"S08",
+"S04",
+"S02",
+"S10",
+"S05",
+"S09",
+"S01",
+"S03",
+"S07",
+"S06"
+]
+},
+{
+"n": 17,
+"age": 12,
+"g": "girl",
+"plays": [
+"Blox Fruits",
+"Steal a Brainrot"
+],
+"habits": [
+"finds anything that looks like an ad cringe",
+"only follows accounts that make them laugh"
+],
+"order": [
+"S04",
+"S06",
+"S07",
+"S03",
+"S09",
+"S05",
+"S10",
+"S02",
+"S08",
+"S01"
+]
+},
+{
+"n": 18,
+"age": 12,
+"g": "girl",
+"plays": [
+"Dead Rails",
+"horror games like Doors"
+],
+"habits": [
+"watches with the sound OFF most of the time",
+"hates fake 'play now' game ads"
+],
+"order": [
+"S09",
+"S07",
+"S08",
+"S01",
+"S05",
+"S02",
+"S06",
+"S03",
+"S10",
+"S04"
+]
+},
+{
+"n": 19,
+"age": 12,
+"g": "boy",
+"plays": [
+"fishing and collecting games",
+"Arsenal and shooters"
+],
+"habits": [
+"has the sound on, loves funny voices",
+"swipes in under 2 seconds if nothing happens"
+],
+"order": [
+"S02",
+"S07",
+"S05",
+"S08",
+"S01",
+"S06",
+"S03",
+"S09",
+"S04",
+"S10"
+]
+},
+{
+"n": 20,
+"age": 13,
+"g": "girl",
+"plays": [
+"Arsenal and shooters",
+"Brookhaven roleplay"
+],
+"habits": [
+"comments a lot",
+"has the sound on, loves funny voices"
+],
+"order": [
+"S02",
+"S06",
+"S07",
+"S03",
+"S08",
+"S10",
+"S04",
+"S09",
+"S01",
+"S05"
+]
+},
+{
+"n": 21,
+"age": 13,
+"g": "boy",
+"plays": [
+"horror games like Doors",
+"obbies"
+],
+"habits": [
+"loves big numbers and rare drops",
+"likes pixel art and indie games"
+],
+"order": [
+"S07",
+"S01",
+"S06",
+"S05",
+"S03",
+"S04",
+"S10",
+"S08",
+"S02",
+"S09"
+]
+},
+{
+"n": 22,
+"age": 13,
+"g": "girl",
+"plays": [
+"Bee Swarm Simulator",
+"tycoons and simulators"
+],
+"habits": [
+"has the sound on, loves funny voices",
+"finds anything that looks like an ad cringe"
+],
+"order": [
+"S02",
+"S07",
+"S06",
+"S08",
+"S04",
+"S10",
+"S05",
+"S03",
+"S09",
+"S01"
+]
+},
+{
+"n": 23,
+"age": 13,
+"g": "girl",
+"plays": [
+"horror games like Doors",
+"tycoons and simulators"
+],
+"habits": [
+"watches Roblox YouTubers every day",
+"loves big numbers and rare drops"
+],
+"order": [
+"S01",
+"S05",
+"S04",
+"S09",
+"S02",
+"S07",
+"S06",
+"S10",
+"S03",
+"S08"
+]
+},
+{
+"n": 24,
+"age": 13,
+"g": "boy",
+"plays": [
+"Bee Swarm Simulator",
+"Pet Simulator 99"
+],
+"habits": [
+"likes pixel art and indie games",
+"is into memes and brainrot humour"
+],
+"order": [
+"S09",
+"S05",
+"S08",
+"S06",
+"S10",
+"S03",
+"S04",
+"S02",
+"S07",
+"S01"
+]
+},
+{
+"n": 25,
+"age": 13,
+"g": "girl",
+"plays": [
+"horror games like Doors",
+"Pet Simulator 99"
+],
+"habits": [
+"loves monsters and scary stuff",
+"watches Roblox YouTubers every day"
+],
+"order": [
+"S05",
+"S09",
+"S08",
+"S03",
+"S06",
+"S02",
+"S07",
+"S01",
+"S10",
+"S04"
+]
+},
+{
+"n": 26,
+"age": 13,
+"g": "boy",
+"plays": [
+"horror games like Doors",
+"Sol's RNG and other aura/RNG games"
+],
+"habits": [
+"watches with the sound OFF most of the time",
+"is into memes and brainrot humour"
+],
+"order": [
+"S02",
+"S06",
+"S08",
+"S09",
+"S01",
+"S07",
+"S10",
+"S04",
+"S05",
+"S03"
+]
+},
+{
+"n": 27,
+"age": 13,
+"g": "kid",
+"plays": [
+"Blox Fruits",
+"Steal a Brainrot"
+],
+"habits": [
+"likes pixel art and indie games",
+"hates fake 'play now' game ads"
+],
+"order": [
+"S01",
+"S10",
+"S03",
+"S05",
+"S08",
+"S09",
+"S04",
+"S02",
+"S06",
+"S07"
+]
+},
+{
+"n": 28,
+"age": 14,
+"g": "girl",
+"plays": [
+"horror games like Doors",
+"tycoons and simulators"
+],
+"habits": [
+"is into memes and brainrot humour",
+"grinds games for hours for one rare item"
+],
+"order": [
+"S08",
+"S09",
+"S01",
+"S07",
+"S06",
+"S10",
+"S02",
+"S05",
+"S04",
+"S03"
+]
+},
+{
+"n": 29,
+"age": 14,
+"g": "kid",
+"plays": [
+"anime fighting and tower defense games",
+"Dead Rails"
+],
+"habits": [
+"likes pixel art and indie games",
+"only follows accounts that make them laugh"
+],
+"order": [
+"S09",
+"S06",
+"S08",
+"S04",
+"S07",
+"S02",
+"S01",
+"S10",
+"S05",
+"S03"
+]
+},
+{
+"n": 30,
+"age": 14,
+"g": "girl",
+"plays": [
+"Sol's RNG and other aura/RNG games",
+"Bee Swarm Simulator"
+],
+"habits": [
+"is a little impatient and easily bored",
+"comments a lot"
+],
+"order": [
+"S06",
+"S08",
+"S07",
+"S04",
+"S02",
+"S10",
+"S01",
+"S05",
+"S03",
+"S09"
+]
+},
+{
+"n": 31,
+"age": 14,
+"g": "girl",
+"plays": [
+"Arsenal and shooters",
+"Pet Simulator 99"
+],
+"habits": [
+"hates fake 'play now' game ads",
+"likes pixel art and indie games"
+],
+"order": [
+"S09",
+"S06",
+"S02",
+"S04",
+"S08",
+"S01",
+"S03",
+"S07",
+"S10",
+"S05"
+]
+},
+{
+"n": 32,
+"age": 14,
+"g": "girl",
+"plays": [
+"Brookhaven roleplay",
+"obbies"
+],
+"habits": [
+"is into memes and brainrot humour",
+"hates fake 'play now' game ads"
+],
+"order": [
+"S07",
+"S10",
+"S06",
+"S01",
+"S05",
+"S09",
+"S02",
+"S08",
+"S03",
+"S04"
+]
+},
+{
+"n": 33,
+"age": 14,
+"g": "boy",
+"plays": [
+"Brookhaven roleplay",
+"Bee Swarm Simulator"
+],
+"habits": [
+"comments a lot",
+"loves big numbers and rare drops"
+],
+"order": [
+"S10",
+"S07",
+"S03",
+"S05",
+"S04",
+"S08",
+"S02",
+"S06",
+"S09",
+"S01"
+]
+},
+{
+"n": 34,
+"age": 14,
+"g": "kid",
+"plays": [
+"Bee Swarm Simulator",
+"tycoons and simulators"
+],
+"habits": [
+"only follows accounts that make them laugh",
+"watches Roblox YouTubers every day"
+],
+"order": [
+"S02",
+"S07",
+"S08",
+"S09",
+"S10",
+"S06",
+"S03",
+"S01",
+"S05",
+"S04"
+]
+},
+{
+"n": 35,
+"age": 15,
+"g": "boy",
+"plays": [
+"Grow a Garden",
+"Blox Fruits"
+],
+"habits": [
+"hates fake 'play now' game ads",
+"likes pixel art and indie games"
+],
+"order": [
+"S05",
+"S01",
+"S09",
+"S02",
+"S07",
+"S04",
+"S03",
+"S08",
+"S06",
+"S10"
+]
+},
+{
+"n": 36,
+"age": 15,
+"g": "boy",
+"plays": [
+"Arsenal and shooters",
+"Grow a Garden"
+],
+"habits": [
+"only follows accounts that make them laugh",
+"watches Roblox YouTubers every day"
+],
+"order": [
+"S06",
+"S02",
+"S07",
+"S03",
+"S01",
+"S10",
+"S08",
+"S05",
+"S04",
+"S09"
+]
+},
+{
+"n": 37,
+"age": 15,
+"g": "girl",
+"plays": [
+"Grow a Garden",
+"Dead Rails"
+],
+"habits": [
+"hates fake 'play now' game ads",
+"likes pixel art and indie games"
+],
+"order": [
+"S07",
+"S10",
+"S04",
+"S03",
+"S08",
+"S01",
+"S06",
+"S02",
+"S09",
+"S05"
+]
+},
+{
+"n": 38,
+"age": 15,
+"g": "boy",
+"plays": [
+"fishing and collecting games",
+"Steal a Brainrot"
+],
+"habits": [
+"is a little impatient and easily bored",
+"finds anything that looks like an ad cringe"
+],
+"order": [
+"S08",
+"S05",
+"S01",
+"S04",
+"S06",
+"S02",
+"S10",
+"S03",
+"S07",
+"S09"
+]
+},
+{
+"n": 39,
+"age": 15,
+"g": "girl",
+"plays": [
+"Sol's RNG and other aura/RNG games",
+"horror games like Doors"
+],
+"habits": [
+"grinds games for hours for one rare item",
+"hates fake 'play now' game ads"
+],
+"order": [
+"S06",
+"S09",
+"S02",
+"S05",
+"S08",
+"S10",
+"S01",
+"S07",
+"S03",
+"S04"
+]
+},
+{
+"n": 40,
+"age": 15,
+"g": "kid",
+"plays": [
+"Brookhaven roleplay",
+"Blox Fruits"
+],
+"habits": [
+"only follows accounts that make them laugh",
+"likes pixel art and indie games"
+],
+"order": [
+"S05",
+"S09",
+"S10",
+"S08",
+"S02",
+"S06",
+"S01",
+"S04",
+"S07",
+"S03"
+]
+},
+{
+"n": 41,
+"age": 16,
+"g": "girl",
+"plays": [
+"Grow a Garden",
+"Steal a Brainrot"
+],
+"habits": [
+"loves big numbers and rare drops",
+"is into memes and brainrot humour"
+],
+"order": [
+"S09",
+"S01",
+"S10",
+"S05",
+"S08",
+"S04",
+"S06",
+"S03",
+"S07",
+"S02"
+]
+},
+{
+"n": 42,
+"age": 16,
+"g": "girl",
+"plays": [
+"Dead Rails",
+"Pet Simulator 99"
+],
+"habits": [
+"watches with the sound OFF most of the time",
+"hates fake 'play now' game ads"
+],
+"order": [
+"S08",
+"S04",
+"S06",
+"S03",
+"S01",
+"S10",
+"S09",
+"S07",
+"S02",
+"S05"
+]
+},
+{
+"n": 43,
+"age": 16,
+"g": "boy",
+"plays": [
+"Pet Simulator 99",
+"Brookhaven roleplay"
+],
+"habits": [
+"loves big numbers and rare drops",
+"loves monsters and scary stuff"
+],
+"order": [
+"S06",
+"S07",
+"S03",
+"S09",
+"S01",
+"S08",
+"S04",
+"S10",
+"S05",
+"S02"
+]
+},
+{
+"n": 44,
+"age": 16,
+"g": "boy",
+"plays": [
+"horror games like Doors",
+"Arsenal and shooters"
+],
+"habits": [
+"watches Roblox YouTubers every day",
+"finds anything that looks like an ad cringe"
+],
+"order": [
+"S02",
+"S10",
+"S05",
+"S06",
+"S08",
+"S07",
+"S09",
+"S03",
+"S04",
+"S01"
+]
+},
+{
+"n": 45,
+"age": 17,
+"g": "boy",
+"plays": [
+"obbies",
+"Blox Fruits"
+],
+"habits": [
+"watches with the sound OFF most of the time",
+"has the sound on, loves funny voices"
+],
+"order": [
+"S06",
+"S09",
+"S04",
+"S01",
+"S10",
+"S02",
+"S05",
+"S08",
+"S03",
+"S07"
+]
+},
+{
+"n": 46,
+"age": 17,
+"g": "kid",
+"plays": [
+"Pet Simulator 99",
+"tycoons and simulators"
+],
+"habits": [
+"watches Roblox YouTubers every day",
+"hates fake 'play now' game ads"
+],
+"order": [
+"S05",
+"S08",
+"S06",
+"S04",
+"S07",
+"S09",
+"S02",
+"S10",
+"S01",
+"S03"
+]
+},
+{
+"n": 47,
+"age": 17,
+"g": "boy",
+"plays": [
+"Pet Simulator 99",
+"Bee Swarm Simulator"
+],
+"habits": [
+"finds anything that looks like an ad cringe",
+"has the sound on, loves funny voices"
+],
+"order": [
+"S10",
+"S06",
+"S04",
+"S08",
+"S01",
+"S07",
+"S09",
+"S02",
+"S03",
+"S05"
+]
+},
+{
+"n": 48,
+"age": 19,
+"g": "boy",
+"plays": [
+"tycoons and simulators",
+"Blox Fruits"
+],
+"habits": [
+"has the sound on, loves funny voices",
+"only follows accounts that make them laugh"
+],
+"order": [
+"S05",
+"S04",
+"S07",
+"S08",
+"S03",
+"S06",
+"S02",
+"S09",
+"S01",
+"S10"
+]
+},
+{
+"n": 49,
+"age": 19,
+"g": "kid",
+"plays": [
+"Pet Simulator 99",
+"Grow a Garden"
+],
+"habits": [
+"has the sound on, loves funny voices",
+"is a little impatient and easily bored"
+],
+"order": [
+"S06",
+"S10",
+"S08",
+"S09",
+"S03",
+"S07",
+"S01",
+"S04",
+"S05",
+"S02"
+]
+},
+{
+"n": 50,
+"age": 21,
+"g": "boy",
+"plays": [
+"Bee Swarm Simulator",
+"Pet Simulator 99"
+],
+"habits": [
+"comments a lot",
+"has the sound on, loves funny voices"
+],
+"order": [
+"S07",
+"S06",
+"S04",
+"S01",
+"S02",
+"S10",
+"S08",
+"S09",
+"S03",
+"S05"
+]
+}
+]

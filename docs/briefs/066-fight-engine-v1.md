@@ -1,0 +1,28 @@
+# Brief 066: FIGHT ENGINE v1: ONE shared fight that every next variation is a CONFIG of
+Why: generation 1 = twelve fight pages on twelve separate engines (`fxkit/pages/fight/lab/core2/a..l`). All twelve builders reported the same faults. You build the one engine that fixes them, so the next generation is made by changing a config object, not by writing a new fight.
+Read first: `docs/briefs/COMMON.md`; `docs/briefs/061-fight-core-rough.md` + `062-fight-core-swarm.md` (whole, with addendum and peek list); `docs/BOARD.md` rows "FIGHT-CORE" (each gen-1 builder's numbers and faults, 12 rows); the NOTES.md of core2 h, f, e (they play clips IN PLACE on live enemies), g (boss drawn into our deck scene), k (real danger, their pace), b (camera sizes); `fxkit/pages/fight/lab/parts/p6-splitter/NOTES.md` + `kit.js` (THE BASE: `window.SPLIT` plays any swarm clip as HIT or KILL on live enemies with HP, rewrites the numbers to real damage, spreads damage over a crowd); the NOTES.md of parts p1-numbers, p2-bars, p3-enemy-attacks, p4-defence, p5-finishers, p8-boss (take each lane's own TOP items; do not invent again what they made); `docs/research/2026-12-15-brainstorm-31-combat-parts.md` (numbers), `-32-fight-page-frame.md` + `docs/fight-frame-plan-1.png` (the frame), `-33-wave-shape-and-last-stand.md` (wave shapes; the "kill every 2-3 s" target is DROPPED and replaced there); OWNER-LOG entries 86, 90, 91, 93, 94, 96, 97; `docs/research/apl/owner-shots/READ.md` + picture 15.
+If the review file `docs/reviews/2026-12-15-fightcore-gen1-LEARNINGS.md` exists when you start or appears while you work, read it and follow its section 5 (engine pick) unless you have a measured reason not to.
+
+## Build: `fxkit/pages/fight/lab/engine1/` (engine.js = `window.FIGHT`, index.html, presets.js, NOTES.md, run.js)
+`FIGHT.start(config)`; everything below is a config field with a default, and can be changed live from a small on-screen DEV strip (one row of tiny buttons at the very top edge, hidden with key H) so the owner can flip options while it plays.
+MUST FIX (the shared faults of generation 1):
+1. Every card skill plays IN PLACE on the enemies that are really on the deck (SPLIT kit): no cut to another scene, same deck and palette, no stand-in foe, numbers = real damage against real HP bars.
+2. No dead stretch: never more than 6 s without a payoff (kill burst, finisher, wave clear, big skill, boss segment break). The boss lives in our scene, has a segmented bar, a telegraphed big attack that really hurts, a break window, and things keep happening during it (config: boss alone | boss with adds). The reward moment after a boss is at most 4 s and the next wave is already walking in behind it.
+3. Real danger: enemies hit with a wind-up; an ordinary wave leaves the captain at 70-90% HP, a boss at 30-50%; second wind at 15%.
+4. The fight is visibly running within 1 s of load on a slow machine; 60 fps on a quiet one; whole-number pixel scaling only.
+5. Cards: WEAPON, STYLE, FRUIT, ULTIMATE with charge bars; AUTO fires when full; MANUAL waits for the tap; FINISH at 25% plays the KILL form and pays extra; a card on healthy enemies plays the HIT form. Never a dead tap.
+CONFIG AXES (each with 2-4 values; these ARE the next generation's variations):
+- `wave`: 'together' (3-4 enemies, area damage, bars fall together, deaths cluster, climax = multi-finish) | 'drip' (front first, one by one) | 'horde' (10+ fodder plus 2-3 real ones with bars) | 'mixed' (alternates).
+- `size`: hero 22 | 27 | 32 % of screen height (camera, whole pixels), with pull-out for the boss.
+- `crew`: 'none' | 'rail' (small helpers behind, no bars) | 'line' (three mates fight beside him with small bars; on boss/elite they can be KNOCKED OUT first, each one down powers the captain up = LAST STAND; back up after the fight).
+- `boss`: 'alone' | 'adds'.
+- `pace`: 'calm' | 'tense' (numbers from brainstorm 31; expose HP and damage multipliers).
+- `frame`: 'bare' (plate + cards only) | 'full' (the frame of brainstorm 32, tightened so the frame covers at most 35% of the screen: level top-left, plate top-centre with AUTO/2x/mode under it, coins top-right, one next-goal line, loot bag, HP, cards, ROLL, and room for the existing bottom bar) | 'theirs' (laid out like owner-shot 15, for comparison).
+- `extras` (on/off each, taken from gen 1's best ideas): 'fever' (D), 'chain' (C: second card within 2 s links), 'loot' (I: physical loot + chests), 'sink' (G: an enemy ship as the wave's visible end), 'cinema' (L: slow motion on the wave's last kill only).
+`presets.js`: six named presets that differ in ONE or two axes from the default (name them plainly). Default = wave 'together', size 27, crew 'rail', boss 'adds', pace 'tense', frame 'full', extras loot only.
+The same event log as brief 062 (`FIGHT.log()`), plus e:'payoff'.
+## Done means
+- `run.js`: for the default and each preset, a 120 game-second run at 1280x720 and 844x390 with pageerror / console-error / failed-request listeners = 0; print: seconds to first kill, first card, boss dead; longest gap without a payoff; captain's lowest HP % in an ordinary wave and in the boss; fps. Paste the table in NOTES.md.
+- Pictures: `first5.png` (12 frames), `boss.png` (6 frames across the boss), `frames.png` (the three frames side by side), `phone.png`.
+- NOTES.md: the API, every config field, which parts-lane items you used and which you left, what is rough, what you could not fix.
+- Touch only your folder. Do not publish. This is the most important build of the day: correctness and feel over extra features; if time runs short, drop extras first, never the five MUST FIX points. Report under 250 words with the numbers table.

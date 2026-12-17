@@ -1,0 +1,7 @@
+viewport 844 x 390 css px, tabs (css px):
+home 110.5x45.5
+fight 110.5x45.5
+jobs 110.5x45.5
+rerolls 110.5x45.5
+train 110.5x45.5
+more 110.5x45.5

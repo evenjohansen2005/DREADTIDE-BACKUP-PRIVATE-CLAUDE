@@ -1,0 +1,14 @@
+// node check.js : the checks of secrets.js in the lab page. 1 taps (hit, miss, found twice)  2 every rectangle on the 4 px grid  3 nothing drawn when off screen, rectangles per secret  4 ms per draw
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 760 } }); p.on('pageerror', e => console.log('ERR', e.message));
+  await p.goto('http://127.0.0.1:8765/fxkit/sea/lab/secrets/index.html?live=0'); await p.waitForFunction('window.READY');
+  console.log(JSON.stringify(await p.evaluate(() => { const out = { taps: [], grid: {}, rects: [], off: 0 };
+    SECRETS.list.forEach(s => { const cam = CAM[s.z], env = mkEnv(cam, {}), sy = env.sy(s.y); const hit = SECRETS.tap(s.x + 30, sy - 30, env), miss = SECRETS.tap(s.x + 140, sy + 140, env), line = SECRETS.tap(640, 382, env); env.found[s.z] = 5; env.now = 2000; const again = SECRETS.tap(s.x, sy, env); out.taps.push([s.z, hit, miss, line, again].join('/')); });
+    const c = document.createElement('canvas'); c.width = 1280; c.height = 720; const x = c.getContext('2d'); let n = 0, z = 0; const fr = x.fillRect.bind(x); x.fillRect = (a, b2, w, h) => { n++; if (a % 4 || b2 % 4 || w % 4 || h % 4 || w <= 0 || h <= 0) out.grid[z] = (out.grid[z] || 0) + 1; fr(a, b2, w, h); };
+    SECRETS.list.forEach(s => { z = s.z; let mx = 0; for (let k = 0; k < 400; k++) { const cam = Math.round((s.y - 360 + (k % 5 - 2) * 40) / 4) * 4 , t = k * 173, f = {}; if (k > 200) f[s.z] = 200 * 173 + (k % 7) * 400; n = 0; const env = mkEnv(cam, f, 640 + (k % 9 - 4) * 100, 382); env.now = t; SECRETS.draw(x, t, env); mx = Math.max(mx, n); } out.rects.push(mx); });
+    z = 'off'; n = 0; for (let cam = -200; cam < 7000; cam += 4) { const far = SECRETS.list.every(s => Math.abs(s.y - cam + 232 - 360) > 900); if (far) { const e = mkEnv(cam, {}); e.now = cam; SECRETS.draw(x, cam * 7, e); } } out.off = n;
+    const t0 = performance.now(); for (let k = 0; k < 2000; k++) { const s = SECRETS.list[k % 10], e = mkEnv(s.y - 360, {}); e.now = k * 16; SECRETS.draw(x, k * 16, e); } out.msPerDraw = +((performance.now() - t0) / 2000).toFixed(3);
+    return out; })));
+  // a real pointer tap in the live page
+  for (const z of [0, 5, 9]) { await p.goto('http://127.0.0.1:8765/fxkit/sea/lab/secrets/index.html?live=' + z); await p.waitForFunction('window.READY'); const pos = await p.evaluate(z => { const s = SECRETS.list[z]; const r = document.querySelector('canvas').getBoundingClientRect(); return [r.left + s.x, r.top + s.y - CAM[z] + 232]; }, z); await p.mouse.click(pos[0] + 20, pos[1] + 10); await p.waitForTimeout(1500); console.log('live', z, 'tap ->', await p.evaluate('window.LASTTAP'), 'found', await p.evaluate('JSON.stringify(Object.keys(FOUND))')); await p.mouse.click(pos[0], pos[1]); console.log('  again ->', await p.evaluate('window.LASTTAP')); }
+  await b.close(); })();

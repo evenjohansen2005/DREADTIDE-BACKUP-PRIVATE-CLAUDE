@@ -1,0 +1,398 @@
+{
+ "starter": {
+  "hat": null,
+  "coat": "vest",
+  "boots": "sandals",
+  "trinket": null,
+  "weapon": "cutlass",
+  "aura": null
+ },
+ "top": {
+  "hat": "kraken",
+  "coat": "flagcoat",
+  "boots": "wakewalkers",
+  "trinket": "shadow",
+  "weapon": "emberfang",
+  "aura": "emberwake"
+ },
+ "leg": {
+  "hat": "stormhat",
+  "coat": "tidecoat",
+  "boots": "galespurs",
+  "trinket": "harpoon",
+  "weapon": "sunfang",
+  "aura": "emberwake"
+ },
+ "list": {
+  "hat": [
+   {
+    "id": "bandana",
+    "rar": 0
+   },
+   {
+    "id": "kepi",
+    "rar": 1
+   },
+   {
+    "id": "tricorn",
+    "rar": 2
+   },
+   {
+    "id": "bellcrown",
+    "rar": 3
+   },
+   {
+    "id": "stormhat",
+    "rar": 4
+   },
+   {
+    "id": "kraken",
+    "rar": 5
+   }
+  ],
+  "coat": [
+   {
+    "id": "vest",
+    "rar": 0
+   },
+   {
+    "id": "peacoat",
+    "rar": 1
+   },
+   {
+    "id": "privateer",
+    "rar": 2
+   },
+   {
+    "id": "powdercoat",
+    "rar": 3
+   },
+   {
+    "id": "tidecoat",
+    "rar": 4
+   },
+   {
+    "id": "flagcoat",
+    "rar": 5
+   }
+  ],
+  "boots": [
+   {
+    "id": "sandals",
+    "rar": 0
+   },
+   {
+    "id": "hobnails",
+    "rar": 1
+   },
+   {
+    "id": "runners",
+    "rar": 2
+   },
+   {
+    "id": "crampons",
+    "rar": 3
+   },
+   {
+    "id": "galespurs",
+    "rar": 4
+   },
+   {
+    "id": "wakewalkers",
+    "rar": 5
+   }
+  ],
+  "trinket": [
+   {
+    "id": "fishhook",
+    "rar": 0
+   },
+   {
+    "id": "buckler",
+    "rar": 0
+   },
+   {
+    "id": "cleaver",
+    "rar": 1
+   },
+   {
+    "id": "lantern",
+    "rar": 2
+   },
+   {
+    "id": "parrot",
+    "rar": 3
+   },
+   {
+    "id": "harpoon",
+    "rar": 4
+   },
+   {
+    "id": "sunaegis",
+    "rar": 4
+   },
+   {
+    "id": "shadow",
+    "rar": 5
+   }
+  ],
+  "weapon": [
+   {
+    "id": "cutlass",
+    "rar": 0
+   },
+   {
+    "id": "sabre",
+    "rar": 1
+   },
+   {
+    "id": "pipe",
+    "rar": 1
+   },
+   {
+    "id": "twins",
+    "rar": 2
+   },
+   {
+    "id": "tidecutter",
+    "rar": 2
+   },
+   {
+    "id": "flintlock",
+    "rar": 2
+   },
+   {
+    "id": "coralspear",
+    "rar": 2
+   },
+   {
+    "id": "reaver",
+    "rar": 3
+   },
+   {
+    "id": "cannon",
+    "rar": 3
+   },
+   {
+    "id": "claws",
+    "rar": 3
+   },
+   {
+    "id": "sunfang",
+    "rar": 4
+   },
+   {
+    "id": "emberfang",
+    "rar": 5
+   }
+  ],
+  "aura": [
+   {
+    "id": "emberwake",
+    "rar": {
+     "id": "common",
+     "name": "Common",
+     "col": "#9aa0b0"
+    }
+   },
+   {
+    "id": "rimeveil",
+    "rar": {
+     "id": "common",
+     "name": "Common",
+     "col": "#9aa0b0"
+    }
+   },
+   {
+    "id": "stormlash",
+    "rar": {
+     "id": "common",
+     "name": "Common",
+     "col": "#9aa0b0"
+    }
+   },
+   {
+    "id": "gloomtide",
+    "rar": {
+     "id": "common",
+     "name": "Common",
+     "col": "#9aa0b0"
+    }
+   },
+   {
+    "id": "kindlewing",
+    "rar": {
+     "id": "common",
+     "name": "Common",
+     "col": "#9aa0b0"
+    }
+   }
+  ]
+ },
+ "g": {
+  "hero": [
+   130,
+   190
+  ],
+  "best": [
+   130,
+   190
+  ],
+  "best3": [
+   130,
+   190
+  ],
+  "leg": [
+   130,
+   190
+  ],
+  "foe_grunt": [
+   210,
+   290
+  ],
+  "foe_brute": [
+   210,
+   290
+  ],
+  "foe_beast": [
+   210,
+   290
+  ],
+  "foe_fish": [
+   210,
+   290
+  ],
+  "foe_boss": [
+   210,
+   290
+  ],
+  "foe_boss2": [
+   210,
+   290
+  ],
+  "small": [
+   130,
+   190
+  ],
+  "smallbest": [
+   130,
+   190
+  ]
+ },
+ "errs": [],
+ "clicks": 31,
+ "attackLen": 7,
+ "attackLenBest": 7,
+ "castLen": 7,
+ "hitLen": 5,
+ "victoryLen": 8,
+ "defeatedLen": 5,
+ "idleLen": 8,
+ "foes": {
+  "grunt": 7,
+  "brute": 7,
+  "beast": 7,
+  "fish": 7,
+  "boss": 7,
+  "boss2": 4
+ },
+ "outfits": [
+  {
+   "hat": "stormhat",
+   "coat": "powdercoat",
+   "boots": "hobnails",
+   "trinket": null,
+   "weapon": "sunfang",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "powdercoat",
+   "boots": "hobnails",
+   "trinket": "harpoon",
+   "weapon": "reaver",
+   "aura": null
+  },
+  {
+   "hat": "stormhat",
+   "coat": "tidecoat",
+   "boots": "sandals",
+   "trinket": "fishhook",
+   "weapon": "tidecutter",
+   "aura": "stormlash"
+  },
+  {
+   "hat": null,
+   "coat": "tidecoat",
+   "boots": "wakewalkers",
+   "trinket": "lantern",
+   "weapon": "reaver",
+   "aura": "stormlash"
+  },
+  {
+   "hat": "bellcrown",
+   "coat": "tidecoat",
+   "boots": "hobnails",
+   "trinket": null,
+   "weapon": "emberfang",
+   "aura": null
+  },
+  {
+   "hat": "stormhat",
+   "coat": "flagcoat",
+   "boots": "crampons",
+   "trinket": "sunaegis",
+   "weapon": "sunfang",
+   "aura": "gloomtide"
+  },
+  {
+   "hat": null,
+   "coat": "peacoat",
+   "boots": "hobnails",
+   "trinket": null,
+   "weapon": "coralspear",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "powdercoat",
+   "boots": "crampons",
+   "trinket": "harpoon",
+   "weapon": "coralspear",
+   "aura": null
+  },
+  {
+   "hat": "kepi",
+   "coat": "powdercoat",
+   "boots": "runners",
+   "trinket": "lantern",
+   "weapon": "reaver",
+   "aura": "emberwake"
+  },
+  {
+   "hat": "tricorn",
+   "coat": "powdercoat",
+   "boots": "hobnails",
+   "trinket": "fishhook",
+   "weapon": "reaver",
+   "aura": null
+  },
+  {
+   "hat": null,
+   "coat": "vest",
+   "boots": "crampons",
+   "trinket": "parrot",
+   "weapon": "emberfang",
+   "aura": "stormlash"
+  },
+  {
+   "hat": "kepi",
+   "coat": "privateer",
+   "boots": "crampons",
+   "trinket": "sunaegis",
+   "weapon": "cannon",
+   "aura": "stormlash"
+  }
+ ],
+ "ms": 1.5899999999441206
+}

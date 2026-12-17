@@ -1,0 +1,9 @@
+B2 | END | 8 | 7 | Y | N | dont look down?? why is the eye so scary | Creepy eye hook; ending feels like an ad.
+Q4 | 9.5 | 7 | 5 | N | N | - | Flashy skills but 17s of numbers, no payoff.
+K3 | END | 8 | 7 | Y | Y | i need the 0.001% one | Rarity ladder hooks me; 0.001% drop rate.
+M8 | 9.5 | 7 | 6 | N | N | the lantern one is ??/10 pls | Boss rating hooks; middle drags, ends on logo.
+T5 | END | 8 | 7 | Y | Y | calamity i guess. pls tell me its real | Guess-the-rarity is addictive; numbers too fast.
+W6 | 8.0 | 6 | 5 | N | N | wait is 26 million the real drop | 26 million payoff; 24s is far too long.
+R7 | END | 8 | 7 | Y | Y | 26 million from FISHING??? how | Fishing for 26 million luck, I'm hooked.
+BEST | R7 | Fishing payoff, 26 million luck, perfect grind joke.
+FIX | W6 | Cut to 10 seconds; drop the repeated same-number frames.

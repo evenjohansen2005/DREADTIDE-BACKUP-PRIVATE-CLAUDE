@@ -1,0 +1,10 @@
+// node qa/cat.js <prefix>: the pier at rest (cat + fisher), at a bite, at a Legendary catch, at a snap; the Void with the eyes open during a cast
+const { chromium } = require('playwright');
+(async () => { const pre = process.argv[2]; const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = []; p.on('pageerror', e => errs.push(String(e.stack || e)));
+  const shot = (n, c) => p.screenshot({ path: pre + '_' + n + '.png', clip: c || { x: 0, y: 0, width: 420, height: 300 } }); const cool = async () => { await p.waitForFunction("SEA.S.state==='idle' && SEA.K.t > SEA.S.next + 200", null, { timeout: 60000 }); await p.waitForTimeout(600); };
+  await p.goto('http://127.0.0.1:8765/fxkit/sea/out/index.html'); await p.waitForFunction('window.SEA_READY'); await p.evaluate(() => SEA.begin()); await p.waitForTimeout(900); await shot('rest');
+  await p.evaluate(() => { SEA.S.casts = 20; SEA.cast({ t: 4, z: 1 }); }); await p.waitForFunction("SEA.S.state==='bite'", null, { timeout: 40000 }); await p.waitForTimeout(650); await p.evaluate(() => { SEA.hook(); });
+  await p.waitForFunction("SEA.S.state==='haul'"); const iv = setInterval(() => p.evaluate(() => { SEA.reel(); }).catch(() => {}), 120); await p.waitForFunction("SEA.S.state==='show'", null, { timeout: 40000 }); clearInterval(iv); await p.waitForTimeout(1500); await shot('good');
+  await cool(); await p.evaluate(() => { SEA.cast({ z: 1, t: 1, dive: 2 }); }); await p.waitForFunction("SEA.S.state==='dive'", null, { timeout: 40000 }); await p.waitForTimeout(500); await shot('offer', { x: 0, y: 0, width: 1280, height: 720 }); await p.click('#cast'); await p.waitForTimeout(640); await shot('snap', { x: 0, y: 0, width: 1280, height: 720 });
+  await cool(); await p.evaluate(() => { SEA.cast({ z: 9, t: 2 }); }); await p.waitForFunction("SEA.S.state==='bite'", null, { timeout: 60000 }); await p.waitForFunction('Math.sin(SEA.K.t / 2300) > .9', null, { timeout: 20000 }).catch(() => {}); await shot('void', { x: 0, y: 0, width: 1280, height: 720 });
+  console.log(JSON.stringify(errs).slice(0, 600)); await b.close(); })();

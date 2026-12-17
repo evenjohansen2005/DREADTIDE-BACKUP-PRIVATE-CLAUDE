@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DECK ART: the scenes alone (no fighters)</title>
+<style>html,body{margin:0;background:#05070F}canvas{display:block;image-rendering:pixelated}</style></head><body>
+<canvas id="c"></canvas>
+<script src="art.js"></script>
+<script>
+/* the four scenes without the fight, for looking at the art itself: ?w=256&k=4&t=9000 (k = pixel scale); all four stacked */
+var q = new URLSearchParams(location.search), W = +(q.get('w') || 256), K = +(q.get('k') || 3), T = +(q.get('t') || 9000), H = 144;
+var x0 = W > 300 ? 21 : 6, HX = Math.round(W * 0.3), FX = HX + 58;
+var out = document.getElementById('c'); out.width = W * K; out.height = H * K * 4; var o = out.getContext('2d'); o.imageSmoothingEnabled = false;
+var wc = document.createElement('canvas'); wc.width = W; wc.height = H; var X = wc.getContext('2d'); X.imageSmoothingEnabled = false;
+for (var i = 0; i < 4; i++) {
+  DECKART.set(i); DECKART.build({ W: W, H: H, HZ: 72, RAILY: 96, GY: 112, x0: x0, y0: 7, HX: HX, FX: FX });
+  X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, W, H);
+  DECKART.back(X, 0, 0, T); DECKART.mid(X, 0, 0, T); [HX, FX].forEach(function (x) { DECKART.shadow(X, x, 112, 0); }); DECKART.weather(X, 0, 0, T); DECKART.front(X, 0, 0, T);
+  o.drawImage(wc, 0, 0, W, H, 0, i * H * K, W * K, H * K);
+}
+document.title = 'ok';
+</script></body></html>

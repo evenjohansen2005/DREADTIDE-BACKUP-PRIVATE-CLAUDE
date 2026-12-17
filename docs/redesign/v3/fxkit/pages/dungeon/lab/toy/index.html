@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DUNGEON TOY</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;background:#05070F}
+#toy{display:block;width:1280px;height:720px;image-rendering:pixelated;background:#0B1E44}
+/* the switch: three CONCEPTS (1 2 3), three boon pickers (A B C), two paces (P1 P2). Dev controls, top right, not part of the game screen. */
+#ui{position:absolute;right:8px;top:8px;display:flex;gap:4px;opacity:.8}
+#ui button{font:inherit;font-size:22px;line-height:22px;min-width:34px;height:32px;padding:0 4px;background:#131C40;color:#BFD0F0;border:3px solid #0A1226;cursor:pointer}
+#ui button.on{background:#9C2A30;color:#FFE9B0}
+#ui i{width:6px}
+#again{position:absolute;left:540px;top:556px;width:200px;height:66px;display:none;font:inherit;font-size:40px;letter-spacing:2px;color:#3A1C00;background:#FFD23C;border:5px solid #140C1C;box-shadow:0 6px 0 #C98A1C,0 6px 0 5px #140C1C;cursor:pointer}
+#again.on{display:block}
+#loadw{position:absolute;left:440px;top:350px;width:400px;height:12px;border:3px solid #0A1226;background:#131C40}#load{height:100%;width:0;background:#FFD23C}
+</style></head><body>
+<div id="stage"><canvas id="toy" width="1280" height="720"></canvas>
+<div id="loadw"><div id="load"></div></div>
+<button id="again">DIVE</button>
+<div id="ui"><button data-c="0">1</button><button data-c="1">2</button><button data-c="2">3</button><i></i><button data-p="A">A</button><button data-p="B">B</button><button data-p="C">C</button><i></i><button data-s="P1">P1</button><button data-s="P2">P2</button></div></div>
+<script src="../../../shared/people.js"></script><script src="toy.js"></script>
+</body></html>

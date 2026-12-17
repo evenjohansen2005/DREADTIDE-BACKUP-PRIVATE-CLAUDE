@@ -1,0 +1,163 @@
+{
+ "kind": "boss2auto",
+ "dur": 30.204,
+ "clicks": 0,
+ "shots": 3,
+ "errs": [],
+ "fps": 59.82247562687047,
+ "final": {
+  "mode": "defeat",
+  "island": 2,
+  "kills": 10,
+  "total": 0,
+  "clock": 29.91,
+  "hero": {
+   "hp": 0,
+   "max": 1000,
+   "atk": 100
+  },
+  "foe": {
+   "id": "leviathan",
+   "boss": true,
+   "hp": 1741,
+   "max": 4600,
+   "state": "fight",
+   "phase": 2,
+   "bounty": 120000
+  },
+  "white": false,
+  "tell": false,
+  "superReady": false,
+  "gauge": 1,
+  "rally": null,
+  "hold": false,
+  "card": "defeat",
+  "went": null,
+  "stats": {
+   "beli": 0,
+   "taps": 0,
+   "parries": 0,
+   "supers": 3,
+   "tapSupers": 0,
+   "duds": 0,
+   "hitsTaken": 4,
+   "crew": 0,
+   "killClock": []
+  },
+  "bossTime": 0,
+  "bossTimes": [],
+  "lost": 1,
+  "speed": 1,
+  "beli": 2500000,
+  "next": false,
+  "opt": {
+   "hud": "A",
+   "tell": "D",
+   "pay": "C"
+  },
+  "warm": 0,
+  "peopleErrors": []
+ },
+ "ev": [
+  {
+   "t": 0.42,
+   "type": "start",
+   "x": "intro"
+  },
+  {
+   "t": 4.85,
+   "type": "mode:boss",
+   "x": "leviathan"
+  },
+  {
+   "t": 6.99,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 8.21,
+   "type": "hitTaken",
+   "x": 690
+  },
+  {
+   "t": 11.93,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 13.08,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 14.28,
+   "type": "hitTaken",
+   "x": 380
+  },
+  {
+   "t": 18.81,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 20.01,
+   "type": "hitTaken",
+   "x": 70
+  },
+  {
+   "t": 20.56,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 20.91,
+   "type": "mode:turn",
+   "x": "leviathan"
+  },
+  {
+   "t": 23.82,
+   "type": "mode:boss",
+   "x": "leviathan"
+  },
+  {
+   "t": 23.82,
+   "type": "phase2",
+   "x": null
+  },
+  {
+   "t": 25.12,
+   "type": "superAuto",
+   "x": null
+  },
+  {
+   "t": 26.38,
+   "type": "tell",
+   "x": null
+  },
+  {
+   "t": 27.62,
+   "type": "mode:defeat",
+   "x": "leviathan"
+  },
+  {
+   "t": 27.62,
+   "type": "hitTaken",
+   "x": 0
+  },
+  {
+   "t": 27.62,
+   "type": "bossEnd",
+   "x": {
+    "mode": "defeat",
+    "bossTime": 0,
+    "hero": 0,
+    "heroMax": 1000
+   }
+  },
+  {
+   "t": 28.89,
+   "type": "card",
+   "x": "defeat"
+  }
+ ]
+}

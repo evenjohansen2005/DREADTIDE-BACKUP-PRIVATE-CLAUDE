@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FIGHT CORE 2 . J MARCH</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;font-family:'Jersey 25',monospace;-webkit-user-select:none;user-select:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;background:#1A1230}
+canvas{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated}
+#lab{display:none}
+#fx{pointer-events:none}
+.t{color:#FFF4D8;text-shadow:3px 0 #140C1C,-3px 0 #140C1C,0 3px #140C1C,0 -3px #140C1C}
+#plate{position:absolute;left:390px;top:6px;width:500px;height:104px;background:#131C40;border:4px solid #FFC440;box-shadow:inset 0 -5px #0A1024,0 4px #05070F;box-sizing:border-box;text-align:center}
+#pl1{font-size:36px;line-height:40px;letter-spacing:1px;margin-top:2px}
+#pl1 b{color:#FFD23C;font-weight:normal}#pl1 i{font-style:normal;color:#FF6A5A}
+#route{position:absolute;left:14px;top:46px;width:464px;height:48px}
+#coins{position:absolute;right:16px;top:12px;height:64px;padding:0 16px 0 64px;background:#131C40;border:4px solid #05070F;font-size:46px;line-height:60px;color:#FFD23C;min-width:120px;text-align:right}
+#coins:before{content:'';position:absolute;left:12px;top:12px;width:36px;height:36px;background:#FFD23C;box-shadow:inset -6px -6px #C98A1C,inset 4px 4px #FFF0A8,0 0 0 3px #5A3A0A}
+#coins.bump{transform:scale(1.08)}
+#btns{position:absolute;right:898px;top:6px;display:flex;gap:6px}#bsz{position:absolute;left:16px;top:12px}
+#btns div{display:flex;gap:6px}
+.b{font:inherit;font-size:30px;height:48px;padding:0 12px 4px;background:#131C40;color:#DCE6FF;border:3px solid #05070F;box-shadow:inset 0 -4px #0A1024,inset 0 3px #24336A;cursor:pointer;min-width:84px}
+.b.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -4px #E07A10,inset 0 3px #FFF0A8}
+#bm{color:#3A1A02}
+#cards{position:absolute;left:366px;top:604px;width:548px;height:112px;display:flex;gap:8px;transition:transform .12s,opacity .12s}
+#cards.low{transform:translateY(80px);opacity:.55}
+.c{position:relative;width:131px;height:112px;background:#131C40;border:4px solid #8E9CBC;box-sizing:border-box;cursor:pointer;overflow:hidden}
+.c .p{position:absolute;left:2px;top:2px;width:119px;height:67px;background-image:url('../../../../lab/swarmbest/stills.png');background-size:1428px 877px;image-rendering:pixelated}
+.c .w{position:absolute;left:0;right:0;top:66px;font-size:28px;line-height:26px;text-align:center;color:#FFF4D8;text-shadow:0 3px #05070F}
+.c .bar{position:absolute;left:4px;right:4px;bottom:4px;height:10px;background:#2A2050}
+.c .f{height:100%;width:0;background:#5FD4FF;box-shadow:inset 0 3px #C8F4FF}
+.c.full{border-color:#FFD23C;animation:pulse .5s steps(2) infinite}
+.c.full .f{background:#FFD23C;box-shadow:inset 0 3px #FFF0A8}
+@keyframes pulse{50%{border-color:#FFF4D8}}
+.c .tap{display:none;position:absolute;left:0;right:0;top:18px;font-size:40px;text-align:center;color:#FFD23C;text-shadow:3px 0 #140C1C,-3px 0 #140C1C,0 3px #140C1C,0 -3px #140C1C}
+.c.full.man .tap{display:block}
+.c.fin{border-color:#FF4A3A}
+.c.shake{animation:sh .2s steps(4)}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.c.land{animation:land .5s steps(5)}@keyframes land{0%{transform:scale(1.4)}100%{transform:none}}
+#hp{position:absolute;left:40px;top:662px;width:310px;height:40px;background:#2A0A14;border:3px solid #05070F;box-sizing:border-box;transition:transform .12s,opacity .12s}
+#hp.low{transform:translateY(120px);opacity:.55}
+#hpf{height:100%;width:100%;background:#3FBF5F;box-shadow:inset 0 4px #B8F07C}
+#hpt{position:absolute;left:8px;top:0px;font-size:32px}
+#hp.flash #hpf{background:#FFF4D8}
+#boss{display:none;position:absolute;left:390px;top:114px;width:500px;height:40px;background:#0E0A1C;border:3px solid #8A1622;box-sizing:border-box}
+#bossn{position:absolute;left:8px;top:-2px;font-size:30px;color:#FFE8D0;z-index:2}
+#bossf{position:absolute;left:0;top:0;bottom:0;width:100%;background:#B8242C;box-shadow:inset 0 4px #FF8A70}
+#hand{position:absolute;width:48px;height:48px;display:none;pointer-events:none;image-rendering:pixelated}
+#load{position:absolute;left:0;top:0;width:1280px;height:720px}
+</style></head><body>
+<div id="stage">
+<canvas id="world" width="1280" height="720"></canvas>
+<canvas id="lab" width="1280" height="720"></canvas>
+<canvas id="fx" width="1280" height="720"></canvas>
+<div id="plate"><div id="pl1" class="t">SEA <b id="sea">1</b> &nbsp;WAVE <b id="wave">1</b> &nbsp;<span id="bin">BOSS IN <i id="bn">4</i></span></div><canvas id="route" width="232" height="24"></canvas></div>
+<div id="boss"><div id="bossf"></div><div id="bossn" class="t">OLD BEACON</div></div>
+<div id="btns"><button class="b on" id="bauto">AUTO</button><button class="b" id="bsp">2x</button></div><button class="b" id="bsz">SIZE</button>
+<div id="coins">0</div>
+<div id="hp"><div id="hpf"></div><div id="hpt" class="t">HP</div></div>
+<div id="cards"></div>
+<canvas id="hand" width="12" height="12"></canvas>
+</div>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="../../swarm/s1-blades/kit.js"></script><script src="../../swarm/s1-blades/blades_a.js"></script><script src="../../swarm/s1-blades/blades_b.js"></script>
+<script src="../../swarm/s2-body-powder/kit.js"></script><script src="../../swarm/s2-body-powder/items1.js"></script><script src="../../swarm/s2-body-powder/items2.js"></script><script src="../../swarm/s2-body-powder/items3.js"></script>
+<script src="../../swarm/m6-rewards/m6base.js"></script><script src="../../swarm/m6-rewards/m6crew.js"></script><script src="../../swarm/m6-rewards/m6kit.js"></script><script src="../../swarm/m6-rewards/m6_myth_a.js"></script>
+<script src="../../swarm/m2-bosses/kit.js"></script><script src="../../swarm/m2-bosses/bosses_a.js"></script>
+<script src="j.js"></script>
+</body></html>

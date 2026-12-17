@@ -1,0 +1,8 @@
+SLICE 5: NEW: army set pieces (chest reveal moments) part 5
+each watch.png is a film shown every 250 ms with times; the newest, possibly best work
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b07/watch.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b08/watch.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b09/watch.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b10/watch.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/army/b11/watch.png

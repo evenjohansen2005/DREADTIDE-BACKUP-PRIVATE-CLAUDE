@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#EADBB4;font-family:'Jersey 25';color:#2A1808}canvas{image-rendering:pixelated;display:block}h2{margin:6px 10px;font-size:28px;font-weight:400}</style></head><body>
+<div id="out"></div><script src="../../shared/state.js"></script><script src="../upgrades.js"></script><script>
+var Tt=PAGE_UPGRADES.test,S=Tt.sprites,out=document.getElementById('out'),mode=(location.search.match(/m=(\w+)/)||[0,'tiers'])[1];
+function cv(w,h,z,title){var h2=document.createElement('h2');h2.textContent=title;out.appendChild(h2);var c=document.createElement('canvas');c.width=w;c.height=h;c.style.width=w*z+'px';c.style.height=h*z+'px';out.appendChild(c);var x=c.getContext('2d');x.fillStyle='#93D4D2';x.fillRect(0,0,w,h);return x}
+if(mode==='tiers'){ // CLOSE-UP LADDERS: every part at tier I, II, III, enlarged x6 (PLAYBOOK 31)
+ var ids=location.search.match(/ids=([\w,]+)/)[1].split(',');ids.forEach(function(id){var u=PAGE_UPGRADES.PARTS.filter(function(p){return p.id===id})[0],W=u.w+12,H=u.h+14,x=cv(W*3,H,6,u.part+'  (tier I, II, III)');
+  [1,2,3].forEach(function(t,i){x.save();x.translate(i*W+6-u.x,8-u.y);Tt.drawOne(x,id,t,u.ms[t-1],0);x.restore()})})}
+if(mode==='close'){var u=PAGE_UPGRADES.PARTS.filter(function(p){return p.id==='figure'})[0];var x=cv(120,34,10,'THE FIGUREHEAD, tier I, II, III (x10)');[1,2,3].forEach(function(t,i){x.save();x.translate([4,24,60][i]-u.x,4-u.y);Tt.drawOne(x,'figure',t,1,0);x.restore()});x=cv(120,16,10,'A CRAB AT WORK: stand, wind-up (hammer pulled back), up, the blow, cheer (x10)');['a','wind','up','dn','yay'].forEach(function(k,i){S.spr(x,S.CRAB[k],S.CRABP,6+i*23,5)})}
+if(mode==='crew'){ // FOUR SHIPWRIGHTS, enlarged x12: A crab in a teal hard hat (built), B a bare crab, C a hermit crab in a barrel, D a gull with a mallet
+ var P=S.CRABP,A=S.CRAB;var x=cv(140,24,10,'A (picked): crab in a hard hat. Frames: walk a, walk b, hammer up, hammer down, cheer');['a','b','wind','up','dn','yay'].forEach(function(k,i){S.spr(x,A[k],P,6+i*22,10)});
+ var bare=A.a.map(function(r){return r.replace(/t/g,'.')});x=cv(120,24,10,'B: bare crab (reads as food, no job)');S.spr(x,bare,P,6,10);S.spr(x,A.up.map(function(r){return r.replace(/t/g,'.')}),P,28,10);
+ var herm=['..www......','.wWWWw..hh.','wWWwWWw.hh.','wWwkekw.s..','wWWoOOoos..','.wwooooo...','.k.k.k.k...','k..k.k..k..'];x=cv(120,24,10,'C: hermit crab in a barrel (the shell hides the face: weaker)');S.spr(x,herm,{w:'#7C4F29',W:'#A8733E',o:'#C8562A',O:'#EE8A4A',k:'#1E1410',e:'#FFF3D6',h:'#3A3D4A',s:'#A8733E'},6,10);
+ var gl=['...ww....hh','..wwkw...hh','.gwwwyy..s.','ggwwwww.s..','.gwwwwws...','..y.y......'];x=cv(120,24,10,'D: gull with a mallet (the gull is already the purse thief: two jobs for one animal)');S.spr(x,gl,{w:'#FFF3D6',g:'#8C7B66',k:'#1E1410',y:'#FF8A1E',h:'#3A3D4A',s:'#A8733E'},6,10)}
+window.LAB_READY=1;
+</script></body></html>

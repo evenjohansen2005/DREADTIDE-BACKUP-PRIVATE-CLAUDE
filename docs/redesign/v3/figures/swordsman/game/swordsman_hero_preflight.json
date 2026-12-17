@@ -1,0 +1,108 @@
+{
+ "file": "swordsman_hero.blend",
+ "failed": 0,
+ "rules": [
+  {
+   "rule": "one mesh, one skeleton",
+   "ok": true,
+   "detail": "1 mesh, 1 skeleton",
+   "must": true
+  },
+  {
+   "rule": "at most 20,000 triangles",
+   "ok": true,
+   "detail": "18440 (92% of the limit)",
+   "must": true
+  },
+  {
+   "rule": "room to spare (under 19,000)",
+   "ok": true,
+   "detail": "18440",
+   "must": false
+  },
+  {
+   "rule": "at most 4 bones on a vertex",
+   "ok": true,
+   "detail": "most: 4",
+   "must": true
+  },
+  {
+   "rule": "weights add up to 1",
+   "ok": true,
+   "detail": "lowest 1.000, highest 1.000",
+   "must": true
+  },
+  {
+   "rule": "skeleton and mesh at scale 1, rotation 0",
+   "ok": true,
+   "detail": "skeleton (1.0, 1.0, 1.0), mesh (1.0, 1.0, 1.0)",
+   "must": true
+  },
+  {
+   "rule": "root bone at the origin, no weights",
+   "ok": true,
+   "detail": "Root at (0.0, 0.0, 0.0)",
+   "must": true
+  },
+  {
+   "rule": "bone names plain and unique",
+   "ok": true,
+   "detail": "bad: none",
+   "must": true
+  },
+  {
+   "rule": "every bone that moves carries some skin",
+   "ok": true,
+   "detail": "moving bones with no weights: none (Roblox drops bones without weights unless \"Keep Zero Influence Bones\" is ticked at import)",
+   "must": true
+  },
+  {
+   "rule": "bones without weights",
+   "ok": true,
+   "detail": "['LeftToe', 'RightToe']",
+   "must": false
+  },
+  {
+   "rule": "animation moves by rotation and position only",
+   "ok": true,
+   "detail": "{'rotation_quaternion': 54}",
+   "must": true
+  },
+  {
+   "rule": "the skeleton object itself is not animated",
+   "ok": true,
+   "detail": "ok",
+   "must": true
+  },
+  {
+   "rule": "30 frames a second or more",
+   "ok": true,
+   "detail": "30 fps, frames 1 to 97 (3.20 s)",
+   "must": true
+  },
+  {
+   "rule": "the loop closes (last pose = first pose)",
+   "ok": true,
+   "detail": "largest difference 0.000000",
+   "must": true
+  },
+  {
+   "rule": "one material, one texture layout",
+   "ok": true,
+   "detail": "1 material, 1 layout",
+   "must": true
+  },
+  {
+   "rule": "texture layout inside the picture, nothing on top of anything",
+   "ok": true,
+   "detail": "0 corners outside, 0.04% overlapping, 59% of the picture used",
+   "must": true
+  },
+  {
+   "rule": "texture 1024 px or smaller",
+   "ok": true,
+   "detail": "swordsman_hero_cabin.png 1024x1024",
+   "must": true
+  }
+ ]
+}

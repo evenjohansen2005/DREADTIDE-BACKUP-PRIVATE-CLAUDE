@@ -1,0 +1,14 @@
+C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\fruits7.py:154: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\fruits7.py:401: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new("w"); scene.world = world; world.use_nodes = True
+06:00.531  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\t3\flower_00.png'
+06:17.844  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\t3\flower_01.png'
+06:32.844  render           | Saved: 'C:\Users\silje\Ny mappe\docs\redesign\v3\rolls4\out\t3\flower_02.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+done flower 3
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

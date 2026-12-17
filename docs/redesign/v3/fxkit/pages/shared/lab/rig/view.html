@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>rig sheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#20283a}canvas{display:block;image-rendering:pixelated}</style>
+<canvas id="c"></canvas>
+<script src="rig.js"></script><script src="parts.js"></script><script src="gear.js"></script><script src="foes.js"></script><script src="sheets.js"></script>
+<script>
+var q=new URLSearchParams(location.search), n=q.get('s')||'dev';
+(document.fonts&&document.fonts.load?document.fonts.load('28px "Jersey 25"'):Promise.resolve()).then(function(){ try{ SHEETS[n](document.getElementById('c'), q); document.title='done'; }catch(e){ document.title='ERR'; document.body.insertAdjacentHTML('beforeend','<pre style="color:#f88">'+e.stack+'</pre>'); console.error(e.stack);} });
+</script>

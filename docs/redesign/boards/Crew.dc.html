@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.card{border-radius:16px;border:2px solid #04070F;background:linear-gradient(180deg,rgba(30,48,80,.95),rgba(14,24,44,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 0 rgba(0,0,0,.4)}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/735485bc5c1a9afae359aa02803a1e84" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.4) 0%, rgba(6,10,20,.2) 30%, rgba(6,10,20,.7) 58%, rgba(6,10,20,.93) 70%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div style="position: absolute; left: 40px; right: 40px; top: 76px; display: flex; align-items: flex-end">
+    <div style="display: flex; flex-direction: column">
+      <span class="lg" style="font-size: 44px; line-height: 1; color: #FFC93F">CREW</span>
+      <span style="font-size: 15px; font-weight: 700; color: #DCE4F0">3 of 10 recruited. Beat bosses to find the rest.</span>
+    </div>
+    <div style="flex: 1"></div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(9,15,30,.85); border: 2px solid #2C4570">
+      <span class="cap">CREW SLOTS</span>
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: #46D278; border: 2px solid #0A3A1C"></span>
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: #16243E; border: 2px dashed #46648F"></span>
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: #16243E; border: 2px dashed #46648F"></span>
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: #16243E; border: 2px dashed #FFC93F"></span>
+      <span style="font-size: 13px; font-weight: 800; color: #C9D6EC">1 / 4 · more from Crew Permit</span>
+    </div>
+  </div>
+
+  <!-- The lineup: every crew member as a ViewportFrame model; locked ones are silhouettes -->
+  <div role="list" aria-label="Crew lineup" style="position: absolute; left: 30px; right: 30px; top: 150px; height: 300px; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; align-items: end">
+    <sc-for list="{{crew}}" as="c" hint-placeholder-count="10">
+      <div role="listitem" style="{{c.cell}}">
+        <sc-if value="{{c.hasImg}}" hint-placeholder-val="{{ true }}">
+          <img src="{{c.img}}" alt="{{c.alt}}" style="{{c.imgStyle}}">
+        </sc-if>
+        <sc-if value="{{c.noImg}}" hint-placeholder-val="{{ false }}">
+          <div style="height: 210px; display: flex; align-items: center; justify-content: center"><span class="lg" style="font-size: 60px; color: #1A2A46">?</span></div>
+        </sc-if>
+        <span style="{{c.tagStyle}}">{{c.tag}}</span>
+        <span style="{{c.nameStyle}}">{{c.name}}</span>
+        <span style="font-size: 11px; font-weight: 700; color: #A8B8D2; text-align: center; line-height: 1.2; min-height: 26px">{{c.sub}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- Selected: Navigator -->
+  <section class="card" aria-label="Navigator" style="position: absolute; left: 40px; right: 40px; top: 470px; height: 160px; padding: 14px 16px; box-sizing: border-box; display: flex; gap: 16px">
+    <div style="width: 270px; display: flex; flex-direction: column; gap: 4px">
+      <span class="cap" style="color: #7FE3EA">SELECTED</span>
+      <span class="lg" style="font-size: 30px; line-height: 1; color: #FFFFFF">NAVIGATOR</span>
+      <span style="font-size: 14px; font-weight: 800; color: #FFD45C">+8% Beli from jobs, fights, dungeons, missions</span>
+      <div style="display: flex; gap: 8px; margin-top: auto">
+        <button style="height: 38px; padding: 0 14px; border-radius: 9px; border: 2px solid #0A3A1C; background: linear-gradient(180deg,#9BF2B6,#25A85A); box-shadow: 0 3px 0 #0A3A1C; color: #06240F; font-size: 14px; font-weight: 900">EQUIP</button>
+        <span style="font-size: 12px; font-weight: 700; color: #A8B8D2; align-self: center">Swaps out the Swordsman</span>
+      </div>
+    </div>
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{missions}}" as="m" hint-placeholder-count="3">
+        <div style="border-radius: 12px; background: rgba(9,15,30,.7); border: 2px solid #22324F; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="lg2" style="font-size: 18px; color: #FFFFFF">{{m.name}}</span><span style="font-size: 13px; font-weight: 900; color: #7FE3EA">{{m.time}}</span></div>
+          <span style="font-size: 13px; font-weight: 800; color: #FFD45C">{{m.beli}} Beli</span>
+          <span style="font-size: 12px; font-weight: 700; color: #C9D6EC">{{m.extra}}</span>
+          <button style="margin-top: auto; height: 32px; border-radius: 8px; border: 2px solid #4A2C04; background: linear-gradient(180deg,#FFE7A0,#F0A21E); box-shadow: 0 3px 0 #4A2C04; color: #3A2205; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 4px">SEND · <img src="/_blob/0806f85d47696dd822ff387f42d6f49b" alt="" style="width: 18px">{{m.fee}}</button>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // real roster: Crew.lua. Owned after 3 bosses: Swordsman, Navigator, Sniper
+    const C = [
+      ['Swordsman', '/_blob/1c91c3cc6f5de7d423602f0c9f8901c4', 'equipped', '+10% DMG'],
+      ['Navigator', '/_blob/f429f2e51424107c62022d5a9fca9755', 'selected', '+8% Beli'],
+      ['Sniper', '/_blob/a265b9523876a94c1701e02f23b90f7e', 'mission', '+6% Crit, +6 Anti-Dodge'],
+      ['Cook', '/_blob/f039200bb5c24d025a61b195541255a3', 'next', 'Beat The Armored Pirate'],
+      ['Marine Captain', '/_blob/98f0a0a6eb655ca90cc2bea890efc3e3', 'locked', 'The Smoke Marine'],
+      ['Doctor', '/_blob/13482f2b18f047de99b448702c1229c6', 'locked', 'The Tin King'],
+      ['Archaeologist', '/_blob/2aa70b9b3dd65e68118b2127e7f24fac', 'locked', 'The Sand Warlord'],
+      ['Shipwright', '/_blob/3840bdf1a2fb88303d1aa47e41eedec2', 'locked', 'The Leopard Assassin'],
+      ['Surgeon', '/_blob/cbec6aa012a901e54facc9033ce5cc35', 'locked', 'The Shadow Warlord'],
+      ['Knight of the Sea', '/_blob/22f32f7a94f1f4b344b2b1fbf627be27', 'locked', 'The Soul Empress'],
+    ];
+    const tags = { equipped: ['EQUIPPED', '#4CD67E', '#06240F'], selected: ['OWNED', '#FFC93F', '#3A2205'], mission: ['AWAY 1:12:40', '#7FE3EA', '#06262C'], next: ['NEXT BOSS', '#FF8A8E', '#3E0609'], locked: ['LOCKED', '#22324F', '#8A98B0'] };
+    const crew = C.map(([name, img, st, sub]) => {
+      const owned = st === 'equipped' || st === 'selected' || st === 'mission';
+      const [t, bg, fg] = tags[st];
+      return {
+        name, img, alt: owned ? name : 'Unknown crew member', hasImg: !!img, noImg: !img, sub, tag: t,
+        imgStyle: 'height:210px;max-width:100%;object-fit:contain;' + (owned ? 'filter:drop-shadow(0 6px 4px rgba(0,0,0,.6));animation:idle ' + (2 + name.length % 3 * .4) + 's ease-in-out infinite' : 'filter:brightness(0) drop-shadow(0 0 1px rgba(255,255,255,.35));opacity:.85'),
+        tagStyle: 'font-size:10px;font-weight:900;letter-spacing:.5px;border-radius:5px;padding:1px 6px;margin-top:4px;background:' + bg + ';color:' + fg,
+        nameStyle: 'font-size:14px;font-weight:900;text-align:center;line-height:1.1;color:' + (owned ? '#FFFFFF' : '#8A98B0'),
+        cell: 'display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;' + (st === 'selected' ? 'background:rgba(255,196,64,.14);box-shadow:0 0 0 3px #FFC93F' : ''),
+      };
+    });
+    const missions = [
+      { name: 'SHORT', time: '1h', beli: '200K-400K', extra: '15% gear chance', fee: '2K' },
+      { name: 'MEDIUM', time: '3h', beli: '900K-1.8M', extra: '40% gear chance', fee: '8K' },
+      { name: 'LONG', time: '8h', beli: '3.2M-6.4M', extra: '70% gear + Style reroll', fee: '25K' },
+    ];
+    return { crew, missions };
+  }
+}
+</script>
+</body>
+</html>

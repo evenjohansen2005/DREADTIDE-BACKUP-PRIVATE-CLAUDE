@@ -1,0 +1,11 @@
+SLICE 37: skill labs: dojo part 2
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_b.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_c.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/boss_d.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/crit_a.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/crit_all.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/crit_b.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/crit_c.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/dojo/strips/crit_d.png

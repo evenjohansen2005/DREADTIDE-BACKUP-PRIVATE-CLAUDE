@@ -1,0 +1,11 @@
+D09 | 3.4 | 7 | 6 | 5 | N | N | N | 0.0-1.2 giant pixel eye and climbing numbers | 3.4-5.9 chest popup with "1 in 80,000" reads like a fake ad | -
+D01 | 7.6 | 6 | 7 | 6 | N | Y | Y | 0.4 "the sea has a neck" is funny | 3.7-6.7 "CRITICAL 77,777" and "please do not discuss" freeze on one shot | the sea has a neck lol
+D02 | 7.6 | 6 | 6 | 5 | N | N | N | 0.4 same funny neck line | 2.0-7.1 no voice, only music, same frames as D01 | -
+D03 | 6.6 | 7 | 6 | 6 | N | Y | Y | 0.2-1.0 sword fight with white hit flash | 2.8-4.7 "hit it" pauses and counters stall | -
+D04 | 6.0 | 6 | 6 | 5 | N | N | N | 0.5 comment overlay and breathing chest | 4.8-6.0 Dread Tide card with "coming soon, discord in bio" feels like an ad | -
+D05 | 6.0 | 6 | 6 | 5 | N | N | N | 0.0 title card then the same chest | same as D04: ends in an ad card that repeats | -
+D06 | 7.3 | 7 | 8 | 7 | Y | Y | Y | 3.0-5.5 crates with eyes peeking out | 0.0-0.5 fish is frozen; 7.3-11.7 end card held too long | wait the crate has an eye omg
+D07 | 5.9 | 6 | 6 | 6 | N | N | Y | 3.3-5.3 "you can stand next to it" and the squeak | 0.0-2.0 tiny black hole barely moves | not for long lol
+D08 | 9.0 | 8 | 8 | 7 | Y | Y | Y | 0.0-1.2 talking eye says HELLO and YES, YOU | 8.8-13.4 end card held for 4.6 s with "discord in bio" | it talks to me, creepy and I love it
+TOP | D08 | the eye calls out the viewer in the first second, strongest hook.
+FIX | D08 | cut the Dread Tide end card to 1 s and drop "discord in bio".

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.rbx{height:34px;padding:0 12px;border-radius:9px;border:2px solid #0A3A1C;background:linear-gradient(180deg,#9BF2B6,#25A85A);box-shadow:0 3px 0 #0A3A1C;color:#06240F;font-size:14px;font-weight:900}
+@keyframes shine{0%{transform:translateX(-120px) rotate(20deg)}60%,100%{transform:translateX(700px) rotate(20deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/7d1213c9e4cb76c4dd0c26a1a3830607" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,20,.55) 0%, rgba(10,10,20,.85) 40%, rgba(10,10,20,.94) 100%)"></div>
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div style="position: absolute; left: 40px; right: 40px; top: 76px; display: flex; align-items: center; gap: 8px">
+    <span class="lg" style="font-size: 40px; line-height: 1; color: #FFC93F; margin-right: 14px">SHOP</span>
+    <button role="tab" aria-selected="true" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #0A3A1C; background: linear-gradient(180deg,#9BF2B6,#25A85A); box-shadow: 0 4px 0 #0A3A1C; color: #06240F; font-size: 14px; font-weight: 900">ROBUX</button>
+    <button role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 3px solid #060B16; background: linear-gradient(180deg,#2A3F64,#1A2A46); box-shadow: 0 4px 0 #060B16; color: #EEF2F8; font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 6px"><img src="/_blob/d0f6cc0b47f8e85766466e57ab4bf72f" alt="" style="width: 22px">GEMS</button>
+    <div style="flex: 1"></div>
+    <span style="font-size: 13px; font-weight: 800; color: #FFD45C; background: rgba(255,196,64,.12); border: 2px solid #6A4A10; border-radius: 999px; padding: 4px 12px">First purchase: +5 of every reroll + 50K Beli</span>
+  </div>
+
+  <!-- Featured bundle -->
+  <section aria-label="Captain's Bundle" style="position: absolute; left: 40px; top: 134px; width: 560px; height: 246px; border-radius: 18px; overflow: hidden; border: 3px solid #4A2C04; background: linear-gradient(135deg, #5A3A0E 0%, #2A1806 100%); box-shadow: 0 0 0 2px #FFC93F, 0 8px 0 rgba(0,0,0,.4)">
+    <div style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 80% 50%, rgba(255,214,90,.12) 0deg 8deg, rgba(0,0,0,0) 8deg 20deg)"></div>
+    <span style="position: absolute; left: 16px; top: 14px; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: #3A2205; background: #FFC93F; border-radius: 6px; padding: 2px 8px">BEST VALUE · SAVE 63%</span>
+    <span class="lg" style="position: absolute; left: 16px; top: 42px; font-size: 40px; line-height: 1; color: #FFFFFF">CAPTAIN'S BUNDLE</span>
+    <div style="position: absolute; left: 16px; top: 92px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 800">
+      <span style="display: flex; align-items: center; gap: 8px"><img src="/_blob/4e457654b0d4c283809e9190df467ba6" alt="" style="width: 26px">10 of every reroll</span>
+      <span style="display: flex; align-items: center; gap: 8px"><img src="/_blob/0806f85d47696dd822ff387f42d6f49b" alt="" style="width: 26px">2x Beli forever</span>
+      <span style="display: flex; align-items: center; gap: 8px"><img src="/_blob/e4e61d6bea4930dfd151bab56f71e616" alt="" style="width: 26px; height: 26px; object-fit: cover; object-position: top; border-radius: 50%; background: #1E3256">4th crew slot</span>
+    </div>
+    <img src="/_blob/6fd91faa489a348f2b8587faf22464ab" alt="" style="position: absolute; right: 30px; top: 40px; width: 190px; filter: drop-shadow(0 8px 8px rgba(0,0,0,.6)); animation: float 3s ease-in-out infinite">
+    <button class="rbx" style="position: absolute; left: 16px; bottom: 16px; height: 46px; padding: 0 22px; font-size: 18px">[R$ ?]</button>
+    <span style="position: absolute; top: -20px; left: 0; width: 50px; height: 300px; background: rgba(255,255,255,.12); animation: shine 3.2s ease-in-out infinite"></span>
+  </section>
+
+  <!-- Two more bundles -->
+  <div style="position: absolute; left: 616px; right: 40px; top: 134px; display: flex; flex-direction: column; gap: 12px">
+    <div style="height: 117px; border-radius: 14px; border: 2px solid #04070F; background: linear-gradient(180deg,rgba(30,48,80,.95),rgba(14,24,44,.95)); display: flex; align-items: center; gap: 12px; padding: 0 14px">
+      <img src="/_blob/20ec01f1123ebcacc73c1eaf6b4fefca" alt="" style="width: 70px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="lg2" style="font-size: 22px; color: #FFFFFF">STARTER BUNDLE</span><span style="font-size: 13px; font-weight: 700; color: #C9D6EC">5 Bloodline rerolls · Beli pack · Auto-Fish</span><span style="font-size: 12px; font-weight: 900; color: #FFD45C">SAVE 37%</span></div>
+      <button class="rbx">[R$ ?]</button>
+    </div>
+    <div style="height: 117px; border-radius: 14px; border: 2px solid #04070F; background: linear-gradient(180deg,rgba(40,28,80,.95),rgba(20,14,44,.95)); display: flex; align-items: center; gap: 12px; padding: 0 14px">
+      <img src="/_blob/6b28f9c4b6aaa5f11316bc414c849ee3" alt="" style="width: 76px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="lg2" style="font-size: 22px; color: #FFFFFF">OPEN WATERS BUNDLE</span><span style="font-size: 13px; font-weight: 700; color: #C9D6EC">25 of every reroll · all 7 game passes · 4th crew slot</span><span style="font-size: 12px; font-weight: 900; color: #FFD45C">SAVE 62%</span></div>
+      <button class="rbx">[R$ ?]</button>
+    </div>
+  </div>
+
+  <!-- Game passes -->
+  <span class="cap" style="position: absolute; left: 40px; top: 394px">GAME PASSES · YOURS FOREVER</span>
+  <div style="position: absolute; left: 40px; right: 40px; top: 414px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{passes}}" as="p" hint-placeholder-count="8">
+      <div style="display: flex; align-items: center; gap: 10px; height: 100px; padding: 0 12px; border-radius: 12px; border: 2px solid #04070F; background: linear-gradient(180deg,rgba(30,48,80,.95),rgba(14,24,44,.95)); box-shadow: 0 4px 0 rgba(0,0,0,.35)">
+        <img src="{{p.icon}}" alt="" style="width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,.5))">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 900">{{p.name}}</span>
+          <span style="font-size: 12px; font-weight: 700; color: #C9D6EC; line-height: 1.25">{{p.fx}}</span>
+          <button class="rbx" style="align-self: flex-start; height: 28px; padding: 0 10px; font-size: 12px; margin-top: 4px">[R$ ?]</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="more" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // real passes: Monetization.lua (prices live on Roblox, not in code)
+    const passes = [
+      ['Auto-Fish', 'Casts for you whenever the rod is ready', '/_blob/20ec01f1123ebcacc73c1eaf6b4fefca'],
+      ['2x Beli', 'Double Beli from everything', '/_blob/0806f85d47696dd822ff387f42d6f49b'],
+      ['+1 Crew Slot', 'Bring a 4th crew member', '/_blob/b6fef1cd27e70591041b0849c373e4ad'],
+      ['Fast Bloodline', 'Free Bloodline roll every 15 min, not 30', '/_blob/0330c7676f46eb7d650c3bc90556ca45'],
+      ['Extra Stash Slot', 'Keep a second item safe', '/_blob/6fd91faa489a348f2b8587faf22464ab'],
+      ['VIP', 'Offline earnings up to 8h', '/_blob/419621449c7430cb8816b3ec4c838381'],
+      ['VIP+', 'Offline earnings up to 12h', '/_blob/c235e3c317edae6a26aef4a3a7903495'],
+      ['Battle Pass Premium', 'Gold track and +25% pass XP', '/_blob/e7a3dd8f0fc4f59273c81305d641d1d8'],
+    ].map(([name, fx, icon]) => ({ name, fx, icon }));
+    return { passes };
+  }
+}
+</script>
+</body>
+</html>

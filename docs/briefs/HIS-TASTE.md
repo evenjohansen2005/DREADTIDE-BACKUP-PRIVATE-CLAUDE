@@ -1,0 +1,66 @@
+# HIS TASTE: what he LOVED, what he REJECTED and why, and what is still fine (Opus 5.5, rewritten 2026-12-15 20:39 UTC after his entries 149-150)
+Paste this into EVERY helper prompt (research helpers too). How to use it: aim at the LOVED list; for a REJECTED item, avoid the THING HE REJECTED, not everything near it.
+If an idea is NEAR a rejected one, it is allowed when it answers the reason; say in your report which rejection it is near and why it is different. Never drop a good idea only because it resembles one.
+Sources: OWNER-LOG.md (entry numbers) and DISLIKES.md (rows from before the log, dated). Review: every time he gives a new verdict, add it here with its date; mark a row OLD if he later says otherwise.
+
+## A. LOVED (aim here)
+- LOVED (2026-12-17, entry 280): the LEADERBOARDS page (pages/ranks/): "Leaderboards is basically perfect, so easy to understand and I love how you made it I could even click the people to view them." (280) THE BAR for every page: instantly understandable, real in-game figures, things you can tap.
+- LOVED / REFERENCE (entries 153, 171): Snipe For Animals and the egg games: the luck that "goes up and up and up" (153).
+- HIS PRIORITIES (171): "THE MOST IMPORTANT IS GOOD LOOKING, chest needs to be good looking, animations need to be good looking, cinematic needs to be good looking" (171); great timing; "you cannot rush F-S you need to make the grade feel important, because it is important for the weapon, its the reason for the weapons strength" (171).
+- THE LANTERN MAW (art/seaking): "its genuinely the most cool looking thing I've ever seen on this game so far" (139). Why: huge scale, one story light, one glowing focal point. Dark scene, bright glow: dark is fine when something glows.
+- The LAB animation toys: "I love the LAB toys animatons, they are genuinely incredible" (74); the Tide Breaker was the most memorable.
+- COOL over safe: "people like COOL stuff, we dont want to be ALL bland for really good stuff." (69)
+- The FISHING page (the one page he approved; frozen): a place you play in, with a pull you feel.
+
+- BOSS DESIGNS ARE JUDGED BY THEIR POTENTIAL (2026-12-17, entry 268): "I dont see how it can BE on the boat, it does look kinda nice but still it doesnt feel like it might be in the game." (268) on the lionfish; "I like the narwhal, it seems like it can attack with its horn, also perhaps like shoot a beam with it? Like you gotta see the potential in stuff" (268). Ask of every boss: (1) can it plausibly stand on OUR deck in the fight; (2) does its body carry an obvious weapon that promises moves (horn = charge, beam). A polished still is not the test.
+
+## B. HIS HARD RULES (absolute, whatever the context)
+- HARD RULE (2026-12-16 15:15 UTC, entry 168): no work for COLOUR BLINDNESS: "Do not change the game's established color palette, visual identity, artwork, effects or artistic direction to accommodate color blindness." (168) Preserve the existing artistic direction.
+- No new sounds: "Dont remove from game ill just play muted, just dont add anything ever." (121)
+- No phone layouts or phone tests until he says so (105). No talk of porting to Roblox (113). No image-generator art for bosses (113). Nothing that costs money without his yes.
+- No characters or crews from existing anime or manga (his order to stop the anime IP risk); our crew and enemies are our own.
+- ROLL is its own page, never on the fight page: "the roll is its own page is it not for the future?" (105)
+- Anything can drop from the start: the pool does not grow with progress (his 8 Dec rule, old memory note).
+
+## C. REJECTED VERDICTS (one thing, one context: avoid THAT, keep what is still fine)
+- REJECTED (2026-12-16 15:58 UTC, entry 171): LUCK as an in-world metaphor (capstan, compass, lantern, tide glass, rope bell, carved plank): "how does it make sense?? Its a luck meter, have you not seen luck in any roblox game like snipe for animals or all those egg games?" (171) STILL FINE: a beautifully styled LUCK xN counter as in those games.
+| rejected | his words / when | WHY (the reason to respect) | STILL FINE |
+|---|---|---|---|
+| WANTED posters as a look/menu/hall device | "Definitively move away frm the wanted poster, wanted poster is ass." (32) | the old, obvious pirate cliche | a BOUNTY number as a stat is NOT decided: ask him before using it; posters as background decoration: ask |
+| A reward revealed from a stone/orb | DISLIKES 12-08/09 ("why from a stone?") | the vessel made no sense in a pirate world, so no dopamine | chests, nets, bottles, a hauled crate, a burst monster: any vessel that makes sense at sea |
+| A top-tier result that feels small | DISLIKES 12-08/09 | the rarest moment must be the biggest WOW | big, long, rare reveals for the top tiers |
+| Pages made of text, numbers and rectangles | "just a bunch of text, its kinda hard to know what to pick" (58); a lot of text about the crew (70) | text replaced a PLACE; he could not tell what to pick | short labels, numbers on a picture, one line of speech |
+| Dark menu pages with bad backgrounds | DISLIKES 12-12 | dull and unreadable, no identity | dark SCENES with a strong glow (the Maw) |
+| Clarity by a big red arrow or labels pasted on | DISLIKES list (several rows) | the fix must be design, not a sign | design that makes the thing obvious |
+| LOOT placed on the fight page before loot was planned | DISLIKES 12-15 11:34 | invented before the game was planned | loot designed now, in the open, with him |
+| New art that does not match the game's look (the sculpted 3D-lit chest models, brief 094) | "Im not sure about that chest you have right now at all, does it even match how our game currently looks?" (160) | it was rendered like a downscaled 3D model (1-px pixels, soft shading, noise, a 3/4 view) inside a pixel-art game on a 2-px grid with flat tones and dark outlines: it looked pasted in | the chest IDEAS (silhouettes, materials, the ruby eye, the lure, the Kraken's pearl) drawn in the game's own pixel style (ART-DIRECTION.md rule 0) |
+| A top-tier look that has nothing to do with the sea (the molten red-orange CALAMITY: fire cracks in the sky) | "like the red molten calamity thing, i just dont get it at all, why is that on the sea?" (161) | it was chosen because it looked epic, not because it belongs in a pirate sea world: he could not read what it meant | a SEA-BORN catastrophe (the maelstrom, a wall of water, the abyss lighting up): big, clear, and it means something at sea |
+| A reveal that is not cinematic, where value is unreadable and the result arrives without a build (the HERO tab, 103) | "the F-S is way too quick and way too boring, then the result just happens immediately" and "how will I know if a golden chest is good, compared to like KRAKEN chest or something?" (165) | one wide shot with zooms, no tells, no delay ramp before the outcome, no value ladder, a small chest, an abstract metaphor (the sails) | a FILM: tells, the ladder, a held breath before every outcome, close-ups and reaction panels, more cinema the rarer (docs/REVEAL-BIBLE.md) |
+| Generic, "AI-made" looking art; old Blender crew models | DISLIKES 12-08..12-12 | no identity, made fast | the shelf pieces he liked; the art bar in NORTH-STAR.md |
+
+## D. MY OWN RULES (Opus, can be wrong; labelled so nobody mistakes them for his)
+- Items are never destroyed and upgrades never fail (from our old rulebook; he has not said it).
+- Earned random chests only; anything random sold for Robux follows Roblox's odds rules (research 2026-12-15).
+- REJECTED (2026-12-16 15:30 UTC, entry 169): REVEAL v3 (tabs REVEAL GOLD/COMMON): "Reveal gold is so bad." (169) WHY: too fast to process the tier, the grade or the item; the chest opened instantly on EPIC then jumped to LEGENDARY with no reason ("why did it upgrade, it felt nothing like upgrading?" (169)); choppy, unplanned opening. STILL FINE: the ending pose holding the weapon ("The ending dance animaton is nice like holding our weapon so they can see it what they got" (169)); WANTED there: the weapon's strength shown long + EQUIP / COLLECT.
+
+
+## A2. LOVED OR APPROVED IN OWNER ENTRIES 266-299 (added 2026-12-17, brief 299, handoff)
+- LOVED (280): the LEADERBOARDS page: "Leaderboards is basically perfect, so easy to understand and I love how you made it I could even click the people to view them." (280) Why: one idea per board, real in-game figures, every person tappable. THE BAR for every page.
+- LOVED (278): THE TIDE as the F-S grade look: "I like the Tide the most as a look, if it fails it should go like 33% to the next version, then fall back down." (278) Why: the blade itself fills through the rarity colours, so the grade is readable as it climbs. His own rule rides with it: a failed step rises 33% and falls back, the same every time.
+- LIKED (268): the narwhal (OLD LANCE) for its POTENTIAL: "I like the narwhal, it seems like it can attack with its horn, also perhaps like shoot a beam with it? Like you gotta see the potential in stuff" (268). Built: horn thrust, lance charge, HORN BEAM, the tusk snaps on defeat.
+- WANTED (271): bosses whose every body part is an attack, magic allowed: "like he has a lantern, can it like use some magic to burn us in green burn or something? Get creative!" (271)
+- APPROVED (275): the page list: "Armory as a sub-page is nice." (275) "Skills is good for a page." (275) "Crew is good for a page." (275) "Daily reward / daily page is good for retention" (275) "Its good for monetization so yes." (275, the battle pass) "Treasury, every game pass, yes make this" (275) "Leaderboards yes make this" (275) "Own page for guilds yes" (275). The whetstone lives inside the armory: "Whetstone can be something on the armory page no, when you look at a weapon?" (275)
+- APPROVED (275): rerolls may go worse, money first: "We have to monetize ALOT." (275); earlier "MONETIZATION IS INCREDIBLY IMPORTANT." (266)
+- APPROVED (276): my picks Q1-Q5, Q7, Q8 of the master brainstorm: "I picked your pick on everything except this one : Q6Where do crew mates come from?" (276) (chest keys for Robux, fruits outright, premium pass with power + Ghost Fleet, LOCK charm, a new fruit replaces + storage, AFK capped 8 h, slots WEAPON / FRUIT / CREW / ULTIMATE).
+- WANTED (276): crew people WANT, creative, with anime pull: "really get creative on the crew : why will people want them?" (276); "even the 1m game is FULLY focused on anime, it has literally every anime ever perhaps why people play it." (276) Our answer: original mates with anime archetypes (no existing characters).
+- WANTED (274): buy buttons like his TikTok: "learn like the color and animation of the buttons on this tiktok at the start" (274); "Do you see how it makes you want to possibly buy it?" (274) -> docs/briefs/BUY-BUTTONS.md. Daily and pass may look completely new: "Really get creative on the daily page (IT DOES NOT HAVE TO LOOK LIKE IT CURRENTLY DOES)" (274)
+- APPROVED (282): sell fruit rerolls, crew rerolls, gems: "You should be able to buy fruit rerolls, and crew rerolls, and gems." (282) And ITEMS to forge/enchant + trading later: "Are we going to add ITEMS aswell, used to upgrade, enchant or forge weapons later on too, perhaps that can be trading aspect of the game later on too? Get creative, amaze me, dont bore me." (282)
+- TRUSTED ME (284): "Do as you want, after you have ran SEVERAL RUNS." (284) -> the 12 economy calls. And "im just here for ideas, im the idea man, you are the planner and executor" (284); "i want multiple work to happen at once" (284).
+- REFERENCE (285): Anime Pixel Legends: "Its the most popular game doing what we're doing right now." (285)
+- HIS RULE (287): WEAPONS ONLY FROM FIGHTING: "the daily chests/rewards DONT GIVE U WEAPONS AT ALL. Why would they??" (287)
+- HIS PASS CONTENTS (288): "Pass gives no weapons, we can give out some certain skills etc right, and skins, effects possibly, luck potions, gems, coins x hourly gain and so on. You have to get creative with the ideas, make it APPEALING for them to buy it etc." (288)
+- HIS PACE (292): the hook comes in the first session, not after days: "How is that gonna hook players at all? Who plays a roblox game for 70 days?" (292)
+- HIS ONE GAME (281): one artifact that is the game, every page through the game's own bottom bar and MORE menu, fishing tied in, JOBS slot = fishing; built as DREADTIDE. "REALLY BRAINSTORM HOW YOU'RE GOING TO DO THIS FLAWLESSLY." (281) Every page fills the window like the fight (293). A pulled weapon must look the same everywhere (294).
+- HIS MODEL RULE (291): "the reason youre on extra is because YOU need great context, and you are the orchastrator" (291). Helpers Opus 5.5 medium.
+- HIS HANDOFF (297-298): "making sure its as detailed as possible so it knows literally everything" (297); "I think an uncapped learning loop is good, because it might learn it all in like 1 hour" (298). The out-of-the-box rounds taught a lot: "there were times I told you to go out of the box and deliver crazy results, and you did, and we learnt alot from it." (297)
+- STILL REJECTED in this period, see DISLIKES: the wanted poster (rejected forever, his 32 and 272), the Red Regent on the deck (268), choosing motion from stills (277), slow drops (292).

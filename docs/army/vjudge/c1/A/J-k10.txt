@@ -1,0 +1,15 @@
+PERSONA: 15-year-old boy, plays Anime Pixel Legends and anime tower defense, harsh critic. CONTEXT: FULL (read docs/GAME-REFERENCE.md).
+
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+A01 | 2.0 | 6 | 3 | 4 | N | N | N | 0.0 glowing eye ring opens, looks cool for a sec | 0.8-2.0 same caption, whale barely moves, nothing happens | -
+A02 | 1.6 | 5 | 3 | 3 | N | N | N | 0.0 ship on the glow, decent silhouette | 0.5-1.6 same caption loop, it is the same video as A01 | -
+A03 | 2.8 | 6 | 5 | 5 | N | N | N | 0.1-1.2 the moon gets eaten by a black disc, clear visual event | 1.6-2.8 whale slides in slowly, rumbling, dead air | -
+A04 | 2.2 | 3 | 4 | 5 | N | N | N | 6.8-8.4 wall of identical crew faces, the joke lands | 0.0-2.2 dark screen, one green skull and text, no motion | lmao the crew is us
+A05 | 1.8 | 7 | 4 | 5 | N | N | N | 0.0-0.3 pink door flash with a silhouette crowd, strong open | 0.4-1.8 static door with a 7, same text, nothing moves | -
+A06 | 1.8 | 7 | 4 | 5 | N | N | N | 0.0-0.3 pink door flash with silhouette crowd | 0.4-1.8 static door again, identical to A05 | -
+A07 | 2.1 | 4 | 5 | 5 | N | N | N | 3.5-4.5 green fire bursts out of the galleon, first real action | 0.0-2.1 grey wash, static boat, big boat text | 8/10 is generous, where is the fight
+A08 | 6.6 | 6 | 6 | 7 | Y | N | N | 1.0-1.2 the Maw eye turns red, strong focal glow | 6.6-12.9 Dread Tide ad and coming soon card | the eye staring is creepy lol
+A09 | 7.3 | 8 | 7 | 7 | Y | N | Y | 0.0-1.1 luck counter climbs x3,518 to x155,928 over the red eye, very hooky | 6.0-7.2 "I was fishing" over a static fish eye, weak punchline | wait the chest said CALAMITY
+
+TOP | A09 | luck counter climbs fast over a red eye, hook works in 1 s
+FIX | A05 | the static door with the 7 eats 1.5 s, animate the door or cut to the reveal

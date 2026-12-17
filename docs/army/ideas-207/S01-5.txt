@@ -1,0 +1,100 @@
+G16-14 | 6 | Y | chest said good morning, funny
+G10-48 | 4 | N | dev log is boring
+G01-35 | 8 | Y | boss eating toast, hilarious
+G02-42 | 7 | Y | boot is a fish now, funny
+G19-27 | 4 | N | face reaction meh
+G14-27 | 6 | Y | luck numbers exciting, but begging stop scrolling
+G18-11 | 6 | Y | nobody asked, funny
+G09-45 | 5 | Y | rod snap, story is meh
+G05-44 | 5 | Y | cool crack, a bit confusing
+G14-34 | 6 | Y | crown and a grudge, funny
+G01-39 | 5 | N | too wordy for a short
+G13-04 | 4 | N | timer fine, not funny
+G07-18 | 5 | N | okay line, nothing happens
+G12-14 | 3 | N | just a pop
+G09-37 | 6 | N | creepy island face, fine
+G01-19 | 7 | Y | holding a black hole, chaos
+G07-02 | 5 | N | relatable, but meh
+G16-08 | 5 | N | counting is weird
+G08-37 | 4 | N | tier list, I'd scroll
+G11-14 | 4 | N | boss went off too, meh
+G01-08 | 7 | Y | he counted me, creepy and funny
+G06-07 | 4 | N | nothing happens
+G02-14 | 5 | N | worm with eye is ok
+G15-17 | 3 | N | nothing shown
+G03-38 | 4 | N | confusing
+G20-08 | 3 | N | ASMR, boring
+G04-37 | 4 | N | bland
+G12-43 | 3 | N | confusing
+G10-50 | 3 | N | text only, nothing
+G01-47 | 4 | N | eh
+G18-50 | 5 | N | spooky but slow
+G12-46 | 3 | N | ASMR boring
+G12-21 | 5 | N | boom every five seconds is funny-ish
+G15-45 | 4 | N | confusing
+G09-18 | 6 | Y | boot pays more, funny
+G20-20 | 6 | Y | boarder asking for apology, funny
+G04-18 | 4 | N | sea splits, ok
+G20-14 | 7 | Y | boot first mate with crew hat, funny
+G13-21 | 4 | N | wordy
+G19-46 | 5 | N | calm captain meh
+G12-09 | 2 | N | ASMR nothing
+G14-11 | 4 | N | confusing
+G08-40 | 4 | N | meh
+G18-46 | 5 | N | Dave voice funny-ish
+G18-09 | 4 | N | confusing
+G18-41 | 5 | Y | fish face through glass, cool
+G08-15 | 6 | Y | fight decision, sea annoyed
+G19-41 | 4 | N | meh
+G06-48 | 5 | N | nap in the trench, small
+G01-49 | 5 | N | logo, eh
+G05-48 | 5 | N | meh
+G11-08 | 5 | N | ugly fish, ok
+G04-34 | 4 | N | slow
+G06-15 | 6 | Y | name on sign, funny
+G12-07 | 3 | N | just a number
+G13-17 | 5 | N | Dave voice, bell toll meh
+G10-42 | 6 | Y | line holds two seconds, funny
+G15-42 | 4 | N | guessing, meh
+G01-42 | 5 | Y | weird stare, sort of funny
+G14-07 | 6 | Y | game is fine, funny
+G19-20 | 4 | N | relatable, not funny
+G19-37 | 5 | N | scream, meh
+G14-32 | 4 | N | confusing
+G04-15 | 4 | N | boring
+G06-31 | 5 | N | ok
+G04-12 | 3 | N | boring
+G10-26 | 3 | N | vague
+G10-41 | 6 | Y | fake glitch, fun
+G15-39 | 4 | N | challenge ok
+G04-44 | 6 | Y | fish got out, funny
+G09-39 | 6 | N | funeral with flowers, funny
+G11-48 | 5 | N | confusing
+G03-18 | 4 | N | boring
+G01-09 | 7 | Y | eating stew under ghost ship, funny
+G19-13 | 6 | Y | everyone look up, funny
+G19-43 | 4 | N | meh
+G13-42 | 4 | N | lore, not funny
+G05-42 | 8 | Y | who brought the chairs, funny meme
+G07-40 | 5 | N | confusing
+G17-25 | 6 | Y | standing ovation for boots
+G12-39 | 2 | N | nothing
+G15-25 | 5 | N | captain on fire, ok
+G02-33 | 6 | Y | creepy, says my name
+G02-08 | 5 | N | creepy bait face
+G04-21 | 5 | N | fish wants a snack, ok
+G06-39 | 5 | N | fine
+G05-50 | 5 | N | whisper rule, ok
+G02-50 | 7 | Y | Maw in a bath, funny
+G18-48 | 4 | N | eh
+G03-22 | 3 | N | boring
+G08-04 | 5 | N | versus meh
+G06-44 | 2 | N | boring, bad voice
+G11-13 | 6 | Y | boss yawns, funny
+G17-46 | 4 | N | meh
+G07-32 | 6 | Y | chest has fish, has chest, funny
+G11-15 | 6 | N | crew pretends nothing happened, funny
+G10-45 | 4 | N | meh
+G07-27 | 5 | N | can't show size, meh
+G18-39 | 3 | N | confusing
+G03-36 | 4 | N | meh

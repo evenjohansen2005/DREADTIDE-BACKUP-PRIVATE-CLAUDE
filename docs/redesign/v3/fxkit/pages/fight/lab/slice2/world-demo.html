@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>world.js demo (lane C)</title>
+<style>html,body{margin:0;background:#111;overflow:hidden}canvas{display:block}#hud{position:fixed;left:8px;top:6px;font:12px monospace;color:#cbb;opacity:.7}</style>
+</head><body><canvas id="V" width="1280" height="720"></canvas><div id="hud"></div>
+<script src="world.js"></script>
+<script>
+/* Stand-in fight for world.js: plain backdrop in slice.js's geometry and colours, coloured stand-in figures, a fake timeline.
+   Sea = waves 1-4 (6 s each), boss wave 5 (8 s), sail (3 s). ?manual = no animation loop (run-world.js drives DEMO.runTo). */
+(function () {
+  var V = document.getElementById('V').getContext('2d'), X = window.EXT, WORLD = !/[?&]noworld=1/.test(location.search), MANUAL = /[?&]manual=1/.test(location.search);
+  var ERR = []; function safe(f) { try { return f(); } catch (e) { ERR.push(String(e && e.stack || e)); } }
+  var WAVE = 6000, BOSS = 8000, SAIL = 3000, SEA = WAVE * 4 + BOSS + SAIL;
+  var COLS = ['#C86A4A', '#6A9AC8', '#9AC86A', '#C8A04A', '#B06AC8'];
+  var S = { t: 0, wave: 0, sea: 1, phase: 'wave', foes: [], ours: [{ x: 388, h: 116, col: '#E8D0A0', alive: true }, { x: 300, h: 112, col: '#A0C0E0', alive: true }, { x: 220, h: 114, col: '#B0E0A0', alive: true }], cue: [], sailT: -1 };
+  function where(t) { var k = Math.floor(t / SEA), r = t - k * SEA; if (r < WAVE * 4) return { sea: k + 1, w: Math.floor(r / WAVE) + 1, r: r % WAVE, phase: 'wave' };
+    if (r < WAVE * 4 + BOSS) return { sea: k + 1, w: 5, r: r - WAVE * 4, phase: 'boss' }; return { sea: k + 1, w: 5, r: r - WAVE * 4 - BOSS, phase: 'sail' }; }
+  function ev(n, d) { if (WORLD) safe(function () { X.world.event(n, d); }); }
+  function spawn(info) {
+    var n = info.w === 3 ? 4 : 3, slots = n === 4 ? [730, 815, 900, 985] : [760, 850, 940], gw = (info.sea - 1) * 5 + info.w;
+    S.foes = []; for (var i = 0; i < n; i++) { var elite = info.w === 4 && i === 0, h = elite ? 136 : 110 + (i * 7) % 16;
+      var f = { id: 'e' + gw + i, x: slots[i], h: h, tier: elite ? 'elite' : 'regular', col: elite ? '#D84A4A' : COLS[(i + gw) % 5], born: S.t, alive: true, dieT: -1, killAt: S.t + 2600 + i * 850 };
+      f.arr = WORLD ? safe(function () { return X.arrive.pick({ id: f.id, slotX: f.x, feetY: 500, h: h, tier: f.tier, index: i, wave: gw, sea: info.sea, shipRail: { x: 1120, y: 330 } }); }) : null;
+      S.foes.push(f); }
+    S.cue = [[S.t + 1800, 'hurt'], [S.t + 3100, 'blast'], [S.t + 4300, 'hurt']];
+  }
+  function spawnBoss() { S.foes = [{ id: 'boss', x: 900, h: 230, tier: 'boss', col: '#8A3A5A', born: S.t, alive: true, dieT: -1, killAt: S.t + BOSS - 900 }]; S.cue = [[S.t + 2000, 'slam'], [S.t + 2600, 'hurt'], [S.t + 5000, 'slam'], [S.t + 5500, 'hurt']]; }
+  function step(dt) {
+    S.t += dt; var w = where(S.t), gw = (w.sea - 1) * 5 + w.w;
+    if (w.phase === 'sail') { if (S.phase !== 'sail') { S.phase = 'sail'; S.sailT = S.t - w.r; S.foes = []; } }
+    else if (gw !== S.wave) { S.wave = gw; S.sea = w.sea; S.phase = w.phase; ev(w.phase === 'boss' ? 'boss_land' : 'wave', { n: gw }); if (w.phase === 'boss') spawnBoss(); else spawn(w); }
+    S.cue = S.cue.filter(function (c) { if (S.t < c[0]) return true;
+      if (c[1] === 'blast') ev('blast', { x: 830 + (S.wave % 3) * 40 }); else if (c[1] === 'slam') ev('slam', { x: 300 + (S.t % 7) * 12 }); else ev(c[1], { target: 'captain' }); return false; });
+    S.foes.forEach(function (f) { if (f.alive && S.t >= f.killAt) { f.alive = false; f.dieT = S.t; if (f.tier !== 'boss') ev('kill', { x: f.x, y: 450 }); else ev('boss_death', {}); } });
+  }
+  function sObj() { return { wave: S.wave, sea: S.sea, phase: S.phase, wavesToBoss: S.phase === 'boss' ? 0 : 5 - ((S.wave - 1) % 5 + 1), bossStage: S.phase === 'boss' ? 1 : 0,
+    foes: S.foes.map(function (f) { return { x: f.x, feetY: 500, alive: f.alive }; }), ours: S.ours.map(function (o) { return { x: o.x, feetY: 500, alive: true }; }) }; }
+  /* the stand-in backdrop: dusk sky, sea, the moored ship x 552-1280 (hull y 326-426, rocks ±2 px), our sail and mast, rail y 398, deck y 440 */
+  function backdrop(t) {
+    var g = V.createLinearGradient(0, 0, 0, 312); g.addColorStop(0, '#2A1E44'); g.addColorStop(0.45, '#5E3062'); g.addColorStop(0.85, '#B0606C'); g.addColorStop(1, '#C87A6A');
+    V.fillStyle = g; V.fillRect(0, 0, 1280, 312); V.fillStyle = '#7A4468'; for (var i = 0; i < 6; i++) V.fillRect(((i * 260 + t * 0.006) % 1600) - 200, 120 + (i * 37) % 90, 110, 6);
+    V.fillStyle = '#4A3058'; V.fillRect(0, 310, 1280, 130); V.fillStyle = '#C88A6A'; for (i = 0; i < 40; i++) V.fillRect((i * 106) % 1280, 316 + (i * 14) % 80, 8 + (i % 4) * 6, 2);
+    var b = Math.round(Math.sin(t / 1500) * 2);
+    V.fillStyle = '#2E1C18'; V.fillRect(756, 104 + b, 10, 230); V.fillRect(1076, 112 + b, 10, 222); V.fillRect(668, 136 + b, 192, 4); V.fillRect(680, 196 + b, 168, 4); V.fillRect(1000, 144 + b, 168, 4); V.fillRect(1012, 200 + b, 144, 4);
+    V.fillStyle = '#BFA88A'; V.fillRect(684, 200 + b, 160, 24); V.fillRect(1004, 148 + b, 160, 80); V.fillStyle = '#9A8468'; V.fillRect(672, 140 + b, 184, 8);
+    V.fillStyle = '#2A1818'; V.fillRect(560, 326 + b, 720, 6); V.fillStyle = '#3A2220'; V.fillRect(552, 330 + b, 728, 96); V.fillStyle = '#5A3424'; V.fillRect(552, 332 + b, 728, 4);
+    V.fillStyle = '#2A1818'; for (i = 0; i < 6; i++) V.fillRect(636 + i * 108, 372 + b, 20, 16);
+    V.fillStyle = '#9A8468'; V.beginPath(); V.moveTo(0, 92); V.lineTo(340, 92); V.lineTo(0, 232); V.fill(); V.fillStyle = '#2E1C18'; V.fillRect(112, 92, 18, 320);
+    V.fillStyle = '#3E2616'; V.fillRect(0, 398, 1280, 6); V.fillStyle = '#6A4228'; V.fillRect(0, 400, 1280, 6); V.fillStyle = '#54341E'; for (i = 8; i < 1280; i += 44) V.fillRect(i, 406, 8, 18);
+    V.fillStyle = '#3E2616'; V.fillRect(0, 424, 1280, 16); V.fillStyle = '#8E5E38'; V.fillRect(0, 440, 1280, 280);
+    V.fillStyle = '#5E3A22'; [444, 458, 474, 492, 512, 534, 558, 584, 612, 642, 674].forEach(function (y) { V.fillRect(0, y, 1280, 2); });
+  }
+  /* a stand-in figure: drawn around its feet with rot/sx/sy, like the contract's body() */
+  function fig(x, y, h, col, o) {
+    o = o || {}; V.save(); V.translate(x, y); V.rotate(o.rot || 0); V.scale(o.sx || 1, o.sy || 1); V.globalAlpha = o.alpha === undefined ? 1 : o.alpha;
+    V.fillStyle = 'rgba(0,0,0,0.25)'; V.beginPath(); V.ellipse(0, 0, h * 0.22, 4, 0, 0, Math.PI * 2); V.fill();
+    V.fillStyle = '#1A1010'; V.fillRect(-h * 0.13, -h * 0.4, h * 0.1, h * 0.4); V.fillRect(h * 0.03, -h * 0.4, h * 0.1, h * 0.4);
+    V.fillStyle = col; V.fillRect(-h * 0.17, -h * 0.75, h * 0.34, h * 0.38); V.beginPath(); V.arc(0, -h * 0.86, h * 0.12, 0, Math.PI * 2); V.fill();
+    V.fillStyle = '#F2E6D0'; V.fillRect(-h * 0.11, -h * 0.9, h * 0.06, h * 0.04); V.restore();
+  }
+  function render() {
+    var s = sObj(), t = S.t;
+    if (S.phase === 'sail') { var u = (t - S.sailT) / SAIL; if (WORLD) safe(function () { X.world.sail(V, u, S.sea, S.sea + 1); }); else backdrop(t); }
+    else { backdrop(t); if (WORLD) { safe(function () { X.world.back(V, t, s); }); safe(function () { X.world.deck(V, t, s); }); } }
+    S.foes.forEach(function (f) {
+      var age = t - f.born;
+      if (f.arr && age < f.arr.ms) { var u = age / f.arr.ms, p = f.arr.at(u); safe(function () { f.arr.extra(V, u); }); fig(p.x, p.y, f.h, f.col, p); return; }
+      if (!f.alive) { var d = (t - f.dieT) / 500; if (d < 1) fig(f.x + d * 20, 500, f.h, f.col, { rot: d * 1.4, alpha: 1 - d }); return; }
+      fig(f.x, 500 + Math.sin(t / 560 + f.x) * 1.5, f.h, f.col);
+    });
+    S.ours.forEach(function (o) { fig(o.x, 500 + Math.sin(t / 560 + o.x) * 1.5, o.h, o.col, { sx: -1 }); });
+    if (WORLD) safe(function () { X.world.front(V, t, s); });
+    document.getElementById('hud').textContent = 'sea ' + S.sea + '  wave ' + S.wave + '  ' + S.phase + '  t ' + (t / 1000).toFixed(1) + ' s' + (WORLD ? '' : '  (no world.js)');
+  }
+  window.DEMO = { ERR: ERR, S: S, SEA: SEA, WAVE: WAVE, BOSS: BOSS,
+    runTo: function (ms) { while (S.t + 1000 / 60 <= ms) { step(1000 / 60); render(); } if (S.t < ms) step(ms - S.t); render(); },
+    strip: function (times, crop, fw, fh, cols) {   // frames at the given world times, crop [x,y,w,h] of the stage, scaled into fw x fh cells
+      var n = times.length, rows = Math.ceil(n / cols), c = document.createElement('canvas'); c.width = fw * cols; c.height = fh * rows; var g = c.getContext('2d');
+      g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.font = '14px monospace';
+      times.forEach(function (tm, i) { DEMO.runTo(tm); var x = (i % cols) * fw, y = Math.floor(i / cols) * fh; g.drawImage(V.canvas, crop[0], crop[1], crop[2], crop[3], x, y, fw, fh);
+        g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(x, y, 96, 20); g.fillStyle = '#ddd'; g.fillText((i + 1) + '  +' + Math.round(tm - times[0]) + 'ms', x + 4, y + 15); g.strokeStyle = '#000'; g.strokeRect(x + 0.5, y + 0.5, fw - 1, fh - 1); });
+      return c.toDataURL('image/png'); },
+    snap: function () { return V.canvas.toDataURL('image/png'); } };
+  if (!MANUAL) { var last = performance.now(); (function loop(now) { DEMO.runTo(S.t + Math.min(50, now - last)); last = now; requestAnimationFrame(loop); })(last); }
+  else DEMO.runTo(0);
+})();
+</script></body></html>

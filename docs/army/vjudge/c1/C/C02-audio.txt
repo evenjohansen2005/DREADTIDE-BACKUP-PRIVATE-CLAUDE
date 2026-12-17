@@ -1,0 +1,4 @@
+C02: length 8.9 s; loudness I:         -13.7 LUFS Peak:       -1.2 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 2.98- 7.02 s: [rumore di fondo]
+ 7.44- 8.86 s: [effetto audio]

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE CLIMB in motion (brief 130)</title>
+<meta name="viewport" content="width=1300">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#07060C;color:#F4ECD8;font-family:'Jersey 25',monospace;overflow:hidden}
+#wrap{position:relative;width:1280px;height:720px;margin:0 auto}
+#view{display:block;width:1280px;height:720px;image-rendering:pixelated;background:#000;cursor:pointer}
+#bar{position:absolute;left:12px;top:10px;display:flex;gap:6px;opacity:.85}
+#bar a{font-size:22px;padding:0 10px;background:#1A1830;color:#F4ECD8;border:3px solid #05030A;text-decoration:none}
+#bar a.on{background:#F4ECD8;color:#1A1830}
+#wrap.clean #bar{display:none}
+</style></head><body>
+<div id="wrap"><canvas id="view" width="1280" height="720"></canvas><div id="bar"></div></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../chest/evo/genome.js"></script><script src="../chest/evo/chestgen.js"></script><script src="../chest/evo/chestbig.js"></script>
+<script src="climb.js"></script>
+</body></html>

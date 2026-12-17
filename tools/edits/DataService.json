@@ -1,0 +1,1 @@
+{"datamodel_type":"Edit","file_path":"game.ServerScriptService.Server.DataService","edits":[{"old_string":"\tif not ok then warn(\"[DataService] Save failed for\", player.Name, \":\", err) end\nend","new_string":"\tif not ok then warn(\"[DataService] Save failed for\", player.Name, \":\", err) end\n\treturn ok\nend"}]}

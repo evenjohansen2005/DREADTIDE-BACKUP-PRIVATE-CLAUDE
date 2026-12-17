@@ -1,0 +1,253 @@
+{
+ "when": "2026-12-17T04:48:13.453Z",
+ "fails": [],
+ "log": [
+  "ok armory: a NEW GAME (state.js): only the starter RUSTED CUTLASS in PLAYER.weapons, in hand (no mock seed over it)",
+  "ok armory: the chest weapon is on the rack after a reload (2 weapons)",
+  "ok armory: a real click on EQUIP puts the LIGHTHOUSE LANCE in PLAYER.equipped.weapon",
+  "ok skills: PLAYER.equipped is the armory's weapon",
+  "ok skills: a NEW GAME owns the four starting cards only",
+  "ok skills: PLAYER.loadout is written on open ({\"weapon\":\"keel\",\"fruit\":\"gulls\",\"crew\":\"c-wren\",\"ultimate\":\"sky\"})",
+  "ok skills: a real click on EQUIP puts CHAIN SHOT in PLAYER.loadout.weapon",
+  "ok skills: after a reload the loadout (and the armory weapon) are kept",
+  "ok daily: the claim raised the top strip (0 -> 100K, gems 50 -> 55)",
+  "ok daily: paid {\"day\":1,\"coins\":100000,\"gems\":5,\"chest\":\"regular\",\"luck\":null,\"extra\":null,\"items\":{}}; equipped still the lance",
+  "ok store: LOCK CHARM costs 40 gems",
+  "ok store: a real click on BUY: gems 55 -> 15, PLAYER.items.lock 0 -> 1",
+  "ok battlepass: PLAYER.equipped = lighthouse, loadout.weapon = chain (page battlepass)",
+  "ok crew: PLAYER.equipped = lighthouse, loadout.weapon = chain (page crew)",
+  "ok guild: PLAYER.equipped = lighthouse, loadout.weapon = chain (page guild)",
+  "ok leaderboard: PLAYER.equipped = lighthouse, loadout.weapon = chain (page leaderboard)",
+  "ok armory: PLAYER.equipped = lighthouse, loadout.weapon = chain (page armory)",
+  "ok armory: its LOCK CHARM count is PLAYER.items.lock (the store's buy is there)",
+  "ok 0 page errors, 0 console errors, 0 failed requests"
+ ],
+ "errors": [],
+ "seen": {
+  "armory": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 1
+   },
+   "beli": 100000,
+   "gems": 15,
+   "page": "armory",
+   "game": true,
+   "strip": {
+    "beli": "100K",
+    "gems": "15",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "ARMORY"
+   },
+   "weapons": 2
+  },
+  "skills": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "keel",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 0
+   },
+   "beli": 0,
+   "gems": 50,
+   "page": "skills",
+   "game": true,
+   "strip": {
+    "beli": "0",
+    "gems": "50",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "SKILLS"
+   },
+   "weapons": 2
+  },
+  "skills (reload)": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 0
+   },
+   "beli": 0,
+   "gems": 50,
+   "page": "skills",
+   "game": true,
+   "strip": {
+    "beli": "0",
+    "gems": "50",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "SKILLS"
+   },
+   "weapons": 2
+  },
+  "daily": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 0
+   },
+   "beli": 0,
+   "gems": 50,
+   "page": "daily",
+   "game": true,
+   "strip": {
+    "beli": "0",
+    "gems": "50",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "DAILY"
+   },
+   "weapons": 2
+  },
+  "premium": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 1
+   },
+   "beli": 100000,
+   "gems": 15,
+   "page": "premium",
+   "game": true,
+   "strip": {
+    "beli": "100K",
+    "gems": "15",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "STORE"
+   },
+   "weapons": 2
+  },
+  "battlepass": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 1
+   },
+   "beli": 100000,
+   "gems": 15,
+   "page": "battlepass",
+   "game": true,
+   "strip": {
+    "beli": "100K",
+    "gems": "15",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "BATTLE PASS"
+   },
+   "weapons": 2
+  },
+  "crew": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 1
+   },
+   "beli": 100000,
+   "gems": 15,
+   "page": "crew",
+   "game": true,
+   "strip": {
+    "beli": "100K",
+    "gems": "15",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "CREW"
+   },
+   "weapons": 2
+  },
+  "guild": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 1
+   },
+   "beli": 100000,
+   "gems": 15,
+   "page": "guild",
+   "game": true,
+   "strip": {
+    "beli": "100K",
+    "gems": "15",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "GUILD"
+   },
+   "weapons": 2
+  },
+  "leaderboard": {
+   "eq": "lighthouse",
+   "lo": {
+    "weapon": "chain",
+    "fruit": "gulls",
+    "crew": "c-wren",
+    "ultimate": "sky"
+   },
+   "items": {
+    "lock": 1
+   },
+   "beli": 100000,
+   "gems": 15,
+   "page": "leaderboard",
+   "game": true,
+   "strip": {
+    "beli": "100K",
+    "gems": "15",
+    "pearls": "0",
+    "name": "K0RSAIR",
+    "lv": "LV 1",
+    "title": "LEADERBOARDS"
+   },
+   "weapons": 2
+  }
+ }
+}

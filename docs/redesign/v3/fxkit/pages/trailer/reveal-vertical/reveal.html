@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE REVEAL, VERTICAL 1080x1920 (reveal-vertical, from reveal4v2)</title>
+<meta name="viewport" content="width=1080">
+<style>
+@font-face { font-family: "Jersey 25"; src: url("jersey25.woff2") format("woff2"); font-display: block; }
+html, body { margin: 0; height: 100%; background: #07060C; overflow: hidden; font-family: "Jersey 25", monospace; color: #F4ECD8; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1080px; height: 2006px; transform-origin: 0 0; }
+#view { display: block; width: 1080px; height: 1920px; image-rendering: pixelated; background: #000; cursor: pointer; }
+#bar { height: 86px; background: #110E1C; border-top: 4px solid #2A2244; box-sizing: border-box; padding: 5px 8px 0 8px; font-size: 18px; line-height: 1; white-space: nowrap; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 4px; height: 37px; flex-wrap: nowrap; overflow: hidden; }
+.lab { color: #8E86B0; margin: 0 2px 0 6px; letter-spacing: 0.5px; }
+.row .lab:first-child { margin-left: 0; }
+button { font: inherit; color: #D8D0F0; background: #221C38; border: 0; border-bottom: 4px solid #0A0812; padding: 6px 7px 4px 7px; cursor: pointer; letter-spacing: 0.5px; flex: none; }
+button:hover { background: #2E2650; }
+button.on { background: #F4ECD8; color: #140C1C; border-bottom-color: #8A7A5A; }
+button.big { background: #FFC440; color: #3A1A02; border-bottom-color: #C96A0A; padding: 6px 14px 4px 14px; }
+button.big:hover { background: #FFD870; }
+/* ?film : the clean filming mode: the 1080x1920 picture alone (no control bar, no skip hint) */
+body.film #bar { display: none; } body.film #stage { height: 1920px; } body.film #view { cursor: none; }
+#info { margin-left: auto; color: #8E86B0; font-size: 16px; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-left: 8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" width="1080" height="1920"></canvas>
+  <div id="bar">
+    <div class="row"><span class="lab">CHEST</span><span id="bType"></span><span class="lab">EVENT</span><span id="bEvent"></span><span class="lab">CLIMB</span><span id="bVariant"></span><span class="lab">SKY</span><span id="bFlood"></span><span class="lab">STAGE</span><span id="bStage"></span><span id="info"></span></div>
+    <div class="row"><span class="lab">RARITY</span><span id="bRar"></span><span class="lab">GRADE</span><span id="bGrade"></span><span class="lab">VARIANT</span><span id="bVar"></span><span style="flex:1"></span><button id="roll">HONEST ROLL</button><button id="replay" class="big">REPLAY</button></div>
+  </div>
+</div>
+<script>(function(){var s=document.getElementById('stage'),film=/[?&]film\b/.test(location.search),H=film?1920:2006;if(film)document.body.className='film';function fit(){var k=Math.min(innerWidth/1080,innerHeight/H);s.style.transform='translate('+(-540*k)+'px,'+(-H/2*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script>
+<script src="../../fight/lab/dojo/engine.js"></script><script src="../../fight/lab/dojo/labclips.js"></script><script src="../../fight/lab/dojo/clips.js"></script><script src="../../fight/lab/dojo/clips2.js"></script><script src="../../fight/lab/dojo/skills.js"></script>
+<script src="../../fight/lab/swarm/m4-weapons/base.js"></script><script src="../../fight/lab/swarm/m4-weapons/weapons.js"></script><script src="../../fight/lab/swarm/m4-weapons/arts.js"></script>
+<script src="../../fight/lab/swarm/m4-weapons/items_a.js"></script><script src="../../fight/lab/swarm/m4-weapons/items_b.js"></script><script src="../../fight/lab/swarm/m4-weapons/items_c.js"></script><script src="../../fight/lab/swarm/m4-weapons/items_d.js"></script>
+<script src="chest.js"></script><script src="fx.js"></script><script src="model.js"></script><script src="stage.js"></script><script src="ui.js"></script><script src="reveal.js"></script>
+<script>
+(function () {
+  var view = document.getElementById('view'), RV = window.REVEAL, M = window.MODEL4, q = new URLSearchParams(location.search);
+  /* the default showcase: the rarest chest, the rarest result (everything the page can do, in one play). Buttons replay any other path. */
+  var sel = { type: 5, rarity: 6, grade: 5, event: 'none', variant: 'auto', flood: true, seed: 7, stage: 15, variantKind: 'none' };
+  var groups = {
+    bType: { key: 'type', items: M.TYPES.map(function (t, i) { return [t.n.replace(' CHEST', '').replace("'S", "'S"), i]; }) },
+    bEvent: { key: 'event', items: [['NONE', 'none'], ['THUNDERSTRUCK', 'thunder']] },
+    bVariant: { key: 'variant', items: [['AUTO', 'auto'], ['TAP', 'tap']] },
+    bFlood: { key: 'flood', items: [['FLOOD', true], ['IN-WORLD', false]] },
+    bStage: { key: 'stage', items: [['0', 0], ['15', 15], ['100', 100], ['300', 300]] },
+    bVar: { key: 'variantKind', items: [['ROLL', null], ['NONE', 'none'], ['SHINY', 'shiny'], ['GILDED', 'gilded'], ['ABYSSAL', 'abyssal']] },
+    bRar: { key: 'rarity', items: [['ROLL', null]].concat(M.RAR.map(function (r, i) { return [r.n, i]; })) },
+    bGrade: { key: 'grade', items: [['ROLL', null]].concat(M.GRADES.map(function (g, i) { return [g, i]; })) }
+  };
+  function paint() { Object.keys(groups).forEach(function (id) { var g = groups[id]; Array.prototype.forEach.call(document.getElementById(id).children, function (b, i) { b.className = g.items[i][1] === sel[g.key] ? 'on' : ''; }); }); }
+  function info(p) { var el = document.getElementById('info'); el.textContent = 'x' + window.FX4.fmtL(p.luck) + '  ' + (RV.dur() / 1000).toFixed(1) + ' s'; el.title = p.T.n + ' > ' + M.RAR[p.rarity].n + ' ' + M.GRADES[p.grade]; }
+  /* ?v=1 is this page (always vertical). &breathe = the breathing cut (every new rarity readable >= 0.5 s, the CALAMITY peak held ~0.9 s).
+     ?film[&type=0..5&rarity=0..6&grade=0..6&stage=N&var=none|shiny|gilded|abyssal&event=none|thunder&delay=ms] : plays that one path clean; R replays it */
+  var film = q.has('film'), breathe = q.has('breathe'); if (film) { [['type', 'type'], ['rarity', 'rarity'], ['grade', 'grade'], ['stage', 'stage']].forEach(function (k) { if (q.has(k[0])) sel[k[1]] = +q.get(k[0]); }); if (q.has('var')) sel.variantKind = q.get('var'); if (q.has('event')) sel.event = q.get('event'); }
+  function go() { var o = { type: sel.type, event: sel.event, variant: sel.variant, flood: sel.flood, seed: sel.seed, stage: sel.stage, clean: film, breathe: breathe }; if (sel.variantKind !== null) o.variantKind = sel.variantKind; if (sel.rarity !== null) o.rarity = sel.rarity; if (sel.grade !== null) o.grade = sel.grade; var p = RV.play(o); info(p); paint(); }
+  Object.keys(groups).forEach(function (id) { var g = groups[id], host = document.getElementById(id); g.items.forEach(function (it) { var b = document.createElement('button'); b.textContent = it[0]; b.onclick = function () { sel[g.key] = it[1]; sel.seed++; go(); }; host.appendChild(b); host.appendChild(document.createTextNode(' ')); }); });
+  /* the spans hold buttons and text nodes: keep only the buttons as children for paint() */
+  Object.keys(groups).forEach(function (id) { var host = document.getElementById(id); Array.prototype.slice.call(host.childNodes).forEach(function (n) { if (n.nodeType === 3) host.removeChild(n); }); host.style.display = 'inline-flex'; host.style.gap = '4px'; });
+  document.getElementById('replay').onclick = function () { go(); };
+  document.getElementById('roll').onclick = function () { sel.seed = (Date.now() % 100000) | 0; var p = RV.play({ seed: sel.seed, variant: sel.variant, flood: sel.flood, stage: sel.stage }); sel.type = p.type; sel.rarity = null; sel.grade = null; sel.variantKind = null; sel.event = p.event; info(p); paint(); };
+  function pos(e) { var r = view.getBoundingClientRect(); return [(e.clientX - r.left) * 1080 / r.width, (e.clientY - r.top) * 1920 / r.height]; }
+  view.addEventListener('click', function (e) { var p = pos(e); RV.tap(p[0], p[1]); });
+  view.addEventListener('mousemove', function (e) { var p = pos(e); view.style.cursor = RV.hover(p[0], p[1]) ? 'pointer' : 'default'; });
+  addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); RV.tap(-1, -1); } if (e.key === 'r' || e.key === 'R') go(); });
+  RV.init(view, function () { if (q.has('noauto')) { paint(); return; } if (film) { setTimeout(go, q.has('delay') ? +q.get('delay') : 1200); return; } go(); });
+})();
+</script>
+</body>
+</html>

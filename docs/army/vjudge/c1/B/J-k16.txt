@@ -1,0 +1,11 @@
+B07 | 7.4 | 7 | 7 | 6 | N | N | Y | 0.0-0.6 the 600 damage numbers hit with lightning | 7.4-13.6 the Dread Tide logo sits still for six seconds | how do u get 99999 dmg lol
+B08 | 6.4 | 5 | 6 | 6 | N | Y | N | 2.6 the eye opens on CAN'T RATE THAT | 6.4-8.0 the Dread Tide card, nothing moves | wait what is the rating thing, rate the whale
+B09 | END | 8 | 7 | 8 | Y | Y | Y | 0.0-1.5 the x multiplier counts up inside a giant red eye | 7.3-8.8 the Dread Tide logo and coming soon sit still | how is that 26 million luck lol
+B01 | 4.6 | 6 | 5 | 6 | N | N | Y | 0.6-1.0 the chest spins down into the black hole | 3.3-4.5 black circle with sat on my deck, nothing moves | what does the calamity chest give
+B02 | 4.6 | 5 | 5 | 5 | N | N | N | 0.5-0.9 the spiral turns around the chest | 3.5-4.5 same black circle as B01, nothing moves | -
+B03 | 6.4 | 7 | 6 | 6 | Y | N | Y | 0.5-0.8 weapon cards flick past like a slot machine | 4.0-5.7 the sword sits and blinks on the same frame | what weapon is that, is it a drop
+B04 | 3.4 | 4 | 3 | 4 | N | N | N | 1.0-1.2 the OPENED text punches in | 2.0-4.0 same deck and black hole, nothing moves | -
+B05 | END | 6 | 7 | 7 | Y | Y | Y | 3.0-3.5 the rarity words flash by fast | 12.5-13.4 the Dread Tide card with coming soon | do the chest that never stops upgrading pls
+B06 | 9.2 | 8 | 7 | 7 | Y | N | Y | 0.0-0.4 the numbers climb over the skyfire salute | 5.5-6.5 the sky screamed frames barely move | the fish just looking at me is so funny
+TOP | B09 | the eye counting up to 26 million is an instant jackpot feeling
+FIX | B02 | Give the black hole motion at 2-4s; B02 repeats B01 and freezes.

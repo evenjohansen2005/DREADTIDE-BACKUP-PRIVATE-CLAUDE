@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DREADTIDE skill: MOONFALL</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}html,body{margin:0;background:#000;overflow:hidden}#view{display:block;height:100vh;width:auto;margin:0 auto;image-rendering:pixelated}</style></head><body>
+<canvas id="view"></canvas>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script><script src="../../fight/lab/swarm/m1-enemies/m1_cast.js"></script><script src="kit.js"></script><script src="fx.js"></script>
+<script>
+/* MOONFALL (brief 244, skill-e). 4.8 s. The captain has harpooned THE MOON and hauls it out of the sky onto the boarders. Invented skill, not in the game.
+   ?v=1 = native 9:16 (180 x 320 art px at 6x); default 16:9 (320 x 180 at 6x). ?t=<ms> = one frame.
+   0.00 a huge silver moon fills the sky, a chain runs taut from the captain's fist to a harpoon stuck in it (the hook frame)
+   0.24 name band MOONFALL! (MYTHICAL)
+   0.90-1.86 six heaves, accelerating: each one drags the moon lower and BIGGER and shakes a moon rock loose that hits ONE boarder at its own spot (x1..x6)
+   2.13-2.43 push in 2x on the captain: the last yank          2.43 the moon drops          2.60 MEGA: it lands. 2 inverted frames, hit-stop 120 ms, the moon cracks in two
+   2.70-3.15 the six numbers fly into one that counts up        3.15 999,999 slams (gold)    3.0-3.9 the two halves drift back up: the moon stays cracked (the ending beat) */
+(function () {
+  var K = SKB, E = SKE, R = K.R, DUR = 4800;
+  var ICE = '#BFE0FF', ICE2 = '#6FA0F0', ICE3 = '#2A4A9A', WHITE = '#F4FAFF', C = { hi: WHITE, mid: ICE, lo: ICE2 };
+  var TONE = ['#FFFFFF', '#E6F0FF', '#BCCEEE', '#8EA4D4', '#6278B4', '#465A94'];
+  var L = {}, ME, FOES = [], HITS = [], ST = [], TH = [900, 1150, 1370, 1560, 1720, 1860], MEGA = 2600, SLAM = 3150;
+  var STOPS = [[MEGA, 120], [SLAM + 120, 70]], gt = K.warp(STOPS);
+  var CRAT = [[-0.36, -0.3, 0.21], [0.32, -0.46, 0.12], [0.16, 0.12, 0.27], [-0.5, 0.32, 0.13], [0.56, 0.36, 0.15], [-0.1, 0.62, 0.1], [-0.04, -0.72, 0.08], [0.66, -0.08, 0.07]];
+
+  /* ---------------- the moon at radius r: a lit ball in 4 flat tones, craters, 1 px ink outline. Returns { all, l, r } (whole, left half, right half of the crack) */
+  var MOON = {};
+  function crack(y, r) { var p = Math.max(4, r * 0.36), u = ((y + r) % p) / p, z = (u < 0.5 ? u * 2 : 2 - u * 2) - 0.5; return R(z * r * 0.2 + Math.sin(y * 0.11) * r * 0.05); }
+  function moon(r) {
+    r = Math.max(6, R(r)); if (MOON[r]) return MOON[r];
+    var n = r * 2 + 3, a = K.mk(n, n), l = K.mk(n, n), rr = K.mk(n, n), ga = a.getContext('2d'), gl = l.getContext('2d'), gr = rr.getContext('2d'), x, y, k;
+    var Lx = -0.52, Ly = -0.6, Lz = 0.6;
+    for (y = -r - 1; y <= r + 1; y++) for (x = -r - 1; x <= r + 1; x++) {
+      var d = Math.sqrt(x * x + y * y); if (d > r + 0.9) continue; var col;
+      if (d > r - 0.2) col = E.INK; else {
+        var nx = x / r, ny = y / r, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), li = nx * Lx + ny * Ly + nz * Lz, tn = li > 0.62 ? 1 : li > 0.24 ? 2 : li > -0.12 ? 3 : 4;
+        for (k = 0; k < CRAT.length; k++) { var dx = x - CRAT[k][0] * r, dy = y - CRAT[k][1] * r, cr = CRAT[k][2] * r, dd = Math.sqrt(dx * dx + dy * dy); if (dd < cr) { if (dd > cr - Math.max(1.2, cr * 0.28)) tn = (dx + dy) < 0 ? tn + 2 : tn - 1; else tn = tn + 1; break; } }
+        if (d > r - 2.2 && li > 0.2) tn = 0;
+        col = TONE[K.clamp(tn, 0, 5)]; }
+      var cx = crack(y, r), X = x + r + 1, Y = y + r + 1; ga.fillStyle = col; ga.fillRect(X, Y, 1, 1);
+      var g2 = x < cx ? gl : gr; g2.fillStyle = (x === cx - 1 || x === cx) ? E.INK : col; g2.fillRect(X, Y, 1, 1); }
+    return (MOON[r] = { all: a, l: l, r: rr, n: n, ink: K.sil(a, E.INK), pale: null });
+  }
+
+  function boot(W, H, V) {
+    var P = window.PEOPLE; ME = P.avatar();
+    L.GY = V ? 250 : 160; L.M = 12; L.hx = V ? 34 : 58;
+    var xs = V ? [84, 111, 138, 165] : [168, 206, 246, 288];
+    FOES = E.foes(['m1_gunner', 'm1_anchor', 'm1_brawler', 'm1_keg'], xs, [-4, 1, -5, 0]);
+    // the moon's states: [cx, cy, r] at rest, after each heave, landed, and back in the sky
+    var s0 = V ? [106, 80, 56] : [206, 54, 42], dr = V ? 3.4 : 2.4, dy = V ? 13 : 5.5, dx = V ? 3.4 : 4;
+    for (var i = 0; i <= 6; i++) ST.push([s0[0] + dx * i, s0[1] + dy * i, s0[2] + dr * i]);
+    L.land = V ? [126, L.GY - 78 + 8, 78] : [232, L.GY - 60 + 8, 60]; L.sky = V ? [132, 50, 30] : [266, 34, 24];
+    L.count = V ? [30, 150] : [36, 70]; L.at = V ? [W / 2, 118] : [W / 2 - 20, 62];
+    var targ = [0, 2, 1, 3, 0, 3], r = K.rng(4);
+    TH.forEach(function (t, i) { var fo = FOES[targ[i]], second = i >= 4, tx = fo.x + (second ? 3 : -2), ty = L.GY + fo.dy - (second ? 34 : 22);
+      HITS.push({ t: t + 230, t0: t + 40, x: tx, y: ty, k: targ[i], num: 6000 + Math.round(r() * 3) * 1000 + Math.round(1 + r() * 8) * 111, foe: fo, i: i, nx: fo.x, ny: L.GY + fo.dy - 44 }); fo.hits.push(t + 230); });
+    HITS.forEach(function (h) { h.px = h.x; h.py = h.y; h.x = h.nx; h.y = h.ny; });
+    FOES.forEach(function (fo) { fo.launch = MEGA; fo.vx = (fo.i - 1.2) * 0.05; fo.vy = -(0.3 + K.hash(fo.i, 2, 1) * 0.12); });
+  }
+
+  function state(gm) {
+    var n = 0, k; for (k = 0; k < TH.length; k++) if (gm >= TH[k]) n = k + 1;
+    var a = ST[Math.max(0, n - 1)], b = ST[n], u = n ? K.eo(K.seg(gm, TH[n - 1], TH[n - 1] + 150)) : 1, s = [K.lerp(a[0], b[0], u), K.lerp(a[1], b[1], u), K.lerp(a[2], b[2], u)];
+    if (gm < MEGA - 170) { s[1] += Math.sin(gm / 380) * 1.5; if (gm >= 2180) s[1] -= K.eo(K.seg(gm, 2180, 2330)) * 4; }    // a small lift before the drop
+    else if (gm < MEGA) { var d = K.ei(K.seg(gm, MEGA - 170, MEGA)); s = [K.lerp(ST[6][0], L.land[0], d), K.lerp(ST[6][1] - 4, L.land[1], d), K.lerp(ST[6][2], L.land[2], d)]; }
+    else { var up = K.eio(K.seg(gm, 2880, 3600)); s = [K.lerp(L.land[0], L.sky[0], up), K.lerp(L.land[1], L.sky[1], up), K.lerp(L.land[2], L.sky[2], up)]; }
+    return s;
+  }
+  function anchorPt(s) { return [s[0] - s[2] * 0.72, s[1] + s[2] * 0.52]; }
+
+  function chain(g, x0, y0, x1, y1, sag) {
+    var n = Math.max(8, R(Math.hypot(x1 - x0, y1 - y0) / 1.5)), i, pts = [];
+    for (i = 0; i <= n; i++) { var u = i / n; pts.push([K.lerp(x0, x1, u), K.lerp(y0, y1, u) + Math.sin(u * Math.PI) * sag]); }
+    g.fillStyle = E.INK; pts.forEach(function (p) { g.fillRect(R(p[0]) - 1, R(p[1]) - 1, 3, 3); });
+    pts.forEach(function (p, i) { g.fillStyle = (Math.floor(i / 3) & 1) ? '#7E92C0' : WHITE; g.fillRect(R(p[0]), R(p[1]), 1, 1); });
+  }
+  function harpoon(g, x, y, s) { var dx = s[0] - x, dy = s[1] - y, d = Math.hypot(dx, dy); dx /= d; dy /= d; K.line(g, x - dx * 4, y - dy * 4, x + dx * 9, y + dy * 9, 3, E.INK); K.line(g, x - dx * 3, y - dy * 3, x + dx * 8, y + dy * 8, 1, WHITE);
+    K.poly(g, [[x + dx * 2 - dy * 7, y + dy * 2 + dx * 7], [x + dx * 8, y + dy * 8], [x + dx * 2 + dy * 7, y + dy * 2 - dx * 7], [x + dx * 4, y + dy * 4]], E.INK); K.ring(g, x - dx * 5, y - dy * 5, 3, 2, E.INK); K.ring(g, x - dx * 5, y - dy * 5, 3, 1, WHITE); return;
+ g.fillStyle = E.INK; g.fillRect(x - 3, y - 3, 8, 8); K.poly(g, [[x - 2, y + 4], [x + 5, y - 3], [x + 6, y + 5]], E.INK); g.fillStyle = WHITE; g.fillRect(x - 2, y - 2, 6, 6); g.fillStyle = '#7E92C0'; g.fillRect(x, y, 4, 4); g.fillStyle = E.INK; g.fillRect(x, y, 2, 2); }
+  function rock(g, h, gm) {
+    var u = (gm - h.t0) / (h.t - h.t0); if (u < 0 || u >= 1) return; var s = state(h.t0), sx = K.lerp(s[0], h.px, 0.55), sy = s[1] + s[2] * 0.78, v, k;
+    function pos(v) { return [K.lerp(sx, h.px, v), K.lerp(sy, h.py, v * v)]; }
+    for (k = 12; k >= 1; k--) { v = u - k * 0.045; if (v < 0) continue; var p = pos(v); K.disc(g, p[0], p[1], 5 * (1 - k / 14), k > 7 ? ICE3 : k > 3 ? ICE2 : ICE); }
+    var q = pos(u); K.disc(g, q[0], q[1], 6, E.INK); K.disc(g, q[0], q[1], 5, TONE[2]); K.disc(g, q[0] + 1, q[1] + 1, 2, TONE[3]); g.fillStyle = WHITE; g.fillRect(R(q[0]) - 2, R(q[1]) - 2, 2, 2); g.fillStyle = TONE[4]; g.fillRect(R(q[0]) + 1, R(q[1]) + 1, 1, 1);
+  }
+
+  function render(g, t, W, H, V) {
+    var gm = gt(t), GY = L.GY, M = L.M, list = [[MEGA, 9, 700], [SLAM + 120, 5, 320], [2180, 2, 200]]; HITS.forEach(function (h, i) { list.push([h.t, 2 + (i >> 1), 170]); });
+    var sh = K.shake(list, t), inv = t >= MEGA && t < MEGA + 66, s = state(gm), mr = R(s[2]), mx = R(s[0]), my = R(s[1]), mo = moon(mr);
+    var zoom = (gm >= 2130 && gm < 2430) ? 2 : 1, bg = K.deck(W, H, GY, 'dusk', M), p = K.PALS.dusk;
+    g.save(); g.translate(sh[0], sh[1]); E.cam(g, zoom, L.hx + (V ? 26 : 40), GY - 44, W, H);
+    g.drawImage(bg, -M, -M);
+    if (inv) E.fill(g, W, H, M, '#DDEBFF');
+    else { K.eglow(g, mx, my, mr * 1.55, mr * 1.55, ICE3, 0.5, 4); K.eglow(g, mx, GY - 34, mr * 1.2, 5, ICE2, 0.25, 2); }
+    // the moon (behind everyone, so the boarders stand black against it)
+    var split = gm >= MEGA, gap = split ? R(2 + K.eo(K.seg(gm, MEGA, MEGA + 260)) * 5 - K.seg(gm, 2880, 3600) * 4) : 0, ox = mx - mr - 1, oy = my - mr - 1;
+    if (inv) g.drawImage(mo.ink, ox, oy);
+    else if (!split) g.drawImage(mo.all, ox, oy);
+    else { var tilt = R(K.eo(K.seg(gm, MEGA, MEGA + 300)) * 3 * (1 - K.seg(gm, 2880, 3600)));
+      if (gap > 1) { g.fillStyle = WHITE; for (var yy = -mr + 3; yy < mr - 3; yy += 1) if (gm < MEGA + 420) g.fillRect(mx + crack(yy, mr) - gap, my + yy, gap * 2, 1); }   // light in the crack for a moment
+      g.drawImage(mo.l, ox - gap, oy + tilt); g.drawImage(mo.r, ox + gap, oy - tilt); }
+    // the mast and lantern
+    var px = V ? 10 : 20; if (!inv) { K.mast(g, px, GY, H, p); K.lantern(g, px + 6, GY - 44, ICE, true); }
+    // the chain: taut for 150 ms on every heave, slack between; gone when the moon lands
+    var hand = [L.hx + 9, GY - 31], ap = anchorPt(s), taut = false; TH.forEach(function (th) { if (gm >= th && gm < th + 170) taut = true; }); if (gm >= 2180 && gm < MEGA) taut = true;
+    if (gm < MEGA) { chain(g, hand[0], hand[1], ap[0], ap[1], taut ? 0 : 7 + Math.sin(gm / 160) * 2); if (!inv) harpoon(g, R(ap[0]), R(ap[1]), s); }
+    // the captain: braced on the chain, a jerk per heave, the last yank is a full swing, then victory
+    var an = 'windup', tk = 7;
+    TH.forEach(function (th) { var a = gm - th; if (a >= 0 && a < 200) { an = 'windup'; tk = Math.min(7, Math.floor(a / 28)); } });
+    if (gm >= 2180 && gm < 2430) { an = 'attack'; tk = Math.min(5, Math.floor((gm - 2180) / 45)); } else if (gm >= 2430 && gm < SLAM) { an = 'attack'; tk = 5; } else if (gm >= SLAM) { an = 'victory'; tk = Math.floor((gm - SLAM) / 100) % 12; }
+    var lean = 0; TH.forEach(function (th) { var a = gm - th; if (a >= 0 && a < 150) lean = -2; });
+    if (inv) K.drawFig(g, ME, L.hx, GY, { anim: an, tick: tk, fill: E.INK }); else K.drawFig(g, ME, L.hx + lean, GY, { anim: an, tick: tk, rim: ICE, rimDir: [[1, 0], [0, -1]] });
+    // the boarders (in the inverted frames they are pale holes in the black moon)
+    E.drawFoes(g, FOES, gm, GY, inv ? { fill: '#DDEBFF' } : { rim: ICE });
+    if (inv) E.inkBurst(g, mx, GY - 6, V ? 70 : 60, 14);
+    // moon rocks and their bursts
+    if (!inv) { HITS.forEach(function (h) { rock(g, h, gm); }); HITS.forEach(function (h) { E.blast(g, h.px, h.py, 1, gm - h.t, GY, C, h.i + 2); }); }
+    HITS.forEach(function (h) { var a = gm - h.t; if (a >= 0 && a < 34) E.tint(g, W, H, M, ICE2, 0.16); });
+    // the landing: a ring along the deck, rubble, dust
+    var la = gm - MEGA; if (la >= 0 && la < 900 && !inv) { var u = K.seg(la, 0, 700);
+      K.ell(g, mx, GY + 1, mr * (0.9 + 0.7 * K.eo(u)), 6 * (1 - u) + 2, la < 260 ? WHITE : ICE);
+      if (la < 460) { K.ring(g, mx, GY, mr * (0.7 + 1.1 * K.eo(la / 460)), 3, la < 200 ? WHITE : ICE, 0.3); K.ring(g, mx, GY - 2, mr * (0.4 + 0.9 * K.eo(la / 460)), 2, ICE2, 0.3); }
+      for (var k = 0; k < 34; k++) { var an2 = -Math.PI * (0.08 + K.hash(k, 3, 9) * 0.84), sp = 0.12 + K.hash(k, 4, 9) * 0.24, sx = mx + (K.hash(k, 5, 9) - 0.5) * mr * 1.6 + Math.cos(an2) * sp * la, sy = GY - 2 + Math.sin(an2) * sp * la + 0.00028 * la * la; if (sy > GY + 30) continue; var big = k % 4 === 0;
+        g.fillStyle = k % 3 === 0 ? TONE[3] : k % 3 === 1 ? ICE : '#8A5A34'; g.fillRect(R(sx), R(sy), big ? 3 : 2, big ? 3 : 2); }
+      if (la < 120) E.tint(g, W, H, M, ICE2, 0.3); }
+    if (!inv && mr > 58 && gm < MEGA) E.tint(g, W, H, M, ICE3, 0.14);
+    // twinkles on the cracked moon at the end
+    if (gm > 4000) { var tw = Math.floor(gm / 120) % 4; g.fillStyle = WHITE; g.fillRect(mx - mr - 5 - tw, my - 6, 3 + tw * 2, 1); g.fillRect(mx - mr - 4, my - 7 - tw, 1, 3 + tw * 2); g.fillRect(mx + mr + 3, my + 9, 3, 1); g.fillRect(mx + mr + 4, my + 8, 1, 3); }
+    g.restore();
+    if (zoom === 2 && gm > 2200) K.text(g, 'HEAVE!', W / 2 + sh[0], (V ? 70 : 34) + sh[1], V ? 40 : 34, WHITE, ICE, { ow: 2 });
+    if (zoom === 1) E.numbers(g, t, gm, W, H, V, sh, { hits: HITS, count: L.count, merge: [2700, 2900], slam: SLAM, slamReal: SLAM + 120, total: 999999, at: L.at, label: 'MOONFALL', c1: ICE, big: V ? 46 : 54 });
+    E.band(g, t, W, H, V, { a0: 240, a1: 1000, l1: 'MOONFALL!', one: 'MOONFALL!', c1: ICE, c2: '#1A2B5E', s1: 34 });
+  }
+  SKB.setup({ dur: DUR, render: render, boot: boot });
+})();
+</script></body></html>

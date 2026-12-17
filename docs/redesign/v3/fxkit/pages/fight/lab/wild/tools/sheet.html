@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet"><body style="margin:0;background:#000"><div id=h></div>
+<script src="../lib.js"></script><script src="../people.js"></script><script>
+var names=Object.keys(PEOPLE.defs), poses=Object.keys(PEOPLE.POSE);
+W.init(document.getElementById('h'),{update:function(){},render:function(g){g.fillStyle='#6f8fb0';g.fillRect(0,0,320,180);
+ var page=+(location.search.match(/p=(\d)/)||[0,0])[1];
+ if(page==0) names.forEach(function(n,i){PEOPLE.fig(g,PEOPLE.defs[n],PEOPLE.POSE.idle,24+i*38,80,{});PEOPLE.fig(g,PEOPLE.defs[n],PEOPLE.POSE.strike,24+i*38,160,{flip:i%2});});
+ else { var d=PEOPLE.defs[names[page-1]]; poses.forEach(function(p,i){PEOPLE.fig(g,d,PEOPLE.POSE[p],22+(i%9)*34,80+Math.floor(i/9)*85,{});}); }
+}});
+</script>

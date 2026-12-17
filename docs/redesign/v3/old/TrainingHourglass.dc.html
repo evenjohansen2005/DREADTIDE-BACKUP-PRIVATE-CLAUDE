@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training: the hourglass</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}.buy:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.96)}
+.card{transition:transform .2s cubic-bezier(.2,1.7,.4,1)}.card:hover{transform:translateY(-6px)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(var(--d));opacity:1}}
+@keyframes pour{to{background-position:0 16px}}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
+@keyframes floatUp{0%{transform:translateY(10px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(-70px) scale(1);opacity:0}}
+@keyframes drift{from{transform:translate(-30px,-10px)}to{transform:translate(30px,14px)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes pulseG{0%,100%{box-shadow:0 6px 0 #4A2C04,0 0 0 0 rgba(255,196,64,.6)}50%{box-shadow:0 6px 0 #4A2C04,0 0 0 16px rgba(255,196,64,0)}}
+</style>
+</helmet>
+<div onMouseMove="{{move}}" onMouseUp="{{focusUp}}" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: radial-gradient(1100px 760px at 26% 50%, #182C52 0%, #0C1424 55%, #05080F 100%); color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <div style="position: absolute; left: -60px; top: 60px; width: 760px; height: 600px; {{aura}}; animation: drift 24s ease-in-out infinite alternate"></div>
+  <div style="position: absolute; inset: 0; {{skyShift}}">
+    <sc-for list="{{sky}}" as="s" hint-placeholder-count="30"><div style="{{s.style}}"></div></sc-for>
+  </div>
+
+  <!-- header: the same power equation as the star chart -->
+  <div style="position: absolute; left: 28px; top: 12px; display: flex; flex-direction: column; animation: drop .45s cubic-bezier(.2,1.4,.4,1) both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #8FA3C6">TRAINING</span>
+    <h1 style="margin: 0; font-family: 'Luckiest Guy', cursive; font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: 1px; color: #FFC440; -webkit-text-stroke: 3px #2A1406; paint-order: stroke fill">THE HOURGLASS</h1>
+  </div>
+  <div style="position: absolute; left: 330px; top: 14px; display: flex; align-items: center; gap: 8px; animation: drop .45s cubic-bezier(.2,1.4,.4,1) .08s both">
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(10,18,34,.8); border: 1.5px solid rgba(120,150,200,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #8FA3C6">BUILD</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #DCE4F0">×6.20</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(40,28,6,.86); border: 1.5px solid #FFC440; {{trainChip}}"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #FFE7A0">TRAINING</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #FFC440">×{{trainText}}</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">×</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 14px; border-radius: 12px; background: rgba(10,18,34,.8); border: 1.5px solid rgba(120,150,200,.35)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #8FA3C6">LEGACY</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.1; color: #DCE4F0">×1.69</span></div>
+    <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">=</span>
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 5px 16px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,196,64,.26), rgba(255,196,64,.08)); border: 1.5px solid rgba(255,196,64,.7)"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #FFE7A0">YOUR POWER</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 22px; line-height: 1.05; color: #FFFFFF; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">×{{powerText}}</span></div>
+  </div>
+
+  <!-- ============ the hourglass: sand is training time, a full glass is one level ============ -->
+  <div style="position: absolute; left: 190px; top: 84px; width: 240px; text-align: center; animation: up .4s ease-out .15s both">
+    <span style="font-family: Michroma, sans-serif; font-size: 11px; letter-spacing: 4px; {{nameStyle}}">{{glassName}}</span>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1.1; color: #FFFFFF; -webkit-text-stroke: 2.5px #0A1222; paint-order: stroke fill; {{levelPop}}">LEVEL {{levelText}}</div>
+  </div>
+  <div style="position: absolute; left: 190px; top: 150px; width: 240px; height: 380px; {{glassShift}}">
+    <button aria-label="Hold the hourglass to focus and train faster" onMouseDown="{{focusDown}}" onTouchStart="{{focusDown}}" onTouchEnd="{{focusUp}}" style="position: absolute; inset: 0; background: transparent; border: 0; padding: 0; {{glassTurn}}">
+      <!-- frame -->
+      <span style="position: absolute; left: 0; top: 0; width: 240px; height: 18px; border-radius: 9px; background: linear-gradient(180deg, #FFE9A8, #FFC440 45%, #9A6414); box-shadow: 0 0 18px rgba(255,196,64,.45)"></span>
+      <span style="position: absolute; left: 0; bottom: 0; width: 240px; height: 18px; border-radius: 9px; background: linear-gradient(180deg, #FFE9A8, #FFC440 45%, #9A6414); box-shadow: 0 0 18px rgba(255,196,64,.45)"></span>
+      <span style="position: absolute; left: 16px; top: 18px; width: 6px; height: 344px; background: linear-gradient(90deg, #9A6414, #FFE9A8, #9A6414)"></span>
+      <span style="position: absolute; right: 16px; top: 18px; width: 6px; height: 344px; background: linear-gradient(90deg, #9A6414, #FFE9A8, #9A6414)"></span>
+      <!-- top bulb -->
+      <span style="position: absolute; left: 44px; top: 24px; width: 152px; height: 156px; clip-path: polygon(4% 0, 96% 0, 100% 26%, 90% 56%, 57% 100%, 43% 100%, 10% 56%, 0 26%); background: linear-gradient(105deg, rgba(190,230,255,.20), rgba(190,230,255,.06) 40%, rgba(190,230,255,.14))">
+        <span style="position: absolute; left: 0; right: 0; bottom: 0; {{sandTop}}"></span>
+        <span style="position: absolute; left: 14%; top: 6%; width: 9%; height: 46%; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); transform: rotate(8deg)"></span>
+      </span>
+      <!-- neck -->
+      <span style="position: absolute; left: 109px; top: 178px; width: 22px; height: 24px; background: rgba(190,230,255,.16)"></span>
+      <!-- bottom bulb -->
+      <span style="position: absolute; left: 44px; top: 200px; width: 152px; height: 156px; clip-path: polygon(43% 0, 57% 0, 90% 44%, 100% 74%, 96% 100%, 4% 100%, 0 74%, 10% 44%); background: linear-gradient(105deg, rgba(190,230,255,.20), rgba(190,230,255,.06) 40%, rgba(190,230,255,.14))">
+        <span style="position: absolute; left: 0; right: 0; bottom: 0; {{sandBottom}}"></span>
+        <span style="position: absolute; {{mound}}"></span>
+        <span style="position: absolute; left: 12%; top: 50%; width: 8%; height: 40%; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0)); transform: rotate(-10deg)"></span>
+      </span>
+      <!-- the stream and its grains -->
+      <span style="position: absolute; {{stream}}"></span>
+      <sc-for list="{{grains}}" as="g" hint-placeholder-count="6"><span style="{{g.style}}"></span></sc-for>
+    </button>
+    <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 20px; top: 90px; width: 200px; height: 200px; border-radius: 50%; border: 4px solid #FFFFFF; box-shadow: 0 0 40px #FFE07A; pointer-events: none; animation: ring .7s ease-out both"></div>
+    </sc-if>
+  </div>
+  <sc-for list="{{toasts}}" as="w" hint-placeholder-count="0"><div style="{{w.style}}">{{w.text}}</div></sc-for>
+  <div style="position: absolute; left: 150px; top: 536px; width: 320px; text-align: center; font-size: 12.5px; font-weight: 800; color: #8FA3C6">Hold the glass, or the button, to focus</div>
+
+  <!-- ============ what you are training, in plain words and your own numbers ============ -->
+  <div style="position: absolute; left: 600px; top: 92px; width: 654px; height: 448px; box-sizing: border-box; padding: 20px 24px; border-radius: 20px; background: linear-gradient(180deg, rgba(14,24,46,.88), rgba(9,15,30,.92)); border: 1.5px solid rgba(120,150,200,.38); box-shadow: 0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 12px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .25s both">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="{{chipStyle}}">TRAINING NOW</span>
+      <span style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 3px; color: #8FA3C6">{{realName}}</span>
+    </div>
+    <div>
+      <h2 style="margin: 0; font-family: 'Luckiest Guy', cursive; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: 1px; color: #FFE7A0; -webkit-text-stroke: 3px #2A1406; paint-order: stroke fill">{{plainTitle}}</h2>
+      <p style="margin: 4px 0 0; font-size: 14.5px; font-weight: 700; color: #A8B8D2">{{descText}}</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-radius: 14px; background: rgba(6,10,20,.55); border: 1px solid rgba(120,150,200,.22)">
+      <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 3px; color: #FFC440">THE NEXT LEVEL GIVES YOU</span>
+      <sc-for list="{{gains}}" as="n" hint-placeholder-count="2">
+        <div style="display: flex; align-items: baseline; gap: 12px">
+          <span style="width: 230px; font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 2.5px; color: #8FA3C6">{{n.label}}</span>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1; color: #FFC440; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill">{{n.now}}</span>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; color: #5F7397">→</span>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1; color: #7FE9F0; -webkit-text-stroke: 2px #0A1A2E; paint-order: stroke fill">{{n.next}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px; margin-top: auto">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 5px">
+        <span style="font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 3px; color: #8FA3C6">NEXT LEVEL IN</span>
+        <div style="display: flex; align-items: baseline; gap: 12px">
+          <span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 44px; line-height: 1; {{clockStyle}}">{{clockText}}</span>
+          <span style="font-size: 13.5px; font-weight: 800; {{paceStyle}}">{{paceText}}</span>
+        </div>
+        <div style="height: 8px; border-radius: 8px; background: rgba(255,255,255,.1); overflow: hidden"><div style="height: 100%; border-radius: 8px; {{barFill}}"></div></div>
+        <span style="font-size: 12.5px; font-weight: 700; color: #A8B8D2">It keeps training while you are away, at half speed.</span>
+      </div>
+      <button class="buy" aria-label="Hold to focus and train faster" onMouseDown="{{focusDown}}" onTouchStart="{{focusDown}}" onTouchEnd="{{focusUp}}" style="width: 236px; height: 86px; border-radius: 18px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; animation: pulseG 1.8s ease-in-out infinite">
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 30px; letter-spacing: 1.5px; color: #2A1406">HOLD TO FOCUS</span>
+        <span style="font-size: 12px; font-weight: 800; color: #5A3A08">trains 2.75 times faster</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ the rack: turn another glass to train something else ============ -->
+  <div style="position: absolute; left: 600px; top: 554px; display: flex; gap: 10px; animation: up .45s cubic-bezier(.2,1.4,.4,1) .4s both">
+    <sc-for list="{{rack}}" as="r" hint-placeholder-count="4">
+      <button class="card" aria-label="{{r.aria}}" onClick="{{r.pick}}" style="{{r.style}}">
+        <span style="position: relative; width: 26px; height: 44px; flex: none">
+          <span style="position: absolute; left: 0; top: 0; width: 26px; height: 4px; border-radius: 2px; background: #FFC440"></span>
+          <span style="position: absolute; left: 0; bottom: 0; width: 26px; height: 4px; border-radius: 2px; background: #FFC440"></span>
+          <span style="position: absolute; left: 3px; top: 5px; width: 20px; height: 17px; clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%); {{r.top}}"></span>
+          <span style="position: absolute; left: 3px; top: 22px; width: 20px; height: 17px; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); {{r.bottom}}"></span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0">
+          <span style="font-size: 13.5px; font-weight: 900; white-space: nowrap; {{r.nameStyle}}">{{r.name}}</span>
+          <span style="font-size: 11.5px; font-weight: 800; white-space: nowrap; {{r.subStyle}}">{{r.sub}}</span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+  <div style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 190px 50px rgba(0,0,0,.55)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.mx = 0; this.my = 0; this.sx = 0; this.sy = 0; this.seq = 0; this.focus = 0; this.focusT = 0; this.flip = -9999; this.pop = 0; this.toastList = []; this.lnExtra = 0; this.lnShown = 0;
+    this.hit = 1240; this.hp = 18400; this.crit = 27; this.dodge = 18;
+    var self = this;
+    // id, sky name, real name, plain title, what it is, sand colours, level, progress, seconds per level, per-axis gain, unlocked, lock text
+    this.list = [
+      { id: 'phy', name: 'BODY', real: 'PHYSICAL TRAINING', title: 'A STRONGER BODY', desc: 'The basics. Every level makes every hit harder and gives you more health.', c: ['#FFE9A8', '#FFC440', '#C98A1E'], level: 19, p: 0.42, secs: 18, ln: 0.0344, open: true },
+      { id: 'arm', name: 'ARMOR HAKI', real: 'ARMAMENT HAKI', title: 'HAKI THAT HARDENS YOUR HITS', desc: 'Coat your strikes in Haki: a lot more damage and a few more critical hits.', c: ['#FFB3B5', '#E83A40', '#8E1A22'], level: 11, p: 0.7, secs: 26, ln: 0.0291, open: true },
+      { id: 'obs', name: 'SIGHT HAKI', real: 'OBSERVATION HAKI', title: 'HAKI THAT SEES IT COMING', desc: 'Read the enemy: more of their attacks miss you.', c: ['#C9F7FA', '#28C8D2', '#12707A'], level: 10, p: 0.15, secs: 26, ln: 0, open: true },
+      { id: 'con', name: "KING'S HAKI", real: "CONQUEROR'S HAKI", title: 'THE HAKI OF KINGS', desc: 'The rarest Haki: big damage and health, and the enemy starts every fight shaken.', c: ['#E4D0FF', '#9B5CF6', '#4C1D95'], level: 0, p: 0, secs: 40, ln: 0.0721, open: false, lock: 'Opens at Body level 25' }
+    ];
+    this.sel = 'phy';
+    this.pick = {};
+    this.list.forEach(function (g) {
+      self.pick[g.id] = function () {
+        if (!g.open) { self.say(310, 260, g.lock, '#FF9A9D'); self.blip(120, 0.18, 'square', 0.05); self.forceUpdate(); return; }
+        if (self.sel === g.id) return;
+        self.sel = g.id; self.flip = self.now(); self.blip(260, 0.2, 'triangle', 0.06); self.blip(390, 0.25, 'sine', 0.04); self.forceUpdate();
+      };
+    });
+    var seed = 9, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, i;
+    this.sky = [];
+    for (i = 0; i < 80; i++) {
+      var d = (1 + rnd() * 2.2).toFixed(1);
+      this.sky.push({ style: 'position:absolute;left:' + Math.round(rnd() * 1280) + 'px;top:' + Math.round(rnd() * 640) + 'px;width:' + d + 'px;height:' + d + 'px;border-radius:50%;background:#DCE8FF;animation:tw ' + (2 + rnd() * 4).toFixed(1) + 's ease-in-out ' + (rnd() * 3).toFixed(1) + 's infinite alternate' });
+    }
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) {
+      return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 4 ? '#FFC440' : '#A8B8D2') };
+    });
+    this.onMove = function (e) { var r = e.currentTarget.getBoundingClientRect(); self.mx = ((e.clientX - r.left) / r.width - 0.5) * 2; self.my = ((e.clientY - r.top) / r.height - 0.5) * 2; };
+    this.onFocusDown = function (e) { if (e && e.preventDefault) e.preventDefault(); self.focus = 1; self.blip(440, 0.1, 'sine', 0.05); };
+    this.onFocusUp = function () { self.focus = 0; };
+  }
+  now() { return performance.now() - (this.t0 || performance.now()); }
+  cur() { var s = this.sel; return this.list.filter(function (g) { return g.id === s; })[0]; }
+  say(x, y, text, color) { this.toastList.push({ id: ++this.seq, x: x, y: y, text: text, color: color || '#FFE07A', t: this.now() }); }
+  blip(freq, dur, type, vol) {
+    if (this.props.sound === false) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      this.ac = this.ac || new AC();
+      var o = this.ac.createOscillator(), g = this.ac.createGain(), n = this.ac.currentTime;
+      o.type = type; o.frequency.setValueAtTime(freq, n);
+      g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+      o.connect(g); g.connect(this.ac.destination); o.start(n); o.stop(n + dur);
+    } catch (err) {}
+  }
+  levelUp(g) {
+    g.level++; g.secs *= 1.05; this.flip = this.now(); this.pop = 1; this.lnExtra += g.ln;
+    if (g.id === 'phy') { this.hit *= 1.04; this.hp *= 1.03; if (g.level >= 25) { var k = this.list[3]; if (!k.open) { k.open = true; this.say(310, 200, "KING'S HAKI UNLOCKED", '#E4D0FF'); } } }
+    if (g.id === 'arm') { this.hit *= 1.06; this.crit += 0.5; }
+    if (g.id === 'obs') this.dodge += 1;
+    if (g.id === 'con') { this.hit *= 1.10; this.hp *= 1.05; }
+    this.say(310, 300, '+1 LEVEL', '#FFFFFF');
+    this.blip(784, 0.35, 'triangle', 0.07); this.blip(1175, 0.45, 'triangle', 0.06); this.blip(1568, 0.5, 'sine', 0.05);
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.t0 = performance.now(); this.last = 0;
+    this.iv = setInterval(function () {
+      var t = self.now(), dt = Math.min(0.1, (t - self.last) / 1000); self.last = t;
+      self.sx += (self.mx - self.sx) * 0.12; self.sy += (self.my - self.sy) * 0.12;
+      self.focusT += (self.focus - self.focusT) * 0.2; self.pop *= 0.9;
+      var g = self.cur();
+      if (t - self.flip > 620) { g.p += dt * (1 + 1.75 * self.focusT) / g.secs; if (g.p >= 1) { g.p -= 1; self.levelUp(g); } }
+      self.toastList = self.toastList.filter(function (b) { return t - b.t < 1100; });
+      self.setState({ t: t });
+    }, 33);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    this.setup();
+    var self = this, st = this.state || {}, t = st.t || 0, g = this.cur(), i;
+    var big = function (x) { return x >= 1000 ? Math.round(x).toLocaleString('en-US') : x % 1 ? x.toFixed(1) : String(x); };
+    var flipT = Math.min(1, (t - this.flip) / 600), ease = flipT < 0.5 ? 4 * flipT * flipT * flipT : 1 - Math.pow(-2 * flipT + 2, 3) / 2;
+    var turning = flipT < 1, p = Math.max(0, Math.min(1, g.p));
+    var sand = 'background:linear-gradient(180deg,' + g.c[0] + ',' + g.c[1] + ' 40%,' + g.c[2] + ')';
+    var pileTop = 356 - 156 * (0.06 + 0.86 * p);
+    var grains = [];
+    if (!turning) for (i = 0; i < 7; i++) grains.push({ style: 'position:absolute;left:' + (117 + (i * 37) % 7) + 'px;top:182px;width:' + (3 + i % 2) + 'px;height:' + (3 + i % 2) + 'px;border-radius:50%;background:' + g.c[0] + ';--d:' + Math.max(8, pileTop - 186).toFixed(0) + 'px;animation:fall ' + (0.5 / (1 + 1.2 * this.focusT)).toFixed(2) + 's linear ' + (i * 0.09).toFixed(2) + 's infinite' });
+    var gains = [];
+    if (g.id === 'phy') gains = [{ label: 'YOUR BASIC HIT', now: big(this.hit), next: big(this.hit * 1.04) }, { label: 'YOUR HEALTH', now: big(this.hp), next: big(this.hp * 1.03) }];
+    if (g.id === 'arm') gains = [{ label: 'YOUR BASIC HIT', now: big(this.hit), next: big(this.hit * 1.06) }, { label: 'HITS THAT ARE CRITICAL', now: big(this.crit) + '%', next: big(this.crit + 0.5) + '%' }];
+    if (g.id === 'obs') gains = [{ label: 'ENEMY HITS THAT MISS YOU', now: big(this.dodge) + '%', next: big(this.dodge + 1) + '%' }];
+    if (g.id === 'con') gains = [{ label: 'YOUR BASIC HIT', now: big(this.hit), next: big(this.hit * 1.10) }, { label: 'YOUR HEALTH', now: big(this.hp), next: big(this.hp * 1.05) }];
+    var speed = 1 + 1.75 * this.focusT, left = Math.max(0, Math.ceil((1 - p) * g.secs / speed));
+    this.lnShown += (this.lnExtra - this.lnShown) * 0.14;
+    var train = 23.7 * Math.exp(this.lnShown), num = function (v) { return v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 100 ? v.toFixed(0) : v.toFixed(1); };
+    var rack = this.list.map(function (r) {
+      var on = r.id === self.sel, rp = Math.max(0, Math.min(1, r.p)), col = r.open ? r.c[1] : '#51607F';
+      return { pick: self.pick[r.id], name: r.name, aria: r.real + (r.open ? ', level ' + r.level : ', locked'), sub: r.open ? (on ? 'Training now · Lv ' + r.level : 'Level ' + r.level + ' · paused') : r.lock,
+        style: 'width:154px;height:72px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:14px;background:' + (on ? 'rgba(40,28,6,.9)' : 'rgba(12,22,42,.86)') + ';border:' + (on ? '2px solid ' + r.c[1] : '1.5px solid rgba(120,150,200,.3)') + (on ? ';box-shadow:0 0 22px ' + r.c[1] + '66' : '') + (r.open ? '' : ';opacity:.72'),
+        top: 'background:linear-gradient(180deg,rgba(190,230,255,.14) ' + (rp * 100).toFixed(0) + '%,' + col + ' ' + (rp * 100).toFixed(0) + '%)',
+        bottom: 'background:linear-gradient(0deg,' + col + ' ' + (rp * 100).toFixed(0) + '%,rgba(190,230,255,.14) ' + (rp * 100).toFixed(0) + '%)',
+        nameStyle: 'color:' + (r.open ? '#FFFFFF' : '#8FA3C6'), subStyle: 'color:' + (on ? r.c[0] : r.open ? '#A8B8D2' : '#FF9A9D') };
+    });
+    var toasts = this.toastList.map(function (b) { return { text: b.text, style: 'position:absolute;left:' + (b.x - 170) + 'px;top:' + b.y + 'px;width:340px;text-align:center;pointer-events:none;font-family:Luckiest Guy,cursive;font-size:26px;color:' + b.color + ';-webkit-text-stroke:2.5px #0A1222;paint-order:stroke fill;animation:floatUp 1.05s ease-out both' }; });
+    var shake = this.focusT * 2.2;
+    return {
+      move: this.onMove, focusDown: this.onFocusDown, focusUp: this.onFocusUp,
+      sky: this.sky, tabs: this.tabs, grains: grains, gains: gains, rack: rack, toasts: toasts,
+      skyShift: 'transform:translate(' + (-this.sx * 12).toFixed(1) + 'px,' + (-this.sy * 8).toFixed(1) + 'px)',
+      aura: 'background:radial-gradient(closest-side,' + g.c[1] + '33,' + g.c[1] + '00)',
+      glassShift: 'transform:translate(' + (this.sx * 8 + Math.sin(t * 0.08) * shake).toFixed(1) + 'px,' + (this.sy * 5 + Math.cos(t * 0.11) * shake).toFixed(1) + 'px)',
+      glassTurn: 'transform:rotate(' + (turning ? (180 * ease).toFixed(1) : '0') + 'deg);transform-origin:50% 50%;filter:drop-shadow(0 0 ' + (10 + 26 * this.focusT).toFixed(0) + 'px ' + g.c[1] + (this.focusT > 0.05 ? 'CC' : '66') + ')',
+      sandTop: turning ? 'height:0' : sand + ';height:' + ((1 - p) * 94).toFixed(1) + '%',
+      sandBottom: sand + ';height:' + (turning ? 94 : (6 + 86 * p)).toFixed(1) + '%',
+      mound: turning ? 'display:none' : 'left:32%;width:36%;height:9%;bottom:' + (6 + 86 * p).toFixed(1) + '%;clip-path:polygon(0 100%,50% 0,100% 100%);background:' + g.c[0],
+      stream: turning ? 'display:none' : 'left:' + (119 - this.focusT).toFixed(1) + 'px;top:180px;width:' + (3 + 3 * this.focusT).toFixed(1) + 'px;height:' + Math.max(0, pileTop - 180).toFixed(0) + 'px;background:repeating-linear-gradient(180deg,' + g.c[0] + ' 0 6px,' + g.c[1] + ' 6px 16px);animation:pour ' + (0.3 / (1 + 1.5 * this.focusT)).toFixed(2) + 's linear infinite',
+      flash: t - this.flip < 700 && t > 800,
+      glassName: g.real, nameStyle: 'color:' + g.c[0], levelText: String(g.level), levelPop: 'transform:scale(' + (1 + 0.35 * this.pop).toFixed(3) + ')',
+      realName: g.real, plainTitle: g.title, descText: g.desc,
+      chipStyle: 'padding:4px 12px;border-radius:6px;font-size:12px;font-weight:900;letter-spacing:1.5px;background:' + g.c[1] + ';color:' + (g.id === 'phy' || g.id === 'obs' ? '#10131C' : '#FFFFFF'),
+      clockText: Math.floor(left / 60) + ':' + (left % 60 < 10 ? '0' : '') + (left % 60), clockStyle: 'color:' + (this.focusT > 0.3 ? '#FFE07A' : '#FFFFFF') + ';text-shadow:0 0 ' + (18 * this.focusT).toFixed(0) + 'px #FFC440',
+      paceText: this.focusT > 0.3 ? 'FOCUSED: 2.75 times faster' : 'training by itself', paceStyle: 'color:' + (this.focusT > 0.3 ? '#FFE07A' : '#A8B8D2'),
+      barFill: 'width:' + (p * 100).toFixed(1) + '%;background:linear-gradient(90deg,' + g.c[2] + ',' + g.c[0] + ');box-shadow:0 0 10px ' + g.c[1],
+      trainText: num(train), powerText: num(6.2 * 1.69 * train),
+      trainChip: 'transform:scale(' + (1 + 0.14 * this.pop).toFixed(3) + ');box-shadow:0 0 ' + (30 * this.pop).toFixed(0) + 'px rgba(255,196,64,.9)'
+    };
+  }
+}
+</script>
+</body>
+</html>

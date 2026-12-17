@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>STORYBOARDS: chest TYPE, RARITY, GRADE (brief 100)</title>
+<meta name="viewport" content="width=1400">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#0B0A14;color:#F4ECD8;font-family:'Jersey 25',monospace}
+#tabs{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:6px 8px;background:#0B0A14}
+#tabs button{font:inherit;font-size:22px;padding:2px 12px;background:#1A1830;color:#F4ECD8;border:3px solid #05030A;cursor:pointer}
+#tabs button.on{background:#FFC440;color:#3A1A02}
+#tabs span{font-size:18px;color:#8A84A6;align-self:center;margin-left:12px}
+canvas.sheet{display:block;margin:0 auto 16px;cursor:zoom-in}
+#full{position:fixed;inset:0;background:rgba(5,3,10,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:5}
+#full canvas{width:1280px;height:720px;image-rendering:pixelated}
+#full div{font-size:24px;margin-top:6px}
+</style></head><body>
+<div id="tabs"><button data-s="type" class="on">CHEST TYPE</button><button data-s="rarity">RARITY</button><button data-s="grade">GRADE F-S</button><button data-s="all">ALL</button><span>still key frames only. Click a frame to see it at 1280 x 720. Esc closes.</span></div>
+<div id="sheets"></div>
+<div id="full"><canvas id="fullc" width="1280" height="720"></canvas><div id="fullcap"></div></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script>
+<script src="../swarm/m4-weapons/base.js"></script><script src="../swarm/m4-weapons/weapons.js"></script><script src="../swarm/m4-weapons/arts.js"></script>
+<script src="boards.js"></script>
+</body></html>

@@ -1,0 +1,86 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "layerAt100ms": true,
+   "pausedLook": true,
+   "isFishing": true,
+   "frameErrors": [],
+   "castState": "CASTING",
+   "backRect": {
+    "x": 228,
+    "y": 96,
+    "w": 184,
+    "h": 40
+   },
+   "under": [
+    "world"
+   ],
+   "closedAt100ms": true,
+   "fightRuns": true,
+   "fightLit": true,
+   "pausedAfter": false,
+   "fishSound": "frame removed",
+   "frameHidden": "removed"
+  },
+  {
+   "round": 2,
+   "layerAt100ms": true,
+   "pausedLook": true,
+   "isFishing": true,
+   "frameErrors": [],
+   "closedAt100ms": true,
+   "fightRuns": true,
+   "fightLit": true,
+   "pausedAfter": false,
+   "fishSound": "frame removed",
+   "frameHidden": "removed"
+  },
+  {
+   "round": 3,
+   "layerAt100ms": true,
+   "pausedLook": true,
+   "isFishing": true,
+   "frameErrors": [],
+   "closedAt100ms": true,
+   "fightRuns": true,
+   "fightLit": true,
+   "pausedAfter": false,
+   "fishSound": "frame removed",
+   "frameHidden": "removed"
+  }
+ ],
+ "tab": {
+  "text": "FISHING",
+  "locked": false,
+  "pad": false
+ },
+ "ownDockCloses": true,
+ "frameAfterOwnDock": "removed",
+ "fps": 20.5,
+ "main": {
+  "pageerror": 0,
+  "console": 0,
+  "failed": 0,
+  "list": {
+   "pageerror": [],
+   "console": [],
+   "failed": []
+  }
+ },
+ "fish": {
+  "console": 4,
+  "failed": 0,
+  "list": {
+   "pageerror": [],
+   "console": [
+    "Permissions policy violation: fullscreen is not allowed in this document. @ http://127.0.0.1:8765/fxkit/sea/out/sea.js",
+    "Permissions policy violation: fullscreen is not allowed in this document. @ http://127.0.0.1:8765/fxkit/sea/out/sea.js",
+    "Permissions policy violation: fullscreen is not allowed in this document. @ http://127.0.0.1:8765/fxkit/sea/out/sea.js",
+    "Permissions policy violation: fullscreen is not allowed in this document. @ http://127.0.0.1:8765/fxkit/sea/out/sea.js"
+   ],
+   "failed": []
+  }
+ },
+ "files": 93
+}

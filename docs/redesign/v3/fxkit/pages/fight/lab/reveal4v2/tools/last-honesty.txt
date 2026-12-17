@@ -1,0 +1,14 @@
+OK  type 0: step to rarity 1: resolves at 4940 ms (other plan 4940), first different frame at 4950 ms, 321 frames compared
+OK  type 0: step to rarity 2: resolves at 6822 ms (other plan 6822), first different frame at 6833 ms, 434 frames compared
+OK  type 1: step to rarity 3: resolves at 10066 ms (other plan 10066), first different frame at 10067 ms, 628 frames compared
+OK  type 2: step to rarity 4: resolves at 12840 ms (other plan 12840), first different frame at 12850 ms, 795 frames compared
+OK  type 3: step to rarity 5: resolves at 18716 ms (other plan 18716), first different frame at 18717 ms, 1147 frames compared
+OK  type 4: step to rarity 6: resolves at 24940 ms (other plan 24940), first different frame at 24950 ms, 1521 frames compared
+OK  type 5: step to rarity 5: resolves at 16880 ms (other plan 16880), first different frame at 16883 ms, 1037 frames compared
+OK  type 5: step to rarity 6: resolves at 22590 ms (other plan 22590), first different frame at 22600 ms, 1380 frames compared
+OK  type 0 rarity 0: temper step to grade 1: resolves at 7623 ms (other plan 7623), first different frame at 7633 ms, 482 frames compared
+OK  type 1 rarity 2: temper step to grade 3: resolves at 13650 ms (other plan 13650), first different frame at 13650 ms, 843 frames compared
+OK  type 5 rarity 5: temper step to grade 5: resolves at 27898 ms (other plan 27898), first different frame at 27900 ms, 1698 frames compared
+OK  type 5 rarity 6: temper step to grade 6: resolves at 37716 ms (other plan 37716), first different frame at 37717 ms, 2287 frames compared
+OK  variant GILDED vs none (LEGENDARY): resolves at 20536 ms (other plan 20536), first different frame at none, 1257 frames compared
+pairs 13 bad 0 errors 0 []

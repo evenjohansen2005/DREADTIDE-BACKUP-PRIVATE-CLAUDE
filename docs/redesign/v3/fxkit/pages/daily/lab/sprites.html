@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DAILY close-ups</title>
+<style>body{margin:0;background:#E4C490;font:20px monospace;color:#1E1430}#w{display:flex;flex-wrap:wrap;gap:14px;padding:14px;align-items:flex-end}.c{text-align:center}canvas{image-rendering:pixelated;display:block;margin:0 auto 4px}.sea{background:#386C98;padding:8px}</style></head><body><div id="w"></div>
+<script src="../daily.js"></script><script>
+/* every sprite of the page ENLARGED (x6; the whale x3), one frame at a time (PLAYBOOK 31). ?only=cont|whale|small */
+var A=PAGE_DAILY.test.art(),w=document.getElementById('w'),only=(/only=(\w+)/.exec(location.search)||[])[1];
+function add(c,n,z,sea){var d=document.createElement('div');d.className='c'+(sea?' sea':'');var k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);k.style.width=c.width*z+'px';k.style.height=c.height*z+'px';d.appendChild(k);d.appendChild(document.createTextNode(n));w.appendChild(d);}
+var N=['BOTTLE','BARREL','CLAM','CRATE','CHEST','CANNON'];
+if(!only||only==='cont'){A.cont.forEach(function(f,i){f.forEach(function(c,j){add(c,N[i]+' '+j,6)})});A.royal.forEach(function(c,j){add(c,'ROYAL '+j,6)});add(A.crowned[0],'CROWNED',6);}
+if(!only||only==='whale'){[-60,-30,0,30,60].forEach(function(a){add(A.whale[a],'WHALE '+a,3,1)});A.head.forEach(function(c,j){add(c,'HEAD eye '+j,6,1)});add(A.shellBig,'SHELL',4,1);add(A.flipper,'FLIPPER',6,1);add(A.island,'ISLAND',4,1);}
+if(!only||only==='small'){A.turtle.forEach(function(c,j){add(c,'TURTLE '+j,8,1)});A.crab.forEach(function(c,j){add(c,'CRAB '+j,8)});A.gull.forEach(function(c,j){add(c,'GULL '+j,8,1)});add(A.gullS,'GULL SIT',8,1);A.shell.concat(A.shellQ,[A.task[0]]).forEach(function(c,j){add(c,'SHELL '+j,8)});A.glass.forEach(function(c,j){add(c,'GLASS '+j,6)});add(A.log,'LOG',4);A.rock.forEach(function(c,j){add(c,'ROCK '+j,6,1)});
+ ['beli','rolls','gems','pearls','crown'].forEach(function(k){add(A.icon[k],k,8)});A.flame('#46D9C6').concat(A.flame('#46D9C6',1),A.flame('#46D9C6',0,1)).forEach(function(c,j){add(c,'FLAME',10,1)});add(A.sun,'SUN',4,1);A.cloud.forEach(function(c){add(c,'CLOUD',4,1)});}
+window.READY=1;</script></body></html>

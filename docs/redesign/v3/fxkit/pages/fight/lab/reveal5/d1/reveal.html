@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE CHEST REVEAL: D1 THE BLUEPRINT (brief 140)</title>
+<meta name="viewport" content="width=1280">
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#0B0A14;overflow:hidden;font-family:'Jersey 25',monospace;color:#F4ECD8}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:812px;transform-origin:0 0}
+#view{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;cursor:pointer;background:#000}
+#bar{position:absolute;left:0;right:0;top:720px;height:92px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;justify-content:center;padding:4px 6px;box-sizing:border-box;background:#0B0A14}
+#bar button{font:inherit;font-size:18px;line-height:1;padding:3px 7px 4px;background:#1A1830;color:#F4ECD8;border:2px solid #0B0A14;box-shadow:inset 0 -3px #0E0C1C,inset 0 2px #34305A;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#F4ECD8;color:#140C1C;box-shadow:inset 0 -3px #B8AC94}
+#bar .lab{font-size:16px;color:#8A84A0;padding:4px 2px 0 6px}
+#loading{position:absolute;left:0;top:330px;width:1280px;text-align:center;font-size:40px}
+#info{position:absolute;right:8px;top:790px;font-size:16px;color:#6A6488;pointer-events:none}
+</style></head><body>
+<div id="stage"><canvas id="view" width="1280" height="720"></canvas><div id="loading">LOADING THE REVEAL</div><div id="info"></div>
+<div id="bar">
+ <span class="lab">PATH</span><button class="p" data-p="1">1 REGULAR</button><button class="p" data-p="2">2 GOLD RARE</button><button class="p" data-p="3">3 DIAMOND EPIC</button><button class="p" data-p="4">4 THUNDER LEG</button><button class="p" data-p="5">5 KRAKEN MYTH</button><button class="p" data-p="6">6 CALAMITY</button><button class="p" data-p="7">7 REG-&gt;MYTH</button>
+ <span class="lab">SKIP</span><button id="skip">TO RESULT</button><button id="replay">REPLAY</button>
+ <span class="lab">TROPHY</span><button class="tr" data-v="1">1 IN N ON</button><button class="tr" data-v="0">OFF</button>
+ <span class="lab">TAPS</span><button class="tp" data-v="demo">DEMO HAND</button><button class="tp" data-v="auto">AUTO 1.2 s</button>
+ <br style="flex-basis:100%;height:0">
+ <span class="lab">CHEST</span><button class="ty" data-v="REGULAR">REGULAR</button><button class="ty" data-v="GOLD">GOLD</button><button class="ty" data-v="DIAMOND">DIAMOND</button><button class="ty" data-v="RUBY">RUBY</button><button class="ty" data-v="DEEPSEA">DEEP-SEA</button><button class="ty" data-v="KRAKEN">KRAKEN'S</button>
+ <span class="lab">RARITY</span><button class="ra" data-v="0">C</button><button class="ra" data-v="1">U</button><button class="ra" data-v="2">R</button><button class="ra" data-v="3">E</button><button class="ra" data-v="4">L</button><button class="ra" data-v="5">M</button><button class="ra" data-v="6">CAL</button>
+ <span class="lab">GRADE</span><button class="gr" data-v="F">F</button><button class="gr" data-v="E">E</button><button class="gr" data-v="D">D</button><button class="gr" data-v="C">C</button><button class="gr" data-v="B">B</button><button class="gr" data-v="A">A</button><button class="gr" data-v="S">S</button>
+ <button id="thunder">+THUNDER</button><button id="go">PLAY THIS</button>
+</div></div>
+<canvas id="lab" width="1280" height="720" style="display:none"></canvas>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/812);s.style.transform='translate('+(-640*k)+'px,'+(-406*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../../shared/state.js"></script><script src="../../../../shared/people.js"></script>
+<script src="../../dojo/engine.js"></script><script src="../../dojo/labclips.js"></script><script src="../../dojo/clips.js"></script><script src="../../dojo/clips2.js"></script><script src="../../dojo/skills.js"></script>
+<script src="../../swarm/m4-weapons/base.js"></script><script src="../../swarm/m4-weapons/weapons.js"></script><script src="../../swarm/m4-weapons/arts.js"></script>
+<script src="../../swarm/m4-weapons/items_a.js"></script><script src="../../swarm/m4-weapons/items_b.js"></script><script src="../../swarm/m4-weapons/items_c.js"></script><script src="../../swarm/m4-weapons/items_d.js"></script>
+<script src="kit/util.js"></script><script src="kit/timeline.js"></script><script src="kit/cam.js"></script><script src="kit/zone.js"></script><script src="kit/chest.js"></script>
+<script src="kit/art.js"></script><script src="kit/seals.js"></script><script src="kit/fx.js"></script><script src="kit/actors.js"></script><script src="kit/counter.js"></script>
+<script src="kit/words.js"></script><script src="kit/cutin.js"></script><script src="kit/transitions.js"></script><script src="kit/afterglow.js"></script><script src="kit/hero.js"></script>
+<script src="reveal.js"></script>
+<script>(function(){
+  var sel={type:null,rarity:null,grade:null,thunder:false};
+  function mark(){document.querySelectorAll('#bar .p').forEach(function(b){b.classList.toggle('on',+b.dataset.p===REVEAL.opts.path&&!sel.custom);});
+    document.querySelectorAll('#bar .tr').forEach(function(b){b.classList.toggle('on',+b.dataset.v===REVEAL.opts.trophy);});
+    document.querySelectorAll('#bar .tp').forEach(function(b){b.classList.toggle('on',b.dataset.v===REVEAL.opts.tap);});
+    document.querySelectorAll('#bar .ty').forEach(function(b){b.classList.toggle('on',b.dataset.v===sel.type);});
+    document.querySelectorAll('#bar .ra').forEach(function(b){b.classList.toggle('on',+b.dataset.v===sel.rarity);});
+    document.querySelectorAll('#bar .gr').forEach(function(b){b.classList.toggle('on',b.dataset.v===sel.grade);});
+    document.getElementById('thunder').classList.toggle('on',sel.thunder);}
+  window.onRevealPlay=function(o,tl){document.getElementById('info').textContent=(sel.custom?'CUSTOM':'PATH '+REVEAL.opts.path)+'  '+o.type+'  seals '+o.seals.join(',')+'  '+o.grade+'  '+(tl.T/1000).toFixed(1)+' s';mark();};
+  document.querySelectorAll('#bar .p').forEach(function(b){b.onclick=function(){sel.custom=false;REVEAL.play({path:+b.dataset.p});};});
+  document.querySelectorAll('#bar .tr').forEach(function(b){b.onclick=function(){REVEAL.opts.trophy=+b.dataset.v;mark();};});
+  document.querySelectorAll('#bar .tp').forEach(function(b){b.onclick=function(){REVEAL.play({path:REVEAL.opts.path,tap:b.dataset.v});};});
+  document.querySelectorAll('#bar .ty').forEach(function(b){b.onclick=function(){sel.type=b.dataset.v;mark();};});
+  document.querySelectorAll('#bar .ra').forEach(function(b){b.onclick=function(){sel.rarity=+b.dataset.v;mark();};});
+  document.querySelectorAll('#bar .gr').forEach(function(b){b.onclick=function(){sel.grade=b.dataset.v;mark();};});
+  document.getElementById('thunder').onclick=function(){sel.thunder=!sel.thunder;mark();};
+  document.getElementById('go').onclick=function(){sel.custom=true;var o={type:sel.type||'GOLD',rarity:sel.rarity===null?2:sel.rarity,grade:sel.grade||'B',event:sel.thunder?'thunder':null};REVEAL.play(o);};
+  document.getElementById('skip').onclick=function(){REVEAL.skip();};
+  document.getElementById('replay').onclick=function(){if(sel.custom)document.getElementById('go').onclick();else REVEAL.play({path:REVEAL.opts.path});};
+})();</script>
+</body></html>

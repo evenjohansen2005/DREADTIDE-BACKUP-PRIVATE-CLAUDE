@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LEADERBOARDS (mock data)</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#0A0608;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}</style></head><body>
+<div id="stage"></div>
+<script src="../shared/state.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/people.js"></script>
+<script src="ranks.js"></script>
+<script>
+/* RANKS inside the game shell. ALL DATA IS MOCK. Address switches:
+   ?board=deep|drop|hit|bounty|boss|catch|crew   ?scope=server|friends|global   ?period=week|all   ?f2p=1   ?me=1 (scroll to your row)   ?fast=1 (robots: no waits)   ?noshell=1   ?fresh=1 (the demo player, no save) */
+(function () {
+  var q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = v; });
+  function go() { PEOPLE.ready(function () {
+    PAGE_RANKS.test.fast = !!q.fast;
+    PAGE_RANKS.open(document.getElementById('stage'), { noshell: !!q.noshell, fresh: !!q.fresh, me: !!q.me, set: { board: q.board, scope: q.scope, period: q.period, f2p: q.f2p ? true : undefined } });
+    if (q.noshell) { var s = document.getElementById('stage'), f = function () { var k = Math.min(innerWidth / 1280, innerHeight / 720); s.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; }; addEventListener('resize', f); f(); }
+    window.READY = true; }); }
+  if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go();
+})();
+</script></body></html>

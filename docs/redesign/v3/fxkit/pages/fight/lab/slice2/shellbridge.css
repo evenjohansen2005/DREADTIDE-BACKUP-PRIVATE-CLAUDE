@@ -1,0 +1,18 @@
+/* brief 281 P2 (ONE GAME): the fight page inside the game shell (pages/shared/shell.js). Only rules for html.has-shell; with ?noshell=1 nothing here applies.
+   The shell's dock (644-720, the same six tabs as every page) replaces the fight's own dock. Nothing else of the fight moves. */
+.has-shell #hud .h-dock { display: none !important; }                      /* the fight's own dock (HOME FIGHT FISHING REROLLS TRAIN MORE) */
+.has-shell #hud .x-set { display: none !important; }                       /* the fight's own Settings box: the gear opens the shell's Settings (ONE Settings) */
+.has-shell #stage.x-fishing .x-fish { display: none !important; }          /* the fishing layer is gone: the FISHING tab goes to the page */
+/* The shell sits UNDER the fight's HUD (z 50) and under the defeat screen (z 60), exactly where the old dock was, so CLAIM and the defeat screen cover it as before.
+   It is lifted above everything only while the MORE map, Settings or the page wipe is showing (class sf-up, set by shellbridge.js). */
+.has-shell #stage > .sh { z-index: 40; }
+.has-shell #stage > .sh.sf-up { z-index: 9000; }
+/* the chest reveal: the HUD leaves on CLAIM and comes back on EQUIP NOW / KEEP (chest2.css); the dock leaves and returns with it */
+.has-shell #stage > .sh .sh-dock { transition: transform .32s steps(8), opacity .32s steps(8); }
+.has-shell #stage > .sh.sf-out .sh-dock { transform: translateY(250px); opacity: 0; pointer-events: none; }
+/* CLAIM stood on the old dock's FIGHT tab (second place). FIGHT is the first tab now: CLAIM moves over it, and that tab hides while CLAIM is up. */
+.has-shell #c2-claim { left: 2px; }
+.has-shell #stage > .sh.sf-claim .sh-tab[data-p="fight"] { visibility: hidden; }
+/* on the first tab CLAIM stands under the captain's HP bar: a little lower and shorter than on the old dock, so the HP number stays readable */
+.has-shell #c2-claim { top: 634px; height: 86px; }
+.has-shell #c2-claim .c2-cf { height: 80px; }

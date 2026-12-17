@@ -1,0 +1,6 @@
+A09: length 8.8 s; loudness I:         -15.3 LUFS Peak:       -1.4 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.12- 1.94 s: The sea gave me 26 million luck.
+ 1.96- 5.88 s: [glass shattering]
+ 5.98- 6.70 s: I was fishing.
+ 7.38- 8.74 s: Dread Tide coming soon.

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew in Blender review</title>
+<meta name="claude:search" content="A status report on making new crew characters in Blender for a pirate game: what was tried and rejected, what was learned about Blender, measured render speeds, the plan with four checkpoints, three style options and three questions for the owner. A long page of text with a few pictures.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* a ship's logbook: paper, ink, brass for what needs an answer, coral for what failed, sea for what works; one reading column */
+  --paper:#f6f1e6; --card:#fffaf0; --ink:#1c2233; --soft:#55607a; --brass:#9a6a12; --fail:#b3402f; --good:#17705c; --line:#d9cfba;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Source Sans 3','Segoe UI',system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#121827;--card:#1a2236;--ink:#eef1f7;--soft:#a9b4cc;--brass:#ffc85a;--fail:#ff8b78;--good:#62dcc0;--line:#2c3854;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121827;--card:#1a2236;--ink:#eef1f7;--soft:#a9b4cc;--brass:#ffc85a;--fail:#ff8b78;--good:#62dcc0;--line:#2c3854;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--body)}
+main{max-width:760px;margin:0 auto;padding:36px 18px 80px;display:flex;flex-direction:column;gap:38px}
+h1{font:800 38px/1.08 var(--display);margin:0;text-wrap:balance}
+h2{font:800 25px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 18px/1.25 var(--display);margin:0 0 4px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
+.lead{font-size:19px;color:var(--soft)}
+.status{border-left:5px solid var(--brass);background:var(--card);padding:14px 18px;border-radius:0 10px 10px 0}
+.status b{color:var(--brass)}
+figure{margin:0 0 12px}img{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:6px}
+.two{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.tag{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.06em;padding:5px 8px;border-radius:5px;border:1.5px solid currentColor;margin-right:6px}
+.fail{color:var(--fail)}.good{color:var(--good)}.ask{color:var(--brass)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600}
+td.n{white-space:nowrap;font-weight:700}
+.opts{display:grid;gap:12px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.opt .k{font:800 22px/1 var(--display);color:var(--brass);margin-right:8px}
+a{color:var(--brass);font-weight:600}a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.q{background:var(--card);border:2px solid var(--brass);border-radius:12px;padding:16px 18px}
+.q ol{margin:0}
+</style></head><body><main>
+
+<header>
+  <h1>New crew in Blender: where we are</h1>
+  <p class="lead">Written 13 December for you to read after the disconnect. Nothing is being modelled right now.</p>
+  <div class="status"><b>Waiting on you.</b> Three answers at the bottom of this page start the next step. Until then no model gets made.</div>
+</header>
+
+<section>
+  <h2>What happened, in order</h2>
+  <ol>
+    <li>You asked for a new crew made in Blender, close to the One Piece crew, in a style that fits the game.</li>
+    <li>I built a swordsman and showed it. You called it slop, and you were right.</li>
+    <li>You told me to stop, learn Blender properly, work from several reference pictures per character, write a rulebook, brainstorm, and come back.</li>
+    <li>I did that. No new model was made. This page is the result.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Why the first figure failed</h2>
+  <div class="two">
+    <figure><img src="rejected.jpg" alt="The rejected swordsman: a chunky cartoon figure with a thick outline"><figcaption><span class="tag fail">REJECTED</span>the figure you saw</figcaption></figure>
+    <div>
+      <p>I typed coordinates for tubes and balls, from memory, with no reference picture open. So it has no real face, no hands, no cloth, and nothing of the character it stands for.</p>
+      <p>The old chat shows the same failure twice on 10 November, with the two Blender bosses below. You said then: "you're not using reference photos, you're going off 2 line descriptions." This was the third time.</p>
+      <p>The slowness was not the computer. Each render took seconds. The time went into me writing code without looking at anything.</p>
+    </div>
+  </div>
+  <figure><img src="november.jpg" alt="Two earlier Blender attempts beside a model from Roblox's generator"><figcaption>From 10 November. Left: a boss from Roblox's mesh generator. Middle and right: my two Blender tries then.</figcaption></figure>
+</section>
+
+<section>
+  <h2>What I learned</h2>
+  <ul>
+    <li><b>Start from real anatomy.</b> Blender's own studio gives away base meshes: bodies, heads with real faces, hands with fingers, feet. They are installed now (picture below).</li>
+    <li><b>Clay, not tubes.</b> Blender can fuse joined shapes into one smooth surface and rebuild it cleanly, from a script.</li>
+    <li><b>Hair, cloth, skeleton.</b> Hair as shaped curves, cloth simulated over the body for real folds, a skeleton with automatic skinning, keyframed animation and export to Roblox all passed small tests.</li>
+    <li><b>References are there.</b> I can pull a character's whole wiki gallery. The swordsman's has 186 pictures, among them official 3D versions from five games. I looked at ten of them, and at two portraits of each of the other nine.</li>
+    <li><b>Roblox's limits.</b> 20,000 triangles per mesh and 1024 px images. Characters shown in the UI get no shadows, so an outline has to be part of the model.</li>
+  </ul>
+  <figure><img src="base.jpg" alt="Blender Studio's free human base meshes: bodies, heads, hands, feet"><figcaption>Blender Studio's free base meshes. Every character starts from these now.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Speed, measured</h2>
+  <p>I timed every way of rendering on the machine this runs on, with one of the base bodies at 512 × 768.</p>
+  <div class="tw"><table>
+    <tr><th>What</th><th>Time for one picture</th><th>Use</th></tr>
+    <tr><td>Flat colour pass</td><td class="n">0.4 s</td><td>The layers my shading is built from</td></tr>
+    <tr><td>Grey preview</td><td class="n">1 s</td><td>Checking a sculpt</td></tr>
+    <tr><td>Lit render, light settings, Blender kept open</td><td class="n">1 s</td><td>Animation frames</td></tr>
+    <tr><td>Lit render, full quality</td><td class="n">3 s</td><td>Final stills</td></tr>
+    <tr><td>Blender's real-time engine</td><td class="n">25 s</td><td>Not here. It needs a graphics card.</td></tr>
+  </table></div>
+  <p>So a 16-frame idle loop for one character renders in about 16 seconds. Rendering was never the slow part.</p>
+  <h3>What makes the work faster from now on</h3>
+  <ul>
+    <li>Keep Blender open across a whole animation, so the scene is built once.</li>
+    <li>Save each character as a Blender file and change parts of it. Before, I rebuilt everything from code on every try.</li>
+    <li>One skeleton and one animation set shared by every character.</li>
+    <li>Run up to four jobs side by side: the machine has four processor cores.</li>
+    <li>Show you early, at four checkpoints, so little gets redone.</li>
+  </ul>
+  <h3>Your graphics card or mine?</h3>
+  <p>Neither. This conversation runs on a cloud machine with four processor cores and no graphics card. Your computer is not connected to it; I checked again just now.</p>
+  <p>Your graphics card would render faster, and it would run the real-time engine. But at about a second a picture the gain is small. My thinking and writing happen on Anthropic's servers wherever the session runs.</p>
+  <p>What your computer would really add is Roblox Studio, and the chance for you to open a character in Blender yourself and turn it around. For that, a session has to run on your computer: in the Claude desktop app, open the Code tab and choose a folder on the computer, not a cloud environment.</p>
+</section>
+
+<section>
+  <h2>The plan: one character, four checkpoints</h2>
+  <p>As you said in November, a character has to be able to move. So each crew member is one model with a skeleton, used everywhere: idle in the cabin now, attack and hit animations in Fight later, and the same file into Roblox.</p>
+  <ol>
+    <li><b>References.</b> A board of eight or more pictures and a written list of the ten things a fan checks. No Blender yet.</li>
+    <li><b>Grey sculpt.</b> Front, three-quarter, side and back, next to the references.</li>
+    <li><b>Colour.</b> At the real size on screen, next to the references and the current crew.</li>
+    <li><b>Idle animation.</b> Playing in the cabin page.</li>
+  </ol>
+  <p>You can stop me at any of them. Each round I also lay the model's outline over the reference's outline, so a mismatch shows without relying on my eye.</p>
+  <p>The rulebook you asked for is in the project at <code>docs/blender/</code>: your verdicts in your own words, what Blender can do, this pipeline, the reference rule, every failure and its cause. The project's instructions now say to read all of it before any model.</p>
+</section>
+
+<section>
+  <h2>The look: pick one</h2>
+  <p>The official games show the same designs at three levels. The links open the swordsman in each.</p>
+  <div class="opts">
+    <div class="opt"><h3><span class="k">A</span>Small figure</h3><p>About three heads tall. Big head and hands, simple clothes, glossy shading. Still clearly the character. <a href="https://static.wikia.nocookie.net/onepiece/images/7/7a/Zoro_timeskip_Thousand_Storm.png">Example: Thousand Storm</a></p><p><span class="tag good">MY PICK</span>In the cabin a figure is only 158 to 236 px tall. This is the level where a face still reads.</p></div>
+    <div class="opt"><h3><span class="k">B</span>Anime-true</h3><p>The show's proportions in 3D, clean two-tone shading. <a href="https://static.wikia.nocookie.net/onepiece/images/6/67/Zoro_in_Bounty_Rush.png">Example: Bounty Rush</a>, <a href="https://static.wikia.nocookie.net/onepiece/images/7/7a/Zoro_Post_Timeskip_Pirate_Warriors_4.png">Pirate Warriors 4</a></p><p>Closest to the show. In the cabin the head would be about 30 px, so faces vanish. Better for Fight, where figures are large.</p></div>
+    <div class="opt"><h3><span class="k">C</span>Roblox-built</h3><p>A Roblox body with accurate hair, clothes and gear, like the characters in Blox Fruits.</p><p>Matches players' avatars and the wanted posters. The least anime of the three.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How close to the originals</h2>
+  <p>You said recognisable, and not 1:1. Before modelling anyone I will show you a list of what is kept and what is ours. For the swordsman:</p>
+  <ul>
+    <li><b>Kept:</b> three katanas at the hip, short green brushed-up hair, a long coat with a sash, the heavy build and the scowl, the bandana.</li>
+    <li><b>Ours:</b> the face, the hair's exact cut and shade, the coat's trim, the scars and earrings, and no emblem from the series.</li>
+  </ul>
+  <p>A mark-for-mark copy of an official design I will not make. That is the same answer as in the earlier chats.</p>
+  <figure><img src="crew_now.jpg" alt="The ten current crew figures in plain light"><figcaption>The current crew, for comparison: one body shape for all ten, and no likeness to the crew they stand for.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Where they stand, and what makes it ours</h2>
+  <p>You said a line-up makes no sense. One idea: each member is at their own place in the cabin, doing their job. The cook at the stove, the navigator at the chart table, the swordsman dozing against the wall. A member you have not recruited yet is an empty place waiting, such as a cold stove.</p>
+  <ul>
+    <li>Each member's power shows when you tap them: smoke curling off the Marine, the cook's leg catching fire.</li>
+    <li>The cabin's lanterns light the figures, so they flicker with the room.</li>
+    <li>One idle habit per character. The swordsman thumbs a sword an inch out of its scabbard and lets it click back.</li>
+  </ul>
+</section>
+
+<section class="q">
+  <h2><span class="ask">Three questions</span></h2>
+  <ol>
+    <li>Which look: A, B or C?</li>
+    <li>Crew at their own places in the cabin, or keep the line-up?</li>
+    <li>Is the kept / ours list for the swordsman close enough? If yes, I start checkpoint 1 with him.</li>
+  </ol>
+</section>
+
+</main></body></html>

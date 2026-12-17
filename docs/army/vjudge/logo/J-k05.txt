@@ -1,0 +1,4 @@
+X1 | 8 | Y | Y | Y | Creepy red eye, I'm kinda scared.
+X2 | 6 | Y | Y | N | Cute anchor, pretty chill, kinda forgettable.
+PICK | X1 | the red eye is creepy and memorable, the hook grabs fast.
+FIX | X1 | blink the eye once at 2s and let the title hit harder.

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rolls: the roll moment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes breathe{from{opacity:.10}to{opacity:.42}}
+@keyframes fxrise{0%{transform:translate(0,0);opacity:0}8%{opacity:var(--o)}75%{opacity:var(--o)}100%{transform:translate(var(--x),-790px);opacity:0}}
+@keyframes fxfall{0%{transform:translate(0,0);opacity:0}8%{opacity:var(--o)}75%{opacity:var(--o)}100%{transform:translate(var(--x),790px);opacity:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05060E; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- ============ the place: the Devil Tree. Everything in it moves as one camera ============ -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 640px 330px; {{cam}}">
+    <img src="{{shrine}}" alt="" style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 765px">
+    <img src="{{skySrc}}" alt="" style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 765px; transition: opacity .4s; {{skyStyle}}">
+    <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; {{wash}}"></div>
+
+    <!-- every roll you have not used hangs here as a fruit nobody has tasted yet -->
+    <sc-for list="{{hang}}" as="g" hint-placeholder-count="22">
+      <div style="position: absolute; width: 0; height: 0; transform-origin: 0 0; pointer-events: none; {{g.wrap}}">
+        <div style="position: absolute; left: -1px; top: 0; width: 2px; background: linear-gradient(180deg, rgba(40,26,70,.2), #6B4FA0); {{g.vine}}"></div>
+        <div style="position: absolute; width: 384px; height: 384px; transform-origin: 0 0; {{g.fruit}}"></div>
+        <div style="position: absolute; width: 384px; height: 384px; transform-origin: 0 0; background: #CDB8FF; {{g.glow}}"></div>
+      </div>
+    </sc-for>
+
+    <div style="position: absolute; border-radius: 50%; pointer-events: none; animation: turn 16s linear infinite; {{rays}}"></div>
+
+    <sc-for list="{{lots}}" as="l" hint-placeholder-count="10">
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; {{l.halo}}"></div>
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; box-sizing: border-box; {{l.ring}}"></div>
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; box-sizing: border-box; {{l.shock}}"></div>
+      <div style="position: absolute; pointer-events: none; border-radius: 50%; box-sizing: border-box; {{l.shock2}}"></div>
+      <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; transform-origin: 199px 238px; pointer-events: none; {{l.box}}">
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.a}}"></div>
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.b}}"></div>
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.g}}"></div>
+        <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; {{l.h}}"></div>
+      </div>
+      <div style="position: absolute; left: 0; top: 0; width: 384px; height: 384px; transform-origin: 199px 238px; pointer-events: none; {{l.item}}"></div>
+      <div style="position: absolute; pointer-events: none; {{l.nameStyle}}">{{l.name}}</div>
+    </sc-for>
+
+    <sc-for list="{{sparks}}" as="k" hint-placeholder-count="20"><div style="position: absolute; pointer-events: none; border-radius: 2px; {{k.style}}"></div></sc-for>
+  </div>
+
+  <!-- what the fruit is made of takes over the page -->
+  <div style="position: absolute; inset: 0; pointer-events: none; transition: opacity .3s; {{edge}}"></div>
+  <sc-for list="{{fx}}" as="p" hint-placeholder-count="40"><div style="position: absolute; pointer-events: none; {{p.wrap}}"><div style="{{p.dot}}"></div></div></sc-for>
+
+  <!-- tap anywhere while it climbs to hurry it -->
+  <button aria-label="Skip ahead" onClick="{{skip}}" style="position: absolute; left: 0; top: 0; width: 1280px; height: 648px; background: transparent; border: 0; cursor: pointer; {{skipStyle}}"></button>
+
+  <!-- title -->
+  <div style="position: absolute; left: 34px; top: 28px; pointer-events: none">
+    <div style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #B9C6E2">FRUIT ROLLS</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 32px; letter-spacing: 1px; color: #FFC440; -webkit-text-stroke: 4px #2A1406; paint-order: stroke fill; margin-top: 2px">THE DEVIL TREE</div>
+  </div>
+
+  <!-- what you fight with now -->
+  <div style="position: absolute; left: 26px; top: 150px; width: 250px; padding: 14px 16px 14px; border-radius: 18px; background: linear-gradient(180deg, rgba(10,14,32,.86), rgba(6,8,22,.9)); border: 1.5px solid; transform-origin: 20% 30%; {{myStyle}}">
+    <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; color: #A9BBDB">YOU FIGHT WITH</div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px">
+      <div style="width: 72px; height: 72px; flex: none; {{myCell}}"></div>
+      <div>
+        <div style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.05; letter-spacing: .5px">{{myName}}</div>
+        <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; margin-top: 3px; {{myRarStyle}}">{{myRar}}</div>
+      </div>
+    </div>
+    <sc-for list="{{myMoves}}" as="w" hint-placeholder-count="3">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(160,185,230,.16)">
+        <span style="font-size: 13px; font-weight: 800">{{w.name}}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 700; color: #C9D6EC; text-align: right">{{w.pct}}</span>
+      </div>
+    </sc-for>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(160,185,230,.3)">
+      <span style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2px; color: #A9BBDB">YOUR BIGGEST HIT</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; color: #FFE7A0">{{myDmg}}</span>
+    </div>
+    <div style="margin-top: 6px; font-size: 11px; font-weight: 700; color: #8E9BB8">Stash: {{stashText}}</div>
+  </div>
+
+  <!-- the ladder: every step up is rarer; your own fruit is a line on it -->
+  <div style="position: absolute; left: 1000px; top: 132px; width: 262px; height: 456px; border-radius: 18px; background: linear-gradient(180deg, rgba(10,14,32,.72), rgba(6,8,22,.8)); border: 1px solid rgba(160,185,230,.22); pointer-events: none"></div>
+  <div style="position: absolute; left: 1018px; top: 146px; font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2.5px; color: #C9D6EC; pointer-events: none">HOW HIGH WILL IT CLIMB</div>
+  <div style="position: absolute; left: 1097px; top: 176px; width: 3px; height: 372px; background: rgba(160,185,230,.22); border-radius: 2px; pointer-events: none"></div>
+  <div style="position: absolute; left: 1097px; width: 3px; border-radius: 2px; pointer-events: none; {{railFill}}"></div>
+  <sc-for list="{{rungs}}" as="r" hint-placeholder-count="7">
+    <div style="position: absolute; left: 1091px; width: 14px; height: 14px; border-radius: 3px; box-sizing: border-box; pointer-events: none; {{r.gem}}"></div>
+    <div style="position: absolute; left: 1122px; pointer-events: none; {{r.label}}">
+      <div style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 1.5px; font-weight: 700">{{r.name}}</div>
+      <div style="font-family: 'Roboto Mono', monospace; font-size: 10px; color: #C9D6EC; margin-top: 2px">{{r.odds}}</div>
+    </div>
+    <div style="position: absolute; left: 1214px; width: 36px; text-align: right; font-family: 'Luckiest Guy', cursive; font-size: 17px; pointer-events: none; {{r.tallyStyle}}">{{r.tally}}</div>
+  </sc-for>
+  <div style="position: absolute; left: 1010px; width: 72px; height: 26px; border-radius: 8px 3px 3px 8px; border: 1.5px solid; background: rgba(8,10,24,.92); display: flex; align-items: center; justify-content: center; gap: 4px; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 1.5px; font-weight: 700; pointer-events: none; transform-origin: 100% 50%; {{yoursStyle}}">{{yoursText}} <span style="font-size: 9px">▸</span></div>
+
+  <!-- the readout while it climbs -->
+  <div style="position: absolute; left: 340px; top: 474px; width: 600px; text-align: center; pointer-events: none; {{rdStyle}}">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 52px; line-height: 1; letter-spacing: 2px; -webkit-text-stroke: 5px #0A0C1C; paint-order: stroke fill">{{rdWord}}</div>
+    <div style="font-family: Michroma, sans-serif; font-size: 13px; letter-spacing: 5px; margin-top: 4px; color: #fff">{{rdOdds}}</div>
+    <div style="font-family: Michroma, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 3px; margin-top: 8px; color: #EEF2F8; text-shadow: 0 0 8px #05060E, 0 1px 3px #05060E; {{rdNoteStyle}}">{{rdNote}}</div>
+  </div>
+
+  <!-- a weak one: named, and gone -->
+  <sc-if value="{{showPop}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 340px; top: 474px; width: 600px; text-align: center; pointer-events: none; {{popStyle}}">
+      <div style="font-family: 'Luckiest Guy', cursive; font-size: 30px; letter-spacing: 1px; -webkit-text-stroke: 4px #0A0C1C; paint-order: stroke fill">{{popName}}</div>
+      <div style="font-size: 12.5px; font-weight: 800; color: #C9D6EC; margin-top: 2px; text-shadow: 0 1px 6px #05060E">{{popNote}}</div>
+    </div>
+  </sc-if>
+
+  <!-- the reveal: what it is, what it lets you do, what it does to your damage -->
+  <sc-if value="{{showCard}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 652px; top: 172px; height: 24px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 2.5px; font-weight: 700; color: #0A0C1C; pointer-events: none; {{pillStyle}}">{{pillText}}</div>
+    <div style="position: absolute; left: 650px; top: 204px; width: 340px; font-family: 'Luckiest Guy', cursive; line-height: 1; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 5px #0A0C1C; paint-order: stroke fill; white-space: nowrap; pointer-events: none; {{nameStyle}}">{{nameText}}</div>
+    <div style="position: absolute; left: 652px; top: 266px; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; color: #C9D6EC; pointer-events: none">MOVES YOU GET</div>
+    <sc-for list="{{moves}}" as="m" hint-placeholder-count="3">
+      <div style="position: absolute; left: 652px; width: 332px; height: 44px; padding: 0 14px 0 12px; box-sizing: border-box; border-radius: 4px 12px 12px 4px; background: linear-gradient(90deg, rgba(8,10,24,.92), rgba(8,10,24,.7)); display: flex; align-items: center; justify-content: space-between; pointer-events: none; {{m.style}}">
+        <div><div style="font-size: 16px; font-weight: 900; letter-spacing: .2px">{{m.name}}</div><div style="font-size: 10.5px; font-weight: 700; color: #A9BBDB">{{m.fx}}</div></div>
+        <div style="font-family: 'Luckiest Guy', cursive; -webkit-text-stroke: 3px #0A0C1C; paint-order: stroke fill; {{m.pctStyle}}">{{m.pct}}</div>
+      </div>
+    </sc-for>
+    <sc-if value="{{hasPassive}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 652px; width: 332px; box-sizing: border-box; padding: 7px 12px; border-radius: 10px; border: 1.5px dashed; background: rgba(8,10,24,.8); font-size: 11.5px; font-weight: 800; pointer-events: none; {{passiveStyle}}">{{passive}}</div>
+    </sc-if>
+    <div style="position: absolute; left: 652px; width: 356px; pointer-events: none; {{deltaStyle}}">
+      <div style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #C9D6EC; text-shadow: 0 1px 6px #05060E">YOUR BIGGEST HIT</div>
+      <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 2px">
+        <span style="font-family: 'Roboto Mono', monospace; font-size: 15px; font-weight: 700; color: #8E9BB8">{{oldDmg}}</span><span style="color: #8E9BB8">▸</span>
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; -webkit-text-stroke: 4px #0A0C1C; paint-order: stroke fill; display: inline-block; {{newDmgStyle}}">{{newDmg}}</span>
+        <span style="height: 22px; padding: 0 9px; border-radius: 11px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 900; {{deltaPctStyle}}">{{deltaPct}}</span>
+      </div>
+      <div style="font-size: 11px; font-weight: 800; color: #C9D6EC; margin-top: 3px; text-shadow: 0 1px 6px #05060E">{{verdict}}</div>
+      <div style="display: flex; gap: 10px; margin-top: 10px; transition: opacity .2s; pointer-events: auto; {{btnStyle}}">
+        <button class="buy" aria-label="Eat it: use this fruit" onClick="{{eat}}" style="height: 42px; padding: 0 22px; border-radius: 13px; font-family: 'Luckiest Guy', cursive; font-size: 19px; letter-spacing: 1px; box-shadow: 0 5px 0 rgba(0,0,0,.45); {{eatStyle}}">EAT IT</button>
+        <button class="buy" aria-label="Keep it in your stash" onClick="{{stashIt}}" style="height: 42px; padding: 0 18px; border-radius: 13px; font-family: 'Luckiest Guy', cursive; font-size: 17px; letter-spacing: 1px; background: rgba(10,14,30,.85); color: #EEF2F8; border: 2px solid rgba(160,185,230,.5); box-shadow: 0 5px 0 rgba(0,0,0,.45)">STASH</button>
+        <button class="buy" aria-label="Toss it" onClick="{{toss}}" style="height: 42px; padding: 0 18px; border-radius: 13px; font-family: 'Luckiest Guy', cursive; font-size: 17px; letter-spacing: 1px; box-shadow: 0 5px 0 rgba(0,0,0,.45); {{tossStyle}}">TOSS</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- roll -->
+  <sc-if value="{{showRoll}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 0; top: 578px; width: 1280px; display: flex; justify-content: center; gap: 14px; pointer-events: none">
+      <button class="buy" aria-label="Roll one fruit" onClick="{{roll}}" style="pointer-events: auto; width: 230px; height: 58px; border-radius: 18px; border: 3px solid #2A1406; background: linear-gradient(180deg, #FFE27A, #FFB428 55%, #D98A10); color: #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: .95; letter-spacing: 2px; box-shadow: 0 7px 0 #7A4A08, 0 14px 30px rgba(0,0,0,.5); animation: pulse 1.6s ease-in-out infinite">ROLL<div style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2px; margin-top: 3px">{{treeText}}</div></button>
+      <sc-if value="{{show10}}" hint-placeholder-val="{{ true }}">
+        <button class="buy" aria-label="Roll ten fruits at once" onClick="{{roll10}}" style="pointer-events: auto; width: 180px; height: 58px; border-radius: 18px; border: 2.5px solid #FFC440; background: rgba(10,12,28,.88); color: #FFE7A0; font-family: 'Luckiest Guy', cursive; font-size: 24px; letter-spacing: 1.5px; box-shadow: 0 7px 0 rgba(0,0,0,.5), 0 14px 30px rgba(0,0,0,.5)">{{roll10Text}}</button>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 570px; width: 1280px; display: flex; justify-content: center">
+      <button class="buy" aria-label="Put ten more fruits on the tree" onClick="{{more}}" style="height: 54px; padding: 0 26px; border-radius: 16px; border: 2.5px solid #FFC440; background: rgba(10,12,28,.9); color: #FFE7A0; font-family: 'Luckiest Guy', cursive; font-size: 20px; letter-spacing: 1px">THE TREE IS BARE · PUT 10 BACK</button>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; inset: 0; background: #fff; pointer-events: none; {{flash}}"></div>
+
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nextRoll":{"editor":"enum","options":["by the odds","Common","Uncommon","Rare","Epic","Legendary","Mythical","Secret"],"default":"by the odds"},"speed":{"editor":"enum","options":["full show","quick"],"default":"full show"},"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.A = {
+ "shrine": "/_blob/e1e251adeae14e3e833b50da44a0ca1c",
+ "skyM": "/_blob/485d9abe9dec1dba7d58e5f036e4c1f3",
+ "skyS": "/_blob/cac176337e4f2a368008052e2fdc5ea5",
+ "spin": "/_blob/6ff5300952cf6b466817d46641f5c96a",
+ "glow": "/_blob/f45b22cb697c78f05a0f9a2e36ca1e81",
+ "fruits": "/_blob/f2315d22b7d8b49fc9e37dfabcf9295a"
+};
+    // rarities, rarest last: word, colour, chance in percent (the game's Pools.RarityRates), "1 in N"
+    this.R = [['COMMON', '#AAB2BE', 53.9, 2], ['UNCOMMON', '#50D76E', 25, 4], ['RARE', '#3C96FF', 14, 7], ['EPIC', '#AF5AFF', 5, 20], ['LEGENDARY', '#FFB428', 1.5, 67], ['MYTHICAL', '#FF3C6E', 0.5, 200], ['SECRET', '#FFFFFF', 0.1, 1000]];
+    // one fruit per rarity for this test, with its real moves from the game (name, % of your attack, what else it does)
+    this.items = [
+      { name: 'Bomb Fruit', r: 0, dmg: 12, cell: 0, el: 'smoke', moves: [['Bomb Fist', 130, ''], ['Detonate', 200, 'Burn']] },
+      { name: 'Bubble Fruit', r: 1, dmg: 24, cell: 1, el: 'bubble', moves: [['Bubble Trap', 135, 'Weaken'], ['Bubble Palace', 0, 'Shield 18% HP'], ['Foam Burst', 245, '+35% vs weakened']] },
+      { name: 'Ice Fruit', r: 2, dmg: 36, cell: 2, el: 'ice', moves: [['Ice Lance', 190, 'Bleed'], ['Frozen Field', 0, 'Bleed + Slow'], ['Glacial Rush', 270, '+35% vs slowed']] },
+      { name: 'Flame Fruit', r: 3, dmg: 58, cell: 3, el: 'fire', moves: [['Flame Fist', 320, 'Burn'], ['Inferno', 385, 'Burn + Expose'], ['Burning Will', 450, 'costs 12% of your HP']] },
+      { name: 'Magma Fruit', r: 4, dmg: 88, cell: 4, el: 'magma', moves: [['Volcano Fist', 450, 'Burn'], ['Meteor Barrage', 0, 'Burn + Weaken'], ['Great Eruption', 495, 'Burn + Expose']] },
+      { name: 'Flame Fruit: Awakened', r: 5, dmg: 130, cell: 5, el: 'whitefire', moves: [['Fire God\'s Fist', 595, 'Burn + Weaken'], ['White Flames', 630, 'Burn + Expose'], ['Inferno Storm', 735, '+35% vs burning']], passive: 'Undying Flame: your burns last 1 turn longer' },
+      { name: 'Sun God Fruit', r: 6, dmg: 156, cell: 6, el: 'sun', moves: [['Power Shift', 615, '+20 dodge'], ['Sun God\'s Fist', 725, 'Stun + Bleed + Expose'], ['Gatling', 800, '5 punches of 160%']], passive: 'Freedom\'s Body: survive one killing blow, heal 3% a turn' }
+    ];
+    this.EL = {
+      smoke: ['#C9CED8', '#5B6272', 'puff'], bubble: ['#9FFFF0', '#2FB6C8', 'bub'], ice: ['#E4F6FF', '#4DB4FF', 'fall'], fire: ['#FFD25A', '#FF5A1E', 'rise'],
+      magma: ['#FF8A2A', '#B81808', 'rise'], whitefire: ['#FFFFFF', '#FFB03A', 'rise'], sun: ['#FFFFFF', '#FFD86A', 'rise']
+    };
+    this.base = 8000;                         // your damage before the fruit
+    this.yours = this.items[2]; this.stash = null;
+    this.tokens = 37;
+    this.singles = [3, 0, 4]; this.batches = [[0, 1, 0, 0, 2, 0, 1, 0, 0, 4]];   // the first rolls are set so a short look shows the range; then the real odds
+    this.D = [520, 560, 620, 720, 880, 1150, 1500];                             // how long the fruit trembles at each level before it either climbs or opens
+    this.stage = 'idle'; this.lots = []; this.L = -1; this.n = 0; this.clock = 0; this.scale = 1; this.freezeUntil = 0; this.lastReal = 0;
+    this.beatAt = 0; this.beatDur = 1; this.fastf = 1; this.res = null; this.at = 0; this.arriveAt = -9999; this.stepAt = -9999; this.beatenAt = -9999; this.eatAt = -9999;
+    this.shake = 0; this.flash = 0; this.zoom = 0; this.haul = []; this.tally = [0, 0, 0, 0, 0, 0, 0]; this.better = false; this.seq = 0; this.fxList = []; this.seed = 20261209;
+    this.CX = 640; this.CY = 316; this.HS = 1.36;       // where the big fruit floats, and its scale (1 = 230px wide)
+    var self = this;
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 3 ? '#FFC440' : '#A8B8D2') }; });
+    // where the unspent fruits hang on the arch of roots
+    this.spots = [];
+    for (var i = 0; i < 14; i++) {
+      var h = i * 5 % 14, a = (h < 7 ? 186 + h / 6 * 58 : 296 + (h - 7) / 6 * 58) * Math.PI / 180, j = this.rand();
+      this.spots.push({ x: 640 + 330 * Math.cos(a) + (j - 0.5) * 10, y: 366 + 300 * Math.sin(a) + 6, len: h % 2 ? 44 + this.rand() * 14 : 12 + this.rand() * 10, k: 0.19 + this.rand() * 0.04, d: (3 + this.rand() * 2).toFixed(2), o: (-this.rand() * 4).toFixed(2) });
+    }
+    this.onRoll = function () { self.start(1); };
+    this.onRoll10 = function () { self.start(Math.min(10, self.tokens)); };
+    this.onSkip = function () { if (self.stage === 'wind' || self.stage === 'climb') self.fastf = 0.12; };
+    this.onEat = function () { self.decide('eat'); }; this.onStash = function () { self.decide('stash'); }; this.onToss = function () { self.decide('toss'); };
+    this.onMore = function () { self.tokens += 10; self.arriveAt = self.clock; self.forceUpdate(); };
+  }
+  rand() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
+  tone(freq, dur, type, vol, to) {
+    if (this.props.sound === false) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; this.ac = this.ac || new AC();
+      var o = this.ac.createOscillator(), g = this.ac.createGain(), n = this.ac.currentTime;
+      o.type = type; o.frequency.setValueAtTime(freq, n); if (to) o.frequency.exponentialRampToValueAtTime(to, n + dur);
+      g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+      o.connect(g); g.connect(this.ac.destination); o.start(n); o.stop(n + dur);
+    } catch (e) {}
+  }
+  boom(dur, vol) {
+    if (this.props.sound === false) return;
+    try {
+      var ac = this.ac; if (!ac) return;
+      var len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      var s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
+      s.buffer = buf; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+    } catch (e) {}
+  }
+  spd() { return this.props.speed === 'quick' ? 0.5 : 1; }
+  // what a fruit is worth to you: its hardest move, with the damage the fruit adds
+  hitOf(it) { var top = 100; it.moves.forEach(function (m) { if (m[1] > top) top = m[1]; }); return this.base * (1 + it.dmg / 100) * top / 100; }
+  fmt(v) { return v >= 1000 ? (v / 1000).toFixed(1) + 'K' : String(Math.round(v)); }
+  draw() {
+    var want = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythical', 'Secret'].indexOf(this.props.nextRoll);
+    if (want >= 0) return want;
+    var x = this.rand() * 100, acc = 0;
+    for (var i = 0; i < 7; i++) { acc += this.R[i][2]; if (x < acc) return i; }
+    return 0;
+  }
+  // ---- a roll: n fruits leave the tree and climb together
+  start(n) {
+    if ((this.stage !== 'idle' && this.stage !== 'pop') || this.tokens < 1 || n < 1) return;
+    var self = this, now = this.clock, forced = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythical', 'Secret'].indexOf(this.props.nextRoll), rs = [];
+    if (n === 1) rs = [forced >= 0 ? forced : (this.singles.length ? this.singles.shift() : this.draw())];
+    else if (forced < 0 && this.batches.length && n === 10) rs = this.batches.shift();
+    else { for (var i = 0; i < n; i++) rs.push(forced >= 0 && i === n - 1 ? forced : (forced >= 0 ? Math.min(this.draw(), forced) : this.draw())); }
+    this.tokens -= n; this.n = n; this.L = -1; this.fastf = 1; this.res = null; this.haul = []; this.tally = [0, 0, 0, 0, 0, 0, 0]; this.beatenAt = -9999; this.fxList = [];
+    this.lots = rs.map(function (r, i) {
+      var sp = self.spots[(i * 5 + 3) % 14], first = i === 0;
+      return { id: ++self.seq, it: self.items[r], level: -1, open: false, hero: n === 1, stepAt: -9999, openAt: -9999, spin: self.rand() * 24,
+        fx: first ? self.CX : sp.x, fy: first ? self.CY : sp.y + 40, fs: first ? self.HS : 0.2, tx: self.CX, ty: self.CY, ts: self.HS, mAt: now, mDur: 380 };
+    });
+    this.stage = 'wind'; this.at = now; this.windDur = (n === 1 ? 300 : 520) * this.spd();
+    if (n > 1) this.layout();
+    this.tone(196, 0.18, 'triangle', 0.08, 130); this.zoom = 0.4;
+  }
+  place(lot, x, y, s, dur) { var p = this.pos(lot); lot.fx = p.x; lot.fy = p.y; lot.fs = p.s; lot.tx = x; lot.ty = y; lot.ts = s; lot.mAt = this.clock; lot.mDur = dur; }
+  pos(lot) {
+    var k = Math.max(0, Math.min(1, (this.clock - lot.mAt) / lot.mDur)); k = 1 - Math.pow(1 - k, 3);
+    return { x: lot.fx + (lot.tx - lot.fx) * k, y: lot.fy + (lot.ty - lot.fy) * k, s: lot.fs + (lot.ts - lot.fs) * k };
+  }
+  // the fruits still climbing share the stage; the last one gets all of it
+  layout() {
+    var self = this, up = this.lots.filter(function (l) { return !l.open; }), m = up.length;
+    if (m === 1) { up[0].hero = true; this.place(up[0], this.CX, this.CY, this.HS, 420); return; }
+    var per = m > 5 ? Math.ceil(m / 2) : m, w = Math.min(190, 700 / per), s = Math.min(0.8, w / 230 * 0.92);
+    up.forEach(function (l, i) { var row = m > 5 ? Math.floor(i / per) : 0, n = m > 5 ? (row ? m - per : per) : m, col = i - row * per; self.place(l, 640 + (col - (n - 1) / 2) * w, m > 5 ? 232 + row * 138 : 300, s, 380); });
+  }
+  beat() {
+    var self = this, now = this.clock, up = [], out = [], climbers = this.lots.filter(function (l) { return !l.open; });
+    if (this.L === -1) { climbers.forEach(function (l) { l.level = 0; l.stepAt = now; }); this.L = 0; this.step(0, climbers.length); }
+    else {
+      var nl = this.L + 1;
+      climbers.forEach(function (l) { (l.it.r >= nl ? up : out).push(l); });
+      if (!up.length) { this.resolve(out); return; }
+      out.forEach(function (l) { self.openLot(l); });
+      up.forEach(function (l) { l.level = nl; l.stepAt = now; });
+      this.L = nl; this.step(nl, up.length);
+      if (this.n > 1) this.layout();
+    }
+    this.stage = 'climb'; this.beatAt = now; this.beatDur = this.D[this.L] * this.spd() * this.fastf;
+    this.tone(150 + 30 * this.L, this.beatDur / 1000, 'sawtooth', 0.012 + 0.003 * this.L, 300 + 90 * this.L);   // the tension rises until the next beat
+  }
+  step(L, count) {
+    var c = this.clock, notes = [262, 330, 392, 494, 587, 740, 988];
+    this.stepAt = c; this.shake = 3 + 2.6 * L; this.flash = Math.max(this.flash, 0.06 + 0.05 * L); this.zoom = 1;
+    this.freezeUntil = performance.now() + (L === 0 ? 0 : 36 + 14 * L);
+    this.tone(notes[L], 0.34, 'triangle', 0.10 + 0.012 * L); this.tone(notes[L] * 2, 0.22, 'sine', 0.04 + 0.01 * L);
+    if (L > 0) this.tone(110, 0.22, 'sine', 0.22 + 0.03 * L, 42);
+    if (L >= 4) { this.tone(notes[L] * 3, 0.5, 'sine', 0.05); this.boom(0.35, 0.10 + 0.04 * (L - 4)); }
+    if (L > this.yours.r && this.beatenAt < 0) { this.beatenAt = c; this.tone(880, 0.3, 'square', 0.05, 1320); }
+  }
+  // a fruit that did not climb opens where it stands and goes to the haul
+  openLot(lot) {
+    var i = this.haul.length; lot.open = true; lot.openAt = this.clock; this.tally[lot.it.r]++; this.haul.push(lot);
+    if (!lot.hero) this.place(lot, 640 + (i - (this.n - 1) / 2) * 62, 606, 0.2, 420);
+    this.tone(180 + 40 * lot.it.r, 0.1, 'sine', 0.05);
+  }
+  resolve(out) {
+    var self = this, hero = out.filter(function (l) { return l.hero; })[0] || out.slice().sort(function (a, b) { return self.hitOf(b.it) - self.hitOf(a.it); })[0];
+    out.forEach(function (l) { if (l !== hero) self.openLot(l); });
+    hero.hero = true; hero.open = true; hero.openAt = this.clock; this.tally[hero.it.r]++; this.haul.push(hero);
+    this.place(hero, this.CX, this.CY, this.HS, 260);
+    var it = hero.it, r = it.r; this.res = it; this.better = this.hitOf(it) > this.hitOf(this.yours); this.minor = r <= 1 && !this.better;
+    this.at = this.clock; this.scale = 1;
+    if (this.minor) { this.stage = 'pop'; this.flash = 0.10; this.shake = 3; this.tone(220, 0.16, 'triangle', 0.08, 160); return; }
+    this.stage = 'burst'; this.flash = 0.55 + 0.07 * r; this.shake = 8 + 4 * r; this.zoom = 1.6; this.freezeUntil = performance.now() + 60 + 22 * r;
+    this.tone(196, 0.6, 'triangle', 0.14); this.tone(392, 0.6, 'triangle', 0.10); this.tone(587, 0.7, 'sine', 0.08); this.boom(0.6, 0.16 + 0.03 * r);
+    // what the fruit is made of fills the page
+    var el = this.EL[it.el], kind = el[2], count = 22 + 6 * r; this.fxList = [];
+    for (var i = 0; i < count; i++) {
+      var x = this.rand() * 1280, sz = 4 + this.rand() * (kind === 'bub' ? 18 : 9), dur = (1.6 + this.rand() * 2.2).toFixed(2), del = (this.rand() * 2.4).toFixed(2), c = this.rand() < 0.5 ? el[0] : el[1];
+      var shape = kind === 'bub' ? 'border-radius:50%;border:1.5px solid ' + el[0] + ';background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 45%)' : kind === 'fall' ? 'background:' + c + ';transform:rotate(45deg);box-shadow:0 0 8px ' + el[1] : kind === 'puff' ? 'border-radius:50%;background:' + c + ';filter:blur(3px)' : 'border-radius:50%;background:' + c + ';box-shadow:0 0 10px 2px ' + el[1];
+      this.fxList.push({ wrap: 'left:' + x.toFixed(0) + 'px;top:' + (kind === 'fall' ? -20 : 730) + 'px;animation:' + (kind === 'fall' ? 'fxfall' : 'fxrise') + ' ' + dur + 's linear ' + del + 's infinite;--o:' + (0.5 + this.rand() * 0.5).toFixed(2) + ';--x:' + ((this.rand() - 0.5) * 160).toFixed(0) + 'px', dot: 'width:' + sz.toFixed(0) + 'px;height:' + sz.toFixed(0) + 'px;' + shape });
+    }
+  }
+  decide(what) {
+    if (this.stage !== 'show') return;
+    if (what === 'eat') { this.stash = this.yours; this.yours = this.res; this.eatAt = this.clock; this.tone(523, 0.2, 'triangle', 0.1); this.tone(784, 0.35, 'triangle', 0.1); }
+    else if (what === 'stash') { this.stash = this.res; this.tone(440, 0.2, 'triangle', 0.08); }
+    else this.tone(180, 0.18, 'sine', 0.08, 110);
+    this.stage = 'leave'; this.at = this.clock;
+  }
+  toIdle() { this.stage = 'idle'; this.lots = []; this.res = null; this.fxList = []; this.L = -1; this.arriveAt = this.clock; this.haul = []; }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.lastReal = performance.now(); this.arriveAt = 0; this.pre = [];
+    if (typeof Image !== 'undefined') [this.A.spin, this.A.glow, this.A.fruits, this.A.shrine, this.A.skyM, this.A.skyS].forEach(function (u) { var im = new Image(); im.src = u; if (im.decode) im.decode().catch(function () {}); self.pre.push(im); });
+    this.iv = setInterval(function () { self.tick(); }, 16);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  tick() {
+    var real = performance.now(), dt = Math.min(100, real - this.lastReal); this.lastReal = real;
+    var sc = real < this.freezeUntil ? 0 : 1; this.clock += dt * sc;
+    var c = this.clock, f = Math.pow(0.86, dt / 33);
+    this.shake *= f; this.flash *= Math.pow(0.80, dt / 33); this.zoom *= Math.pow(0.90, dt / 33);
+    this.lots.forEach(function (l) { var p = Math.max(0, 1 - (c - l.stepAt) / 300); l.spin += (l.level < 0 ? 0 : 9 + 4.5 * l.level + 46 * p * p) * dt * sc / 1000; });
+    if (this.stage === 'wind' && c >= this.at + this.windDur * this.fastf) this.beat();
+    else if (this.stage === 'climb' && c >= this.beatAt + this.beatDur) this.beat();
+    else if (this.stage === 'burst' && c >= this.at + 620) { this.stage = 'show'; this.at = c; }
+    else if (this.stage === 'pop' && c >= this.at + (this.n > 1 ? 1900 : 1150)) this.toIdle();
+    else if (this.stage === 'leave' && c >= this.at + 320) this.toIdle();
+    this.setState({ t: c });
+  }
+  renderVals() {
+    this.setup();
+    var self = this, c = this.clock, A = this.A, R = this.R, st = this.stage, none = 'display:none';
+    var px = function (v) { return v.toFixed(1) + 'px'; };
+    var rgba = function (hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')'; };
+    var tier = function (L) { return L === 6 ? 'hsl(' + Math.floor(c / 5 % 360) + ',100%,72%)' : L < 0 ? '#CDB8FF' : R[L][1]; };
+    var frame = function (i) { i = ((Math.floor(i) % 24) + 24) % 24; return '-' + (i % 6) * 384 + 'px -' + Math.floor(i / 6) * 384 + 'px'; };
+    var cellAt = function (i) { return '-' + (i % 4) * 384 + 'px -' + Math.floor(i / 4) * 384 + 'px'; };
+    var sheet = 'background-image:url(' + A.spin + ');background-size:2304px 1536px;', mask = '-webkit-mask-image:url(' + A.glow + ');mask-image:url(' + A.glow + ');-webkit-mask-size:2304px 1536px;mask-size:2304px 1536px;';
+    var busy = st === 'wind' || st === 'climb', L = this.L, u = st === 'climb' ? Math.min(1, (c - this.beatAt) / this.beatDur) : 0;
+    var circ = function (x, y, rad, rest) { return 'left:' + px(x - rad) + ';top:' + px(y - rad) + ';width:' + px(rad * 2) + ';height:' + px(rad * 2) + ';' + rest; };
+    var show = st === 'show', es = show ? (c - this.at) / 1000 : 0, res = this.res, col = res ? tier(res.r) : '#fff';
+    // ---- every fruit in play
+    var lotView = function (l) {
+      var p = self.pos(l), lv = l.level, tc = tier(lv), since = c - l.stepAt, punch = Math.max(0, 1 - since / 260), wob = l.open ? 0 : u * u * (1.2 + 1.1 * Math.max(0, lv));
+      var x = p.x + Math.sin(c * 0.09 + l.id) * wob, y = p.y + Math.cos(c * 0.11 + l.id * 2) * wob + (l.idle ? Math.sin(c / 700) * 6 : 0), s = p.s * (1 + 0.24 * punch * punch), rad = 115 * p.s;
+      var eo = l.open ? (c - l.openAt) / 1000 : -1, gone = l.open ? Math.max(0, 1 - eo / 0.16) : 1;
+      var glowA = lv < 0 ? 0.34 + 0.16 * Math.sin(c / 520) : Math.min(0.92, 0.58 + 0.05 * lv + 0.2 * punch + 0.14 * Math.sin(c * (0.012 + 0.03 * u)));
+      var fr = l.spin, mix = fr - Math.floor(fr), big = p.s > 0.6;
+      var o = { halo: none, ring: none, shock: none, shock2: none, box: none, a: '', b: '', g: '', h: '', item: none, name: '', nameStyle: none };
+      if (gone > 0) {
+        o.box = 'transform:translate(' + px(x - 199) + ',' + px(y - 238) + ') scale(' + (s * (l.open ? 1 + (1 - gone) * 0.5 : 1)).toFixed(3) + ') rotate(' + (Math.sin(c * 0.07 + l.id) * wob * 0.6).toFixed(2) + 'deg);opacity:' + gone.toFixed(2);
+        o.a = sheet + 'background-position:' + frame(fr) + ';opacity:1';
+        o.b = big && lv >= 0 ? sheet + 'background-position:' + frame(fr + 1) + ';opacity:' + mix.toFixed(2) : none;
+        o.g = mask + '-webkit-mask-position:' + frame(fr) + ';mask-position:' + frame(fr) + ';background:' + tc + ';opacity:' + glowA.toFixed(2);
+        o.h = lv > 0 || punch > 0 ? mask + '-webkit-mask-position:' + frame(fr) + ';mask-position:' + frame(fr) + ';background:#fff;opacity:' + Math.min(0.6, 0.05 * Math.max(0, lv) + 0.34 * punch * punch).toFixed(2) : none;
+        o.halo = circ(x, y, rad * (1.9 + 0.14 * Math.max(0, lv)), 'background:radial-gradient(circle,' + (lv < 0 ? 'rgba(205,184,255,.20)' : (lv === 6 ? 'rgba(255,255,255,.55)' : rgba(R[lv][1], 0.30 + 0.05 * lv))) + ',rgba(0,0,0,0) 68%);opacity:' + gone.toFixed(2));
+        if (!l.open && st === 'climb') o.ring = circ(x, y, rad * (2.3 - 1.5 * u * u), 'border:' + (1.5 + 0.5 * lv).toFixed(1) + 'px solid ' + tc + ';opacity:' + (u * 0.85).toFixed(2) + ';box-shadow:0 0 ' + (8 + 4 * lv) + 'px ' + tc);
+      }
+      if (lv >= 0 && since < 460) {
+        var e = since / 460;
+        o.shock = circ(p.x, p.y, rad * (0.7 + 1.5 * e), 'border:' + ((3 + lv) * (1 - e) + 0.5).toFixed(1) + 'px solid ' + tc + ';opacity:' + ((1 - e) * 0.9).toFixed(2));
+        if (lv >= 3 && since > 70) { var e2 = (since - 70) / 460; o.shock2 = circ(p.x, p.y, rad * (0.9 + 2.3 * e2), 'border:' + (2 * (1 - e2) + 0.5).toFixed(1) + 'px solid #fff;opacity:' + (Math.max(0, 1 - e2) * 0.6).toFixed(2)); }
+      }
+      if (l.open) {
+        var pop = Math.min(1.22, 0.4 + eo * 4.2); if (eo > 0.2) pop = 1 + 0.22 * Math.max(0, 1 - (eo - 0.2) / 0.18);
+        var hx = p.x, hy = p.y, hs = p.s;
+        if (l.hero && show) { var m = Math.max(0, Math.min(1, (es - 0.55) / 0.35)); m = 1 - Math.pow(1 - m, 3); hx = self.CX - 190 * m; hy = self.CY - 14 * m + Math.sin(c / 700) * 5; hs = p.s * (1 - 0.08 * m); }
+        if (l.hero && st === 'leave') { hs *= Math.max(0, 1 - (c - self.at) / 300); }
+        o.item = 'background-image:url(' + A.fruits + ');background-size:1536px 768px;background-position:' + cellAt(l.it.cell) + ';transform:translate(' + px(hx - 199) + ',' + px(hy - 238) + ') scale(' + (hs * pop).toFixed(3) + ');opacity:' + Math.min(1, eo / 0.1).toFixed(2) + ';filter:drop-shadow(0 0 ' + (l.hero ? 26 : 5 / hs) + 'px ' + tier(l.it.r) + ')';
+        if (false) { o.name = R[l.it.r][0]; o.nameStyle = 'left:' + px(p.x - 40) + ';top:' + px(p.y + 30) + ';width:80px;text-align:center;font-family:Michroma,sans-serif;font-size:7px;letter-spacing:1px;color:' + tier(l.it.r) + ';opacity:' + Math.min(1, Math.max(0, eo - 0.3) / 0.2).toFixed(2); }
+      }
+      return o;
+    };
+    var lots = this.lots.map(lotView);
+    if (st === 'idle' && this.tokens > 0) {
+      var sp0 = this.spots[3], ka = Math.max(0, Math.min(1, (c - this.arriveAt) / 420)); ka = 1 - Math.pow(1 - ka, 3);
+      lots = [lotView({ id: 0, idle: true, level: -1, open: false, stepAt: -9999, spin: 0, fx: sp0.x + (this.CX - sp0.x) * ka, fy: sp0.y + 40 + (this.CY - sp0.y - 40) * ka, fs: 0.2 + (this.HS - 0.2) * ka, tx: 0, ty: 0, ts: 0, mAt: c + 1, mDur: 1 })];
+    }
+    // ---- the fruits still on the tree
+    var hangN = Math.max(0, Math.min(14, this.tokens - (st === 'idle' ? 1 : 0)));
+    if (!this.hangC || this.hangC.n !== hangN) {
+      this.hangC = { n: hangN, list: this.spots.slice(0, hangN).map(function (s) {
+        return { wrap: 'left:' + px(s.x) + ';top:' + px(s.y - s.len) + ';animation:sway ' + s.d + 's ease-in-out ' + s.o + 's infinite alternate', vine: 'height:' + px(s.len + 6), fruit: sheet + 'background-position:0 0;left:' + px(-212 * s.k) + ';top:' + px(s.len - 46 * s.k) + ';transform:scale(' + s.k.toFixed(3) + ')', glow: mask + '-webkit-mask-position:0 0;mask-position:0 0;left:' + px(-212 * s.k) + ';top:' + px(s.len - 46 * s.k) + ';transform:scale(' + s.k.toFixed(3) + ');animation:breathe ' + s.d + 's ease-in-out ' + s.o + 's infinite alternate' };
+      }) };
+    }
+    // ---- the ladder: every step up, its odds, where your own fruit stands, and what stopped where
+    var lit = busy || st === 'burst' || show || st === 'pop' ? (res ? res.r : L) : -1, beaten = this.beatenAt > 0 && (busy || st === 'burst' || show);
+    var ry = function (k) { return 548 - 62 * k; };
+    var rungs = R.map(function (r, k) {
+      var on = k <= lit, cur = k === lit, tc = tier(k), slam = cur ? Math.max(0, 1 - (c - self.stepAt) / 220) : 0;
+      return { name: r[0], odds: '1 in ' + (r[3] >= 1000 ? '1,000' : r[3]), tally: self.n > 1 && self.tally[k] ? '×' + self.tally[k] : '',
+        gem: 'top:' + px(ry(k) - 8) + ';background:' + (on ? tc : 'rgba(20,24,44,.9)') + ';border:1.5px solid ' + (on ? '#fff' : 'rgba(160,185,230,.45)') + ';box-shadow:' + (on ? '0 0 ' + (cur ? 18 : 8) + 'px ' + tc : 'none') + ';transform:rotate(45deg) scale(' + (cur ? 1.25 + 0.6 * slam : 1).toFixed(2) + ')',
+        label: 'top:' + px(ry(k) - 13) + ';color:' + (on ? tc : '#B4C0DA') + ';opacity:' + (on ? 1 : 0.9) + ';transform:scale(' + (1 + 0.25 * slam).toFixed(2) + ');transform-origin:0 50%',
+        tallyStyle: 'top:' + px(ry(k) - 10) + ';color:' + tc };
+    });
+    var fillTo = lit < 0 ? 0 : (548 - ry(lit)), yr = this.yours.r, bt = (c - this.beatenAt) / 1000;
+    // ---- the big readout under the fruit while it climbs
+    var slamT = Math.max(0, 1 - (c - this.stepAt) / 200), climbers = this.lots.filter(function (l) { return !l.open; }).length;
+    var rdShow = (busy && L >= 0) || st === 'burst' || (show && es < 0.6), rdL = res ? res.r : Math.max(0, L), rdCol = tier(rdL);
+    // ---- the reveal: name, odds, moves one by one, then what it does to your damage
+    var mv = res && show ? res.moves : [], t0 = 1.0, rowY = 286;
+    var moves = mv.map(function (m, i) {
+      var e = es - (t0 + i * 0.26), k = Math.max(0, Math.min(1, e / 0.16)), last = i === mv.length - 1;
+      return { name: m[0], fx: m[2], pct: m[1] ? m[1] + '%' : '', pctNote: m[1] ? 'DAMAGE' : '',
+        style: 'top:' + (rowY + i * 50) + 'px;opacity:' + k.toFixed(2) + ';transform:translateX(' + px((1 - k) * 60) + ') scale(' + (1 + 0.12 * Math.max(0, 1 - Math.max(0, e - 0.16) / 0.2) * (e > 0.16 ? 1 : 0)).toFixed(3) + ');border-left:4px solid ' + col,
+        pctStyle: 'font-size:' + (last ? 34 : 28) + 'px;color:' + (last ? '#FFF6D0' : '#fff') + ';text-shadow:0 0 14px ' + col };
+    });
+    var tEnd = t0 + mv.length * 0.26 + 0.1, pasY = rowY + mv.length * 50 + 2, hasPas = !!(res && res.passive), dY = pasY + (hasPas ? 40 : 6), dk = Math.max(0, Math.min(1, (es - tEnd - (hasPas ? 0.3 : 0)) / 0.4));
+    var oldD = this.hitOf(this.yours), newD = res ? this.hitOf(res) : oldD, cnt = oldD + (newD - oldD) * (1 - Math.pow(1 - dk, 3)), pctUp = Math.round((newD / oldD - 1) * 100);
+    var btnOn = show && es > tEnd + (hasPas ? 0.3 : 0) + 0.45;
+    var nm = res ? res.name.toUpperCase() : '', nk = Math.max(0, Math.min(1, (es - 0.62) / 0.14)), nSlam = Math.max(0, 1 - Math.max(0, es - 0.76) / 0.22);
+    // ---- the haul of a roll of many
+    // ---- the page itself reacts
+    var lv = Math.max(0, lit), dark = st === 'idle' ? 0.10 : Math.min(0.72, 0.22 + 0.075 * lv), sk = lit >= 5 ? 1 : 0;
+    var sx = Math.sin(c * 0.31) * this.shake, sy = Math.cos(c * 0.27) * this.shake, zm = 1 + (busy || st === 'burst' ? 0.012 * lv : 0) + 0.018 * this.zoom;
+    var el = res && (show || st === 'burst') ? this.EL[res.el] : null, edgeA = el ? Math.min(1, (st === 'burst' ? (c - this.at) / 500 : 1)) * (st === 'leave' ? 0 : 1) : 0;
+    var bursting = (st === 'burst' || show) && res, be = st === 'burst' ? (c - this.at) / 620 : 1;
+    var sparks = [];
+    if (st === 'burst' || (show && es < 0.5)) {
+      var se = st === 'burst' ? (c - this.at) / 900 : 0.69 + es / 1.6;
+      for (var i = 0; i < 20; i++) { var a = i * 18 + (i % 3) * 7, d = 70 + (260 + (i % 4) * 60) * (1 - Math.pow(1 - se, 3)); sparks.push({ style: 'left:' + px(this.CX + Math.cos(a * Math.PI / 180) * d) + ';top:' + px(this.CY + Math.sin(a * Math.PI / 180) * d) + ';width:' + (22 - 14 * se).toFixed(0) + 'px;height:3px;background:' + (i % 2 ? '#fff' : col) + ';transform:rotate(' + a + 'deg);opacity:' + Math.max(0, 1 - se).toFixed(2) + ';box-shadow:0 0 8px ' + col }); }
+    }
+    var ym = this.yours.moves, eatP = Math.max(0, 1 - (c - this.eatAt) / 600), popS = st === 'pop', pe = popS ? (c - this.at) / 1000 : 0;
+    var hx = this.CX - 190, hy = this.CY - 14;
+    return {
+      tabs: this.tabs, lots: lots, hang: this.hangC.list, rungs: rungs, moves: moves, fx: this.fxList, sparks: sparks, skip: this.onSkip,
+      roll: this.onRoll, roll10: this.onRoll10, eat: this.onEat, stashIt: this.onStash, toss: this.onToss, more: this.onMore,
+      shrine: A.shrine, skySrc: lit === 6 ? A.skyS : A.skyM, skyStyle: 'opacity:' + sk,
+      cam: 'transform:translate(' + px(sx) + ',' + px(sy) + ') scale(' + zm.toFixed(4) + ')',
+      wash: 'background:radial-gradient(circle at 640px 316px,' + (lit >= 0 ? rgba(lit === 6 ? '#FFFFFF' : R[lv][1], 0.10 + 0.03 * lv) : 'rgba(0,0,0,0)') + ' 0%,rgba(4,4,14,' + dark.toFixed(2) + ') 55%,rgba(2,2,10,' + Math.min(0.9, dark + 0.2).toFixed(2) + ') 100%)',
+      flash: 'opacity:' + Math.min(1, this.flash).toFixed(3),
+      edge: el ? 'box-shadow:inset 0 0 150px 30px ' + rgba(el[1].length === 7 ? el[1] : '#FFFFFF', 0.55) + ',inset 0 -120px 160px -40px ' + rgba(el[0].length === 7 ? el[0] : '#FFFFFF', 0.35) + ';opacity:' + edgeA.toFixed(2) : none,
+      rays: bursting ? circ(st === 'burst' ? this.CX : hx + 190 * (1 - Math.min(1, Math.max(0, (es - 0.55) / 0.35))), this.CY, 330, 'background:repeating-conic-gradient(' + rgba(res.r === 6 ? '#FFFFFF' : R[res.r][1], 0.34) + ' 0deg 7deg,rgba(0,0,0,0) 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,0) 68%);mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,0) 68%);opacity:' + (st === 'leave' ? 0 : Math.min(1, be)).toFixed(2)) : none,
+      // ladder
+      railFill: 'height:' + px(fillTo) + ';top:' + px(548 - fillTo) + ';background:linear-gradient(0deg,' + R[0][1] + ',' + tier(lv) + ');box-shadow:0 0 12px ' + tier(lv),
+      yoursStyle: 'top:' + px(ry(yr) - 15) + ';border-color:' + (beaten ? '#7BF0A4' : R[yr][1]) + ';color:' + (beaten ? '#7BF0A4' : '#EEF2F8') + ';transform:scale(' + (beaten ? 1 + 0.3 * Math.max(0, 1 - bt / 0.3) : 1).toFixed(2) + ')',
+      yoursText: beaten ? 'BEATEN!' : 'YOURS',
+      // readout
+      rdStyle: rdShow ? 'color:' + rdCol + ';transform:scale(' + (1 + 0.7 * slamT * slamT).toFixed(3) + ');opacity:' + (show ? Math.max(0, 1 - es / 0.5) : 1).toFixed(2) + ';text-shadow:0 0 ' + (16 + 30 * slamT).toFixed(0) + 'px ' + rdCol : none,
+      rdWord: R[rdL][0], rdOdds: '1 IN ' + (R[rdL][3] >= 1000 ? '1,000' : R[rdL][3]),
+      rdNote: beaten && busy ? 'PAST YOUR ' + this.yours.name.toUpperCase() : this.n > 1 && busy && climbers > 1 ? climbers + ' STILL CLIMBING' : this.n > 1 && busy ? 'LAST ONE STANDING' : '', rdNoteStyle: beaten && busy ? 'color:#7BF0A4' : this.n > 1 && busy ? '' : none,
+      skipStyle: busy ? '' : none,
+      // reveal
+      showCard: show, nameText: nm, nameStyle: 'font-size:' + (nm.length > 14 ? 34 : 50) + 'px;opacity:' + nk.toFixed(2) + ';transform:scale(' + (1 + 0.3 * (1 - nk) + 0.12 * nSlam).toFixed(3) + ');transform-origin:0 60%;text-shadow:0 0 22px ' + col,
+      pillText: res ? R[res.r][0] + '  ·  1 IN ' + (R[res.r][3] >= 1000 ? '1,000' : R[res.r][3]) : '', pillStyle: 'background:' + col + ';box-shadow:0 0 18px ' + col + ';opacity:' + nk.toFixed(2),
+      hasPassive: show && hasPas, passive: res && res.passive ? res.passive : '', passiveStyle: 'top:' + pasY + 'px;opacity:' + Math.max(0, Math.min(1, (es - tEnd) / 0.25)).toFixed(2) + ';border-color:' + col,
+      deltaStyle: 'top:' + dY + 'px;opacity:' + Math.min(1, dk * 4).toFixed(2), oldDmg: this.fmt(oldD), newDmg: this.fmt(cnt),
+      newDmgStyle: 'color:' + (this.better ? '#7BF0A4' : '#FF8A8A') + ';transform:scale(' + (1 + 0.25 * (dk > 0 && dk < 1 ? 1 : 0)).toFixed(2) + ')', deltaPct: (pctUp >= 0 ? '+' : '') + pctUp + '%',
+      deltaPctStyle: 'background:' + (this.better ? '#7BF0A4' : 'rgba(255,138,138,.25)') + ';color:' + (this.better ? '#0B2A16' : '#FFB0B0') + ';opacity:' + (dk >= 1 ? 1 : 0),
+      verdict: this.better ? 'STRONGER THAN YOUR ' + this.yours.name.toUpperCase() : 'YOUR ' + this.yours.name.toUpperCase() + ' HITS HARDER',
+      btnStyle: btnOn ? 'opacity:1' : 'opacity:0;pointer-events:none', eatStyle: this.better ? 'background:linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10);color:#2A1406;border:2.5px solid #2A1406' : 'background:rgba(10,14,30,.85);color:#EEF2F8;border:2px solid rgba(160,185,230,.5)',
+      tossStyle: this.better ? 'background:rgba(10,14,30,.85);color:#C9D6EC;border:2px solid rgba(160,185,230,.4)' : 'background:linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10);color:#2A1406;border:2.5px solid #2A1406',
+      // a weak one: named, and gone
+      showPop: popS, popName: res ? res.name.toUpperCase() : '', popStyle: 'opacity:' + Math.min(1, pe / 0.12, Math.max(0, ((this.n > 1 ? 1.9 : 1.15) - pe) / 0.2)).toFixed(2) + ';color:' + col, popNote: this.n > 1 ? 'nothing beat your ' + this.yours.name + ' this time' : 'weaker than your ' + this.yours.name + '  ·  tossed',
+      // you
+      myName: this.yours.name.toUpperCase(), myRar: R[yr][0], myRarStyle: 'color:' + R[yr][1], myDmg: this.fmt(oldD), myCell: 'background-image:url(' + A.fruits + ');background-size:288px 144px;background-position:-' + (this.yours.cell % 4) * 72 + 'px -' + Math.floor(this.yours.cell / 4) * 72 + 'px',
+      myMoves: ym.map(function (m) { return { name: m[0], pct: m[1] ? m[1] + '%' : m[2] }; }), stashText: this.stash ? this.stash.name : 'empty',
+      myStyle: 'transform:scale(' + (1 + 0.08 * eatP).toFixed(3) + ');box-shadow:0 0 ' + (30 * eatP).toFixed(0) + 'px ' + R[yr][1] + ',0 10px 30px rgba(0,0,0,.5);border-color:' + rgba(R[yr][1], 0.7),
+      // buttons
+      showRoll: (st === 'idle' || popS) && this.tokens > 0, showEmpty: st === 'idle' && this.tokens < 1, treeText: this.tokens + ' ON THE TREE', roll10Text: 'ROLL ' + Math.min(10, this.tokens), show10: this.tokens > 1
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "7Nn6g4wKiuh6PdenI9wx",
+  "name": "Dave",
+  "role": "deadpan narrator",
+  "notes": "owner's favorite; tags leave him flat, which is the joke",
+  "model": "eleven_v3",
+  "lufs": -16
+ },
+ {
+  "id": "cgSgspJ2msm6clMCkdW9",
+  "name": "Jessica",
+  "role": "excited kid-friendly",
+  "notes": "bright, playful, strongest friendly lift when [excited]",
+  "model": "eleven_v3",
+  "lufs": -21
+ },
+ {
+  "id": "dPah2VEoifKnZT37774q",
+  "name": "Knox",
+  "role": "creepy",
+  "notes": "deep serious voice that stays ominous with or without tags",
+  "model": "eleven_v3",
+  "lufs": -17
+ },
+ {
+  "id": "tnVKC6NjwhdRxoQIfKue",
+  "name": "Lyan",
+  "role": "comedic character",
+  "notes": "sarcastic delivery, largest tag swing, accurate",
+  "model": "eleven_v3",
+  "lufs": -15
+ },
+ {
+  "id": "laTmoAT4stwoPzthxjZT",
+  "name": "DavidTrailer",
+  "role": "hype announcer",
+  "notes": "movie-trailer announcer, loudest, good for 'coming soon' ends",
+  "model": "eleven_v3",
+  "lufs": -14
+ }
+]

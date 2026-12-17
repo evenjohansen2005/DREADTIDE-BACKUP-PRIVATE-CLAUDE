@@ -1,0 +1,15 @@
+PERSONA: 13-year-old girl, plays Dress to Impress, casual, not into fighting games, stops only for something funny or very pretty. CONTEXT: NONE.
+
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+D06 | 1.6 | 3 | 4 | 4 | N | N | N | 3.5 the fish's eyes go yellow and look at you | 0.0-0.5 nothing moves, just a fish on blue | -
+D07 | END | 4 | 4 | 5 | N | N | N | 0.0-0.2 the cyan ring around the black hole is pretty | 1.0-2.0 nothing new happens, same frame | -
+D08 | 4.5 | 6 | 5 | 5 | N | N | N | 0.0-0.3 the huge red eye and HELLO grab you | 4.0-4.5 web overlay and slow text, too much going on | -
+D09 | END | 7 | 6 | 6 | Y | N | N | 0.0-1.2 the x number counts up from 3,518 to over a million | 6.0-7.5 "I was fishing" is just a glowing eye, boring | wait what does x mean lol
+D01 | 2.3 | 4 | 4 | 3 | N | N | N | 3.9-4.7 the 77,777 CRITICAL flashes | 0.4-2.0 dark rain, hard to tell who is who | -
+D02 | 2.3 | 4 | 4 | 3 | N | N | N | same as D01: the 77,777 CRITICAL flashes | 0.4-2.0 dark rain, and the audio has no real words | -
+D03 | 1.6 | 3 | 3 | 3 | N | N | N | 3.9-4.3 HIT IT in red | 0.0-2.0 two guys swing swords slowly, I am not into this | -
+D04 | 6.2 | 5 | 5 | 5 | N | N | N | 4.8-5.9 "DON'T ASK AGAIN" is funny | 0.0-0.5 and 6.2-10.4 purple chest and logo sit still | -
+D05 | 6.2 | 5 | 5 | 5 | N | N | N | same as D04: "DON'T ASK AGAIN" is funny | same as D04 (looks identical to D04 as far as I can see) | -
+
+TOP | D09 | the number climbing is fun to watch and I wanted to know what it meant
+FIX | D01 | make the first second bright and show one clear pretty or funny thing, it is too dark and grim

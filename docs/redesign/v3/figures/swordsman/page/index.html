@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New swordsman figure</title>
+<meta name="claude:search" content="Progress page for one game character, a small swordsman figure made in Blender. It shows the rendered idle animation beside a live 3D view of the light version built for Roblox, which can be turned, relit and shown as triangles. Below are the fixes since the last version, how close the Roblox version is to the full render, a list of what is not proven yet, and questions for the owner.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports": {"three": "./lib/three.module.min.js", "three/addons/": "./lib/"}}</script>
+<style>
+:root{ /* a ship's logbook: paper, ink, brass for what needs an answer, coral for what is wrong, sea for what works; one reading column with wide pictures */
+  --paper:#f6f1e6; --card:#fffaf0; --ink:#1c2233; --soft:#55607a; --brass:#9a6a12; --fail:#b3402f; --good:#17705c; --line:#d9cfba;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Source Sans 3','Segoe UI',system-ui,sans-serif; color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#121827;--card:#1a2236;--ink:#eef1f7;--soft:#a9b4cc;--brass:#ffc85a;--fail:#ff8b78;--good:#62dcc0;--line:#2c3854;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121827;--card:#1a2236;--ink:#eef1f7;--soft:#a9b4cc;--brass:#ffc85a;--fail:#ff8b78;--good:#62dcc0;--line:#2c3854;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--body)}
+main{max-width:860px;margin:0 auto;padding:36px 18px 80px;display:flex;flex-direction:column;gap:40px}
+h1{font:800 38px/1.08 var(--display);margin:0;text-wrap:balance}
+h2{font:800 25px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 18px/1.25 var(--display);margin:14px 0 4px}
+p{margin:0 0 12px;max-width:68ch}ul,ol{margin:0 0 12px;padding-left:22px;max-width:68ch}li{margin-bottom:6px}
+.lead{font-size:19px;color:var(--soft)}
+.status{border-left:5px solid var(--brass);background:var(--card);padding:14px 18px;border-radius:0 10px 10px 0}.status b{color:var(--brass)}
+figure{margin:0 0 12px}img,canvas{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:6px;max-width:68ch}
+.stage{background:#2a3550}
+.wrong li::marker{color:var(--fail)}.done li::marker{color:var(--good)}
+.q{background:var(--card);border:2px solid var(--brass);border-radius:12px;padding:16px 18px}.q ol{margin:0}
+.ask{color:var(--brass)}
+button{font:600 15px var(--body);padding:7px 12px;border-radius:8px;border:1.5px solid var(--brass);background:transparent;color:var(--brass);cursor:pointer}
+button[aria-pressed="true"]{background:var(--brass);color:var(--paper)}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.view{min-width:0}.view canvas{width:100%;aspect-ratio:2/3;touch-action:none}
+.view h3{margin-top:0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.btns span{font-size:14px;color:var(--soft);align-self:center;margin-right:2px}
+.facts{font-size:14.5px;color:var(--soft);margin:8px 0 0;min-height:1.5em}
+.note{font-size:15px;color:var(--soft)}
+</style></head><body><main>
+
+<header>
+  <h1>The swordsman, second pass</h1>
+  <p class="lead">The faults you pointed at are fixed, the idle is smoother, and there is now a version built for Roblox. 13 December.</p>
+  <div class="status"><b>Your verdict is the next step.</b> The live demo is unchanged. Nothing on this page has been inside Roblox Studio yet: that needs your computer.</div>
+</header>
+
+<section>
+  <h2>Sprite and Roblox model, side by side</h2>
+  <div class="pair">
+    <div class="view">
+      <h3>Pictures rendered in Blender</h3>
+      <canvas id="sprite" class="stage" width="512" height="768" aria-label="The swordsman's idle animation as rendered pictures"></canvas>
+      <div class="btns"><span>Frames</span>
+        <button type="button" data-mode="old" aria-pressed="false">16, held</button>
+        <button type="button" data-mode="step" aria-pressed="false">32, held</button>
+        <button type="button" data-mode="blend" aria-pressed="true">32, blended</button>
+      </div>
+      <p class="facts">"16, held" is how it played yesterday.</p>
+    </div>
+    <div class="view">
+      <h3>The Roblox model, drawn live</h3>
+      <canvas id="model" class="stage" width="384" height="576" aria-label="The light 3D model of the swordsman, playing the same idle. Drag to turn it."></canvas>
+      <figure id="nogl" hidden><img src="still_model.jpg" alt="The Roblox model, still picture"><figcaption>This browser could not start the 3D view, so here is a still picture of the model.</figcaption></figure>
+      <div class="btns"><span>Light</span>
+        <button type="button" data-light="cabin" aria-pressed="true">Cabin</button>
+        <button type="button" data-light="studio" aria-pressed="false">Studio</button>
+        <button type="button" data-light="neutral" aria-pressed="false">Plain</button>
+      </div>
+      <div class="btns"><span>Size</span>
+        <button type="button" data-size="hero" aria-pressed="true">Full</button>
+        <button type="button" data-size="small" aria-pressed="false">Small</button>
+        <button type="button" id="wire" aria-pressed="false">Show triangles</button>
+        <button type="button" id="front">Front view</button>
+      </div>
+      <p class="facts" id="facts">Loading the model.</p>
+    </div>
+  </div>
+  <p style="margin-top:12px"><button type="button" id="pp">Pause</button></p>
+  <p class="note">Both run on one clock, so you can compare pose for pose. Drag the right one to turn him. It is the same file Roblox would import, drawn with no lights at all: everything you see is painted into its one texture. It is shown here by a web 3D viewer, so it is a preview and not a Roblox test.</p>
+</section>
+
+<section>
+  <h2>What was fixed</h2>
+  <figure><img src="fix.jpg" alt="Close-up of the hand on the sword hilts, before and after"><figcaption>Left, yesterday: the sword pommels went through his wrist. Right, now: the wrist lies over the hilts. The pose is no longer set by eye. A search lifts the arm until a measurement says nothing overlaps (0 points inside, smallest gap 0.8 mm), and that check now runs on every build.</figcaption></figure>
+  <ul class="done">
+    <li><b>Hair:</b> lower, wider and less glossy, closer to the brush cut in the references.</li>
+    <li><b>Coat:</b> seams, a rolled hem and creases; the sleeve across the chest is slimmer.</li>
+    <li><b>Boots and knees:</b> the tall cuffs that poked through the coat from behind are lower and slimmer.</li>
+    <li><b>Skin showing through cloth at the back:</b> the body under the clothes is now removed, so it cannot poke through when he moves.</li>
+    <li><b>Animation:</b> 32 poses instead of 16 over the same 3.2 seconds.</li>
+  </ul>
+  <figure><img src="turn.jpg" alt="The swordsman from the front, three-quarter and back"><figcaption>Front, three-quarter and back, full render.</figcaption></figure>
+</section>
+
+<section>
+  <h2>The Roblox version</h2>
+  <figure><img src="match.jpg" alt="Two pairs of pictures: the full render beside the Roblox model, in cabin light and in studio light"><figcaption>In each pair the left one is the full render and the right one is the Roblox model. First pair: cabin light. Second pair: studio light.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th></th><th class="n">Full render</th><th class="n">Roblox, full</th><th class="n">Roblox, small</th></tr>
+    <tr><td>Triangles (Roblox allows 20,000 per mesh)</td><td class="n">273,090</td><td class="n">18,440</td><td class="n">6,482</td></tr>
+    <tr><td>Texture</td><td class="n">none</td><td class="n">one, 1024 px</td><td class="n">one, 512 px</td></tr>
+    <tr><td>Most bones on one point (Roblox allows 4)</td><td class="n">5</td><td class="n">4</td><td class="n">4</td></tr>
+    <tr><td>Outline matches the full render</td><td class="n"></td><td class="n">99.0%</td><td class="n">98.2%</td></tr>
+    <tr><td>Colour difference from the full render</td><td class="n"></td><td class="n">2.0%</td><td class="n">2.9%</td></tr>
+    <tr><td>Roblox rules checked by the machine</td><td class="n"></td><td class="n">17 of 17 pass</td><td class="n">17 of 17 pass</td></tr>
+  </table></div>
+  <p class="note">For scale: two neighbouring frames of the same full render match each other 99.1% in outline and differ 0.6% in colour. A standard Roblox avatar body is about 10,700 triangles.</p>
+  <h3>How the detail survived</h3>
+  <ol>
+    <li><b>Triangles go where the eye goes.</b> Every part has its own budget. Hair, face, hands and coat get the most.</li>
+    <li><b>Cloth loses its hidden inside, not its shape.</b> The coat and skirt had an inner layer nobody sees. That went; the hems kept every point.</li>
+    <li><b>What is covered is cut.</b> The scalp under the hair is gone, as the body under the clothes already was.</li>
+    <li><b>The light is copied from the detailed figure.</b> He stands in his idle pose, in the room's light, seen from the game's camera, and every shadow, shine and gold glint is painted onto the light model's texture.</li>
+  </ol>
+  <figure><img src="atlas.jpg" alt="Two texture sheets side by side"><figcaption>The texture. Left: my first try this morning, about 1,500 crumbs with blurry seams. Right: now, 124 pieces, and the face gets the most room.</figcaption></figure>
+  <figure><img src="sizes.png" alt="The figure at the two sizes it has on the crew page, as render, full model and small model"><figcaption>At the real sizes of the crew page, 236 and 158 pixels tall. In each group: full render, Roblox full, Roblox small. At these sizes the small one is enough, so ten of them cost a third of ten full ones.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Is the animation smooth enough for Roblox?</h2>
+  <p>Yes for the model, with one unknown for phones.</p>
+  <ul>
+    <li><b>Why it looked choppy:</b> 16 pictures shown 10 a second, each held until the next. Press "16, held" above to see it again.</li>
+    <li><b>The model in Roblox:</b> Roblox moves the skeleton itself, and its documentation says it blends from each keyed pose to the next. The right-hand view above does the same thing, so that is how it should look. Held pictures cannot do that.</li>
+    <li><b>Pictures in Roblox:</b> 32 frames with each one fading into the next looks continuous ("32, blended"). But it costs about 12.6 MB of memory for this one idle, and again for every other animation. The model's texture costs about 4 MB once, for all its animations (1 MB for the small one).</li>
+    <li><b>The unknown:</b> a moving figure in Roblox UI is redrawn every frame. A Roblox engineer wrote that 20 of them at once "will definitely hurt performance". Ten small ones on a phone must be tested on a phone.</li>
+  </ul>
+  <p>My advice: the model for Roblox, pictures only for the web demo.</p>
+</section>
+
+<section>
+  <h2>In the cabin</h2>
+  <figure><img src="cabin.jpg" alt="The crew page with the new swordsman standing at the front left"><figcaption>A test copy of the crew page with the smoother animation. The other nine are still the old figures. The live demo is not changed.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Not proven, and still wrong</h2>
+  <ul class="wrong">
+    <li><b>Never inside Roblox.</b> The file passes every written rule I could find and opens cleanly when re-imported, but Roblox Studio is only on your computer.</li>
+    <li><b>The "no lights" trick is unproven.</b> Roblox has no official unlit mode. The usual trick is a white ambient light and a black main light. Whether the colours then come out exactly as painted must be checked in Studio.</li>
+    <li><b>The painted light fits this pose and this camera.</b> For the idle nobody can tell. For an attack, his hand's shadow would stay on his coat. The "Plain" texture is for that, and it looks flatter.</li>
+    <li><b>The blink</b> in the Roblox version is a second texture shown for a fifth of a second. It works here; a cheaper way with a tiny eyelid bone is not built.</li>
+    <li><b>From behind he is rougher</b> than from the front: the back hem is a little uneven. A UI game never shows his back.</li>
+    <li><b>Still one expression,</b> no grin, no shout. No outline.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the lessons are kept</h2>
+  <p>The rulebook is 11 files in <code>docs/blender/</code>. The project's start-up note tells every future chat to read all of it before any model is made. New this round:</p>
+  <ul>
+    <li><b>A pose is checked by measurement,</b> not by eye. Anything that goes through anything else stops the build.</li>
+    <li><b>A Roblox pre-flight</b> of 17 rules runs on every game model.</li>
+    <li><b>A comparison</b> of the Roblox version against the full render gives two numbers that must stay small.</li>
+    <li><b>A Roblox chapter</b> with every limit, where it comes from, and what is still unproven.</li>
+    <li><b>Sixteen new traps</b> written down, each with the fault it caused.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Your computer or the cloud</h2>
+  <p>All of this ran on the cloud machine. Your computer is still not connected to this chat; I checked again. Modelling does not need it. The Roblox test does: when you connect it with Studio open, I can import the file and build the viewport myself.</p>
+</section>
+
+<section class="q">
+  <h2><span class="ask">Four questions</span></h2>
+  <ol>
+    <li>Is he good enough now to be the pattern for the other nine?</li>
+    <li>Roblox route: the model, as I advise, or pictures?</li>
+    <li>Next: test him in Roblox on your computer first, or start the second crew member here?</li>
+    <li>Should the real crew page in the demo get him, or wait until more of the crew exist?</li>
+  </ol>
+</section>
+
+</main>
+<script type="module" src="viewer.js"></script>
+</body></html>

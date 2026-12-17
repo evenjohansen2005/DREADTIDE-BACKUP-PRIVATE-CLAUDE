@@ -1,0 +1,7 @@
+bomb exit=0 18s tb=0
+ice exit=0 30s tb=0
+flame exit=0 25s tb=0
+darkness exit=0 20s tb=0
+lightning exit=0 28s tb=0
+sungod exit=0 36s tb=0
+flower exit=0 24s tb=0

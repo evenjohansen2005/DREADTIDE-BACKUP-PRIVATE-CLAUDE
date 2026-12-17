@@ -1,0 +1,10 @@
+<!doctype html><html><body><canvas id=c width=1280 height=720></canvas>
+<script src="../chest/chests.js"></script>
+<script src="../chest/evo/genome.js"></script><script src="../chest/evo/chestgen.js"></script><script src="../chest/evo/chestbig.js"></script>
+<script>
+var out={};
+var i=GENOME.seedNames.indexOf('gold B'); var B=CHESTBIG.bake(GENOME.parse(GENOME.seeds[i]));
+out.big={NW:B.NW,NH:B.NH,FX:B.FX,FY:B.FY,bbox:B.bbox,body:B.body,anchors:B.anchors,score:B.metrics&&B.metrics.score};
+out.small=CHESTS.info('gold','B');
+window.OUT=out;
+</script></body></html>

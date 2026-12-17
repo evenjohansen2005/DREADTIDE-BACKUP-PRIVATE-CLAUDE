@@ -1,0 +1,6 @@
+Key,Name,Desc,StartTime,EndTime,Multipliers,Reward,Badge,Color
+welcome_event,Welcome Aboard!,Celebrate the launch of Pirate Incremental! All Beli rewards doubled.,1774502400,1775107200,"{""Beli"":2}","{""Beli"":5000,""BloodlineRerolls"":1,""StyleRerolls"":1,""FruitRerolls"":1,""WeaponRerolls"":1}",LAUNCH,GOLD
+haki_boost,Haki Awakening,The will of the sea surges! Haki XP gain doubled for a limited time.,0,0,"{""HakiXP"":2}","{""Beli"":10000}",HAKI,PURPLE
+beli_boost,Beli Rush,The markets are booming! All Beli rewards tripled.,0,0,"{""Beli"":3}","{""Beli"":25000}",RUSH,GREEN
+dungeon_weekend,Dungeon Frenzy,Dungeon drop rates increased! Clear the depths for rare loot.,0,0,"{""DungeonDropRate"":1.5}","{""Beli"":15000,""WeaponRerolls"":2}",DUNGEON,TEAL
+reroll_fest,Festival of Fate,The spirits smile upon you! Rare+ rates boosted for all rerolls.,0,0,"{""LuckBoost"":1}","{""BloodlineRerolls"":3,""StyleRerolls"":3,""FruitRerolls"":3,""WeaponRerolls"":3}",FEST,AMBER

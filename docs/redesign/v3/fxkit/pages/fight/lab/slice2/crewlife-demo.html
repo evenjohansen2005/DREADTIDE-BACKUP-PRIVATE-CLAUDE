@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CREWLIFE: our side is alive (lane G)</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;background:#05070F;overflow:hidden}#fight{display:block;width:1280px;height:720px;image-rendering:pixelated}#lab{display:none}</style></head><body>
+<canvas id="fight" width="1280" height="720"></canvas><canvas id="lab" width="1280" height="720"></canvas>
+<!-- engine: index.html lines 11-17 -->
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script><script src="../dojo/labclips.js"></script><script src="../dojo/clips.js"></script><script src="../dojo/clips2.js"></script><script src="../dojo/skills.js"></script>
+<script src="../swarm/s1-blades/kit.js"></script><script src="../swarm/s1-blades/blades_a.js"></script><script src="../swarm/s1-blades/blades_b.js"></script>
+<script src="../swarm/s2-body-powder/kit.js"></script><script src="../swarm/s2-body-powder/items1.js"></script><script src="../swarm/s2-body-powder/items2.js"></script><script src="../swarm/s2-body-powder/items3.js"></script>
+<script src="../swarm/s3-element/kit.js"></script><script src="../swarm/s3-element/elements_a.js"></script><script src="../swarm/s3-element/elements_b.js"></script>
+<script src="../swarm/m1-enemies/m1_cast.js"></script>
+<script src="../parts/p6-splitter/kit.js"></script>
+<script src="crewlife.js"></script>
+<script>
+/* The demo: our three drawn the way slice.js drawHero / drawCrew draw them (sprite canvas 200x150, feet at 100,130, x2, rot around 28 art px
+   above the feet), three regulars on the right, and EXT.crewlife driving poses, extras and signatures.
+   Keys: 1 captain rest, 2 WREN spin, 3 SORREL cheer, C wave cleared (rotating), B boss lands, D crew down (captain looks back),
+   K crit kill (fist pump), L captain under 30% on/off, W FULL BROADSIDE, S LAST BOTTLE, A auto (signatures by due(), fight time). */
+(function () {
+  'use strict';
+  var V = document.getElementById('fight').getContext('2d'), KK = 2, P, SPR = {}, ERR = [], CL = EXT.crewlife;
+  var T = 0, live = true, last = performance.now(), auto = true, low = false, boss = null, foes = [], ours = [], sig = null, LOGE = [];
+  var C = { sky1: '#2A1E44', sky3: '#8A4468', hor: '#C87A6A', rail: '#6A4228', railD: '#3E2616', post: '#54341E', deck: '#8E5E38', deckL: '#A06C42', deckD: '#70462A', seam: '#5E3A22' };
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); } function eo(u) { u = clamp(u, 0, 1); return 1 - Math.pow(1 - u, 3); }
+  function spr(h, anim, tick, flip, nw, mode) {
+    var key = h.id + '|' + anim + '|' + tick + '|' + (flip ? 1 : 0) + '|' + (nw ? 1 : 0) + '|' + (mode || ''); if (SPR[key]) return SPR[key];
+    var c = document.createElement('canvas'); c.width = 200; c.height = 150; var g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    if (!mode) P.draw(g, h, 100, 130, { size: 'stage', anim: anim, tick: tick, flip: flip, noWeapon: nw ? true : undefined });
+    else { g.drawImage(spr(h, anim, tick, flip, nw, ''), 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = mode; g.fillRect(0, 0, 200, 150); }
+    return (SPR[key] = c);
+  }
+  function put(img, X0, Y0, o) { var a = o.sx || 1, b = o.sy || 1; V.imageSmoothingEnabled = false;   // the same as slice.js put()
+    if (o.rot) { V.setTransform(KK, 0, 0, KK, X0, Y0); V.translate(0, -28); V.rotate(o.rot); V.scale(a, b); V.drawImage(img, -100, -102); }
+    else { V.setTransform(KK * a, 0, 0, KK * b, X0, Y0); V.drawImage(img, -100, -130); } V.setTransform(1, 0, 0, 1, 0, 0); }
+  function shadow(x, w, y) { V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = 'rgba(10,6,14,0.42)'; V.fillRect(Math.round(x - w), y + 1, 2 * w, 4); V.fillRect(Math.round(x - w + 6), y + 5, 2 * w - 12, 2); }
+  function deck() {
+    var g = V, i, r; g.setTransform(1, 0, 0, 1, 0, 0);
+    var sk = g.createLinearGradient(0, 0, 0, 400); sk.addColorStop(0, C.sky1); sk.addColorStop(.75, C.sky3); sk.addColorStop(1, C.hor); g.fillStyle = sk; g.fillRect(0, 0, 1280, 400);
+    g.fillStyle = '#4A3058'; g.fillRect(0, 400, 1280, 26); g.fillStyle = C.railD; g.fillRect(0, 398, 1280, 6); g.fillStyle = C.rail; g.fillRect(0, 400, 1280, 6); g.fillStyle = C.post; for (i = 8; i < 1280; i += 44) g.fillRect(i, 406, 8, 18);
+    g.fillStyle = C.railD; g.fillRect(0, 424, 1280, 16); g.fillStyle = C.deck; g.fillRect(0, 440, 1280, 280);
+    var rows = [222, 229, 237, 246, 256, 267, 279, 292, 306, 321, 337];
+    for (r = 0; r < rows.length; r++) { var ry = rows[r] * 2, rh = ((rows[r + 1] || 360) - rows[r]) * 2; g.fillStyle = C.seam; g.fillRect(0, ry, 1280, 2); g.fillStyle = C.deckL; g.fillRect(0, ry + 2, 1280, 2);
+      for (i = (r * 74) % 120; i < 1280; i += 120 + (r % 3) * 28) { g.fillStyle = C.seam; g.fillRect(i, ry + 2, 2, rh - 2); } }
+  }
+  /* our three at slice.js's MID spots: captain feet x 400 y 500, WREN x 300 / SORREL x 215, feet y 494 */
+  function state() { return { wave: 2, sea: 1, phase: boss ? 'boss' : 'wave', capHp: low ? 0.22 : 0.8, bossMove: false, band: false,
+    foes: foes.map(function (f) { return { x: f.x, feetY: 500, alive: true }; }), ours: ours.map(function (o) { return { x: o.x, feetY: o.y, alive: true }; }) }; }
+  function drawOurs(t, s) {
+    [2, 1, 0].forEach(function (i) { var o = ours[i];   // slice.js order: crew first, the captain in front
+      var p = null; try { p = CL.pose(o.who, t, s); } catch (e) { ERR.push('pose: ' + e); }
+      var anim = 'idle', tick = Math.floor(t / 110 + i * 3) % 8, bob = Math.round(Math.sin(t / 560 + o.ph) * 1.5), x = o.x, y = o.y, rot = 0, flip = false, nw = false, sxx = 1, syy = 1;
+      if (p) { if (p.pose) { anim = p.pose; if (p.tick !== undefined) tick = p.tick; } x += p.dx || 0; y += p.dy || 0; rot = p.rot || 0; if (p.flip) flip = true; if (p.nw) nw = true; if (p.bob === 0) bob = 0; if (p.sx) sxx = p.sx; if (p.sy) syy = p.sy; }
+      shadow(x, o.who === 'captain' ? 22 : 16, o.y);
+      var X0 = Math.round(x), Y0 = Math.round(y) + bob;
+      if (p && p.back) try { p.back(V, X0, Y0); } catch (e) { ERR.push('back: ' + e); }   // drawn BEFORE the sprite (the blade behind his head)
+      put(spr(o.h, anim, tick, flip, nw), X0, Y0, { rot: rot, sx: sxx, sy: syy });
+      if (p && p.extra) try { p.extra(V, X0, Y0); } catch (e) { ERR.push('extra: ' + e); }
+    });
+  }
+  function drawFoes(t) {
+    foes.forEach(function (f, i) { shadow(f.x - 4, 22, 500); put(spr(f.h, 'idle', Math.floor(t / 100 + i * 2) % 8, true), Math.round(f.x), 500 + Math.round(Math.sin(t / 520 + i) * 1.5), {}); });
+    if (boss) { var a = t - boss.t0, u = clamp(a / 260, 0, 1), y = 500 - 300 * (1 - u * u), sq = a > 260 && a < 400 ? 1 - 0.12 * Math.sin(Math.PI * (a - 260) / 140) : 1;
+      if (u >= 1) shadow(boss.x - 6, 46, 500); V.save(); V.setTransform(KK * 1.6, 0, 0, KK * 1.6 * sq, boss.x, y); V.imageSmoothingEnabled = false; V.drawImage(spr(boss.h, 'idle', 0, true), -100, -130); V.restore(); V.setTransform(1, 0, 0, 1, 0, 0);
+      if (a > 260 && a < 760) { var du = (a - 260) / 500; V.globalAlpha = 0.5 * (1 - du); V.fillStyle = '#C8B49A'; for (var q = 0; q < 10; q++) { var dx = (q - 4.5) * 22 * (0.4 + eo(du)); V.beginPath(); V.arc(boss.x + dx, 494 - 14 * eo(du) * (q % 3 ? 1 : 1.6), 8 + 10 * du, 0, 6.2832); V.fill(); } V.globalAlpha = 1; }
+      V.font = '14px monospace'; V.fillStyle = 'rgba(232,224,240,0.6)'; V.textAlign = 'center'; V.fillText('boss stand-in (demo only)', boss.x, 560); }
+  }
+  function info() { var me = sig.who === 'wren' ? ours[1] : ours[2];
+    return { x: me.x, feetY: me.y, targets: boss ? [] : foes.map(function (f) { return { x: f.x - 8, y: 500 - 64 }; }), boss: boss ? { x: boss.x - 10, y: 500 - 170 } : null, ours: ours.map(function (o) { return { x: o.x, feetY: o.y, alive: true }; }) }; }
+  function draw(t) {
+    CL.clock(t); if (boss && !boss.landed && t - boss.t0 >= 260) { boss.landed = true; CL.event('boss_land', {}); LOGE.push({ t: Math.round(t), ev: 'boss_land' }); }
+    var s = state(); deck(); drawFoes(t);
+    if (auto) ['wren', 'sorrel'].forEach(function (w) { if (!sig && CL.due(w, t, s)) startSig(w, t); });
+    drawOurs(t, s);
+    if (sig) { var a = t - sig.t0; if (a >= sig.o.ms) sig = null; else try { sig.o.draw(V, a, info()); } catch (e) { ERR.push('sig: ' + e); } }
+    V.setTransform(1, 0, 0, 1, 0, 0); V.font = '14px monospace'; V.textAlign = 'left'; V.fillStyle = 'rgba(232,224,240,0.55)';
+    V.fillText('1 2 3 idles  C cleared  B boss lands  D crew down  K crit kill  L low HP (' + (low ? 'on' : 'off') + ')  W broadside  S bottle  A auto (' + (auto ? 'on' : 'off') + ')', 16, 704);
+  }
+  function startSig(w, t) { var o = CL.signature(w, t, boss ? 1 : foes.length); sig = { who: w, t0: t, o: o }; LOGE.push({ t: Math.round(t), sig: w, ms: o.ms }); }
+  function fire(k, t) {
+    CL.clock(t);
+    if (k === '1' || k === '2' || k === '3') CL._force(['captain', 'wren', 'sorrel'][+k - 1], t);
+    else if (k === 'c') CL.event('cleared', {});
+    else if (k === 'b') { boss = { x: 960, t0: t, h: P.enemy('m1_brawler'), landed: false }; foes = []; }
+    else if (k === 'd') CL.event('crewdown', { id: 'wren' });
+    else if (k === 'k') CL.event('kill', { cause: 'crit' });
+    else if (k === 'l') low = !low;
+    else if (k === 'w') startSig('wren', t);
+    else if (k === 's') startSig('sorrel', t);
+    else if (k === 'a') auto = !auto;
+    LOGE.push({ t: Math.round(t), key: k });
+  }
+  addEventListener('keydown', function (e) { fire(e.key.toLowerCase(), T); });
+  function loop() { var n = performance.now(); if (live) { T += Math.min(100, n - last); try { draw(T); } catch (e) { ERR.push('draw: ' + e); } } last = n; requestAnimationFrame(loop); }
+  function setup() { ours = [{ who: 'captain', h: P.avatar(), x: 400, y: 500, ph: 0.4 }, { who: 'wren', h: P.crewmate('wren'), x: 300, y: 494, ph: 1.7 }, { who: 'sorrel', h: P.crewmate('sorrel'), x: 215, y: 494, ph: 3.9 }];
+    foes = ['m1_swinger', 'm1_gunner', 'm1_hatch'].map(function (id, i) { return { h: P.enemy(id), x: 760 + i * 90 }; }); boss = null; sig = null; }
+  /* strips: 16 frames 50 ms apart, each a crop (w x h) of the 1280x720 canvas, tiled 4 x 4. script: [[ms, key]...] fired before the frames; frames from f0 */
+  function sim(keys, t0, t1, each) {   // run the world in 10 ms steps (every timer exact), firing keys at their times; each(t) after every draw
+    var ks = keys.slice().sort(function (a, b) { return a[0] - b[0]; }), ki = 0;
+    for (var t = t0; t <= t1; t += 10) { while (ki < ks.length && ks[ki][0] <= t) { fire(ks[ki][1], t); ki++; } draw(t); each(t); } }
+  function grab(g, c, dx, dy, sc) { g.imageSmoothingEnabled = false; g.drawImage(V.canvas, c[0], c[1], c[2], c[3], dx, dy, c[2] * sc, c[3] * sc); }
+  function label(g, s, x, y, sz) { g.font = (sz || 22) + 'px monospace'; g.fillStyle = '#140C1C'; g.fillText(s, x + 2, y + 2); g.fillStyle = '#FFF4D8'; g.fillText(s, x, y); }
+  /* strips. 'between': the REAL rule, three wave clears in a row (one idle each: captain, WREN, SORREL), each 16 frames 50 ms apart from the start of
+     its idle, a 230x170 crop around that one figure at x2, 8 frames per row (two rows per character). 'broadside': 16 frames 50 ms apart, the region
+     x 160-1000, y 290-550 at x2, 2 per row. 'bottle' / 'bossland': 16 frames, a 640x360 / 960x540 crop at x1, 4 per row. */
+  function strip(name) {
+    live = false; setup(); CL.reset(); low = false; auto = false; var base = 100000, out = document.createElement('canvas'), g, note = '';
+    if (name === 'between') {
+      var cw = 230, ch = 170, sc = 2; out.width = cw * sc * 8; out.height = ch * sc * 6; g = out.getContext('2d');
+      var who = ['captain', 'wren', 'sorrel'], xs = [400, 300, 215], gap = 2000;
+      sim([[base, 'c'], [base + gap, 'c'], [base + 2 * gap, 'c']], base - 200, base + 3 * gap, function (t) {
+        var w = Math.floor((t - base) / gap), a = (t - base) - w * gap - CL.K.idleDelay, fi = a / 50; if (w < 0 || w > 2 || fi < 0 || fi >= 16 || fi !== Math.floor(fi)) return;
+        var c = [xs[w] - 115, 500 - 145, cw, ch], X = (fi % 8) * cw * sc, Y = (w * 2 + Math.floor(fi / 8)) * ch * sc; grab(g, c, X, Y, sc);
+        label(g, 'clear ' + (w + 1) + ': ' + who[w].toUpperCase() + ' +' + a + ' ms', X + 8, Y + 24, 20); });
+      note = 'three wave clears in a row; the rotation picks captain, WREN, SORREL; one idle each';
+    } else if (name === 'broadside') {
+      var c2 = [160, 290, 840, 260], s2 = 2; out.width = c2[2] * s2 * 2; out.height = c2[3] * s2 * 8; g = out.getContext('2d');
+      sim([[base, 'w']], base - 200, base + 800, function (t) { var fi = (t - base - 50) / 50; if (fi < 0 || fi >= 16 || fi !== Math.floor(fi)) return;
+        var X = (fi % 2) * c2[2] * s2, Y = Math.floor(fi / 2) * c2[3] * s2; grab(g, c2, X, Y, s2); label(g, 'broadside +' + (t - base) + ' ms', X + 10, Y + 30, 26); });
+    } else {
+      var cfg = { bottle: { crop: [120, 230, 640, 360], key: 's', f0: 100 }, bossland: { crop: [160, 170, 960, 540], key: 'b', f0: 200 } }[name], w3 = cfg.crop[2], h3 = cfg.crop[3];
+      out.width = w3 * 4; out.height = h3 * 4; g = out.getContext('2d');
+      sim([[base, cfg.key]], base - 200, base + cfg.f0 + 750, function (t) { var fi = (t - base - cfg.f0) / 50; if (fi < 0 || fi >= 16 || fi !== Math.floor(fi)) return;
+        grab(g, cfg.crop, (fi % 4) * w3, Math.floor(fi / 4) * h3, 1); label(g, name + ' +' + (t - base) + ' ms', (fi % 4) * w3 + 10, Math.floor(fi / 4) * h3 + 24, 18); });
+    }
+    T = base + 9000; live = true; setup(); return { url: out.toDataURL('image/png'), note: note };
+  }
+  /* brightness check: the brightest pixel (luma) of our extras alone vs of the fighters' sprites */
+  function luma(d) { var m = 0, i, l; for (i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; if (l > m) m = l; } return Math.round(m); }
+  function bright() {
+    var fig = 0; ours.forEach(function (o) { var c = spr(o.h, 'idle', 0, false, false); fig = Math.max(fig, luma(c.getContext('2d').getImageData(0, 0, 200, 150).data)); });
+    var r = { fighters: fig, extras: {} }, keep = V; var cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720; var X = cv.getContext('2d');
+    function probe(name, key, ms, isTracer) { CL.reset(); setup(); var base = 200000; CL.clock(base); fire(key, base); var m = 0, mt = 0;
+      for (var a = 0; a < ms; a += 10) { var t = base + a; CL.clock(t); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, 1280, 720); var s = state();
+        ours.forEach(function (o) { var p = CL.pose(o.who, t, s); if (p && p.back) p.back(X, Math.round(o.x + (p.dx || 0)), Math.round(o.y + (p.dy || 0))); if (p && p.extra) p.extra(X, Math.round(o.x + (p.dx || 0)), Math.round(o.y + (p.dy || 0))); });
+        if (sig) { if (t - sig.t0 < sig.o.ms) sig.o.draw(X, t - sig.t0, info()); }
+        var l = luma(X.getImageData(0, 0, 1280, 720).data), inTr = isTracer && isTracer(a); if (inTr) mt = Math.max(mt, l); else m = Math.max(m, l); }
+      r.extras[name] = isTracer ? { outsideTracer80: m, tracer80: mt } : m; sig = null; }
+    probe('captainRest', '1', 1000); probe('wrenSpin', '2', 1000);
+    probe('broadside', 'w', 900, function (a) { for (var i = 0; i < 5; i++) { var sa = a - (CL.K.shot0 + i * 80); if (sa >= 0 && sa < 80) return true; } return false; });
+    probe('bottle', 's', 900);
+    CL.reset(); setup(); return r;
+  }
+  window.DEMO = { ready: false, err: ERR, log: LOGE, fire: function (k) { fire(k, T); }, strip: strip, bright: bright, now: function () { return T; } };
+  window.PEOPLE.ready(function (PP) { P = PP; try { if (window.M1CAST) M1CAST.install(); } catch (e) { ERR.push('m1: ' + e); }
+    setup(); (document.fonts ? document.fonts.load("20px 'Jersey 25'") : Promise.resolve()).then(function () { DEMO.ready = true; requestAnimationFrame(loop); }, function () { DEMO.ready = true; requestAnimationFrame(loop); }); });
+})();
+</script></body></html>

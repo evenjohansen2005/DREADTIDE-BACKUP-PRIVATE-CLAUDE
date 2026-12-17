@@ -1,0 +1,19 @@
+Persona: 17-year-old boy, plays gacha and RPGs, asks whether a game will be worth his time long-term. Context: FULL.
+Order judged: A07 A08 A09 A01 A02 A03 A04 A05 A06
+
+ID | SWIPE | HOOK1 | HOOK3 | SCORE | REWATCH | FOLLOW | PLAY | BEST | WORST | COMMENT
+A07 | 6.2 | 3 | 4 | 4 | N | N | N | 4.5 the galleon fires a green laser and the shot flashes | 0.0-1.9 the boat barely moves and the same caption sits there; 6.8-9.8 DREAD TIDE logo with nothing happening | -
+A08 | 6.6 | 6 | 7 | 6 | Y | N | Y | 1.0 the lantern eye snaps open red and the boss looks at you | 6.5-12.9 the logo card runs about 6 s with no action | that eye is creepy
+A09 | END | 8 | 8 | 7 | Y | Y | Y | 0.0-0.7 the luck counter ticks up fast, then the chest with CALAMITY and x6,000,000 luck | 6.0-7.2 "I was fishing" held on one frame; logo at the end is a dead card | wait what is CALAMITY
+A01 | 3.2 | 4 | 6 | 5 | N | N | N | 1.0-1.4 the teal eclipse ring and the whale edge slide in | 2.0-3.2 the whale slides in on the same frame while the caption repeats "NOBODY LOOK UP" | -
+A02 | 3.2 | 6 | 5 | 5 | N | N | N | 0.0 the whale and mast are already in the ring, so the first frame has a subject | 2.0-3.2 same caption repeat as A01, the whale hardly moves | -
+A03 | 4.3 | 5 | 4 | 5 | N | N | N | 4.75 the whale tail rises out of the glowing sea under the eclipse | 1.0-3.2 the same still whale and the same caption for about 2 s | -
+A04 | 9.8 | 4 | 5 | 6 | Y | Y | Y | 6.75-8.5 the row of identical crew faces, "they are waving", the twist lands | 0.0-2.0 dark frames, galleon barely visible, "behind us" repeated | wait the crew is waving lol
+A05 | 3.2 | 6 | 6 | 6 | N | N | Y | 6.5 the crowd bursts out of the red door, "HERE IT IS" | 0.4-3.5 the same door, "NOT ON THE MAP" repeated with no motion | what is behind the door
+A06 | 3.2 | 6 | 6 | 5 | N | N | Y | 6.5 the crowd bursts out of the red door, "HERE IT IS" | 0.4-3.5 same as A05; the slam sound is weaker than the glass shatter, so it feels like a re-cut of A05 | -
+
+TOP | A09 | Luck counter plus a CALAMITY chest reads like a gacha pull within one second.
+TOP | A04 | The mirror-crew twist gives a story payoff a teen would replay.
+TOP | A08 | The red lantern eye opening at 1.0 s is the strongest single frame.
+FIX | A09 | Cut the "I was fishing" hold and end on the chest reveal instead of the logo card.
+FIX | A05 | Make the door burst at 1 s, not after 4 s of cracks and repeated caption.

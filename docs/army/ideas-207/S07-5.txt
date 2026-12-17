@@ -1,0 +1,100 @@
+G05-15 | 6 | Y | wave face is creepy cool
+G16-21 | 8 | Y | drowned guy becomes fisherman lol
+G18-08 | 4 | N | decoding is too slow
+G20-21 | 4 | N | boring narrator monologue
+G10-34 | 5 | Y | dev mistake, meh
+G02-05 | 7 | Y | fish is a fish, funny
+G18-17 | 7 | Y | screen crack looks cool
+G20-09 | 5 | N | tour feels like homework
+G15-20 | 5 | N | lever vortex, meh
+G06-24 | 4 | N | rate-me begging
+G09-24 | 3 | N | text only, boring
+G06-03 | 6 | Y | 12000 damage funny, just you
+G08-36 | 5 | N | whisper weird, unclear
+G14-06 | 5 | N | ASMR is boring
+G10-01 | 4 | N | nothing happens
+G03-01 | 5 | N | luck number meh
+G08-50 | 6 | N | galleon no eyes rude lol
+G20-29 | 9 | Y | Maw reeled back, lol
+G16-05 | 8 | Y | sandwich guy hilarious
+G05-21 | 4 | N | rods, no chaos
+G07-31 | 4 | N | frozen crew, nothing happens
+G20-48 | 7 | Y | chest has opinions funny
+G20-15 | 7 | Y | bobber eaten, funny
+G13-07 | 7 | Y | blink at the end, lol
+G20-31 | 6 | Y | paperwork sword is funny but long
+G15-46 | 3 | N | rate logo boring
+G14-14 | 4 | N | guess game, dull
+G18-33 | 6 | Y | extra zero is cool
+G17-17 | 3 | N | nothing to laugh at
+G06-08 | 6 | Y | fish fry in volcano, funny
+G18-35 | 5 | N | locked chests, meh
+G08-45 | 5 | N | hype, no jokes
+G10-05 | 3 | N | dev-log boring
+G14-29 | 7 | Y | bigger chest joke, ha
+G12-12 | 6 | Y | rainbow fish chime is neat
+G07-28 | 6 | Y | old boot joke lol
+G01-38 | 4 | N | confusing sea king stuff
+G12-20 | 3 | N | nothing happens
+G15-49 | 2 | N | one bad frame, boring
+G11-49 | 5 | N | dialogue joke weak
+G09-22 | 3 | N | waiting, boring
+G14-28 | 4 | N | luck number too long
+G03-46 | 4 | N | chest rolls, meh
+G10-30 | 2 | N | logo, nothing
+G11-27 | 7 | Y | receipt is a hat lol
+G13-10 | 5 | N | ghost ship, meh
+G17-22 | 4 | N | silent, nothing funny
+G16-30 | 6 | Y | Pim asks for a turn, lol
+G06-30 | 6 | Y | whale eats comments, funny
+G20-36 | 7 | Y | proud navigator, lol
+G03-33 | 5 | N | screamed, okay
+G13-15 | 4 | N | tier list, dull
+G18-31 | 4 | N | lights out, dull
+G01-13 | 6 | Y | late baron, sand joke
+G17-04 | 7 | Y | chest horror, good
+G07-16 | 5 | N | POV, meh
+G13-43 | 4 | N | rate and fight, dull
+G02-30 | 5 | N | fish story, slow
+G11-50 | 5 | N | luck loop, confusing
+G17-06 | 6 | Y | sky falls, cool
+G12-24 | 6 | Y | weapon montage, good
+G08-32 | 5 | N | who to leave, meh
+G09-05 | 5 | N | list, meh
+G17-42 | 6 | Y | clam lol
+G08-49 | 3 | N | would you rather, begging
+G08-25 | 2 | N | pick a side, begging
+G03-17 | 5 | N | chest tally, meh
+G02-04 | 8 | Y | Maw in bath, lol
+G08-35 | 5 | N | rating, meh
+G18-12 | 6 | Y | second moon, cool
+G08-18 | 4 | N | rate, meh
+G15-14 | 3 | N | pause, boring
+G13-32 | 6 | Y | boot lol
+G10-31 | 4 | N | fake leak feels cringe
+G01-10 | 6 | Y | whale ate the sun, funny
+G06-22 | 7 | Y | bad voice pancake, funny
+G01-14 | 7 | Y | fish wear sunglasses, lol
+G03-23 | 4 | N | devil fruit, meh
+G19-39 | 6 | Y | mean funny, friends scream
+G07-08 | 5 | N | tutorial, dull
+G05-47 | 5 | N | freeze, meh
+G17-39 | 7 | Y | galleon reward, good
+G18-43 | 4 | N | cool but boring
+G11-35 | 4 | N | rods, meh
+G03-42 | 3 | N | shrug, dull
+G10-37 | 4 | N | weapon sound, meh
+G10-13 | 4 | N | grade S, meh
+G20-45 | 7 | Y | shark boarder, fun chaos
+G15-38 | 4 | N | quiz, meh
+G06-18 | 4 | N | depth ranking, meh
+G10-17 | 3 | N | plug cringe
+G10-46 | 3 | N | rate rods, dull
+G04-03 | 4 | N | rods, meh
+G12-35 | 3 | N | loop boring
+G15-08 | 4 | N | bait choice, meh
+G08-42 | 6 | Y | oh no lol
+G19-05 | 8 | Y | breathing chest spooky funny
+G01-03 | 6 | Y | 12800 damage, funny
+G14-26 | 5 | N | crate wiggle, meh
+G07-48 | 3 | N | ASMR, boring

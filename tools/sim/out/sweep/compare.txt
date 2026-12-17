@@ -1,0 +1,6 @@
+row 1 real fights, AFK fight slice 0.5 h/day: all-active arc 13 on day 4.400 (289 fights, 66 min a day), all-AFK on day 9.156, ratio 2.081
+row 1 real fights, AFK fight slice 0.375 h/day: all-active arc 13 on day 4.400 (289 fights, 66 min a day), all-AFK on day 11.522, ratio 2.619
+row 1 real fights, AFK fight slice 0.25 h/day: all-active arc 13 on day 4.400 (289 fights, 66 min a day), all-AFK on day 17.033, ratio 3.871
+row 1 fights free, AFK fight slice 0.0333 h/day: all-active arc 13 on day 4.011 (273 fights, 68 min a day), all-AFK on day 4.501, ratio 1.122
+row 2 A: 2 h active: stage 93 (arc 18) by day 7 (final arc on day 5.54); 5 rebirths; Beli 10.7 income-h a day (74.7 a week), the run earned 159.3 income-h up to the final clear (the run stops there); rolls 25.50 per category a day, 206.0 in the week (+2.5 first session, +25.0 from rebirths)
+row 2 B: 0.25 h active + 11.75 h running: stage 48 (arc 10) by day 7; 2 rebirths; Beli 18.2 income-h a day (127.4 a week), the run earned 429.0 income-h; rolls 7.69 per category a day, 66.3 in the week (+2.5 first session, +10.0 from rebirths)

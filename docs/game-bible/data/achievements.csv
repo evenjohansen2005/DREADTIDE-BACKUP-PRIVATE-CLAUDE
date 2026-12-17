@@ -1,0 +1,21 @@
+Id,Name,Desc,Category,Reward,Icon
+first_blood,First Blood,Win your first fight,Combat,500 Beli,⚔
+ten_wins,Veteran Fighter,Win 10 fights,Combat,2000 Beli,⚔
+hundred_wins,Battle Hardened,Win 100 fights,Combat,10000 Beli,⚔
+first_boss,Boss Slayer,Defeat your first boss,Combat,1000 Beli,⚔
+arc_clear,Arc Conqueror,Clear a complete story arc,Combat,"5000 Beli, Bloodline Reroll",⚔
+first_upgrade,Getting Stronger,Buy your first upgrade,Progression,500 Beli,⬆
+level_10,Growing Power,Reach Physical Level 10,Progression,2000 Beli,⬆
+level_50,Peak Condition,Reach Physical Level 50,Progression,15000 Beli,⬆
+haki_unlock,Haki Awakening,Unlock any Haki type,Progression,3000 Beli,⬆
+first_rebirth,Born Again,Complete your first Rebirth,Progression,10000 Beli,⬆
+first_reroll,Fate Spinner,Perform your first reroll,Collection,500 Beli,🎲
+rare_roll,Lucky Find,Roll a Rare or better item,Collection,2000 Beli,🎲
+legendary_roll,Golden Discovery,Roll a Legendary item,Collection,10000 Beli,🎲
+equip_full,Fully Equipped,Fill all equipment slots,Collection,3000 Beli,🎲
+crew_full,Full Crew,Fill all crew slots,Collection,5000 Beli,🎲
+beli_10k,Pocket Change,"Earn 10,000 total Beli",Economy,1000 Beli,💰
+beli_100k,Wealthy Pirate,"Earn 100,000 total Beli",Economy,5000 Beli,💰
+beli_1m,Millionaire,"Earn 1,000,000 total Beli",Economy,25000 Beli,💰
+first_job,Working Pirate,Complete your first job,Economy,500 Beli,💰
+fish_catch,Angler,Catch your first fish,Economy,500 Beli,💰

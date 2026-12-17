@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE SLICE: fight page</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden;touch-action:manipulation}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+#fight{position:absolute;left:0;top:0;width:1280px;height:720px;image-rendering:pixelated;background:#0C1030}
+#lab{display:none}</style>
+<link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="defeat.css"><link rel="stylesheet" href="hud-extra.css"><link rel="stylesheet" href="shellbridge.css"></head><body>
+<script>if(/[?&]test=1(&|$)/.test(location.search))document.body.classList.add('test');</script><!-- brief 081: test controls (GAP buttons, L hint) only with ?test=1 -->
+<div id="stage"><canvas id="fight" width="1280" height="720"></canvas><div id="hud"></div></div>
+<canvas id="lab" width="1280" height="720"></canvas>
+<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';}fit();addEventListener('resize',fit);})();</script>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<!-- brief 281 P2 (ONE GAME): the fight lives in the game shell. Mounted HERE, before slice.js, so the saved player (the one wallet) is loaded before the fight reads it.
+     top:'none': the fight keeps its own top row; its coin plate shows the shared Beli. The rest of the wiring is shellbridge.js (last script). ?noshell=1 = the page as it was. -->
+<script>if(!/[?&]noshell=1(&|$)/.test(location.search))document.write('<script src="../../../shared/shell.js"><\/script>');</script>
+<script>if(window.SHELL){document.documentElement.classList.add('has-shell');window.SHELL_FIGHT={q:[],overlay:function(on){this.q.push(on);}};SHELL.mount({page:'fight',stage:document.getElementById('stage'),top:'none',persist:true,onOverlay:function(on){SHELL_FIGHT.overlay(on);},onLeave:function(){if(SHELL_FIGHT.leave)SHELL_FIGHT.leave();}});}</script>
+<script src="../dojo/engine.js"></script><script src="../dojo/labclips.js"></script><script src="../dojo/clips.js"></script><script src="../dojo/clips2.js"></script><script src="../dojo/skills.js"></script>
+<script src="../swarm/s1-blades/kit.js"></script><script src="../swarm/s1-blades/blades_a.js"></script><script src="../swarm/s1-blades/blades_b.js"></script>
+<script src="../swarm/s2-body-powder/kit.js"></script><script src="../swarm/s2-body-powder/items1.js"></script><script src="../swarm/s2-body-powder/items2.js"></script><script src="../swarm/s2-body-powder/items3.js"></script>
+<script src="../swarm/s3-element/kit.js"></script><script src="../swarm/s3-element/elements_a.js"></script><script src="../swarm/s3-element/elements_b.js"></script>
+<script src="../swarm/m1-enemies/m1_cast.js"></script>
+<script src="../parts/p6-splitter/kit.js"></script>
+<script src="warden.js"></script>
+<!-- brief 080 plug-ins (optional: the fight runs without them) -->
+<script src="cast2.js" onerror="void 0"></script><script src="deaths.js" onerror="void 0"></script><script src="world.js" onerror="void 0"></script>
+<script>/* brief 281 P3: in the game the EQUIPPED weapon (DATA-CONTRACT: PLAYER.equipped.weapon, an m4 id) is held as ?wpn=<id> holds it; a chest weapon (c2_*) is put in the hand by shellbridge.js */
+(function(){try{var P=window.PLAYER,id=window.SHELL&&SHELL.el&&P&&P.equipped&&P.equipped.weapon;if(id&&/^[a-z0-9]+$/.test(id)&&!/[?&]wpn=/.test(location.search))window.SHELL_WPN=id;}catch(e){}})();
+if(window.SHELL_WPN||/[?&]wpn=[a-z0-9]+/.test(location.search)||/[?&]loot=1(&|$)/.test(location.search)){var M4D='../swarm/m4-weapons/';document.write(['base.js','weapons.js','arts.js','items_a.js','items_b.js','items_c.js','items_d.js'].map(function(f){return '<script src="'+M4D+f+'"><\/script>';}).join('')+'<script src="wpn.js"><\/script>');}</script><!-- brief 086: ?wpn=<m4 id> only: the m4 weapon files (read-only) and the adapter; without ?wpn nothing new loads -->
+<script>if(/[?&]loot=1(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="plunder.css"><script src="plunder.js"><\/script>');}</script><!-- brief 090: ?loot=1 only: the boss chest, enemy drops and the bag (plunder.js); without ?loot=1 nothing new loads -->
+<script>if(/[?&]chest=2(&|$)/.test(location.search)){var C2D='chest2/',C2M='../swarm/m4-weapons/';document.write('<link rel="stylesheet" href="'+C2D+'chest2.css">'+(window.M4?'':['base.js','weapons.js','arts.js','items_a.js','items_b.js','items_c.js','items_d.js'].map(function(f){return '<script src="'+C2M+f+'"><\/script>';}).join(''))+['chest.js','fx.js','model.js','stage.js','ui.js','reveal.js','chest2.js'].map(function(f){return '<script src="'+C2D+f+'"><\/script>';}).join(''));}</script><!-- brief 246: ?chest=2 only: OUR chest reveal (lab/reveal4v2 copied into chest2/) when the boss falls; without ?chest=2 nothing new loads -->
+<script src="ultshow.js" onerror="void 0"></script><!-- brief 082: the ultimate as a showpiece (?ult=sky|tide); loaded BEFORE slice.js so the card can be renamed -->
+<script src="crewsig.js" onerror="void 0"></script><!-- brief 118: crew signatures (?crew=a|b); without ?crew= it defines nothing -->
+<script src="slice.js"></script>
+<!-- the HUD half: optional. The fight runs without these files. hud.js is last. -->
+<script src="hud-icons.js" onerror="void 0"></script>
+<script src="hud.js" onerror="void 0"></script>
+<script src="hud-extra.js" onerror="void 0"></script>
+<script src="defeat.js" onerror="void 0"></script>
+<script src="sound.js" onerror="void 0"></script>
+<script src="shellbridge.js" onerror="void 0"></script><!-- brief 281 P2: the shell's dock, Settings and wallet on the fight page -->
+</body></html>

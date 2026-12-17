@@ -1,0 +1,2571 @@
+{
+ "letter": "l",
+ "cfg": {
+  "clock": "s.t",
+  "tf": "t",
+  "hp": "s.heroHp"
+ },
+ "errors": [],
+ "pics": {
+  "minute": {
+   "8": {
+    "at": 8.09,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/m_t8.png"
+   },
+   "15": {
+    "at": 15.19,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/m_t15.png"
+   },
+   "25": {
+    "at": 25.25,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/m_t25.png"
+   },
+   "bossIn": {
+    "at": 28.43,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/m_bossin.png"
+   },
+   "reward": {
+    "at": 48.55,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/m_reward.png"
+   },
+   "bossLow": {
+    "at": 40.03,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/m_boss_400.png"
+   }
+  },
+  "phone": {
+   "at": 20.03,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/phone.png"
+  }
+ },
+ "startShots": [
+  {
+   "t": 76.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_000.png"
+  },
+  {
+   "t": 188.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_001.png"
+  },
+  {
+   "t": 523,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_002.png"
+  },
+  {
+   "t": 726,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_003.png"
+  },
+  {
+   "t": 993,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_004.png"
+  },
+  {
+   "t": 1271.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_005.png"
+  },
+  {
+   "t": 1544,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_006.png"
+  },
+  {
+   "t": 1792.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_007.png"
+  },
+  {
+   "t": 1953,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_008.png"
+  },
+  {
+   "t": 2087,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_009.png"
+  },
+  {
+   "t": 2214.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_010.png"
+  },
+  {
+   "t": 2347.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_011.png"
+  },
+  {
+   "t": 2478.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_012.png"
+  },
+  {
+   "t": 2598.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_013.png"
+  },
+  {
+   "t": 2780.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_014.png"
+  },
+  {
+   "t": 2979,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_015.png"
+  },
+  {
+   "t": 3130.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_016.png"
+  },
+  {
+   "t": 3301,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_017.png"
+  },
+  {
+   "t": 3468,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_018.png"
+  },
+  {
+   "t": 3614,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_019.png"
+  },
+  {
+   "t": 3769.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_020.png"
+  },
+  {
+   "t": 3973.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_021.png"
+  },
+  {
+   "t": 4205,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_022.png"
+  },
+  {
+   "t": 4422.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_023.png"
+  },
+  {
+   "t": 4626,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_024.png"
+  },
+  {
+   "t": 4866,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_025.png"
+  },
+  {
+   "t": 5132.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_026.png"
+  },
+  {
+   "t": 5398.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_027.png"
+  },
+  {
+   "t": 5626.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_028.png"
+  },
+  {
+   "t": 5813.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_029.png"
+  },
+  {
+   "t": 6045,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_030.png"
+  },
+  {
+   "t": 6370,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_031.png"
+  },
+  {
+   "t": 6726.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_032.png"
+  },
+  {
+   "t": 7010.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_033.png"
+  },
+  {
+   "t": 7204,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_034.png"
+  },
+  {
+   "t": 7364,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_035.png"
+  },
+  {
+   "t": 7561,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_036.png"
+  },
+  {
+   "t": 7736.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_037.png"
+  },
+  {
+   "t": 7921,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_038.png"
+  },
+  {
+   "t": 8079,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_039.png"
+  },
+  {
+   "t": 8175.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_040.png"
+  },
+  {
+   "t": 8303.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_041.png"
+  },
+  {
+   "t": 8431.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_042.png"
+  },
+  {
+   "t": 8568,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_043.png"
+  },
+  {
+   "t": 8703.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_044.png"
+  },
+  {
+   "t": 8833,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_045.png"
+  },
+  {
+   "t": 9020,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/l/s_046.png"
+  }
+ ],
+ "readyMsRun1": 419,
+ "readyMsRun2": 505,
+ "autoEndClock": 100.03,
+ "autoWallS": 100.294,
+ "log": [
+  {
+   "t": 0,
+   "e": "wave",
+   "v": 1
+  },
+  {
+   "t": 1.1,
+   "e": "hit",
+   "v": 130
+  },
+  {
+   "t": 1.51,
+   "e": "hit",
+   "v": 101
+  },
+  {
+   "t": 1.51,
+   "e": "kill",
+   "v": "m1_grunt"
+  },
+  {
+   "t": 1.51,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 2.06,
+   "e": "hit",
+   "v": 109
+  },
+  {
+   "t": 2.5,
+   "e": "hit",
+   "v": 128
+  },
+  {
+   "t": 2.95,
+   "e": "hit",
+   "v": 129
+  },
+  {
+   "t": 2.95,
+   "e": "kill",
+   "v": "m1_brawler"
+  },
+  {
+   "t": 2.95,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 3.5,
+   "e": "hit",
+   "v": 282
+  },
+  {
+   "t": 3.5,
+   "e": "kill",
+   "v": "m1_powder"
+  },
+  {
+   "t": 3.5,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 4.04,
+   "e": "hit",
+   "v": 123
+  },
+  {
+   "t": 4.25,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 4.25,
+   "e": "special",
+   "v": "angle_low"
+  },
+  {
+   "t": 4.9,
+   "e": "hit",
+   "v": 200
+  },
+  {
+   "t": 4.9,
+   "e": "kill",
+   "v": "m1_tin"
+  },
+  {
+   "t": 4.9,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 6.17,
+   "e": "wave",
+   "v": 2
+  },
+  {
+   "t": 7.06,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 7.06,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 7.95,
+   "e": "hit",
+   "v": 277
+  },
+  {
+   "t": 8.43,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 8.43,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 9.01,
+   "e": "hit",
+   "v": 285
+  },
+  {
+   "t": 9.01,
+   "e": "kill",
+   "v": "m1_brawler"
+  },
+  {
+   "t": 9.01,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 9.01,
+   "e": "hit",
+   "v": 200
+  },
+  {
+   "t": 9.01,
+   "e": "hit",
+   "v": 269
+  },
+  {
+   "t": 9.78,
+   "e": "hurt",
+   "v": 26
+  },
+  {
+   "t": 9.78,
+   "e": "hurt",
+   "v": 59
+  },
+  {
+   "t": 10.08,
+   "e": "hit",
+   "v": 125
+  },
+  {
+   "t": 10.08,
+   "e": "kill",
+   "v": "m1_powder"
+  },
+  {
+   "t": 10.08,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 10.42,
+   "e": "card",
+   "v": "SKYFIRE SALUTE"
+  },
+  {
+   "t": 10.42,
+   "e": "special",
+   "v": "angle_tilt"
+  },
+  {
+   "t": 11.19,
+   "e": "hit",
+   "v": 101
+  },
+  {
+   "t": 11.49,
+   "e": "hit",
+   "v": 112
+  },
+  {
+   "t": 11.79,
+   "e": "hit",
+   "v": 107
+  },
+  {
+   "t": 11.79,
+   "e": "kill",
+   "v": "m1_grunt"
+  },
+  {
+   "t": 11.79,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 13.06,
+   "e": "wave",
+   "v": 3
+  },
+  {
+   "t": 13.91,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 13.91,
+   "e": "special",
+   "v": "angle_low"
+  },
+  {
+   "t": 14.56,
+   "e": "hit",
+   "v": 281
+  },
+  {
+   "t": 15.36,
+   "e": "hit",
+   "v": 116
+  },
+  {
+   "t": 15.54,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 15.54,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 16.46,
+   "e": "hit",
+   "v": 149
+  },
+  {
+   "t": 16.46,
+   "e": "hit",
+   "v": 200
+  },
+  {
+   "t": 16.46,
+   "e": "hit",
+   "v": 302
+  },
+  {
+   "t": 16.86,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 16.86,
+   "e": "kill",
+   "v": "m1_kelp"
+  },
+  {
+   "t": 16.86,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 17.36,
+   "e": "hurt",
+   "v": 35
+  },
+  {
+   "t": 17.36,
+   "e": "hurt",
+   "v": 50
+  },
+  {
+   "t": 17.66,
+   "e": "hit",
+   "v": 264
+  },
+  {
+   "t": 17.66,
+   "e": "kill",
+   "v": "m1_tin"
+  },
+  {
+   "t": 17.66,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 17.94,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 17.94,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 18.59,
+   "e": "hit",
+   "v": 291
+  },
+  {
+   "t": 18.59,
+   "e": "kill",
+   "v": "m1_flounder"
+  },
+  {
+   "t": 18.59,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 19.84,
+   "e": "wave",
+   "v": 4
+  },
+  {
+   "t": 20.82,
+   "e": "hit",
+   "v": 119
+  },
+  {
+   "t": 20.97,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 20.97,
+   "e": "special",
+   "v": "angle_low"
+  },
+  {
+   "t": 21.62,
+   "e": "hit",
+   "v": 727
+  },
+  {
+   "t": 22.13,
+   "e": "hurt",
+   "v": 109
+  },
+  {
+   "t": 22.13,
+   "e": "hurt",
+   "v": 34
+  },
+  {
+   "t": 22.42,
+   "e": "hit",
+   "v": 102
+  },
+  {
+   "t": 22.89,
+   "e": "hit",
+   "v": 127
+  },
+  {
+   "t": 23.29,
+   "e": "card",
+   "v": "SKYFIRE SALUTE"
+  },
+  {
+   "t": 23.29,
+   "e": "special",
+   "v": "angle_tilt"
+  },
+  {
+   "t": 23.62,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 23.62,
+   "e": "kill",
+   "v": "m1_quarter"
+  },
+  {
+   "t": 23.62,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 24.12,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 24.12,
+   "e": "hit",
+   "v": 115
+  },
+  {
+   "t": 24.42,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 24.42,
+   "e": "hit",
+   "v": 116
+  },
+  {
+   "t": 24.72,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 24.72,
+   "e": "hit",
+   "v": 123
+  },
+  {
+   "t": 25.66,
+   "e": "hurt",
+   "v": 34
+  },
+  {
+   "t": 25.66,
+   "e": "hurt",
+   "v": 63
+  },
+  {
+   "t": 25.66,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 25.66,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 26.57,
+   "e": "hit",
+   "v": 13
+  },
+  {
+   "t": 26.57,
+   "e": "hit",
+   "v": 296
+  },
+  {
+   "t": 26.57,
+   "e": "kill",
+   "v": "m1_eel"
+  },
+  {
+   "t": 26.57,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 27.04,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 27.04,
+   "e": "kill",
+   "v": "m1_powder"
+  },
+  {
+   "t": 27.04,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 28.31,
+   "e": "wave",
+   "v": 5
+  },
+  {
+   "t": 28.31,
+   "e": "boss_in",
+   "v": "OLD BEACON"
+  },
+  {
+   "t": 28.31,
+   "e": "special",
+   "v": "boss_entrance"
+  },
+  {
+   "t": 30.33,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 30.33,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 30.93,
+   "e": "hit",
+   "v": 1044
+  },
+  {
+   "t": 31.64,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 31.64,
+   "e": "special",
+   "v": "angle_low"
+  },
+  {
+   "t": 32.29,
+   "e": "hit",
+   "v": 1141
+  },
+  {
+   "t": 32.92,
+   "e": "special",
+   "v": "eye_cam"
+  },
+  {
+   "t": 33.37,
+   "e": "hit",
+   "v": 277
+  },
+  {
+   "t": 33.81,
+   "e": "hit",
+   "v": 101
+  },
+  {
+   "t": 33.98,
+   "e": "hurt",
+   "v": 240
+  },
+  {
+   "t": 34.26,
+   "e": "hit",
+   "v": 126
+  },
+  {
+   "t": 34.6,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 34.6,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 34.71,
+   "e": "hit",
+   "v": 119
+  },
+  {
+   "t": 35.49,
+   "e": "hit",
+   "v": 1038
+  },
+  {
+   "t": 35.94,
+   "e": "card",
+   "v": "SKYFIRE SALUTE"
+  },
+  {
+   "t": 35.94,
+   "e": "special",
+   "v": "angle_tilt"
+  },
+  {
+   "t": 36.71,
+   "e": "hit",
+   "v": 435
+  },
+  {
+   "t": 37.01,
+   "e": "hit",
+   "v": 419
+  },
+  {
+   "t": 37.31,
+   "e": "hit",
+   "v": 381
+  },
+  {
+   "t": 38.31,
+   "e": "card",
+   "v": "KEEL BREAKER"
+  },
+  {
+   "t": 38.31,
+   "e": "special",
+   "v": "angle_low"
+  },
+  {
+   "t": 38.44,
+   "e": "hit",
+   "v": 110
+  },
+  {
+   "t": 38.96,
+   "e": "hit",
+   "v": 1214
+  },
+  {
+   "t": 39.59,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 39.59,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 40.19,
+   "e": "hit",
+   "v": 1059
+  },
+  {
+   "t": 40.19,
+   "e": "boss_dead",
+   "v": "OLD BEACON"
+  },
+  {
+   "t": 40.19,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 47.67,
+   "e": "reward",
+   "v": "LANTERN SNUFF"
+  },
+  {
+   "t": 49.29,
+   "e": "wave",
+   "v": 6
+  },
+  {
+   "t": 50.17,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 50.17,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 51.07,
+   "e": "hit",
+   "v": 200
+  },
+  {
+   "t": 51.53,
+   "e": "hurt",
+   "v": 34
+  },
+  {
+   "t": 51.53,
+   "e": "card",
+   "v": "LANTERN SNUFF"
+  },
+  {
+   "t": 51.53,
+   "e": "special",
+   "v": "angle_dark"
+  },
+  {
+   "t": 52.24,
+   "e": "hit",
+   "v": 69
+  },
+  {
+   "t": 52.24,
+   "e": "hit",
+   "v": 360
+  },
+  {
+   "t": 52.24,
+   "e": "hit",
+   "v": 349
+  },
+  {
+   "t": 52.24,
+   "e": "hit",
+   "v": 357
+  },
+  {
+   "t": 52.54,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 52.54,
+   "e": "kill",
+   "v": "m1_powder"
+  },
+  {
+   "t": 52.54,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 53.34,
+   "e": "hurt",
+   "v": 59
+  },
+  {
+   "t": 53.34,
+   "e": "hurt",
+   "v": 74
+  },
+  {
+   "t": 53.34,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 53.34,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 53.96,
+   "e": "hit",
+   "v": 350
+  },
+  {
+   "t": 53.96,
+   "e": "kill",
+   "v": "m1_kelp"
+  },
+  {
+   "t": 53.96,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 53.96,
+   "e": "hit",
+   "v": 349
+  },
+  {
+   "t": 53.96,
+   "e": "kill",
+   "v": "m1_flounder"
+  },
+  {
+   "t": 53.96,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 53.96,
+   "e": "hit",
+   "v": 330
+  },
+  {
+   "t": 53.96,
+   "e": "kill",
+   "v": "m1_swinger"
+  },
+  {
+   "t": 53.96,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 55.21,
+   "e": "wave",
+   "v": 7
+  },
+  {
+   "t": 56.07,
+   "e": "card",
+   "v": "SKYFIRE SALUTE"
+  },
+  {
+   "t": 56.07,
+   "e": "special",
+   "v": "angle_tilt"
+  },
+  {
+   "t": 56.84,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 57.14,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 57.44,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 57.99,
+   "e": "hurt",
+   "v": 36
+  },
+  {
+   "t": 57.99,
+   "e": "hurt",
+   "v": 76
+  },
+  {
+   "t": 58.31,
+   "e": "hit",
+   "v": 121
+  },
+  {
+   "t": 58.31,
+   "e": "kill",
+   "v": "m1_tin"
+  },
+  {
+   "t": 58.31,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 58.56,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 58.56,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 59.46,
+   "e": "hit",
+   "v": 377
+  },
+  {
+   "t": 59.46,
+   "e": "hit",
+   "v": 367
+  },
+  {
+   "t": 59.91,
+   "e": "hurt",
+   "v": 65
+  },
+  {
+   "t": 59.91,
+   "e": "card",
+   "v": "LANTERN SNUFF"
+  },
+  {
+   "t": 59.91,
+   "e": "special",
+   "v": "angle_dark"
+  },
+  {
+   "t": 60.61,
+   "e": "hit",
+   "v": 350
+  },
+  {
+   "t": 60.61,
+   "e": "kill",
+   "v": "m1_eel"
+  },
+  {
+   "t": 60.61,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 60.61,
+   "e": "hit",
+   "v": 379
+  },
+  {
+   "t": 60.61,
+   "e": "kill",
+   "v": "m1_dancer"
+  },
+  {
+   "t": 60.61,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 61.87,
+   "e": "wave",
+   "v": 8
+  },
+  {
+   "t": 62.84,
+   "e": "hit",
+   "v": 130
+  },
+  {
+   "t": 62.86,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 62.86,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 63.46,
+   "e": "hit",
+   "v": 200
+  },
+  {
+   "t": 63.46,
+   "e": "kill",
+   "v": "m1_bottle"
+  },
+  {
+   "t": 63.46,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 64.44,
+   "e": "hurt",
+   "v": 151
+  },
+  {
+   "t": 64.54,
+   "e": "hit",
+   "v": 114
+  },
+  {
+   "t": 64.99,
+   "e": "hit",
+   "v": 108
+  },
+  {
+   "t": 65.09,
+   "e": "hurt",
+   "v": 80
+  },
+  {
+   "t": 65.44,
+   "e": "hit",
+   "v": 131
+  },
+  {
+   "t": 65.89,
+   "e": "hit",
+   "v": 226
+  },
+  {
+   "t": 66.34,
+   "e": "hit",
+   "v": 111
+  },
+  {
+   "t": 66.49,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 66.49,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 67.4,
+   "e": "hit",
+   "v": 876
+  },
+  {
+   "t": 67.4,
+   "e": "hit",
+   "v": 361
+  },
+  {
+   "t": 67.86,
+   "e": "hurt",
+   "v": 160
+  },
+  {
+   "t": 67.86,
+   "e": "hurt",
+   "v": 80
+  },
+  {
+   "t": 67.86,
+   "e": "card",
+   "v": "LANTERN SNUFF"
+  },
+  {
+   "t": 67.86,
+   "e": "special",
+   "v": "angle_dark"
+  },
+  {
+   "t": 68.57,
+   "e": "hit",
+   "v": 147
+  },
+  {
+   "t": 68.57,
+   "e": "hit",
+   "v": 370
+  },
+  {
+   "t": 68.57,
+   "e": "kill",
+   "v": "m1_grunt"
+  },
+  {
+   "t": 68.57,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 68.94,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 68.94,
+   "e": "kill",
+   "v": "m1_quarter"
+  },
+  {
+   "t": 68.94,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 70.2,
+   "e": "wave",
+   "v": 9
+  },
+  {
+   "t": 71.09,
+   "e": "card",
+   "v": "SKYFIRE SALUTE"
+  },
+  {
+   "t": 71.09,
+   "e": "special",
+   "v": "angle_tilt"
+  },
+  {
+   "t": 71.85,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 72.15,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 72.45,
+   "e": "hit",
+   "v": 76
+  },
+  {
+   "t": 73,
+   "e": "hurt",
+   "v": 36
+  },
+  {
+   "t": 73,
+   "e": "hurt",
+   "v": 72
+  },
+  {
+   "t": 73,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 73,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 73.62,
+   "e": "hit",
+   "v": 83
+  },
+  {
+   "t": 73.62,
+   "e": "hit",
+   "v": 386
+  },
+  {
+   "t": 73.62,
+   "e": "hit",
+   "v": 399
+  },
+  {
+   "t": 73.62,
+   "e": "hit",
+   "v": 400
+  },
+  {
+   "t": 74.44,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 74.44,
+   "e": "kill",
+   "v": "m1_powder"
+  },
+  {
+   "t": 74.44,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 75,
+   "e": "hurt",
+   "v": 65
+  },
+  {
+   "t": 75.29,
+   "e": "hit",
+   "v": 111
+  },
+  {
+   "t": 75.64,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 75.64,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 76.55,
+   "e": "hit",
+   "v": 251
+  },
+  {
+   "t": 76.55,
+   "e": "hit",
+   "v": 379
+  },
+  {
+   "t": 76.55,
+   "e": "kill",
+   "v": "m1_swinger"
+  },
+  {
+   "t": 76.55,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 76.55,
+   "e": "hit",
+   "v": 397
+  },
+  {
+   "t": 76.55,
+   "e": "kill",
+   "v": "m1_eel"
+  },
+  {
+   "t": 76.55,
+   "e": "special",
+   "v": "punch"
+  },
+  {
+   "t": 77.02,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 77.02,
+   "e": "kill",
+   "v": "m1_flounder"
+  },
+  {
+   "t": 77.02,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 78.27,
+   "e": "wave",
+   "v": 10
+  },
+  {
+   "t": 78.27,
+   "e": "boss_in",
+   "v": "OLD BEACON"
+  },
+  {
+   "t": 78.27,
+   "e": "special",
+   "v": "boss_entrance"
+  },
+  {
+   "t": 80.29,
+   "e": "card",
+   "v": "LANTERN SNUFF"
+  },
+  {
+   "t": 80.29,
+   "e": "special",
+   "v": "angle_dark"
+  },
+  {
+   "t": 81.01,
+   "e": "hit",
+   "v": 1081
+  },
+  {
+   "t": 82.22,
+   "e": "hit",
+   "v": 243
+  },
+  {
+   "t": 82.27,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 82.27,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 82.87,
+   "e": "hit",
+   "v": 1210
+  },
+  {
+   "t": 83.57,
+   "e": "special",
+   "v": "eye_cam"
+  },
+  {
+   "t": 83.7,
+   "e": "card",
+   "v": "SKYFIRE SALUTE"
+  },
+  {
+   "t": 83.7,
+   "e": "special",
+   "v": "angle_tilt"
+  },
+  {
+   "t": 84.45,
+   "e": "hit",
+   "v": 413
+  },
+  {
+   "t": 84.64,
+   "e": "hurt",
+   "v": 240
+  },
+  {
+   "t": 84.76,
+   "e": "hit",
+   "v": 406
+  },
+  {
+   "t": 85.05,
+   "e": "hit",
+   "v": 393
+  },
+  {
+   "t": 85.6,
+   "e": "card",
+   "v": "SMOKE FAN"
+  },
+  {
+   "t": 85.6,
+   "e": "special",
+   "v": "angle_wide"
+  },
+  {
+   "t": 86.5,
+   "e": "hit",
+   "v": 1274
+  },
+  {
+   "t": 87.52,
+   "e": "hit",
+   "v": 121
+  },
+  {
+   "t": 87.97,
+   "e": "hit",
+   "v": 102
+  },
+  {
+   "t": 88.07,
+   "e": "card",
+   "v": "LANTERN SNUFF"
+  },
+  {
+   "t": 88.07,
+   "e": "special",
+   "v": "angle_dark"
+  },
+  {
+   "t": 88.77,
+   "e": "hit",
+   "v": 1269
+  },
+  {
+   "t": 90,
+   "e": "hit",
+   "v": 131
+  },
+  {
+   "t": 90.45,
+   "e": "hit",
+   "v": 100
+  },
+  {
+   "t": 90.9,
+   "e": "hit",
+   "v": 274
+  },
+  {
+   "t": 91.37,
+   "e": "hit",
+   "v": 130
+  },
+  {
+   "t": 91.59,
+   "e": "special",
+   "v": "eye_cam"
+  },
+  {
+   "t": 91.71,
+   "e": "card",
+   "v": "MOONWELL"
+  },
+  {
+   "t": 91.71,
+   "e": "special",
+   "v": "angle_close"
+  },
+  {
+   "t": 91.84,
+   "e": "hit",
+   "v": 103
+  },
+  {
+   "t": 92.33,
+   "e": "hit",
+   "v": 1201
+  },
+  {
+   "t": 92.33,
+   "e": "boss_dead",
+   "v": "OLD BEACON"
+  },
+  {
+   "t": 92.33,
+   "e": "special",
+   "v": "slowmo"
+  },
+  {
+   "t": 99.8,
+   "e": "reward",
+   "v": "LANTERN SNUFF"
+  }
+ ],
+ "hp": {
+  "min": 412,
+  "maxSeen": 1000,
+  "maxKnown": 1000,
+  "samples": 360
+ },
+ "bossSeenAt": 28.43,
+ "manual": {
+  "version": 2,
+  "startClock": 0.2,
+  "taps": [
+   {
+    "card": 0,
+    "at": 2.61,
+    "ret": true,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.159
+   },
+   {
+    "card": 1,
+    "at": 3.65,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.691
+   },
+   {
+    "card": 2,
+    "at": 5.38,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 2,
+    "at": 6.56,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.723
+   },
+   {
+    "card": 0,
+    "at": 8.86,
+    "ret": true,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.172
+   },
+   {
+    "card": 3,
+    "at": 9.7,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.474
+   },
+   {
+    "card": 1,
+    "at": 11.59,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 1,
+    "at": 12.73,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.935
+   },
+   {
+    "card": 0,
+    "at": 15.08,
+    "ret": true,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.152
+   },
+   {
+    "card": 2,
+    "at": 16.03,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.314
+   },
+   {
+    "card": 1,
+    "at": 20.73,
+    "ret": true,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.154
+   },
+   {
+    "card": 0,
+    "at": 20.89,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 21.51,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 21.97,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "fired",
+    "latencyS": 0.152
+   },
+   {
+    "card": 3,
+    "at": 22.61,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 23.73,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 2,
+    "at": 24.2,
+    "ret": false,
+    "mode": null,
+    "boss": false,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 24.84,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 2,
+    "at": 25.31,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 25.93,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.472
+   },
+   {
+    "card": 2,
+    "at": 26.41,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 2,
+    "at": 27.42,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.799
+   },
+   {
+    "card": 1,
+    "at": 28.08,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 28.25,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 1,
+    "at": 29.09,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.507
+   },
+   {
+    "card": 0,
+    "at": 29.27,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 30.4,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.663
+   },
+   {
+    "card": 1,
+    "at": 35.35,
+    "ret": true,
+    "mode": null,
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.153
+   },
+   {
+    "card": 2,
+    "at": 35.35,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 35.66,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 2,
+    "at": 36.46,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 36.78,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 2,
+    "at": 37.58,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 37.9,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 38.38,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 2,
+    "at": 38.71,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 39.03,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "unresolved (run ended)"
+   },
+   {
+    "card": 3,
+    "at": 39.51,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "unresolved (run ended)"
+   },
+   {
+    "card": 2,
+    "at": 39.84,
+    "ret": false,
+    "mode": null,
+    "boss": true,
+    "effect": "unresolved (run ended)"
+   }
+  ],
+  "autoStateAfter": false,
+  "log": [
+   {
+    "t": 0,
+    "e": "wave",
+    "v": 1
+   },
+   {
+    "t": 1.02,
+    "e": "hit",
+    "v": 130
+   },
+   {
+    "t": 1.46,
+    "e": "hit",
+    "v": 101
+   },
+   {
+    "t": 1.46,
+    "e": "kill",
+    "v": "m1_grunt"
+   },
+   {
+    "t": 1.46,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 2,
+    "e": "hit",
+    "v": 101
+   },
+   {
+    "t": 2.48,
+    "e": "hit",
+    "v": 128
+   },
+   {
+    "t": 2.83,
+    "e": "card",
+    "v": "KEEL BREAKER"
+   },
+   {
+    "t": 2.83,
+    "e": "special",
+    "v": "angle_low"
+   },
+   {
+    "t": 3.49,
+    "e": "hit",
+    "v": 68
+   },
+   {
+    "t": 3.49,
+    "e": "hit",
+    "v": 200
+   },
+   {
+    "t": 3.49,
+    "e": "kill",
+    "v": "m1_powder"
+   },
+   {
+    "t": 3.49,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 3.83,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 3.83,
+    "e": "kill",
+    "v": "m1_brawler"
+   },
+   {
+    "t": 3.83,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 4.44,
+    "e": "card",
+    "v": "SMOKE FAN"
+   },
+   {
+    "t": 4.44,
+    "e": "special",
+    "v": "angle_wide"
+   },
+   {
+    "t": 5.35,
+    "e": "hit",
+    "v": 200
+   },
+   {
+    "t": 5.35,
+    "e": "kill",
+    "v": "m1_tin"
+   },
+   {
+    "t": 5.35,
+    "e": "special",
+    "v": "slowmo"
+   },
+   {
+    "t": 6.58,
+    "e": "wave",
+    "v": 2
+   },
+   {
+    "t": 7.48,
+    "e": "card",
+    "v": "MOONWELL"
+   },
+   {
+    "t": 7.48,
+    "e": "special",
+    "v": "angle_close"
+   },
+   {
+    "t": 8.11,
+    "e": "hit",
+    "v": 269
+   },
+   {
+    "t": 8.88,
+    "e": "hurt",
+    "v": 48
+   },
+   {
+    "t": 8.88,
+    "e": "hurt",
+    "v": 33
+   },
+   {
+    "t": 9.08,
+    "e": "card",
+    "v": "KEEL BREAKER"
+   },
+   {
+    "t": 9.08,
+    "e": "special",
+    "v": "angle_low"
+   },
+   {
+    "t": 9.7,
+    "e": "hit",
+    "v": 293
+   },
+   {
+    "t": 9.7,
+    "e": "kill",
+    "v": "m1_brawler"
+   },
+   {
+    "t": 9.7,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 9.7,
+    "e": "hit",
+    "v": 200
+   },
+   {
+    "t": 9.7,
+    "e": "hit",
+    "v": 264
+   },
+   {
+    "t": 10.27,
+    "e": "hurt",
+    "v": 56
+   },
+   {
+    "t": 10.27,
+    "e": "card",
+    "v": "SKYFIRE SALUTE"
+   },
+   {
+    "t": 10.27,
+    "e": "special",
+    "v": "angle_tilt"
+   },
+   {
+    "t": 10.6,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 10.6,
+    "e": "kill",
+    "v": "m1_powder"
+   },
+   {
+    "t": 10.6,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 11.1,
+    "e": "hit",
+    "v": 99
+   },
+   {
+    "t": 11.4,
+    "e": "hit",
+    "v": 111
+   },
+   {
+    "t": 11.7,
+    "e": "hit",
+    "v": 101
+   },
+   {
+    "t": 11.7,
+    "e": "kill",
+    "v": "m1_grunt"
+   },
+   {
+    "t": 11.7,
+    "e": "special",
+    "v": "slowmo"
+   },
+   {
+    "t": 12.97,
+    "e": "wave",
+    "v": 3
+   },
+   {
+    "t": 13.82,
+    "e": "card",
+    "v": "SMOKE FAN"
+   },
+   {
+    "t": 13.82,
+    "e": "special",
+    "v": "angle_wide"
+   },
+   {
+    "t": 14.73,
+    "e": "hit",
+    "v": 280
+   },
+   {
+    "t": 15.27,
+    "e": "hurt",
+    "v": 31
+   },
+   {
+    "t": 15.29,
+    "e": "card",
+    "v": "KEEL BREAKER"
+   },
+   {
+    "t": 15.29,
+    "e": "special",
+    "v": "angle_low"
+   },
+   {
+    "t": 15.94,
+    "e": "hit",
+    "v": 284
+   },
+   {
+    "t": 15.94,
+    "e": "kill",
+    "v": "m1_kelp"
+   },
+   {
+    "t": 15.94,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 15.94,
+    "e": "hit",
+    "v": 200
+   },
+   {
+    "t": 15.94,
+    "e": "hit",
+    "v": 289
+   },
+   {
+    "t": 16.51,
+    "e": "hurt",
+    "v": 53
+   },
+   {
+    "t": 16.51,
+    "e": "card",
+    "v": "MOONWELL"
+   },
+   {
+    "t": 16.51,
+    "e": "special",
+    "v": "angle_close"
+   },
+   {
+    "t": 17.11,
+    "e": "hit",
+    "v": 27
+   },
+   {
+    "t": 17.11,
+    "e": "hit",
+    "v": 306
+   },
+   {
+    "t": 17.11,
+    "e": "kill",
+    "v": "m1_flounder"
+   },
+   {
+    "t": 17.11,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 18,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 18,
+    "e": "kill",
+    "v": "m1_tin"
+   },
+   {
+    "t": 18,
+    "e": "special",
+    "v": "slowmo"
+   },
+   {
+    "t": 19.27,
+    "e": "wave",
+    "v": 4
+   },
+   {
+    "t": 20.27,
+    "e": "hit",
+    "v": 113
+   },
+   {
+    "t": 20.72,
+    "e": "hit",
+    "v": 102
+   },
+   {
+    "t": 20.94,
+    "e": "card",
+    "v": "SMOKE FAN"
+   },
+   {
+    "t": 20.94,
+    "e": "special",
+    "v": "angle_wide"
+   },
+   {
+    "t": 21.82,
+    "e": "hit",
+    "v": 703
+   },
+   {
+    "t": 21.82,
+    "e": "hit",
+    "v": 200
+   },
+   {
+    "t": 21.82,
+    "e": "hit",
+    "v": 298
+   },
+   {
+    "t": 22.27,
+    "e": "hurt",
+    "v": 134
+   },
+   {
+    "t": 22.27,
+    "e": "hurt",
+    "v": 30
+   },
+   {
+    "t": 22.27,
+    "e": "card",
+    "v": "KEEL BREAKER"
+   },
+   {
+    "t": 22.27,
+    "e": "special",
+    "v": "angle_low"
+   },
+   {
+    "t": 22.92,
+    "e": "hit",
+    "v": 473
+   },
+   {
+    "t": 22.92,
+    "e": "hit",
+    "v": 41
+   },
+   {
+    "t": 22.92,
+    "e": "hit",
+    "v": 327
+   },
+   {
+    "t": 22.92,
+    "e": "kill",
+    "v": "m1_eel"
+   },
+   {
+    "t": 22.92,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 23.27,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 23.27,
+    "e": "kill",
+    "v": "m1_quarter"
+   },
+   {
+    "t": 23.27,
+    "e": "special",
+    "v": "punch"
+   },
+   {
+    "t": 23.27,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 23.27,
+    "e": "kill",
+    "v": "m1_powder"
+   },
+   {
+    "t": 23.27,
+    "e": "special",
+    "v": "slowmo"
+   },
+   {
+    "t": 24.52,
+    "e": "wave",
+    "v": 5
+   },
+   {
+    "t": 24.52,
+    "e": "boss_in",
+    "v": "OLD BEACON"
+   },
+   {
+    "t": 24.52,
+    "e": "special",
+    "v": "boss_entrance"
+   },
+   {
+    "t": 26.52,
+    "e": "card",
+    "v": "SKYFIRE SALUTE"
+   },
+   {
+    "t": 26.52,
+    "e": "special",
+    "v": "angle_tilt"
+   },
+   {
+    "t": 27.28,
+    "e": "hit",
+    "v": 434
+   },
+   {
+    "t": 27.6,
+    "e": "hit",
+    "v": 460
+   },
+   {
+    "t": 27.89,
+    "e": "hit",
+    "v": 397
+   },
+   {
+    "t": 28.43,
+    "e": "card",
+    "v": "MOONWELL"
+   },
+   {
+    "t": 28.43,
+    "e": "special",
+    "v": "angle_close"
+   },
+   {
+    "t": 29.05,
+    "e": "hit",
+    "v": 1097
+   },
+   {
+    "t": 29.73,
+    "e": "special",
+    "v": "eye_cam"
+   },
+   {
+    "t": 29.73,
+    "e": "card",
+    "v": "SMOKE FAN"
+   },
+   {
+    "t": 29.73,
+    "e": "special",
+    "v": "angle_wide"
+   },
+   {
+    "t": 30.65,
+    "e": "hit",
+    "v": 1070
+   },
+   {
+    "t": 30.8,
+    "e": "hurt",
+    "v": 240
+   },
+   {
+    "t": 31.1,
+    "e": "card",
+    "v": "KEEL BREAKER"
+   },
+   {
+    "t": 31.1,
+    "e": "special",
+    "v": "angle_low"
+   },
+   {
+    "t": 31.75,
+    "e": "hit",
+    "v": 1291
+   },
+   {
+    "t": 32.82,
+    "e": "hit",
+    "v": 258
+   },
+   {
+    "t": 33.28,
+    "e": "hit",
+    "v": 125
+   },
+   {
+    "t": 33.73,
+    "e": "hit",
+    "v": 124
+   },
+   {
+    "t": 34.18,
+    "e": "hit",
+    "v": 129
+   },
+   {
+    "t": 34.63,
+    "e": "hit",
+    "v": 127
+   },
+   {
+    "t": 35.08,
+    "e": "hit",
+    "v": 112
+   },
+   {
+    "t": 35.53,
+    "e": "hit",
+    "v": 240
+   },
+   {
+    "t": 35.56,
+    "e": "card",
+    "v": "SMOKE FAN"
+   },
+   {
+    "t": 35.56,
+    "e": "special",
+    "v": "angle_wide"
+   },
+   {
+    "t": 36.47,
+    "e": "hit",
+    "v": 1115
+   },
+   {
+    "t": 36.47,
+    "e": "boss_dead",
+    "v": "OLD BEACON"
+   },
+   {
+    "t": 36.47,
+    "e": "special",
+    "v": "slowmo"
+   }
+  ],
+  "cardEvents": 15
+ }
+}

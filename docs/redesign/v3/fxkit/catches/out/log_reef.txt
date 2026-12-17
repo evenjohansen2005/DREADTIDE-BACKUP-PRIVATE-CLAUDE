@@ -1,0 +1,23 @@
+/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/fish.py:227: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/fish.py:150: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('skin'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/fish.py:157: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
+00:01.403  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:01.498  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:01.574  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:01.653  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:01.739  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:01.816  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:01.898  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:01.980  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:02.062  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:02.141  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:02.218  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:02.297  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/_probe.png'
+00:08.024  render           | Saved: '/home/user/Ny mappe/docs/redesign/v3/fxkit/catches/out/reef_00.png'
+FISH DONE
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

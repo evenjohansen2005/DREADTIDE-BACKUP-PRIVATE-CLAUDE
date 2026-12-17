@@ -1,0 +1,100 @@
+G16-26 | 6 | Y | Maw under the boat, good
+G07-03 | 6 | Y | Trench grind, relatable
+G16-13 | 4 | N | Ghost ship meh, unclear
+G02-46 | 6 | Y | Big number is real stuff
+G10-03 | 3 | N | Ad-ish, wave count dull
+G06-23 | 5 | N | Mythical glow nice, slow
+G08-06 | 5 | N | Star system confusing
+G16-09 | 6 | N | Rod grind is my life
+G20-38 | 4 | N | Dev log, slow
+G03-25 | 7 | Y | Grade roll, S hype
+G10-12 | 6 | Y | Whale in sky, want to see
+G02-47 | 3 | N | Snack thing confusing
+G02-13 | 6 | N | Eyeless fish creepy good
+G10-32 | 7 | Y | Chest climb, I want that tier
+G17-40 | 4 | N | Boarder loop, weak
+G11-21 | 4 | N | Random meme, not my thing
+G10-16 | 8 | Y | Rare pull, luck number
+G04-26 | 4 | N | Plain list
+G15-07 | 5 | N | Guess game, need depths
+G09-34 | 3 | N | TTS, boring
+G02-22 | 4 | N | Confusing
+G07-42 | 6 | N | Luck multiplier pulls me
+G19-32 | 5 | Y | Kraken sky, looks cool
+G04-08 | 6 | N | Junk pays, relatable
+G09-11 | 5 | N | Pearls matter, meh
+G01-22 | 5 | N | Bamboo tragedy relatable
+G13-20 | 5 | N | Lore, slow
+G14-17 | 5 | N | Testing mix, meh
+G18-13 | 6 | Y | Weapon leak, want it
+G07-30 | 5 | N | Versus, ok
+G08-30 | 4 | N | Rate, confusing
+G07-07 | 5 | N | Question, ok
+G06-35 | 4 | N | Math boring
+G01-27 | 7 | Y | Rainbow fish, cat is funny
+G17-26 | 6 | N | Talking fish, funny
+G04-50 | 6 | N | Creepy, curious
+G14-02 | 5 | N | Number plain
+G18-44 | 5 | N | Tease, want to see
+G09-33 | 5 | N | Transition cool, confusing
+G05-25 | 5 | N | Ok
+G11-02 | 6 | N | Luck number big
+G02-29 | 4 | N | Weird
+G09-36 | 7 | Y | Giant fish, I'd watch
+G05-10 | 5 | N | Horror candle, ok
+G08-16 | 4 | N | Rate, cheap
+G17-31 | 6 | Y | Shockwave freeze visual
+G14-20 | 6 | N | Skill pulls fish, interesting
+G13-16 | 4 | N | Poll, lame
+G07-17 | 5 | N | Creepy cute
+G16-18 | 4 | N | Kid joke
+G03-37 | 4 | N | Unclear
+G05-41 | 4 | N | Meh
+G01-50 | 2 | N | Logo explain, zzz
+G04-10 | 6 | Y | Boat tilt, big fish
+G06-34 | 5 | N | Versus meh
+G19-31 | 3 | N | Weird logo joke
+G01-43 | 5 | N | Funny but confusing
+G13-30 | 6 | N | Line singing, tension
+G14-50 | 5 | N | Power fantasy, kinda
+G08-11 | 7 | Y | Vortex, real hype
+G08-08 | 5 | N | Variant pick, ok
+G02-12 | 5 | N | Funny-ish
+G11-39 | 3 | N | Random
+G18-42 | 6 | Y | Fish lid, weird cool
+G16-02 | 4 | N | Creepy-ish, long
+G14-15 | 5 | N | Versus, comment bait
+G05-49 | 7 | Y | Jump scare on reel
+G17-23 | 6 | N | Variant wall, I want
+G17-33 | 6 | Y | Fleet volley, big
+G09-40 | 5 | N | Fail relatable
+G10-40 | 4 | N | Secret, confusing
+G10-24 | 6 | Y | Biggest number, hype
+G02-15 | 3 | N | Cringe-ish
+G14-33 | 4 | N | ASMR, slow
+G12-40 | 3 | N | Not gaming
+G09-29 | 5 | N | Dev time relatable
+G15-13 | 4 | N | Spot, weak
+G07-04 | 7 | Y | Near miss pain, real
+G20-17 | 7 | Y | Sea split, cool
+G17-47 | 5 | N | Fake leak, funny-ish
+G13-24 | 4 | N | Weird
+G13-03 | 5 | N | Lore, ok
+G18-15 | 5 | N | Horror, ok
+G06-13 | 5 | N | Scroll for luck, begging-ish
+G05-29 | 5 | N | Eyeless fish
+G07-24 | 4 | N | Money line
+G15-23 | 6 | Y | Four chests, then black
+G17-29 | 5 | N | Crabs, weird
+G13-13 | 4 | N | Lore card
+G17-28 | 5 | N | Tier list, ok
+G02-45 | 3 | N | Logo battle lame
+G07-44 | 6 | N | Huge weapon, want
+G12-48 | 2 | N | Nothing happens
+G01-06 | 6 | N | One under, funny
+G07-50 | 4 | N | Challenge, long
+G09-47 | 4 | N | Mix, confusing
+G07-46 | 3 | N | Comment reply, meh
+G01-33 | 6 | Y | Ghost fish pops, quick
+G07-43 | 8 | Y | F to S, crew screams
+G06-27 | 6 | N | Name banner, ok

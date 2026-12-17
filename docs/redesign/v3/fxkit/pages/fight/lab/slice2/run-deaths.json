@@ -1,0 +1,141 @@
+{
+ "deaths": [
+  {
+   "n": 1,
+   "key": "cut",
+   "name": "CLEAN CUT",
+   "cause": "crit",
+   "ms": 800,
+   "particles": 7,
+   "box": {
+    "top": 382,
+    "bottom": 513,
+    "left": 696,
+    "right": 893
+   },
+   "ok": true
+  },
+  {
+   "n": 2,
+   "key": "shatter",
+   "name": "FROST SHATTER",
+   "cause": "crit",
+   "ms": 820,
+   "particles": 16,
+   "box": {
+    "top": 375,
+    "bottom": 514,
+    "left": 895,
+    "right": 1133
+   },
+   "ok": true
+  },
+  {
+   "n": 3,
+   "key": "pin",
+   "name": "PINNED",
+   "cause": "crit",
+   "ms": 760,
+   "particles": 6,
+   "box": {
+    "top": 371,
+    "bottom": 508,
+    "left": 794,
+    "right": 947
+   },
+   "ok": true
+  },
+  {
+   "n": 4,
+   "key": "launch",
+   "name": "OVER THE RAIL",
+   "cause": "overkill",
+   "ms": 900,
+   "particles": 9,
+   "box": {
+    "top": 201,
+    "bottom": 505,
+    "left": 996,
+    "right": 1204
+   },
+   "ok": true
+  },
+  {
+   "n": 5,
+   "key": "punt",
+   "name": "PUNTED",
+   "cause": "overkill",
+   "ms": 900,
+   "particles": 5,
+   "box": {
+    "top": 92,
+    "bottom": 506,
+    "left": 879,
+    "right": 1035
+   },
+   "ok": true
+  },
+  {
+   "n": 6,
+   "key": "last",
+   "name": "THE LAST ONE",
+   "cause": "last",
+   "ms": 900,
+   "particles": 12,
+   "box": {
+    "top": 364,
+    "bottom": 514,
+    "left": 776,
+    "right": 1025
+   },
+   "ok": true
+  },
+  {
+   "n": 7,
+   "key": "bones",
+   "name": "BONE PILE",
+   "cause": "plain",
+   "ms": 850,
+   "particles": 8,
+   "box": {
+    "top": 378,
+    "bottom": 508,
+    "left": 711,
+    "right": 848
+   },
+   "ok": true
+  },
+  {
+   "n": 8,
+   "key": "balloon",
+   "name": "BALLOON",
+   "cause": "plain",
+   "ms": 880,
+   "particles": 10,
+   "box": {
+    "top": 122,
+    "bottom": 516,
+    "left": 984,
+    "right": 1238
+   },
+   "ok": true
+  }
+ ],
+ "errors": {
+  "page": [],
+  "failed": []
+ },
+ "pick": {
+  "crit": 0.512,
+  "overkill": 0.71075,
+  "last": 1,
+  "plain": 0.02675,
+  "gap": {
+   "at0": true,
+   "at2400": false,
+   "at2600": true
+  },
+  "boss": false
+ },
+ "loopErrors": []
+}

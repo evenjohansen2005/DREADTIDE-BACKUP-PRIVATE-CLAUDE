@@ -1,0 +1,11 @@
+C04 | 3.4 | 5 | 7 | 6 | N | N | Y | 1.6 the eye zooms in huge, the face fills the screen | 0.1-1.5 the fish bobs but nothing new happens, same caption | I caught a goldfish, wait is it staring at me lol
+C05 | 3.0 | 6 | 6 | 5 | N | N | Y | 0.0-0.4 giant eye right at the start, instant creepy hook | 0.5-2.0 the same caught-fish frame repeats, the story stalls | -
+C06 | 1.1 | 3 | 7 | 6 | Y | N | Y | 3.5 the crate gets an eye and the green text pops | 0.0-1.1 dark water and a line that goes down, nothing moves | the crate has an eye lmaooo
+C07 | END | 6 | 7 | 7 | Y | Y | Y | 2.0-2.5 the pearl rolls out and turns to look at you | 0.1-1.2 chest sparkles hold, the caption repeats with no motion | the pearl eye is so creepy, what is it
+C08 | END | 7 | 7 | 7 | Y | Y | Y | 0.9-1.9 the screen cracks like glass, the crack effect is sick | 2.8-5.5 small text and cramped fight, hard to read at phone size | the glass crack effect is sick
+C09 | END | 8 | 7 | 8 | Y | Y | Y | 0.0-0.9 the multiplier counts up while the eye opens, very loud | 5.9-7.3 I was fishing over a dim frame, the energy drops | 26 million luck?? how does that even work
+C01 | 3.2 | 5 | 6 | 5 | N | N | Y | 4.5-5.9 the tentacle monster grows out of the chest, scary | 1.6-4.0 Don't touch it repeats with tiny wobble, feels slow | -
+C02 | 3.2 | 5 | 6 | 4 | N | N | Y | 6.0-7.2 the tentacle monster shows, but there is no voice | 1.6-4.0 the same Don't touch it text repeats, the same slow loop | -
+C03 | END | 7 | 8 | 8 | Y | Y | Y | 5.7-7.0 the giant fish mom comes up out of the water | 3.2-4.7 Wait holds too long before the boat gag starts | THE MOM FISH IS SO BIG lmao
+TOP | C03 | a clear story with a payoff: one-eyed fish, then a giant mom
+FIX | C01 | cut the repeated Don't touch it lines and open on the monster

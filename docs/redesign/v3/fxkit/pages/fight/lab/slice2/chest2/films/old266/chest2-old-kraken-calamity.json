@@ -1,0 +1,78 @@
+{
+ "name": "old-kraken-calamity",
+ "url": "http://127.0.0.1:8765/fxkit/pages/fight/lab/slice2/index.html?chest=2&c2type=5&c2rarity=6&c2grade=6&c2seed=7&c2var=none",
+ "frames": 1686,
+ "fps": 30,
+ "seconds": 56.2,
+ "killAt": 2.033,
+ "claimClickAt": 8.8,
+ "cardAt": 44.967,
+ "choiceAt": 48.733,
+ "backAt": 49.233,
+ "firstBlowAt": 53.2,
+ "killToCard_s": 42.933,
+ "killToClaim_s": 6.767,
+ "plan": {
+  "type": "KRAKEN'S CHEST",
+  "rarity": "CALAMITY",
+  "grade": "S",
+  "luck": 23758787.847867996,
+  "oneIn": 80000,
+  "stage": 5,
+  "seed": 7,
+  "choice": "equip",
+  "claimed": "button",
+  "killToTake": 2233,
+  "killToClaim": 7767,
+  "killToCard": 42933,
+  "claimToCard": 35167,
+  "cardToChoice": 3800
+ },
+ "held": {
+  "id": "calamity",
+  "name": "THE GREAT WAVE",
+  "power": 14280,
+  "rarity": 6,
+  "grade": 6
+ },
+ "weaponCard": {
+  "name": "THE GREAT WAVE",
+  "word": "WAVE",
+  "isNew": false,
+  "hasPic": true
+ },
+ "pageErrors": [],
+ "chest2Errors": [],
+ "sliceErrors": [],
+ "extErrors": [],
+ "log": [
+  [
+   "c2_on",
+   1
+  ],
+  [
+   "c2_roll",
+   "KRAKEN'S CHEST > CALAMITY S stage 5 seed 7"
+  ],
+  [
+   "c2_take",
+   "KRAKEN'S CHEST"
+  ],
+  [
+   "c2_claim",
+   "button"
+  ],
+  [
+   "c2_card",
+   "CALAMITY S x23,758,787 1 in 80000"
+  ],
+  [
+   "c2_choice",
+   "equip"
+  ],
+  [
+   "c2_done",
+   "equip"
+  ]
+ ]
+}

@@ -1,0 +1,100 @@
+G14-18 | 5 | N | testing is boring, gold cool
+G15-18 | 5 | N | spot game fun, thumbnail dull
+G06-38 | 4 | N | vortex cool, comment reply meh
+G13-01 | 5 | Y | creepy eye, but just talking
+G01-20 | 7 | Y | F S F is funny chaos
+G04-16 | 2 | N | fishing boring, zoom too slow
+G14-08 | 6 | Y | boss crying, damage number funny
+G05-05 | 4 | N | creepy count, slow, I scroll
+G05-04 | 4 | N | blinking eye, long wait
+G19-49 | 6 | Y | squinting captain, digits funny
+G19-16 | 6 | N | shock faces are funny
+G07-37 | 5 | N | dark joke, too many words
+G07-21 | 6 | Y | whale is the sun, lol
+G12-50 | 3 | N | just a sound, no words
+G11-17 | 6 | Y | menu won't close, funny
+G11-42 | 6 | Y | hat, they still said no
+G06-41 | 3 | N | text cards, boring
+G11-26 | 5 | N | upset fish funny, slow
+G16-25 | 5 | N | spooky fish, sort of meh
+G11-25 | 7 | Y | turned around, waving ghosts, great
+G06-04 | 4 | N | vote thing, rod boring
+G05-34 | 2 | N | bell sound, headphones, boring
+G14-37 | 5 | Y | staring face creepy, fun
+G19-24 | 5 | N | black screen, nothing happens
+G05-14 | 4 | N | water split cool, rest slow
+G16-15 | 4 | N | moon line, whale meh
+G20-04 | 8 | Y | fish reviews are hilarious, crying prism
+G15-09 | 4 | N | three seconds, too hard to see
+G20-46 | 6 | Y | furniture line, deadpan funny
+G08-29 | 4 | N | tier list, boring
+G19-11 | 6 | Y | shaking hands lol, bubble pops
+G17-03 | 6 | Y | warden sits down, funny
+G09-44 | 3 | N | no reason to care
+G19-42 | 7 | Y | still screaming lol
+G15-35 | 7 | Y | Dave ranks own boss, funny
+G08-27 | 5 | N | mistake with teeth, ok
+G08-21 | 5 | N | rich prism bit, rest meh
+G13-45 | 4 | N | pause, too slow
+G08-28 | 5 | N | number is a flex, meh
+G20-23 | 5 | N | eclipse joke, dark, meh
+G13-11 | 4 | N | counting lanterns, boring
+G08-24 | 2 | N | math boring, bye
+G02-10 | 7 | Y | teacup lol, fish not fine
+G06-49 | 4 | N | bad TTS voice, glass boring
+G08-47 | 7 | Y | golden junk boot lol
+G03-31 | 4 | N | eye blink, wait too long
+G16-24 | 6 | Y | Dont on belly, weird
+G14-21 | 4 | N | hype, slow, nothing funny
+G11-11 | 7 | Y | regular fish in a suit lol
+G06-11 | 5 | N | damage numbers, meh
+G14-38 | 4 | N | loudest boss, unclear
+G19-47 | 6 | Y | agreed to say nothing, funny
+G18-18 | 3 | N | hidden boss, nothing to see
+G16-28 | 3 | N | pearls, pride, dull
+G18-29 | 4 | N | second sea floor, meh
+G08-02 | 6 | Y | argue with the sand funny
+G03-04 | 5 | N | phone number joke, ok
+G15-06 | 3 | N | pause to see pirate, nothing
+G04-31 | 3 | N | secret reef, dull
+G17-08 | 4 | N | counting four times, boring
+G11-23 | 7 | Y | sandwich grudge arc lol
+G01-44 | 4 | N | too many ideas at once
+G07-47 | 5 | N | biscuit that is not a biscuit, ok
+G03-08 | 3 | N | rate my math, no
+G18-10 | 4 | N | eye half open, meh
+G04-04 | 3 | N | one word, no thanks
+G12-10 | 2 | N | just text and a click
+G04-46 | 3 | N | weapon montage, nothing new
+G17-41 | 7 | Y | kraken receipt, funny
+G09-04 | 6 | Y | invisible in a different way lol
+G08-48 | 4 | N | black hole in box, meh
+G05-08 | 4 | N | too quiet, I scroll
+G10-22 | 3 | N | chest tiers, same as always
+G20-05 | 7 | Y | tiny face on blade, dramatic lol
+G12-34 | 4 | N | sand sand sand, boring loop
+G07-33 | 7 | Y | stop waving, I see you lol
+G02-18 | 7 | Y | I am the ship now, lol
+G04-36 | 4 | N | skill then fish, mixed up
+G03-32 | 3 | N | lid closed, no payoff
+G08-26 | 6 | Y | Dave not okay, funny
+G07-23 | 2 | N | pearl tips, boring
+G02-11 | 4 | N | tea gone cold, meh
+G02-38 | 6 | Y | smiling crew in sea, scary funny
+G18-20 | 3 | N | fake leak, same rod again
+G10-47 | 3 | N | begging for replies
+G15-12 | 4 | N | guess from eye, ok
+G04-06 | 6 | Y | opinions about my rope lol
+G08-05 | 3 | N | rods again, boring
+G20-26 | 5 | N | face and back, ok
+G14-40 | 7 | Y | he says thanks lol
+G01-25 | 6 | Y | not in the mood, going home
+G04-14 | 2 | N | zero explanations, boring
+G16-10 | 6 | Y | hiding in bucket, funny
+G05-28 | 3 | N | crates, nothing happens
+G20-16 | 3 | N | question, too much text
+G18-24 | 2 | N | rule talk, boring
+G13-22 | 6 | Y | refilling bar, Murk still here lol
+G14-36 | 5 | N | whale not even mad, ok
+G14-25 | 5 | N | fish on deck, ok
+G11-19 | 7 | Y | sandwich spit, I'm the boss lol

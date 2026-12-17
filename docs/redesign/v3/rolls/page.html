@@ -1,0 +1,177 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.96)}
+.card{transition:transform .2s cubic-bezier(.2,1.7,.4,1)}.card:hover{transform:translateY(-4px)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseIn{from{transform:translateY(90px)}to{transform:none}}
+@keyframes floatUp{0%{transform:translateY(10px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(-70px) scale(1);opacity:0}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate(8px,-90px);opacity:0}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+<div onMouseMove="{{move}}" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05060E; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- ============ the place: each kind of roll has its own shrine. Everything in it moves as one camera ============ -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 640px 420px; {{cam}}">
+    <sc-for list="{{shrines}}" as="z" hint-placeholder-count="4"><img src="{{z.src}}" alt="" style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 765px; transition: opacity .5s; {{z.style}}"></sc-for>
+    <img src="{{skySrc}}" alt="" style="position: absolute; left: -40px; top: -40px; width: 1360px; height: 765px; transition: opacity .35s; {{skyStyle}}">
+    <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; {{wash}}"></div>
+    <sc-for list="{{motes}}" as="m" hint-placeholder-count="18"><div style="{{m.style}}"></div></sc-for>
+
+    <!-- what you could get: the best things in this shrine, with their real odds -->
+    <sc-for list="{{prizes}}" as="g" hint-placeholder-count="4"><div style="{{g.style}}"><img src="{{g.img}}" alt="" style="width: 62px; height: 62px; object-fit: contain; {{g.imgStyle}}"><span style="font-family: 'Luckiest Guy', cursive; font-size: 13px; line-height: 1; white-space: nowrap; {{g.oddsStyle}}">{{g.odds}}</span><span style="font-size: 9.5px; font-weight: 900; letter-spacing: .5px; white-space: nowrap; color: #EEF2F8; text-shadow: 0 1px 5px #05060E">{{g.name}}</span></div></sc-for>
+
+    <!-- the seal: one light per roll since your last Legendary. When it is full, the next one is certain -->
+    <sc-for list="{{seal}}" as="k" hint-placeholder-count="50"><div style="{{k.style}}"></div></sc-for>
+    <div style="position: absolute; {{pillar}}"></div>
+    <div style="position: absolute; {{rays}}"></div>
+    <div style="position: absolute; {{halo}}"></div>
+
+    <!-- the chest: eight frames of the lid, and the light inside it, which takes the colour of what is coming -->
+    <div style="position: absolute; {{chestShadow}}"></div>
+    <div style="position: absolute; overflow: hidden; {{chestBox}}"><img src="{{sheetC}}" alt="" style="position: absolute; max-width: none; {{chestImg}}"></div>
+    <div style="position: absolute; {{chestLight}}"></div>
+    <div style="position: absolute; {{flashStyle}}"></div>
+    <sc-for list="{{sparks}}" as="p" hint-placeholder-count="0"><div style="{{p.style}}"></div></sc-for>
+    <div style="position: absolute; {{fatedStyle}}">{{fatedText}}</div>
+    <div style="position: absolute; {{hintStyle}}">{{hintText}}</div>
+
+    <!-- what came out -->
+    <img src="{{itemSrc}}" alt="" style="position: absolute; {{itemStyle}}">
+  </div>
+  <div role="button" aria-label="Tap the chest: it opens faster" onMouseDown="{{tap}}" onTouchStart="{{tap}}" style="position: absolute; cursor: pointer; border-radius: 50%; {{tapStyle}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 150px; pointer-events: none; background: linear-gradient(180deg, rgba(3,4,12,.85), rgba(3,4,12,0))"></div>
+  <div style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 170px 40px rgba(0,0,0,.62)"></div>
+
+  <!-- header and the four shrines -->
+  <div style="position: absolute; left: 28px; top: 12px; display: flex; flex-direction: column; animation: drop .45s cubic-bezier(.2,1.4,.4,1) both">
+    <span style="font-family: Michroma, sans-serif; font-size: 10px; letter-spacing: 4px; color: #A9BBDB">REROLLS</span>
+    <h1 style="margin: 0; font-family: 'Luckiest Guy', cursive; font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: 1px; color: #FFC440; -webkit-text-stroke: 3px #2A1406; paint-order: stroke fill">THE SHRINES</h1>
+  </div>
+  <div style="position: absolute; left: 330px; top: 14px; width: 620px; display: flex; justify-content: center; gap: 8px; animation: drop .45s cubic-bezier(.2,1.4,.4,1) .08s both">
+    <sc-for list="{{tabs4}}" as="t" hint-placeholder-count="4">
+      <button class="card" aria-label="{{t.aria}}" onClick="{{t.pick}}" style="{{t.style}}">
+        <span style="font-family: 'Luckiest Guy', cursive; font-size: 16px; letter-spacing: .5px; line-height: 1; {{t.nameStyle}}">{{t.name}}</span>
+        <span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 10.5px; color: #C9D6EC">{{t.left}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 400px; top: 66px; width: 480px; text-align: center; pointer-events: none"><span style="display: inline-block; padding: 4px 14px; border-radius: 20px; background: rgba(8,10,24,.6); border: 1px solid rgba(160,185,230,.25); font-size: 11.5px; font-weight: 800; color: #C9D6EC; {{feedStyle}}"><span style="color: #FF5A5A; font-weight: 900; letter-spacing: 1px">LIVE</span>&nbsp; {{feedWho}} rolled <span style="{{feedItemStyle}}">{{feedItem}}</span></span></div>
+
+  <!-- left: what you have -->
+  <div style="position: absolute; left: 24px; top: 92px; width: 272px; display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .2s both">
+    <sc-for list="{{slots}}" as="s" hint-placeholder-count="3">
+      <div style="{{s.style}}">
+        <span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; {{s.tagStyle}}">{{s.tag}}</span>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <img src="{{s.img}}" alt="" style="width: 58px; height: 58px; object-fit: contain; flex: none; {{s.imgStyle}}">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-family: 'Luckiest Guy', cursive; font-size: 17px; line-height: 1.05; {{s.nameStyle}}">{{s.name}}</span>
+            <span style="font-size: 10px; font-weight: 900; letter-spacing: 1px; {{s.rarStyle}}">{{s.rar}}</span>
+            <span style="font-size: 11.5px; font-weight: 700; line-height: 1.2; color: #C9D6EC">{{s.fx}}</span>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 24px; top: 418px; width: 272px; box-sizing: border-box; padding: 10px 12px; border-radius: 16px; background: rgba(8,10,24,.68); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1px solid rgba(160,185,230,.28); display: flex; flex-direction: column; gap: 7px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .28s both">
+    <div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #A9BBDB">FOUND AT THIS SHRINE</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 16px; color: #FFE07A">{{foundText}}</span></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 5px">
+      <sc-for list="{{codex}}" as="d" hint-placeholder-count="16"><div style="{{d.style}}"><img src="{{d.img}}" alt="" style="width: 100%; height: 100%; object-fit: contain; {{d.imgStyle}}"></div></sc-for>
+    </div>
+    <span style="font-size: 11px; font-weight: 700; color: #B9C7E0">Dark shapes are still out there.</span>
+  </div>
+
+  <!-- right: your odds, said plainly -->
+  <div style="position: absolute; left: 984px; top: 92px; width: 272px; display: flex; flex-direction: column; gap: 8px; animation: up .5s cubic-bezier(.2,1.2,.4,1) .3s both">
+    <div style="padding: 12px 14px; border-radius: 16px; background: rgba(8,10,24,.68); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1.5px solid rgba(255,196,64,.45); display: flex; flex-direction: column; gap: 5px">
+      <span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #FFE7A0">A LEGENDARY IS CERTAIN IN</span>
+      <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; color: #FFC440; -webkit-text-stroke: 2px #2A1406; paint-order: stroke fill; display: inline-block; {{pityPop}}">{{pityLeft}}</span><span style="font-size: 13px; font-weight: 800; color: #EEF2F8">{{pityWord}}</span></div>
+      <div style="height: 8px; border-radius: 5px; background: rgba(255,255,255,.12); overflow: hidden"><div style="height: 100%; border-radius: 5px; background: linear-gradient(90deg, #F0A21E, #FFE7A0); {{pityBar}}"></div></div>
+      <span style="font-size: 11.5px; font-weight: 700; color: #B9C7E0">The ring of lights around the relic counts them.</span>
+    </div>
+    <div style="padding: 12px 14px; border-radius: 16px; background: rgba(8,10,24,.68); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1px solid rgba(160,185,230,.28); display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #A9BBDB">YOUR LUCK</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; color: #7BF0A4">×{{luckText}}</span></div>
+      <span style="font-size: 11.5px; font-weight: 700; line-height: 1.25; color: #B9C7E0">{{luckNote}}</span>
+    </div>
+    <button class="card" aria-label="{{dailyAria}}" onClick="{{daily}}" style="{{dailyStyle}}"><span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; {{dailyTagStyle}}">FREE ROLL EVERY DAY</span><span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1; {{dailyTextStyle}}">{{dailyText}}</span></button>
+    <div style="padding: 10px 14px; border-radius: 16px; background: rgba(8,10,24,.68); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1px solid rgba(160,185,230,.28); display: flex; flex-direction: column; gap: 3px">
+      <span style="font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 2.5px; color: #A9BBDB">YOUR CHANCES RIGHT NOW</span>
+      <sc-for list="{{rates}}" as="r" hint-placeholder-count="7">
+        <div style="display: flex; align-items: center; gap: 8px"><span style="{{r.dot}}"></span><span style="flex: 1; font-size: 12px; font-weight: 800; {{r.nameStyle}}">{{r.name}}</span><span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 12px; {{r.pctStyle}}">{{r.pct}}</span></div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- the reveal: name, what it does, and whether it beats yours -->
+  <sc-if value="{{showCard}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 400px; top: 436px; width: 480px; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: pop .35s cubic-bezier(.2,1.5,.4,1) both">
+      <span style="font-size: 12px; font-weight: 900; letter-spacing: 3px; padding: 3px 14px; border-radius: 20px; {{cardRarStyle}}">{{cardRar}}</span>
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 36px; line-height: 1; letter-spacing: 1px; color: #FFFFFF; -webkit-text-stroke: 3.5px #0A0C1C; paint-order: stroke fill; text-align: center">{{cardName}}</span>
+      <span style="font-size: 15px; font-weight: 800; color: #EEF2F8; text-shadow: 0 2px 8px #05060E, 0 0 2px #05060E; text-align: center">{{cardFx}}</span>
+      <div style="display: flex; align-items: center; gap: 8px"><sc-if value="{{isNew}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; letter-spacing: 1px; padding: 4px 12px; border-radius: 10px; color: #2A1406; background: #FFE07A; box-shadow: 0 0 18px rgba(255,224,122,.8); transform: rotate(-4deg)">NEW!</span></sc-if><span style="font-family: 'Luckiest Guy', cursive; font-size: 18px; letter-spacing: 1px; padding: 4px 16px; border-radius: 10px; {{verdictStyle}}">{{verdict}}</span></div>
+      <span style="font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 12px; color: #C9D6EC; text-shadow: 0 1px 6px #05060E">{{compare}}</span>
+      <div style="display: flex; gap: 10px; margin-top: 4px">
+        <sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+          <button class="buy" aria-label="{{c.aria}}" onClick="{{c.pick}}" style="{{c.style}}"><span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; letter-spacing: 1px; line-height: 1; {{c.textStyle}}">{{c.text}}</span><span style="font-size: 10.5px; font-weight: 800; {{c.noteStyle}}">{{c.note}}</span></button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; left: 340px; top: 98px; width: 600px; display: flex; justify-content: center; gap: 6px; pointer-events: none">
+    <sc-for list="{{tally}}" as="q" hint-placeholder-count="0"><div style="{{q.style}}"><span style="{{q.dot}}"></span><span style="font-family: 'Luckiest Guy', cursive; font-size: 17px; line-height: 1; color: #FFFFFF">{{q.n}}</span></div></sc-for>
+  </div>
+  <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 400px; top: 566px; width: 480px; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: up .3s ease-out both">
+      <button class="buy" aria-label="Get five more rolls for this shrine" onClick="{{more}}" style="width: 330px; height: 56px; border-radius: 14px; border: 3px solid #0B3A1E; background: linear-gradient(180deg, #B8FFD0, #5BE08A 50%, #2FB864); box-shadow: 0 5px 0 #0B3A1E, 0 0 26px rgba(91,224,138,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05"><span style="font-family: 'Luckiest Guy', cursive; font-size: 24px; letter-spacing: 1px; color: #0B2A16">{{moreText}}</span><span style="font-size: 10.5px; font-weight: 800; color: #0B3A1E">{{emptyNote}}</span></button>
+    </div>
+  </sc-if>
+
+  <!-- the roll: one, or all of them at the speed you like -->
+  <sc-if value="{{showRoll}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 380px; top: 546px; width: 520px; display: flex; flex-direction: column; align-items: center; gap: 7px; animation: up .3s ease-out both">
+      <div style="display: flex; align-items: center; gap: 6px">
+        <span style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; color: #A9BBDB">ROLL ALL:</span>
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="5"><button aria-label="{{o.aria}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.text}}</button></sc-for>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px">
+        <button class="buy" aria-label="Roll once" onClick="{{roll}}" style="width: 250px; height: 58px; border-radius: 14px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); box-shadow: 0 5px 0 #4A2C04; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05">
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 27px; letter-spacing: 1.5px; color: #2A1406">{{rollText}}</span>
+          <span style="font-size: 10.5px; font-weight: 800; color: #5A3A08">{{rollNote}}</span>
+        </button>
+        <button class="buy" aria-label="Roll every roll you have at this shrine" onClick="{{rollMany}}" style="width: 200px; height: 58px; border-radius: 14px; border: 2.5px solid rgba(255,196,64,.7); background: rgba(10,12,28,.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.05">
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 20px; letter-spacing: 1px; color: #FFE07A">{{allText}}</span>
+          <span style="font-size: 10.5px; font-weight: 800; color: #C9D6EC">{{allNote}}</span>
+        </button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{showStop}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 540px; top: 590px; width: 200px; display: flex; justify-content: center"><button class="buy" aria-label="Stop rolling" onClick="{{stopRun}}" style="height: 44px; padding: 0 26px; border-radius: 12px; border: 2px solid rgba(255,154,157,.8); background: rgba(40,8,12,.85); font-family: 'Luckiest Guy', cursive; font-size: 18px; letter-spacing: 1px; color: #FFD0D2">STOP · {{runLeft}} LEFT</button></div>
+  </sc-if>
+  <sc-if value="{{showSummary}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 400px; top: 452px; width: 480px; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: pop .35s cubic-bezier(.2,1.5,.4,1) both">
+      <span style="font-family: 'Luckiest Guy', cursive; font-size: 30px; line-height: 1; letter-spacing: 1px; color: #FFFFFF; -webkit-text-stroke: 3.5px #0A0C1C; paint-order: stroke fill">{{sumTitle}}</span>
+      <span style="font-size: 14px; font-weight: 800; color: #EEF2F8; text-shadow: 0 2px 8px #05060E, 0 0 2px #05060E; text-align: center">{{sumText}}</span>
+      <button class="buy" aria-label="Done" onClick="{{sumOk}}" style="margin-top: 4px; width: 180px; height: 50px; border-radius: 13px; border: 3px solid #4A2C04; background: linear-gradient(180deg, #FFE7A0, #FFC93F 48%, #F0A21E); box-shadow: 0 5px 0 #4A2C04; font-family: 'Luckiest Guy', cursive; font-size: 22px; letter-spacing: 1px; color: #2A1406">OK</button>
+    </div>
+  </sc-if>
+  <!-- first time here: one pointer at a time -->
+  <sc-if value="{{showCoach}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; pointer-events: none; {{coachStyle}}"><span style="display: inline-block; padding: 9px 16px; border-radius: 14px; background: #FFFFFF; color: #101426; font-size: 15px; font-weight: 900; box-shadow: 0 6px 24px rgba(0,0,0,.5), 0 0 0 3px #FFC440">{{coachText}}</span></div>
+  </sc-if>
+  <sc-for list="{{toasts}}" as="w" hint-placeholder-count="0"><div style="{{w.style}}">{{w.text}}</div></sc-for>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; background: #000; {{hush}}"></div>
+

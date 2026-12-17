@@ -1,0 +1,11 @@
+A07 | 1.8 | 4 | 3 | 4 | N | N | N | 3.5 green fire shoots out of the boat | 0.0-1.9 almost nothing moves, just a glow and the same words | whats the game name
+A08 | 6.6 | 5 | 7 | 6 | Y | Y | Y | 3.6 the red eye glares through the glass | 6.6-8.0 Dread Tide ad card replaces the eye | the eye is so creepy omg
+A09 | 7.3 | 8 | 7 | 8 | Y | Y | Y | 0.0-1.5 numbers climb x3,518 to x1.4M like a slot machine | 7.3-8.8 Dread Tide logo and COMING SOON, nothing to do | 26 MILLION LUCK wait what
+A01 | 1.6 | 5 | 5 | 5 | N | N | N | 5.0 the whale rises out of the sea | 0.5-1.5 black disc and the same words, nothing moves | -
+A02 | 1.6 | 5 | 5 | 5 | N | N | N | 0.0-0.4 ship silhouette sits in the eclipse glow | 0.5-2.0 black circle and words only, nothing moves | -
+A03 | 1.8 | 5 | 4 | 5 | N | N | N | 4.9 the whale tail rises over the moon | 0.0-1.5 slow crescent with the same words | -
+A04 | 2.1 | 4 | 4 | 5 | Y | N | N | 6.8-7.0 wall of identical skull crews says THE SAME CREW AS US | 0.0-2.0 dark frame, same words, nothing happens | -
+A05 | 2.9 | 7 | 6 | 7 | Y | Y | Y | 6.5 pink door bursts open, pirates charge, HERE IT IS | 0.4-2.8 static door with NOT ON THE MAP text | what is behind the seventh door
+A06 | 2.9 | 7 | 6 | 6 | Y | Y | Y | 6.5 pink door bursts open, pirates charge, HERE IT IS | 0.4-2.8 static door with NOT ON THE MAP text, same as A05 | what is behind the seventh door
+TOP | A09 | 26 million luck counter and chests hook you fast
+FIX | A07 | Open on the boat exploding or a number jumping, not a still boat.

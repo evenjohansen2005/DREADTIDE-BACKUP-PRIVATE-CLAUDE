@@ -1,0 +1,11 @@
+B01 | 3.4 | 5 | 4 | 5 | N | N | N | 0.0-1.0 the spinning swirl and a chest that says THE CALAMITY | 2.5-3.4 tiny chest in a black hole, nothing big happens | -
+B02 | 3.4 | 5 | 4 | 4 | N | N | N | 5.4-5.7 the Fine. voice and the glass shattering sound | 2.5-3.4 same tiny chest and black hole as the first one, feels copied | -
+B03 | 5.6 | 5 | 6 | 6 | N | N | N | 2.0-3.0 the giant eye opens and says it looked at me | 3.2-5.5 the same sword spins with the same text, I am bored | -
+B04 | 4.0 | 4 | 4 | 4 | N | N | N | 4.2-4.6 the black hole moves and says on my deck | 2.0-4.0 the same brown deck, the black hole does not do much | -
+B05 | END | 7 | 8 | 8 | Y | Y | Y | 2.0-3.0 the numbers pop up and climb fast, UPGRADE and LUCK everywhere | 0.0-0.6 the comment bubble is too small to read, 1.0-1.5 blurry kraken chest | make a chest that never stops upgrading
+B06 | 7.5 | 6 | 6 | 6 | N | N | N | 0.0-1.0 the damage numbers tick up with a flashy salute | 7.4-10.3 the fish just looks at me for ages, I swipe | -
+B07 | END | 6 | 6 | 6 | N | N | Y | 0.0-0.6 lightning and big numbers on the boss bar | 1.0-2.5 numbers and the same 10 SKILLS text on a loop | -
+B08 | END | 6 | 7 | 7 | Y | Y | N | 1.6-2.4 the black whale ate the moon, funny voice | 2.8-4.4 the eye just sits there while the text says CAN'T RATE THAT | ??/10 lol
+B09 | END | 8 | 7 | 7 | Y | Y | Y | 0.0-1.2 the eye with numbers climbing super fast, sound is creepy | 5.9-7.4 I was fishing, nothing moves, the floor is just dark | the sea gave me 26 million luck??
+TOP | B05 | the numbers climb fast, the comment bubble makes it feel like a real game idea, funny
+FIX | B01 | make the chest big and cut the spiral to under 1.5 seconds so the hook hits sooner

@@ -1,0 +1,351 @@
+{
+ "film": "kraken",
+ "frames": 429,
+ "errors": [],
+ "failedRequests": [],
+ "r3errors": [],
+ "beats": [
+  {
+   "name": "establishing: night, flat sea, thin letterbox, ladder dark",
+   "start": 0,
+   "end": 1200,
+   "hold": 1200,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "TEAL EYE opens (first honest cue)",
+   "start": 1200,
+   "end": 2300,
+   "hold": 1100,
+   "spec": null,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "ladder runs up (felt)",
+   "start": 1800,
+   "end": 2300,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "ladder IGNITES 6 / 6 KRAKEN'S",
+   "start": 2300,
+   "end": 3000,
+   "hold": 700,
+   "spec": null,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 1100,
+   "flag": ""
+  },
+  {
+   "name": "the arm rises and offers the chest",
+   "start": 2200,
+   "end": 3000,
+   "hold": 800,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "close-up 4x: lands gently + KRAKEN'S CHEST 6 / 6",
+   "start": 3000,
+   "end": 3800,
+   "hold": 800,
+   "spec": null,
+   "mustRead": true,
+   "kind": "epic",
+   "gapFromPrevMustRead": 700,
+   "flag": ""
+  },
+  {
+   "name": "crew mate turns his head to the chest",
+   "start": 3600,
+   "end": 3800,
+   "hold": 200,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "beak lock: pulse 1 (push to 6x)",
+   "start": 3800,
+   "end": 4300,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "beak lock: pulse 2",
+   "start": 4300,
+   "end": 4700,
+   "hold": 400,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "beak lock: pulse 3",
+   "start": 4700,
+   "end": 5000,
+   "hold": 300,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "beak lock: pulse 4",
+   "start": 5000,
+   "end": 5220,
+   "hold": 220,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "beak lock: pulse 5",
+   "start": 5220,
+   "end": 5720,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "withheld still beat (a drop hangs)",
+   "start": 5220,
+   "end": 5720,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: COMMON (felt)",
+   "start": 5720,
+   "end": 5820,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: UNCOMMON (felt)",
+   "start": 5820,
+   "end": 5920,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: RARE (felt)",
+   "start": 5920,
+   "end": 6020,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: EPIC (felt)",
+   "start": 6020,
+   "end": 6120,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "climb: LEGENDARY (felt)",
+   "start": 6120,
+   "end": 6220,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "MYTHICAL lands: the moon turns crimson",
+   "start": 6220,
+   "end": 6920,
+   "hold": 700,
+   "spec": null,
+   "mustRead": true,
+   "kind": "epic",
+   "gapFromPrevMustRead": 3220,
+   "flag": ""
+  },
+  {
+   "name": "honest falter (it rises next)",
+   "start": 6920,
+   "end": 7320,
+   "hold": 400,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "the maelstrom opens (moves first) + impact frame",
+   "start": 7320,
+   "end": 7420,
+   "hold": 100,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "CALAMITY + 1 in 80,000 (slow motion, full letterbox)",
+   "start": 7420,
+   "end": 8620,
+   "hold": 1200,
+   "spec": null,
+   "mustRead": true,
+   "kind": "epic",
+   "gapFromPrevMustRead": 1200,
+   "flag": ""
+  },
+  {
+   "name": "clue: the ANCHOR silhouette risen",
+   "start": 8700,
+   "end": 9200,
+   "hold": 500,
+   "spec": null,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 1280,
+   "flag": ""
+  },
+  {
+   "name": "grade spin F E D C B A (felt)",
+   "start": 9200,
+   "end": 9440,
+   "hold": 240,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "grade S stamps (hit-stop 150)",
+   "start": 9440,
+   "end": 10340,
+   "hold": 900,
+   "spec": null,
+   "mustRead": true,
+   "kind": "epic",
+   "gapFromPrevMustRead": 740,
+   "flag": ""
+  },
+  {
+   "name": "result: THE WORLD ANCHOR fills + NAME (one beat)",
+   "start": 10340,
+   "end": 13040,
+   "hold": 2700,
+   "spec": null,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 900,
+   "flag": ""
+  },
+  {
+   "name": "result: ATK 9,860",
+   "start": 10940,
+   "end": 13040,
+   "hold": 2100,
+   "spec": null,
+   "mustRead": true,
+   "kind": "landing",
+   "gapFromPrevMustRead": 600,
+   "flag": ""
+  },
+  {
+   "name": "result: +212% vs yours (last element)",
+   "start": 11540,
+   "end": 13040,
+   "hold": 1500,
+   "spec": null,
+   "mustRead": true,
+   "kind": "final",
+   "gapFromPrevMustRead": 600,
+   "flag": ""
+  },
+  {
+   "name": "reaction cut: two crew faces",
+   "start": 13040,
+   "end": 13540,
+   "hold": 500,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  },
+  {
+   "name": "victory hold (until tap)",
+   "start": 13540,
+   "end": 15540,
+   "hold": 2000,
+   "spec": null,
+   "mustRead": false,
+   "kind": "felt",
+   "gapFromPrevMustRead": null,
+   "flag": ""
+  }
+ ],
+ "flips": [
+  [
+   6233,
+   -0.102
+  ],
+  [
+   9200,
+   -0.123
+  ]
+ ],
+ "maxFlipsPerSecond": 1,
+ "maxFlipsAt": 6233
+}

@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TIDE PASS concept (brief 274): RAISE THE FLEET</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../../../../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#0A0608;overflow:hidden}#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}</style></head><body>
+<div id="stage"></div>
+<!-- all read only: the shell, the demo player, the captain, the game's chests (small: lab/chest, big: reveal4v2 CHEST4) -->
+<script src="../../../../shared/state.js"></script>
+<script src="../../../../shared/shell.js"></script>
+<script src="../../../../shared/people.js"></script>
+<script src="../../../../fight/lab/chest/chests.js"></script>
+<script src="../../../../fight/lab/reveal4v2/chest.js"></script>
+<script src="../kit.js"></script>
+<script src="raise.js"></script>
+<script>
+/* switches: ?tier=n&xp=m  ?premium=1  ?fast=1 (robots: no waits)  ?noshell=1 */
+(function () { var q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = +v; });
+  function go() { CONCEPT.open(document.getElementById('stage'), q); }
+  if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(go, go); else go(); })();
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>the bait objects, enlarged</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#14323A;color:#FFE9B8;font-family:'Jersey 25',sans-serif}#g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;width:1900px}
+.b{background:#0E262E;padding:6px 8px 10px}.b div{font-size:26px;margin-bottom:2px}canvas{image-rendering:pixelated;width:112px;height:112px;margin-right:2px}canvas.big{width:224px;height:224px;vertical-align:top}</style></head><body><div id="g"></div>
+<script src="../../bait.js"></script><script src="../../tackle.js"></script>
+<script>
+// every bait as its 28 x 28 object: frame 0 at 8x, then the four frames of its loop and its "???" shadow at 4x. ?id=worm shows one only.
+var one=(/[?&]id=(\w+)/.exec(location.search)||[])[1];
+BAIT.list.filter(function(b){return !one||b.id===one}).forEach(function(b){var d=document.createElement('div');d.className='b';d.innerHTML='<div>'+b.n+'</div>';
+ function add(c,big){var k=document.createElement('canvas');k.width=k.height=28;k.getContext('2d').drawImage(c,0,0);if(big)k.className='big';d.appendChild(k)}
+ add(TACKLE.object(b.id,0),1);for(var f=0;f<4;f++)add(TACKLE.object(b.id,f));if(!b.buyable)add(TACKLE.object(b.id,0,true));document.getElementById('g').appendChild(d)});
+document.fonts.ready.then(function(){window.READY=1});
+</script></body></html>

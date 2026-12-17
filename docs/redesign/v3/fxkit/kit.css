@@ -1,0 +1,26 @@
+/* THE KIT: sizes and colours every page shares. Design frame 1280 x 720.
+   TEXT: nothing under 20 px. BUTTONS: nothing under 80 px tall. Numbers and titles: Luckiest Guy. Small words: Figtree 800. */
+:root { --navy: #0A1024; --navy2: #141C3A; --line: #FFC440; --gold: #FFC440; --gold2: #FF9A1F; --ink: #2A1406; --cream: #FFF3D6; --sky: #A9BBDB; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #05060E; overflow: hidden; font-family: Figtree, system-ui, sans-serif; color: var(--cream); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#fit { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+#frame { position: relative; overflow: hidden; border-radius: 10px; background: #000; flex: none; }
+#stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; }
+#world, #over { position: absolute; inset: 0; }
+#over { pointer-events: none; }
+#world > *, #over > * { position: absolute; }
+.full { left: 0; top: 0; width: 1280px; height: 720px; }
+canvas.fx { left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
+canvas.adds { mix-blend-mode: plus-lighter; }      /* the browser's stand-in for ParticleEmitter2D with Blend = 1: these pictures ADD light to what is behind */
+#bg { left: -40px; top: -22px; width: 1360px; height: 765px; background-size: cover; will-change: transform; }
+#dim, #black { background: #02030A; opacity: 0; pointer-events: none; }
+#flash { background: #fff; opacity: 0; }
+.bar { left: 0; width: 1280px; height: 64px; background: #000; }
+#barT { top: 0; transform: translateY(-100%); } #barB { bottom: 0; transform: translateY(100%); }
+.num { font-family: 'Luckiest Guy', cursive; line-height: 1; white-space: nowrap; }
+.k-slam { position: absolute; transform: translate(-50%, -50%); font-family: 'Luckiest Guy', cursive; white-space: nowrap; paint-order: stroke fill; letter-spacing: 2px; line-height: 1; }
+.k-slam span { display: inline-block; transform-origin: 50% 60%; will-change: transform; }
+.k-pop { position: absolute; transform: translate(-50%, -50%); font-family: 'Luckiest Guy', cursive; white-space: nowrap; paint-order: stroke fill; opacity: 0; line-height: 1; }
+/* a HUD plate: deep navy, one gold line, a soft shadow (Roblox: Frame + UICorner + UIStroke + UIShadow) */
+.plate { background: linear-gradient(180deg, #17224A 0%, #0A1024 100%); border: 3px solid var(--line); border-radius: 22px; box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 0 0 3px rgba(10,16,36,.85); }
+.kbtn { transform: scale(var(--press, 1)); cursor: pointer; pointer-events: auto; }

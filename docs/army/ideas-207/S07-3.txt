@@ -1,0 +1,100 @@
+G05-15 | 6 | Y | wave face is creepy
+G16-21 | 7 | Y | fisherman line lands
+G18-08 | 5 | N | decode is slow
+G20-21 | 5 | N | long speech, no
+G10-34 | 6 | Y | dev mistake is intriguing
+G02-05 | 2 | N | cringe, fish one fish two
+G18-17 | 6 | Y | screen cracking looks sick
+G20-09 | 4 | N | cute but slow
+G15-20 | 4 | N | pause and answer begs
+G06-24 | 2 | N | rate my begging
+G09-24 | 3 | N | text only, boring
+G06-03 | 5 | N | name skill cute once
+G08-36 | 5 | Y | door opening is funny
+G14-06 | 5 | N | black screen looks dead
+G10-01 | 5 | N | dark chest, meh
+G03-01 | 4 | N | stat pitch, meh
+G08-50 | 5 | Y | eyes opening is creepy
+G20-29 | 6 | Y | fish plus skill funny
+G16-05 | 6 | Y | Tobias running gag
+G05-21 | 5 | N | split screen, meh
+G07-31 | 3 | N | "I am not saying something"
+G20-48 | 5 | N | chest opinions cute
+G20-15 | 5 | N | bobber story ok
+G13-07 | 6 | Y | POV looking down creepy
+G20-31 | 4 | N | sword paperwork, meh
+G15-46 | 2 | N | rate logo, begging
+G14-14 | 4 | N | guessing skill, meh
+G18-33 | 5 | N | extra zero is funny
+G17-17 | 3 | N | confusing testing bit
+G06-08 | 4 | N | volcano weird
+G18-35 | 5 | N | puzzle cool but slow
+G08-45 | 6 | Y | two skills clash
+G10-05 | 5 | N | aura pretty, dev-log
+G14-29 | 5 | N | bigger chest joke
+G12-12 | 6 | Y | chime sound satisfying
+G07-28 | 4 | N | boot story, fine
+G01-38 | 3 | N | confusing
+G12-20 | 5 | N | satisfying but static
+G15-49 | 3 | N | one frame, meh
+G11-49 | 3 | N | wordy
+G09-22 | 4 | N | ghost ship, slow
+G14-28 | 4 | N | reading numbers
+G03-46 | 4 | N | tell me yours
+G10-30 | 4 | N | logo, nobody cares
+G11-27 | 5 | N | receipt hat joke
+G13-10 | 6 | Y | ghost ship from fog
+G17-22 | 6 | Y | sparkle flicker, short
+G16-30 | 5 | N | tension, no payoff yet
+G06-30 | 4 | N | comment eating, tiresome
+G20-36 | 4 | N | spiral joke
+G03-33 | 4 | N | screamed, ok
+G13-15 | 5 | N | lantern tier list
+G18-31 | 5 | N | blink in dark
+G01-13 | 4 | N | sand meh
+G17-04 | 6 | Y | horror chest sounds good
+G07-16 | 6 | Y | giant warden POV
+G13-43 | 5 | N | mixed up
+G02-30 | 4 | N | too long
+G11-50 | 3 | N | "please stop"
+G17-06 | 7 | Y | sky cracks, big
+G12-24 | 6 | Y | weapon montage, fast
+G08-32 | 3 | N | who to leave, meh
+G09-05 | 3 | N | text only list
+G17-42 | 4 | N | clam joke
+G08-49 | 3 | N | would you rather, ugh
+G08-25 | 3 | N | pick a side, meh
+G03-17 | 4 | N | tally fine
+G02-04 | 4 | N | bath story, cringe-ish
+G08-35 | 4 | N | rating, meh
+G18-12 | 6 | Y | second moon creepy
+G08-18 | 3 | N | rating, meh
+G15-14 | 4 | N | pause, read it
+G13-32 | 5 | N | guess which rod
+G10-31 | 4 | N | fake leak, cringe
+G01-10 | 5 | N | nice story
+G06-22 | 4 | N | bad voice
+G01-14 | 5 | Y | sunglasses fish funny
+G03-23 | 5 | N | devil fruit story
+G19-39 | 4 | N | screaming friends, mean
+G07-08 | 2 | N | Dave is annoying
+G05-47 | 6 | Y | freeze creepy
+G17-39 | 6 | Y | ghost ship from chest
+G18-43 | 6 | Y | wave kraken
+G11-35 | 3 | N | rods, meh
+G03-42 | 3 | N | text shrug
+G10-37 | 3 | N | sounds, meh
+G10-13 | 4 | N | luck number again
+G20-45 | 6 | Y | fish hits deck, fun
+G15-38 | 4 | N | quiz in dark
+G06-18 | 4 | N | tier list
+G10-17 | 2 | N | lagging, dave-bad
+G10-46 | 3 | N | rate, meh
+G04-03 | 5 | N | versus, x1.5
+G12-35 | 3 | N | text only
+G15-08 | 3 | N | shop, meh
+G08-42 | 5 | Y | quick face reactions
+G19-05 | 6 | Y | breathing chest creepy
+G01-03 | 6 | Y | still boarder, keel cracks
+G14-26 | 5 | N | wiggle, meh
+G07-48 | 2 | N | ASMR, boring

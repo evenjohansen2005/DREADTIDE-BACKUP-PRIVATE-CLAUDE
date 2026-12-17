@@ -1,0 +1,422 @@
+[
+ {
+  "name": "maelstrom_base",
+  "file": "maelstrom_base.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "CALAMITY overhead: the calm navy ocean under everything (static, full frame)"
+ },
+ {
+  "name": "maelstrom_ring0",
+  "file": "maelstrom_ring0.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 12,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 16,
+  "note": "ring 0 (the funnel/eye), r 0-62: a seamless loop of 12 frames (1/4 turn). Suggested fps 16: inner spins fastest. Stack ring3..ring0 over maelstrom_base. Faster fps as the camera falls."
+ },
+ {
+  "name": "maelstrom_ring1",
+  "file": "maelstrom_ring1.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 12,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 10,
+  "note": "ring 1 (inner), r 62-132: a seamless loop of 12 frames (1/4 turn). Suggested fps 10: inner spins fastest. Stack ring3..ring0 over maelstrom_base. Faster fps as the camera falls."
+ },
+ {
+  "name": "maelstrom_ring2",
+  "file": "maelstrom_ring2.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 12,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 6,
+  "note": "ring 2 (middle), r 132-218: a seamless loop of 12 frames (1/4 turn). Suggested fps 6: inner spins fastest. Stack ring3..ring0 over maelstrom_base. Faster fps as the camera falls."
+ },
+ {
+  "name": "maelstrom_ring3",
+  "file": "maelstrom_ring3.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 12,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 4,
+  "note": "ring 3 (outer), r 218-318: a seamless loop of 12 frames (1/4 turn). Suggested fps 4: inner spins fastest. Stack ring3..ring0 over maelstrom_base. Faster fps as the camera falls."
+ },
+ {
+  "name": "maelstrom_still",
+  "file": "maelstrom_still.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "the whole overhead shot composed (base + 4 rings at phase 0 + the ship speck at its edge): the PEAK still, also a fallback"
+ },
+ {
+  "name": "maelstrom_ship",
+  "file": "maelstrom_ship.png",
+  "frameW": 32,
+  "frameH": 32,
+  "frames": 8,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   16,
+   16
+  ],
+  "fps": 0,
+  "note": "our ship seen from straight above (13 px long) + wake; frame i = heading i*45 deg clockwise from RIGHT. Default spot: anchor at (92, 300), heading frame 7 (-45) / sheet uses -28 in the still. Move it along the outer ring."
+ },
+ {
+  "name": "maelstrom_fall1",
+  "file": "maelstrom_fall1.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 8,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 12,
+  "note": "fall-in stage 1: the same maelstrom at 2x, natively redrawn (no upscaled pixels), 8-frame loop. Cut to it under a passing foam wipe. Stage 3 = the eye: the chest stands on (320,184) over the black core."
+ },
+ {
+  "name": "maelstrom_fall2",
+  "file": "maelstrom_fall2.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 8,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 12,
+  "note": "fall-in stage 2: the same maelstrom at 4x, natively redrawn (no upscaled pixels), 8-frame loop. Cut to it under a passing foam wipe. Stage 3 = the eye: the chest stands on (320,184) over the black core."
+ },
+ {
+  "name": "maelstrom_fall3",
+  "file": "maelstrom_fall3.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 8,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 12,
+  "note": "fall-in stage 3: the same maelstrom at 8x, natively redrawn (no upscaled pixels), 8-frame loop. Cut to it under a passing foam wipe. Stage 3 = the eye: the chest stands on (320,184) over the black core."
+ },
+ {
+  "name": "golden_sky",
+  "file": "golden_sky.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "LEGENDARY zone: replaces deck-sky.png (sky + sea, horizon at y 155). Draw deck-ship/deck-deck/deck-us over it."
+ },
+ {
+  "name": "golden_rays",
+  "file": "golden_rays.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 3,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 4,
+  "note": "god-rays from the top-left sun: a flat cream overlay at 2 fixed alpha levels (hard edges). Draw over the sky AND the ship (it is light in the air); play 0-1-2-1 slow."
+ },
+ {
+  "name": "golden_deck",
+  "file": "golden_deck.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "deck-ship + deck-deck + deck-us glazed gold, with a gold rim on the edges facing the sun (top-left)"
+ },
+ {
+  "name": "blood_sky",
+  "file": "blood_sky.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "MYTHICAL zone: replaces deck-sky.png. Dark wine sky lit around the moon spot (236,58), the moon's red path on the sea."
+ },
+ {
+  "name": "blood_clouds_left",
+  "file": "blood_clouds_left.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "storm masses entering from the left: slide in from off-screen (-320 px) over 600 ms, red-lit underbellies."
+ },
+ {
+  "name": "blood_clouds_right",
+  "file": "blood_clouds_right.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "storm masses entering from the right: slide in from off-screen (+320 px) over 600 ms, red-lit underbellies."
+ },
+ {
+  "name": "blood_moon_48",
+  "file": "blood_moon_48.png",
+  "frameW": 96,
+  "frameH": 96,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   48,
+   48
+  ],
+  "fps": 0,
+  "note": "the RED MOON, 48 px disc + stepped halo, drawn natively (no scaling). Grow 48 -> 72 -> 104 by swapping under a flash. Centre it on (236, 58)."
+ },
+ {
+  "name": "blood_moon_72",
+  "file": "blood_moon_72.png",
+  "frameW": 144,
+  "frameH": 144,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   72,
+   72
+  ],
+  "fps": 0,
+  "note": "the RED MOON, 72 px disc + stepped halo, drawn natively (no scaling). Grow 48 -> 72 -> 104 by swapping under a flash. Centre it on (236, 58)."
+ },
+ {
+  "name": "blood_moon_104",
+  "file": "blood_moon_104.png",
+  "frameW": 208,
+  "frameH": 208,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   104,
+   104
+  ],
+  "fps": 0,
+  "note": "the RED MOON, 104 px disc + stepped halo, drawn natively (no scaling). Grow 48 -> 72 -> 104 by swapping under a flash. Centre it on (236, 58)."
+ },
+ {
+  "name": "blood_wall",
+  "file": "blood_wall.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 3,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "the risen sea wall behind the rail, 3 heights (crest at ~128 / 92 / 46): swap 0-1-2 as it rises. Draw over blood_sky, under deck-ship. The kraken eye goes INSIDE the high wall: kraken_eye anchor at about (440, 118)."
+ },
+ {
+  "name": "blood_wall_high_loop",
+  "file": "blood_wall_high_loop.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 4,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 6,
+  "note": "the high wall heaving (4-frame loop) once it has risen"
+ },
+ {
+  "name": "blood_lightning",
+  "file": "blood_lightning.png",
+  "frameW": 96,
+  "frameH": 230,
+  "frames": 3,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   48,
+   229
+  ],
+  "fps": 0,
+  "note": "3 forked bolt shapes (white core, pink, red glow). Show each 2-3 frames, anchored on the sea at y ~ 150-200; flip for variety."
+ },
+ {
+  "name": "blood_deck",
+  "file": "blood_deck.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "deck-ship + deck-deck + deck-us re-lit for the blood night (wine ramp, red moon rim on top edges), upright"
+ },
+ {
+  "name": "blood_sky_tilt",
+  "file": "blood_sky_tilt.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "blood_sky with the horizon TILTED 6 deg (clockwise, pivot 320,260). Swap with blood_sky under the impact frame."
+ },
+ {
+  "name": "blood_wall_tilt",
+  "file": "blood_wall_tilt.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 3,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "blood_wall, tilted 6 deg, same 3 heights"
+ },
+ {
+  "name": "blood_deck_tilt",
+  "file": "blood_deck_tilt.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "blood_deck tilted 6 deg (RotSprite, the floor extended so no corner opens). Rotate the captain/chest/crew sprites yourself or leave them level (anime cheat: the world tilts, the hero does not)."
+ },
+ {
+  "name": "woodblock_world",
+  "file": "woodblock_world.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 3,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 4,
+  "note": "the WOODBLOCK blood night (3 colours only): red sky, bone moon barred with black, rain lines, the sea as wave scales and two great claw waves framing the ship. 3-frame loop. Draw woodblock_deck over it. Swap the whole scene on the MYTHICAL impact frame."
+ },
+ {
+  "name": "woodblock_deck",
+  "file": "woodblock_deck.png",
+  "frameW": 640,
+  "frameH": 360,
+  "frames": 1,
+  "row": 0,
+  "col": 0,
+  "anchor": [
+   0,
+   0
+  ],
+  "fps": 0,
+  "note": "deck-ship + deck-deck + deck-us recut in the 3 print colours with hard black lines"
+ }
+]

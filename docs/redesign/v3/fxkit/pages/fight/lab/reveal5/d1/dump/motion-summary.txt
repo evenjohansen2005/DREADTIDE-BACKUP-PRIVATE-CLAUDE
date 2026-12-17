@@ -1,0 +1,163 @@
+== path 1
+dump/p1: 314 frames, 10433 ms | focal motion mean 5.3% px/frame | still runs >= 500 ms: 1 (534 ms = 5% of the time) | hard cuts: 4
+  STILL 8133-8667 ms (534 ms)
+  CUT at 533 ms: subject moves n/a, size n/a
+  CUT at 600 ms: subject moves n/a, size n/a
+  CUT at 6300 ms: subject moves 36 px, size x0.98
+  CUT at 8667 ms: subject moves 209 px, size x0.77  <- MOVES/RESCALES THE SUBJECT
+== path 2
+dump/p2: 481 frames, 16000 ms | focal motion mean 5.6% px/frame | still runs >= 500 ms: 1 (766 ms = 5% of the time) | hard cuts: 8
+  STILL 13467-14233 ms (766 ms)
+  CUT at 633 ms: subject moves n/a, size n/a
+  CUT at 700 ms: subject moves n/a, size n/a
+  CUT at 7167 ms: subject moves n/a, size n/a
+  CUT at 7200 ms: subject moves n/a, size n/a
+  CUT at 8967 ms: subject moves n/a, size n/a
+  CUT at 9000 ms: subject moves n/a, size n/a
+  CUT at 11267 ms: subject moves 62 px, size x0.91  <- MOVES/RESCALES THE SUBJECT
+  CUT at 14233 ms: subject moves 146 px, size x0.51  <- MOVES/RESCALES THE SUBJECT
+== path 3
+dump/p3: 605 frames, 20133 ms | focal motion mean 6.1% px/frame | still runs >= 500 ms: 1 (1134 ms = 6% of the time) | hard cuts: 11
+  STILL 17233-18367 ms (1134 ms)
+  CUT at 1533 ms: subject moves n/a, size n/a
+  CUT at 1567 ms: subject moves n/a, size n/a
+  CUT at 6100 ms: subject moves n/a, size n/a
+  CUT at 6133 ms: subject moves n/a, size n/a
+  CUT at 8700 ms: subject moves n/a, size n/a
+  CUT at 8767 ms: subject moves n/a, size n/a
+  CUT at 10000 ms: subject moves 25 px, size x1.12
+  CUT at 12133 ms: subject moves n/a, size n/a
+  CUT at 12167 ms: subject moves n/a, size n/a
+  CUT at 14600 ms: subject moves 165 px, size x1.20  <- MOVES/RESCALES THE SUBJECT
+  CUT at 18367 ms: subject moves 113 px, size x0.52  <- MOVES/RESCALES THE SUBJECT
+== path 4
+dump/p4: 831 frames, 27667 ms | focal motion mean 8.2% px/frame | still runs >= 500 ms: 2 (1899 ms = 7% of the time) | hard cuts: 18
+  STILL 9267-10033 ms (766 ms)
+  STILL 24767-25900 ms (1133 ms)
+  CUT at 633 ms: subject moves n/a, size n/a
+  CUT at 700 ms: subject moves n/a, size n/a
+  CUT at 2367 ms: subject moves 91 px, size x0.95  <- MOVES/RESCALES THE SUBJECT
+  CUT at 2967 ms: subject moves n/a, size n/a
+  CUT at 3000 ms: subject moves n/a, size n/a
+  CUT at 4500 ms: subject moves n/a, size n/a
+  CUT at 4533 ms: subject moves n/a, size n/a
+  CUT at 8300 ms: subject moves n/a, size n/a
+  CUT at 8333 ms: subject moves n/a, size n/a
+  CUT at 11433 ms: subject moves n/a, size n/a
+  CUT at 11533 ms: subject moves n/a, size n/a
+  CUT at 13333 ms: subject moves n/a, size n/a
+  CUT at 13400 ms: subject moves n/a, size n/a
+  CUT at 13433 ms: subject moves n/a, size n/a
+  CUT at 18333 ms: subject moves n/a, size n/a
+  CUT at 18400 ms: subject moves n/a, size n/a
+  CUT at 21833 ms: subject moves 76 px, size x0.89  <- MOVES/RESCALES THE SUBJECT
+  CUT at 25900 ms: subject moves 199 px, size x0.64  <- MOVES/RESCALES THE SUBJECT
+== path 5
+dump/p5: 1215 frames, 40467 ms | focal motion mean 9.0% px/frame | still runs >= 500 ms: 4 (4867 ms = 12% of the time) | hard cuts: 24
+  STILL 633-3467 ms (2834 ms)
+  STILL 3833-4400 ms (567 ms)
+  STILL 5733-6233 ms (500 ms)
+  STILL 20067-21033 ms (966 ms)
+  CUT at 300 ms: subject moves 211 px, size x0.95  <- MOVES/RESCALES THE SUBJECT
+  CUT at 600 ms: subject moves 235 px, size x1.08  <- MOVES/RESCALES THE SUBJECT
+  CUT at 6233 ms: subject moves 175 px, size x0.67  <- MOVES/RESCALES THE SUBJECT
+  CUT at 6433 ms: subject moves 23 px, size x1.13
+  CUT at 6633 ms: subject moves 106 px, size x1.01  <- MOVES/RESCALES THE SUBJECT
+  CUT at 8867 ms: subject moves n/a, size n/a
+  CUT at 8967 ms: subject moves n/a, size n/a
+  CUT at 9200 ms: subject moves 43 px, size x0.87
+  CUT at 10733 ms: subject moves n/a, size n/a
+  CUT at 10800 ms: subject moves n/a, size n/a
+  CUT at 11167 ms: subject moves 59 px, size x1.26  <- MOVES/RESCALES THE SUBJECT
+  CUT at 15733 ms: subject moves n/a, size n/a
+  CUT at 15800 ms: subject moves n/a, size n/a
+  CUT at 15833 ms: subject moves n/a, size n/a
+  CUT at 22933 ms: subject moves 181 px, size x0.74  <- MOVES/RESCALES THE SUBJECT
+  CUT at 23233 ms: subject moves 56 px, size x1.07
+  CUT at 23533 ms: subject moves 34 px, size x0.94
+  CUT at 25033 ms: subject moves n/a, size n/a
+  CUT at 25067 ms: subject moves n/a, size n/a
+  CUT at 25100 ms: subject moves n/a, size n/a
+  CUT at 29933 ms: subject moves n/a, size n/a
+  CUT at 30000 ms: subject moves n/a, size n/a
+  CUT at 33733 ms: subject moves 138 px, size x1.46  <- MOVES/RESCALES THE SUBJECT
+  CUT at 38700 ms: subject moves 256 px, size x0.51  <- MOVES/RESCALES THE SUBJECT
+== path 6
+dump/p6: 1587 frames, 52867 ms | focal motion mean 10.7% px/frame | still runs >= 500 ms: 5 (6700 ms = 13% of the time) | hard cuts: 45
+  STILL 633-3467 ms (2834 ms)
+  STILL 3833-4400 ms (567 ms)
+  STILL 5733-6233 ms (500 ms)
+  STILL 20067-21033 ms (966 ms)
+  STILL 31400-33233 ms (1833 ms)
+  CUT at 300 ms: subject moves 211 px, size x0.95  <- MOVES/RESCALES THE SUBJECT
+  CUT at 600 ms: subject moves 235 px, size x1.08  <- MOVES/RESCALES THE SUBJECT
+  CUT at 6233 ms: subject moves 175 px, size x0.67  <- MOVES/RESCALES THE SUBJECT
+  CUT at 6433 ms: subject moves 23 px, size x1.13
+  CUT at 6633 ms: subject moves 106 px, size x1.01  <- MOVES/RESCALES THE SUBJECT
+  CUT at 8867 ms: subject moves n/a, size n/a
+  CUT at 8967 ms: subject moves n/a, size n/a
+  CUT at 9200 ms: subject moves 43 px, size x0.87
+  CUT at 10733 ms: subject moves n/a, size n/a
+  CUT at 10800 ms: subject moves n/a, size n/a
+  CUT at 11167 ms: subject moves 59 px, size x1.26  <- MOVES/RESCALES THE SUBJECT
+  CUT at 15733 ms: subject moves n/a, size n/a
+  CUT at 15800 ms: subject moves n/a, size n/a
+  CUT at 15833 ms: subject moves n/a, size n/a
+  CUT at 22933 ms: subject moves 181 px, size x0.74  <- MOVES/RESCALES THE SUBJECT
+  CUT at 23233 ms: subject moves 56 px, size x1.07
+  CUT at 23533 ms: subject moves 34 px, size x0.94
+  CUT at 25033 ms: subject moves n/a, size n/a
+  CUT at 25067 ms: subject moves n/a, size n/a
+  CUT at 25100 ms: subject moves n/a, size n/a
+  CUT at 31300 ms: subject moves 29 px, size x0.83
+  CUT at 31333 ms: subject moves 72 px, size x0.52  <- MOVES/RESCALES THE SUBJECT
+  CUT at 33833 ms: subject moves 27 px, size x1.47  <- MOVES/RESCALES THE SUBJECT
+  CUT at 34633 ms: subject moves 150 px, size x1.29  <- MOVES/RESCALES THE SUBJECT
+  CUT at 34700 ms: subject moves 69 px, size x0.97  <- MOVES/RESCALES THE SUBJECT
+  CUT at 34767 ms: subject moves 24 px, size x0.89
+  CUT at 34867 ms: subject moves 58 px, size x1.04
+  CUT at 34933 ms: subject moves 78 px, size x0.96  <- MOVES/RESCALES THE SUBJECT
+  CUT at 35033 ms: subject moves 62 px, size x1.06  <- MOVES/RESCALES THE SUBJECT
+  CUT at 35100 ms: subject moves 12 px, size x0.87
+  CUT at 35200 ms: subject moves 53 px, size x1.11
+  CUT at 35267 ms: subject moves 93 px, size x0.97  <- MOVES/RESCALES THE SUBJECT
+  CUT at 35367 ms: subject moves 61 px, size x1.06  <- MOVES/RESCALES THE SUBJECT
+  CUT at 35433 ms: subject moves 38 px, size x0.58  <- MOVES/RESCALES THE SUBJECT
+  CUT at 35533 ms: subject moves 7 px, size x1.16
+  CUT at 36133 ms: subject moves n/a, size n/a
+  CUT at 36200 ms: subject moves n/a, size n/a
+  CUT at 36233 ms: subject moves n/a, size n/a
+  CUT at 39733 ms: subject moves n/a, size n/a
+  CUT at 40067 ms: subject moves n/a, size n/a
+  CUT at 40133 ms: subject moves n/a, size n/a
+  CUT at 41467 ms: subject moves n/a, size n/a
+  CUT at 41533 ms: subject moves n/a, size n/a
+  CUT at 45767 ms: subject moves 169 px, size x1.38  <- MOVES/RESCALES THE SUBJECT
+  CUT at 51100 ms: subject moves 248 px, size x0.83  <- MOVES/RESCALES THE SUBJECT
+== path 7
+dump/p7: 920 frames, 30633 ms | focal motion mean 10.4% px/frame | still runs >= 500 ms: 0 (0 ms = 0% of the time) | hard cuts: 25
+  CUT at 533 ms: subject moves n/a, size n/a
+  CUT at 600 ms: subject moves n/a, size n/a
+  CUT at 2600 ms: subject moves 360 px, size x0.10  <- MOVES/RESCALES THE SUBJECT
+  CUT at 2700 ms: subject moves 421 px, size x11.42  <- MOVES/RESCALES THE SUBJECT
+  CUT at 3067 ms: subject moves 61 px, size x0.75  <- MOVES/RESCALES THE SUBJECT
+  CUT at 4233 ms: subject moves 181 px, size x0.86  <- MOVES/RESCALES THE SUBJECT
+  CUT at 5733 ms: subject moves 182 px, size x1.17  <- MOVES/RESCALES THE SUBJECT
+  CUT at 6733 ms: subject moves n/a, size n/a
+  CUT at 6800 ms: subject moves n/a, size n/a
+  CUT at 7467 ms: subject moves 87 px, size x0.97  <- MOVES/RESCALES THE SUBJECT
+  CUT at 8633 ms: subject moves n/a, size n/a
+  CUT at 8700 ms: subject moves n/a, size n/a
+  CUT at 8733 ms: subject moves n/a, size n/a
+  CUT at 11800 ms: subject moves 15 px, size x0.85
+  CUT at 13700 ms: subject moves 140 px, size x0.72  <- MOVES/RESCALES THE SUBJECT
+  CUT at 15400 ms: subject moves 132 px, size x0.79  <- MOVES/RESCALES THE SUBJECT
+  CUT at 15700 ms: subject moves 26 px, size x1.10
+  CUT at 16000 ms: subject moves 12 px, size x0.97
+  CUT at 17467 ms: subject moves n/a, size n/a
+  CUT at 17533 ms: subject moves n/a, size n/a
+  CUT at 17567 ms: subject moves n/a, size n/a
+  CUT at 20633 ms: subject moves n/a, size n/a
+  CUT at 20700 ms: subject moves n/a, size n/a
+  CUT at 24433 ms: subject moves 50 px, size x1.36  <- MOVES/RESCALES THE SUBJECT
+  CUT at 28867 ms: subject moves 398 px, size x0.52  <- MOVES/RESCALES THE SUBJECT

@@ -1,0 +1,46 @@
+sheet.png 20
+sheet_phone.png
+1 burn: 60 s waves 8 kills 29 hurt 47 taken 1389 heroHp 442 tickDmg 828 states 18 firstState 2.88s burn reacts {} firstReact -
+2 wildfire: 60 s waves 7 kills 52 hurt 61 taken 900 heroHp 820 tickDmg 2254 states 52 firstState 3.2s burn reacts {"SPREAD":36} firstReact -
+3 chain: 60 s waves 10 kills 33 hurt 39 taken 1375 heroHp 641 tickDmg 0 states 25 firstState 2.53s soak reacts {"CHAIN x2":4,"CHAIN x3":3,"CHAIN":1} firstReact 4.85s
+4 blaze: 60 s waves 8 kills 27 hurt 46 taken 1487 heroHp 309 tickDmg 312 states 33 firstState 2.75s oil reacts {"BLAZE":10} firstReact 5.4s
+5 shatter: 60 s waves 8 kills 26 hurt 25 taken 744 heroHp 1000 tickDmg 0 states 28 firstState 2.43s freeze reacts {"SHATTER":10} firstReact 4.77s
+6 steam: 60 s waves 9 kills 32 hurt 46 taken 1842 heroHp 121 tickDmg 672 states 45 firstState 2.43s soak reacts {"STEAM":9} firstReact 4.73s
+7 bleed: 60 s waves 10 kills 25 hurt 33 taken 854 heroHp 1000 tickDmg 996 states 21 firstState 0.98s bleed reacts {} firstReact -
+8 toxin: 60 s waves 9 kills 21 hurt 30 taken 1220 heroHp 859 tickDmg 1020 states 21 firstState 0.98s poison reacts {"TOXIC BURST":9} firstReact -
+9 weak: 60 s waves 4 kills 7 hurt 26 taken 1105 heroHp 255 tickDmg 0 states 8 firstState 3.33s weak reacts {} firstReact -
+10 stun: 60 s waves 5 kills 11 hurt 7 taken 506 heroHp 885 tickDmg 0 states 13 firstState 2.03s stun reacts {} firstReact -
+11 mark: 60 s waves 9 kills 31 hurt 50 taken 1267 heroHp 665 tickDmg 0 states 9 firstState 1.12s mark reacts {"BOUNTY":8} firstReact -
+12 curse: 60 s waves 6 kills 48 hurt 52 taken 753 heroHp 951 tickDmg 0 states 36 firstState 5.27s curse reacts {"JUMP":30} firstReact -
+13 slow: 60 s waves 6 kills 20 hurt 34 taken 1360 heroHp 240 tickDmg 0 states 21 firstState 3.98s slow reacts {} firstReact -
+14 heroburn: 60 s waves 8 kills 28 hurt 81 taken 1934 heroHp 121 tickDmg 0 states 40 firstState 2.8s burn reacts {"PUT OUT":11,"FIZZ":6} firstReact -
+15 herofreeze: 60 s waves 8 kills 25 hurt 37 taken 993 heroHp 847 tickDmg 0 states 7 firstState 2.5s freeze reacts {"BREAK FREE":7} firstReact -
+16 fury: 60 s waves 10 kills 26 hurt 38 taken 1813 heroHp 87 tickDmg 0 states 4 firstState 16.32s fury reacts {} firstReact -
+17 prism: 60 s waves 8 kills 27 hurt 44 taken 1475 heroHp 360 tickDmg 168 states 31 firstState 4.13s poison reacts {"FLARE":1,"SHATTER":2,"CHAIN":1,"BLAZE":2,"CHAIN x2":1} firstReact 13.03s
+18 reckoning: 60 s waves 8 kills 28 hurt 48 taken 1574 heroHp 259 tickDmg 1863 states 44 firstState 1.93s burn reacts {"RECKONING":3} firstReact -
+19 bossgauge: 60 s waves 3 kills 4 hurt 16 taken 825 heroHp 532 tickDmg 0 states 8 firstState 2.62s freeze reacts {} firstReact -
+20 doom: 60 s waves 10 kills 35 hurt 46 taken 1446 heroHp 592 tickDmg 1830 states 46 firstState 2.43s burn reacts {"FLARE":6} firstReact 17.38s
+1 burn: kills 3 states 2 reacts {} taken 111 heroHp 889
+2 wildfire: kills 3 states 2 reacts {"SPREAD":1} taken 68 heroHp 932
+3 chain: kills 4 states 3 reacts {"CHAIN x2":1} taken 100 heroHp 1000
+4 blaze: kills 4 states 3 reacts {"BLAZE":1} taken 76 heroHp 1000
+5 shatter: kills 3 states 4 reacts {"SHATTER":1} taken 45 heroHp 955
+6 steam: kills 3 states 6 reacts {"STEAM":3} taken 170 heroHp 830
+7 bleed: kills 3 states 2 reacts {} taken 80 heroHp 1000
+8 toxin: kills 2 states 2 reacts {"TOXIC BURST":1} taken 134 heroHp 866
+9 weak: kills 0 states 2 reacts {} taken 188 heroHp 812
+10 stun: kills 1 states 2 reacts {} taken 31 heroHp 969
+11 mark: kills 3 states 1 reacts {"BOUNTY":1} taken 121 heroHp 879
+12 curse: kills 3 states 1 reacts {} taken 94 heroHp 906
+13 slow: kills 2 states 3 reacts {} taken 136 heroHp 864
+14 heroburn: kills 2 states 3 reacts {"PUT OUT":1,"FIZZ":1} taken 173 heroHp 827
+15 herofreeze: kills 2 states 1 reacts {"BREAK FREE":1} taken 162 heroHp 838
+16 fury: kills 3 states 0 reacts {} taken 144 heroHp 951
+17 prism: kills 3 states 3 reacts {} taken 115 heroHp 885
+18 reckoning: kills 4 states 6 reacts {} taken 113 heroHp 1000
+19 bossgauge: kills 3 states 1 reacts {} taken 7 heroHp 1000
+20 doom: kills 4 states 5 reacts {} taken 114 heroHp 886
+viewport 1280x720 fps 60.5
+viewport 844x390 fps 56
+people errors []
+pageerror 0 console-error 0 failed-request 0 []

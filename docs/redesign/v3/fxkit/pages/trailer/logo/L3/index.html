@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DREADTIDE - L3 THE ANCHOR-T</title>
+<style>
+html,body{margin:0;background:#05070f;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{image-rendering:pixelated;max-width:100vw;max-height:100vh}
+</style></head><body><canvas id="c"></canvas>
+<script>
+/* DREADTIDE logo, direction 3: THE ANCHOR-T.
+   Code-drawn pixel art: hand-made polygon letters rasterised with no anti-aliasing at ART resolution
+   (320x180 for 16:9, 270x480 for 9:16), drawn at 4x with nearest-neighbour.
+   ?v=1 vertical 1080x1920 | ?t=<ms> freeze | ?alpha=1 transparent background, no sea.
+   Every frame is a pure function of time (window.renderAt(ms)), so it can be filmed frame by frame. */
+const Q = new URLSearchParams(location.search);
+const VERT = Q.get('v') === '1';
+const ALPHA = Q.get('alpha') === '1';
+const FREEZE = Q.has('t') ? +Q.get('t') : null;
+const S = 4;                                  // screen px per art px
+const W = VERT ? 270 : 320, H = VERT ? 480 : 180;
+const cv = document.getElementById('c'); cv.width = W * S; cv.height = H * S;
+const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+const art = document.createElement('canvas'); art.width = W; art.height = H;
+const actx = art.getContext('2d');
+const img = actx.createImageData(W, H); const PX = img.data;
+
+// ---------- palette (two lights: bone-foam steel + CALAMITY teal; the rest is dark) ----------
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const C = {
+  ink: hex('#060A18'), ink2: hex('#0A1226'),
+  // LETTERS = LEGENDARY gold (#FFD23C) ramping to a hot orange; the extrusion is the same gold burnt dark
+  ext: [hex('#C0601A'), hex('#934514'), hex('#6C3010'), hex('#4A1F0C')],   // extrusion, near -> far
+  fill: [hex('#FFF4B8'), hex('#FFE25A'), hex('#FFD23C'), hex('#FFB224'), hex('#FF8C1A')], // top -> bottom
+  hi: hex('#FFFCE8'), lo: hex('#C4560E'),
+  // ANCHOR-SWORD = CALAMITY teal + foam; its extrusion is deep teal
+  aExt: [hex('#0F8A8C'), hex('#0B6870'), hex('#094E58'), hex('#073944')],
+  aHi: hex('#FFFFFF'), aLo: hex('#0B6E77'),
+  teal: hex('#19D3C5'), tealHi: hex('#8FF5EA'), foam: hex('#E8FFF9'), tealDk: hex('#0B6E77'),
+  iron: [hex('#E8FFF9'), hex('#8FF5EA'), hex('#4FE6D8'), hex('#19D3C5'), hex('#12A6A4')],
+  bg: [hex('#060918'), hex('#080D20'), hex('#0B1129'), hex('#0E1632'), hex('#111B3C'), hex('#152147')],
+  ray: hex('#1C2C63'),
+};
+
+// ---------- letters: polygons in a 10-unit cap-height box ----------
+const G = {
+  D: { w: 9, polys: [[[0,0],[6,0],[9,2.6],[9,7.4],[6,10],[0,10]], [[3.1,3],[5,3],[5.9,3.9],[5.9,6.1],[5,7],[3.1,7]]] },
+  R: { w: 9.4, polys: [[[0,0],[7,0],[9,1.9],[9,4.6],[7.6,5.6],[9.4,10],[6.2,10],[4.9,6.6],[3.1,6.6],[3.1,10],[0,10]], [[3.1,2.7],[5.6,2.7],[6.1,3.2],[6.1,3.6],[5.6,4.1],[3.1,4.1]]] },
+  E: { w: 8.4, polys: [[[0,0],[8.4,0],[8.4,2.8],[3.1,2.8],[3.1,3.75],[7,3.75],[7,6.25],[3.1,6.25],[3.1,7.2],[8.4,7.2],[8.4,10],[0,10]]] },
+  A: { w: 10.2, polys: [[[0,10],[2.7,0],[7.5,0],[10.2,10],[7,10],[6.5,8.1],[3.7,8.1],[3.2,10]], [[4.2,5.6],[6,5.6],[5.4,2.9],[4.8,2.9]]] },
+  I: { w: 3.2, polys: [[[0,0],[3.2,0],[3.2,10],[0,10]]] },
+  T: { w: 10, anchor: true },
+};
+function inPoly(p, x, y) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+  const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1];
+  if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function inGlyph(g, u, v) { let c = false; for (const p of g.polys) if (inPoly(p, u, v)) c = !c; return c; }
+// anchor-sword, in units: x 0..10 (the T box), y from -4.6 (ring top) to 14 (blade tip below the baseline)
+function inAnchor(u, v) {
+  const cx = 5;
+  // ring
+  const rd = Math.hypot(u - cx, v + 2.2); if (rd <= 2.1 && rd >= 1.0 && v < -0.2) return 1;
+  if (Math.abs(u - cx) <= 0.75 && v >= -0.6 && v <= 0) return 1;   // neck: ring welded to the stock
+  // stock = the T's crossbar, a heavy bar with ball ends
+  if (v >= 0 && v <= 2.8 && u >= -0.3 && u <= 10.3) return 1;
+  if (Math.hypot(u + 0.5, v - 1.4) <= 1.6 || Math.hypot(u - 10.5, v - 1.4) <= 1.6) return 1;
+  // shank = the T's stem, as thick as a letter stroke, tapering into a blade point far below the baseline
+  const tip = 16.2, t0 = 12.2, half = v < t0 ? 1.6 : 1.6 * Math.max(0, (tip - v) / (tip - t0));
+  if (v > 2.8 && v <= tip && Math.abs(u - cx) <= half) return 1;
+  // flukes: a crescent BELOW the baseline (the part stabbed through the word), barbed tips
+  const fy = 9.2, d = Math.hypot(u - cx, (v - fy) * 1.1), a = Math.atan2(v - fy, u - cx);
+  if (d >= 3.0 && d <= 4.3 && a > 0.12 && a < Math.PI - 0.12) return 1;
+  for (const s of [-1, 1]) { const lu = (u - cx) * s - 3.65, lv = v - 9.6;   // barb: triangle, base on the arm, point up-out
+    if (lv <= 0.6 && lv >= -2.4 && Math.abs(lu - (-lv) * 0.25) <= (lv + 2.4) * 0.48) return 1; }
+  return 0;
+}
+function anchorFuller(u, v) { return Math.abs(u - 5) <= 0.42 && v > 3.6 && v < 13.2; }
+
+// ---------- layout ----------
+const SHEAR = 0.14;                           // italic lean (units of x per unit of height above baseline)
+const lines = VERT
+  ? [ { text: 'DREAD', unit: 4.35, y0: 128 }, { text: 'TIDE', unit: 6.0, y0: 218 } ]
+  : [ { text: 'DREADTIDE', unit: 3.0, y0: 66 } ];
+const GAP = 1.0;
+const ANCHOR_K = VERT ? 1.12 : 1.3;   // the anchor-T stands taller than the word
+const glyphs = [];   // {ch, x0, y0, unit, w, idx}
+for (const L of lines) {
+  const K = ch => G[ch].anchor ? ANCHOR_K : 1;
+  let tw = 0; for (const ch of L.text) tw += (G[ch].w * K(ch) + GAP); tw -= GAP;
+  const widthPx = tw * L.unit + 10 * L.unit * SHEAR;
+  let x = Math.round((W - widthPx) / 2) + (VERT ? 0 : 0);
+  const x00 = x, ARC = VERT ? 4 : 5;
+  for (const ch of L.text) { const u = L.unit * K(ch);
+    const mid = x + G[ch].w * u / 2, k = (mid - x00 - widthPx / 2) / (widthPx / 2), lift = Math.round(ARC * (1 - k * k));
+    glyphs.push({ ch, x0: x, y0: L.y0 + 10 * L.unit - 10 * u - lift, unit: u, w: G[ch].w, base: L.y0 + 10 * L.unit - lift });
+    x += G[ch].w * u + GAP * L.unit; }
+}
+const N = W * H, idx = (x, y) => y * W + x;
+const own = new Int16Array(N).fill(-1);      // fill owner glyph
+const fuller = new Uint8Array(N);
+glyphs.forEach((g, gi) => {
+  const isA = !!G[g.ch].anchor; g.anchor = isA; g.bb = [W, H, 0, 0];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const v = (y + 0.5 - g.y0) / g.unit; if (v < -5 || v > 15) continue;
+    const u = (x + 0.5 - g.x0) / g.unit - (10 - v) * SHEAR;
+    const hit = isA ? inAnchor(u, v) : (v >= 0 && v <= 10 && inGlyph(G[g.ch], u, v));
+    if (hit) { if (isA || own[idx(x, y)] < 0) own[idx(x, y)] = gi;
+      if (isA && anchorFuller(u, v)) fuller[idx(x, y)] = 1;
+      g.bb[0] = Math.min(g.bb[0], x); g.bb[1] = Math.min(g.bb[1], y); g.bb[2] = Math.max(g.bb[2], x); g.bb[3] = Math.max(g.bb[3], y); }
+  }
+});
+const AN = glyphs.findIndex(g => g.anchor), AG = glyphs[AN];
+const impact = { x: Math.round(AG.x0 + 5 * AG.unit + (10 - 10) * SHEAR * AG.unit), y: AG.y0 + 10 * AG.unit };
+impact.x = Math.round(AG.x0 + (5 + 0) * AG.unit); // tip lean handled by raster; refine below from real pixels
+{ let best = -1; for (let y = H - 1; y >= 0 && best < 0; y--) for (let x = 0; x < W; x++) if (own[idx(x, y)] === AN) { best = y; impact.x = x; break; }
+  impact.tipY = best; }
+impact.y = Math.round(AG.y0 + 10 * AG.unit);   // baseline
+
+// ---------- per-glyph layers: extrusion, outline, shading ----------
+const DEPTH = VERT ? 6 : 4;
+const layer = glyphs.map(() => ({ back: new Map(), front: new Map() }));  // key idx -> rgb
+const EXT_DX = 0.5, EXT_DY = 1;
+glyphs.forEach((g, gi) => {
+  const fill = [], set = new Uint8Array(N);
+  for (let y = g.bb[1]; y <= g.bb[3]; y++) for (let x = g.bb[0]; x <= g.bb[2]; x++) if (own[idx(x, y)] === gi) { fill.push(idx(x, y)); set[idx(x, y)] = 1; }
+  // extrusion (down-right)
+  const ext = new Map();
+  for (const p of fill) { const x = p % W, y = (p / W) | 0;
+    for (let k = 1; k <= DEPTH; k++) { const ex = x + Math.round(k * EXT_DX), ey = y + k * EXT_DY;
+      if (ex < W && ey < H) { const q = idx(ex, ey); if (!set[q]) { const prev = ext.get(q); if (prev === undefined || prev > k) ext.set(q, k); } } } }
+  const solid = new Uint8Array(N); for (const p of fill) solid[p] = 1; for (const q of ext.keys()) solid[q] = 1;
+  // outline: 2px around solid (rounded square brush), darkest outer px
+  const R = VERT ? 3 : 2;
+  for (let p = 0; p < N; p++) if (solid[p]) { const x = p % W, y = (p / W) | 0;
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { if (dx * dx + dy * dy > R * R + 1) continue;
+      const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const q = idx(nx, ny);
+      if (!solid[q] && !layer[gi].back.has(q)) layer[gi].back.set(q, C.ink); } }
+  const er = g.anchor ? C.aExt : C.ext;
+  for (const [q, k] of ext) layer[gi].back.set(q, er[Math.min(er.length - 1, Math.floor((k - 1) * er.length / DEPTH))]);
+  // shading of the face
+  const top = g.anchor ? g.y0 : g.y0, bot = g.y0 + 10 * g.unit;
+  const ramp = g.anchor ? C.iron : C.fill;
+  for (const p of fill) { const x = p % W, y = (p / W) | 0;
+    const inn = (dx, dy) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < W && ny < H && set[idx(nx, ny)]; };
+    let t = (y - top) / (bot - top); t = Math.max(0, Math.min(0.999, t));
+    // banded vertical ramp, with a bright "horizon" band in the upper third like a polished bevel
+    let band = t < 0.12 ? 0 : t < 0.42 ? 1 : t < 0.62 ? 2 : t < 0.82 ? 3 : 4;
+    if (g.anchor && (y > bot)) band = 4;
+    let col = ramp[band];
+    const tl = !inn(0, -1) || !inn(-1, 0), br = !inn(0, 1) || !inn(1, 0);
+    const tl2 = !inn(0, -2) || !inn(-2, 0) || !inn(-1, -1);
+    const br2 = !inn(0, 2) || !inn(2, 0) || !inn(1, 1);
+    if (tl) col = g.anchor ? C.aHi : C.hi; else if (br) col = g.anchor ? C.aLo : C.lo; else if (tl2 && band > 0) col = ramp[Math.max(0, band - 2)]; else if (br2) col = ramp[Math.min(4, band + 1)];
+    if (fuller[p]) col = C.foam;
+    layer[gi].front.set(p, col);
+  }
+});
+
+// ---------- cracks: seeded random walks out of the impact, through the letters ----------
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const crack = new Map();   // idx -> arrival distance (art px)
+{
+  const r = rng(VERT ? 77 : 31);
+  const mains = [];
+  const add = (x, y, ang, len, d0, depth) => mains.push({ x, y, ang, len, d0, depth });
+  const sy = impact.y - 2;
+  // runners along the word (jagged, long straight segments)
+  const angs = VERT ? [-0.2, -0.7, -1.15, -1.5] : [-0.08, -0.5, Math.PI + 0.06, Math.PI + 0.42];
+  for (const ang of angs) add(impact.x, sy, ang, VERT ? 230 : 170, 0, 0);
+  while (mains.length) { const b = mains.pop(); let x = b.x, y = b.y, d = b.d0, left = b.len;
+    while (left > 0) { const seg = 5 + Math.floor(r() * 9); const a = b.ang + (r() - 0.5) * 1.1;
+      for (let s = 0; s < seg; s++) { x += Math.cos(a); y += Math.sin(a); d += 1; left--;
+        const ix = Math.round(x), iy = Math.round(y);
+        for (let ox = 0; ox < 2; ox++) for (let oy = 0; oy < 3; oy++) { const px = ix + ox, py = iy + oy - 1; if (px < 0 || py < 0 || px >= W || py >= H) continue;
+          const q = idx(px, py); if (!crack.has(q) || crack.get(q) > d) crack.set(q, d); } }
+      if (b.depth < 1 && r() < (VERT ? 0.22 : 0.14)) add(x, y, b.ang + (r() < 0.5 ? -1 : 1) * (0.7 + r() * 0.5), b.len * 0.22, d, b.depth + 1);
+    }
+  }
+}
+// crack pixels only count where they cut a letter face (not the anchor)
+const crackPx = [];   // [idx, dist, gi, edge]
+for (const [q, d] of crack) { const gi = own[q]; if (gi >= 0 && gi !== AN) {
+  const x = q % W, y = (q / W) | 0; const up = idx(x, Math.max(0, y - 1));
+  crackPx.push([q, d, gi, !crack.has(up)]); } }
+const CRACK_MAX = crackPx.reduce((m, c) => Math.max(m, c[1]), 1);
+
+// glyph reveal order: distance from the impact
+glyphs.forEach(g => { const cx = (g.bb[0] + g.bb[2]) / 2, cy = (g.bb[1] + g.bb[3]) / 2; g.dist = Math.hypot(cx - impact.x, (cy - impact.y) * 1.2); });
+
+// ---------- glow halo (flat rings, outside the letters only) ----------
+const solidAll = new Uint8Array(N);
+layer.forEach(L => { for (const q of L.back.keys()) solidAll[q] = 1; for (const q of L.front.keys()) solidAll[q] = 1; });
+const halo = new Float32Array(N);   // 0..1 quantised
+{ // distance transform (chamfer) from the solid logo
+  const D = new Float32Array(N).fill(1e9); for (let p = 0; p < N; p++) if (solidAll[p]) D[p] = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = idx(x, y); if (x) D[p] = Math.min(D[p], D[p - 1] + 1); if (y) D[p] = Math.min(D[p], D[p - W] + 1); if (x && y) D[p] = Math.min(D[p], D[p - W - 1] + 1.41); if (y && x < W - 1) D[p] = Math.min(D[p], D[p - W + 1] + 1.41); }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const p = idx(x, y); if (x < W - 1) D[p] = Math.min(D[p], D[p + 1] + 1); if (y < H - 1) D[p] = Math.min(D[p], D[p + W] + 1); if (x < W - 1 && y < H - 1) D[p] = Math.min(D[p], D[p + W + 1] + 1.41); if (y < H - 1 && x) D[p] = Math.min(D[p], D[p + W - 1] + 1.41); }
+  const reach = VERT ? 26 : 16;
+  for (let p = 0; p < N; p++) { if (solidAll[p]) continue; const x = p % W, y = (p / W) | 0;
+    const near = Math.max(0, 1 - D[p] / reach);
+    const fromImpact = Math.max(0.22, 1 - Math.hypot(x - impact.x, (y - impact.y) * 1.3) / (VERT ? 200 : 150));
+    let v = near * fromImpact; v = Math.floor(v * 4) / 4;      // 4 flat rings
+    halo[p] = v; }
+}
+
+// ---------- background (dark sea at night, banded, no noise) ----------
+const bgBuf = new Uint8ClampedArray(N * 3);
+const horizon = impact.tipY - 3;   // the blade tip is stabbed into the sea
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = idx(x, y);
+  let c;
+  if (y < horizon) { const t = y / horizon; c = C.bg[Math.min(5, Math.floor(t * 6))]; }
+  else { const t = (y - horizon) / (H - horizon); c = t < 0.06 ? hex('#0E1630') : t < 0.3 ? hex('#09102A') : t < 0.6 ? hex('#070C20') : hex('#050816');
+    // dark wave lines
+    const wy = (y - horizon); const ph = Math.sin(x * 0.11 + wy * 0.7) + Math.sin(x * 0.037 - wy * 0.31);
+    if (wy > 3 && ph > 1.45) c = hex('#132046'); }
+  bgBuf[p * 3] = c[0]; bgBuf[p * 3 + 1] = c[1]; bgBuf[p * 3 + 2] = c[2]; }
+
+// ---------- burst rays behind the word (flat wedges, sky only) ----------
+const rayMask = new Uint8Array(N);
+{ const cx = impact.x, cy = VERT ? (glyphs[0].base + impact.y) / 2 : impact.y - 14;
+  for (let y = 0; y < horizon; y++) for (let x = 0; x < W; x++) {
+    const a = Math.atan2(y - cy, (x - cx) * 0.9); const n = 18; const f = ((a / (2 * Math.PI)) * n % 1 + 1) % 1;
+    const d = Math.hypot(x - cx, y - cy);
+    if (f < 0.42 && d > 6) rayMask[idx(x, y)] = d < (VERT ? 150 : 120) ? 2 : 1; } }
+
+// ---------- particles (deterministic) ----------
+const shards = []; { const r = rng(5);
+  for (let i = 0; i < (VERT ? 46 : 40); i++) { const a = -Math.PI / 2 + (r() - 0.5) * 2.6; const sp = 70 + r() * 150;
+    shards.push({ vx: Math.cos(a) * sp * 1.3, vy: Math.sin(a) * sp, s: 1 + (r() < 0.4 ? 1 : 0), c: r() < 0.5 ? C.teal : r() < 0.6 ? C.foam : C.fill[3], life: 0.5 + r() * 0.6 }); } }
+const motes = []; { const r = rng(9);
+  for (let i = 0; i < (VERT ? 22 : 16); i++) motes.push({ x: impact.x + (r() - 0.5) * (VERT ? 220 : 280), y: impact.y + (r() - 0.3) * 30, sp: 4 + r() * 7, ph: r() * 10, big: r() < 0.25 }); }
+
+// ---------- timeline (ms) ----------
+const T_DROP = 0, T_SLAM = 380, T_CRACK = 420, CRACK_SPEED = 0.30;  // px per ms
+const T_SETTLE = 1500;
+function glyphT(g) { return T_SLAM + 70 + g.dist * 2.6; }
+
+function put(x, y, c, a) { if (x < 0 || y < 0 || x >= W || y >= H) return; const p = (y * W + x) * 4;
+  if (a === undefined || a >= 1) { PX[p] = c[0]; PX[p + 1] = c[1]; PX[p + 2] = c[2]; PX[p + 3] = 255; return; }
+  const ia = PX[p + 3] / 255, oa = a + ia * (1 - a);
+  if (oa <= 0) return;
+  PX[p] = (c[0] * a + PX[p] * ia * (1 - a)) / oa; PX[p + 1] = (c[1] * a + PX[p + 1] * ia * (1 - a)) / oa; PX[p + 2] = (c[2] * a + PX[p + 2] * ia * (1 - a)) / oa; PX[p + 3] = oa * 255; }
+
+function renderAt(t) {
+  // background
+  for (let p = 0; p < N; p++) { const o = p * 4; if (ALPHA) { PX[o + 3] = 0; continue; } PX[o] = bgBuf[p * 3]; PX[o + 1] = bgBuf[p * 3 + 1]; PX[o + 2] = bgBuf[p * 3 + 2]; PX[o + 3] = 255; }
+  // shake (whole art px, decays)
+  let sx = 0, sy = 0; const ts = t - T_SLAM;
+  if (ts >= 0 && ts < 420) { const k = 1 - ts / 420; const amp = Math.round(k * (VERT ? 5 : 4)); const ph = Math.floor(ts / 33);
+    sx = (ph % 2 ? 1 : -1) * Math.round(amp * 0.6); sy = (ph % 3 === 0 ? 1 : -1) * amp; }
+  // light level of the crack glow: 0 before slam, flare, settle, idle breathe
+  let light = 0;
+  if (ts >= 0) { light = ts < 120 ? 1.0 : ts < 700 ? 1.0 - (ts - 120) / 580 * 0.35 : 0.65;
+    if (t > T_SETTLE) light = 0.65 + 0.1 * Math.sin((t - T_SETTLE) / 1000 * Math.PI * 0.9); }
+
+  if (!ALPHA && t < T_SLAM) { const k = t / T_SLAM, rw = Math.round(4 + k * 20), rh = Math.max(1, Math.round(rw * 0.18));
+    for (let x = -rw; x <= rw; x++) for (let y = -rh; y <= rh; y++) if ((x * x) / (rw * rw) + (y * y) / (rh * rh) <= 1)
+      put(impact.x + x, horizon + 1 + y, (x * x) / (rw * rw) < 0.25 ? C.tealHi : C.teal, 0.35 + 0.5 * k); }
+  // burst rays: fade in with the slam, breathe a touch in idle
+  if (!ALPHA && ts >= 0) { const k = Math.min(1, ts / 350) * (t > T_SETTLE ? 0.9 + 0.1 * Math.sin((t - T_SETTLE) / 700) : 1);
+    for (let p = 0; p < N; p++) { const m = rayMask[p]; if (!m) continue; put(p % W, (p / W) | 0, C.ray, (m === 2 ? 0.75 : 0.4) * k); } }
+  // sea reflection of the light (columns of teal under the impact)
+  if (!ALPHA && light > 0) { for (let y = horizon + 2; y < H; y++) { const dy = y - horizon;
+      for (let x = 0; x < W; x++) { const dx = Math.abs(x - impact.x - sx); const wob = Math.sin(dy * 0.9 + t / 300 + x * 0.05);
+        const wdt = 10 + dy * 0.5; if (dx < wdt && (dy % 3 !== 0) && wob > 0.2) { const a = (1 - dx / wdt) * (1 - dy / (H - horizon)) * light;
+          const q = Math.floor(a * 3) / 3; if (q > 0) put(x, y, q > 0.6 ? C.tealHi : C.teal, q * 0.45); } } } }
+
+  // halo
+  if (light > 0) for (let p = 0; p < N; p++) { const h = halo[p]; if (h <= 0) continue; const x = p % W + sx, y = ((p / W) | 0) + sy;
+    // only near glyphs already revealed: approximate with time since slam
+    put(x, y, h >= 0.75 ? C.tealHi : C.teal, h * 0.55 * light * Math.min(1, ts / 500)); }
+
+  // shockwave ring (flat ellipse band, coloured)
+  if (ts >= 0 && ts < 450) { const R = 6 + ts * (VERT ? 0.42 : 0.5), th = 3 + (1 - ts / 450) * 4, a = Math.min(1, 1.6 * (1 - ts / 450));
+    for (let y = Math.floor(impact.y - R * 0.4 - th); y <= impact.y + R * 0.4 + th; y++) for (let x = Math.floor(impact.x - R - th); x <= impact.x + R + th; x++) {
+      const d = Math.hypot(x - impact.x, (y - impact.y) / 0.4); if (Math.abs(d - R) < th) put(x + sx, y + sy, d - R > th * 0.4 ? C.teal : d - R > -th * 0.3 ? C.tealHi : C.foam, a >= 0.5 ? 1 : 0.6); } }
+
+  // letters: back layers then fronts; each pops in when the crack reaches it
+  const offs = glyphs.map(g => {
+    if (g.anchor) { if (t < T_DROP) return null;
+      if (t < T_SLAM) { const k = (t - T_DROP) / (T_SLAM - T_DROP); return { dy: -Math.round((1 - k * k) * (H * 0.8)), flash: false }; }
+      const a = t - T_SLAM; return { dy: a < 50 ? 2 : a < 100 ? 1 : 0, flash: a < 66 }; }
+    const gt = glyphT(g); if (t < gt) return null; const a = t - gt;
+    return { dy: a < 33 ? 5 : a < 66 ? -3 : a < 100 ? -1 : a < 133 ? 1 : 0, flash: a < 70 };
+  });
+  const order = glyphs.map((g, i) => i).filter(i => i !== AN).concat([AN]);
+  // the anchor's motion trail while falling
+  if (offs[AN] && t < T_SLAM) { const o = offs[AN]; for (const [q] of layer[AN].front) { const x = q % W, y = (q / W) | 0;
+      const len = Math.min(60, Math.round((t - T_DROP) / 6)); for (let k = 4; k < len; k += 2) { if (!layer[AN].front.has(q - k * W)) put(x + sx, y + o.dy - k + sy, k < len * 0.4 ? C.tealHi : C.teal, 0.5 * (1 - k / len)); } } }
+  for (const pass of ['back', 'front']) for (const i of order) { const o = offs[i]; if (!o) continue;
+    const L = layer[i][pass];
+    for (const [q, c] of L) { const x = q % W + sx, y = ((q / W) | 0) + o.dy + sy;
+      put(x, y, o.flash && pass === 'front' ? (i === AN ? C.foam : C.hi) : c);
+      if (i === AN && !ALPHA && y > horizon + sy) put(x, y, hex('#09102A'), Math.min(0.85, 0.45 + (y - horizon - sy) * 0.12)); }
+    // cracks are drawn onto the face as soon as the glyph is there and the crack has arrived
+    if (pass === 'front' && i !== AN && !o.flash) for (const [q, d, gi, edge] of crackPx) { if (gi !== i) continue;
+      const arrive = T_CRACK + d / CRACK_SPEED; if (t < arrive) continue;
+      const x = q % W + sx, y = ((q / W) | 0) + o.dy + sy;
+      // idle: a brighter pulse runs outward along the cracks
+      const run = t > T_SETTLE ? ((t - T_SETTLE) * 0.06) % (CRACK_MAX + 90) : -999;
+      const hot = Math.abs(d - run) < 6 || (t - arrive < 160);
+      put(x, y, edge ? C.ink2 : hot ? C.foam : (d % 9 < 2 ? C.tealHi : C.teal)); }
+  }
+  // the stab point: light bursting out of the sea where the blade went in, ripples in idle
+  if (ts >= 0 && !ALPHA) { const g = Math.max(0.45, 1 - ts / 900) * (t > T_SETTLE ? 0.85 + 0.15 * Math.sin(t / 400) : 1);
+    const wy = horizon + 1;
+    for (let k = 0; k < 3; k++) { const rw = (VERT ? 22 : 18) - k * 6, rh = 2 + (2 - k);
+      for (let x = -rw; x <= rw; x++) for (let y = -rh; y <= 1; y++) if ((x * x) / (rw * rw) + (y * y) / (rh * rh) <= 1)
+        put(impact.x + x + sx, wy + y + sy, k === 0 ? C.teal : k === 1 ? C.tealHi : C.foam, (k === 0 ? 0.45 : 0.9) * g); }
+    // ripples: flat ellipse rings, 2 art px tall, sliding outward on the water
+    const per = 1400;
+    for (let n = 0; n < 3; n++) { const ph = ((ts + n * per / 3) % per) / per; if (ts < n * per / 3) continue;
+      const R = 10 + ph * (VERT ? 90 : 110), a = (1 - ph) * 0.55;
+      for (let x = -Math.ceil(R); x <= R; x++) { const yy = Math.sqrt(Math.max(0, 1 - (x * x) / (R * R))) * R * 0.14;
+        if (Math.abs(x) < 4) continue;
+        put(impact.x + x + sx, Math.round(wy + 2 + yy) + sy, C.teal, a); put(impact.x + x + sx, Math.round(wy + 3 + yy) + sy, C.tealDk, a); } } }
+  // shards
+  if (ts >= 0 && ts < 1300) for (const s of shards) { const tt = ts / 1000; if (tt > s.life) continue;
+    const x = Math.round(impact.x + s.vx * tt) + sx, y = Math.round(impact.y - 4 + s.vy * tt + 260 * tt * tt) + sy;
+    for (let a = 0; a < s.s + 1; a++) for (let b = 0; b < s.s; b++) put(x + a, y + b, s.c, 1); }
+  // slow motes (idle)
+  if (ts > 300) for (const m of motes) { const tt = (t - T_SLAM) / 1000; const y = Math.round(m.y - ((tt * m.sp + m.ph * 7) % 50));
+    const x = Math.round(m.x + Math.sin(tt * 1.3 + m.ph) * 3); const a = Math.min(1, (ts - 300) / 600) * 0.9;
+    put(x, y, m.big ? C.tealHi : C.teal, a); if (m.big) put(x + 1, y, C.teal, a * 0.7); }
+
+  // glint sweep down the anchor blade in idle (every 3.2 s)
+  if (t > T_SETTLE + 300) { const ph = ((t - T_SETTLE - 300) % 3200) / 700; if (ph < 1) { const gy = AG.bb[1] + ph * (AG.bb[3] - AG.bb[1]);
+      for (const [q] of layer[AN].front) { const y = (q / W) | 0, x = q % W; if (Math.abs(y - gy - (x - impact.x) * 0.5) < 1.5) put(x + sx, y + sy, C.hi); } } }
+
+  actx.putImageData(img, 0, 0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(art, 0, 0, W * S, H * S);
+  // impact flash: one coloured flash, two frames
+  if (!ALPHA && ts >= 0 && ts < 70) { ctx.fillStyle = 'rgba(25,211,197,0.28)'; ctx.fillRect(0, 0, cv.width, cv.height); }
+}
+window.renderAt = renderAt;
+window.LOGO = { W, H, S, glyphs, impact };
+if (FREEZE !== null) renderAt(FREEZE);
+else { const t0 = performance.now(); const loop = () => { renderAt(performance.now() - t0); requestAnimationFrame(loop); }; loop(); }
+window.READY = true;
+</script></body></html>

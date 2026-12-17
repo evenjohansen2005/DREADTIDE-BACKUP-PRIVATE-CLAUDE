@@ -1,0 +1,100 @@
+G16-14 | 6 | Y | chest talking is funny
+G10-48 | 4 | N | dev log, boring
+G01-35 | 7 | Y | boss eating toast, funny
+G02-42 | 5 | N | boot joke, slow
+G19-27 | 4 | N | just a face
+G14-27 | 6 | Y | vortex hooks, stop scrolling cringe
+G18-11 | 4 | N | kid voice, meh
+G09-45 | 6 | Y | rod snap is tense
+G05-44 | 6 | Y | glass cracks, new
+G14-34 | 7 | Y | crowned fish with a grudge
+G01-39 | 5 | N | long setup, slow
+G13-04 | 6 | Y | countdown tension
+G07-18 | 4 | N | nothing happens
+G12-14 | 5 | Y | pretty pop, thin
+G09-37 | 6 | Y | island with eyes, creepy
+G01-19 | 7 | Y | black hole in palm, weird
+G07-02 | 4 | N | whiny, relatable only
+G16-08 | 5 | N | ticking, no payoff
+G08-37 | 4 | N | tier list, boring visual
+G11-14 | 6 | Y | black frame then red eye
+G01-08 | 7 | Y | eye opens, cool
+G06-07 | 5 | N | bait, nothing shown
+G02-14 | 4 | N | bait ad, deadpan only
+G15-17 | 3 | N | no visual hook
+G03-38 | 5 | N | odds joke, slow
+G20-08 | 5 | N | ASMR, fine
+G04-37 | 4 | N | just a claim
+G12-43 | 4 | N | pour and lure, confusing
+G10-50 | 3 | N | plain text, meh
+G01-47 | 4 | N | versus, confusing
+G18-50 | 6 | Y | inverted gradient, weird
+G12-46 | 3 | N | counting, no visual
+G12-21 | 5 | N | silent then boom, meh
+G15-45 | 6 | Y | fake leak tease
+G09-18 | 4 | N | boot pays more, meh
+G20-20 | 6 | Y | big number, boarder apology
+G04-18 | 7 | Y | sea split is huge
+G20-14 | 4 | N | cute, eh
+G13-21 | 5 | N | begging to be remembered
+G19-46 | 4 | N | crew loud, captain calm, flat
+G12-09 | 3 | N | pour ASMR, nothing new
+G14-11 | 5 | N | eerie but abstract
+G08-40 | 4 | N | rankings, no hook
+G18-46 | 3 | N | Dave voice cringe
+G18-09 | 5 | N | log dates, meh
+G18-41 | 6 | Y | fish face through glass
+G08-15 | 6 | Y | versus with sea split
+G19-41 | 5 | N | staring, no payoff
+G06-48 | 5 | N | versus, flat
+G01-49 | 4 | N | logo, slow reveal
+G05-48 | 5 | N | red eye, small
+G11-08 | 4 | N | rod joke, nothing shown
+G04-34 | 5 | N | fight then fish, flat
+G06-15 | 5 | Y | comments on sign, cute
+G12-07 | 5 | Y | rare roll click
+G13-17 | 4 | N | bell toll, unclear
+G10-42 | 6 | Y | Maw on bamboo rod, funny
+G15-42 | 4 | N | guessing, fine
+G01-42 | 3 | N | smash cut, long
+G14-07 | 6 | Y | screen cracks, hook
+G19-20 | 3 | N | pearls judging, meh
+G19-37 | 5 | N | scream, hype only
+G14-32 | 5 | N | ghost ships, unclear
+G04-15 | 3 | N | cast wait cast wait
+G06-31 | 6 | Y | cracks twice, neat
+G04-12 | 4 | N | tier list, text
+G10-26 | 4 | N | crew vs clockwork, flat
+G10-41 | 5 | Y | glitch text, fake leak feel
+G15-39 | 5 | N | challenge, slow
+G04-44 | 6 | Y | fishing UI cracks
+G09-39 | 4 | N | funeral, sad
+G11-48 | 4 | N | joke too long
+G03-18 | 5 | N | counter at zero, meh
+G01-09 | 5 | Y | galleon behind stew, funny
+G19-13 | 7 | Y | eclipse whale, all look up
+G19-43 | 3 | N | screaming at sea
+G13-42 | 6 | Y | lighthouse bobber, neat
+G05-42 | 6 | Y | calm crew, funny
+G07-40 | 5 | N | split frame, busy
+G17-25 | 3 | N | ovation for boot, meh
+G12-39 | 2 | N | nothing shown
+G15-25 | 4 | N | tutorial fire, meh
+G02-33 | 5 | Y | murk says my name
+G02-08 | 5 | N | bait face, meh
+G04-21 | 4 | N | calm fish, weak
+G06-39 | 4 | N | typing rule, slow
+G05-50 | 5 | N | whisper, dull
+G02-50 | 6 | Y | Maw in a bath, absurd
+G18-48 | 4 | N | galleon, unclear
+G03-22 | 3 | N | comforting for no reason, meh
+G08-04 | 6 | Y | versus, skill split
+G06-44 | 2 | N | bad TTS, cringe
+G11-13 | 6 | Y | boss yawns, funny
+G17-46 | 4 | N | dev log, text only
+G07-32 | 6 | Y | chest to fish to crates
+G11-15 | 5 | N | atoll looks, slow
+G10-45 | 6 | Y | storm chest reveal, cinematic
+G07-27 | 6 | Y | giant fish fills screen
+G18-39 | 3 | N | crew cabin, unclear
+G03-36 | 4 | N | damage, flat

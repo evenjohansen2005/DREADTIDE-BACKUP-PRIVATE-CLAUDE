@@ -1,0 +1,9 @@
+M8 | 4.0 | 7 | 5 | Y | N | which boss is the ?? one | boss ratings hook; middle is slow lighthouse filler
+T5 | END | 8 | 7 | Y | N | calamity. the luck is going crazy | guess-rarity hook grabs; luck numbers too fast to read
+Q4 | 6.5 | 6 | 6 | N | N | the fourth wall part was actually cool | pixel skill montage is flashy; too many skills blur
+K3 | END | 7 | 6 | N | N | the mimic chest is mine | tight 8 seconds with sound; ending is just a logo
+B2 | 3.0 | 7 | 5 | N | N | what is the thing at the end | creepy dark opening; payoff is unclear
+R7 | END | 8 | 7 | Y | N | 26 million luck from FISHING?? | luck number climbing grabs; fishing reveal confusing
+W6 | 12.0 | 6 | 5 | N | N | the no no no part is funny | funny reactions; drags and repeats too long
+BEST | T5 | guess-the-rarity hook with climbing luck numbers and a chest reveal
+FIX | W6 | Cut the repeated same-number chest scenes and end by 12 seconds.

@@ -1,0 +1,7 @@
+B08: length 11.1 s; loudness I:         -15.0 LUFS Peak:       -2.7 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.14- 2.48 s: The Black Sun Whale, it ate the moon.
+ 2.84- 3.68 s: I can't rate that.
+ 4.34- 5.46 s: Question marks out of 10.
+ 5.48-10.14 s: [glass shattering]
+10.34-11.00 s: [explosion]

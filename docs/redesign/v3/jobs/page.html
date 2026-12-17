@@ -1,0 +1,103 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.3)}.soft:active{transform:scale(.94)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the harbour: the painting, the coins, the lantern light. All drawn live -->
+  <div style="position: absolute; left: -13px; top: -7px; width: 1306px; height: 734px; background-size: 100% 100%; {{bgStyle}}"></div>      <!-- the same painting as a plain picture: seen until the live stage has started, and if it cannot start -->
+  <canvas id="gx" width="1280" height="720" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px"></canvas>
+
+  <!-- your Beli: every coin ends up here -->
+  <div style="position: absolute; left: 22px; top: 12px; display: flex; align-items: center; gap: 10px; pointer-events: none">
+    <div style="width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF1B0, #FFC440 45%, #B8780E); border: 2.5px solid #5A3606; box-shadow: 0 0 16px rgba(255,196,64,.6); {{coinStyle}}"></div>
+    <div>
+      <div style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; letter-spacing: 1px; color: #FFE7A0; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; transform-origin: 0 50%; {{walStyle}}">{{walText}}</div>
+      <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 2.5px; font-weight: 700; margin-top: 3px; text-shadow: 0 1px 6px #05060E; {{rateStyle}}">{{rateText}}</div>
+    </div>
+  </div>
+
+  <!-- the painted sign carries your job, branded into the wood -->
+  <div style="position: absolute; left: 141px; top: 178px; width: 186px; height: 170px; text-align: center; color: #FFE9BF; text-shadow: 0 2px 0 #1E0F04, 0 0 8px rgba(0,0,0,.55); pointer-events: none; transform-origin: 50% 40%; {{signStyle}}">
+    <div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2.5px; font-weight: 700; margin-top: 0">{{signTop}}</div>
+    <div style="font-family: 'Luckiest Guy', cursive; line-height: .95; letter-spacing: 1px; margin-top: 5px; {{signNameStyle}}">{{signName}}</div>
+    <div style="position: relative; width: 60px; height: 60px; margin: 7px auto 0; border-radius: 50%; box-shadow: 0 2px 0 #1E0F04; {{ringStyle}}">
+      <div style="position: absolute; left: 6px; top: 6px; width: 48px; height: 48px; border-radius: 50%; background: #3A2410; box-shadow: inset 0 2px 6px rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 23px; color: #FFE9BF">{{ringText}}</div>
+    </div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 23px; line-height: 1; margin-top: 7px">{{signPay}}</div>
+    <div style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2px; font-weight: 700; margin-top: 4px">{{signSub}}</div>
+  </div>
+
+  <!-- numbers that fly off the chest and the sign -->
+  <sc-for list="{{nums}}" as="n" hint-placeholder-count="3"><div style="position: absolute; font-family: 'Luckiest Guy', cursive; line-height: 1; letter-spacing: 1px; white-space: nowrap; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; pointer-events: none; {{n.style}}">{{n.text}}</div></sc-for>
+
+  <!-- the whole server's Beli Rush -->
+  <div style="position: absolute; left: 988px; top: 8px; width: 272px; height: 52px; border-radius: 14px; box-sizing: border-box; border: 1.5px solid; overflow: hidden; {{ruBox}}">
+    <div style="position: absolute; left: 0; top: 0; height: 52px; {{ruFill}}"></div>
+    <div style="position: absolute; left: 12px; top: 6px; font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2px; font-weight: 700; {{ruLabelStyle}}">{{ruLabel}}</div>
+    <div style="position: absolute; left: 12px; top: 17px; font-family: 'Luckiest Guy', cursive; font-size: 19px; line-height: 1; white-space: nowrap; {{ruValStyle}}">{{ruVal}}</div>
+    <div style="position: absolute; left: 12px; top: 38px; font-family: Michroma, sans-serif; font-size: 7px; letter-spacing: 1px; font-weight: 700; white-space: nowrap; {{ruOddsStyle}}">{{ruOdds}}</div>
+    <button class="buy" aria-label="Start or extend a Beli Rush for the whole server" onClick="{{ruBuy}}" style="position: absolute; right: 6px; top: 6px; height: 40px; padding: 0 10px; border-radius: 10px; border: 2px solid #3A2206; background: linear-gradient(180deg, #FFE27A, #FFB428 55%, #D98A10); color: #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 13px; line-height: 1.05; letter-spacing: .5px; box-shadow: 0 4px 0 #7A4A08">+15 MIN<div style="font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 700">199 R$</div></button>
+  </div>
+
+  <!-- what your job pays, in your own numbers, and every job there is -->
+  <div style="position: absolute; left: 812px; top: 70px; width: 448px; height: 452px; border-radius: 18px; box-sizing: border-box; background: rgba(6,10,24,.78); border: 1.5px solid rgba(255,196,64,.35); box-shadow: 0 14px 40px rgba(0,0,0,.5); backdrop-filter: blur(6px)">
+    <div style="position: absolute; left: 20px; top: 14px; font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; font-weight: 700; color: #A9BBDB">{{payTitle}}</div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+      <div style="position: absolute; left: 20px; width: 408px; height: 26px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; {{r.style}}">
+        <span style="font-size: 12.5px; font-weight: 800; {{r.lStyle}}">{{r.label}}</span>
+        <span style="font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 700; {{r.vStyle}}">{{r.val}}</span>
+      </div>
+    </sc-for>
+    <button class="soft" aria-label="The 2x Beli pass" onClick="{{passTap}}" style="position: absolute; left: 20px; top: 92px; width: 408px; height: 26px; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; font-size: 12.5px; font-weight: 800; {{passStyle}}"><span>{{passLabel}}</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 700">{{passVal}}</span></button>
+    <div style="position: absolute; left: 20px; top: 128px; width: 408px; height: 54px; border-radius: 12px; box-sizing: border-box; background: rgba(255,196,64,.10); border: 1.5px solid rgba(255,196,64,.55); display: flex; align-items: center; justify-content: space-between; padding: 0 14px">
+      <div><div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; color: #FFE7A0">EVERY 10 SECONDS</div><div style="font-family: 'Luckiest Guy', cursive; font-size: 26px; line-height: 1.1; color: #FFE7A0; {{totStyle}}">{{totVal}}</div></div>
+      <div style="text-align: right"><div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; color: #7BF0A4">A MINUTE</div><div style="font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1.2; color: #7BF0A4">{{minVal}}</div></div>
+    </div>
+
+    <div style="position: absolute; left: 20px; top: 196px; font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; font-weight: 700; color: #A9BBDB">{{ladTitle}}</div>
+    <sc-for list="{{lads}}" as="l" hint-placeholder-count="17">
+      <button class="soft" aria-label="Look at this job" onClick="{{l.tap}}" style="position: absolute; width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; padding: 0; font-family: 'Luckiest Guy', cursive; font-size: 14px; {{l.style}}">{{l.text}}</button>
+    </sc-for>
+
+    <div style="position: absolute; left: 20px; top: 318px; width: 408px; height: 116px; border-radius: 14px; box-sizing: border-box; {{selBox}}">
+      <div style="position: absolute; left: 14px; top: 11px; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; {{selTagStyle}}">{{selTag}}</div>
+      <div style="position: absolute; left: 14px; top: 26px; font-family: 'Luckiest Guy', cursive; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #fff; white-space: nowrap">{{selName}}</div>
+      <div style="position: absolute; left: 14px; top: 56px; font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 700; color: #FFE7A0">{{selPay}}</div>
+      <div style="position: absolute; left: 14px; top: 80px; width: 220px; font-size: 12px; font-weight: 800; line-height: 1.25; {{selNoteStyle}}">{{selNote}}</div>
+      <button class="buy" aria-label="Start this job" onClick="{{start}}" style="position: absolute; right: 12px; top: 34px; width: 168px; height: 56px; border-radius: 15px; font-family: 'Luckiest Guy', cursive; font-size: 18px; line-height: 1; letter-spacing: 1px; box-shadow: 0 6px 0 rgba(0,0,0,.45); {{startStyle}}">{{startText}}<div style="font-family: Michroma, sans-serif; font-size: 7px; letter-spacing: 1.5px; font-weight: 700; margin-top: 5px">{{startSub}}</div></button>
+    </div>
+  </div>
+
+  <!-- the hold: what waits for you when you come back -->
+  <div style="position: absolute; left: 812px; top: 532px; width: 448px; height: 106px; border-radius: 18px; box-sizing: border-box; border: 1.5px solid; backdrop-filter: blur(6px); {{holdBox}}">
+    <div style="position: absolute; left: 20px; top: 12px; font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; font-weight: 700; {{holdTitleStyle}}">{{holdTitle}}</div>
+    <div style="position: absolute; left: 20px; top: 30px; font-family: 'Luckiest Guy', cursive; font-size: 26px; line-height: 1; letter-spacing: 1px; white-space: nowrap; {{holdValStyle}}">{{holdVal}}</div>
+    <div style="position: absolute; left: 20px; top: 62px; width: 250px; height: 9px; border-radius: 5px; background: rgba(160,185,230,.16)"><div style="height: 9px; border-radius: 5px; {{holdFill}}"></div></div>
+    <div style="position: absolute; left: 20px; top: 79px; font-size: 11.5px; font-weight: 800; white-space: nowrap; {{holdNoteStyle}}">{{holdNote}}</div>
+    <sc-if value="{{showCollect}}" hint-placeholder-val="{{ false }}">
+      <button class="buy" aria-label="Collect what your crew earned" onClick="{{collect}}" style="position: absolute; right: 12px; top: 22px; width: 150px; height: 60px; border-radius: 16px; border: 3px solid #2A1406; background: linear-gradient(180deg, #FFE27A, #FFB428 55%, #D98A10); color: #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 24px; letter-spacing: 1.5px; box-shadow: 0 7px 0 #7A4A08; animation: pulse 1.2s ease-in-out infinite">COLLECT</button>
+    </sc-if>
+    <sc-if value="{{showVip}}" hint-placeholder-val="{{ true }}">
+      <button class="soft" aria-label="A bigger hold with VIP" onClick="{{vipTap}}" style="position: absolute; right: 12px; top: 22px; width: 150px; height: 60px; border-radius: 14px; box-sizing: border-box; background: rgba(175,90,255,.16); border: 1.5px solid rgba(175,90,255,.7); color: #E7D2FF; font-family: 'Luckiest Guy', cursive; font-size: 15px; line-height: 1.1; letter-spacing: .5px">{{vipText}}<div style="font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 700; margin-top: 3px; color: #fff">{{vipSub}}</div></button>
+    </sc-if>
+  </div>
+
+  <!-- demo controls: these are for this board only, the game has no such buttons -->
+  <div style="position: absolute; left: 392px; top: 14px; display: flex; align-items: center; gap: 8px">
+    <div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; color: #8FA0C2">DEMO</div>
+    <button class="soft" aria-label="Demo: beat the next boss" onClick="{{demoBoss}}" style="height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.85); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.5); font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700">{{demoBossText}}</button>
+    <button class="soft" aria-label="Demo: come back after three hours" onClick="{{demoAway}}" style="height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.85); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.5); font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700">COME BACK AFTER 3 HOURS</button>
+  </div>
+
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 310px; top: 60px; width: 480px; text-align: center; font-size: 13px; font-weight: 800; color: #FFE7A0; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E; pointer-events: none">{{tipText}}</div>
+  </sc-if>

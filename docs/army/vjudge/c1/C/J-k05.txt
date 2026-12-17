@@ -1,0 +1,11 @@
+C05 | 1.3 | 4 | 5 | 4 | N | N | N | 2.2 "it's looking at me" creepy | 0.0-1.2 same fish floating, nothing moves | lol the fish
+C06 | 1.1 | 2 | 5 | 6 | Y | N | N | 3.5 the crate has an eye, then 5.5 it blinks | 0.0-1.1 black screen, "lowered the line" and nothing happens | the eye blinked wtf
+C07 | END | 5 | 7 | 7 | Y | Y | Y | 3.0 a pearl that is looking back at you | 0.0-0.6 "opened the chest" text with no movement | wait the pearl is a drop??
+C08 | 8.3 | 7 | 8 | 7 | Y | Y | Y | 6.3 giant teal eye fills the cracked screen | 8.0-12.5 logo card repeats and just sits there | that eye is huge, where's the game
+C09 | END | 9 | 8 | 9 | Y | Y | Y | 0.4-1.5 the luck number climbs x29,749 to x1,126,971 | 5.9-7.0 "I was fishing" static screen | 26 MILLION LUCK wait what, how
+C01 | 3.6 | 6 | 6 | 6 | N | N | N | 5.8 the chest turns into a tentacle monster | 1.6-3.7 "don't touch it" repeats while the chest barely twitches | ok the mimic is kinda cool
+C02 | 3.6 | 6 | 6 | 5 | N | N | N | 6.0-7.0 the tentacles and "definitely breathing" | 2.9-7.0 background hum with no voice, nothing happens | -
+C03 | END | 8 | 7 | 8 | Y | Y | Y | 0.4 "1 IN 80,000" pops up over the fish, then 5.0-7.0 the giant eye fish surfaces | 3.2-4.7 slow fish with text, 8.0-9.0 "I put it back" repeats | 1 in 80,000 is a real roll, wait what
+C04 | 1.6 | 4 | 5 | 4 | N | N | N | 2.0 "it's looking at me" and the fish turns | 0.0-1.6 still fish, nothing moves | -
+TOP | C09 | the luck number climbs to millions in one second, that is what stops my thumb
+FIX | C05 | open on a rare-roll number like "1 IN 80,000" in the first second, not a still fish

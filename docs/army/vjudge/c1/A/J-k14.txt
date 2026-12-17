@@ -1,0 +1,11 @@
+A05 | 2.3 | 5 | 2 | 3 | N | N | N | 6.5 the monsters burst out of the red door with HERE IT IS | 0.4-2.3 same closed door and NOT ON THE MAP text, nothing moves | -
+A06 | 2.3 | 5 | 2 | 3 | N | N | N | 6.5 the monsters burst out of the red door with HERE IT IS | 0.4-2.3 same closed door and NOT ON THE MAP text, nothing moves | -
+A07 | 4.7 | 5 | 6 | 5 | N | N | Y | 4.2 green lasers shoot out of the galleon | 0.0-2.0 dark grey ship sits still with BIG BOAT text | the green fire is sick
+A08 | 7.0 | 6 | 7 | 6 | Y | N | Y | 1.0 the red eye snaps open and zooms in | 2.0-4.0 closed eye and slow text, nothing happens | why is it looking at me lol
+A09 | 7.3 | 8 | 7 | 6 | Y | N | Y | 1.0-2.0 the numbers climb super fast | 6.0-7.0 I was fishing narration drags while the chest freezes | how is it x26 million lol
+A01 | 5.8 | 6 | 5 | 6 | N | N | Y | 5.0 huge whale tail and ice splash with TOO LATE | 0.5-2.0 whale stuck at the edge, text repeats | THE BLACK SUN WHALE WHAT
+A02 | 5.8 | 6 | 5 | 5 | N | N | Y | 5.0 huge whale tail and ice splash with TOO LATE | 0.5-2.0 whale stuck at the edge, text repeats | -
+A03 | 6.8 | 7 | 5 | 6 | N | N | Y | 0.0-1.0 the moon gets eaten by the black circle | 1.0-3.4 rumbling while the eye sits still | -
+A04 | 2.2 | 3 | 4 | 4 | N | N | Y | 5.7 TURNED AROUND and the galleon crew waves | 0.0-2.0 dark screen, same words repeat | -
+TOP | A08 | eye snaps open and stares at you, then explosion
+FIX | A07 | open on the green fire lasers, not the grey ship sitting still

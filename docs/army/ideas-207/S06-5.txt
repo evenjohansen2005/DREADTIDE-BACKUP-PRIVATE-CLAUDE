@@ -1,0 +1,100 @@
+G16-26 | 7 | Y | the "already in its mouth" line is funny
+G07-03 | 5 | N | relatable but slow start
+G16-13 | 5 | N | story too long for hype
+G02-46 | 7 | Y | fish just looking is hilarious
+G10-03 | 3 | N | testing-trend copy, feels fake
+G06-23 | 4 | N | nothing funny happens
+G08-06 | 4 | N | confusing star system bit
+G16-09 | 5 | N | rod rejection ladder, meh
+G20-38 | 5 | N | blink-means-it is cute
+G03-25 | 4 | N | just a letter reveal
+G10-12 | 3 | N | lore, no payoff
+G02-47 | 6 | Y | snack is not okay, lol
+G02-13 | 6 | N | eyeless fish seeing me is creepy-funny
+G10-32 | 4 | N | chest ladder, no joke
+G17-40 | 5 | N | weather report numbers, deadpan works
+G11-21 | 7 | Y | holding a fish now, absurd
+G10-16 | 4 | N | odds bit, ok not great
+G04-26 | 5 | N | eye at end saves it
+G15-07 | 3 | N | quiz is too much reading
+G09-34 | 3 | N | tester review, boring
+G02-22 | 5 | N | cannot see my tea, funny line
+G07-42 | 5 | N | spreadsheet with a hat, good line
+G19-32 | 4 | N | kraken in sky, unclear
+G04-08 | 4 | N | junk boot, mild
+G09-11 | 3 | N | bought bait, meh
+G01-22 | 5 | N | fish laughing at bamboo
+G13-20 | 6 | Y | spooky turn, something coming home
+G14-17 | 5 | Y | sea king gets skill, mild hook
+G18-13 | 4 | N | leak reveal, nothing funny
+G07-30 | 5 | N | split screen, dull
+G08-30 | 6 | Y | sound off four, you knew it
+G07-07 | 3 | N | "tell me which one is yours" is begging
+G06-35 | 3 | N | dev-log, boring math
+G01-27 | 6 | Y | pixel cat watching is funny
+G17-26 | 7 | Y | devil fruit apologises, weird and good
+G04-50 | 5 | N | "I will not describe it" is ok
+G14-02 | 4 | N | number joke too thin
+G18-44 | 4 | N | teaser with no payoff
+G09-33 | 4 | N | hook to sword, unclear
+G05-25 | 4 | N | giant fish, no punch
+G11-02 | 6 | Y | please do not tell the fish
+G02-29 | 6 | Y | she stared while I ate it
+G09-36 | 5 | N | big fish zoom is cool
+G05-10 | 5 | N | candle on wrong ship, creepy
+G08-16 | 6 | N | cook got devil fruit, funny
+G17-31 | 4 | N | bell in my head, meh
+G14-20 | 6 | Y | rod knows, funny
+G13-16 | 6 | Y | boss door poll, fun
+G07-17 | 6 | Y | do not look at the face
+G16-18 | 7 | Y | soup got teeth, kid favourite
+G03-37 | 4 | N | chest reveal, nothing new
+G05-41 | 5 | N | staring contest, ok
+G01-50 | 2 | N | long logo explainer, boring
+G04-10 | 5 | Y | boat tilted, explain that
+G06-34 | 5 | N | pick one, mild
+G19-31 | 5 | N | logo watching me, weak
+G01-43 | 6 | N | not invited, funny ending
+G13-30 | 5 | N | line singing, fine
+G14-50 | 5 | N | crowd testing me, cute
+G08-11 | 5 | N | black hole, yes obviously
+G08-08 | 6 | Y | scared to find out
+G02-12 | 6 | Y | I am calm, I am calm
+G11-39 | 6 | Y | richer by one face
+G18-42 | 4 | N | fish lid, unclear
+G16-02 | 6 | Y | voice from my bucket, creepy
+G14-15 | 3 | N | comment-bait question
+G05-49 | 7 | Y | jump scare in reel works
+G17-23 | 4 | N | three fish, no twist
+G17-33 | 5 | Y | nobody is ready, big visual
+G09-40 | 4 | N | fish escapes, mild
+G10-40 | 5 | N | secret fishfolk, ok
+G10-24 | 5 | Y | big number, begging-ish hype
+G02-15 | 7 | Y | he is a fish, absurd
+G14-33 | 5 | N | silent blackout, nice ASMR
+G12-40 | 3 | N | tea in storm, dull
+G09-29 | 5 | N | four days for three seconds
+G15-13 | 3 | N | spot the crate, boring
+G07-04 | 4 | N | near miss, sad
+G20-17 | 6 | Y | do not discuss with the sea
+G17-47 | 6 | Y | ransom patch notes, fun
+G13-24 | 5 | N | pearls turn, eh
+G13-03 | 5 | N | face blinking, creepy-ok
+G18-15 | 5 | N | ghost name, creepy
+G06-13 | 4 | N | luck counter, meh
+G05-29 | 4 | N | no eyes finds hook, weak
+G07-24 | 5 | N | still hungry, mild
+G15-23 | 4 | N | calamity tease, flat
+G17-29 | 5 | N | crab ranking, mild
+G13-13 | 4 | N | lore card, slow
+G17-28 | 5 | N | wrong on purpose, ok
+G02-45 | 6 | N | sword still crying, funny
+G07-44 | 5 | N | game asked me to sit
+G12-48 | 3 | N | scroll test, begging
+G01-06 | 5 | N | keeping the one, ok
+G07-50 | 4 | N | no rolls, flat
+G09-47 | 3 | N | guess quiz, meh
+G07-46 | 4 | N | all wrong same way, weak
+G01-33 | 6 | Y | crate with big opinion
+G07-43 | 5 | N | F to S, mild
+G06-27 | 4 | N | epic repeat, flat

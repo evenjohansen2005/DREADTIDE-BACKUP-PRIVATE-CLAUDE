@@ -1,0 +1,100 @@
+G05-15 | 6 | Y | creepy face in wave
+G16-21 | 7 | Y | funny sailor payoff
+G18-08 | 5 | N | cool idea, slow
+G20-21 | 6 | Y | creepy monologue, long
+G10-34 | 4 | N | comment bait, dev excuse
+G02-05 | 2 | N | cringe Roblox testing
+G18-17 | 4 | N | testing-cringe title, cool crack
+G20-09 | 6 | N | funny line, slow visual
+G15-20 | 5 | Y | vortex good, lever meh
+G06-24 | 3 | N | begging, rate my thing
+G09-24 | 3 | N | boring text bubbles
+G06-03 | 4 | N | chat-driven, damage ok
+G08-36 | 5 | Y | door hook, mildly cool
+G14-06 | 6 | Y | red eye in dark
+G10-01 | 6 | Y | dark chest tension
+G03-01 | 5 | N | number hook, flat
+G08-50 | 5 | N | eye list, rude joke
+G20-29 | 7 | Y | absurd fish, flashy blast
+G16-05 | 5 | N | weird, funny-ish
+G05-21 | 5 | N | same fish, no point
+G07-31 | 5 | N | slow mood, nothing happens
+G20-48 | 5 | N | chest-opinions cute
+G20-15 | 5 | N | bobber joke ok
+G13-07 | 6 | Y | creepy POV blink
+G20-31 | 4 | N | odd sword journey
+G15-46 | 3 | N | rate logo, boring
+G14-14 | 4 | N | generic guess
+G18-33 | 4 | N | eh, one zero
+G17-17 | 3 | N | testing cringe, nothing
+G06-08 | 5 | Y | volcano frying fish, funny
+G18-35 | 6 | Y | locked hoard, key in fish
+G08-45 | 5 | Y | big slash, hype line
+G10-05 | 3 | N | dev-log, boring
+G14-29 | 5 | Y | chest joke, shake nice
+G12-12 | 5 | Y | chiming fish, satisfying
+G07-28 | 4 | N | meh, boot story
+G01-38 | 3 | N | testing word salad
+G12-20 | 6 | Y | satisfying damage pops
+G15-49 | 3 | N | dev-log, boring
+G11-49 | 4 | N | confusing bubble dialogue
+G09-22 | 4 | N | slow, waiting joke
+G14-28 | 4 | N | number, nothing happens
+G03-46 | 3 | N | begging for comments
+G10-30 | 4 | N | logo, sure
+G11-27 | 6 | Y | hat receipt funny
+G13-10 | 6 | Y | ghost ship creepy
+G17-22 | 6 | Y | silent reveal, tense
+G16-30 | 6 | Y | silence then funny payoff
+G06-30 | 4 | N | comment bait, cute
+G20-36 | 4 | N | meh, circle joke
+G03-33 | 4 | N | meh
+G13-15 | 5 | N | tier list, no hook
+G18-31 | 6 | Y | red eye blinks, spooky
+G01-13 | 4 | N | lame joke, long
+G17-04 | 7 | Y | creepy chest, eye grin
+G07-16 | 6 | Y | POV boss scale
+G13-43 | 6 | Y | boss clash, lightning
+G02-30 | 4 | N | long, dry
+G11-50 | 4 | N | meh joke, please stop
+G17-06 | 6 | Y | sky crack, big skill
+G12-24 | 7 | Y | fast weapon montage
+G08-32 | 4 | N | who cares, meh
+G09-05 | 5 | N | sinking ship funny
+G17-42 | 5 | Y | clam joke, visual meh
+G08-49 | 3 | N | would-you-rather, boring
+G08-25 | 3 | N | pick-a-side bait
+G03-17 | 5 | N | tally ok, testing cringe
+G02-04 | 6 | Y | duck-eating absurd
+G08-35 | 5 | N | rating, meh
+G18-12 | 7 | Y | second moon, creepy
+G08-18 | 4 | N | rate, ok
+G15-14 | 5 | Y | pause, crack, ok
+G13-32 | 6 | Y | whale vs boot twist
+G10-31 | 4 | N | fake leak cringe
+G01-10 | 6 | Y | moody, funny ending
+G06-22 | 4 | N | bad voice, meh
+G01-14 | 7 | Y | sunglasses fish, absurd
+G03-23 | 5 | N | meh claim
+G19-39 | 4 | N | mean, meh
+G07-08 | 3 | N | cringe Dave
+G05-47 | 6 | Y | creepy freeze, good
+G17-39 | 6 | Y | chest spawns ship, wild
+G18-43 | 5 | N | blade wave, ok
+G11-35 | 4 | N | weird, eh
+G03-42 | 3 | N | text, meh
+G10-37 | 3 | N | testing cringe
+G10-13 | 4 | N | meh
+G20-45 | 7 | Y | fish hops on deck
+G15-38 | 5 | N | confusing quiz
+G06-18 | 6 | Y | eye opens in Trench
+G10-17 | 3 | N | testing cringe
+G10-46 | 4 | N | meh
+G04-03 | 5 | N | versus ok
+G12-35 | 4 | N | meh loop
+G15-08 | 3 | N | boring shop
+G08-42 | 5 | Y | faces smash, funny
+G19-05 | 6 | Y | breathing chest, creepy
+G01-03 | 6 | Y | deadpan still, nice
+G14-26 | 4 | N | meh, wobble
+G07-48 | 4 | N | ASMR boring

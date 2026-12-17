@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LUCK xN, five motion variants (brief 127)</title>
+<style>
+  html, body { margin: 0; background: #05060c; color: #c8d0dc; font: 13px monospace; }
+  canvas { display: block; width: 1280px; height: 720px; image-rendering: pixelated; }
+  #bar { padding: 6px 10px; }
+  #bar a { color: #9cf06a; margin-right: 12px; }
+</style>
+</head>
+<body>
+<canvas id="view" width="1280" height="720"></canvas>
+<div id="bar">variant: <a href="?v=1">1 SNIPE</a><a href="?v=2">2 HIS COUNT</a><a href="?v=3">3 CHIPS</a><a href="?v=4">4 ONE GREEN</a><a href="?v=5">5 REELS</a> <span id="clock"></span></div>
+<script src="luck.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search), VAR = +(Q.get('v') || 1), LOOP = 14000;
+  var view = document.getElementById('view'), V = view.getContext('2d'); V.imageSmoothingEnabled = false;
+  var art = document.createElement('canvas'); art.width = 640; art.height = 360; var X = art.getContext('2d'); X.imageSmoothingEnabled = false;
+  var IMG = {}, R = Math.round;
+  ['sky', 'ship', 'us', 'deck'].forEach(function (k) { var im = new Image(); im.src = '../chest/deck-' + k + '.png'; IMG[k] = im; });
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function hash(a, b) { var h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); }
+
+  /* ------------------------------------------------ THE SCRIPT (identical for every variant) */
+  var CHEST_LAND = 1000, STORM = 3500, STRIKES = [4900, 5900, 6600, 11200, 12200];
+  var SCRIPT = [
+    { t: 1000, v: 4, cause: 'GOLD CHEST x4', odds: ['EPIC', 7] },
+    { t: 4900, v: 8, cause: 'THUNDERSTRUCK x2', odds: ['EPIC', 4] },
+    { t: 5900, v: 24, cause: 'THUNDERSTRUCK x3', odds: ['EPIC', 2] },
+    { t: 6600, v: 120, cause: 'THUNDERSTRUCK x5', odds: ['LEGENDARY', 3] },
+    { t: 10000, v: 10000, cause: "KRAKEN'S CHEST x10,000", odds: ['CALAMITY', 20] },
+    { t: 11200, v: 86400, cause: 'THUNDERSTRUCK x8.64', odds: ['CALAMITY', 2] },
+    { t: 12200, v: 311040, cause: 'THUNDERSTRUCK x3.6', odds: ['CALAMITY', '50%'] }
+  ];
+  var GLOW = +(Q.get('glow') || 0.05), CHX = 640, CHBASE = 584, CHTOP = 420;
+  var counter = LUCKC.create(view, { variant: VAR, chestX: CHX, chestTop: CHTOP, oddsY: 636 });
+  counter.odds('EPIC', 50, 0);
+  SCRIPT.forEach(function (s) { counter.set(s.v, s.cause, s.t); counter.odds(s.odds[0], s.odds[1], s.t); });
+
+  /* ------------------------------------------------ the placeholder chest: a dark box with a glowing seam (art px, drawn at 2x) */
+  function rect(x, y, w, h, c) { X.fillStyle = c; X.fillRect(R(x), R(y), R(w), R(h)); }
+  function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + clamp(a, 0, 1).toFixed(3) + ')'; }
+  function chest(t) {
+    if (t < 600) return;
+    var by = CHBASE / 2, cx = CHX / 2, dy = 0, sq = 0;
+    if (t < CHEST_LAND) { var u = (t - 600) / 400; dy = -(1 - u * u) * 240; }
+    else if (t < CHEST_LAND + 140) sq = t < CHEST_LAND + 70 ? 4 : 2;
+    var jolt = 0; STRIKES.forEach(function (s) { if (t >= s && t < s + 66) jolt = 2; });
+    if (t >= 10000 && t < 10100) jolt = 1;
+    /* glow on the deck */
+    var lit = 0.5; STRIKES.forEach(function (s, i) { if (t >= s) lit += 0.08 * Math.exp(-(t - s) / 600) * 4 + (i < 3 ? 0.06 : 0.04); });
+    if (t >= 10000) lit += 0.15 * Math.exp(-(t - 10000) / 700) * 3;
+    lit = clamp(lit, 0, 1.2) * (0.92 + 0.08 * Math.sin(t / 300));
+    if (dy > -40) for (var r = 0; r < 6; r++) { X.fillStyle = rgba('#C8D0DC', 0.07 * lit); var w = 90 + r * 16; X.fillRect(R(cx - w / 2), R(by - 2 - r), R(w), 4 + r * 2); }
+    var w0 = 112 + sq * 2, h0 = 82 - sq, x0 = R(cx - w0 / 2), y0 = R(by - h0 + dy + jolt);
+    /* halo behind */
+    /* halo behind: an ellipse built from whole-pixel rows, brightest at the seam */
+    var hcy = y0 + 30, hrx = w0 * 0.85, hry = h0 * 0.95;
+    for (var yy = -R(hry); yy <= R(hry); yy++) { var q2 = 1 - (yy * yy) / (hry * hry); if (q2 <= 0) continue; var hw2 = Math.sqrt(q2) * hrx; X.fillStyle = rgba('#DCE8FF', GLOW * 1.6 * lit * q2); X.fillRect(R(cx - hw2), hcy + yy, R(hw2 * 2), 1); }
+    /* shafts of the seam light rising behind the lid (whole-pixel rows, filled, >= 3 art px wide) */
+    if (dy > -40) for (var q = 0; q < 5; q++) {
+      var an = -0.6 + q * 0.3, len = 46 + (q % 2) * 14;
+      X.fillStyle = rgba('#E6ECF6', (0.12 + 0.1 * lit) * (0.85 + 0.15 * Math.sin(t / 240 + q)));
+      for (var s3 = 0; s3 < len; s3++) { var wq = 4 + s3 * 0.12; X.fillRect(R(cx + Math.sin(an) * (s3 * 1.3 + 16) - wq / 2), R(y0 + 24 - s3), R(wq), 1); }
+    }
+    rect(x0, y0, w0, h0, '#0A1226');
+    rect(x0 + 1, y0 + 1, w0 - 2, h0 - 2, '#2C2030');
+    rect(x0 + 1, y0 + 1, w0 - 2, 3, '#3C2C3E');
+    /* lid / body split with the seam */
+    var sy = y0 + 30;
+    rect(x0 + 1, y0 + 4, w0 - 2, 25, '#241A28');
+    rect(x0 + 1, y0 + 1, w0 - 2, 2, '#46364A');
+    rect(x0 + 14, y0 + 1, 6, h0 - 2, '#18121E'); rect(x0 + w0 - 20, y0 + 1, 6, h0 - 2, '#18121E');
+    rect(x0, sy - 1, w0, 4, '#0A1226');
+    var seam = clamp(0.75 + 0.25 * lit, 0, 1);
+    rect(x0 + 2, sy - 1, w0 - 4, 3, rgba('#F4F8FF', seam));
+    rect(x0 + 4, sy - 2, w0 - 8, 1, rgba('#C8D0DC', 0.8 * seam));
+    rect(x0 + 4, sy + 2, w0 - 8, 1, rgba('#C8D0DC', 0.7 * seam));
+    rect(x0 + 8, sy + 3, w0 - 16, 1, rgba('#C8D0DC', 0.35 * seam));
+    /* the seam light catches the wood: lit edges above and below the gap, and spills out of both ends */
+    rect(x0 + 1, sy - 5, w0 - 2, 2, rgba('#8A7C9C', 0.9)); rect(x0 + 1, sy + 4, w0 - 2, 2, rgba('#6E6084', 0.9));
+    rect(x0 + 1, y0 + 1, w0 - 2, 1, rgba('#B8B0D0', 0.9));
+    for (var e2 = 0; e2 < 4; e2++) { var a3 = seam * (0.85 - e2 * 0.2), L2 = 6 + e2 * 6; rect(x0 - L2, sy - 1 + (e2 > 1 ? 1 : 0), 6, e2 > 1 ? 1 : 3, rgba('#F4F8FF', a3)); rect(x0 + w0 + L2 - 6, sy - 1 + (e2 > 1 ? 1 : 0), 6, e2 > 1 ? 1 : 3, rgba('#F4F8FF', a3)); }
+    /* lock */
+    rect(cx - 7, sy - 4, 14, 16, '#0A1226'); rect(cx - 6, sy - 3, 12, 14, '#3A3446'); rect(cx - 2, sy + 1, 4, 7, rgba('#F4F8FF', seam));
+    /* light leaking up from the seam (whole-pixel rows) */
+    for (var s2 = 0; s2 < 14; s2++) { X.fillStyle = rgba('#C8D0DC', (0.16 + 0.1 * lit) * (1 - s2 / 14)); var hw = w0 / 2 - 4 + s2; X.fillRect(R(cx - hw), sy - s2 - 1, R(hw * 2), 1); }
+    if (t >= CHEST_LAND && t < CHEST_LAND + 400) {   // landing dust
+      var d = t - CHEST_LAND;
+      for (var i = 0; i < 10; i++) { var side = i < 5 ? -1 : 1, xx = cx + side * (w0 / 2 + d * (0.03 + hash(i, 2) * 0.05)), yy = by - 2 - d * 0.012 * hash(i, 5) * 3; if (d < 300 + hash(i, 9) * 100) rect(xx, yy, 2, 2, '#B89A78'); }
+    }
+  }
+  /* lightning: a filled zig-zag >= 6 px wide, cold white core, blue edge; strikes the lid */
+  function bolt(ctx, t, s, i) {
+    var d = t - s; if (d < -66 || d > 200) return;
+    if (d < 0) { if (d > -40) { ctx.fillStyle = 'rgba(160,200,255,0.06)'; ctx.fillRect(0, 0, 1280, 330); } return; }
+    var fl = [0.07, 0.13, 0.09, 0.06, 0.035, 0.015][Math.floor(d / 33.34)] || 0;   /* a coloured flash that ramps, never a cut */
+    if (fl) { ctx.fillStyle = 'rgba(90,110,200,' + fl + ')'; ctx.fillRect(0, 0, 1280, 720); }
+    if (d > 70 && d < 100) return;   // one flicker
+    var pts = [], x = CHX + (hash(i, 1) - 0.5) * 260, y = -10, n = 9;
+    for (var k = 0; k <= n; k++) { var u = k / n; pts.push([R(x + (CHX - x) * u + (k > 0 && k < n ? (hash(i, k + 3) - 0.5) * 70 : 0)), R(y + (CHTOP - 10 - y) * u)]); }
+    var fade = d > 140 ? 1 - (d - 140) / 60 : 1;
+    [[22, 'rgba(110,170,255,' + 0.55 * fade + ')'], [12, 'rgba(200,232,255,' + fade + ')'], [6, 'rgba(255,255,255,' + fade + ')']].forEach(function (L) {
+      ctx.fillStyle = L[1];
+      for (var k = 0; k < n; k++) { var a = pts[k], b = pts[k + 1], steps = Math.ceil(Math.abs(b[1] - a[1]) / 4); for (var j = 0; j <= steps; j++) { var uu = j / steps; ctx.fillRect(R(a[0] + (b[0] - a[0]) * uu - L[0] / 2), R(a[1] + (b[1] - a[1]) * uu), L[0], 4); } }
+    });
+    for (var q = 0; q < 14; q++) { var a2 = hash(i, q + 20) * Math.PI * 2, r = d * (0.25 + hash(i, q + 40) * 0.5); if (d < 260) { ctx.fillStyle = q % 2 ? '#EAF7FF' : '#9ED8FF'; ctx.fillRect(R(CHX + Math.cos(a2) * r * 1.6), R(CHTOP + 10 + Math.sin(a2) * r * 0.7 + d * d * 0.0008), 4, 4); } }
+  }
+  /* after a strike the chest keeps a crackling lightning aura (his 170) */
+  function aura(ctx, t) {
+    var n = 0; STRIKES.forEach(function (s) { if (t >= s) n++; }); if (!n || t < 4900) return;
+    if (t >= 9800 && t < 11200) n = 1;
+    for (var k = 0; k < n + 1; k++) {
+      var per = 260 + k * 70, ph = (t + k * 97) % per, seed = Math.floor((t + k * 97) / per);
+      if (ph > 90) continue;
+      var a = hash(seed, k) * Math.PI * 2, rx = 130 + hash(seed, k + 1) * 20, ry = 90;
+      var x0 = CHX + Math.cos(a) * rx, y0 = CHBASE - 84 + Math.sin(a) * ry, x1 = x0 + (hash(seed, k + 2) - 0.5) * 40, y1 = y0 + 18;
+      ctx.fillStyle = 'rgba(200,232,255,0.9)';
+      ctx.fillRect(R(Math.min(x0, x1)), R(y0), 6, 10); ctx.fillRect(R(x1), R(y0 + 8), 6, 10);
+    }
+  }
+  function storm(ctx, t) {
+    var a = 0;
+    if (t >= STORM && t < 9600) a = clamp((t - STORM) / 700, 0, 1) * 0.42;
+    if (t >= 9600 && t < 10600) a = 0.42 * (1 - (t - 9600) / 1000) + 0.2 * clamp((t - 9600) / 1000, 0, 1);
+    if (t >= 10600) a = 0.2 + clamp((t - 10600) / 500, 0, 1) * 0.25;
+    if (a <= 0) return;
+    ctx.fillStyle = 'rgba(8,10,30,' + a.toFixed(3) + ')'; ctx.fillRect(0, 0, 1280, 720);
+    if (t >= STORM && t < STORM + 1300) {    // the event name, once, small, over the chest
+      var d = t - STORM, s = d < 80 ? 0.5 + d / 160 : 1;
+      if (d < 1100) LUCKC._text(ctx, 'THUNDERSTRUCK!', 44 * s, LUCKC.ST.ice, CHX, CHTOP - 120 + (d < 100 ? 0 : R(-(d - 100) * 0.02)), 'c');
+    }
+  }
+
+  function render(t) {
+    t = ((t % LOOP) + LOOP) % LOOP;
+    X.clearRect(0, 0, 640, 360);
+    ['sky', 'ship', 'us', 'deck'].forEach(function (k) { if (IMG[k].complete) X.drawImage(IMG[k], 0, 0); });
+    chest(t);
+    V.imageSmoothingEnabled = false; V.drawImage(art, 0, 0, 1280, 720);
+    storm(V, t);
+    STRIKES.forEach(function (s, i) { bolt(V, t, s, i); });
+    aura(V, t);
+    if (!window.HIDE_COUNTER) counter.draw(V, t);
+    document.getElementById('clock').textContent = R(t) + ' ms';
+  }
+  window.renderAt = render;
+  window.SCRIPT = SCRIPT;
+  var imgs = Object.keys(IMG).map(function (k) { return new Promise(function (r) { if (IMG[k].complete) r(); else { IMG[k].onload = r; IMG[k].onerror = r; } }); });
+  window.sceneReady = Promise.all(imgs.concat([LUCKC.ready])).then(function () { return true; });
+  window.sceneReady.then(function () {
+    if (Q.get('t') != null) { render(+Q.get('t')); return; }
+    var t0 = performance.now();
+    (function loop(now) { render(now - t0); requestAnimationFrame(loop); })(t0);
+  });
+})();
+</script>
+</body>
+</html>

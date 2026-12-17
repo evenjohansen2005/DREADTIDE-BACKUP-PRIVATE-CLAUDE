@@ -1,0 +1,11 @@
+C03 | 9.5 | 6 | 7 | 7 | Y | N | N | 5.5 the giant fish eye says that's its mom | 4.0-4.7 empty ocean, nothing happens | wait its MOM is huge lol
+C04 | 1.2 | 4 | 5 | 4 | N | N | N | 1.6 the fish zooms in on the eye | 0.0-1.2 fish barely moves, same text | -
+C05 | 1.2 | 5 | 4 | 4 | N | N | N | 0.0-0.4 the giant eye stares at you | 0.8-1.9 fish floats and says the same line | -
+C06 | 1.0 | 2 | 4 | 5 | N | N | N | 3.5 the crate has a glowing eye | 0.0-1.1 dark empty line, nothing moves | -
+C07 | 5.7 | 6 | 6 | 6 | N | N | N | 2.5 the pearl rolls out and looks back | 0.1-1.2 OPENED THE CHEST sits there | the pearl is looking at me lol
+C08 | 8.0 | 6 | 7 | 7 | Y | N | N | 6.2 giant sea eye fills the screen AT YOU | 2.0-2.8 cracks text over a static scene | that eye at the end is creepy lol
+C09 | 7.3 | 8 | 7 | 8 | Y | Y | Y | 0.0-0.7 the multiplier counts up fast | 6.0-7.0 same I was fishing frame just sits | 26 million luck what
+C01 | 5.5 | 4 | 6 | 6 | N | N | N | 5.3 OKAY in red and the tentacle chest | 2.0-4.0 chest sits still, don't touch it repeated | -
+C02 | 2.2 | 4 | 4 | 3 | N | N | N | 5.5 OKAY in red and the tentacle chest | 0.0-2.0 silent static chest, no voice | -
+TOP | C09 | luck multiplier counts up fast over a huge eye, instant hook
+FIX | C02 | add the spoken line back, the voice is the joke

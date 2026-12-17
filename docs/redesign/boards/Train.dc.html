@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1424}
+a{color:#7FE3EA}a:hover{color:#B8F3F7}
+button{font-family:inherit;cursor:pointer;padding:0}
+.lg{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:3px #0B1020;paint-order:stroke fill;text-shadow:0 3px 0 #0B1020}
+.lg2{font-family:'Luckiest Guy',cursive;letter-spacing:.5px;-webkit-text-stroke:2px #0B1020;paint-order:stroke fill;text-shadow:0 2px 0 #0B1020}
+.cap{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#A8B8D2}
+.tk{position:relative;border-radius:16px;border:2px solid #04070F;background:linear-gradient(180deg,rgba(30,48,80,.94),rgba(14,24,44,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden}
+.bar{height:16px;border-radius:999px;background:#0A1222;border:2px solid #04070F;overflow:hidden}
+.row{display:flex;justify-content:space-between;font-size:14px;font-weight:800}
+@keyframes stripes{from{background-position:0 0}to{background-position:28px 0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes glowG{0%,100%{box-shadow:0 0 0 3px #46D278,0 0 24px rgba(70,210,120,.45),0 6px 0 rgba(0,0,0,.4)}50%{box-shadow:0 0 0 3px #46D278,0 0 40px rgba(70,210,120,.2),0 6px 0 rgba(0,0,0,.4)}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #0C1424; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif">
+  <img src="/_blob/cfaf03292e3e1ecab087ff0bc44b9319" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,20,.3) 0%, rgba(6,10,20,.55) 40%, rgba(6,10,20,.88) 100%)"></div>
+
+  <div style="position: absolute; left: 0; top: 0"><dc-import name="Header" hint-size="1280px,64px"></dc-import></div>
+
+  <div style="position: absolute; left: 48px; top: 76px; right: 48px; display: flex; align-items: flex-end; gap: 16px">
+    <div style="display: flex; flex-direction: column">
+      <span class="lg" style="font-size: 44px; line-height: 1; color: #FFC93F">TRAINING</span>
+      <span style="font-size: 15px; font-weight: 700; color: #C9D6EC">Train one track at a time. It keeps going while you play anything else.</span>
+    </div>
+    <div style="flex: 1"></div>
+    <span style="font-size: 13px; font-weight: 900; color: #7BEA9F; background: rgba(70,210,120,.12); border: 2px solid #1F6E3C; border-radius: 999px; padding: 4px 12px">XP x1.5 from upgrades</span>
+    <span style="font-size: 13px; font-weight: 900; color: #C9D6EC; background: rgba(9,15,30,.8); border: 2px solid #2C4570; border-radius: 999px; padding: 4px 12px">Offline: 25% speed</span>
+  </div>
+
+  <div style="position: absolute; left: 48px; right: 48px; top: 150px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+
+    <!-- Physical: training now -->
+    <section class="tk" aria-label="Physical, training now" style="height: 468px; animation: glowG 1.6s ease-in-out infinite">
+      <div style="height: 150px; position: relative; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(255,196,64,.4), rgba(255,196,64,0) 65%)">
+        <span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: #06240F; background: #4CD67E; border: 2px solid #0A3A1C; border-radius: 6px; padding: 1px 8px">TRAINING NOW</span>
+        <img src="/_blob/6759e5fd6547729b64d5e09ed48a4af5" alt="" style="width: 132px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6)); animation: breathe 1.2s ease-in-out infinite">
+      </div>
+      <div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+        <div style="display: flex; align-items: baseline; justify-content: space-between"><span class="lg" style="font-size: 26px; color: #FFFFFF">PHYSICAL</span><span class="lg2" style="font-size: 24px; color: #FFC93F">LV 22</span></div>
+        <div class="bar"><div style="width: 67%; height: 100%; background: repeating-linear-gradient(115deg, #7BEA9F 0 10px, #46D278 10px 18px); animation: stripes .6s linear infinite"></div></div>
+        <div class="row"><span style="color: #C9D6EC">2.98M / 4.47M XP</span><span style="color: #7BEA9F">+1,500/s</span></div>
+        <div class="row"><span style="color: #C9D6EC">Next level in</span><span class="lg2" style="font-size: 17px; color: #FFFFFF">16:33</span></div>
+        <div style="height: 2px; background: rgba(255,255,255,.08)"></div>
+        <span class="cap">EVERY LEVEL</span>
+        <div class="row"><span>+2 Damage</span><span>+15 HP</span></div>
+        <span class="cap" style="margin-top: 2px">YOU HAVE</span>
+        <div class="row"><span style="color: #FFD45C">+42 Damage</span><span style="color: #7BEA9F">+315 HP</span></div>
+        <div style="flex: 1"></div>
+        <button style="height: 48px; border-radius: 10px; border: 3px solid #0A3A1C; background: linear-gradient(180deg,#9BF2B6,#25A85A); box-shadow: 0 4px 0 #0A3A1C; color: #06240F; font-size: 16px; font-weight: 900">TRAINING</button>
+      </div>
+    </section>
+
+    <!-- Armament -->
+    <section class="tk" aria-label="Armament Haki" style="height: 468px">
+      <div style="height: 150px; position: relative; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(175,90,255,.4), rgba(175,90,255,0) 65%)">
+        <img src="/_blob/170d67a9e492a93a45bb3ef0ff3fe032" alt="" style="width: 104px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6))">
+      </div>
+      <div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+        <div style="display: flex; align-items: baseline; justify-content: space-between"><span class="lg" style="font-size: 26px; color: #FFFFFF">ARMAMENT</span><span class="lg2" style="font-size: 24px; color: #C99BFF">LV 6</span></div>
+        <div class="bar"><div style="width: 41%; height: 100%; background: linear-gradient(180deg,#D2A8FF,#8A3AE0)"></div></div>
+        <div class="row"><span style="color: #C9D6EC">344K / 840K XP</span><span style="color: #A8B8D2">paused</span></div>
+        <div class="row"><span style="color: #C9D6EC">Haki</span><span style="color: #C99BFF">unlocked at Physical 10</span></div>
+        <div style="height: 2px; background: rgba(255,255,255,.08)"></div>
+        <span class="cap">EVERY LEVEL</span>
+        <div class="row"><span>+3 Damage</span><span>+0.5% Crit</span></div>
+        <span class="cap" style="margin-top: 2px">YOU HAVE</span>
+        <div class="row"><span style="color: #FFD45C">+18 Damage</span><span style="color: #FFD45C">+3% Crit</span></div>
+        <div style="flex: 1"></div>
+        <button style="height: 48px; border-radius: 10px; border: 3px solid #2A0E4E; background: linear-gradient(180deg,#D2A8FF,#8A3AE0); box-shadow: 0 4px 0 #2A0E4E; color: #FFFFFF; font-size: 16px; font-weight: 900">TRAIN THIS</button>
+      </div>
+    </section>
+
+    <!-- Observation -->
+    <section class="tk" aria-label="Observation Haki" style="height: 468px">
+      <div style="height: 150px; position: relative; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(40,200,210,.4), rgba(40,200,210,0) 65%)">
+        <span style="position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: #0B1020; background: #FFC93F; border: 2px solid #4A2C04; border-radius: 6px; padding: 1px 8px">NEW</span>
+        <img src="/_blob/86ace05c63d9b10344e6a8ee24f0d96d" alt="" style="width: 118px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6))">
+      </div>
+      <div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+        <div style="display: flex; align-items: baseline; justify-content: space-between"><span class="lg" style="font-size: 26px; color: #FFFFFF">OBSERVATION</span><span class="lg2" style="font-size: 24px; color: #7FE3EA">LV 1</span></div>
+        <div class="bar"><div style="width: 8%; height: 100%; background: linear-gradient(180deg,#9DF0F5,#1497A6)"></div></div>
+        <div class="row"><span style="color: #C9D6EC">3.2K / 40K XP</span><span style="color: #A8B8D2">paused</span></div>
+        <div class="row"><span style="color: #C9D6EC">Haki</span><span style="color: #7FE3EA">unlocked at Physical 20</span></div>
+        <div style="height: 2px; background: rgba(255,255,255,.08)"></div>
+        <span class="cap">EVERY LEVEL</span>
+        <div class="row"><span>+1% Dodge</span><span>+1% Anti-dodge</span></div>
+        <span class="cap" style="margin-top: 2px">YOU HAVE</span>
+        <div class="row"><span style="color: #7FE3EA">+1% Dodge</span><span style="color: #7FE3EA">+1% Anti-dodge</span></div>
+        <div style="flex: 1"></div>
+        <button style="height: 48px; border-radius: 10px; border: 3px solid #06343C; background: linear-gradient(180deg,#7CEAF0,#1497A6); box-shadow: 0 4px 0 #06343C; color: #06262C; font-size: 16px; font-weight: 900">TRAIN THIS</button>
+      </div>
+    </section>
+
+    <!-- Conqueror: locked -->
+    <section class="tk" aria-label="Conqueror Haki, locked" style="height: 468px">
+      <div style="height: 150px; position: relative; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, rgba(232,58,64,.25), rgba(232,58,64,0) 65%)">
+        <img src="/_blob/c235e3c317edae6a26aef4a3a7903495" alt="" style="width: 118px; filter: brightness(.25) drop-shadow(0 0 1px rgba(255,255,255,.6))">
+        <svg width="34" height="40" viewBox="0 0 12 14" style="position: absolute" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="#C9D6EC"></rect><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#C9D6EC" stroke-width="1.8" fill="none"></path></svg>
+      </div>
+      <div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+        <div style="display: flex; align-items: baseline; justify-content: space-between"><span class="lg" style="font-size: 26px; color: #8A98B0">CONQUEROR</span><span class="lg2" style="font-size: 18px; color: #8A98B0">LOCKED</span></div>
+        <div class="bar"><div style="width: 88%; height: 100%; background: linear-gradient(180deg,#FFE07A,#E89A1C)"></div></div>
+        <div class="row"><span style="color: #C9D6EC">Physical 22 / 25</span><span style="color: #FFD45C">3 levels</span></div>
+        <div style="height: 2px; background: rgba(255,255,255,.08)"></div>
+        <span class="cap">EVERY LEVEL</span>
+        <div class="row"><span>+5 Damage</span><span>+25 HP</span></div>
+        <p style="margin: 6px 0 0; font-size: 14px; font-weight: 700; line-height: 1.4; color: #A8B8D2">The rarest Haki. Unlocks when Physical reaches 25.</p>
+        <div style="flex: 1"></div>
+        <button disabled style="height: 48px; border-radius: 10px; border: 3px solid #060B16; background: #1A2A46; color: #6E82A6; font-size: 16px; font-weight: 900">PHYSICAL 25</button>
+      </div>
+    </section>
+  </div>
+
+  <div style="position: absolute; left: 0; bottom: 0"><dc-import name="Nav" active="train" hint-size="1280px,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#123;font:700 14px system-ui,sans-serif}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../../creatures.js"></script><script src="../../pix.js"></script>
+<script>
+// sheet.html?ids=a,b,c&cand=1&z=6&cols=3   draws the given kinds as the page's pixel art: big (z screen pixels per art pixel) on mid blue, and at the page's true size on deep navy
+var c_z, Q = new URLSearchParams(location.search), TN = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHICAL', 'SECRET'];
+function go() {
+  var ids = Q.get('ids') ? Q.get('ids').split(',') : CREATURES.list.filter(function (s) { return !s.kind; }).map(function (s) { return s.id; });
+  var Z = +(Q.get('z') || 6), cols = +(Q.get('cols') || 3), ph = +(Q.get('ph') || 0), cells = ids.map(function (id) {
+    var sp = CREATURES.by[id]; if (!sp) throw new Error('no kind ' + id);
+    var fr; if (Q.get('reveal')) { var bx = CREATURES.box(sp, 1.5), uT = Math.max(230, Math.min(sp.px * 2.1, 600)); uT = Math.min(uT, 640 / (bx.x1 - bx.x0), 300 / (bx.y1 - bx.y0)); var kp = Math.max(4, Math.min(8, Math.round(uT * 4 / sp.px))); fr = PIX.frames(sp, 'col', uT, 1.5, 0, kp); c_z = kp; } else fr = PIX.frames(sp, 'col', sp.px); var f = fr.f[Math.floor(ph * fr.f.length) % fr.f.length], f2 = fr.f[Math.floor((ph + .5) * fr.f.length) % fr.f.length], sil = PIX.frames(sp, 'sil', sp.px).f[0];
+    return { sp: sp, f: f, f2: f2, sil: sil, z: Q.get('reveal') ? c_z : Z }; });
+  var MW = +(Q.get('w') || 1900), bg = Q.get('bg') || '#2462A2', px = 12, py = 12, rowH = 0, pos = [];
+  cells.forEach(function (c) { var w = Math.max(c.f.width * c.z + 24, 250), h = c.f.height * c.z + 44; if (px + w > MW) { px = 12; py += rowH + 10; rowH = 0; } pos.push([px, py, w, h]); px += w + 10; rowH = Math.max(rowH, h); });
+  var cv = document.getElementById('c'); cv.width = MW; cv.height = py + rowH + 12; var x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = bg; x.fillRect(0, 0, cv.width, cv.height);
+  cells.forEach(function (c, i) { var p = pos[i];
+    x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(p[0], p[1], p[2], p[3]);
+    x.drawImage(c.f, p[0] + 12, p[1] + 34, c.f.width * c.z, c.f.height * c.z);
+    x.fillStyle = '#fff'; x.font = '700 13px system-ui'; x.fillText(c.sp.id + ' · ' + c.sp.name, p[0] + 6, p[1] + 14); x.font = '600 11px system-ui'; x.fillStyle = '#CFE0F4'; x.fillText(TN[c.sp.tier] + (c.sp.zone ? ' · zone ' + c.sp.zone : '') + ' · ' + c.sp.px + 'px', p[0] + 6, p[1] + 28);
+  });
+  document.title = 'ready';
+}
+if (Q.get('cand')) { var s = document.createElement('script'); s.src = (Q.get('cand') === '2' ? 'cand2.js?' : 'cand.js?') + Date.now(); s.onload = go; document.body.appendChild(s); } else go();
+</script></body></html>

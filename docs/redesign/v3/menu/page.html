@@ -1,0 +1,95 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.tile{transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}.tile:hover{transform:translateY(-5px) scale(1.04);filter:brightness(1.15)}.tile:active{transform:translateY(2px) scale(.96)}
+.tab{transition:transform .2s cubic-bezier(.2,1.7,.4,1),filter .16s}.tab:hover{transform:translateY(-6px) scale(1.08)}.tab:active{transform:translateY(2px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.3)}.soft:active{transform:scale(.94)}
+</style>
+</helmet>
+<div id="shell" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the page you are on (here: only its painting and its name). No 3D canvas on this board -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: cover; background-position: 50% 50%; {{bgA}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: cover; background-position: 50% 50%; {{bgB}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: linear-gradient(180deg, rgba(5,7,15,.55), rgba(5,7,15,.05) 30%, rgba(5,7,15,.15) 70%, rgba(5,7,15,.8)); pointer-events: none"></div>
+  <div style="position: absolute; left: 34px; top: 26px; pointer-events: none; {{pageStyle}}">
+    <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; font-weight: 700; color: #FFE7A0; text-shadow: 0 1px 6px #05060E">YOU ARE ON</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 64px; line-height: 1; letter-spacing: 2px; margin-top: 4px; color: #fff; -webkit-text-stroke: 6px #1A0F04; paint-order: stroke fill">{{pageName}}</div>
+    <div style="font-size: 15px; font-weight: 800; margin-top: 6px; color: #FFF3D0; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E">{{pageSub}}</div>
+  </div>
+
+  <!-- demo controls: these are for this board only, the game has no such buttons -->
+  <div style="position: absolute; left: 720px; top: 16px; display: flex; align-items: center; gap: 8px; z-index: 6">
+    <div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; color: #C9D6EC; text-shadow: 0 1px 6px #05060E">DEMO</div>
+    <div style="height: 30px; padding: 0 12px; border-radius: 9px; display: flex; align-items: center; background: rgba(40,26,4,.92); border: 1.5px solid rgba(255,196,64,.7); color: #FFE7A0; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700; white-space: nowrap">{{stageText}}</div>
+    <button class="soft" aria-label="Demo: start as a new player" onClick="{{demoNew}}" style="height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.9); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.5); font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700">NEW PLAYER</button>
+    <button class="soft" aria-label="Demo: the next step of the game" onClick="{{demoNext}}" style="height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.9); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.5); font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700">NEXT STEP</button>
+  </div>
+
+  <!-- the menu: the page behind dims; tap outside to close -->
+  <button aria-label="Close the menu" onClick="{{closeTap}}" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; padding: 0; background: rgba(3,5,12,.62); backdrop-filter: blur(7px); cursor: default; {{scrimStyle}}"></button>
+  <div style="position: absolute; left: 80px; top: 66px; width: 1120px; height: 524px; border-radius: 26px; box-sizing: border-box; background: linear-gradient(180deg, rgba(14,20,44,.97), rgba(7,10,26,.97)); border: 2px solid rgba(255,196,64,.55); box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 40px rgba(255,180,40,.12), inset 0 1px 0 rgba(255,255,255,.08); transform-origin: 50% 108%; {{sheetStyle}}">
+    <div style="position: absolute; left: 26px; top: 14px; font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1; letter-spacing: 2px; color: #FFE7A0">MENU</div>
+    <div style="position: absolute; left: 124px; top: 23px; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2.5px; font-weight: 700; color: #A9BBDB">{{menuSub}}</div>
+    <button class="soft" aria-label="Close the menu" onClick="{{closeTap}}" style="position: absolute; right: 16px; top: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.07); color: #C9D6EC; border: 1.5px solid rgba(160,185,230,.4); font-family: 'Luckiest Guy', cursive; font-size: 17px">X</button>
+
+    <!-- what wants you right now, the most important first -->
+    <div style="position: absolute; left: 26px; top: 52px; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; font-weight: 700; color: #FFC440">{{forTitle}}</div>
+    <sc-for list="{{foryou}}" as="f" hint-placeholder-count="3">
+      <button class="tile" aria-label="Go there" onClick="{{f.tap}}" style="position: absolute; top: 70px; width: 348px; height: 82px; border-radius: 16px; box-sizing: border-box; padding: 0; text-align: left; {{f.style}}">
+        <div style="position: absolute; left: 10px; top: 9px; width: 64px; height: 64px; background-repeat: no-repeat; background-size: 384px 192px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); {{f.icon}}"></div>
+        <div style="position: absolute; left: 86px; top: 14px; font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1; letter-spacing: 1px; color: #fff; white-space: nowrap">{{f.name}}</div>
+        <div style="position: absolute; left: 86px; top: 41px; width: 180px; font-size: 12.5px; font-weight: 800; line-height: 1.2; color: #FFE7A0">{{f.why}}</div>
+        <div style="position: absolute; right: 12px; top: 21px; width: 62px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 18px; letter-spacing: 1px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 2.5px solid #2A1406; box-shadow: 0 4px 0 #7A4A08">GO</div>
+      </button>
+    </sc-for>
+    <sc-if value="{{caughtUp}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 24px; top: 70px; width: 1072px; height: 82px; border-radius: 16px; box-sizing: border-box; background: rgba(123,240,164,.07); border: 1.5px solid rgba(123,240,164,.4); display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 22px; letter-spacing: 1px; color: #7BF0A4">{{caughtText}}</div>
+    </sc-if>
+
+    <!-- everything, in four plain groups -->
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="4"><div style="position: absolute; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; font-weight: 700; color: #A9BBDB; {{g.style}}">{{g.name}}</div></sc-for>
+    <sc-for list="{{tiles}}" as="t" hint-placeholder-count="12">
+      <button class="tile" aria-label="Open this page" onClick="{{t.tap}}" style="position: absolute; width: 168px; height: 118px; border-radius: 16px; box-sizing: border-box; padding: 0; {{t.style}}">
+        <div style="position: absolute; left: 0; right: 0; top: 0; pointer-events: none">
+          <div style="width: 68px; height: 68px; margin: 7px auto 0; background-repeat: no-repeat; background-size: 408px 204px; {{t.icon}}"></div>
+          <div style="font-family: 'Luckiest Guy', cursive; font-size: 16.5px; line-height: 1; letter-spacing: 1px; margin-top: 2px; white-space: nowrap; {{t.nameStyle}}">{{t.name}}</div>
+          <div style="font-size: 11px; font-weight: 800; margin-top: 4px; white-space: nowrap; {{t.lineStyle}}">{{t.line}}</div>
+        </div>
+        <div style="position: absolute; right: -7px; top: -8px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 14px; pointer-events: none; {{t.badgeStyle}}">{{t.badge}}</div>
+        <div style="position: absolute; left: 8px; top: 7px; height: 18px; min-width: 18px; padding: 0 4px; border-radius: 5px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 700; background: rgba(255,255,255,.08); border: 1px solid rgba(160,185,230,.35); color: #A9BBDB; pointer-events: none; {{t.keyStyle}}">{{t.key}}</div>
+        <div style="position: absolute; left: 50%; top: -13px; height: 24px; padding: 0 11px; border-radius: 12px; display: flex; align-items: center; font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: .6px; white-space: nowrap; pointer-events: none; {{t.tagStyle}}">{{t.tag}}</div>
+      </button>
+    </sc-for>
+    <div style="position: absolute; left: 26px; top: 488px; font-size: 11.5px; font-weight: 800; color: #8FA0C2">Press M for the menu, Esc to close it. On a phone: tap outside.</div>
+    <div style="position: absolute; right: 26px; top: 484px; display: flex; gap: 8px; align-items: center"><div style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2px; font-weight: 700; color: #6F7FA0">COMING</div><div style="height: 24px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; background: rgba(255,255,255,.04); border: 1px dashed rgba(160,185,230,.3); font-size: 11px; font-weight: 800; color: #6F7FA0">Achievements</div><div style="height: 24px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; background: rgba(255,255,255,.04); border: 1px dashed rgba(160,185,230,.3); font-size: 11px; font-weight: 800; color: #6F7FA0">Events</div></div>
+  </div>
+
+  <!-- the bar: six pages you use all the time, and the MENU in the middle -->
+  <div id="bar" style="position: absolute; left: 0; top: 632px; width: 1280px; height: 88px; background: linear-gradient(180deg, rgba(14,20,44,.98), rgba(5,7,18,.99)); border-top: 2px solid rgba(255,196,64,.45); box-shadow: 0 -10px 30px rgba(0,0,0,.5)"></div>
+  <sc-for list="{{bar}}" as="b" hint-placeholder-count="6">
+    <button class="tab" aria-label="Open this page" onClick="{{b.tap}}" style="position: absolute; top: 632px; width: 124px; height: 88px; border: 0; padding: 0; background: transparent; {{b.style}}">
+      <div style="position: absolute; left: 22px; top: 0; width: 80px; height: 4px; border-radius: 0 0 4px 4px; background: #FFC440; box-shadow: 0 0 14px #FFC440; {{b.topStyle}}"></div>
+      <div style="position: absolute; left: 34px; top: 8px; width: 56px; height: 56px; background-repeat: no-repeat; background-size: 336px 168px; pointer-events: none; {{b.icon}}"></div>
+      <div style="position: absolute; left: 0; right: 0; top: 66px; text-align: center; font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 2px; font-weight: 700; pointer-events: none; {{b.labelStyle}}">{{b.name}}</div>
+      <div style="position: absolute; left: 82px; top: 4px; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 13px; pointer-events: none; {{b.badgeStyle}}">{{b.badge}}</div>
+    </button>
+  </sc-for>
+  <button class="tab" aria-label="Open the menu" onClick="{{menuTap}}" style="position: absolute; left: 590px; top: 600px; width: 100px; height: 100px; border-radius: 50%; padding: 0; z-index: 5; {{menuStyle}}">
+    <div style="position: absolute; left: 31px; top: 20px; width: 38px; height: 38px; pointer-events: none; {{gridStyle}}">
+      <sc-for list="{{dots}}" as="q" hint-placeholder-count="9"><div style="position: absolute; width: 10px; height: 10px; border-radius: 3px; {{q.style}}"></div></sc-for>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 66px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 15px; letter-spacing: 1.5px; pointer-events: none; {{menuLabelStyle}}">{{menuLabel}}</div>
+    <div style="position: absolute; left: 70px; top: -4px; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 15px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 16px; pointer-events: none; {{menuBadgeStyle}}">{{menuBadge}}</div>
+  </button>
+
+  <!-- NEXT UP: the game points at the one thing to do now -->
+  <button class="soft" aria-label="Go to what is next" onClick="{{guideTap}}" style="position: absolute; height: 36px; padding: 0 16px; border-radius: 18px; border: 2.5px solid #2A1406; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 16px; letter-spacing: 1px; white-space: nowrap; box-shadow: 0 5px 0 #7A4A08, 0 0 22px rgba(255,180,40,.7); z-index: 5; {{guideStyle}}">{{guideText}}<div style="position: absolute; left: 50%; bottom: -13px; margin-left: -9px; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 11px solid #2A1406"></div></button>
+
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 240px; top: 486px; width: 800px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 22px; letter-spacing: 1px; color: #FFF3D0; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; pointer-events: none; z-index: 7">{{tipText}}</div>
+  </sc-if>
+</div>

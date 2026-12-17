@@ -1,0 +1,5 @@
+{"name":"seal 1 of path A: exhale vs surge vs double","snapMs":1870,"frames":113,"ok":true,"detail":["only=a&a=UUU: identical","only=a&a=DUU: identical"],"firstDifferenceAnyFrame":"1933 ms"}
+{"name":"seal 2 of path A: exhale vs surge vs double","snapMs":3890,"frames":234,"ok":true,"detail":["only=a&a=XXU: identical","only=a&a=XDU: identical"],"firstDifferenceAnyFrame":"3967 ms"}
+{"name":"seal 3 (LAST) of path A: surge->RARE vs exhale","snapMs":6850,"frames":411,"ok":true,"detail":["only=a&a=XUX: identical"],"firstDifferenceAnyFrame":"6917 ms"}
+{"name":"seal 1 of path B: double vs exhale vs surge","snapMs":1870,"frames":113,"ok":true,"detail":["only=b&b=XXXU: identical","only=b&b=UXXU: identical"],"firstDifferenceAnyFrame":"1883 ms"}
+{"name":"seal 4 (LAST) of path B: surge->EPIC vs exhale","snapMs":8200,"frames":492,"ok":true,"detail":["only=b&b=DXX: identical"],"firstDifferenceAnyFrame":"8200 ms"}

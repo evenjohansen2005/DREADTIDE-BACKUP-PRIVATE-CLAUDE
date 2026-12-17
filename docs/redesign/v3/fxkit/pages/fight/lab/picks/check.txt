@@ -1,0 +1,28 @@
+2026-12-15T09:36:14.490Z
+tab 1: 22 items shown, 0 left out, live previews 4
+tab 2: 19 items shown, 0 left out, live previews 4
+tab 3: 21 items shown, 0 left out, live previews 4
+tab 4: 20 items shown, 0 left out, live previews 4
+tab 5: 20 items shown, 0 left out, live previews 4
+picks: YOUR PICKS: 10
+DAMAGE NUMBERS (p1): 2. SIZE LADDER [ladder]
+DAMAGE NUMBERS (p1): 4. CARD SLAM [card]
+ENEMY ATTACKS (p3): 2. CLUB CRUSHER (ELITE) [club]
+ENEMY ATTACKS (p3): 4. SIGHTLINE SHOT [shot]
+DEFENCE: HEAL / DODGE / SHIELD (p4): 2. SHADOW STEP [vanish]
+DEFENCE: HEAL / DODGE / SHIELD (p4): 4. PARRY [parry]
+FINISHERS AND DEATHS (p5): 2. LANTERN SNUFF [lantern]
+FINISHERS AND DEATHS (p5): 4. SMOKE FAN [smokefan]
+STATUS WORDS (p10): 2. WILDFIRE: BURN SPREADS [wildfire]
+STATUS WORDS (p10): 4. OIL + FIRE = BLAZE [blaze]
+fps with 4 live previews (tab 1, headless): page 61, in each iframe 120/120/120/120, live 4
+ERRORS page=0 console=0 failed=0 frameErrors=0 laneErrors=0
+{
+ "E": {
+  "page": [],
+  "console": [],
+  "failed": []
+ },
+ "fe": [],
+ "le": []
+}

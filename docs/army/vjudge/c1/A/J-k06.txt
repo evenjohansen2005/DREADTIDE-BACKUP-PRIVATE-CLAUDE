@@ -1,0 +1,11 @@
+A06 | 1.1 | 4 | 3 | 3 | N | N | N | 0.0-0.3 red door glows with fighter silhouettes | 0.4-2.8 same door with a 7 and the same text, nothing moves | -
+A07 | 1.7 | 3 | 4 | 4 | N | N | N | 3.7 green fire shots fly at the camera | 0.0-1.6 gray ship sits still, only the text changes | why is the boss not moving lol
+A08 | 6.0 | 3 | 6 | 5 | N | N | N | 3.7 the giant eye opens and stares right at you | 0.0-0.9 static fish with text, nothing moves | please stop looking at me lol
+A09 | END | 8 | 7 | 7 | Y | Y | Y | 0.0-1.0 the luck number rushes up faster and faster | 7.2-8.8 Dread Tide logo sits there with coming soon | how is the luck number that high
+A01 | 2.5 | 5 | 5 | 5 | N | N | N | 5.0-5.9 whale rises out of the water, TOO LATE with glass shatter | 0.5-2.0 same text repeats, the eye just sits there | whale, too late for what
+A02 | 1.5 | 5 | 4 | 5 | N | N | N | 5.0-5.9 whale rises out of the water with TOO LATE | 0.4-2.9 same text repeats, the whale barely moves | why is the whale not moving
+A03 | 1.0 | 4 | 4 | 4 | N | N | N | 4.9-5.9 giant whale tail rises next to the moon | 0.0-1.5 dim moon and text, nothing happens | -
+A04 | 0.9 | 2 | 3 | 4 | N | N | N | 6.8-7.8 wall of green skull crew faces fills the screen | 0.0-2.0 dark ship and the same text, far too slow | creepy ghost ship lol
+A05 | 1.1 | 4 | 3 | 3 | N | N | N | 0.0-0.3 red door glows with fighter silhouettes | 0.4-2.8 same door with a 7 and the same text, nothing moves | -
+TOP | A09 | the luck number rush and the chest reveal feel like a real game
+FIX | A09 | Cut the logo to one second and show real fighting or fruit gameplay early.

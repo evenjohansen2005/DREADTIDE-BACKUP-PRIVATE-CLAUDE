@@ -1,0 +1,214 @@
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.96)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.25)}.soft:active{transform:scale(.97)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+.glass{position:absolute;box-sizing:border-box;border-radius:18px;background:linear-gradient(180deg,rgba(13,20,44,.90),rgba(6,10,24,.94));border:1px solid rgba(255,214,130,.30);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.cap{font-family:Michroma,sans-serif;font-size:8.5px;letter-spacing:2.6px;font-weight:700;color:#E9C46A;white-space:nowrap}
+.num{font-family:'Luckiest Guy',cursive;line-height:1;white-space:nowrap}
+.say{font-size:12.5px;font-weight:700;line-height:1.35;color:#C9D6EC}
+.oct{position:absolute;clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%)}
+.gl{position:absolute;inset:19%;background-size:contain;background-repeat:no-repeat;background-position:center}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the room is only atmosphere: the page is your avatar, four sockets and the numbers. No 3D canvas on this board -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: cover; background-position: center; filter: brightness(2.1) saturate(1.55); {{bgStyle}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: radial-gradient(ellipse 620px 460px at 50% 52%, rgba(5,7,15,0), rgba(5,7,15,.5) 88%); pointer-events: none"></div>
+
+  <!-- WHAT I WEAR: you, and the four pieces wired to where they sit -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; {{wearStyle}}">
+    <div style="position: absolute; left: 470px; top: 150px; width: 340px; height: 440px; border-radius: 50%; background: radial-gradient(ellipse, rgba(120,220,255,.22), rgba(120,220,255,0) 68%); mix-blend-mode: screen; pointer-events: none"></div>
+    <div style="position: absolute; left: 420px; top: 170px; width: 440px; height: 440px; border-radius: 50%; box-sizing: border-box; border: 1px solid rgba(255,214,130,.22); pointer-events: none"></div>
+    <div style="position: absolute; left: 446px; top: 196px; width: 388px; height: 388px; border-radius: 50%; box-sizing: border-box; border: 1.5px dashed rgba(255,214,130,.30); pointer-events: none; {{ringStyle}}"></div>
+    <div style="position: absolute; left: 560px; top: 84px; width: 160px; height: 500px; background: linear-gradient(180deg, rgba(150,230,255,.20), rgba(150,230,255,0)); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); mix-blend-mode: screen; pointer-events: none"></div>
+    <div style="position: absolute; left: 470px; top: 532px; width: 340px; height: 62px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgba(255,214,130,.75); box-shadow: 0 0 22px rgba(255,196,64,.45), inset 0 0 26px rgba(255,196,64,.25); background: radial-gradient(ellipse, rgba(255,214,130,.20), rgba(255,214,130,0) 70%); pointer-events: none"></div>
+    <div style="position: absolute; left: 500px; top: 540px; width: 280px; height: 46px; border-radius: 50%; box-sizing: border-box; border: 1px dashed rgba(255,214,130,.55); pointer-events: none"></div>
+    <sc-for list="{{rips}}" as="rp" hint-placeholder-count="2"><div style="position: absolute; border-radius: 50%; box-sizing: border-box; pointer-events: none; {{rp.style}}"></div></sc-for>
+    <div style="position: absolute; background-repeat: no-repeat; pointer-events: none; {{meStyle}}"></div>
+    <div style="position: absolute; left: 520px; width: 240px; height: 30px; border-radius: 50%; box-sizing: border-box; border-top: 2px solid rgba(140,230,255,.9); box-shadow: 0 -6px 16px rgba(120,220,255,.5); pointer-events: none; {{scanStyle}}"></div>
+    <sc-for list="{{wires}}" as="wr" hint-placeholder-count="4">
+      <div style="position: absolute; height: 0; transform-origin: 0 50%; pointer-events: none; {{wr.line}}"></div>
+      <div style="position: absolute; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; {{wr.dot}}"></div>
+    </sc-for>
+    <sc-for list="{{sockets}}" as="so" hint-placeholder-count="4">
+      <button class="soft" aria-label="Choose this slot" onClick="{{so.tap}}" style="position: absolute; border: 0; padding: 0; background: transparent; color: #EEF2F8; {{so.box}}">
+        <div style="position: absolute; left: 35px; top: 24px; width: 100px; height: 100px; {{so.pop}}">
+          <div style="position: absolute; inset: -24%; border-radius: 50%; {{so.glow}}"></div>
+          <div class="oct" style="inset: 0; {{so.plate}}"></div>
+          <div class="oct" style="inset: 7%; {{so.inner}}"></div>
+          <div class="gl" style="{{so.glyph}}"></div>
+          <div class="oct" style="inset: 0; mix-blend-mode: screen; {{so.shine}}"></div>
+        </div>
+        <div style="position: absolute; left: 0; top: 132px; width: 170px; text-align: center">
+          <div class="cap" style="{{so.capStyle}}">{{so.cap}}</div>
+          <div class="num" style="font-size: 14px; letter-spacing: .5px; margin-top: 5px; white-space: normal; line-height: 1.12; {{so.nameStyle}}">{{so.name}}</div>
+          <div style="font-size: 12.5px; font-weight: 900; margin-top: 4px; white-space: nowrap; {{so.bonusStyle}}">{{so.bonus}}</div>
+        </div>
+        <div class="num" style="position: absolute; left: 0; top: 0; width: 170px; text-align: center; pointer-events: none; {{so.tagStyle}}"><span style="display: inline-block; height: 20px; line-height: 21px; padding: 0 9px; border-radius: 10px; font-size: 11px; letter-spacing: .5px; background: #FFC440; color: #2A1406; border: 2px solid #2A1406; box-shadow: 0 0 12px rgba(255,196,64,.8)">{{so.tag}}</span></div>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- GEAR SHOP: today's six, and the one you are looking at -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; {{shopStyle}}">
+    <div class="cap" style="position: absolute; left: 300px; top: 100px; font-size: 9px">TODAY'S SIX</div>
+    <sc-for list="{{wares}}" as="wa" hint-placeholder-count="6">
+      <button class="soft" aria-label="Look at this piece" onClick="{{wa.tap}}" style="position: absolute; top: 110px; width: 106px; height: 240px; border: 0; background: transparent; padding: 0; color: #EEF2F8; {{wa.box}}">
+        <div style="position: absolute; left: 0; right: 0; top: 12px; bottom: 0; border-radius: 14px; box-sizing: border-box; {{wa.card}}"></div>
+        <div style="position: absolute; left: 10px; top: 28px; width: 86px; height: 86px; {{wa.pop}}">
+          <div style="position: absolute; inset: -22%; border-radius: 50%; {{wa.glow}}"></div>
+          <div class="oct" style="inset: 0; {{wa.plate}}"></div>
+          <div class="oct" style="inset: 7%; {{wa.inner}}"></div>
+          <div class="gl" style="{{wa.glyph}}"></div>
+          <div class="oct" style="inset: 0; mix-blend-mode: screen; {{wa.shine}}"></div>
+        </div>
+        <div style="position: absolute; left: 4px; top: 122px; width: 98px; text-align: center">
+          <div class="cap" style="font-size: 6.5px; letter-spacing: 1.6px; {{wa.rarStyle}}">{{wa.rar}}</div>
+          <div class="num" style="font-size: 12.5px; letter-spacing: .4px; margin-top: 5px; white-space: normal; line-height: 1.12; color: #fff">{{wa.name}}</div>
+          <div style="font-size: 11.5px; font-weight: 900; margin-top: 4px; white-space: nowrap; line-height: 1.25; color: #FFE7A0">{{wa.bonusA}}</div>
+          <div style="font-size: 11.5px; font-weight: 900; white-space: nowrap; line-height: 1.25; color: #FFE7A0">{{wa.bonusB}}</div>
+        </div>
+        <div class="num" style="position: absolute; left: 8px; right: 8px; bottom: 10px; height: 24px; line-height: 25px; border-radius: 12px; font-size: 12.5px; letter-spacing: .5px; text-align: center; {{wa.priceStyle}}">{{wa.price}}</div>
+        <div class="num" style="position: absolute; left: 0; right: 0; top: 2px; text-align: center; pointer-events: none; {{wa.flagStyle}}"><span style="display: inline-block; height: 19px; line-height: 20px; padding: 0 8px; border-radius: 10px; font-size: 10px; letter-spacing: .5px; background: #7BF0A4; color: #06281A; border: 2px solid #06281A">BETTER</span></div>
+      </button>
+    </sc-for>
+    <div class="glass" style="left: 300px; top: 372px; width: 680px; height: 270px">
+      <div style="position: absolute; left: 34px; top: 60px; width: 150px; height: 150px; {{lookPop}}">
+        <div style="position: absolute; inset: -24%; border-radius: 50%; {{lkGlow}}"></div>
+        <div class="oct" style="inset: 0; {{lkPlate}}"></div>
+        <div class="oct" style="inset: 7%; {{lkInner}}"></div>
+        <div class="gl" style="{{lkGlyph}}"></div>
+        <div class="oct" style="inset: 0; mix-blend-mode: screen; {{lkShine}}"></div>
+      </div>
+      <div style="position: absolute; left: 216px; top: 30px; width: 440px">
+        <div class="cap" style="font-size: 9px; {{lookRarStyle}}">{{lookRar}}</div>
+        <div class="num" style="font-size: 27px; letter-spacing: 1px; margin-top: 8px; color: #fff">{{lookName}}</div>
+        <div class="num" style="font-size: 19px; letter-spacing: .6px; margin-top: 8px; color: #FFE7A0">{{lookBonus}}</div>
+        <div class="say" style="margin-top: 12px; font-size: 14px; color: #FFF3D0">{{lookSay}}</div>
+        <div class="say" style="margin-top: 5px; {{lookYouStyle}}">{{lookYou}}</div>
+      </div>
+      <div style="position: absolute; left: 500px; top: 186px; width: 168px">
+        <div class="cap" style="color: #A9BBDB">IF YOU WEAR IT</div>
+        <div class="num" style="font-size: 14px; letter-spacing: .4px; margin-top: 8px; {{ifHitStyle}}">{{ifHit}}</div>
+        <div class="num" style="font-size: 14px; letter-spacing: .4px; margin-top: 6px; {{ifHealthStyle}}">{{ifHealth}}</div>
+      </div>
+      <button class="buy" aria-label="Buy this piece, or put it on" onClick="{{buyTap}}" style="position: absolute; left: 216px; top: 188px; width: 260px; height: 58px; border-radius: 16px; padding: 0; {{buyStyle}}">
+        <div class="num" style="font-size: 22px; letter-spacing: 1px">{{buyText}}</div>
+        <div class="cap" style="font-size: 7.5px; margin-top: 5px; {{buySubStyle}}">{{buySub}}</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- the page's name, the two tabs, your money -->
+  <div style="position: absolute; left: 26px; top: 14px; pointer-events: none">
+    <div class="cap" style="font-size: 9px; letter-spacing: 3px">FOUR PIECES, WORN AT ONCE</div>
+    <div class="num" style="font-size: 34px; letter-spacing: 2px; margin-top: 3px; color: #FFC440; text-shadow: 0 3px 0 #3A2206, 0 0 22px rgba(255,180,50,.35)">GEAR</div>
+  </div>
+  <sc-for list="{{pages}}" as="pg" hint-placeholder-count="2">
+    <button class="soft" aria-label="Switch page" onClick="{{pg.tap}}" style="position: absolute; top: 22px; height: 50px; border-radius: 14px; padding: 0; z-index: 4; {{pg.style}}">
+      <div class="num" style="font-size: 19px; letter-spacing: 1px">{{pg.name}}</div>
+      <div class="cap" style="font-size: 7px; margin-top: 4px; {{pg.subStyle}}">{{pg.sub}}</div>
+    </button>
+  </sc-for>
+  <div style="position: absolute; left: 1010px; top: 24px; width: 250px; height: 46px; box-sizing: border-box; border-radius: 23px; background: rgba(8,12,28,.92); border: 1px solid rgba(255,214,130,.45)">
+    <div style="position: absolute; left: 9px; top: 7px; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 30%, #FFF3C4, #FFC440 45%, #A86C08); border: 2px solid #3A2206"></div>
+    <div class="num" style="position: absolute; left: 50px; top: 8px; font-size: 21px; letter-spacing: .6px; color: #FFE7A0; transform-origin: 0 50%; {{beliStyle}}">{{beliText}}</div>
+    <div class="cap" style="position: absolute; left: 51px; top: 31px; font-size: 6.5px; color: #A9BBDB">BELI</div>
+  </div>
+
+  <!-- left: what the four pieces do, in your numbers -->
+  <div class="glass" style="left: 20px; top: 84px; width: 250px; height: 566px">
+    <div class="cap" style="position: absolute; left: 16px; top: 14px">WHAT YOUR GEAR DOES</div>
+    <sc-for list="{{stats}}" as="st" hint-placeholder-count="2">
+      <div style="position: absolute; left: 12px; width: 226px; height: 78px; box-sizing: border-box; border-radius: 13px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,214,130,.22); {{st.box}}">
+        <div class="cap" style="position: absolute; left: 12px; top: 10px; color: #A9BBDB">{{st.cap}}</div>
+        <div class="num" style="position: absolute; left: 12px; top: 27px; font-size: 27px; letter-spacing: .6px; transform-origin: 0 50%; {{st.numStyle}}">{{st.num}}</div>
+        <div class="num" style="position: absolute; right: 12px; top: 31px; font-size: 16px; letter-spacing: .5px; color: #7BF0A4; {{st.upStyle}}">{{st.up}}</div>
+        <div style="position: absolute; left: 12px; top: 56px; font-size: 11px; font-weight: 800; white-space: nowrap; color: #A9BBDB">{{st.say}}</div>
+      </div>
+    </sc-for>
+    <button class="buy" aria-label="Put on the best piece you own in every slot" onClick="{{bestTap}}" style="position: absolute; left: 12px; top: 212px; width: 226px; height: 60px; border-radius: 16px; padding: 0; {{bestStyle}}">
+      <div class="num" style="font-size: 20px; letter-spacing: 1px">{{bestText}}</div>
+      <div class="cap" style="font-size: 7.5px; margin-top: 5px; {{bestSubStyle}}">{{bestSub}}</div>
+    </button>
+    <div class="cap" style="position: absolute; left: 16px; top: 296px">FOUND SO FAR</div>
+    <div class="num" style="position: absolute; left: 16px; top: 314px; font-size: 26px; letter-spacing: .6px; color: #fff">{{foundText}}</div>
+    <div class="cap" style="position: absolute; left: 16px; top: 345px; font-size: 7px; color: #A9BBDB">{{foundSub}}</div>
+    <div style="position: absolute; left: 16px; top: 362px; width: 218px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.10); overflow: hidden"><div style="height: 100%; border-radius: 4px; background: linear-gradient(90deg,#B8860B,#FFE27A); {{foundBar}}"></div></div>
+    <sc-for list="{{sources}}" as="sr" hint-placeholder-count="4">
+      <div style="position: absolute; left: 16px; width: 218px; height: 36px; {{sr.box}}">
+        <div style="position: absolute; left: 0; top: 0; font-size: 12px; font-weight: 800; white-space: nowrap; color: #EEF2F8">{{sr.name}}</div>
+        <div class="num" style="position: absolute; right: 0; top: 1px; font-size: 12.5px; color: #FFE7A0">{{sr.count}}</div>
+        <div style="position: absolute; left: 0; top: 20px; width: 218px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.10); overflow: hidden"><div style="height: 100%; background: #5AB4FF; {{sr.bar}}"></div></div>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- right: the slot you tapped (or, in the shop, when the stock changes) -->
+  <div class="glass" style="left: 1010px; top: 84px; width: 250px; height: 566px">
+    <div style="position: absolute; inset: 0; {{slotStyle}}">
+      <div class="cap" style="position: absolute; left: 16px; top: 14px">THE SLOT YOU TAPPED</div>
+      <div class="num" style="position: absolute; left: 16px; top: 31px; font-size: 25px; letter-spacing: 1px; color: #fff">{{slotName}}</div>
+      <button class="soft cap" aria-label="Take this piece off" onClick="{{offTap}}" style="position: absolute; right: 12px; top: 32px; height: 24px; padding: 0 10px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,214,130,.4); font-size: 7.5px; color: #FFE7A0; {{offStyle}}">TAKE OFF</button>
+      <div class="cap" style="position: absolute; left: 16px; top: 70px; color: #A9BBDB">{{ownCap}}</div>
+      <sc-for list="{{own}}" as="ow" hint-placeholder-count="4">
+        <button class="soft" aria-label="Wear this piece" onClick="{{ow.tap}}" style="position: absolute; left: 10px; width: 230px; height: 54px; border-radius: 12px; padding: 0; text-align: left; color: #EEF2F8; {{ow.box}}">
+          <div style="position: absolute; left: 8px; top: 7px; width: 40px; height: 40px">
+            <div class="oct" style="inset: 0; {{ow.plate}}"></div>
+            <div class="oct" style="inset: 8%; {{ow.inner}}"></div>
+            <div class="gl" style="{{ow.glyph}}"></div>
+          </div>
+          <div style="position: absolute; left: 56px; top: 9px; width: 168px">
+            <div class="num" style="letter-spacing: .4px; white-space: nowrap; height: 14px; line-height: 14px; color: #fff; {{ow.nameStyle}}">{{ow.name}}</div>
+            <div style="font-size: 11px; font-weight: 900; margin-top: 7px; white-space: nowrap; {{ow.bonusStyle}}">{{ow.bonus}}</div>
+          </div>
+          <div class="num" style="position: absolute; right: 7px; top: 6px; height: 18px; line-height: 19px; padding: 0 7px; border-radius: 9px; font-size: 10px; letter-spacing: .5px; {{ow.tagStyle}}">{{ow.tag}}</div>
+        </button>
+      </sc-for>
+      <div class="say" style="position: absolute; left: 16px; top: 92px; width: 218px; {{noneStyle}}">Nothing for this slot yet. The list below says where the nearest one is.</div>
+      <div class="cap" style="position: absolute; left: 16px; color: #A9BBDB; {{nextCapStyle}}">BEST YOU CAN GET NOW</div>
+      <sc-for list="{{next}}" as="nx" hint-placeholder-count="2">
+        <button class="soft" aria-label="Where to get this piece" onClick="{{nx.tap}}" style="position: absolute; left: 10px; width: 230px; height: 70px; border-radius: 12px; padding: 0; text-align: left; color: #EEF2F8; background: rgba(255,255,255,.03); border: 1px dashed rgba(255,214,130,.35); {{nx.box}}">
+          <div style="position: absolute; left: 8px; top: 9px; width: 40px; height: 40px; opacity: .8">
+            <div class="oct" style="inset: 0; {{nx.plate}}"></div>
+            <div class="oct" style="inset: 8%; {{nx.inner}}"></div>
+            <div class="gl" style="{{nx.glyph}}"></div>
+          </div>
+          <div style="position: absolute; left: 56px; top: 8px; width: 166px">
+            <div class="num" style="font-size: 12px; letter-spacing: .4px; white-space: normal; line-height: 1.1; color: #fff">{{nx.name}}</div>
+            <div style="font-size: 11px; font-weight: 900; margin-top: 3px; white-space: nowrap; color: #7BF0A4">{{nx.bonus}}</div>
+            <div style="font-size: 10.5px; font-weight: 800; margin-top: 2px; white-space: nowrap; {{nx.whereStyle}}">{{nx.where}}</div>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="position: absolute; inset: 0; {{stockStyle}}">
+      <div class="cap" style="position: absolute; left: 16px; top: 14px">NEW STOCK IN</div>
+      <div class="num" style="position: absolute; left: 16px; top: 32px; font-size: 44px; letter-spacing: 1px; color: #FFE7A0; text-shadow: 0 3px 0 #3A2206">{{stockClock}}</div>
+      <div style="position: absolute; left: 16px; top: 84px; width: 218px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.10); overflow: hidden"><div style="height: 100%; background: linear-gradient(90deg,#B8860B,#FFE27A); {{stockBar}}"></div></div>
+      <div class="say" style="position: absolute; left: 16px; top: 104px; width: 218px">Six pieces at a time. The shelf is cleared and filled again every five minutes, for free.</div>
+      <button class="soft" aria-label="Pay for new stock right now" onClick="{{restockTap}}" style="position: absolute; left: 12px; top: 184px; width: 226px; height: 58px; border-radius: 14px; padding: 0; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,214,130,.55); color: #FFE7A0; {{restockStyle}}">
+        <div class="num" style="font-size: 18px; letter-spacing: 1px">{{restockText}}</div>
+        <div class="cap" style="font-size: 7.5px; margin-top: 5px; color: #C9D6EC">{{restockSub}}</div>
+      </button>
+      <div class="cap" style="position: absolute; left: 16px; top: 270px">WHAT CAN TURN UP</div>
+      <sc-for list="{{gates}}" as="gt" hint-placeholder-count="6">
+        <div style="position: absolute; left: 16px; width: 218px; height: 26px; {{gt.box}}">
+          <div style="position: absolute; left: 0; top: 5px; width: 14px; height: 14px; clip-path: polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%); {{gt.pip}}"></div>
+          <div class="num" style="position: absolute; left: 24px; top: 6px; font-size: 12.5px; letter-spacing: .5px; {{gt.nameStyle}}">{{gt.name}}</div>
+          <div class="num" style="position: absolute; right: 0; top: 7px; font-size: 11.5px; {{gt.priceStyle}}">{{gt.price}}</div>
+        </div>
+      </sc-for>
+      <div class="say" style="position: absolute; left: 16px; top: 462px; width: 218px">{{gateSay}}</div>
+    </div>
+  </div>
+
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 78px; width: 1280px; text-align: center; pointer-events: none; z-index: 7"><span style="display: inline-block; padding: 7px 16px; border-radius: 16px; font-size: 13.5px; font-weight: 800; color: #FFF3D0; background: rgba(5,7,15,.94); border: 1px solid rgba(255,214,130,.5)">{{tipText}}</span></div>
+  </sc-if>

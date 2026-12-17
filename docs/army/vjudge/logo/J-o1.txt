@@ -1,0 +1,4 @@
+X1 | 8 | Y | Y | Y | Ominous eye, ownable icon, real brand
+X2 | 6 | Y | Y | N | Bright, generic; anchor-T is overused trope
+PICK | X1 | The slit eye is an icon you can license; it matches the name "Dread".
+FIX | X1 | Show the D's left stroke; the tentacle hides it, so it reads "?READ".

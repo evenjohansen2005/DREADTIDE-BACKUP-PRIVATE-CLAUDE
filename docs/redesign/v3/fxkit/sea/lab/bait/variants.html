@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#02040C}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#060A1C url(../log/bg.png) 0 0/1280px 720px;font-family:'Jersey 25',sans-serif;color:#fff;font-size:24px;line-height:1;letter-spacing:1px}
+#stage *{box-sizing:border-box}canvas{image-rendering:pixelated;display:block;flex:none}
+.dim{position:absolute;inset:0;background:rgba(2,4,12,.8)}
+.fr{border:18px solid transparent;border-image:var(--s) 6 fill / 18px;image-rendering:pixelated;position:relative}.fr>.in{position:absolute;inset:-18px}
+.abs{position:absolute}.c{display:flex;align-items:center;justify-content:center}.nw{white-space:nowrap}
+.ol{text-shadow:3px 0 #0A1024,-3px 0 #0A1024,0 3px #0A1024,0 -3px #0A1024,3px 3px #0A1024,-3px 3px #0A1024,3px -3px #0A1024,-3px -3px #0A1024,0 6px #0A1024}
+.ol2{text-shadow:2px 0 #0A1024,-2px 0 #0A1024,0 2px #0A1024,0 -2px #0A1024,2px 2px #0A1024,-2px 2px #0A1024,2px -2px #0A1024,-2px -2px #0A1024,0 4px #0A1024}
+.grey{color:#A9BBDB}.dimt{color:#5E6E98}.pe{color:#BFEFFF}.lab{position:absolute;left:8px;top:6px;font-size:22px;background:#FFC440;color:#0A1024;padding:2px 8px;z-index:9}
+</style></head><body><div id="stage"><div class="dim"></div></div>
+<script src="../../bait.js"></script><script src="variants.js"></script>
+<script>var v=(/[?&]v=(\w)/.exec(location.search)||[0,'A'])[1];document.fonts.ready.then(function(){V[v](document.getElementById('stage'));var l=document.createElement('div');l.className='lab';l.textContent=v+': '+V.names[v];document.getElementById('stage').appendChild(l);window.READY=1});</script></body></html>

@@ -1,0 +1,9 @@
+B01 videos/loop/c1/E5/black-hole.mp4
+B02 videos/loop/c1/E5/black-hole-v2.mp4
+B03 videos/loop/c1/E5/knows-my-name.mp4
+B04 videos/loop/c1/E12/small-black-hole.mp4
+B05 videos/squad/ed2/ep1-chest-never-stops.mp4
+B06 videos/loop/c1/E9/skyfire-99999.mp4
+B07 videos/loop/c1/E9/ten-skills-one-turn.mp4
+B08 videos/loop/c2/S3/ep2-outro.mp4
+B09 videos/loop/c0/02-the-sea-gave-me.mp4

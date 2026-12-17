@@ -1,0 +1,100 @@
+G14-03 | 5 | Y | big number, no drop
+G03-35 | 6 | Y | luck eight, my life
+G16-31 | 5 | N | slow setup, no payoff
+G19-09 | 7 | Y | Sea King, the rare one
+G14-48 | 4 | N | three things, confusing
+G03-48 | 6 | Y | calamity attempts, real hope
+G20-40 | 3 | N | stale testing format
+G17-38 | 4 | N | boss idle, boring
+G04-41 | 2 | N | logo, nothing to grab
+G19-40 | 4 | N | captain face, no loot
+G15-27 | 4 | N | weight guess, not a drop
+G08-03 | 6 | Y | weapon tier, my list
+G18-14 | 6 | N | secret initials, subtle
+G14-22 | 5 | N | rod versus, meh
+G12-26 | 3 | N | stamp ASMR, nothing
+G02-17 | 5 | Y | absurd leg, no drop
+G02-31 | 5 | Y | big face image, slow
+G07-35 | 5 | N | door tease, anticlimax
+G05-36 | 4 | N | lantern count, slow
+G19-21 | 5 | Y | creepy slow blink
+G14-45 | 3 | N | logo sinks, dull
+G11-33 | 4 | N | meme, cringe edge
+G18-45 | 5 | N | map hunt, unclear
+G10-27 | 7 | Y | pearl secret, my kind
+G07-13 | 5 | N | rating, no hook
+G15-10 | 6 | N | cannot afford, relatable
+G19-18 | 7 | Y | 1.5x pays, I'd sit
+G19-45 | 4 | N | talking bubble, odd
+G11-10 | 6 | N | sandwich caught Kraken, funny
+G13-46 | 5 | N | whale joke, meh
+G08-19 | 3 | N | boarders, no loot
+G01-23 | 7 | Y | coins ticking, want it
+G18-01 | 4 | N | duck leak, confusing
+G20-06 | 7 | Y | chest climb, rarity hope
+G05-22 | 5 | N | bait tutorial, flat
+G15-37 | 6 | Y | luck asked, interactive
+G16-48 | 5 | N | calamity unfair, stale
+G12-01 | 6 | Y | chest lid slam, gold
+G17-11 | 5 | N | ruby drop, busy
+G10-21 | 5 | N | bait quest, flat
+G12-31 | 4 | N | mood only
+G17-15 | 5 | N | atoll chest, slow
+G13-34 | 6 | Y | damage numbers, fight
+G03-50 | 7 | Y | 26 million luck, decide
+G16-34 | 5 | Y | tentacle reef, cool
+G04-45 | 6 | Y | every weapon fast
+G15-11 | 6 | Y | perfect hook, tension
+G07-34 | 7 | Y | ruby in calm, climb
+G03-34 | 6 | Y | luck in crack, odd
+G13-33 | 5 | N | bubble test, unclear
+G13-50 | 3 | N | lore testing, boring
+G03-30 | 6 | Y | rods by luck number
+G14-47 | 7 | Y | calamity vortex, fish fly
+G08-34 | 8 | Y | five chests, Kraken black
+G09-26 | 3 | N | cracked screen, no
+G11-37 | 4 | N | quest in crate, meme
+G16-20 | 4 | N | crab joke, random
+G05-43 | 6 | Y | guess the damage
+G04-11 | 8 | Y | rainbow fish is real
+G12-25 | 3 | N | bell loop, nothing
+G01-15 | 5 | Y | pearl dry, mild
+G02-43 | 5 | N | tea shelf, random
+G10-15 | 5 | N | hollow challenge
+G09-14 | 5 | Y | before and after grind
+G20-42 | 6 | Y | pull or let go
+G01-29 | 4 | N | nothing shown
+G18-37 | 5 | N | oil trail, slow
+G16-49 | 4 | N | glitch fish, confusing
+G15-36 | 6 | Y | weapon wheel, F to S
+G13-18 | 6 | Y | lantern face reveal
+G19-22 | 4 | N | face stares, quiet
+G18-02 | 6 | Y | secret stage, eye
+G20-33 | 4 | N | cringe Kraken brother
+G03-20 | 9 | Y | eleven mythicals in a row
+G20-32 | 4 | N | oath, no visual
+G04-43 | 4 | N | lantern snuff, dark
+G03-29 | 7 | Y | dice chest, pick side
+G09-16 | 5 | N | happy fish, mild
+G11-05 | 4 | N | stale testing hook
+G19-50 | 6 | Y | chest floats, laugh
+G18-22 | 6 | Y | pearl refund, mystery
+G18-03 | 5 | Y | trench rule, ominous
+G14-01 | 7 | Y | 52 boarders, POV
+G04-07 | 5 | N | rate, no visual
+G17-45 | 5 | N | eye opens, flat
+G02-37 | 5 | N | lure speedrun, dave
+G09-13 | 5 | N | fake-out, meh
+G10-06 | 6 | Y | junk or Trench fish
+G16-46 | 3 | N | stale testing, bug
+G05-03 | 7 | Y | red eye, creepy POV
+G05-35 | 6 | Y | coral rod in wreck
+G06-36 | 3 | N | please joke, not clear
+G17-10 | 6 | Y | junk to golden bubble
+G18-27 | 4 | N | negative pearls, dull
+G12-32 | 7 | Y | pearl reveal, glowing
+G11-47 | 4 | N | talk, unclear
+G07-49 | 5 | N | fight vs fish, meh
+G15-30 | 7 | Y | mythical flash, pause
+G06-37 | 6 | Y | weapon flashes, fast
+G11-18 | 6 | Y | chest drops hammer

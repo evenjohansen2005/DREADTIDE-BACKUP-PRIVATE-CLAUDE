@@ -1,0 +1,11 @@
+SLICE 39: skill labs: skill + spectacle + wild part 1
+
+PICTURES (open every one with the Read tool):
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/closeup.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_1.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_2.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_3.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_4.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_5.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concept_6.png
+/home/user/Ny mappe/docs/redesign/v3/fxkit/pages/fight/lab/skill/concepts.png

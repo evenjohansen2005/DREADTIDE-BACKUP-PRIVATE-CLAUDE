@@ -1,0 +1,50 @@
+JUDGE o2 | persona: close friend of the developer (he made these and is showing me) | context: SOME (small team, 2D pixel pirate game for Roblox, not out yet)
+Order watched: D06 D07 D08 D09 D01 D02 D03 D04 D05
+
+D06 (fish that looks back, 11.7 s)
+Works: replying to a comment is a smart format, and going fish, then crate, then chest, then a loose eyeball on the floor is a fun way to build it up. The eyeball rolling around at 5.5 is the funniest picture in the video.
+Doesn't: the fish hangs there almost still from 0.5 to 2.4, and the "it looks back" payoff at 3.5 is a half-shut eye you can barely see. Nothing in it says "this is a game you play". Then the DREAD TIDE logo sits there for 4.45 s (7.25-11.7), nearly 40% of the video.
+Lost me at 1.5 (fish just hanging with sparkles). If I'd stayed, I'd be gone at 7.5 on the logo.
+
+D07 (black hole, 10.6 s)
+Works: the ring pulse at 0.0-0.2 actually moves, and "not for long" is a good line.
+Doesn't: you say "you can stand next to it" and nobody is standing next to it. There's no pirate on screen and nobody gets pulled in, just a small white thing flying past at 4.25-4.5. The hole spins in place for 5 s with nothing happening. The logo runs 6.0-10.6.
+Lost me at 1.5. At 3.25, when "YOU CAN STAND" comes up over an empty floor, I'd be gone for sure.
+
+D08 (the Lantern Maw eye, 13.4 s)
+Works: the best opening you've got. A huge red eye fills frame one, "HELLO." comes at 0.1, it blinks at 0.7 and 2.5 and cobwebs creep in. "I can see your thumb" is the kind of line people stop and comment on, and "behind you" is a real twist.
+Doesn't: from 1.0 to 6.75 it's the same eye with the words changing. The reveal at 7.0-8.5 is so dark I couldn't tell what was behind me; the anglerfish only reads at 8.25. "Since chest number three" means nothing to someone who hasn't played. Then 4.65 s of logo (8.75-13.4).
+Lost me around 5.0 ("NOT THE PROBLEM." while the eye just sits there). "Behind you" pulled me back, and then I couldn't see anything.
+
+D09 (26 million luck, 8.8 s)
+Works: the number is already counting up on frame 0 (x3,518, then x36k by 1.0 and x1.4M by 1.9), so something is always climbing. It's also the only one that shows the game: a "BEYOND MYTHICAL" chest, a sword called "THE GREAT WAVE", an item card with "1 in 80,000 chests" and "EQUIP NOW". The logo only gets 1.5 s and the voice says the name. This is the one where I'd think "oh, there's real loot in this".
+Doesn't: 3.0-4.25 piles up a red gem flash, x31.6 and x9,200,000 at once, which I can't read while scrolling. "I was fishing" falls flat because I never see any fishing.
+I didn't really lose interest. It sags a bit at 6.25-7.0 on the still item card.
+
+D01 (the sea has a neck, 8.1 s, with voice)
+Works: real characters in color for the first 0.3 s, then a fighting-game "TIDAL GUILLOTINE!" callout at 0.4, the slash at 1.8, the sea splitting with an eye inside at 3.25, and "CRITICAL! 77,777". The deadpan "please do not discuss this with the sea" made me laugh, and the anchor logo is quick (1.1 s).
+Doesn't: the characters go dark at 0.4 and stay as silhouettes until 3.0, so you barely see your own hero. At 2.0-2.9 ("today it is") nothing happens, and 77,777 sits frozen from 4.5 to 6.75.
+Lost me around 2.5. The voice might hold me through it, but by 5.5 the number has been frozen too long.
+
+D02 (same as D01, no voice)
+The pictures are identical; only music and an intro sting at 7.2. The voice is half the joke, and without it "the sea has a neck" just reads as random text. Fine as a sound-off copy, but post D01, not this.
+Lost me at 2.0. The dead stretch hurts more without the voice.
+
+D03 (52 boarders, 8.6 s)
+Works: the only one that's actual fighting. The hero dashes at 0.0, there are hit numbers (75, 111), and the counter dropping 52, 38, 3, 0 at 5.5-6.0 with x2/x4/x7 HITS feels great. The logo is short.
+Doesn't: the game is a thin strip across the middle of the phone, so the characters are tiny. The counter sits on 52 from 1.0 to 5.25, and I only ever see 2-3 enemies, never 52. Nothing hits during "HIT IT." (3.75-4.5). After "ZERO LEFT" a new bald guy walks in (6.75-7.5), which confused me. I also couldn't tell who's talking, or to whom.
+Lost me at 3.5 ("hit it" and nothing hits).
+
+D04 (the chest that breathes, opens on a close-up)
+Works: the mimic chest is the best art in the pack: tentacles, an eye in the lock, eyes peeking under the lid. The glowing-eyes close-up at 0.0-0.4 is a strong first frame, and "please don't ask again" is a good line.
+Doesn't: it doesn't visibly breathe. The lid cracks open a few pixels at 0.7 and 1.9. Nothing heaves and nothing puffs out, so the payoff only exists in the caption. The logo takes 4.4 s (6.0-10.4), 42% of the video.
+Lost me at 1.3.
+
+D05 (same chest, opens on a title)
+The same video, except it starts on "TESTING YOUR ROBLOX GAME IDEAS #3" over a wide shot where the chest is small. That's weaker: a title card is exactly what people swipe past. Keep D04's close-up opening.
+Lost me at 0.4.
+
+OVERALL
+Best three: D09, the number climbs from frame 0 and ends on real loot (sword, 1 in 80,000, EQUIP NOW), so it's the only one that sells a game. D08, a giant eye saying "hello, yes you" is the best hook here. D01, real characters, a slash, a crit and a voice line that made me laugh.
+Biggest problems: 1) The logo: 4.4-4.7 s of DREAD TIDE in D04-D08, about 40% of each video. D01 and D09 do it in 1-1.5 s; do that everywhere. 2) The joke is told, not shown: the chest doesn't breathe, nobody stands by the black hole, the "behind you" reveal is too dark to see. 3) Long stretches where nothing moves (D06 0.5-2.4, D08 1.0-6.7, D03's counter stuck on 52 for 4 s).
+Make next: D08's talking eye for 2 s, then D09's climb into a drop, full screen, 9 s, 1 s logo.

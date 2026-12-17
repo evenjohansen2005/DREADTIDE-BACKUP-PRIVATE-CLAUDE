@@ -1,0 +1,100 @@
+G16-39 | 5 | N | dumb but a laugh
+G12-47 | 4 | Y | boom loop, nothing to follow
+G08-20 | 5 | N | testing format is tired
+G03-47 | 4 | N | testing again, luck unclear
+G04-09 | 5 | Y | silence is weird, no payoff
+G11-41 | 5 | N | boss bar joke, testing cringe
+G06-40 | 4 | Y | pretty colours, goes nowhere
+G13-41 | 6 | N | lure lore is cool
+G03-09 | 4 | N | fishing mechanic, boring
+G13-25 | 5 | Y | eclipse image, TTS flat
+G20-12 | 6 | N | snarky fish, kinda funny
+G13-36 | 7 | Y | creepy black frame, singing cut
+G03-12 | 3 | N | missing a bubble, who cares
+G09-08 | 4 | N | upgrade, slow
+G07-39 | 5 | N | polite fishfolk, weird image
+G05-01 | 8 | Y | proper creepy, need the payoff
+G07-11 | 4 | N | testing format, dark frame ok
+G02-03 | 5 | N | Dave voice, meh
+G15-22 | 3 | N | testing, nothing happens
+G01-05 | 6 | Y | crack effect wild, dry joke
+G04-17 | 4 | N | testing again, chests fine
+G18-32 | 6 | Y | sea splitting is big
+G09-10 | 6 | Y | black hole chest, wait builds
+G19-25 | 5 | N | number runs long, grin ok
+G05-45 | 5 | Y | eye in water good, testing talk
+G04-33 | 4 | N | fish sounds go long
+G20-11 | 7 | Y | fish sold me on it
+G06-45 | 3 | N | begging for comments, boring
+G04-28 | 6 | Y | countdown is classic, hooks
+G15-01 | 6 | Y | guessing game, numbers grab
+G16-38 | 5 | N | Tobias bit is random
+G20-28 | 6 | Y | dark joke, lantern funny
+G03-21 | 5 | N | guess game, five lids ok
+G01-11 | 6 | Y | bathtub flag is actually funny
+G04-47 | 5 | Y | numbers ok, Dave cringe
+G18-36 | 3 | N | sleeping crew, nothing
+G12-02 | 4 | Y | tick annoying, want the number
+G07-38 | 4 | N | odd concept, no visual
+G12-42 | 5 | Y | dark then counter, cool
+G17-16 | 5 | N | pearl talk, dull
+G05-26 | 5 | N | rising bubble, slow
+G05-38 | 6 | Y | pearls rolling to shell, creepy
+G03-19 | 5 | N | UI break funny, testing again
+G07-19 | 7 | Y | empty deck and sand, creepy
+G09-19 | 3 | N | dev update, nobody cares
+G09-01 | 4 | N | dev montage, plain chest
+G13-12 | 6 | Y | giant eye, mystery sells
+G17-50 | 6 | Y | crew out of glass, funny
+G06-47 | 6 | Y | fisherman with black hole
+G04-05 | 4 | N | casting boring, bend maybe
+G18-25 | 4 | N | rule test, dry
+G10-36 | 5 | N | sound on, hammer ok
+G10-25 | 5 | Y | teaser zoom, coming soon again
+G12-33 | 7 | Y | blinking island is creepy
+G05-13 | 6 | Y | white flash, joke lands
+G07-05 | 6 | Y | tier climb, Kraken crack
+G08-07 | 5 | N | ranking fun, all talk
+G02-26 | 5 | Y | tea line silly, eclipse ok
+G09-46 | 3 | N | modest, nothing to see
+G02-36 | 4 | N | Dave rate, ten is a fish
+G18-04 | 6 | Y | rule plus countdown, creepy
+G19-28 | 4 | N | face reaction, testing again
+G04-30 | 4 | N | quest list, meh
+G03-03 | 7 | Y | black hole swallows screen
+G01-04 | 6 | Y | black screen then boarder
+G20-39 | 4 | N | versus is cringe, testing
+G14-10 | 7 | Y | fork is dumb, funny crumble
+G16-11 | 4 | N | gold fish, no hook
+G12-17 | 4 | N | coins on beat, boring
+G09-02 | 5 | N | dev log, 26 million ok
+G08-41 | 6 | Y | Maw in storm, ranking
+G08-44 | 5 | N | blink count confusing
+G19-07 | 6 | Y | dropped cutlass funny, loud
+G07-06 | 5 | N | cat joke, too much
+G11-22 | 5 | N | clash ok, Dave cringe
+G05-39 | 5 | N | health bar sync, decent
+G09-15 | 3 | N | rod list, boring
+G01-24 | 4 | N | relatable, bad sign
+G19-34 | 7 | Y | breathing chest is weird funny
+G04-40 | 5 | Y | damage number, zeroes ok
+G06-42 | 4 | N | comments gimmick
+G02-20 | 5 | N | bill joke funny, long
+G13-44 | 5 | Y | clam pov, ow is funny
+G17-24 | 6 | Y | missing crew, warm hat
+G10-11 | 4 | N | coming soon again
+G12-15 | 6 | Y | sea king visual, no text
+G14-41 | 4 | N | tier list, boring
+G15-05 | 5 | Y | spot game, hard to see
+G14-13 | 5 | Y | lightning on boarders, cringe title
+G09-43 | 4 | N | coin pull, meh
+G20-49 | 5 | N | quiz, rods look same
+G11-04 | 4 | N | cringe title
+G02-35 | 5 | N | weird surreal, no hook
+G12-08 | 5 | N | reel sound fine
+G11-32 | 4 | N | forced internet meme
+G07-25 | 6 | Y | rod off-frame is good
+G17-20 | 5 | N | shake fine, nothing new
+G03-10 | 4 | N | colours, versus, meh
+G08-12 | 3 | N | logo ranking cringe
+G13-31 | 5 | N | fish in stomach, text only

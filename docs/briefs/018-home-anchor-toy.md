@@ -1,0 +1,13 @@
+# Brief 018 (seat: toy-maker): HOME before the hall exists, the ship at anchor and ONE gold arrow
+Read docs/briefs/COMMON.md (rule 14: ONE gold NEXT), docs/seats/toy-maker.md, docs/research/2026-12-14-brainstorm-18-*.md section 8 ("What is on HOME before the hall exists?"), brainstorm-17 section 3 questions 3 to 5 (recap, clocks, walls), brainstorm-15 section 3, docs/OWNER-GUIDANCE-DIGEST.md section 3 HOME (the hall comes "only AFTER equipment", entry 59), then pages/home/lab/scenes.js function ship() and hall.js (copy, edit nothing). If pages/places/lab/toy/ (brief 015) or pages/afk/lab/toy/ (brief 014) exist, reuse their world and recap film by copying.
+WORK ONLY IN /home/user/Ny mappe/docs/redesign/v3/fxkit/pages/home/lab/anchor/ (index.html, toy.js, strip.js, strips/, NOTES.md). Do not touch the other files in pages/home/lab/.
+FEEL only: 1280x720, pixel look, about ten words, nothing taken.
+WHAT IT SHOWS:
+1. The ship at anchor in a calm bay, the hero big on deck (idle, looking out), the crew he has; alive, never still.
+2. ONE gold arrow (a pixel arrow that bobs, plus one gold plate with at most three words) pointing at the place on the ship that matters now (the bow, the stall, the gym, the dock...). Pressing it moves there (a camera move or a stand-in flash; say which).
+3. The RECAP BELL on the top strip: it rings when something happened while away; pressing it plays a 5-second stand-in recap (or brief 014's film if it exists).
+4. A fake game STATE with five clocks (kill streak, stage, wall, a job, the daily gift) and a state switch: `TOY.state({ wall: true, rollReady: 3, ... })`, so the arrow's choice can be watched changing.
+VARIANTS ON A SWITCH (`TOY.variant(n)`): how the arrow chooses. A = the clock nearest to done (above 80% wins); B = the wall first (what helps beat the boss most: roll, train or upgrade); C = the newest unlocked thing, until visited once. WHY it chose shows only in a debug corner.
+Expose window.TOY = { variant, state(obj), bell(), go(place) }.
+PROVE: strip.js makes strips/home_A/B/C.png: for each variant, the same six scripted states (fresh player, mid-stage, at a wall, roll ready, job almost back, after a night away) side by side, so the choices can be compared; strips/bell.png. Print page errors, words on screen, gold things on screen (must be exactly 1), and a table: state x variant -> where the arrow pointed. Stranger test: a fresh sub-agent sees strips/home_B.png only: "what would you press first, and why?"; quote it. NOTES.md: weakest first, the table, what is hard to port. Update your notebook.
+REPORT under 180 words, weakest first: which arrow rule you would ship and the state where it chose badly.

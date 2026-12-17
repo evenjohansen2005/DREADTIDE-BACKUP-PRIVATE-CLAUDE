@@ -1,0 +1,12 @@
+C01 | 3.2 | 6 | 4 | 5 | N | N | N | 1.0 "JUST MOVE?" text pops up over the chest | 1.3-3.2 "don't touch it" repeats while the chest sits still | wait the chest is breathing??
+C02 | 3.0 | 5 | 3 | 3 | N | N | N | 1.0 "JUST MOVE?" text pops up over the chest | 3.0-7.4 background noise only, no voice, nothing happens | -
+C03 | END | 7 | 7 | 8 | Y | Y | N | 5.7 "THAT'S ITS MOM" and the giant fish rises | 9.5-11.6 logo card drags on | thats its MOM lmaooo
+C04 | 3.4 | 5 | 5 | 4 | N | N | N | 1.6 fish zooms in with "it's looking at me" | 3.4-5.0 same caption while the fish sits still | -
+C05 | 3.6 | 6 | 4 | 4 | N | N | N | 0.0 giant eye close-up fills the screen | 3.0-5.5 "goldfish don't look at people" while the fish sits still | -
+C06 | 1.2 | 3 | 5 | 5 | N | N | N | 3.5 "the crate has an eye" | 0.0-1.2 dark sea and a line, nothing moves | -
+C07 | END | 7 | 7 | 7 | N | N | Y | 1.7 pearl eyeball rolls out of the chest | 0.1-0.9 "opened the chest" repeats too long | the eyeball is looking at me lol
+C08 | 8.0 | 6 | 7 | 6 | N | N | Y | 6.0 giant eye and "AT YOU" | 8.0-12.5 logo card drags on for 4.5 s | the sea is looking back at me
+C09 | END | 9 | 8 | 9 | Y | Y | Y | 0.0-0.7 multiplier counts up while the eye turns red | 6.0-7.0 "I was fishing" sits on the same shot | 26 MILLION LUCK WHAT
+TOP | C09 | the luck counter ramps up instantly and the eye hooks you in one second
+TOP | C03 | the fish story has a twist and the "that's its mom" punchline pays off
+FIX | C02 | put a voice line or English caption in the first 3 seconds, the Italian audio is dead air

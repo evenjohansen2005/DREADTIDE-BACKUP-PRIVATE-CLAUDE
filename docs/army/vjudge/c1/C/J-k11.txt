@@ -1,0 +1,11 @@
+C02 | 2.4 | 5 | 4 | 4 | N | N | N | 1.0 the text JUST MOVE? pops up | 0.0-0.9 the chest does nothing, only the caption changes | lol the chest is breathing
+C03 | END | 7 | 7 | 7 | Y | Y | N | 5.7 THATS ITS MOM, the big-eyed fish makes it funny | 9.5-11.6 Dread Tide logo held with COMING SOON | thats its mom lmaooo
+C04 | 4.3 | 6 | 5 | 5 | N | N | N | 1.6 the fish zooms in on the eye | 3.9-5.0 same frames and same caption, nothing happens | its looking at me lol
+C05 | 4.5 | 7 | 5 | 5 | N | N | N | 0.0-0.4 giant eye close-up is weird and grabs you | 4.0-5.5 same fish, same caption, dead air | wait what is that eye
+C06 | 1.0 | 2 | 5 | 5 | Y | N | N | 3.5 the crate has an eye, deadpan and random | 0.0-1.1 a full second of the same empty line | the crate has an eye bro
+C07 | END | 6 | 7 | 7 | Y | Y | N | 2.5 the pearl eyeball looks back at you | 1.0-1.3 caption repeats with no change | pull it anyway lmaooo
+C08 | 8.5 | 7 | 6 | 6 | N | N | N | 5.0-6.8 the giant teal eye gets closer, at you | 8.0-12.5 Dread Tide logo held for 4.5s, dead air | the eye is looking at me
+C09 | END | 8 | 7 | 7 | Y | N | N | 0.0-1.4 the x counter spins up to millions | 6.0-7.2 I was fishing on the same frame for a second | 26 million luck lmaooo
+C01 | 3.1 | 5 | 5 | 4 | N | N | N | 5.4-7.4 okay it is definitely breathing is the funniest line | 1.6-4.0 DONT TOUCH IT repeated, dead air | the chest is definitely breathing
+TOP | C03 | the "thats its mom" punchline is deadpan and absurd, and the fish hooks you
+FIX | C06 | Open on the crate and cut the empty one-second "lowered the line" caption.

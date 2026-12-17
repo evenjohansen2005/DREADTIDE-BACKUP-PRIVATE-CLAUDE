@@ -1,0 +1,9 @@
+# s07 16-BIT CLASSIC (brief 132), Opus 5.5, 2026-12-16
+Made by make.py (python3 make.py, then python3 tools/chestswarm/sheet.py on this folder). Flat frontal chests, 1x PNGs, 14-23 colours each, hard pixels, stepped hue-shifted ramps.
+Open state follows his picture: the lid's outside face sits on top, foreshortened, with a ruby on its lip; below it is the dark mouth of the box, and the treasure heap rises inside it and spills silver over the front rim.
+
+- c1 HERO'S CHEST (68x52 closed, 68x62 open): classic SNES gold-strapped oak chest. A big ruby sits on the lid's centre strap and the lock is a wide shield hasp; the body has only corner bands, so it reads chunky rather than like a cage. Open: coins, silver, a ruby, an emerald, sapphires and diamond shards against a near-black mouth. Rewarding because the jewel colours pop against gold and dark, and the lid ruby is repeated in the heap. BEST open chest.
+- c2 SAPPHIRE VAULT (72x50): blue-steel plates in a gold frame with chamfered shoulders; a big sapphire boss on the lock and a diamond on the lid. Open: gold ingots, silver, sapphires. WEAKEST: the ingots read as gold lumps, and the blue steel feels more like a safe than a treasure chest.
+- c3 ROYAL COFFER (60x54): crimson lacquer under an arched gold lid, a diamond-shaped emerald lock and ruby inlays. Open: a crown crowns the heap, with pearl strings draped over the rim. The crown says "treasure" fastest of the four.
+- c4 NIGHT EBONY HOARD (66x60): dark ebony with a horned gold crest that carries an emerald above the lid; amethyst lock, emerald studs. Open: a goblet, amethysts and emeralds. The crest breaks the silhouette.
+- LADDER (c1 getting richer, closed): 1 iron bands with a plain hasp; 2 bronze bands, a sapphire lock gem and sapphire studs; 3 full gold with a ruby on the lid and ruby studs; 4 crimson lacquer, an emerald crest, a big ruby lock, inlaid sapphire diamonds and emerald studs, plus sparkles.

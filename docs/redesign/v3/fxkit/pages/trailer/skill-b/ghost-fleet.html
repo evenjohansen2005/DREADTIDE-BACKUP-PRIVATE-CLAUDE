@@ -1,0 +1,228 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DREADTIDE skill: GHOST FLEET VOLLEY</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}html,body{margin:0;background:#000;overflow:hidden}#view{display:block;height:100vh;width:auto;margin:0 auto;image-rendering:pixelated}</style></head><body>
+<canvas id="view"></canvas>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script><script src="../../fight/lab/swarm/m1-enemies/m1_cast.js"></script><script src="kit.js"></script>
+<script>
+/* GHOST FLEET VOLLEY (JOB E2, brief 203 section 7). 4.6 s. ?v=1 = native 9:16 (180 x 320 art px at 6x = 1080 x 1920); default 16:9 (320 x 180 at 6x = 1920 x 1080). ?t=<ms> = one frame.
+   0.00 the captain holds the cutlass up; a fleet of ghost galleons stands in the sky, their gunports already flaring green (the hook frame)
+   0.25 name band GHOST FLEET VOLLEY! (MYTHICAL)          0.75 the first comets of green cannonfire leave the guns
+   1.00-1.97 ten impacts, accelerating, each with a shake, a green burst, a number that joins the stack over the boarders
+   2.15 the captain swings: BROADSIDE, every gun at once (sky flash)    2.50 the mega impact: 2 inverted frames (light green, figures black), hit-stop 120 ms, shake
+   2.70-3.05 the stacked numbers fly into one number that counts up      3.05 250,000 slams (gold), held to the end; the fleet dissolves into motes */
+(function () {
+  var K = SKB, R = K.R, DUR = 4600, GREEN = '#7CFFB2', GREEN2 = '#2FBF7A', GREEN3 = '#145C40', FOAM = '#E8FFF9', GOLD = '#FFD23C', GOLDD = '#FF8A2C', MYTH = '#FF2E63';
+  var L = {}, ME, FOES = [], SHIPS = [], IMPACTS = [], NUMS = [], MOTES = [], TIP = [0, 0];
+  var STOPS = [[2500, 120], [3050, 70]], gt = K.warp(STOPS);
+
+  /* ---------------- a ghost galleon, side view, facing right. Returns { cv, gp: gunports [x, y], w, h } */
+  function ghostShip(w, seed) {
+    var h = Math.round(w * 0.92), c = K.mk(w + 4, h + 4), g = c.getContext('2d'), wl = h - 4, gp = [], x, y, k;
+    var HULL = '#0C2228', HULL2 = '#1A4A48', HULLD = '#06121A', SAIL = '#1A4A40', SAIL2 = '#2E7A60', SAILR = '#143C36', MAST = '#081A1C';
+    var hullT = wl - Math.round(w * 0.2), sternT = hullT - Math.round(w * 0.1);
+    var masts = [[0.24, 0.62], [0.47, 0.9], [0.68, 0.74]];
+    masts.forEach(function (m) { g.fillStyle = MAST; g.fillRect(R(w * m[0]), R(hullT - h * m[1] * 0.92), 2, R(h * m[1] * 0.92) + 2); });
+    // sails: flat, bellied, with a few big tears (no speckle)
+    masts.forEach(function (m, mi) { var mx = R(w * m[0]), top = R(hullT - h * m[1] * 0.92) + 3, sh = R(h * m[1] * 0.92) - 8, n = mi === 1 ? 3 : 2, sw = R(w * (mi === 1 ? 0.13 : 0.11));
+      for (k = 0; k < n; k++) { var y0 = top + R(k * sh / n), hh = R(sh / n) - 2, tear = K.hash(mi, k, seed), tx = R((K.hash(mi, k + 5, seed) - 0.5) * sw), tw = 2 + R(K.hash(mi, k + 9, seed) * sw * 0.5);
+        g.fillStyle = MAST; g.fillRect(mx - sw - 2, y0 - 1, sw * 2 + 6, 2);
+        for (y = 0; y < hh; y++) { var b = R(Math.sin(y / hh * Math.PI) * 3), ww = sw + R(y * 0.15); for (x = -ww; x <= ww + b; x++) {
+          var depth = hh - y; if (tear > 0.35 && Math.abs(x - tx) < tw - depth * 0.6) continue;                 // a V tear from the bottom edge
+          if (y > hh - 3 && ((x + mx + k) % 7) < 2) continue;                                                      // ragged hem
+          g.fillStyle = x > ww * 0.3 ? SAIL2 : (y % 5 === 4 ? SAILR : SAIL); g.fillRect(mx + x, y0 + y, 1, 1); } } } });
+    // rigging
+    g.fillStyle = MAST; for (k = 0; k < 18; k++) { g.fillRect(R(w * 0.47 + k * w * 0.028), R(hullT - h * 0.82 + k * h * 0.042), 1, 1); g.fillRect(R(w * 0.47 - k * w * 0.024), R(hullT - h * 0.82 + k * h * 0.042), 1, 1); }
+    K.line(g, w * 0.82, hullT - 2, w * 0.99, hullT - h * 0.2, 2, MAST);
+    K.poly(g, [[w * 0.7, hullT - h * 0.62], [w * 0.95, hullT - h * 0.19], [w * 0.71, hullT - h * 0.12]], SAIL);
+    // hull
+    K.poly(g, [[1, sternT], [w * 0.2, sternT], [w * 0.22, hullT], [w * 0.8, hullT], [w * 0.88, hullT - 4], [w * 0.8, wl - 2], [w * 0.62, wl + 2], [w * 0.14, wl + 2], [2, wl - 6]], HULL);
+    g.fillStyle = HULL2; g.fillRect(R(w * 0.04), sternT + 2, R(w * 0.16), 2); g.fillRect(R(w * 0.22), hullT + 1, R(w * 0.6), 2);
+    g.fillStyle = HULLD; for (y = hullT + 10; y < wl; y += 4) g.fillRect(R(w * 0.08), y, R(w * 0.66), 1);
+    // two broken holes in the hull (see-through)
+    for (k = 0; k < 2; k++) { var hx = R(w * (0.3 + k * 0.25)), hy = hullT + 11 + k * 3; g.clearRect(hx, hy, 4 + k, 3); }
+    // gunports: bright
+    for (x = R(w * 0.24); x < w * 0.74; x += Math.max(6, R(w / 14))) { g.fillStyle = HULLD; g.fillRect(x - 2, hullT + 4, 5, 5); g.fillStyle = GREEN; g.fillRect(x - 1, hullT + 5, 3, 3); g.fillStyle = FOAM; g.fillRect(x, hullT + 6, 1, 1); gp.push([x, hullT + 6]); }
+    g.fillStyle = FOAM; g.fillRect(R(w * 0.05), sternT + 5, 2, 2); g.fillRect(R(w * 0.1), sternT + 5, 2, 2);
+    g.fillStyle = GREEN; g.fillRect(1, sternT - 4, 3, 3);
+    // the hull dissolves into mist at the bottom (stepped)
+    for (y = wl - 6; y < h + 4; y++) for (x = 0; x < w + 4; x++) if (((x * 3 + y * 7) % 5) < (y - (wl - 6)) * 0.7) g.clearRect(x, y, 1, 1);
+    // a hard 1 px rim in ghost green around the silhouette, and a light top edge
+    var id = g.getImageData(0, 0, c.width, c.height), d = id.data, W2 = c.width, H2 = c.height, out = g.createImageData(W2, H2), o = out.data, G = K.hex(GREEN);
+    for (y = 0; y < H2; y++) for (x = 0; x < W2; x++) { var i = (y * W2 + x) * 4; if (d[i + 3]) continue; var n = 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (q) { var xx = x + q[0], yy = y + q[1]; if (xx >= 0 && yy >= 0 && xx < W2 && yy < H2 && d[(yy * W2 + xx) * 4 + 3]) n++; }); if (n && y < wl - 3) { o[i] = G[0]; o[i + 1] = G[1]; o[i + 2] = G[2]; o[i + 3] = 255; } }
+    var oc = K.mk(W2, H2); oc.getContext('2d').putImageData(out, 0, 0); g.drawImage(oc, 0, 0);
+    return { cv: c, gp: gp, w: w, h: h, wl: wl, ink: K.sil(c, '#0A1226') };
+  }
+
+  function boot(W, H, V) {
+    var P = window.PEOPLE; ME = P.avatar();
+    L.GY = V ? 250 : 160; L.M = 12; L.hx = V ? 38 : 64;
+    // the fleet: [centre x, waterline y, width, seed]; back row first (drawn first, darker)
+    var list = V ? [[36, 62, 58, 3, 1], [150, 92, 62, 5, 1], [96, 26, 44, 9, 1], [92, 176, 164, 7, 0]]
+                 : [[262, 50, 62, 5, 1], [304, 84, 48, 9, 1], [212, 22, 44, 13, 1], [118, 92, 144, 7, 0]];
+    SHIPS = list.map(function (s) { var sh = ghostShip(s[2], s[3]); return { cx: s[0], wl: s[1], sh: sh, back: !!s[4], x0: s[0] - Math.round(sh.w / 2), y0: s[1] - sh.wl, ph: s[3] }; });
+    // the boarders (feet x, y offset back, id)
+    var fx = V ? [92, 118, 142, 166] : [196, 226, 258, 290], ids = ['m1_kelp', 'm1_captain', 'm1_brawler', 'm1_barnacle'], dy = [-5, 0, -4, 1];
+    FOES = ids.map(function (id, i) { return { h: P.enemy(id), x: fx[i], dy: dy[i], hits: [], seed: i * 7 + 3 }; });
+    FOES.sort(function (a, b) { return a.dy - b.dy; });
+    // the blade tip of the raised cutlass (topmost opaque pixel of the pose)
+    var f = K.fig(ME, 'victory', 5, false), d = f.cv.getContext('2d').getImageData(0, 0, 200, 160).data; outer: for (var y = 0; y < 160; y++) for (var x = 0; x < 200; x++) if (d[(y * 200 + x) * 4 + 3] > 0) { TIP = [x - f.ox, y - f.oy + 1]; break outer; }
+    // impacts: 10 accelerating, then the broadside (16 comets), then the mega hit
+    var times = [1000, 1180, 1340, 1470, 1580, 1680, 1765, 1840, 1905, 1965], targ = [1, 3, 0, 2, 1, 3, 0, 2, 1, 3], r = K.rng(5);
+    times.forEach(function (t, i) { var fo = FOES.filter(function (q) { return q.seed === targ[i] * 7 + 3; })[0], s = i % 3 === 2 ? SHIPS[i % (SHIPS.length - 1)] : SHIPS[SHIPS.length - 1], gp = s.sh.gp[(i * 5) % s.sh.gp.length];
+      IMPACTS.push({ t: t, fly: 260, sx: s.x0 + gp[0], sy: s.y0 + gp[1], tx: fo.x + (r() - 0.5) * 8, ty: L.GY + fo.dy - 26 + (r() - 0.5) * 10, big: 1, foe: fo, num: 2000 + Math.round(r() * 7) * 1000 + Math.round(r() * 9) * 111, ship: s });
+      fo.hits.push(t); });
+    for (var k = 0; k < 16; k++) { var s = SHIPS[k % SHIPS.length], gp = s.sh.gp[(k * 3) % s.sh.gp.length], tx = (V ? 84 : 180) + r() * (V ? 92 : 130), t = 2380 + k * 8;
+      IMPACTS.push({ t: t, fly: 230, sx: s.x0 + gp[0], sy: s.y0 + gp[1], tx: tx, ty: L.GY - 4 - r() * 34, big: 0.7, ship: s, broad: 1 }); }
+    IMPACTS.push({ t: 2500, fly: 0, sx: 0, sy: 0, tx: V ? 132 : 242, ty: L.GY - 26, big: 3, mega: 1 });
+    FOES.forEach(function (fo) { fo.launch = 2500; fo.vx = 0.04 + K.hash(fo.seed, 1, 1) * 0.08; fo.vy = -(0.24 + K.hash(fo.seed, 2, 1) * 0.12); });
+    var rr = K.rng(9); for (k = 0; k < 90; k++) MOTES.push([rr() * W, rr() * H * 0.75, rr(), rr()]);
+  }
+
+  /* -------------------------------------------- pieces */
+  function muzzle(g, x, y, a, big) { // a = age ms (0..140)
+    if (a < 0 || a > 140) return; var s = (a < 50 ? 1 : a < 95 ? 0.7 : 0.4) * big;
+    K.disc(g, x, y, 3 * s + 1, a < 50 ? FOAM : GREEN);
+    g.fillStyle = GREEN; var L2 = R(9 * s); g.fillRect(R(x) - L2, R(y), L2 * 2 + 1, 1 + (s > 0.6 ? 1 : 0)); g.fillRect(R(x), R(y) - L2, 1 + (s > 0.6 ? 1 : 0), L2 * 2 + 1);
+    if (a < 70) K.ring(g, x, y, 4 + a * 0.12 * big, 1, GREEN2);
+  }
+  function comet(g, im, gtm) { // flying
+    var u = (gtm - (im.t - im.fly)) / im.fly; if (u < 0 || u >= 1) return;
+    function pos(v) { var x = K.lerp(im.sx, im.tx, v), y = K.lerp(im.sy, im.ty, v) - Math.sin(v * Math.PI) * 14 * (im.broad ? 0.3 : 1); return [x, y]; }
+    var n = 26; for (var k = n; k >= 0; k--) { var v = u - k * 0.013; if (v < 0) continue; var p = pos(v), rr = (im.big >= 1 ? 4 : 3) * (1 - k / (n + 4)); K.disc(g, p[0], p[1], rr, k > 18 ? GREEN3 : k > 9 ? GREEN2 : GREEN); }
+    var p0 = pos(u); K.disc(g, p0[0], p0[1], im.big >= 1 ? 3 : 2, FOAM);
+    g.fillStyle = FOAM; for (k = 0; k < 3; k++) { var q = pos(Math.max(0, u - 0.08 - k * 0.07)); g.fillRect(R(q[0] + (K.hash(k, R(gtm / 33), 3) - 0.5) * 6), R(q[1] + (K.hash(k, R(gtm / 33), 4) - 0.5) * 6), 1, 1); }
+  }
+  function blast(g, im, a, GY) { // explosion, a = game ms since impact
+    if (a < 0 || a > 600) return; var B = im.big, x = im.tx, y = im.ty, k;
+    if (a < 200) { var u = a / 200, sp = (1 - u) * 16 * B + 3, wd = (1 - u) * 3 * B + 1;   // a starburst of 8 filled spikes
+      for (k = 0; k < 8; k++) { var an = k * Math.PI / 4 + im.t * 0.01, L2 = sp * (k & 1 ? 0.6 : 1), cx = Math.cos(an), cy = Math.sin(an);
+        K.poly(g, [[x + cx * L2, y + cy * L2], [x - cy * wd, y + cx * wd], [x + cy * wd, y - cx * wd]], u < 0.4 ? FOAM : GREEN); }
+      K.disc(g, x, y, (a < 70 ? 7 : 5 * (1 - u) + 1) * B, a < 70 ? FOAM : GREEN); if (a < 70) K.disc(g, x, y, 3 * B, '#FFFFFF'); }
+    if (a > 30 && a < 360) { var u2 = (a - 30) / 330; K.ring(g, x, y, (8 + u2 * 20) * B, B > 0.9 ? 3 : 2, u2 < 0.5 ? GREEN : GREEN2); }
+    // smoke of ghost fire, rising and cooling
+    if (a > 120) for (k = 0; k < 4; k++) { var a3 = a - 120, rr = (3 + k) * B * (1 - a3 / 480); if (rr < 1) continue; K.disc(g, x + (k - 1.5) * 4 * B, y - a3 * 0.03 - k * 2, rr, a3 < 200 ? GREEN2 : GREEN3); }
+    if (a < 300) K.ring(g, x, GY + 2, (8 + a * 0.08) * B, 2, a < 120 ? GREEN : GREEN2, 0.25);
+    for (var s2 = 0; s2 < 10 * B; s2++) { var an2 = K.hash(s2, 3, im.t) * Math.PI * 2, sp2 = (0.06 + K.hash(s2, 4, im.t) * 0.12) * B, sx = x + Math.cos(an2) * sp2 * a, sy = y + Math.sin(an2) * sp2 * a * 0.8 + 0.00018 * a * a; if (a > 480 && (s2 & 1)) continue; g.fillStyle = s2 % 3 ? GREEN : FOAM; g.fillRect(R(sx), R(sy), 2, 2); }
+    if (B >= 1) for (s2 = 0; s2 < 5; s2++) { var an3 = -Math.PI / 2 + (K.hash(s2, 6, im.t) - 0.5) * 2.2, sp3 = 0.12 + K.hash(s2, 7, im.t) * 0.1; g.fillStyle = s2 & 1 ? '#8A5A34' : '#4A2E1A'; g.fillRect(R(x + Math.cos(an3) * sp3 * a), R(GY - 4 + Math.sin(an3) * sp3 * a + 0.0004 * a * a), 3, 2); }
+  }
+
+  /* -------------------------------------------- the frame */
+  function render(g, t, W, H, V) {
+    var gm = gt(t), GY = L.GY, M = L.M, sh = K.shake([[1000, 2, 160], [1180, 2, 160], [1340, 2, 160], [1470, 3, 160], [1580, 3, 160], [1680, 3, 160], [1765, 3, 160], [1840, 3, 160], [1905, 4, 160], [1965, 4, 200], [2150, 3, 200], [2400, 3, 120], [2500, 7, 620], [3050, 5, 320]], t);
+    var inv = t >= 2500 && t < 2566;                          // the two inverted frames of the mega hit
+    var bg = K.deck(W, H, GY, 'dusk', M), p = K.PALS.dusk;
+    g.save(); g.translate(sh[0], sh[1]);
+    g.drawImage(bg, -M, -M);
+    if (inv) { g.fillStyle = '#C8FFE0'; g.fillRect(-M, -M, W + 2 * M, H + 2 * M); }
+    // sky light: the fleet's glow behind the ships (flat lenses)
+    var fade = 1 - K.seg(gm, 3400, 4500);                    // the fleet goes at the end
+    if (!inv) { K.eglow(g, W / 2, V ? 140 : 80, W * 0.7, V ? 110 : 60, '#1E7A55', 0.35 * fade + 0.05, 4); }
+    // the fleet
+    var rise = K.eo(K.seg(gm, -200, 380));
+    SHIPS.forEach(function (s, i) {
+      var bob = R(Math.sin(gm / 420 + s.ph) * 1.5), y = s.y0 + R((1 - rise) * 10) + bob - R((1 - fade) * 18), x = s.x0 + R(gm * 0.004 * (s.back ? 1 : 1.6));
+      var al = rise < 0.5 ? 0.6 : 1;
+      if (inv) { g.drawImage(s.sh.ink, x, y); return; }
+      // the dissolve: from 3.3 s the ship burns away from the keel up, a green edge eating it
+      var cut = fade >= 1 ? s.sh.h + 4 : R(s.sh.h * fade) + 2; if (cut <= 0) return;
+      g.save(); g.globalAlpha = al * (s.back ? 0.65 : 0.88); g.drawImage(s.sh.cv, 0, 0, s.sh.cv.width, cut, x, y, s.sh.cv.width, cut); g.restore();
+      if (fade < 1) { g.fillStyle = (Math.floor(gm / 66) & 1) ? GREEN : FOAM; for (var e = 0; e < s.sh.w; e += 1) if (K.hash(e, R(gm / 66), s.ph) < 0.45) g.fillRect(x + e, y + cut - 1 - R(K.hash(e, 3, s.ph) * 2), 1, 1);
+        for (var mm = 0; mm < 12; mm++) { var mxp = x + R(K.hash(mm, 1, s.ph) * s.sh.w), ma = (gm + mm * 83) % 500; g.fillStyle = mm & 1 ? GREEN : FOAM; g.fillRect(mxp, R(y + cut - ma * 0.06), 1, 1); } }
+      // mist under the hull
+      if (fade < 1) { s.x = x; s.y = y; return; }
+      g.fillStyle = s.back ? '#1E4A48' : '#2A6A5A'; g.save(); g.globalAlpha = 0.6 * al; for (var k = 0; k < 7; k++) { var mx = x + R(s.sh.w * (k / 6)) - 6 + R(Math.sin(gm / 300 + k + i) * 2); K.ell(g, mx, y + s.sh.wl + 1, 8 + (k % 3) * 2, 2, null); } g.restore();
+      s.x = x; s.y = y;
+    });
+    // muzzle flares: summoning ripple (0-0.9 s), the comets' launches, the broadside
+    if (!inv) {
+      SHIPS.forEach(function (s, si) { if (s.x === undefined) return; s.sh.gp.forEach(function (gp, gi) {
+        var ph = (si * 97 + gi * 53) % 260, a = (gm + 400 - ph) % 260; if (gm < 900) muzzle(g, s.x + gp[0], s.y + gp[1], a, s.back ? 0.9 : 1.6);
+        var ab = gm - 2150 - gi * 12; if (ab >= 0 && ab < 140) muzzle(g, s.x + gp[0], s.y + gp[1], ab, s.back ? 1 : 1.4);
+        var ab2 = gm - 2380 + 230 - (gi % 3) * 8; if (ab2 >= 0 && ab2 < 140 && gi % 2 === 0) muzzle(g, s.x + gp[0], s.y + gp[1], ab2, 1); }); });
+      IMPACTS.forEach(function (im) { if (im.mega) return; var a = gm - (im.t - im.fly); if (!im.broad) muzzle(g, im.ship.x + (im.sx - im.ship.x0), im.ship.y + (im.sy - im.ship.y0), a, 1.2); });
+    }
+    // the mast with its lantern at the left edge
+    var mx = V ? 12 : 22; if (!inv) { K.mast(g, mx, GY, H, p); K.lantern(g, mx + 6, GY - 44, GREEN, true); }
+    // the captain: blade up (summon), swing forward at the broadside, victory at the end
+    var an = 'victory', tk = 5;
+    if (gm >= 2080 && gm < 2330) { an = 'attack'; tk = Math.min(5, Math.floor((gm - 2080) / 45)); } else if (gm >= 2330 && gm < 3050) { an = 'attack'; tk = 5; } else if (gm >= 3050) { an = 'victory'; tk = Math.floor((gm - 3050) / 100) % 12; }
+    var hx = L.hx, hy = GY;
+    if (inv) K.drawFig(g, ME, hx, hy, { anim: an, tick: tk, fill: '#0A1226' });
+    else K.drawFig(g, ME, hx, hy, { anim: an, tick: tk, rim: GREEN, rimDir: [[1, 0], [0, -1]] });
+    // the blade's summon light
+    if (!inv && an === 'victory' && gm < 2080) { var px = hx + TIP[0], py = hy + TIP[1], pu = (Math.floor(gm / 66) & 1);
+      K.glow(g, px, py, 14 + pu * 2, GREEN, 0.5, 3); g.fillStyle = FOAM; g.fillRect(px - 5 - pu, py, 11 + 2 * pu, 1); g.fillRect(px, py - 5 - pu, 1, 11 + 2 * pu); K.disc(g, px, py, 2, FOAM);
+      // a beam of green from the tip up into the sky while the fleet forms
+      if (gm < 700) { var bh = R(K.eo(K.seg(gm, 0, 300)) * py); g.fillStyle = GREEN; g.fillRect(px - 1, py - bh, 3, bh); g.fillStyle = FOAM; g.fillRect(px, py - bh, 1, bh); } }
+    // the boarders
+    FOES.forEach(function (fo) {
+      var fy = GY + fo.dy, x = fo.x, anf = 'idle', tkf = Math.floor(gm / 100) % 8, wh = 0;
+      fo.hits.forEach(function (ht) { var a = gm - ht; if (a >= 0 && a < 200) { anf = 'hit'; tkf = Math.min(3, Math.floor(a / 50)); x += R(4 * (1 - a / 200)); if (a < 66) wh = 1; } });
+      var la = gm - fo.launch; if (la >= 0) { if (la > 1600) return; anf = la < 160 ? 'hurt_air' : 'tumble'; tkf = la < 160 ? 1 : Math.floor(la / 60); x += fo.vx * la * 1.6; fy += fo.vy * la + 0.00016 * la * la; if (la < 66) wh = 1; }
+      if (inv) { K.drawFig(g, fo.h, x, fy, { anim: anf, tick: tkf, flip: true, fill: '#0A1226' }); return; }
+      K.drawFig(g, fo.h, x, fy, { anim: anf, tick: tkf, flip: true, rim: GREEN2, rimDir: [[0, -1]], white: wh });
+    });
+    // comets and blasts
+    if (!inv) IMPACTS.forEach(function (im) { if (!im.mega) comet(g, im, gm); });
+    IMPACTS.forEach(function (im) { var a = gm - im.t; if (im.mega) { if (a >= 0 && a < 900 && !inv) megaBlast(g, im, a, GY, W, H); } else if (!inv) blast(g, im, a, GY); });
+    if (inv) { var cx = V ? 132 : 242, cyy = GY - 26; for (var k3 = 0; k3 < 12; k3++) { var a3 = k3 / 12 * Math.PI * 2 + 0.2, L3 = k3 & 1 ? 34 : 60, c3 = Math.cos(a3), s3 = Math.sin(a3); K.poly(g, [[cx + c3 * L3, cyy + s3 * L3], [cx - s3 * 7, cyy + c3 * 7], [cx + s3 * 7, cyy - c3 * 7]], '#0A1226'); } K.disc(g, cx, cyy, 16, '#0A1226'); g.fillStyle = '#0A1226'; g.fillRect(cx - 9, -20, 18, GY + 20); }
+    // light: each impact flashes the whole scene green for a frame (coloured, never white; max 3 a second at full strength)
+    IMPACTS.forEach(function (im) { var a = gm - im.t; if (!im.broad && a >= 0 && a < 34 && !im.mega) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.14; g.fillStyle = GREEN; g.fillRect(-M, -M, W + 2 * M, H + 2 * M); g.restore(); } });
+    var bsa = gm - 2150; if (bsa >= 0 && bsa < 100) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = bsa < 50 ? 0.3 : 0.15; g.fillStyle = GREEN; g.fillRect(-M, -M, W + 2 * M, H + 2 * M); g.restore(); }
+    // motes rising after the fleet breaks up
+    if (gm > 3200) { MOTES.forEach(function (m, i) { var a = gm - 3200 - m[3] * 600; if (a < 0) return; var y = m[1] - a * (0.02 + m[2] * 0.03), x = m[0] + Math.sin(a / 300 + i) * 3; if (a > 1200) return; g.fillStyle = m[2] < 0.3 ? FOAM : GREEN; g.fillRect(R(x), R(y), m[2] < 0.2 ? 2 : 1, m[2] < 0.2 ? 2 : 1); }); }
+    g.restore();
+    // ---- the screen layer (no shake on the band; numbers shake with the world)
+    numbers(g, t, gm, W, H, V, sh);
+    band(g, t, W, H, V);
+  }
+
+  function megaBlast(g, im, a, GY, W, H) {
+    var x = im.tx, y = im.ty, u = K.seg(a, 0, 700);
+    // a column of green fire from the deck to the sky, then a dome
+    var cw = R(26 * (1 - u * 0.5) + 6), top = R(-20 + u * 60);
+    if (a < 520) { g.fillStyle = GREEN2; g.fillRect(x - cw, top, cw * 2, GY - top); g.fillStyle = GREEN; g.fillRect(x - R(cw * 0.65), top, R(cw * 1.3), GY - top); g.fillStyle = FOAM; g.fillRect(x - R(cw * 0.25), top, R(cw * 0.5), GY - top); }
+    K.ell(g, x, GY - 6, 46 * K.eo(u) + 10, 16 * (1 - u) + 4, a < 300 ? FOAM : GREEN);
+    if (a < 420) { K.ring(g, x, y, 20 + 70 * K.eo(a / 420), 4, a < 200 ? FOAM : GREEN); K.ring(g, x, y, 10 + 44 * K.eo(a / 420), 3, GREEN2); }
+    for (var s = 0; s < 36; s++) { var an = K.hash(s, 3, 77) * Math.PI * 2, sp = 0.1 + K.hash(s, 4, 77) * 0.22, sx = x + Math.cos(an) * sp * a, sy = y + Math.sin(an) * sp * a * 0.9 + 0.00012 * a * a; if (a > 700 && (s & 1)) continue; g.fillStyle = s % 3 ? GREEN : FOAM; g.fillRect(R(sx), R(sy), 2, 2); }
+  }
+
+  /* damage numbers: each impact pops a number that flies into a stack over the boarders; at 2.70 s they all fly into the total; 3.05 s the total slams */
+  function numbers(g, t, gm, W, H, V, sh) {
+    var sx = V ? 132 : 246, sy = V ? 150 : 84, SZ = V ? 18 : 18, gap = 12, list = IMPACTS.filter(function (im) { return im.num; });
+    var merge = K.seg(gm, 2560, 2760), TOT = 250000;
+    list.forEach(function (im, i) { var a = gm - im.t; if (a < 0) return;
+      var later = list.filter(function (q) { return q.t <= gm && q.t > im.t; }).length; if (later > 4) return;
+      var slotY = sy - later * gap, x = im.tx, y = im.ty - 10, u = K.eo(K.seg(a, 120, 260)), px = K.lerp(x, sx, u), py = K.lerp(y - 8, slotY, u);
+      if (merge > 0) { var mu = K.ei(merge); px = K.lerp(px, W / 2, mu); py = K.lerp(py, V ? 110 : 64, mu); if (merge >= 1) return; }
+      var pop = a < 60 ? 6 : 0; K.text(g, K.fmt(im.num), px + sh[0], py + sh[1], SZ + pop, FOAM, GREEN, { ow: 1 });
+    });
+    // the hits counter beside the stack
+    var nh = list.filter(function (q) { return q.t <= gm; }).length; if (nh > 0 && gm < 2560) { var ha = gm - list[nh - 1].t; K.text(g, 'x' + nh, sx + (V ? 26 : 36) + sh[0], sy + 14 + sh[1], ha < 60 ? 26 : 20, GOLD, GOLDD, { ow: 1 }); }
+    // the total
+    if (gm >= 2740) { var cu = K.seg(gm, 2740, 3050), v = gm < 3050 ? TOT * K.eo(cu) * 0.92 : TOT, a2 = t - 3050, big = V ? 46 : 56;
+      var sz = gm < 3050 ? R(big * 0.6) : a2 < 70 ? R(big * 1.3) : a2 < 140 ? R(big * 1.12) : big;
+      var cy = (V ? 110 : 64) + sh[1];
+      
+      K.text(g, K.fmt(v), W / 2 + sh[0], cy, sz, gm < 3050 ? FOAM : GOLD, gm < 3050 ? GREEN : GOLDD, { ow: 2, drop: 1 });
+      var sa = gm - 3550; if (sa > 0 && sa < 300) { var c = K.ptext(K.fmt(TOT), big, GOLD, GOLDD, { ow: 2, drop: 1 }), sx2 = R(W / 2 - c.width / 2) + R(sa / 300 * (c.width + 20)) - 10; g.save(); g.beginPath(); g.rect(sx2, 0, 6, H); g.clip(); K.text(g, K.fmt(TOT), W / 2 + sh[0], cy, big, '#FFF6C0', '#FFD8A0', { ow: 2, drop: 1 }); g.restore(); }
+      if (gm >= 3050) K.text(g, 'GHOST FLEET', W / 2 + sh[0], cy + (V ? 34 : 38), V ? 18 : 20, FOAM, GREEN, { ow: 1 });
+    }
+  }
+
+  /* the name band: slides in, holds, slides out */
+  function band(g, t, W, H, V) {
+    var a0 = 240, a1 = 1050; if (t < a0 || t > a1 + 100) return;
+    var inU = K.eo(K.seg(t, a0, a0 + 90)), outU = K.ei(K.seg(t, a1, a1 + 100)), cy = V ? 284 : 30, bh = V ? 50 : 40, off = R((1 - inU) * -W + outU * W);
+    g.save(); g.translate(off, 0);
+    g.fillStyle = '#0B1026'; g.fillRect(-4, cy - bh / 2, W + 8, bh); g.fillStyle = GREEN; g.fillRect(-4, cy - bh / 2, W + 8, 2); g.fillRect(-4, cy + bh / 2 - 2, W + 8, 2);
+    g.fillStyle = '#123A33'; for (var k = 0; k < 6; k++) g.fillRect(R(((k * 61 + t * 0.4) % (W + 40)) - 20), cy - bh / 2 + 6 + k * 5, 18 + k * 3, 1);
+    if (V) { K.text(g, 'GHOST FLEET', W / 2, cy - 7, 26, FOAM, GREEN); K.text(g, 'VOLLEY!', W / 2, cy + 13, 20, FOAM, GREEN, { ow: 1 }); }
+    else K.text(g, 'GHOST FLEET VOLLEY!', W / 2, cy - 1, 26, FOAM, GREEN);
+    g.restore();
+    // the rarity tag under the band
+    if (inU >= 1 && outU <= 0) K.text(g, 'MYTHICAL SKILL', W / 2, V ? cy - bh / 2 - 8 : cy + bh / 2 + 8, 12, MYTH, '#B01C44', { ow: 1 });
+  }
+
+  SKB.setup({ dur: DUR, render: render, boot: boot });
+})();
+</script></body></html>

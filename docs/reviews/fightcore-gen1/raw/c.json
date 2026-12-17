@@ -1,0 +1,2232 @@
+{
+ "letter": "c",
+ "cfg": {
+  "clock": "s.t",
+  "tf": "t",
+  "hp": "s.hero",
+  "max": "s.heroMax"
+ },
+ "errors": [],
+ "pics": {
+  "minute": {
+   "8": {
+    "at": 8.15,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/m_t8.png"
+   },
+   "15": {
+    "at": 15.2,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/m_t15.png"
+   },
+   "25": {
+    "at": 25.17,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/m_t25.png"
+   },
+   "bossIn": {
+    "at": 25.47,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/m_bossin.png"
+   },
+   "reward": {
+    "at": 35.33,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/m_reward.png"
+   },
+   "bossLow": {
+    "at": 32.13,
+    "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/m_boss_321.png"
+   }
+  },
+  "phone": {
+   "at": 20.15,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/phone.png"
+  }
+ },
+ "startShots": [
+  {
+   "t": 76,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_000.png"
+  },
+  {
+   "t": 189.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_001.png"
+  },
+  {
+   "t": 466,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_002.png"
+  },
+  {
+   "t": 801.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_003.png"
+  },
+  {
+   "t": 1038,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_004.png"
+  },
+  {
+   "t": 1243,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_005.png"
+  },
+  {
+   "t": 1460,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_006.png"
+  },
+  {
+   "t": 1684.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_007.png"
+  },
+  {
+   "t": 1883,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_008.png"
+  },
+  {
+   "t": 2095.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_009.png"
+  },
+  {
+   "t": 2357.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_010.png"
+  },
+  {
+   "t": 2523,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_011.png"
+  },
+  {
+   "t": 2577.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_012.png"
+  },
+  {
+   "t": 2629,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_013.png"
+  },
+  {
+   "t": 2680,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_014.png"
+  },
+  {
+   "t": 2727,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_015.png"
+  },
+  {
+   "t": 2776.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_016.png"
+  },
+  {
+   "t": 2828,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_017.png"
+  },
+  {
+   "t": 2884,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_018.png"
+  },
+  {
+   "t": 2942.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_019.png"
+  },
+  {
+   "t": 2996.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_020.png"
+  },
+  {
+   "t": 3055.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_021.png"
+  },
+  {
+   "t": 3112,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_022.png"
+  },
+  {
+   "t": 3161.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_023.png"
+  },
+  {
+   "t": 3212,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_024.png"
+  },
+  {
+   "t": 3262,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_025.png"
+  },
+  {
+   "t": 3314,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_026.png"
+  },
+  {
+   "t": 3374,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_027.png"
+  },
+  {
+   "t": 3439,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_028.png"
+  },
+  {
+   "t": 3494.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_029.png"
+  },
+  {
+   "t": 3543,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_030.png"
+  },
+  {
+   "t": 3593,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_031.png"
+  },
+  {
+   "t": 3644,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_032.png"
+  },
+  {
+   "t": 3696.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_033.png"
+  },
+  {
+   "t": 3757,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_034.png"
+  },
+  {
+   "t": 3830,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_035.png"
+  },
+  {
+   "t": 3903,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_036.png"
+  },
+  {
+   "t": 3963,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_037.png"
+  },
+  {
+   "t": 4012.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_038.png"
+  },
+  {
+   "t": 4061.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_039.png"
+  },
+  {
+   "t": 4113.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_040.png"
+  },
+  {
+   "t": 4170.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_041.png"
+  },
+  {
+   "t": 4227.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_042.png"
+  },
+  {
+   "t": 4284,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_043.png"
+  },
+  {
+   "t": 4342,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_044.png"
+  },
+  {
+   "t": 4395,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_045.png"
+  },
+  {
+   "t": 4446,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_046.png"
+  },
+  {
+   "t": 4496.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_047.png"
+  },
+  {
+   "t": 4545.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_048.png"
+  },
+  {
+   "t": 4595,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_049.png"
+  },
+  {
+   "t": 4659.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_050.png"
+  },
+  {
+   "t": 4726,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_051.png"
+  },
+  {
+   "t": 4779,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_052.png"
+  },
+  {
+   "t": 4828.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_053.png"
+  },
+  {
+   "t": 4879.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_054.png"
+  },
+  {
+   "t": 4931,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_055.png"
+  },
+  {
+   "t": 4989.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_056.png"
+  },
+  {
+   "t": 5060.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_057.png"
+  },
+  {
+   "t": 5125,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_058.png"
+  },
+  {
+   "t": 5177.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_059.png"
+  },
+  {
+   "t": 5230.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_060.png"
+  },
+  {
+   "t": 5287,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_061.png"
+  },
+  {
+   "t": 5342.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_062.png"
+  },
+  {
+   "t": 5395.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_063.png"
+  },
+  {
+   "t": 5445.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_064.png"
+  },
+  {
+   "t": 5494.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_065.png"
+  },
+  {
+   "t": 5546.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_066.png"
+  },
+  {
+   "t": 5605.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_067.png"
+  },
+  {
+   "t": 5662.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_068.png"
+  },
+  {
+   "t": 5712.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_069.png"
+  },
+  {
+   "t": 5762,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_070.png"
+  },
+  {
+   "t": 5810.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_071.png"
+  },
+  {
+   "t": 5860.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_072.png"
+  },
+  {
+   "t": 5913.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_073.png"
+  },
+  {
+   "t": 5963.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_074.png"
+  },
+  {
+   "t": 6010.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_075.png"
+  },
+  {
+   "t": 6061,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_076.png"
+  },
+  {
+   "t": 6111.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_077.png"
+  },
+  {
+   "t": 6161,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_078.png"
+  },
+  {
+   "t": 6211.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_079.png"
+  },
+  {
+   "t": 6261.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_080.png"
+  },
+  {
+   "t": 6309,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_081.png"
+  },
+  {
+   "t": 6362.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_082.png"
+  },
+  {
+   "t": 6425.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_083.png"
+  },
+  {
+   "t": 6490,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_084.png"
+  },
+  {
+   "t": 6546.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_085.png"
+  },
+  {
+   "t": 6595,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_086.png"
+  },
+  {
+   "t": 6645,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_087.png"
+  },
+  {
+   "t": 6703.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_088.png"
+  },
+  {
+   "t": 6763.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_089.png"
+  },
+  {
+   "t": 6813.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_090.png"
+  },
+  {
+   "t": 6861.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_091.png"
+  },
+  {
+   "t": 6911,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_092.png"
+  },
+  {
+   "t": 6957,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_093.png"
+  },
+  {
+   "t": 7008,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_094.png"
+  },
+  {
+   "t": 7060.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_095.png"
+  },
+  {
+   "t": 7109,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_096.png"
+  },
+  {
+   "t": 7162,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_097.png"
+  },
+  {
+   "t": 7213,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_098.png"
+  },
+  {
+   "t": 7257,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_099.png"
+  },
+  {
+   "t": 7323,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_100.png"
+  },
+  {
+   "t": 7394.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_101.png"
+  },
+  {
+   "t": 7443.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_102.png"
+  },
+  {
+   "t": 7490,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_103.png"
+  },
+  {
+   "t": 7542,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_104.png"
+  },
+  {
+   "t": 7595.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_105.png"
+  },
+  {
+   "t": 7645.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_106.png"
+  },
+  {
+   "t": 7694.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_107.png"
+  },
+  {
+   "t": 7744,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_108.png"
+  },
+  {
+   "t": 7792.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_109.png"
+  },
+  {
+   "t": 7841.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_110.png"
+  },
+  {
+   "t": 7894,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_111.png"
+  },
+  {
+   "t": 7944.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_112.png"
+  },
+  {
+   "t": 7993.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_113.png"
+  },
+  {
+   "t": 8045,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_114.png"
+  },
+  {
+   "t": 8091,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_115.png"
+  },
+  {
+   "t": 8141.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_116.png"
+  },
+  {
+   "t": 8200.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_117.png"
+  },
+  {
+   "t": 8258,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_118.png"
+  },
+  {
+   "t": 8312.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_119.png"
+  },
+  {
+   "t": 8356.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_120.png"
+  },
+  {
+   "t": 8412.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_121.png"
+  },
+  {
+   "t": 8477.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_122.png"
+  },
+  {
+   "t": 8530.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_123.png"
+  },
+  {
+   "t": 8580.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_124.png"
+  },
+  {
+   "t": 8640,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_125.png"
+  },
+  {
+   "t": 8706,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_126.png"
+  },
+  {
+   "t": 8761.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_127.png"
+  },
+  {
+   "t": 8810.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_128.png"
+  },
+  {
+   "t": 8860,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_129.png"
+  },
+  {
+   "t": 8909.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_130.png"
+  },
+  {
+   "t": 8960,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_131.png"
+  },
+  {
+   "t": 9011.5,
+   "f": "/tmp/claude-0/s/856526756403/scratchpad/frames/c/s_132.png"
+  }
+ ],
+ "readyMsRun1": 2493,
+ "readyMsRun2": 2358,
+ "autoEndClock": 100.05,
+ "autoWallS": 102.286,
+ "log": [
+  {
+   "t": 0,
+   "e": "wave",
+   "v": 1
+  },
+  {
+   "t": 0.01,
+   "e": "hit",
+   "v": 118
+  },
+  {
+   "t": 0.01,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 0.53,
+   "e": "hit",
+   "v": 79
+  },
+  {
+   "t": 0.94,
+   "e": "hit",
+   "v": 104
+  },
+  {
+   "t": 0.94,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 1.53,
+   "e": "hit",
+   "v": 102
+  },
+  {
+   "t": 1.95,
+   "e": "hit",
+   "v": 99
+  },
+  {
+   "t": 2.58,
+   "e": "hurt",
+   "v": 58
+  },
+  {
+   "t": 3.08,
+   "e": "hit",
+   "v": 104
+  },
+  {
+   "t": 3.08,
+   "e": "kill",
+   "v": "smuggler"
+  },
+  {
+   "t": 3.68,
+   "e": "hit",
+   "v": 92
+  },
+  {
+   "t": 3.93,
+   "e": "card",
+   "v": "WEAPON"
+  },
+  {
+   "t": 4.58,
+   "e": "hit",
+   "v": 190
+  },
+  {
+   "t": 5.25,
+   "e": "hit",
+   "v": 74
+  },
+  {
+   "t": 5.25,
+   "e": "kill",
+   "v": "smuggler"
+  },
+  {
+   "t": 5.73,
+   "e": "wave",
+   "v": 2
+  },
+  {
+   "t": 6.22,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 6.22,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 6.33,
+   "e": "hit",
+   "v": 28
+  },
+  {
+   "t": 6.4,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 6.76,
+   "e": "card",
+   "v": "STYLE"
+  },
+  {
+   "t": 7.65,
+   "e": "hit",
+   "v": 255
+  },
+  {
+   "t": 7.8,
+   "e": "hit",
+   "v": 128
+  },
+  {
+   "t": 7.88,
+   "e": "hit",
+   "v": 89
+  },
+  {
+   "t": 7.88,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 8.32,
+   "e": "hit",
+   "v": 88
+  },
+  {
+   "t": 8.32,
+   "e": "kill",
+   "v": "fencer"
+  },
+  {
+   "t": 9,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 9,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 9.48,
+   "e": "card",
+   "v": "FRUIT"
+  },
+  {
+   "t": 10.67,
+   "e": "hit",
+   "v": 119
+  },
+  {
+   "t": 10.67,
+   "e": "kill",
+   "v": "bruiser"
+  },
+  {
+   "t": 10.67,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 11.25,
+   "e": "wave",
+   "v": 3
+  },
+  {
+   "t": 13.41,
+   "e": "hit",
+   "v": 300
+  },
+  {
+   "t": 13.41,
+   "e": "kill",
+   "v": "cadet"
+  },
+  {
+   "t": 13.42,
+   "e": "special",
+   "v": "combo_finisher"
+  },
+  {
+   "t": 13.55,
+   "e": "hit",
+   "v": 300
+  },
+  {
+   "t": 13.55,
+   "e": "kill",
+   "v": "cadet"
+  },
+  {
+   "t": 14.27,
+   "e": "wave",
+   "v": 4
+  },
+  {
+   "t": 14.77,
+   "e": "hit",
+   "v": 85
+  },
+  {
+   "t": 15.19,
+   "e": "hit",
+   "v": 95
+  },
+  {
+   "t": 15.67,
+   "e": "card",
+   "v": "WEAPON"
+  },
+  {
+   "t": 16.32,
+   "e": "hit",
+   "v": 120
+  },
+  {
+   "t": 16.32,
+   "e": "kill",
+   "v": "smuggler"
+  },
+  {
+   "t": 16.32,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 16.51,
+   "e": "hit",
+   "v": 95
+  },
+  {
+   "t": 16.6,
+   "e": "hit",
+   "v": 95
+  },
+  {
+   "t": 17.63,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 17.63,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 17.75,
+   "e": "hit",
+   "v": 24
+  },
+  {
+   "t": 17.8,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 18.18,
+   "e": "card",
+   "v": "ULTIMATE"
+  },
+  {
+   "t": 19.27,
+   "e": "hit",
+   "v": 180
+  },
+  {
+   "t": 19.27,
+   "e": "kill",
+   "v": "smuggler"
+  },
+  {
+   "t": 19.27,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 19.47,
+   "e": "hit",
+   "v": 1
+  },
+  {
+   "t": 19.47,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 19.55,
+   "e": "hit",
+   "v": 396
+  },
+  {
+   "t": 22.85,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 22.85,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 23.33,
+   "e": "card",
+   "v": "STYLE"
+  },
+  {
+   "t": 24.21,
+   "e": "hit",
+   "v": 198
+  },
+  {
+   "t": 24.21,
+   "e": "kill",
+   "v": "officer"
+  },
+  {
+   "t": 24.21,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 25.07,
+   "e": "boss_in",
+   "v": "OLD BEACON"
+  },
+  {
+   "t": 29.78,
+   "e": "hurt",
+   "v": 380
+  },
+  {
+   "t": 29.81,
+   "e": "card",
+   "v": "WEAPON"
+  },
+  {
+   "t": 29.81,
+   "e": "hit",
+   "v": 665
+  },
+  {
+   "t": 30.42,
+   "e": "card",
+   "v": "STYLE"
+  },
+  {
+   "t": 30.42,
+   "e": "hit",
+   "v": 893
+  },
+  {
+   "t": 30.42,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 31.03,
+   "e": "card",
+   "v": "FRUIT"
+  },
+  {
+   "t": 31.03,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 31.03,
+   "e": "special",
+   "v": "combo_finisher"
+  },
+  {
+   "t": 31.6,
+   "e": "hit",
+   "v": 261
+  },
+  {
+   "t": 31.78,
+   "e": "hit",
+   "v": 260
+  },
+  {
+   "t": 31.95,
+   "e": "hit",
+   "v": 261
+  },
+  {
+   "t": 32.15,
+   "e": "hit",
+   "v": 260
+  },
+  {
+   "t": 32.28,
+   "e": "boss_dead",
+   "v": "OLD BEACON"
+  },
+  {
+   "t": 34.38,
+   "e": "reward",
+   "v": "sky_tear"
+  },
+  {
+   "t": 40.5,
+   "e": "reward",
+   "v": "new_skill:MOONWELL"
+  },
+  {
+   "t": 40.5,
+   "e": "special",
+   "v": "sea_2"
+  },
+  {
+   "t": 40.5,
+   "e": "wave",
+   "v": 6
+  },
+  {
+   "t": 40.52,
+   "e": "card",
+   "v": "ULTIMATE"
+  },
+  {
+   "t": 41.58,
+   "e": "hit",
+   "v": 120
+  },
+  {
+   "t": 41.58,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 41.58,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 41.78,
+   "e": "hit",
+   "v": 264
+  },
+  {
+   "t": 41.87,
+   "e": "hit",
+   "v": 264
+  },
+  {
+   "t": 45.16,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 45.16,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 45.28,
+   "e": "hit",
+   "v": 28
+  },
+  {
+   "t": 45.68,
+   "e": "card",
+   "v": "STYLE"
+  },
+  {
+   "t": 46.56,
+   "e": "hit",
+   "v": 11
+  },
+  {
+   "t": 46.56,
+   "e": "kill",
+   "v": "recruit"
+  },
+  {
+   "t": 46.56,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 46.71,
+   "e": "hit",
+   "v": 8
+  },
+  {
+   "t": 46.71,
+   "e": "kill",
+   "v": "cadet"
+  },
+  {
+   "t": 47.45,
+   "e": "wave",
+   "v": 7
+  },
+  {
+   "t": 47.98,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 47.98,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 48.1,
+   "e": "hit",
+   "v": 28
+  },
+  {
+   "t": 48.15,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 48.53,
+   "e": "card",
+   "v": "WEAPON"
+  },
+  {
+   "t": 50.26,
+   "e": "hit",
+   "v": 275
+  },
+  {
+   "t": 50.26,
+   "e": "kill",
+   "v": "cadet"
+  },
+  {
+   "t": 50.27,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 50.51,
+   "e": "hit",
+   "v": 143
+  },
+  {
+   "t": 50.58,
+   "e": "hit",
+   "v": 89
+  },
+  {
+   "t": 50.58,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 53.17,
+   "e": "hit",
+   "v": 129
+  },
+  {
+   "t": 53.17,
+   "e": "kill",
+   "v": "smuggler"
+  },
+  {
+   "t": 53.17,
+   "e": "special",
+   "v": "combo_finisher"
+  },
+  {
+   "t": 54.01,
+   "e": "wave",
+   "v": 8
+  },
+  {
+   "t": 54.01,
+   "e": "card",
+   "v": "FRUIT"
+  },
+  {
+   "t": 55.2,
+   "e": "hit",
+   "v": 210
+  },
+  {
+   "t": 55.43,
+   "e": "hit",
+   "v": 105
+  },
+  {
+   "t": 55.5,
+   "e": "hit",
+   "v": 105
+  },
+  {
+   "t": 55.95,
+   "e": "hit",
+   "v": 90
+  },
+  {
+   "t": 55.95,
+   "e": "kill",
+   "v": "recruit"
+  },
+  {
+   "t": 56.93,
+   "e": "hit",
+   "v": 100
+  },
+  {
+   "t": 57.35,
+   "e": "hit",
+   "v": 85
+  },
+  {
+   "t": 57.98,
+   "e": "hurt",
+   "v": 43
+  },
+  {
+   "t": 58.48,
+   "e": "hit",
+   "v": 102
+  },
+  {
+   "t": 58.48,
+   "e": "kill",
+   "v": "cadet"
+  },
+  {
+   "t": 58.96,
+   "e": "card",
+   "v": "STYLE"
+  },
+  {
+   "t": 59.83,
+   "e": "hit",
+   "v": 170
+  },
+  {
+   "t": 59.98,
+   "e": "hit",
+   "v": 85
+  },
+  {
+   "t": 60.48,
+   "e": "hit",
+   "v": 96
+  },
+  {
+   "t": 60.48,
+   "e": "kill",
+   "v": "smuggler"
+  },
+  {
+   "t": 61.08,
+   "e": "hit",
+   "v": 87
+  },
+  {
+   "t": 61.5,
+   "e": "hit",
+   "v": 104
+  },
+  {
+   "t": 62.05,
+   "e": "hit",
+   "v": 23
+  },
+  {
+   "t": 62.05,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 62.53,
+   "e": "card",
+   "v": "WEAPON"
+  },
+  {
+   "t": 64.26,
+   "e": "hit",
+   "v": 1
+  },
+  {
+   "t": 64.26,
+   "e": "kill",
+   "v": "smuggler"
+  },
+  {
+   "t": 64.26,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 65.25,
+   "e": "wave",
+   "v": 9
+  },
+  {
+   "t": 65.78,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 65.78,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 65.9,
+   "e": "hit",
+   "v": 28
+  },
+  {
+   "t": 65.95,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 66.33,
+   "e": "card",
+   "v": "ULTIMATE"
+  },
+  {
+   "t": 67.41,
+   "e": "hit",
+   "v": 95
+  },
+  {
+   "t": 67.41,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 67.41,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 67.61,
+   "e": "hit",
+   "v": 92
+  },
+  {
+   "t": 67.61,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 67.7,
+   "e": "hit",
+   "v": 396
+  },
+  {
+   "t": 72.63,
+   "e": "hit",
+   "v": 223
+  },
+  {
+   "t": 72.63,
+   "e": "kill",
+   "v": "officer"
+  },
+  {
+   "t": 72.63,
+   "e": "special",
+   "v": "combo_finisher"
+  },
+  {
+   "t": 73.48,
+   "e": "boss_in",
+   "v": "BARON HOURGLASS"
+  },
+  {
+   "t": 77.9,
+   "e": "hurt",
+   "v": 380
+  },
+  {
+   "t": 77.91,
+   "e": "card",
+   "v": "WEAPON"
+  },
+  {
+   "t": 77.91,
+   "e": "hit",
+   "v": 665
+  },
+  {
+   "t": 78.51,
+   "e": "card",
+   "v": "STYLE"
+  },
+  {
+   "t": 78.51,
+   "e": "hit",
+   "v": 893
+  },
+  {
+   "t": 78.51,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 79.13,
+   "e": "card",
+   "v": "FRUIT"
+  },
+  {
+   "t": 79.13,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 79.13,
+   "e": "special",
+   "v": "combo_finisher"
+  },
+  {
+   "t": 79.26,
+   "e": "hit",
+   "v": 586
+  },
+  {
+   "t": 79.45,
+   "e": "hit",
+   "v": 585
+  },
+  {
+   "t": 79.61,
+   "e": "hit",
+   "v": 586
+  },
+  {
+   "t": 79.81,
+   "e": "hit",
+   "v": 585
+  },
+  {
+   "t": 80.01,
+   "e": "boss_dead",
+   "v": "BARON HOURGLASS"
+  },
+  {
+   "t": 82.83,
+   "e": "reward",
+   "v": "sky_tear"
+  },
+  {
+   "t": 88.95,
+   "e": "special",
+   "v": "sea_3"
+  },
+  {
+   "t": 88.95,
+   "e": "wave",
+   "v": 11
+  },
+  {
+   "t": 88.96,
+   "e": "card",
+   "v": "WEAPON"
+  },
+  {
+   "t": 90.68,
+   "e": "hit",
+   "v": 120
+  },
+  {
+   "t": 90.68,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 90.68,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 90.93,
+   "e": "hit",
+   "v": 95
+  },
+  {
+   "t": 91.01,
+   "e": "hit",
+   "v": 95
+  },
+  {
+   "t": 91.95,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 91.95,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 92.06,
+   "e": "hit",
+   "v": 24
+  },
+  {
+   "t": 92.46,
+   "e": "card",
+   "v": "ULTIMATE"
+  },
+  {
+   "t": 93.55,
+   "e": "hit",
+   "v": 180
+  },
+  {
+   "t": 93.55,
+   "e": "kill",
+   "v": "fencer"
+  },
+  {
+   "t": 93.55,
+   "e": "special",
+   "v": "finisher"
+  },
+  {
+   "t": 93.75,
+   "e": "hit",
+   "v": 1
+  },
+  {
+   "t": 93.75,
+   "e": "kill",
+   "v": "urchin"
+  },
+  {
+   "t": 96.88,
+   "e": "wave",
+   "v": 12
+  },
+  {
+   "t": 97.41,
+   "e": "hit",
+   "v": 25
+  },
+  {
+   "t": 97.41,
+   "e": "special",
+   "v": "link"
+  },
+  {
+   "t": 97.53,
+   "e": "hit",
+   "v": 28
+  },
+  {
+   "t": 97.58,
+   "e": "hit",
+   "v": 31
+  },
+  {
+   "t": 97.96,
+   "e": "card",
+   "v": "STYLE"
+  },
+  {
+   "t": 98.84,
+   "e": "hit",
+   "v": 255
+  },
+  {
+   "t": 99,
+   "e": "hit",
+   "v": 128
+  },
+  {
+   "t": 99.06,
+   "e": "hit",
+   "v": 128
+  }
+ ],
+ "hp": {
+  "min": 620,
+  "maxSeen": 1000,
+  "maxKnown": 1000,
+  "samples": 376
+ },
+ "bossSeenAt": 25.47,
+ "manual": {
+  "version": 2,
+  "startClock": 0.03,
+  "taps": [
+   {
+    "card": 0,
+    "at": 2.64,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.153
+   },
+   {
+    "card": 1,
+    "at": 4.85,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.155
+   },
+   {
+    "card": 2,
+    "at": 7.54,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.154
+   },
+   {
+    "card": 0,
+    "at": 13.17,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.164
+   },
+   {
+    "card": 3,
+    "at": 16.14,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.156
+   },
+   {
+    "card": 1,
+    "at": 17.42,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.163
+   },
+   {
+    "card": 2,
+    "at": 21.4,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.153
+   },
+   {
+    "card": 0,
+    "at": 23.64,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.154
+   },
+   {
+    "card": 0,
+    "at": 28.5,
+    "ret": "boss",
+    "mode": "boss",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.174
+   },
+   {
+    "card": 1,
+    "at": 28.69,
+    "ret": "boss",
+    "mode": "boss",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.153
+   },
+   {
+    "card": 2,
+    "at": 28.87,
+    "ret": "boss",
+    "mode": "boss",
+    "boss": true,
+    "effect": "fired",
+    "latencyS": 0.152
+   },
+   {
+    "card": 3,
+    "at": 29.82,
+    "ret": "wait",
+    "mode": "boss",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 30.97,
+    "ret": "wait",
+    "mode": "boss",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 32.1,
+    "ret": "wait",
+    "mode": "boss",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 33.22,
+    "ret": "wait",
+    "mode": "reward",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 34.32,
+    "ret": "wait",
+    "mode": "reward",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 35.42,
+    "ret": "wait",
+    "mode": "reward",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 36.5,
+    "ret": "wait",
+    "mode": "reward",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 37.64,
+    "ret": "wait",
+    "mode": "reward",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 3,
+    "at": 37.64,
+    "ret": "wait",
+    "mode": "reward",
+    "boss": true,
+    "effect": "DEAD"
+   },
+   {
+    "card": 0,
+    "at": 38.75,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.189
+   },
+   {
+    "card": 3,
+    "at": 38.75,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.155
+   },
+   {
+    "card": 1,
+    "at": 38.95,
+    "ret": "fired",
+    "mode": "fight",
+    "boss": false,
+    "effect": "queued",
+    "latencyS": 0.168
+   }
+  ],
+  "autoStateAfter": false,
+  "log": [
+   {
+    "t": 0,
+    "e": "wave",
+    "v": 1
+   },
+   {
+    "t": 0,
+    "e": "hit",
+    "v": 118
+   },
+   {
+    "t": 0,
+    "e": "kill",
+    "v": "urchin"
+   },
+   {
+    "t": 0.52,
+    "e": "hit",
+    "v": 79
+   },
+   {
+    "t": 0.92,
+    "e": "hit",
+    "v": 104
+   },
+   {
+    "t": 0.92,
+    "e": "kill",
+    "v": "urchin"
+   },
+   {
+    "t": 1.52,
+    "e": "hit",
+    "v": 102
+   },
+   {
+    "t": 1.94,
+    "e": "hit",
+    "v": 99
+   },
+   {
+    "t": 2.55,
+    "e": "card",
+    "v": "WEAPON"
+   },
+   {
+    "t": 3.2,
+    "e": "hit",
+    "v": 99
+   },
+   {
+    "t": 3.2,
+    "e": "kill",
+    "v": "smuggler"
+   },
+   {
+    "t": 3.2,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 3.4,
+    "e": "hit",
+    "v": 95
+   },
+   {
+    "t": 3.95,
+    "e": "hit",
+    "v": 90
+   },
+   {
+    "t": 4.37,
+    "e": "hit",
+    "v": 87
+   },
+   {
+    "t": 4.99,
+    "e": "hit",
+    "v": 25
+   },
+   {
+    "t": 4.99,
+    "e": "special",
+    "v": "link"
+   },
+   {
+    "t": 5.47,
+    "e": "card",
+    "v": "STYLE"
+   },
+   {
+    "t": 6.35,
+    "e": "hit",
+    "v": 3
+   },
+   {
+    "t": 6.35,
+    "e": "kill",
+    "v": "smuggler"
+   },
+   {
+    "t": 6.35,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 7.2,
+    "e": "wave",
+    "v": 2
+   },
+   {
+    "t": 7.67,
+    "e": "hit",
+    "v": 25
+   },
+   {
+    "t": 7.67,
+    "e": "special",
+    "v": "link"
+   },
+   {
+    "t": 7.79,
+    "e": "hit",
+    "v": 28
+   },
+   {
+    "t": 7.83,
+    "e": "hit",
+    "v": 31
+   },
+   {
+    "t": 8.22,
+    "e": "card",
+    "v": "FRUIT"
+   },
+   {
+    "t": 9.41,
+    "e": "hit",
+    "v": 275
+   },
+   {
+    "t": 9.41,
+    "e": "kill",
+    "v": "cadet"
+   },
+   {
+    "t": 9.41,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 9.64,
+    "e": "hit",
+    "v": 92
+   },
+   {
+    "t": 9.64,
+    "e": "kill",
+    "v": "urchin"
+   },
+   {
+    "t": 9.7,
+    "e": "hit",
+    "v": 158
+   },
+   {
+    "t": 12.2,
+    "e": "hit",
+    "v": 111
+   },
+   {
+    "t": 12.2,
+    "e": "kill",
+    "v": "smuggler"
+   },
+   {
+    "t": 12.2,
+    "e": "special",
+    "v": "combo_finisher"
+   },
+   {
+    "t": 12.33,
+    "e": "hit",
+    "v": 300
+   },
+   {
+    "t": 12.33,
+    "e": "kill",
+    "v": "smuggler"
+   },
+   {
+    "t": 13.05,
+    "e": "wave",
+    "v": 3
+   },
+   {
+    "t": 13.08,
+    "e": "card",
+    "v": "WEAPON"
+   },
+   {
+    "t": 13.73,
+    "e": "hit",
+    "v": 190
+   },
+   {
+    "t": 13.93,
+    "e": "hit",
+    "v": 95
+   },
+   {
+    "t": 14.43,
+    "e": "hit",
+    "v": 75
+   },
+   {
+    "t": 14.85,
+    "e": "hit",
+    "v": 86
+   },
+   {
+    "t": 14.85,
+    "e": "kill",
+    "v": "smuggler"
+   },
+   {
+    "t": 15.45,
+    "e": "hit",
+    "v": 73
+   },
+   {
+    "t": 15.87,
+    "e": "hit",
+    "v": 87
+   },
+   {
+    "t": 16.29,
+    "e": "hit",
+    "v": 25
+   },
+   {
+    "t": 16.29,
+    "e": "special",
+    "v": "link"
+   },
+   {
+    "t": 16.77,
+    "e": "card",
+    "v": "ULTIMATE"
+   },
+   {
+    "t": 17.85,
+    "e": "hit",
+    "v": 20
+   },
+   {
+    "t": 17.85,
+    "e": "kill",
+    "v": "smuggler"
+   },
+   {
+    "t": 17.85,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 21.15,
+    "e": "wave",
+    "v": 4
+   },
+   {
+    "t": 21.69,
+    "e": "hit",
+    "v": 25
+   },
+   {
+    "t": 21.69,
+    "e": "special",
+    "v": "link"
+   },
+   {
+    "t": 21.8,
+    "e": "hit",
+    "v": 28
+   },
+   {
+    "t": 22.2,
+    "e": "card",
+    "v": "STYLE"
+   },
+   {
+    "t": 23.09,
+    "e": "hit",
+    "v": 255
+   },
+   {
+    "t": 23.23,
+    "e": "hit",
+    "v": 128
+   },
+   {
+    "t": 25.49,
+    "e": "hit",
+    "v": 20
+   },
+   {
+    "t": 25.49,
+    "e": "kill",
+    "v": "recruit"
+   },
+   {
+    "t": 25.49,
+    "e": "special",
+    "v": "combo_finisher"
+   },
+   {
+    "t": 25.62,
+    "e": "hit",
+    "v": 494
+   },
+   {
+    "t": 25.62,
+    "e": "kill",
+    "v": "officer"
+   },
+   {
+    "t": 26.34,
+    "e": "boss_in",
+    "v": "OLD BEACON"
+   },
+   {
+    "t": 28.44,
+    "e": "card",
+    "v": "WEAPON"
+   },
+   {
+    "t": 28.44,
+    "e": "hit",
+    "v": 665
+   },
+   {
+    "t": 28.63,
+    "e": "card",
+    "v": "STYLE"
+   },
+   {
+    "t": 28.63,
+    "e": "hit",
+    "v": 893
+   },
+   {
+    "t": 28.63,
+    "e": "special",
+    "v": "link"
+   },
+   {
+    "t": 28.78,
+    "e": "card",
+    "v": "FRUIT"
+   },
+   {
+    "t": 28.78,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 28.78,
+    "e": "special",
+    "v": "combo_finisher"
+   },
+   {
+    "t": 28.78,
+    "e": "hurt",
+    "v": 380
+   },
+   {
+    "t": 29.35,
+    "e": "hit",
+    "v": 261
+   },
+   {
+    "t": 29.53,
+    "e": "hit",
+    "v": 260
+   },
+   {
+    "t": 29.71,
+    "e": "hit",
+    "v": 261
+   },
+   {
+    "t": 29.92,
+    "e": "hit",
+    "v": 260
+   },
+   {
+    "t": 30.04,
+    "e": "boss_dead",
+    "v": "OLD BEACON"
+   },
+   {
+    "t": 32.13,
+    "e": "reward",
+    "v": "sky_tear"
+   },
+   {
+    "t": 38.25,
+    "e": "reward",
+    "v": "new_skill:MOONWELL"
+   },
+   {
+    "t": 38.25,
+    "e": "special",
+    "v": "sea_2"
+   },
+   {
+    "t": 38.25,
+    "e": "wave",
+    "v": 6
+   },
+   {
+    "t": 38.67,
+    "e": "card",
+    "v": "WEAPON"
+   },
+   {
+    "t": 40.38,
+    "e": "hit",
+    "v": 120
+   },
+   {
+    "t": 40.38,
+    "e": "kill",
+    "v": "urchin"
+   },
+   {
+    "t": 40.38,
+    "e": "special",
+    "v": "finisher"
+   },
+   {
+    "t": 40.64,
+    "e": "hit",
+    "v": 95
+   },
+   {
+    "t": 40.7,
+    "e": "hit",
+    "v": 95
+   }
+  ],
+  "cardEvents": 10
+ }
+}

@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>seaking parts lab</title>
+<style>html,body{margin:0;background:#101522}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="sculpt.js"></script><script src="kings.js"></script><script src="labdraw.js"></script>
+<script>
+/* dev view: one king assembled at rest, 2x. ?k=leviathan */
+var id = (location.search.match(/k=(\w+)/) || [0, 'leviathan'])[1], t0 = performance.now(), K = KINGS.build(id), bt = performance.now() - t0;
+var c = document.getElementById('c'), W = 700, H = 460; c.width = W; c.height = H; c.style.width = W * 2 + 'px'; c.style.height = H * 2 + 'px';
+var g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+g.fillStyle = '#141C34'; g.fillRect(0, 0, W, H); g.fillStyle = '#0E2A3A'; g.fillRect(0, 380, W, 80);
+var ax = 380, ay = 380; if (id === "angler") ax = 420; if (id === "turtle") ax = 330;
+function dr(p, x, y) { if (!p) return; g.drawImage(p.cv, Math.round(ax + x + p.x0), Math.round(ay + y + p.y0)); }
+if (window.LAB_DRAW) LAB_DRAW(g, K, ax, ay); else {
+  var P = K.parts;
+  dr(P.coilFar, -300, -20); dr(P.coilMid, -160, 0); dr(P.neck, 0, 0);
+  dr(P.jaw[+(location.search.match(/j=(\d)/) || [0, 0])[1]], K.HP[0], K.HP[1]); dr(P.head, K.HP[0], K.HP[1]);
+  dr(P.eye[0], K.HP[0] + K.eyeAt[0], K.HP[1] + K.eyeAt[1]); dr(P.pupil, K.HP[0] + K.eyeAt[0] - 2, K.HP[1] + K.eyeAt[1]);
+  dr(P.coilNear, 150, 30);
+}
+g.fillStyle = '#0E2A3A'; g.fillRect(0, 392, W, 68);
+document.title = 'built ' + Math.round(bt) + 'ms';
+window.DONE = true;
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>QUESTS harness</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#02040C;color:#fff;font-family:'Jersey 25',sans-serif}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#060A1C url(../log/bg.png) 0 0/1280px 720px}#host{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+#qbtn{position:absolute;left:20px;top:330px;height:56px;padding:0 18px;background:#1B2A5A;border:4px solid #05070F;font-size:30px;display:flex;align-items:center;gap:10px;cursor:pointer}#badge{background:#FFD24A;color:#2A1A0C;padding:0 10px;display:none}
+#pay{position:absolute;left:20px;top:400px;font-size:26px;background:rgba(5,6,14,.8);padding:6px 12px}
+#tools{padding:10px;display:flex;flex-wrap:wrap;gap:8px}#tools button{font:24px 'Jersey 25';padding:4px 10px}</style></head><body>
+<div id="stage"><div id="qbtn">QUESTS <span id="badge"></span></div><div id="pay">PEARLS 0</div><div id="host"></div></div>
+<div id="tools"></div>
+<script src="../../quests.js"></script>
+<script>
+// A fake page. ?s=mid (default): a board in the middle of play. ?s=new: a first board. ?s=order: the captain's order is ready. ?s=lucky / ?s=jackpot / ?s=chest / ?s=gold: force that show.
+// ?closed: do not open the board (the closed state: only the page's own button).
+var q=/[?&]s=(\w+)/.exec(location.search),mode=q?q[1]:'mid',seed=7;
+function rnd(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return((seed>>>0)%100000)/100000}
+window.PAID=[];window.SNDS=[];window.CHG=0;var pearls=0,T0=Date.now();
+var api=window.API={save:{},reached:function(){return window.REACHED},fmt:function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',')},
+ ZONE:[['SHALLOWS','#C3CBD8'],['REEF','#50D76E'],['OPEN BLUE','#3C96FF'],['TWILIGHT','#AF5AFF'],['THE WRECK','#FFB428'],['THE ABYSS','#FF3C6E'],['THE TRENCH','#E6ECF8'],['THE VENTS','#FF7A3A'],['THE GRAVEYARD','#8CFFE0'],['THE VOID','#A99CFF']].map(function(z){return {n:z[0],c:z[1]}}),
+ TIER:[['COMMON','#C3CBD8'],['UNCOMMON','#50D76E'],['RARE','#3C96FF'],['EPIC','#AF5AFF'],['LEGENDARY','#FFB428'],['MYTHICAL','#FF3C6E'],['SECRET','#FFFFFF']].map(function(z){return {n:z[0],c:z[1]}}),
+ snd:function(n,v,p){SNDS.push(n)},onReward:function(r){PAID.push(r);pearls+=r.pearls||0;document.getElementById('pay').textContent='PEARLS '+pearls+(r.bait?'  +BAIT '+r.bait:'')+(r.beli?'  +BELI '+r.beli:'')},
+ onChange:function(){CHG++;var b=document.getElementById('badge'),n=QUESTS.claimable();b.textContent=n;b.style.display=n?'block':'none'},now:function(){return Date.now()+(window.DAYS||0)*864e5},rnd:rnd,onClose:function(){window.CLOSED=1;host.style.pointerEvents='none'}};
+window.REACHED=mode==='new'?0:2;
+var host=document.getElementById('host');
+function open_(){host.style.pointerEvents='auto';QUESTS.open(host)}
+document.getElementById('qbtn').onclick=open_;
+QUESTS.init(api);
+var S=QUESTS.state();
+if(mode!=='new'){S.total=640;S.stamps=3;S.day=Math.floor(Date.now()/864e5);S.claims=7;
+ QUESTS.set(0,'fishZone',{need:5,have:/order|jackpot|bait/.test(mode)?3:5,z:1,rw:45});QUESTS.set(1,'pop',{need:10,have:6,rw:40});QUESTS.set(2,'great',{need:3,have:1,gold:1});QUESTS.set('order','haul',{need:120,have:74});}
+if(mode==='order'||mode==='jackpot'||mode==='bait')QUESTS.force('order');
+if(mode==='chest')S.stamps=5;
+if(mode==='gold')QUESTS.force(2);
+if(mode==='lucky')QUESTS.K.lucky=1;else QUESTS.K.lucky=0;       /* the strip is the plain claim; ?s=lucky shows the double */
+if(mode==='jackpot'){api.rnd=function(){return .99}}
+if(mode==='bait'){api.rnd=function(){return .9}}
+if(mode==='newgold'){QUESTS.K.gold=1}
+api.onChange();
+// buttons that fire the page's events
+var EV={'cast':['cast',{}],'catch reef':['catch',{id:'f'+Math.random(),tier:1,zone:1,v:0,kind:'fish',kg:3,first:false}],'catch new rare 12kg':['catch',{id:'n',tier:2,zone:2,v:0,kind:'fish',kg:12,first:true}],'catch gold finish':['catch',{id:'g',tier:0,zone:0,v:1,kind:'fish',kg:1,first:false}],'junk':['catch',{id:'boot',tier:0,zone:0,v:0,kind:'junk',kg:1,first:false}],
+ 'bubble':['bubble',{k:0}],'gold bubble':['bubble',{k:1}],'sweep':['sweep',{}],'GREAT':['grade',{g:2}],'PERFECT':['grade',{g:4}],'dive held':['dive',{held:true}],'new zone':['zone',{z:3,first:true}],'sell 5':['sell',{n:5,beli:1000}]};
+Object.keys(EV).forEach(function(k){var b=document.createElement('button');b.textContent=k;b.onclick=function(){var e=EV[k],d=JSON.parse(JSON.stringify(e[1]));if(k==='catch reef')d.id='f'+Math.floor(Math.random()*9);if(k==='new zone')window.REACHED++;QUESTS.event(e[0],d)};document.getElementById('tools').appendChild(b)});
+[['next day',function(){window.DAYS=(window.DAYS||0)+1}],['finish 0',function(){QUESTS.force(0)}],['finish order',function(){QUESTS.force('order')}],['reset',function(){QUESTS.reset()}]].forEach(function(a){var b=document.createElement('button');b.textContent=a[0];b.onclick=a[1];document.getElementById('tools').appendChild(b)});
+document.fonts.ready.then(function(){if(!/[?&]closed/.test(location.search))open_();window.READY=1});
+</script></body></html>

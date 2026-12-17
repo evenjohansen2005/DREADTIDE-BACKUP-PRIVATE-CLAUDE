@@ -1,0 +1,56 @@
+# tiny.png number -> meaning (brief 044). 1-32 = the set (redrawn icons shown with take a); 33-54 = takes b and c of the redrawn icons.
+# a / b / c is drawing order, NOT a ranking. SOUND OFF and AUTO OFF are the off-states of take a.
+1	fist	FIGHTING STYLE
+2	sword	WEAPON
+3	fruit	FRUIT
+4	ult	ULTIMATE
+5	wheel	SHIP'S WHEEL (MENU) a: 8 knobs
+6	hero	HERO
+7	crew	CREW a: three heads, one shoulder band
+8	book	COLLECTION a: open album with slots
+9	ship	SHIP UPGRADES a: ship + up-arrow badge
+10	board	BOUNTY BOARD
+11	shop	SHOP
+12	fishing	FISHING
+13	settings	SETTINGS
+14	sound	SOUND ON a: speaker + two waves
+15	soundoff	SOUND OFF (speaker a + red cross)
+16	back	BACK
+17	restart	RESTART a: near-full circle arrow
+18	roll	ROLL (BARREL)
+19	haul	OPEN THE HAUL
+20	horn	SEA KING HORN a: horn carved as a sea-serpent head
+21	auto	AUTO ON a: wind-up key
+22	autooff	AUTO OFF (key a, grey + slash)
+23	claim	CLAIM
+24	coin	COIN
+25	pearl	PEARL
+26	gem	PREMIUM GEM
+27	bounty	BOUNTY a: coin crowned with a pirate skull
+28	luck	LUCK a: two dice
+29	elite	ELITE a: violet shield, double chevron
+30	boss	BOSS
+31	new	NEW
+32	locked	LOCKED
+33	wheel_b	SHIP'S WHEEL b: 6 long handles, brass rim
+34	crew_b	CREW b: two mates, arm round the shoulder
+35	book_b	COLLECTION b: closed book, star, ribbon
+36	ship_b	SHIP UPGRADES b: ship + shipwright hammer
+37	sound_b	SOUND ON b: dark speaker + three waves
+38	restart_b	RESTART b: circle arrow round a play mark
+39	horn_b	SEA KING HORN b: a monster eye in the bell
+40	auto_b	AUTO ON b: a helper glove holding the sword
+41	bounty_b	BOUNTY b: stamped price tag
+42	luck_b	LUCK b: shooting star
+43	elite_b	ELITE b: violet flame round a star
+44	wheel_c	SHIP'S WHEEL c: on its post
+45	crew_c	CREW c: three in a rowboat
+46	book_c	COLLECTION c: stack of three books, a star on top
+47	ship_c	SHIP UPGRADES c: ship + two up-chevrons
+48	sound_c	SOUND ON c: speaker + music note
+49	restart_c	RESTART c: two arrows chasing round
+50	horn_c	SEA KING HORN c: horn over a wave and a monster fin
+51	auto_c	AUTO ON c: sail catching wind + play mark
+52	bounty_c	BOUNTY c: pirate hat on a stack of coins
+53	luck_c	LUCK c: gold horseshoe
+54	elite_c	ELITE c: violet spiked crown

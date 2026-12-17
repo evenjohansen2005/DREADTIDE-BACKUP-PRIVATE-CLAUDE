@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>skill icons sheet</title><style>body{margin:0;background:#131C40}canvas{image-rendering:pixelated}</style></head><body>
+<canvas id="c" width="1260" height="560"></canvas>
+<script src="../../crew/art/pix.js"></script><script src="../icons.js"></script>
+<script>var c = document.getElementById('c'), x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.font = '14px monospace'; x.fillStyle = '#fff';
+SKICON.ids.forEach(function (id, i) { var l = SKICON.get(id), X0 = (i % 12) * 105, Y0 = Math.floor(i / 12) * 100; x.fillStyle = '#1C2548'; x.fillRect(X0, Y0, 96, 72); l.draw(x, X0, Y0, 3); x.fillStyle = '#fff'; x.fillText(id, X0, Y0 + 88); }); window.DONE = 1;</script></body></html>

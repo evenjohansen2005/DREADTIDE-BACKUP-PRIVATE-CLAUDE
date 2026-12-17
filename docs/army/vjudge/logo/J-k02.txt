@@ -1,0 +1,4 @@
+X1 | look 6 | readable on a phone Y | feels like a Roblox game N | memorable Y | Scary eye, cool but too creepy.
+X2 | look 8 | readable on a phone Y | feels like a Roblox game Y | memorable Y | Bright and cute, anchor is awesome, like Roblox!
+PICK | X2 | Bright, readable, anchor is the hook, feels like Roblox.
+FIX | X2 | Make the anchor spin or sparkle more in the first second.

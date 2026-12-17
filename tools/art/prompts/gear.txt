@@ -1,0 +1,16 @@
+GHatBandana|a simple red pirate bandana knotted at the back
+GHatCaptain|a tall navy captain cap with a gold badge and visor
+GHatAdmiral|a grand admiral bicorne hat with gold trim and a big plume
+GHatCrown|a jeweled golden crown with red and blue gems
+GArmorVest|a simple brown leather vest
+GArmorLeather|a long dark leather pirate coat with brass buckles
+GArmorNavy|a long white navy coat with gold epaulettes draped like a cape
+GArmorWarlord|a heavy fur lined black warlord cloak with a gold clasp
+GArmorGolden|a set of ornate golden chest armor with a red sash
+GBootsSandals|a pair of simple straw sandals
+GBootsGreaves|a pair of armored steel greaves boots
+GBootsWinged|a pair of golden boots with small wings at the heels
+GAccEarring|a single gold hoop earring with a small skull charm
+GAccRing|a chunky silver ring with a big red gem
+GAccMedallion|a large gold medallion on a chain with an anchor emblem
+GAccPendant|a royal pendant with a glowing purple jewel and silver filigree

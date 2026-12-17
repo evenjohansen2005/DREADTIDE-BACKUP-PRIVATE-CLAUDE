@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DREADTIDE skill: LIGHTHOUSE</title>
+<style>@font-face{font-family:'Jersey 25';src:url('../../shared/jersey25.woff2') format('woff2')}html,body{margin:0;background:#000;overflow:hidden}#view{display:block;height:100vh;width:auto;margin:0 auto;image-rendering:pixelated}</style></head><body>
+<canvas id="view"></canvas>
+<script src="../../shared/state.js"></script><script src="../../shared/people.js"></script><script src="../../fight/lab/swarm/m1-enemies/m1_cast.js"></script><script src="kit.js"></script><script src="skd.js"></script>
+<script>
+/* LIGHTHOUSE (skill-d, brief 244). 4.8 s. ?v=1 = 9:16 (180 x 320 art px, 6x), default 16:9. ?t=<ms> = one frame.
+   0.00 the hook: a red-and-cream lighthouse is BURSTING up out of the sea beside the ship (water column, spray), almost at full height
+   0.28 the lamp ignites: the dusk drops a step darker, a warm white-gold beam swings down out of the sky onto the deck
+   0.70-1.90 the beam sweeps across the boarders left to right, faster and faster: 13 hits, each one where the beam is (spread over 5 boarders), the TOTAL + xN tick
+   1.90 the beam STOPS on the last boarder (the Drowned Captain), narrows to a spotlight, lifts him off the deck
+   1.98-2.36 CUT IN 2x on the captain pointing his blade: FOUND YOU!
+   2.70 he explodes into light: 2 inverted frames (cream, all black), 130 ms hit-stop, gold rays, the other boarders blown off
+   2.75-3.15 155,555 -> 555,555; 3.15 it slams in gold        3.5-4.8 the beam swings back up into the sky and the lighthouse sinks into the sea */
+(function () {
+  var K = SKB, D = SKD, R = K.R, DUR = 4800, GOLD = '#FFD98A', GOLD2 = '#FFB347', CORE = '#FFF6D8', RUST = '#B8402C', CREAM = '#F2E6C8', AMBER = '#C8782C';
+  var L = {}, ME, FOES = [], HITS = [], LH, TIP = [0, 0], RAYS = [];
+  var T_LAMP = -40, T_SWEEP = 700, T_STOP = 1900, T_CUT = 1980, T_CUT2 = 2360, T_MEGA = 2700, T_COUNT = 2750, T_SLAM = 3150;
+  var STOPS = [[T_MEGA, 130], [T_SLAM, 60]], gt = K.warp(STOPS), TOTAL0 = 155555, FINAL = 555555;
+
+  /* the lighthouse: a tapered tower in rust-red and cream bands, a gallery, a glass lantern room, a red dome. Returns { cv, lamp: [x, y], w, h } */
+  function tower(h, V) {
+    var bw = V ? 30 : 26, tw = V ? 18 : 16, roomH = V ? 16 : 13, domeH = V ? 9 : 8, W2 = bw + 16, H2 = h + roomH + domeH + 10, c = K.mk(W2, H2), g = c.getContext('2d'), cx = R(W2 / 2), base = H2 - 1, top = base - h, y, k;
+    var band = V ? 22 : 17;
+    for (y = top; y <= base; y++) { var u = (y - top) / h, hw = R(K.lerp(tw, bw, u) / 2), col = (Math.floor((base - y) / band) & 1) ? CREAM : RUST, sh = (Math.floor((base - y) / band) & 1) ? '#C8B898' : '#7A2A20';
+      g.fillStyle = K.INK; g.fillRect(cx - hw - 1, y, hw * 2 + 3, 1); g.fillStyle = col; g.fillRect(cx - hw, y, hw * 2 + 1, 1); g.fillStyle = sh; g.fillRect(cx + R(hw * 0.35), y, hw - R(hw * 0.35) + 1, 1); g.fillStyle = '#FFFFFF'; if (col === CREAM) g.fillRect(cx - hw + 2, y, 1, 1); }
+    // a door and two small windows
+    g.fillStyle = K.INK; g.fillRect(cx - 3, base - 10, 7, 10); g.fillStyle = '#3A2214'; g.fillRect(cx - 2, base - 9, 5, 9);
+    [0.35, 0.62].forEach(function (u) { var wy = R(top + h * u); g.fillStyle = K.INK; g.fillRect(cx - 2, wy, 4, 6); g.fillStyle = '#FFD23C'; g.fillRect(cx - 1, wy + 1, 2, 4); });
+    // the gallery (a dark ledge with a railing)
+    var gy = top - 1; g.fillStyle = K.INK; g.fillRect(cx - tw / 2 - 5, gy - 2, tw + 11, 4); g.fillStyle = '#3A2A22'; g.fillRect(cx - tw / 2 - 4, gy - 1, tw + 9, 2);
+    g.fillStyle = K.INK; for (k = -tw / 2 - 4; k <= tw / 2 + 5; k += 3) g.fillRect(R(cx + k), gy - 7, 1, 5); g.fillRect(cx - tw / 2 - 4, gy - 8, tw + 10, 1);
+    // the lantern room: dark frame, glass (lit later), the lamp
+    var ry = gy - 2 - roomH, rw = tw - 4; g.fillStyle = K.INK; g.fillRect(cx - rw / 2 - 1, ry, rw + 3, roomH); g.fillStyle = '#5A4A3A'; g.fillRect(cx - rw / 2, ry + 1, rw + 1, roomH - 2);
+    g.fillStyle = K.INK; g.fillRect(cx - 1, ry, 2, roomH);
+    // the dome
+    for (k = 0; k < domeH; k++) { var dw = R((rw / 2 + 2) * Math.sqrt(1 - Math.pow(k / domeH, 2))); g.fillStyle = K.INK; g.fillRect(cx - dw - 1, ry - k - 1, dw * 2 + 3, 1); g.fillStyle = k > domeH - 3 ? '#E05A40' : RUST; g.fillRect(cx - dw, ry - k - 1, dw * 2 + 1, 1); }
+    g.fillStyle = K.INK; g.fillRect(cx, ry - domeH - 4, 1, 4);
+    return { cv: c, lamp: [cx, ry + R(roomH / 2)], room: [cx - R(rw / 2), ry + 1, rw + 1, roomH - 2], w: W2, h: H2 };
+  }
+
+  function boot(W, H, V) {
+    var P = window.PEOPLE; ME = P.avatar();
+    L.GY = V ? 250 : 160; L.M = 12; L.hx = V ? 44 : 70;
+    LH = tower(V ? 168 : 108, V); LH.x = V ? 6 : 6; LH.base = L.GY - 30;                  // tower foot on the sea, just behind the rail
+    L.O = [LH.x + LH.lamp[0], LH.base - LH.h + 1 + LH.lamp[1]];
+    FOES = D.foes(V, L.GY, ['m1_kelp', 'm1_brawler', 'm1_barnacle', 'm1_grunt', 'm1_captain']);
+    // the last one (furthest right) is the Drowned Captain: swap him to the far front spot
+    var byX = FOES.slice().sort(function (a, b) { return a.x - b.x; }); L.last = byX[byX.length - 1];
+    var cap = FOES.filter(function (f) { return f.h === FOES[4].h; })[0]; var tmp = [cap.x, cap.y, cap.back]; cap.x = L.last.x; cap.y = L.last.y; cap.back = L.last.back; L.last.x = tmp[0]; L.last.y = tmp[1]; L.last.back = tmp[2]; L.last = cap;
+    L.x0 = byX[0].x - 22; L.x1 = L.last.x;
+    var f = K.fig(ME, 'attack', 5, false), d = f.cv.getContext('2d').getImageData(0, 0, 200, 160).data;
+    var times = D.accel(13, T_SWEEP + 120, T_STOP - 20, 0.6), nums = D.split(TOTAL0, 13, 8), r = K.rng(4);
+    times.forEach(function (t, i) { var tx = sweepX(t), fo = FOES.slice().sort(function (a, b) { return Math.abs(a.x - tx) - Math.abs(b.x - tx); })[0];
+      if (i >= 11) fo = L.last;
+      HITS.push({ t: t, foe: fo, tx: fo.x + (r() - 0.5) * 6, ty: fo.y - 22 - r() * 14, num: nums[i], nx: fo.x + (r() - 0.5) * 8, ny: fo.y - (fo.back ? 60 : 56) - R(r() * 6), life: 300 }); fo.hits.push(t); });
+    FOES.forEach(function (fo) { if (fo === L.last) return; fo.launch = T_MEGA + 10; fo.vx = 0.04 + K.hash(fo.seed, 1, 2) * 0.06; fo.vy = -(0.22 + K.hash(fo.seed, 2, 2) * 0.14); });
+    for (var k = 0; k < 18; k++) RAYS.push([k / 18 * Math.PI * 2 + K.hash(k, 1, 3) * 0.2, 0.5 + K.hash(k, 2, 3) * 0.5]);
+  }
+  /* where the beam points on the deck at game time gm (x on the line GY - 26) */
+  function sweepX(gm) { return K.lerp(L.x0, L.x1, Math.pow(K.seg(gm, T_SWEEP, T_STOP), 1.6)); }
+  /* beam angle at gm: swings down out of the sky, sweeps, holds, swings back up */
+  function beamAng(gm) {
+    var O = L.O, aim = function (x) { return Math.atan2(L.GY - 26 - O[1], x - O[0]); }, up = -0.35;
+    if (gm < T_SWEEP) return K.lerp(up, aim(L.x0), K.eio(K.seg(gm, T_LAMP, T_SWEEP)));
+    if (gm < T_MEGA) return aim(sweepX(gm));
+    return K.lerp(aim(L.x1), up - 0.2, K.eio(K.seg(gm, 3400, 4000))) + Math.sin(gm / 400) * 0.02 * K.seg(gm, 4000, 4300);
+  }
+  function beam(g, gm, W, H, a, half, alpha) {
+    var O = L.O, len = 420;
+    function wedge(hw, col, al) { var a0 = a - hw, a1 = a + hw; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = al * alpha; K.poly(g, [[O[0], O[1] - 1], [O[0] + Math.cos(a0) * len, O[1] + Math.sin(a0) * len], [O[0] + Math.cos(a1) * len, O[1] + Math.sin(a1) * len], [O[0], O[1] + 1]], col); g.restore(); }
+    wedge(half, GOLD2, 0.22); wedge(half * 0.62, GOLD, 0.3); wedge(half * 0.26, CORE, 0.45);
+    // dust in the beam
+    g.fillStyle = CORE; for (var k = 0; k < 26; k++) { var d = 20 + K.hash(k, 1, 6) * 220, off = (K.hash(k, 2, 6) - 0.5) * 2 * half * 0.8, aa = a + off, tw = (Math.floor(gm / 90) + k) % 3; if (tw === 0) continue; g.fillRect(R(O[0] + Math.cos(aa) * d + Math.sin(gm / 300 + k) * 2), R(O[1] + Math.sin(aa) * d), 1, 1); }
+  }
+
+  function render(g, t, W, H, V) {
+    var gm = gt(t), GY = L.GY, M = L.M;
+    var shl = [[0, 4, 380], [T_LAMP, 2, 160], [T_MEGA, 8, 700], [T_SLAM, 5, 300], [4000, 3, 400]]; HITS.forEach(function (h, i) { shl.push([h.t, 1 + (i > 5 ? 1 : 0) + (i > 9 ? 1 : 0), 140]); });
+    var sh = K.shake(shl, gm), inv = gm >= T_MEGA && t < T_MEGA + 70; L.sh = sh;
+    var bg = K.deck(W, H, GY, 'dusk', M), p = K.PALS.dusk;
+    g.save(); g.translate(sh[0], sh[1]); g.drawImage(bg, -M, -M);
+    if (inv) { g.fillStyle = '#FFF1C8'; g.fillRect(-M, -M, W + 2 * M, H + 2 * M); }
+    var lampOn = gm >= T_LAMP && gm < 4300, dark = lampOn ? 0.32 * K.seg(gm, T_LAMP, T_LAMP + 120) * (1 - K.seg(gm, 3900, 4300)) : 0;
+    // the lighthouse: bursts up (already 65% up at frame 0), sinks at the end
+    var rise = K.eo(K.seg(gm, -330, 260)), sink = K.ei(K.seg(gm, 3950, 4600)), lift = R((1 - rise) * LH.h + sink * LH.h);
+    var tx0 = LH.x, ty0 = LH.base - LH.h + lift, seaY = bg.seaTop + 10;
+    if (!inv) {
+      g.save(); g.beginPath(); g.rect(-M, -M, W + 2 * M, LH.base + 1 + M); g.clip(); g.drawImage(LH.cv, tx0, ty0);
+      if (lampOn) { var rm = LH.room, fl = (Math.floor(gm / 70) & 1); g.fillStyle = fl ? CORE : GOLD; g.fillRect(tx0 + rm[0], ty0 + rm[1], rm[2], rm[3]); g.fillStyle = K.INK; g.fillRect(tx0 + LH.lamp[0] - 1, ty0 + rm[1], 2, rm[3]); }
+      g.restore();
+      // the water it brings up: a column + falling spray + a foam ring
+      var wa = gm + 330; if (wa < 1300) { var wu = wa / 1300, colH = R((1 - wu) * (LH.h * 0.9)), cw = LH.w / 2 + 6;
+        if (wa < 760) for (var cx3 = -cw; cx3 <= cw; cx3++) { var edge = Math.abs(cx3) / cw, hh3 = R(colH * (1 - edge * edge * 0.7) * (0.8 + 0.2 * K.hash(cx3, R(wa / 66), 4))) - R(K.seg(wa, 400, 760) * colH); if (hh3 <= 0) continue;
+          var X3 = tx0 + LH.w / 2 + cx3; g.fillStyle = edge > 0.8 ? '#5AA8D0' : (cx3 & 2) ? '#CFF0FF' : '#9FD8F0'; g.fillRect(X3, LH.base - hh3, 1, hh3); g.fillStyle = '#FFFFFF'; g.fillRect(X3, LH.base - hh3, 1, 2); if (K.hash(cx3, 7, R(wa / 50)) < 0.25) g.fillRect(X3, LH.base - hh3 - 3, 1, 1); }
+        for (var s = 0; s < 40; s++) { var an = -Math.PI / 2 + (K.hash(s, 1, 9) - 0.5) * 1.8, sp = 0.12 + K.hash(s, 2, 9) * 0.2, sx = tx0 + LH.w / 2 + Math.cos(an) * sp * wa, sy = LH.base - 20 + Math.sin(an) * sp * wa + 0.00028 * wa * wa; if (sy > LH.base + 4) continue; g.fillStyle = s % 3 ? '#CFF0FF' : '#FFFFFF'; g.fillRect(R(sx), R(sy), 2, 2); }
+        K.ring(g, tx0 + LH.w / 2, LH.base, 10 + wa * 0.05, 2, wa < 400 ? '#FFFFFF' : '#9FD8F0', 0.22); }
+      if (sink > 0 && sink < 1) for (var s2 = 0; s2 < 16; s2++) { var a2 = gm - 3950, an2 = -Math.PI / 2 + (K.hash(s2, 3, 9) - 0.5) * 1.6, sx2 = tx0 + LH.w / 2 + Math.cos(an2) * 0.12 * a2, sy2 = LH.base - 2 + Math.sin(an2) * 0.12 * a2 + 0.0003 * a2 * a2; if (sy2 > LH.base + 2) continue; g.fillStyle = '#CFF0FF'; g.fillRect(R(sx2), R(sy2), 2, 2); }
+      // the night that the lamp brings
+      if (dark > 0) { g.save(); g.globalAlpha = dark; g.fillStyle = '#0A0820'; g.fillRect(-M, -M, W + 2 * M, H + 2 * M); g.restore(); }
+    }
+    // mast
+    /* no mast: the lighthouse is the vertical */
+    // the captain: points the blade at the lighthouse's prey
+    var an = 'idle', tk = Math.floor(gm / 100) % 8, hx = L.hx, hy = GY;
+    if (gm >= T_LAMP && gm < T_CUT) { an = 'cast'; tk = 6; }
+    if (gm >= T_CUT && gm < T_MEGA + 300) { an = 'attack'; tk = Math.min(5, Math.floor((gm - T_CUT) / 50)); }
+    if (gm >= T_MEGA + 300) { an = 'victory'; tk = Math.floor((gm - T_MEGA - 300) / 100) % 12; }
+    if (inv) K.drawFig(g, ME, hx, hy, { anim: an, tick: tk, fill: '#0A1226' });
+    else K.drawFig(g, ME, hx, hy, { anim: an, tick: tk, rim: GOLD, rimDir: [[1, 0], [0, -1]] });
+    // the boarders; the last one is lifted by the spotlight
+    var lastLift = K.eio(K.seg(gm, T_STOP + 80, T_MEGA)) * 26, sx = (Math.floor(gm / 40) & 1) ? 1 : -1;
+    D.order(FOES).forEach(function (fo) {
+      if (fo === L.last) { if (gm >= T_MEGA && !inv) return; var y0 = fo.y; fo.y = y0 - R(lastLift); var x0 = fo.x; if (gm > T_STOP + 300) fo.x = x0 + sx * (gm > T_MEGA - 200 ? 1 : 0);
+        D.drawFoe(g, fo, gm, inv ? { fill: '#0A1226' } : { rim: CORE }); if (!inv && gm > T_STOP) K.drawFig(g, fo.h, fo.x, fo.y, { anim: 'hurt_air', tick: 1, flip: true, white: 0.25 + 0.5 * K.seg(gm, T_STOP, T_MEGA) });
+        fo.y = y0; fo.x = x0; return; }
+      D.drawFoe(g, fo, gm, inv ? { fill: '#0A1226' } : { rim: GOLD2 }); });
+    // the beam (drawn over the figures, 'lighter': it lights them)
+    if (lampOn && !inv) { var a = beamAng(gm), half = gm < T_STOP ? 0.085 : K.lerp(0.085, 0.035, K.seg(gm, T_STOP, T_STOP + 250)); if (gm > T_MEGA) half = 0.07;
+      beam(g, gm, W, H, a, half, gm > T_MEGA && gm < T_MEGA + 300 ? 0.4 : 1);
+      if (gm >= T_STOP && gm < T_MEGA) { var lx = L.last.x, ly = L.last.y - 26 - lastLift, cu = K.seg(gm, T_STOP, T_MEGA); K.eglow(g, lx, ly, 22 - cu * 6, 30 - cu * 8, CORE, 0.35 + cu * 0.3, 3);
+        for (var rk = 0; rk < 3; rk++) { var rp = 1 - ((gm - T_STOP + rk * 110) % 330) / 330; K.ring(g, lx, ly, 6 + rp * 30, 1, rp > 0.5 ? GOLD : CORE); } } }
+    // the lamp's flare
+    if (lampOn && !inv) { var O = L.O, oy = O[1] + lift, pu = Math.floor(gm / 70) & 1; K.glow(g, O[0], oy, 16 + pu * 2, GOLD, 0.6, 3); g.fillStyle = CORE; g.fillRect(O[0] - 14 - pu, oy, 29 + 2 * pu, 1); g.fillRect(O[0], oy - 9, 1, 19); K.disc(g, O[0], oy, 2, '#FFFFFF'); }
+    if (gm >= T_LAMP && gm < T_LAMP + 90) D.flash(g, GOLD, gm < T_LAMP + 45 ? 0.35 : 0.15, W, H, M);
+    // hits
+    if (!inv) HITS.forEach(function (im, i) { D.blast(g, im.tx, im.ty, gm - im.t, 0.9, [CORE, GOLD, AMBER], i * 7 + 2, im.foe.back ? 0 : GY); });
+    HITS.forEach(function (im) { var a = gm - im.t; if (a >= 0 && a < 34) D.flash(g, GOLD, 0.12, W, H, M); });
+    // the mega: he explodes into light
+    var lx2 = L.last.x, ly2 = L.last.y - 52;
+    if (inv) { for (var k4 = 0; k4 < 14; k4++) { var a4 = k4 / 14 * Math.PI * 2 + 0.1, L4 = k4 & 1 ? 46 : 90, c4 = Math.cos(a4), s4 = Math.sin(a4); K.poly(g, [[lx2 + c4 * L4, ly2 + s4 * L4], [lx2 - s4 * 7, ly2 + c4 * 7], [lx2 + s4 * 7, ly2 - c4 * 7]], '#0A1226'); } K.disc(g, lx2, ly2, 18, '#0A1226'); }
+    else if (gm >= T_MEGA) { var ma = gm - T_MEGA, mu = K.seg(ma, 0, 900);
+      if (ma < 900) { RAYS.forEach(function (r, i) { var len = (40 + 160 * K.eo(K.seg(ma, 0, 250))) * r[1], wd = (5 + 3 * r[1]) * (1 - mu), c = Math.cos(r[0] + ma * 0.0004), s = Math.sin(r[0] + ma * 0.0004); if (wd < 0.6) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.6 * (1 - mu); K.poly(g, [[lx2 + c * len, ly2 + s * len], [lx2 - s * wd, ly2 + c * wd], [lx2 + s * wd, ly2 - c * wd]], i & 1 ? GOLD : CORE); g.restore(); });
+        K.disc(g, lx2, ly2, (ma < 120 ? 26 : 26 * (1 - mu)) + 2, ma < 160 ? '#FFFFFF' : CORE); K.glow(g, lx2, ly2, 60 * (1 - mu * 0.5), GOLD, 0.7 * (1 - mu), 4);
+        if (ma < 520) { K.ring(g, lx2, ly2, 18 + 100 * K.eo(ma / 520), 4, ma < 200 ? CORE : GOLD); K.ring(g, lx2, ly2, 10 + 60 * K.eo(ma / 520), 2, GOLD2); }
+        for (var s5 = 0; s5 < 44; s5++) { var an5 = K.hash(s5, 3, 55) * Math.PI * 2, sp5 = 0.08 + K.hash(s5, 4, 55) * 0.22, x5 = lx2 + Math.cos(an5) * sp5 * ma, y5 = ly2 + Math.sin(an5) * sp5 * ma + 0.0001 * ma * ma; if (ma > 700 && (s5 & 1)) continue; g.fillStyle = s5 % 3 ? GOLD : CORE; g.fillRect(R(x5), R(y5), 2, 2); } } }
+    if (gm >= T_MEGA && t >= T_MEGA + 70 && t < T_MEGA + 150) D.flash(g, GOLD, 0.35, W, H, M);
+    g.restore();
+  }
+
+  function overlay(g, t, W, H, V) {
+    var gm = gt(t), sh = L.sh || [0, 0], z = SKB.camv ? SKB.camv[0] : 1;
+    if (z === 1) D.hitNums(g, gm, HITS, sh, CORE, AMBER, V);
+    D.counter(g, t, gm, W, V, sh, { hits: HITS, y: V ? 24 : 64, total0: TOTAL0, final: FINAL, countA: T_COUNT, slam: T_SLAM, c1: CORE, c2: AMBER, label: 'LIGHTHOUSE', yFinal: V ? 104 : 60 });
+    if (gm >= T_CUT && gm < T_CUT2) { var a = gm - T_CUT, sz = a < 60 ? (V ? 38 : 48) : (V ? 32 : 40); K.text(g, 'FOUND YOU!', W / 2, V ? 66 : 40, sz, '#FFFFFF', GOLD2, { ow: 2, drop: 1 }); }
+    D.band(g, t, W, H, V, { a0: 180, a1: 1250, l1: 'LIGHTHOUSE', l2: 'THE SEA HAS EYES', c1: GOLD, c2: AMBER, cDark: '#3A2A14', tag: 'MYTHICAL SKILL' });
+  }
+
+  SKB.setup({ dur: DUR, render: render, boot: boot, overlay: overlay, cam: function (t, W, H, V) { var gm = gt(t); return (gm >= T_CUT && gm < T_CUT2) ? [2, L.hx + (V ? 16 : 24), L.GY - (V ? 40 : 38)] : [1, W / 2, H / 2]; } });
+})();
+</script></body></html>

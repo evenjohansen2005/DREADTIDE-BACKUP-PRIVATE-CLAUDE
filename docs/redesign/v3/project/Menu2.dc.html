@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu: the bar and the popup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.tile{transition:transform .16s cubic-bezier(.2,1.6,.4,1),filter .16s}.tile:hover{transform:translateY(-5px) scale(1.04);filter:brightness(1.15)}.tile:active{transform:translateY(2px) scale(.96)}
+.tab{transition:transform .2s cubic-bezier(.2,1.7,.4,1),filter .16s}.tab:hover{transform:translateY(-6px) scale(1.08)}.tab:active{transform:translateY(2px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.3)}.soft:active{transform:scale(.94)}
+</style>
+</helmet>
+<div id="shell" style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the page you are on (here: only its painting and its name). No 3D canvas on this board -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: cover; background-position: 50% 50%; {{bgA}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-size: cover; background-position: 50% 50%; {{bgB}}"></div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: linear-gradient(180deg, rgba(5,7,15,.55), rgba(5,7,15,.05) 30%, rgba(5,7,15,.15) 70%, rgba(5,7,15,.8)); pointer-events: none"></div>
+  <div style="position: absolute; left: 34px; top: 26px; pointer-events: none; {{pageStyle}}">
+    <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; font-weight: 700; color: #FFE7A0; text-shadow: 0 1px 6px #05060E">YOU ARE ON</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 64px; line-height: 1; letter-spacing: 2px; margin-top: 4px; color: #fff; -webkit-text-stroke: 6px #1A0F04; paint-order: stroke fill">{{pageName}}</div>
+    <div style="font-size: 15px; font-weight: 800; margin-top: 6px; color: #FFF3D0; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E">{{pageSub}}</div>
+  </div>
+
+  <!-- demo controls: these are for this board only, the game has no such buttons -->
+  <div style="position: absolute; left: 720px; top: 16px; display: flex; align-items: center; gap: 8px; z-index: 6">
+    <div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; color: #C9D6EC; text-shadow: 0 1px 6px #05060E">DEMO</div>
+    <div style="height: 30px; padding: 0 12px; border-radius: 9px; display: flex; align-items: center; background: rgba(40,26,4,.92); border: 1.5px solid rgba(255,196,64,.7); color: #FFE7A0; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700; white-space: nowrap">{{stageText}}</div>
+    <button class="soft" aria-label="Demo: start as a new player" onClick="{{demoNew}}" style="height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.9); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.5); font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700">NEW PLAYER</button>
+    <button class="soft" aria-label="Demo: the next step of the game" onClick="{{demoNext}}" style="height: 30px; padding: 0 12px; border-radius: 9px; background: rgba(10,14,30,.9); color: #C9D6EC; border: 1.5px dashed rgba(160,185,230,.5); font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 1.5px; font-weight: 700">NEXT STEP</button>
+  </div>
+
+  <!-- the menu: the page behind dims; tap outside to close -->
+  <button aria-label="Close the menu" onClick="{{closeTap}}" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; padding: 0; background: rgba(3,5,12,.62); backdrop-filter: blur(7px); cursor: default; {{scrimStyle}}"></button>
+  <div style="position: absolute; left: 80px; top: 66px; width: 1120px; height: 524px; border-radius: 26px; box-sizing: border-box; background: linear-gradient(180deg, rgba(14,20,44,.97), rgba(7,10,26,.97)); border: 2px solid rgba(255,196,64,.55); box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 40px rgba(255,180,40,.12), inset 0 1px 0 rgba(255,255,255,.08); transform-origin: 50% 108%; {{sheetStyle}}">
+    <div style="position: absolute; left: 26px; top: 14px; font-family: 'Luckiest Guy', cursive; font-size: 28px; line-height: 1; letter-spacing: 2px; color: #FFE7A0">MENU</div>
+    <div style="position: absolute; left: 124px; top: 23px; font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2.5px; font-weight: 700; color: #A9BBDB">{{menuSub}}</div>
+    <button class="soft" aria-label="Close the menu" onClick="{{closeTap}}" style="position: absolute; right: 16px; top: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.07); color: #C9D6EC; border: 1.5px solid rgba(160,185,230,.4); font-family: 'Luckiest Guy', cursive; font-size: 17px">X</button>
+
+    <!-- what wants you right now, the most important first -->
+    <div style="position: absolute; left: 26px; top: 52px; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; font-weight: 700; color: #FFC440">{{forTitle}}</div>
+    <sc-for list="{{foryou}}" as="f" hint-placeholder-count="3">
+      <button class="tile" aria-label="Go there" onClick="{{f.tap}}" style="position: absolute; top: 70px; width: 348px; height: 82px; border-radius: 16px; box-sizing: border-box; padding: 0; text-align: left; {{f.style}}">
+        <div style="position: absolute; left: 10px; top: 9px; width: 64px; height: 64px; background-repeat: no-repeat; background-size: 384px 192px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); {{f.icon}}"></div>
+        <div style="position: absolute; left: 86px; top: 14px; font-family: 'Luckiest Guy', cursive; font-size: 20px; line-height: 1; letter-spacing: 1px; color: #fff; white-space: nowrap">{{f.name}}</div>
+        <div style="position: absolute; left: 86px; top: 41px; width: 180px; font-size: 12.5px; font-weight: 800; line-height: 1.2; color: #FFE7A0">{{f.why}}</div>
+        <div style="position: absolute; right: 12px; top: 21px; width: 62px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 18px; letter-spacing: 1px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 2.5px solid #2A1406; box-shadow: 0 4px 0 #7A4A08">GO</div>
+      </button>
+    </sc-for>
+    <sc-if value="{{caughtUp}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 24px; top: 70px; width: 1072px; height: 82px; border-radius: 16px; box-sizing: border-box; background: rgba(123,240,164,.07); border: 1.5px solid rgba(123,240,164,.4); display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 22px; letter-spacing: 1px; color: #7BF0A4">{{caughtText}}</div>
+    </sc-if>
+
+    <!-- everything, in four plain groups -->
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="4"><div style="position: absolute; font-family: Michroma, sans-serif; font-size: 8.5px; letter-spacing: 3px; font-weight: 700; color: #A9BBDB; {{g.style}}">{{g.name}}</div></sc-for>
+    <sc-for list="{{tiles}}" as="t" hint-placeholder-count="12">
+      <button class="tile" aria-label="Open this page" onClick="{{t.tap}}" style="position: absolute; width: 168px; height: 118px; border-radius: 16px; box-sizing: border-box; padding: 0; {{t.style}}">
+        <div style="position: absolute; left: 0; right: 0; top: 0; pointer-events: none">
+          <div style="width: 68px; height: 68px; margin: 7px auto 0; background-repeat: no-repeat; background-size: 408px 204px; {{t.icon}}"></div>
+          <div style="font-family: 'Luckiest Guy', cursive; font-size: 16.5px; line-height: 1; letter-spacing: 1px; margin-top: 2px; white-space: nowrap; {{t.nameStyle}}">{{t.name}}</div>
+          <div style="font-size: 11px; font-weight: 800; margin-top: 4px; white-space: nowrap; {{t.lineStyle}}">{{t.line}}</div>
+        </div>
+        <div style="position: absolute; right: -7px; top: -8px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 14px; pointer-events: none; {{t.badgeStyle}}">{{t.badge}}</div>
+        <div style="position: absolute; left: 8px; top: 7px; height: 18px; min-width: 18px; padding: 0 4px; border-radius: 5px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 700; background: rgba(255,255,255,.08); border: 1px solid rgba(160,185,230,.35); color: #A9BBDB; pointer-events: none; {{t.keyStyle}}">{{t.key}}</div>
+        <div style="position: absolute; left: 50%; top: -13px; height: 24px; padding: 0 11px; border-radius: 12px; display: flex; align-items: center; font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: .6px; white-space: nowrap; pointer-events: none; {{t.tagStyle}}">{{t.tag}}</div>
+      </button>
+    </sc-for>
+    <div style="position: absolute; left: 26px; top: 488px; font-size: 11.5px; font-weight: 800; color: #8FA0C2">Press M for the menu, Esc to close it. On a phone: tap outside.</div>
+    <div style="position: absolute; right: 26px; top: 484px; display: flex; gap: 8px; align-items: center"><div style="font-family: Michroma, sans-serif; font-size: 7.5px; letter-spacing: 2px; font-weight: 700; color: #6F7FA0">COMING</div><div style="height: 24px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; background: rgba(255,255,255,.04); border: 1px dashed rgba(160,185,230,.3); font-size: 11px; font-weight: 800; color: #6F7FA0">Achievements</div><div style="height: 24px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; background: rgba(255,255,255,.04); border: 1px dashed rgba(160,185,230,.3); font-size: 11px; font-weight: 800; color: #6F7FA0">Events</div></div>
+  </div>
+
+  <!-- the bar: six pages you use all the time, and the MENU in the middle -->
+  <div id="bar" style="position: absolute; left: 0; top: 632px; width: 1280px; height: 88px; background: linear-gradient(180deg, rgba(14,20,44,.98), rgba(5,7,18,.99)); border-top: 2px solid rgba(255,196,64,.45); box-shadow: 0 -10px 30px rgba(0,0,0,.5)"></div>
+  <sc-for list="{{bar}}" as="b" hint-placeholder-count="6">
+    <button class="tab" aria-label="Open this page" onClick="{{b.tap}}" style="position: absolute; top: 632px; width: 124px; height: 88px; border: 0; padding: 0; background: transparent; {{b.style}}">
+      <div style="position: absolute; left: 22px; top: 0; width: 80px; height: 4px; border-radius: 0 0 4px 4px; background: #FFC440; box-shadow: 0 0 14px #FFC440; {{b.topStyle}}"></div>
+      <div style="position: absolute; left: 34px; top: 8px; width: 56px; height: 56px; background-repeat: no-repeat; background-size: 336px 168px; pointer-events: none; {{b.icon}}"></div>
+      <div style="position: absolute; left: 0; right: 0; top: 66px; text-align: center; font-family: Michroma, sans-serif; font-size: 9.5px; letter-spacing: 2px; font-weight: 700; pointer-events: none; {{b.labelStyle}}">{{b.name}}</div>
+      <div style="position: absolute; left: 82px; top: 4px; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 13px; pointer-events: none; {{b.badgeStyle}}">{{b.badge}}</div>
+    </button>
+  </sc-for>
+  <button class="tab" aria-label="Open the menu" onClick="{{menuTap}}" style="position: absolute; left: 590px; top: 600px; width: 100px; height: 100px; border-radius: 50%; padding: 0; z-index: 5; {{menuStyle}}">
+    <div style="position: absolute; left: 31px; top: 20px; width: 38px; height: 38px; pointer-events: none; {{gridStyle}}">
+      <sc-for list="{{dots}}" as="q" hint-placeholder-count="9"><div style="position: absolute; width: 10px; height: 10px; border-radius: 3px; {{q.style}}"></div></sc-for>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 66px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 15px; letter-spacing: 1.5px; pointer-events: none; {{menuLabelStyle}}">{{menuLabel}}</div>
+    <div style="position: absolute; left: 70px; top: -4px; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 15px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', cursive; font-size: 16px; pointer-events: none; {{menuBadgeStyle}}">{{menuBadge}}</div>
+  </button>
+
+  <!-- NEXT UP: the game points at the one thing to do now -->
+  <button class="soft" aria-label="Go to what is next" onClick="{{guideTap}}" style="position: absolute; height: 36px; padding: 0 16px; border-radius: 18px; border: 2.5px solid #2A1406; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 16px; letter-spacing: 1px; white-space: nowrap; box-shadow: 0 5px 0 #7A4A08, 0 0 22px rgba(255,180,40,.7); z-index: 5; {{guideStyle}}">{{guideText}}<div style="position: absolute; left: 50%; bottom: -13px; margin-left: -9px; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 11px solid #2A1406"></div></button>
+
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 240px; top: 486px; width: 800px; text-align: center; font-family: 'Luckiest Guy', cursive; font-size: 22px; letter-spacing: 1px; color: #FFF3D0; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill; pointer-events: none; z-index: 7">{{tipText}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.A = {"nav": "/_blob/8b41b742cfc9a71c2ba5ff0c95ea950c", "sea": "/_blob/7760b3c5749c565f9febb2483dcab90f", "harbour": "/_blob/b7e4e7c64d7d216636909c1a1b965667", "pier": "/_blob/23bdfbbec89f4f1844cbace867c8f99c", "cabin": "/_blob/ed54af68add5f22608383092a10a5d7e", "phoenix": "/_blob/ff52b87586065b5b550ef14a2e813c48", "hold": "/_blob/d0d19c6ee09c20932ce2b931cc32ed7f", "sfx": {"ui_tap": "/_blob/1ce2b38cf6ba9aa4d316697ae69d1506", "roll_start": "/_blob/baf9b9db33f2ca6cec6f0d68632b568c", "ring_lock": "/_blob/19c0841721af5a66946ddfa4a68c110a", "hum": "/_blob/056e52f72cf1fe20faf1d516ed577901", "reveal_low": "/_blob/14705d687f15988be0969ec1569402db", "ding": "/_blob/453bac4e804963f7dfab8c897b6f4f38", "reveal_rare": "/_blob/f9ae34ff0b201cb7f09998491b7d7579", "reveal_epic": "/_blob/288e281cdb64355c546a5e8f139d47ce", "reveal_legend": "/_blob/fd1c7003b07ea1b4bf6ffbe25e432974", "reveal_mythic": "/_blob/82a17d9ea473e30f67d25e691c9968d8", "heartbeat": "/_blob/e5694d457665304990e481f90dc13419", "cut": "/_blob/109d65033d55efddd508afac789c53b5", "morph": "/_blob/a92f05cc1f5cd299fd8910bf92b2b3bc", "ignite": "/_blob/40a4bd79c1891753441012c654666497", "drum": "/_blob/ef3de6587636a210467fc978b1b9c66b", "hit": "/_blob/a815fcae6123424c7a4be92853f7abfd", "glory": "/_blob/32776c6c6b6c96808744ca93243b4e25", "el_bomb": "/_blob/c9983841b68bd73b4f2d660db26509fe", "el_flower": "/_blob/15a57d470a8b0e69b533e8eef711defe", "el_ice": "/_blob/b733e8bc225f786d3bad4c983803b966", "el_fire": "/_blob/55af862b49462bb37e90f60ec98629e5", "el_dark": "/_blob/4c0eb281f1afc523893f70f754f0f9f2", "el_bolt": "/_blob/6d3ba0d840c3e9830a9fd12e88a05c9f", "stash": "/_blob/6b106dad710eb77f584c082080c92661", "eat": "/_blob/c0c31991eb671834379c2f21d3e1515c", "power": "/_blob/48ba821a1f19502f5afad0b64625741a", "letgo": "/_blob/415caa1e26ae302b8d9c88b70d0476b5", "unlock": "/_blob/fbdfac9df0440b0785bf552aebe831ce", "coins": "/_blob/6838592b39a281fc57ac078c104dcf11", "luck_on": "/_blob/3b9cacf1e61941fa3be21c5dca1f574f", "slam": "/_blob/051db2db4dbd300d92311e7986107b51", "horn": "/_blob/4ddce63459683a1c630ee3cf141c4494", "music": "/_blob/87c6add741a2d5185c1d5cb78ac78cfd", "fanfare": "/_blob/aa56bee6cee687bb2303c230f8602f69", "plop": "/_blob/c2ced6a455e55b03c671ca1d59e2a27d", "splash": "/_blob/331db5bfe2e0a67d085fd2e92a500f5c", "reel": "/_blob/0212d80df011e89ea62dbd9abda3ea00", "cast": "/_blob/4c3060098281ce6c85df9f101e3668f5"}};
+    // the eight moments of the demo: the four tutorial steps, then what each boss opens (the game's old unlock ladder, docs/game/16)
+    this.STAGE = ['FIRST FIGHT', 'FIRST UPGRADE', 'FIRST JOB', 'FIRST ROLL', 'TUTORIAL DONE', 'AFTER BOSS 1', 'AFTER BOSS 3', 'AFTER BOSS 6'];
+    this.STEP = [['fight', 'WIN YOUR FIRST FIGHT'], ['upg', 'BUY YOUR FIRST UPGRADE'], ['jobs', 'START A JOB'], ['rolls', 'ROLL YOUR BLOODLINE']];
+    this.WHY = { 1: 'Finish the tutorial', 2: 'Finish the tutorial', 3: 'Finish the tutorial', 4: 'Finish the tutorial', 5: 'Beat Captain Ironaxe', 6: 'Beat The Black Cat', 7: 'Beat The Smoke Marine' };
+    this.GROUPS = ['REWARDS', 'GET STRONGER', 'ADVENTURE', 'SHOPS AND MORE'];
+    // key, name, icon cell, bar slot (0..5) or -1, group in the menu, keycap, what it is, the stage that opens it, the picture behind it, what it says once the game is under way
+    this.PG = [
+      ['home', 'HOME', 0, 0, -1, '1', 'Your voyage at a glance', 4, 'sea', ''], ['fight', 'FIGHT', 1, 1, -1, '2', 'Beat the next stage', 0, 'sea', ''], ['jobs', 'JOBS', 2, 2, -1, '3', 'Beli while you play and while you are away', 2, 'harbour', ''],
+      ['upg', 'UPGRADES', 7, 3, -1, '4', 'Spend Beli on power', 1, 'sea', ''], ['rolls', 'REROLLS', 3, 4, -1, '5', 'Roll fruits, styles, weapons, bloodlines', 3, 'sea', ''], ['train', 'TRAIN', 4, 5, -1, '6', 'Level up and learn Haki', 4, 'sea', ''],
+      ['daily', 'DAILY', 5, -1, 0, 'Q', 'Streak and challenges', 4, 'hold', 'Day 3 streak'], ['pass', 'BATTLE PASS', 6, -1, 0, 'E', 'Season rewards', 7, 'sea', 'Tier 7 of 30'], ['rank', 'RANKINGS', 14, -1, 0, 'L', 'Top 50 pirates', 6, 'sea', 'You are #1,204'],
+      ['skills', 'SKILLS', 8, -1, 1, '7', 'Your fight moves', 5, 'sea', '5 moves equipped'], ['gear', 'GEAR', 9, -1, 1, '8', 'Hats, coats, boots', 4, 'sea', '4 pieces worn'], ['rebirth', 'REBIRTH', 13, -1, 1, 'B', 'Start over, stronger', 7, 'phoenix', '1 stage to go'],
+      ['crew', 'CREW', 10, -1, 2, '9', 'Recruits and missions', 6, 'cabin', '2 on missions'], ['fish', 'FISHING', 12, -1, 2, 'F', 'Catch Beli and fruit', 4, 'pier', 'Streak x1.15'], ['dungeon', 'DUNGEON', 11, -1, 2, 'G', 'Endless floors', 6, 'sea', 'Floor 12'],
+      ['shop', 'GEAR SHOP', 15, -1, 3, '0', 'New stock every 5 min', 5, 'sea', ''], ['premium', 'PREMIUM', 16, -1, 3, 'X', 'Passes and bundles', 4, 'sea', ''], ['settings', 'SETTINGS', 17, -1, 3, '', 'Sound and more', 0, 'sea', '']];
+    this.BARX = [190, 330, 470, 810, 950, 1090];
+    this.by = {}; for (var i = 0; i < this.PG.length; i++) this.by[this.PG[i][0]] = this.PG[i];
+    this.page = 'home'; this.bgNow = 'sea'; this.bgPrev = 'sea'; this.bgAt = -9999; this.navAt = -9999; this.open = false; this.openK = 0; this.openAt = -9999; this.shakeAt = {}; this.popAt = {}; this.advanceAt = -1; this.restock = 200;
+    this.tip = null; this.clock = 0; this.lastReal = 0; this.stage = 'idle'; this.MUSIC = 0.34; this.musicBackAt = -1; this.cues = []; this.gp = [];
+    this.setStage(7, true); this.visited = { pass: 1, rebirth: 1 };      // the board opens on a player well into the game: nothing is new, three things are waiting
+    var self = this;
+    this.onPage = {}; this.PG.forEach(function (p) { self.onPage[p[0]] = function (e) { self.grab(e); self.visit(p[0]); }; });
+    this.onMenu = function (e) { self.grab(e); self.toggle(); };
+    this.onClose = function (e) { self.grab(e); if (self.open) self.toggle(); };
+    this.onGuide = function (e) { self.grab(e); var g = self.guide(); if (!g) return; if (self.by[g[0]][3] >= 0) self.visit(g[0]); else if (!self.open) self.toggle(); };
+    this.onNew = function (e) { self.grab(e); self.page = 'fight'; self.swap('sea'); self.setStage(0, true); self.open = false; self.snd('ui_tap', 0.4); self.say('A brand new player: only FIGHT is open.'); };
+    this.onNext = function (e) { self.grab(e); if (self.s >= 7) { self.say('That is the whole ladder. NEW PLAYER starts it again.'); return; } self.setStage(self.s + 1, false); self.announce(); };
+  }
+  grab(e) {
+    if (e) this.auInit();
+    if (this.cv && this.cv.isConnected) return;
+    var root = e && e.target && e.target.getRootNode ? e.target.getRootNode() : null, cv = null, self = this;
+    if (root && root.querySelector) cv = root.querySelector('#shell');
+    if (!cv && typeof document !== 'undefined') cv = document.getElementById('shell') || document.querySelector('#shell');
+    if (!cv) return;
+    this.cv = cv;      // no 3D canvas here: the shell is only where the keys are heard
+    var host = typeof window !== 'undefined' ? window : null;
+    if (host && host.addEventListener && !this.keysOn) { this.keysOn = true; host.addEventListener('keydown', function (ev) { if (ev.key === 'm' || ev.key === 'M') self.toggle(); else if (ev.key === 'Escape' && self.open) self.toggle(); }); }
+  }
+    // (no stage engine: the Menu board is plain interface, it draws nothing in 3D)
+
+    // ---- sound. Recorded effects and music (ElevenLabs; cut and levelled by sfx_make.py), played through WebAudio so they can be layered, pitched and ducked.
+  // In Roblox: one Sound per cue with Volume and PlaybackSpeed, the music and the hum as looped Sounds, the ducking as a tween on a SoundGroup's Volume.
+  auInit() {                       // runs when the page opens, so every sound is loaded before the first roll; a browser only lets a click START audio, so each click calls it again to wake it
+    if (this.au) { if (this.au.state === 'suspended') this.au.resume(); return; }
+    if (this.auOff || this.props.sound === false) return;
+    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+    if (!AC || typeof fetch === 'undefined' || !this.A.sfx) { this.auOff = true; return; }
+    var ac = new AC(), self = this, out = ac.createGain(), clip = ac.createWaveShaper(), names = Object.keys(this.A.sfx), curve = new Float32Array(1025);
+    for (var i = 0; i < 1025; i++) { var x = (i - 512) / 512; curve[i] = Math.tanh(x * 1.4) / Math.tanh(1.4); }
+    // no compressor: the browser's one adds make-up gain, which made every quiet sound loud. A plain gain, and a soft clip only for the moment many layers land on one frame.
+    out.gain.value = 0.7; clip.curve = curve; clip.oversample = '2x'; out.connect(clip); clip.connect(ac.destination);
+    this.au = ac; this.auBuf = {}; this.auLoops = {};
+    this.auFx = ac.createGain(); this.auFx.gain.value = 0.85; this.auFx.connect(out);
+    this.auBed = ac.createGain(); this.auBed.gain.value = 1; this.auBed.connect(out);
+    this.auDbg = { want: names.length, got: 0, err: null, played: 0, peak: 0, now: 0 }; try { window.__rollsAudio = this.auDbg; } catch (e) {}
+    this.auAn = ac.createAnalyser(); this.auAn.fftSize = 2048; clip.connect(this.auAn); this.auArr = new Float32Array(2048);      // a meter on what really leaves the page: I cannot hear it, so I measure it
+    names.forEach(function (k) {
+      fetch(self.A.sfx[k]).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+        .then(function (buf) { self.auBuf[k] = buf; self.auDbg.got++; if (k === 'music' && self.stage !== 'hush' && self.musicBackAt < 0) self.loop('music', self.MUSIC, 1, 2.5); })
+        .catch(function (e) { self.auDbg.err = k + ': ' + e; });
+    });
+  }
+  auMeter() { var d = this.auDbg, a = this.auArr, pk = 0; this.auAn.getFloatTimeDomainData(a); for (var i = 0; i < a.length; i++) { var v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; } d.now = pk; if (pk > d.peak) d.peak = pk; d.state = this.au.state; d.stage = this.stage; }
+  snd(k, vol, rate, delay) {       // one shot: which sound, how loud, how fast (speed is also pitch), seconds from now
+    if (!this.A.sfx || !this.A.sfx[k]) return;                    // an element with no sound of its own is simply silent
+    if (this.cues.length < 900) this.cues.push([Math.round(this.clock + (delay || 0) * 1000), k]);
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    if (ac.state === 'suspended') ac.resume();
+    var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.playbackRate.value = rate || 1; g.gain.value = vol === undefined ? 1 : vol;
+    s.connect(g); g.connect(this.auFx); s.start(ac.currentTime + (delay || 0)); this.auDbg.played++;
+  }
+  loop(k, vol, rate, fade) {       // a bed (the music, the hum of the climb): starts it, or glides its volume and speed
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    var L = this.auLoops[k], t = ac.currentTime;
+    if (!L) { if (!(vol > 0)) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.loop = true; g.gain.value = 0.0001; s.connect(g); g.connect(this.auBed); s.start(); L = this.auLoops[k] = { s: s, g: g }; }
+    L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(Math.max(0.0001, vol), t, Math.max(0.01, (fade === undefined ? 0.15 : fade) / 3));
+    L.s.playbackRate.cancelScheduledValues(t); L.s.playbackRate.setTargetAtTime(rate || 1, t, 0.08);
+  }
+
+  say(text) { this.tip = { text: text, until: this.clock + 3400 }; this.forceUpdate(); }
+  isOpen(p) { return p[7] <= this.s; }
+  isNew(p) { return p[7] === this.s && this.s >= 5 && !this.visited[p[0]]; }
+  swap(bg) { if (bg !== this.bgNow) { this.bgPrev = this.bgNow; this.bgNow = bg; this.bgAt = this.clock; } }
+  // what is waiting at this moment of the game: page -> [count on the badge, the line on its tile, the reason on the for-you card], most important first
+  setStage(s, fresh) {
+    this.s = s; if (fresh) this.visited = {}; this.advanceAt = -1; var t = {}, order = [];
+    var add = function (k, n, line, why) { t[k] = [n, line, why]; order.push(k); };
+    if (s >= 6) add('crew', 1, 'Swordsman is back', 'The Swordsman is back with a haul');
+    if (s >= 7) add('daily', 3, '3 to claim', 'Your day 3 gift and 2 finished tasks'); else if (s >= 4) add('daily', 1, 'Gift ready', 'Your first daily gift is ready');
+    if (s >= 7) add('pass', 3, '3 tiers to claim', '3 pass rewards are waiting');
+    if (s >= 4) add('upg', 4, '', 'You can afford 4 upgrades');
+    this.todo = t; this.todoOrder = order;
+  }
+  announce() { var s = this.s, names = [], self = this; this.PG.forEach(function (p) { if (p[7] === s && s >= 4) { names.push(p[1]); self.popAt[p[0]] = self.clock; } }); this.snd('unlock', 0.5); this.snd('reveal_rare', 0.4, 1, 0.15); this.say(s === 4 ? 'TUTORIAL COMPLETE: the bar and the menu open up.' : names.length ? 'NEW: ' + names.join(', ') : this.STEP[s][1]); }
+  // the one thing the game points at: the tutorial step, then anything new, then whatever is waiting
+  guide() {
+    if (this.s < 4) { var st = this.STEP[this.s]; return this.visited[st[0]] ? null : [st[0], st[1]]; }
+    for (var i = 0; i < this.PG.length; i++) if (this.isNew(this.PG[i])) return [this.PG[i][0], 'NEW: ' + this.PG[i][1]];
+    for (var j = 0; j < this.todoOrder.length; j++) { var k = this.todoOrder[j]; if (this.todo[k]) return [k, this.todo[k][2].toUpperCase()]; }
+    return null;
+  }
+  waiting() { var n = 0, self = this; this.PG.forEach(function (p) { if (p[3] >= 0 || !self.isOpen(p)) return; if (self.todo[p[0]]) n += self.todo[p[0]][0]; else if (self.isNew(p)) n += 1; }); return n; }
+  toggle() { this.open = !this.open; this.openAt = this.clock; this.snd(this.open ? 'letgo' : 'ui_tap', 0.4, this.open ? 1.3 : 0.9); if (this.open) this.snd('ui_tap', 0.25, 1.5, 0.08); }
+  visit(k) {
+    var p = this.by[k];
+    if (!this.isOpen(p)) { this.shakeAt[k] = this.clock; this.snd('ui_tap', 0.45, 0.6); if (!this.open) this.say(this.WHY[p[7]] + ' to open ' + p[1] + '.'); return; }
+    this.page = k; this.visited[k] = 1; delete this.todo[k]; this.navAt = this.clock; this.swap(p[8]); if (this.open) { this.open = false; this.openAt = this.clock; }
+    this.snd('stash', 0.45); this.snd('ding', 0.3, 1.1, 0.1);
+    if (this.s < 4 && this.STEP[this.s][0] === k) this.advanceAt = this.clock + 1500;      // DEMO: going there counts as doing the step
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.lastReal = performance.now();
+    this.iv = setInterval(function () { self.tick(); }, 16); this.auInit();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.au) { try { this.au.close(); } catch (e) {} this.au = null; } }
+  tick() {
+    var real = performance.now(), dtm = Math.min(60, real - this.lastReal), dt = dtm / 1000; this.lastReal = real;
+    this.clock += dtm; this.grab(null);
+    var c = this.clock;
+    this.openK += ((this.open ? 1 : 0) - this.openK) * Math.min(1, dt * (this.open ? 13 : 20));
+    this.restock -= dt; if (this.restock <= 0) this.restock = 300;
+    if (this.advanceAt >= 0 && c >= this.advanceAt) { this.setStage(this.s + 1, false); this.announce(); }
+    if (this.tip && c > this.tip.until) this.tip = null;
+    if (this.musicBackAt >= 0 && c >= this.musicBackAt) { this.musicBackAt = -1; this.loop('music', this.MUSIC, 1, 3); }
+    if (this.au) this.auMeter();
+    this.setState({ t: c });
+  }
+  state3d() { return { fx: [] }; }      // nothing is drawn in 3D on this board
+  renderVals() {
+    this.setup();
+    var self = this, c = this.clock, t = c / 1000, none = 'display:none', cl = function (x) { return Math.max(0, Math.min(1, x)); }, K = this.openK, g = this.guide(), gk = g ? g[0] : '', nav = 'background-image:url(' + this.A.nav + ')';
+    var cell = function (i, s) { return nav + ';background-position:' + (-(i % 6) * s) + 'px ' + (-Math.floor(i / 6) * s) + 'px'; };
+    var shake = function (k) { var a = self.shakeAt[k]; if (!a || c - a > 380) return 0; return Math.sin((c - a) * 0.06) * 7 * (1 - (c - a) / 380); };
+    var red = 'background:#FF3B4E;color:#fff;border:2px solid #1A0F04;box-shadow:0 0 10px rgba(255,59,78,.8)';
+    var bar = [], tiles = [], count = [0, 0, 0, 0], ti = 0;
+    this.PG.forEach(function (p) {
+      var k = p[0], op = self.isOpen(p), here = self.page === k, td = self.todo[k], isG = gk === k, nw = self.isNew(p), pp = cl(1 - (c - (self.popAt[k] || -9999)) / 700);
+      if (p[3] >= 0) { bar.push({ name: p[1], tap: self.onPage[k], style: 'left:' + (self.BARX[p[3]] - 62) + 'px;' + (op ? '' : 'opacity:.6;') + 'transform:translateX(' + shake(k).toFixed(1) + 'px) translateY(' + (here ? -5 : isG && !self.open ? -4 * Math.abs(Math.sin(t * 4)) : 0).toFixed(1) + 'px) scale(' + (1 + 0.25 * pp).toFixed(3) + ')',
+          topStyle: here ? '' : none, icon: cell(p[2], 56) + (op ? (here ? ';filter:drop-shadow(0 0 10px rgba(255,196,64,.9))' : '') : ';filter:brightness(0) opacity(.55)'), labelStyle: 'color:' + (here ? '#FFC440' : op ? '#A8B8D2' : '#5F6C88'),
+          badge: !op ? '🔒' : td && td[0] ? String(td[0]) : '', badgeStyle: !op ? 'background:rgba(8,12,26,.95);border:1.5px solid rgba(160,185,230,.4);font-size:11px' : td && td[0] ? red : none }); return; }
+      var gi = p[4], col = count[gi]++, x = (gi % 2 ? 576 : 24) + col * 176, y = gi < 2 ? 192 : 348, kk = cl((K * 1.5 - ti * 0.035) / 0.5); ti++;
+      var line = !op ? self.WHY[p[7]] : td && td[1] ? td[1] : k === 'shop' && self.s >= 5 ? 'New stock in ' + Math.floor(self.restock / 60) + ':' + ('0' + Math.floor(self.restock % 60)).slice(-2) : self.s >= 7 && p[9] ? p[9] : p[6];
+      tiles.push({ name: p[1], tap: self.onPage[k], icon: cell(p[2], 68) + (op ? ';filter:drop-shadow(0 5px 7px rgba(0,0,0,.55))' : ';filter:brightness(0) opacity(.5)'), nameStyle: 'color:' + (op ? '#fff' : '#6F7FA0'), line: line, lineStyle: 'color:' + (!op ? (shake(k) ? '#FF9A8A' : '#7A88A8') : td ? '#FFE7A0' : '#A9BBDB'),
+        badge: !op ? '🔒' : td && td[0] ? String(td[0]) : '', badgeStyle: !op ? 'background:rgba(8,12,26,.96);border:1.5px solid rgba(160,185,230,.4);font-size:11px' : td && td[0] ? red : none, key: p[5], keyStyle: p[5] && op ? '' : none,
+        tag: !op ? '' : isG ? 'GO HERE' : nw ? 'NEW' : '', tagStyle: (!op ? none : isG ? 'background:#FFC440;color:#2A1406;border:2px solid #2A1406;box-shadow:0 0 14px #FFC440;transform:translateX(-50%) translateY(' + (-5 * Math.abs(Math.sin(t * 4))).toFixed(1) + 'px)' : nw ? 'background:#7BF0A4;color:#0B2A10;border:2px solid #0B2A10;transform:translateX(-50%)' : none),
+        style: 'left:' + x + 'px;top:' + y + 'px;opacity:' + kk.toFixed(2) + ';margin-top:' + ((1 - kk) * 18).toFixed(1) + 'px;margin-left:' + shake(k).toFixed(1) + 'px;' + (!op ? 'background:rgba(255,255,255,.025);border:1.5px dashed rgba(160,185,230,.22)' : isG ? 'background:linear-gradient(180deg,rgba(255,214,90,.20),rgba(120,70,8,.30));border:2.5px solid #FFC440;box-shadow:0 0 ' + (16 + 8 * Math.sin(t * 5)).toFixed(0) + 'px rgba(255,190,50,.7)' : td ? 'background:rgba(255,196,64,.08);border:1.5px solid rgba(255,196,64,.6)' : nw ? 'background:rgba(123,240,164,.08);border:1.5px solid rgba(123,240,164,.6)' : 'background:rgba(255,255,255,.055);border:1.5px solid rgba(160,185,230,.28)') });
+    });
+    var fy = []; if (this.s >= 4) { this.PG.forEach(function (p) { if (fy.length < 3 && self.isNew(p)) fy.push([p, 'New: ' + p[6].charAt(0).toLowerCase() + p[6].slice(1)]); }); this.todoOrder.forEach(function (k) { if (fy.length < 3 && self.todo[k]) fy.push([self.by[k], self.todo[k][2]]); }); }
+    else if (g) fy.push([this.by[g[0]], this.STEP[this.s][1].charAt(0) + this.STEP[this.s][1].slice(1).toLowerCase()]);
+    var wait = this.waiting(), menuHot = !this.open && (wait > 0 || (g && this.by[gk][3] < 0)), gx = g ? (this.by[gk][3] >= 0 ? this.BARX[this.by[gk][3]] : 640) : 0, bgk = cl((c - this.bgAt) / 500), nk = cl((c - this.navAt) / 350), P = this.by[this.page];
+    var dots = []; for (var d = 0; d < 9; d++) { var dx = (d % 3) * 14, dy = Math.floor(d / 3) * 14, ang = K * 1.5708, cx = dx - 14, cy = dy - 14, onX = d % 2 === 0;      // the nine dots turn into an X while the menu is open
+      dots.push({ style: 'left:' + (14 + cx * Math.cos(ang) - cy * Math.sin(ang)).toFixed(1) + 'px;top:' + (14 + cx * Math.sin(ang) + cy * Math.cos(ang)).toFixed(1) + 'px;background:' + (this.open ? '#FFE7A0' : '#FFC440') + ';opacity:' + (onX ? 1 : 1 - K).toFixed(2) + ';transform:rotate(' + (ang * 57.3).toFixed(0) + 'deg) scale(' + (onX ? 1 + 0.25 * K : 1).toFixed(2) + ')' }); }
+    return {
+      bar: bar, tiles: tiles, dots: dots, groups: this.GROUPS.map(function (n, i) { return { name: n, style: 'left:' + (i % 2 ? 578 : 26) + 'px;top:' + (i < 2 ? 163 : 319) + 'px;opacity:' + cl(K * 2).toFixed(2) }; }),
+      foryou: fy.map(function (f, i) { var kk = cl((K * 1.5 - i * 0.05) / 0.5); return { name: f[0][1], why: f[1], tap: self.onPage[f[0][0]], icon: cell(f[0][2], 64), style: 'left:' + (24 + i * 362) + 'px;opacity:' + kk.toFixed(2) + ';margin-top:' + ((1 - kk) * 14).toFixed(1) + 'px;background:linear-gradient(180deg,rgba(255,214,90,.16),rgba(120,70,8,.26));border:2px solid rgba(255,196,64,.85);box-shadow:0 0 ' + (i === 0 ? 14 + 6 * Math.sin(t * 4) : 6).toFixed(0) + 'px rgba(255,180,40,.45)' }; }),
+      forTitle: this.s < 4 ? 'YOUR NEXT STEP' : 'FOR YOU NOW', caughtUp: fy.length === 0, caughtText: this.s < 4 ? 'STEP DONE' : 'ALL CAUGHT UP. NOTHING IS WAITING.', menuSub: this.s < 4 ? 'MORE OPENS AS YOU PLAY' : 'EVERYTHING ELSE IN THE GAME',
+      bgA: 'background-image:url(' + this.A[this.bgPrev] + ')', bgB: 'background-image:url(' + this.A[this.bgNow] + ');opacity:' + bgk.toFixed(2), pageName: P[1], pageSub: P[6], pageStyle: 'opacity:' + (nk * (1 - 0.75 * K)).toFixed(2) + ';transform:translateX(' + ((1 - nk) * -24).toFixed(1) + 'px)',
+      stageText: (this.s + 1) + ' / 8  ·  ' + this.STAGE[this.s], demoNew: this.onNew, demoNext: this.onNext, closeTap: this.onClose, menuTap: this.onMenu, guideTap: this.onGuide,
+      scrimStyle: K < 0.02 ? none : 'opacity:' + K.toFixed(2), sheetStyle: K < 0.02 ? none : 'opacity:' + cl(K * 1.6).toFixed(2) + ';transform:translateY(' + ((1 - K) * 46).toFixed(1) + 'px) scale(' + (0.9 + 0.1 * K).toFixed(3) + ')' + (this.open ? '' : ';pointer-events:none'),
+      menuStyle: 'background:radial-gradient(circle at 50% 30%,#1B2550,#070A1C);border:4px solid ' + (this.open ? '#FFE7A0' : '#FFC440') + ';box-shadow:0 8px 0 #7A4A08,0 0 ' + (menuHot ? 26 + 12 * Math.sin(t * 5) : 14).toFixed(0) + 'px rgba(255,180,40,' + (menuHot ? '.9' : '.45') + ');transform:translateY(' + (menuHot ? -5 * Math.abs(Math.sin(t * 4)) : 0).toFixed(1) + 'px) scale(' + (1 + 0.06 * K).toFixed(3) + ')',
+      gridStyle: '', menuLabel: this.open ? 'CLOSE' : 'MENU', menuLabelStyle: 'color:' + (this.open ? '#FFE7A0' : '#FFC440'), menuBadge: wait > 0 ? String(wait) : '', menuBadgeStyle: wait > 0 && !this.open ? 'background:#FF3B4E;color:#fff;border:2.5px solid #1A0F04;box-shadow:0 0 12px rgba(255,59,78,.9)' : none,
+      guideText: g ? g[1] : '', guideStyle: !g || this.open ? none : 'left:' + gx + 'px;top:' + (this.by[gk][3] >= 0 ? 572 : 546) + 'px;transform:translateX(-50%) translateY(' + (-6 * Math.abs(Math.sin(t * 4))).toFixed(1) + 'px)',
+      showTip: !!this.tip && !this.open, tipText: this.tip ? this.tip.text : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

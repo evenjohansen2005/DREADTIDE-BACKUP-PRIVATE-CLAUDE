@@ -1,0 +1,13 @@
+B06 | 9.3 | 6 | 5 | 5 | N | N | N | 7.4 the fish did not scream, funny | 0.3-1.5 the numbers and "I pressed" are confusing | the fish is so unbothered lol
+B07 | 2.4 | 4 | 3 | 3 | N | N | N | 6.8 the boss did not survive, bodies fall | 0.0-1.5 numbers and fight are too busy to read | -
+B08 | 6.2 | 5 | 6 | 6 | N | Y | N | 2.3 the eye opens inside the whale, creepy-cool | 0.0-0.6 the whale just sits there dark | the eye at 2.3 is creepy lol
+B09 | 6.8 | 8 | 6 | 6 | N | N | Y | 0.3-0.7 the red eye opens, creepy and pretty | 6.0-7.2 "I was fishing" is a dim scene with nothing new | the eye is so creepy i love it
+B01 | 5.2 | 7 | 5 | 6 | N | N | N | 0.0-0.6 the spiral pulls in around the chest, pretty | 4.0-5.0 black hole circle sits there, nothing new | wait the chest is in a black hole lol
+B02 | 5.2 | 7 | 5 | 5 | N | N | N | 0.0-0.6 the spiral pulls in around the chest, pretty | 4.0-5.0 black hole circle sits there, nothing new | -
+B03 | 4.9 | 6 | 5 | 5 | N | N | N | 2.2 the eye opens and looks at you, creepy | 0.8-1.6 weapon cards flash too fast to read | -
+B04 | 1.6 | 4 | 4 | 4 | N | N | N | 0.8-1.4 the teal black hole glows, a bit pretty | 0.0-1.9 same frame, nothing happens | -
+B05 | END | 5 | 7 | 7 | Y | Y | Y | 6.6 "it did not stop" with the numbers climbing, funny | 0.0-1.0 comment bubble and tiny chests are hard to read | wait is this real, i want to play it
+TOP | B05 | the numbers climb and "it did not stop" is funny, and it asks you to comment
+TOP | B09 | the giant red eye opening is creepy and pretty in the first second
+FIX | B05 | cut the comment card and show the first chest upgrade in the first second
+FIX | B04 | show the black hole eating something in the first second, not a still deck

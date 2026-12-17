@@ -1,0 +1,8 @@
+D07: length 10.6 s; loudness I:         -15.0 LUFS Peak:       -1.8 dBFS
+WHAT IS SAID (speech-to-text, times in seconds; sound effects in brackets):
+ 0.60- 1.82 s: You asked for a black hole.
+ 2.24- 2.78 s: We tested it.
+ 2.78- 3.26 s: [tape rewinding]
+ 3.36- 5.26 s: You can stand next to it, [squeaking]
+ 5.34- 5.92 s: not for long.
+ 5.92-10.54 s: [explosion]

@@ -1,0 +1,147 @@
+{
+ "rebirth.mult": 1.3,
+ "rebirth.prestige": 5,
+ "rebirth.momentum": 1,
+ "sources.afkPay": 1,
+ "sources.offlineRate": {
+  "free": 0.5,
+  "vip": 0.6,
+  "vipPlus": 0.75
+ },
+ "sources.offlineCapH": {
+  "free": 4,
+  "vip": 8,
+  "vipPlus": 12
+ },
+ "sources.spenderCapKey": "vip",
+ "bands": [
+  {
+   "arcs": [
+    1,
+    3
+   ],
+   "wallMax": {
+    "min": 5
+   }
+  },
+  {
+   "arcs": [
+    4,
+    9
+   ],
+   "wallMax": {
+    "min": 20
+   }
+  },
+  {
+   "arcs": [
+    10,
+    13
+   ],
+   "wallMax": {
+    "sessions": 1
+   }
+  },
+  {
+   "arcs": [
+    14,
+    18
+   ],
+   "wallMax": {
+    "days": 0.5
+   }
+  }
+ ],
+ "types.casual": {
+  "activeH": 0.5,
+  "afkH": 0,
+  "gaps": 1
+ },
+ "types.regular": {
+  "activeH": 1.25,
+  "afkH": 0.25,
+  "gaps": 2
+ },
+ "types.active": {
+  "activeH": 3,
+  "afkH": 0,
+  "gaps": 2
+ },
+ "types.idler": {
+  "activeH": 1,
+  "afkH": 10,
+  "gaps": 1
+ },
+ "targets.arc3.casual": {
+  "max": {
+   "sessions": 1
+  }
+ },
+ "targets.arc3.regular": {
+  "max": {
+   "sessions": 1
+  }
+ },
+ "targets.arc3.active": {
+  "max": {
+   "sessions": 1
+  }
+ },
+ "targets.arc3.idler": {
+  "max": {
+   "sessions": 1
+  }
+ },
+ "targets.firstRebirth.casual": {
+  "lo": 3,
+  "hi": 4
+ },
+ "targets.firstRebirth.regular": {
+  "lo": 1,
+  "hi": 2
+ },
+ "targets.firstRebirth.active": {
+  "about": 1
+ },
+ "targets.firstRebirth.idler": {
+  "lo": 1,
+  "hi": 2
+ },
+ "targets.arc13.casual": {
+  "about": 12
+ },
+ "targets.arc13.regular": {
+  "about": 4
+ },
+ "targets.arc13.active": {
+  "about": 2
+ },
+ "targets.arc13.idler": {
+  "about": 4
+ },
+ "targets.paradise.casual": {
+  "about": 15
+ },
+ "targets.paradise.regular": {
+  "about": 5
+ },
+ "targets.paradise.active": {
+  "about": 2.5
+ },
+ "targets.paradise.idler": {
+  "about": 5
+ },
+ "targets.final.casual": {
+  "about": 21
+ },
+ "targets.final.regular": {
+  "about": 7
+ },
+ "targets.final.active": {
+  "lo": 3,
+  "hi": 4
+ },
+ "targets.final.idler": {
+  "about": 7
+ }
+}

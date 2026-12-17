@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home: the voyage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Michroma&amp;family=Roboto+Mono:wght@500;700&amp;family=Figtree:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+.buy{transition:transform .14s cubic-bezier(.2,1.6,.4,1),filter .14s}.buy:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12)}.buy:active{transform:translateY(3px) scale(.95)}
+.soft{transition:filter .14s,transform .14s}.soft:hover{filter:brightness(1.3)}.soft:active{transform:scale(.95)}
+.nv{transition:transform .22s cubic-bezier(.2,1.7,.4,1)}.nv:hover{transform:translateY(-8px) scale(1.12)}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; background: #05070F; color: #EEF2F8; font-family: Figtree, system-ui, sans-serif; user-select: none">
+
+  <!-- the voyage: you stand at the bow, the next island is on the horizon, and the ship rolls. No 3D canvas on this board -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 50% 72%; {{seaStyle}}">
+    <div style="position: absolute; left: -30px; top: -20px; width: 1340px; height: 760px; background-size: 100% 100%; {{bgStyle}}"></div>
+    <div style="position: absolute; left: 0; top: 230px; width: 1280px; height: 150px; background: radial-gradient(ellipse at 50% 100%, rgba(255,196,80,.5), rgba(255,196,80,0) 65%); mix-blend-mode: screen; pointer-events: none; {{glowStyle}}"></div>
+
+    <!-- the island you are sailing for -->
+    <div style="position: absolute; left: 235px; top: 226px; width: 400px; text-align: center; pointer-events: none; {{isleStyle}}">
+      <div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 3px; font-weight: 700; color: #FFE7A0; text-shadow: 0 1px 6px #05060E, 0 0 3px #05060E">{{isleCap}}</div>
+      <div style="font-family: 'Luckiest Guy', cursive; font-size: 36px; line-height: 1; letter-spacing: 2px; margin-top: 3px; color: #fff; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill; white-space: nowrap">{{isleName}}</div>
+      <div style="display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 11px; border-radius: 12px; margin-top: 6px; background: rgba(60,10,10,.9); border: 1.5px solid #FF5A5A; font-family: 'Luckiest Guy', cursive; font-size: 12.5px; letter-spacing: .6px; color: #FFD0C8; white-space: nowrap"><span style="display: inline-block; width: 0; height: 0; border-left: 11px solid #FF5A5A; border-top: 6px solid transparent; border-bottom: 6px solid transparent"></span>{{bossLine}}</div>
+    </div>
+
+    <!-- the stages of this arc: buoys in a line from your bow to the island -->
+    <sc-for list="{{buoys}}" as="y" hint-placeholder-count="5">
+      <div style="position: absolute; width: 0; height: 0; pointer-events: none; {{y.style}}">
+        <div style="position: absolute; left: -17px; top: 16px; width: 34px; height: 9px; border-radius: 50%; mix-blend-mode: screen; {{y.wake}}"></div>
+        <div style="position: absolute; left: -4px; top: -6px; width: 8px; height: 26px; border-radius: 3px; background: linear-gradient(180deg, #2A1A0C, #0E0A06); border: 1px solid rgba(255,220,160,.35)"></div>
+        <div style="position: absolute; left: -11px; top: -24px; width: 22px; height: 22px; border-radius: 50%; {{y.lamp}}"></div>
+        <div style="position: absolute; left: -100px; top: -56px; width: 200px; display: flex; justify-content: center; {{y.tagWrap}}"><div style="height: 24px; padding: 0 11px; border-radius: 12px; display: flex; align-items: center; font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: .6px; white-space: nowrap; background: #FFC440; color: #2A1406; border: 2px solid #2A1406; box-shadow: 0 0 14px #FFC440">{{y.tag}}</div></div>
+      </div>
+    </sc-for>
+    <sc-for list="{{spray}}" as="sp" hint-placeholder-count="16"><div style="position: absolute; border-radius: 50%; pointer-events: none; {{sp.style}}"></div></sc-for>
+  </div>
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: linear-gradient(180deg, rgba(4,5,12,.55), rgba(4,5,12,0) 20%, rgba(4,5,12,0) 68%, rgba(4,5,12,.6)); pointer-events: none"></div>
+
+  <!-- where you are -->
+  <div style="position: absolute; left: 26px; top: 14px; width: 560px; pointer-events: none">
+    <div style="font-family: Michroma, sans-serif; font-size: 9px; letter-spacing: 3px; font-weight: 700; color: #FFE7A0; text-shadow: 0 1px 6px #05060E">{{seaCap}}</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; letter-spacing: 2px; margin-top: 4px; color: #fff; -webkit-text-stroke: 5px #1A0F04; paint-order: stroke fill">THE VOYAGE</div>
+    <div style="font-size: 14px; font-weight: 800; color: #FFF3D0; margin-top: 4px; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E">{{tagline}}</div>
+    <div style="display: flex; gap: 8px; margin-top: 10px">
+      <div style="height: 30px; padding: 0 12px; border-radius: 15px; display: flex; align-items: center; gap: 7px; background: rgba(6,10,24,.82); border: 1.5px solid rgba(255,154,138,.6); font-family: 'Luckiest Guy', cursive; font-size: 14px; letter-spacing: .5px; color: #FF9A8A; {{powStyle}}">{{dmgText}}</div>
+      <div style="height: 30px; padding: 0 12px; border-radius: 15px; display: flex; align-items: center; gap: 7px; background: rgba(6,10,24,.82); border: 1.5px solid rgba(123,240,164,.6); font-family: 'Luckiest Guy', cursive; font-size: 14px; letter-spacing: .5px; color: #7BF0A4; {{powStyle}}">{{hpText}}</div>
+    </div>
+  </div>
+
+  <!-- the price on your head -->
+  <div style="position: absolute; left: 1056px; top: 16px; width: 198px; height: 268px; box-sizing: border-box; background: linear-gradient(180deg, #F3E2BC, #DDC492); border: 3px solid #5A3A14; box-shadow: 0 14px 30px rgba(0,0,0,.6), inset 0 0 26px rgba(120,80,20,.45); color: #2A1406; text-align: center; transform-origin: 50% 0; {{posterStyle}}">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 34px; line-height: 1; letter-spacing: 4px; margin-top: 10px; color: #3A1A0A">WANTED</div>
+    <div style="position: relative; width: 150px; height: 112px; margin: 6px auto 0; background: linear-gradient(180deg, #C9A86A, #9C7A3E); border: 2.5px solid #3A1A0A; overflow: hidden">
+      <div style="position: absolute; left: 51px; top: 14px; width: 48px; height: 48px; border-radius: 50%; background: #3A2410"></div>
+      <div style="position: absolute; left: 21px; top: 62px; width: 108px; height: 80px; border-radius: 54px 54px 0 0; background: #3A2410"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 3px; font-family: Michroma, sans-serif; font-size: 6px; letter-spacing: 1.5px; font-weight: 700; color: #F3E2BC">YOUR OWN AVATAR HERE</div>
+    </div>
+    <div style="font-family: Michroma, sans-serif; font-size: 7px; letter-spacing: 3px; font-weight: 700; margin-top: 6px; color: #5A3A14">DEAD OR ALIVE</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 17px; line-height: 1; letter-spacing: 1px; margin-top: 5px">{{titleText}}</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 25px; line-height: 1; letter-spacing: .5px; margin-top: 5px; color: #7A1A0A; transform-origin: 50% 50%; {{bountyStyle}}">{{bountyText}}</div>
+    <div style="font-family: Michroma, sans-serif; font-size: 6.5px; letter-spacing: 2px; font-weight: 700; margin-top: 3px; color: #5A3A14">BELI OF BOUNTY</div>
+  </div>
+
+  <!-- what is waiting for you: lanterns. A lit one has something for you -->
+  <sc-for list="{{signals}}" as="g" hint-placeholder-count="6">
+    <button class="soft" aria-label="Go there" onClick="{{g.tap}}" style="position: absolute; width: 236px; height: 58px; border: 0; padding: 0; background: transparent; text-align: left; {{g.style}}">
+      <div style="position: absolute; left: 6px; top: 8px; width: 42px; height: 42px; border-radius: 50%; box-sizing: border-box; {{g.lamp}}"></div>
+      <div style="position: absolute; left: 60px; top: 9px; font-family: 'Luckiest Guy', cursive; font-size: 16px; line-height: 1; letter-spacing: .6px; white-space: nowrap; text-shadow: 0 1px 6px #05060E, 0 0 3px #05060E; {{g.nameStyle}}">{{g.name}}</div>
+      <div style="position: absolute; left: 60px; top: 30px; font-size: 12.5px; font-weight: 800; white-space: nowrap; text-shadow: 0 1px 6px #05060E, 0 0 3px #05060E; {{g.lineStyle}}">{{g.line}}</div>
+    </button>
+  </sc-for>
+
+  <!-- the one button -->
+  <button class="buy" aria-label="Set sail: fight the next stage" onClick="{{sailTap}}" style="position: absolute; left: 490px; top: 566px; width: 300px; height: 70px; border-radius: 20px; background: linear-gradient(180deg,#FFE27A,#FFB428 55%,#D98A10); color: #2A1406; border: 3px solid #2A1406; font-family: 'Luckiest Guy', cursive; font-size: 32px; line-height: 1; letter-spacing: 2px; {{sailStyle}}">SET SAIL<div style="font-family: Michroma, sans-serif; font-size: 8px; letter-spacing: 2px; font-weight: 700; margin-top: 6px">{{sailSub}}</div></button>
+
+  <div style="position: absolute; left: 340px; top: 150px; width: 600px; text-align: center; pointer-events: none; {{landStyle}}">
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 96px; line-height: 1; letter-spacing: 5px; color: #FFF3C4; -webkit-text-stroke: 8px #2A1406; paint-order: stroke fill; text-shadow: 0 0 40px rgba(255,170,40,.9)">LAND HO!</div>
+    <div style="font-family: 'Luckiest Guy', cursive; font-size: 24px; letter-spacing: 1px; margin-top: 6px; color: #fff; -webkit-text-stroke: 4px #1A0F04; paint-order: stroke fill">{{landText}}</div>
+  </div>
+  <sc-if value="{{showTip}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 340px; top: 520px; width: 600px; text-align: center; font-size: 14px; font-weight: 800; color: #FFF3D0; text-shadow: 0 1px 8px #05060E, 0 0 3px #05060E; pointer-events: none">{{tipText}}</div>
+  </sc-if>
+  <!-- nav -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) .1s both">
+    <nav aria-label="Pages" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,28,.82), rgba(6,10,20,.96)); border-top: 1.5px solid rgba(120,150,200,.35); display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="6">
+        <button class="nv" aria-label="{{b.label}}" style="position: relative; width: 104px; height: 72px; background: transparent; border: 0; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+          <sc-if value="{{b.isMore}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="2" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#FFC440"></rect><rect x="21" y="11.5" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="2" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="11.5" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect><rect x="21" y="21" width="7" height="7" rx="2" fill="#A8B8D2"></rect></svg></sc-if>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e2656120a8f8fca9c820c52713146f5e" alt="" style="height: 34px"></sc-if>
+          <sc-if value="{{b.isFight}}" hint-placeholder-val="{{ false }}"><img src="/_blob/22eb8cc0d8744f6597cdaeda7934b5a5" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isJobs}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e703d664ac3ed60d2a0f8f5df5af661b" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isRolls}}" hint-placeholder-val="{{ false }}"><img src="/_blob/e0c083feda606b9313a616e16a754e71" alt="" style="height: 32px"></sc-if>
+          <sc-if value="{{b.isTrain}}" hint-placeholder-val="{{ false }}"><img src="/_blob/058be0df03e597184b4a376a55ed82cb" alt="" style="height: 22px; margin: 5px 0"></sc-if>
+          <span style="{{b.text}}">{{b.label}}</span>
+          <sc-if value="{{b.isHome}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: #FFC440; box-shadow: 0 0 16px 3px rgba(255,196,64,.9); animation: glow 1.8s ease-in-out infinite"></span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sound":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this.ready) return;
+    this.ready = true;
+    this.A = {"arcs": [["East Blue Dawn", ["Marine Grunt", "Commander's Son", "Marine Swordsman", "Iron Mace Captain", "Marine Officer", "Captain Ironaxe"]], ["Clown Harbor", ["Clown Pirate", "Beast Tamer & Lion", "Acrobat Swordsman", "The Clown"]], ["Quiet Shore", ["Black Cat's Crew", "The Hypnotist", "The Black Cat"]], ["Sea Restaurant", ["Armada First Mate", "Shield Commander", "The Armored Pirate"]], ["Fishman Fortress", ["Fishman Grunts", "Fishman Grunt", "Fishman Sniper", "Six-Arm Swordsman", "Fishman Martial Artist", "Shark Captain"]], ["Execution Port", ["Marine Sergeant", "Marine Lieutenant", "Marine Swordswoman", "The Smoke Marine"]], ["Frozen Kingdom", ["Frozen Kingdom Soldier", "Chess & Frizzy Hair", "Bison Guard", "The Tin King"]], ["Desert Kingdom", ["Desert Syndicate Agent Pair", "Syndicate Agent No.5 & Partner", "Syndicate Agent No.3 & Partner", "Syndicate Agent No.2", "The Blade Man", "The Archaeologist", "The Sand Warlord"]], ["Sky Island", ["White Berets", "Sky Warriors", "Sky Lancer", "Sky Priest", "Iron Priest", "The Thunder God"]], ["Shipwright City", ["Door Agent", "Giraffe Agent", "Wolf Agent", "Hair Agent", "Owl Agent", "The Leopard Assassin"]], ["Ghost Ship", ["Zombie Generals", "Zombie Soldiers Horde", "Mad Doctor & Zombie Maid", "The Ghost Princess", "Invisible Hunter", "The Shadow Warlord"]], ["Grove Archipelago", ["Celestial Dragon Guards", "Navy Sumo Guard", "The Light Admiral"]], ["Great Prison / Navy HQ", ["Great Prison Blugori", "The Poison Warden", "Dark Emperor's Crew", "The Quake Emperor (Damaged)", "The Golden Admiral", "The Ice Admiral", "The Light Admiral", "The String Warlord", "The Phoenix Commander", "The Magma Admiral"]], ["Undersea Kingdom", ["Fishman Guard", "Fishman Elite", "Squid Warrior", "Blowfish Fighter", "The Steroid Shark"]], ["Hazard Island", ["Centaur Patrol", "Toxic Slime", "Haki Commander", "Snow Harpy", "The Gas Scientist"]], ["String Kingdom", ["Gladiator", "Stone Titan", "Sticky Commander", "Flag Commander", "The String Warlord"]], ["Sweet Kingdom", ["Sweet Commander", "The Biscuit Commander", "The Juice Commander", "The Mochi Commander", "The Soul Empress"]], ["Samurai Country", ["Beast Pirate", "The Plague General", "The Drought General", "The Wildfire General", "The Dragon Emperor"]]], "bow": "/_blob/87c510582e1dc75edb112fdeeb9c9fc8", "sfx": {"ui_tap": "/_blob/1ce2b38cf6ba9aa4d316697ae69d1506", "roll_start": "/_blob/baf9b9db33f2ca6cec6f0d68632b568c", "ring_lock": "/_blob/19c0841721af5a66946ddfa4a68c110a", "hum": "/_blob/056e52f72cf1fe20faf1d516ed577901", "reveal_low": "/_blob/14705d687f15988be0969ec1569402db", "ding": "/_blob/453bac4e804963f7dfab8c897b6f4f38", "reveal_rare": "/_blob/f9ae34ff0b201cb7f09998491b7d7579", "reveal_epic": "/_blob/288e281cdb64355c546a5e8f139d47ce", "reveal_legend": "/_blob/fd1c7003b07ea1b4bf6ffbe25e432974", "reveal_mythic": "/_blob/82a17d9ea473e30f67d25e691c9968d8", "heartbeat": "/_blob/e5694d457665304990e481f90dc13419", "cut": "/_blob/109d65033d55efddd508afac789c53b5", "morph": "/_blob/a92f05cc1f5cd299fd8910bf92b2b3bc", "ignite": "/_blob/40a4bd79c1891753441012c654666497", "drum": "/_blob/ef3de6587636a210467fc978b1b9c66b", "hit": "/_blob/a815fcae6123424c7a4be92853f7abfd", "glory": "/_blob/32776c6c6b6c96808744ca93243b4e25", "el_bomb": "/_blob/c9983841b68bd73b4f2d660db26509fe", "el_flower": "/_blob/15a57d470a8b0e69b533e8eef711defe", "el_ice": "/_blob/b733e8bc225f786d3bad4c983803b966", "el_fire": "/_blob/55af862b49462bb37e90f60ec98629e5", "el_dark": "/_blob/4c0eb281f1afc523893f70f754f0f9f2", "el_bolt": "/_blob/6d3ba0d840c3e9830a9fd12e88a05c9f", "stash": "/_blob/6b106dad710eb77f584c082080c92661", "eat": "/_blob/c0c31991eb671834379c2f21d3e1515c", "power": "/_blob/48ba821a1f19502f5afad0b64625741a", "letgo": "/_blob/415caa1e26ae302b8d9c88b70d0476b5", "unlock": "/_blob/fbdfac9df0440b0785bf552aebe831ce", "coins": "/_blob/6838592b39a281fc57ac078c104dcf11", "luck_on": "/_blob/3b9cacf1e61941fa3be21c5dca1f574f", "slam": "/_blob/051db2db4dbd300d92311e7986107b51", "horn": "/_blob/4ddce63459683a1c630ee3cf141c4494", "music": "/_blob/87c6add741a2d5185c1d5cb78ac78cfd", "fanfare": "/_blob/aa56bee6cee687bb2303c230f8602f69", "plop": "/_blob/c2ced6a455e55b03c671ca1d59e2a27d", "splash": "/_blob/331db5bfe2e0a67d085fd2e92a500f5c", "reel": "/_blob/0212d80df011e89ea62dbd9abda3ea00", "cast": "/_blob/4c3060098281ce6c85df9f101e3668f5"}};
+    // the story as the game has it (build.py reads docs/game/catalogs/stages.md): 18 arcs, each [name, its stages]; the last stage of an arc is its boss
+    this.ARCS = this.A.arcs;
+    // the seas the arcs lie in, the Bounty titles, and what a win is worth in this demo
+    this.K = { seas: [[6, 'EAST BLUE'], [13, 'GRAND LINE'], [18, 'NEW WORLD']], titles: [[0, 'UNKNOWN'], [1e5, 'WANTED'], [1e7, 'NOTORIOUS'], [1e8, 'SUPERNOVA'], [1e9, 'WARLORD'], [1e10, 'EMPEROR']], win: 1.5e6, bossWin: 1.2e7 };
+    this.NEAR = [556, 524]; this.ISLE = [436, 372];      // the route on the water: from just ahead of your bow to the island on the horizon
+    this.a = 2; this.c = 1; this.bounty = 1.342e8; this.shownB = this.bounty; this.dmg = 12480; this.hp = 96300; this.roll = 252; this.crew = 9; this.surgeAt = -9999; this.landAt = -9999; this.landName = ''; this.winAt = -9999; this.arcAt = 0; this.tip = null;
+    this.clock = 0; this.lastReal = 0; this.stage = 'idle'; this.MUSIC = 0.34; this.musicBackAt = -1; this.cues = []; this.gp = [];
+    var self = this;
+    this.tabs = ['HOME', 'FIGHT', 'JOBS', 'REROLLS', 'TRAIN', 'MORE'].map(function (label, n) { return { label: label, isHome: n === 0, isFight: n === 1, isJobs: n === 2, isRolls: n === 3, isTrain: n === 4, isMore: n === 5, text: 'font-family:Michroma,sans-serif;font-size:9.5px;letter-spacing:2px;color:' + (n === 0 ? '#FFC440' : '#A8B8D2') }; });
+    this.onSail = function (e) { self.grab(e); self.win(); };
+    this.onSignal = ['Rerolls', 'Daily', 'Crew', 'Battle Pass', 'Jobs', 'Fishing'].map(function (p) { return function (e) { self.grab(e); self.snd('ui_tap', 0.35); self.say('In the game this takes you to ' + p + '.'); }; });
+  }
+  grab(e) { if (e) this.auInit(); }      // no 3D canvas on this board
+    // (no stage engine: the Home board is plain interface, it draws nothing in 3D)
+
+    // ---- sound. Recorded effects and music (ElevenLabs; cut and levelled by sfx_make.py), played through WebAudio so they can be layered, pitched and ducked.
+  // In Roblox: one Sound per cue with Volume and PlaybackSpeed, the music and the hum as looped Sounds, the ducking as a tween on a SoundGroup's Volume.
+  auInit() {                       // runs when the page opens, so every sound is loaded before the first roll; a browser only lets a click START audio, so each click calls it again to wake it
+    if (this.au) { if (this.au.state === 'suspended') this.au.resume(); return; }
+    if (this.auOff || this.props.sound === false) return;
+    var AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+    if (!AC || typeof fetch === 'undefined' || !this.A.sfx) { this.auOff = true; return; }
+    var ac = new AC(), self = this, out = ac.createGain(), clip = ac.createWaveShaper(), names = Object.keys(this.A.sfx), curve = new Float32Array(1025);
+    for (var i = 0; i < 1025; i++) { var x = (i - 512) / 512; curve[i] = Math.tanh(x * 1.4) / Math.tanh(1.4); }
+    // no compressor: the browser's one adds make-up gain, which made every quiet sound loud. A plain gain, and a soft clip only for the moment many layers land on one frame.
+    out.gain.value = 0.7; clip.curve = curve; clip.oversample = '2x'; out.connect(clip); clip.connect(ac.destination);
+    this.au = ac; this.auBuf = {}; this.auLoops = {};
+    this.auFx = ac.createGain(); this.auFx.gain.value = 0.85; this.auFx.connect(out);
+    this.auBed = ac.createGain(); this.auBed.gain.value = 1; this.auBed.connect(out);
+    this.auDbg = { want: names.length, got: 0, err: null, played: 0, peak: 0, now: 0 }; try { window.__rollsAudio = this.auDbg; } catch (e) {}
+    this.auAn = ac.createAnalyser(); this.auAn.fftSize = 2048; clip.connect(this.auAn); this.auArr = new Float32Array(2048);      // a meter on what really leaves the page: I cannot hear it, so I measure it
+    names.forEach(function (k) {
+      fetch(self.A.sfx[k]).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+        .then(function (buf) { self.auBuf[k] = buf; self.auDbg.got++; if (k === 'music' && self.stage !== 'hush' && self.musicBackAt < 0) self.loop('music', self.MUSIC, 1, 2.5); })
+        .catch(function (e) { self.auDbg.err = k + ': ' + e; });
+    });
+  }
+  auMeter() { var d = this.auDbg, a = this.auArr, pk = 0; this.auAn.getFloatTimeDomainData(a); for (var i = 0; i < a.length; i++) { var v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; } d.now = pk; if (pk > d.peak) d.peak = pk; d.state = this.au.state; d.stage = this.stage; }
+  snd(k, vol, rate, delay) {       // one shot: which sound, how loud, how fast (speed is also pitch), seconds from now
+    if (!this.A.sfx || !this.A.sfx[k]) return;                    // an element with no sound of its own is simply silent
+    if (this.cues.length < 900) this.cues.push([Math.round(this.clock + (delay || 0) * 1000), k]);
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    if (ac.state === 'suspended') ac.resume();
+    var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.playbackRate.value = rate || 1; g.gain.value = vol === undefined ? 1 : vol;
+    s.connect(g); g.connect(this.auFx); s.start(ac.currentTime + (delay || 0)); this.auDbg.played++;
+  }
+  loop(k, vol, rate, fade) {       // a bed (the music, the hum of the climb): starts it, or glides its volume and speed
+    var ac = this.au, buf = ac && this.auBuf[k]; if (!buf) return;
+    var L = this.auLoops[k], t = ac.currentTime;
+    if (!L) { if (!(vol > 0)) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.loop = true; g.gain.value = 0.0001; s.connect(g); g.connect(this.auBed); s.start(); L = this.auLoops[k] = { s: s, g: g }; }
+    L.g.gain.cancelScheduledValues(t); L.g.gain.setTargetAtTime(Math.max(0.0001, vol), t, Math.max(0.01, (fade === undefined ? 0.15 : fade) / 3));
+    L.s.playbackRate.cancelScheduledValues(t); L.s.playbackRate.setTargetAtTime(rate || 1, t, 0.08);
+  }
+
+  say(text) { this.tip = { text: text, until: this.clock + 3200 }; this.forceUpdate(); }
+  fmt(v) { return Math.round(v).toLocaleString('en-US'); }
+  clockText(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  win() {   // DEMO: in the game SET SAIL opens the fight. Here it wins the stage for you, so the voyage can be seen moving
+    if (this.clock - this.landAt < 1900) return;
+    var arc = this.ARCS[this.a], n = arc[1].length, boss = this.c === n - 1;
+    this.c++; this.winAt = this.clock; this.surgeAt = this.clock; this.bounty += boss ? this.K.bossWin : this.K.win; this.dmg += boss ? 310 : 40; this.hp += boss ? 2300 : 300;
+    this.snd('splash', 0.5, 0.9); this.snd('coins', 0.4, 1, 0.15); this.snd('ding', 0.4, 1 + 0.06 * this.c, 0.1);
+    if (boss) { this.landAt = this.clock; this.landName = arc[0]; this.snd('horn', 0.55, 1, 0.1); this.snd('fanfare', 0.5, 1, 0.3); }
+    else if (!this.told) { this.told = true; this.say('Demo: SET SAIL wins the stage for you. In the game it opens the fight.'); }
+  }
+  componentDidMount() {
+    this.setup();
+    var self = this; this.lastReal = performance.now();
+    this.iv = setInterval(function () { self.tick(); }, 16); this.auInit();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.au) { try { this.au.close(); } catch (e) {} this.au = null; } }
+  tick() {
+    var real = performance.now(), dtm = Math.min(60, real - this.lastReal), dt = dtm / 1000; this.lastReal = real;
+    this.clock += dtm; var c = this.clock;
+    this.roll = Math.max(0, this.roll - dt); this.crew = Math.max(0, this.crew - dt);
+    this.shownB += (this.bounty - this.shownB) * Math.min(1, dt * 6); if (Math.abs(this.bounty - this.shownB) < 1) this.shownB = this.bounty;
+    if (this.landAt > 0 && c - this.landAt >= 1900 && this.c >= this.ARCS[this.a][1].length) { this.a = (this.a + 1) % this.ARCS.length; this.c = 0; this.arcAt = c; }      // the island is reached: the next one rises on the horizon
+    if (this.tip && c > this.tip.until) this.tip = null;
+    if (this.musicBackAt >= 0 && c >= this.musicBackAt) { this.musicBackAt = -1; this.loop('music', this.MUSIC, 1, 3); }
+    if (this.au) this.auMeter();
+    this.setState({ t: c });
+  }
+  state3d() { return { fx: [] }; }      // nothing is drawn in 3D on this board
+  renderVals() {
+    this.setup();
+    var self = this, c = this.clock, t = c / 1000, K = this.K, none = 'display:none', cl = function (x) { return Math.max(0, Math.min(1, x)); };
+    var arc = this.ARCS[this.a], st = arc[1], n = st.length, cur = Math.min(this.c, n - 1), boss = st[n - 1], atBoss = this.c >= n - 1, done = this.c >= n;
+    var sg = cl(1 - (c - this.surgeAt) / 900), surge = Math.sin(sg * 3.1416), lk = cl(1 - (c - this.landAt) / 1900), ak = cl((c - this.arcAt) / 900), wk = cl(1 - (c - this.winAt) / 500);
+    var sea = 'EAST BLUE'; for (var q = 0; q < K.seas.length; q++) if (this.a < K.seas[q][0]) { sea = K.seas[q][1]; break; }
+    var title = K.titles[0][1]; K.titles.forEach(function (x) { if (self.bounty >= x[0]) title = x[1]; });
+    // the buoys: one for every stage before the boss, nearest first; the boss waits on the island itself
+    var buoys = []; for (var i = 0; i < n - 1; i++) { var u = (i + 0.55) / (n - 1) * 0.86 + 0.06, x = this.NEAR[0] + (this.ISLE[0] - this.NEAR[0]) * Math.pow(u, 0.85), y = this.NEAR[1] + (this.ISLE[1] - this.NEAR[1]) * u, s = 1.5 - 1.05 * u, clear = i < this.c, now = i === this.c, col = clear ? '123,240,164' : now ? '255,196,64' : '150,170,210', pop = i === this.c - 1 ? wk : 0;
+      buoys.push({ style: 'left:' + x.toFixed(1) + 'px;top:' + (y + 3 * Math.sin(t * 1.7 + i * 1.9) * s).toFixed(1) + 'px;transform:scale(' + (s * (1 + 0.5 * pop)).toFixed(3) + ') rotate(' + (5 * Math.sin(t * 1.3 + i * 2.3)).toFixed(1) + 'deg);opacity:' + ak.toFixed(2),
+        wake: 'background:radial-gradient(ellipse,rgba(' + col + ',' + (clear || now ? '.8' : '.25') + '),rgba(' + col + ',0) 70%)', lamp: 'background:radial-gradient(circle at 38% 30%,#fff,rgb(' + col + ') 50%);box-shadow:0 0 ' + (clear ? 14 : now ? 18 + 8 * Math.sin(t * 5) : 4).toFixed(0) + 'px rgba(' + col + ',' + (clear || now ? '1' : '.4') + ')' + (clear || now ? '' : ';opacity:.55'),
+        tag: 'NEXT  ·  ' + st[i].toUpperCase(), tagWrap: now ? 'transform:scale(' + (1 / s).toFixed(3) + ') translateY(' + (-4 * Math.abs(Math.sin(t * 3))).toFixed(1) + 'px);transform-origin:50% 100%' : none }); }
+    var spray = []; for (var j = 0; j < 16; j++) { var ph = (t * (0.7 + 0.05 * (j % 4)) + j * 0.37) % 1, side = j % 2 ? 1 : -1, bx = 640 + side * (60 + (j * 53 % 210)); spray.push({ style: 'left:' + (bx + side * 40 * ph).toFixed(1) + 'px;top:' + (668 - (70 + 90 * surge + (j * 31 % 50)) * Math.sin(ph * 3.1416)).toFixed(1) + 'px;width:' + (3 + j % 4) + 'px;height:' + (3 + j % 4) + 'px;background:#FFF3D0;box-shadow:0 0 8px #FFD88A;opacity:' + (Math.sin(ph * 3.1416) * (0.35 + 0.6 * surge)).toFixed(2) }); }
+    var sig = [['FREE ROLL', this.roll > 0 ? 'in ' + this.clockText(this.roll) : 'Ready. Roll it.', this.roll <= 0], ['DAILY GIFT', 'Day 3 is waiting for you', true], ['CREW', this.crew > 0 ? 'Swordsman back in ' + this.clockText(this.crew) : 'The Swordsman is back with a haul', this.crew <= 0], ['BATTLE PASS', '3 rewards to claim', true], ['YOUR JOB', 'Paying 1,240 Beli a second', false], ['FISHING', 'The rod is ready', false]];
+    var order = sig.map(function (x, i2) { return i2; }).sort(function (p, r) { return (sig[r][2] ? 1 : 0) - (sig[p][2] ? 1 : 0) || p - r; });
+    var signals = order.map(function (id, pos) { var g = sig[id], lit = g[2], left = pos < 3;
+      return { tap: self.onSignal[id], name: g[0], line: g[1], style: 'left:' + (left ? 22 : 1022) + 'px;top:' + (396 + (pos % 3) * 70) + 'px;transform:translateY(' + (lit ? 2 * Math.sin(t * 2.2 + pos) : 0).toFixed(1) + 'px)',
+        lamp: lit ? 'background:radial-gradient(circle at 38% 30%,#fff,#FFC440 45%,#8A5A0A 100%);border:3px solid #2A1406;box-shadow:0 0 ' + (18 + 8 * Math.sin(t * 4 + pos)).toFixed(0) + 'px rgba(255,190,60,.95)' : 'background:radial-gradient(circle at 38% 30%,#5A6480,#1A2036 70%);border:3px solid #0A0E1E;opacity:.75', nameStyle: 'color:' + (lit ? '#FFE7A0' : '#C9D6EC'), lineStyle: 'color:' + (lit ? '#fff' : '#A9BBDB') }; });
+    var rock = 0.45 * Math.sin(t * 0.7), heave = 4 * Math.sin(t * 1.1) - 10 * surge;
+    return {
+      tabs: this.tabs, buoys: buoys, spray: spray, signals: signals, bgStyle: 'background-image:url(' + this.A.bow + ')',
+      seaStyle: 'transform:rotate(' + rock.toFixed(3) + 'deg) translateY(' + heave.toFixed(1) + 'px) scale(' + (1.02 + 0.05 * surge).toFixed(4) + ')', glowStyle: 'opacity:' + (0.55 + 0.2 * Math.sin(t * 0.9) + 0.5 * lk).toFixed(2),
+      isleStyle: 'opacity:' + ak.toFixed(2) + ';transform:translateY(' + ((1 - ak) * 16).toFixed(1) + 'px)', isleCap: 'ARC ' + (this.a + 1) + ' OF ' + this.ARCS.length + '  ·  THE ISLAND AHEAD', isleName: arc[0].toUpperCase(), bossLine: boss.toUpperCase() + ' WAITS THERE',
+      seaCap: sea + '  ·  STAGE ' + Math.min(n, this.c + 1) + ' OF ' + n, tagline: done ? 'The island is yours.' : atBoss ? boss + ' is all that stands between you and ' + arc[0] + '.' : this.c === 0 ? 'A new coast on the horizon. ' + (n - 1) + ' to beat before ' + boss + '.' : 'Press on. ' + (n - 1 - this.c) + ' more before ' + boss + '.',
+      dmgText: 'DAMAGE  ' + this.fmt(this.dmg), hpText: 'HP  ' + this.fmt(this.hp), powStyle: 'transform:scale(' + (1 + 0.1 * wk).toFixed(3) + ')',
+      posterStyle: 'transform:rotate(' + (-2 + 0.8 * Math.sin(t * 0.9)).toFixed(2) + 'deg)', titleText: title, bountyText: this.fmt(this.shownB), bountyStyle: 'transform:scale(' + (1 + 0.16 * wk).toFixed(3) + ')',
+      sailTap: this.onSail, sailSub: done ? 'THE NEXT ISLAND IS RISING' : atBoss ? 'THE BOSS: ' + boss.toUpperCase() : 'FIGHT: ' + st[cur].toUpperCase(), sailStyle: 'box-shadow:0 7px 0 #7A4A08,0 0 ' + (22 + 10 * Math.sin(t * 4)).toFixed(0) + 'px rgba(255,180,40,.75)' + (atBoss && !done ? ',0 0 0 3px #FF5A5A' : ''),
+      landStyle: lk < 0.01 ? none : 'opacity:' + cl(lk * 5).toFixed(2) + ';transform:scale(' + (1 + 0.8 * cl(1 - (c - this.landAt) / 300)).toFixed(3) + ')', landText: this.landName ? this.landName.toUpperCase() + ' IS YOURS' : '',
+      showTip: !!this.tip, tipText: this.tip ? this.tip.text : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

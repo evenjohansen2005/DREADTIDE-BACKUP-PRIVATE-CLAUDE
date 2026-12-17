@@ -1,0 +1,11 @@
+D02 | 2.4 | 5 | 4 | 4 | N | N | N | 1.8 the neck gets a white slash flash | 2.0-2.8 same dark frame, text sits there, nothing moves | -
+D03 | END | 6 | 7 | 6 | N | N | Y | 4.0 HIT IT, boarders count down fast | 6.0-7.5 zero left then a slow fade to the anchor | the numbers go down so fast
+D04 | 1.6 | 5 | 4 | 4 | N | N | N | 2.5 the chest says IT BREATHES | 0.8-1.8 chest sits still under the same comment bubble | omg its creepy
+D05 | 1.6 | 4 | 4 | 4 | N | N | N | 2.5 IT BREATHES text pops up | 0.0-1.8 big title text and a still chest, busy and slow | -
+D06 | END | 5 | 6 | 6 | Y | N | N | 3.4 the fish eyes turn to look at you | 8.0-9.8 long Dread Tide end card | omg the fish moved its eyes
+D07 | END | 6 | 6 | 6 | Y | N | N | 3.2 YOU CAN STAND, the ring pulses | 0.6-2.2 black hole barely moves, same text stuck | lol you can stand next to a black hole
+D08 | 7.9 | 8 | 7 | 7 | Y | N | N | 0.1 HELLO, the giant eye stares at you | 4.3-6.6 slow web text NOT THE PROBLEM, too long to read | AHHH no
+D09 | END | 8 | 7 | 7 | Y | Y | N | 0.0-1.0 the luck number races up | 6.0-7.2 fishing on a fish, slow | 26 MILLION LUCK??
+D01 | END | 6 | 6 | 5 | N | N | N | 4.2 CUT with a flash of the sea | 0.0-0.4 dark blurry figures in the rain | -
+TOP | D08 | talks straight to me, giant eye, creepy but funny hook
+FIX | D04 | start the chest moving in the first second; it sits still for 2 seconds

@@ -1,0 +1,8 @@
+FLASH path 1 big flips 0 max in any 1 s 0
+FLASH path 2 big flips 3 max in any 1 s 2
+FLASH path 3 big flips 5 max in any 1 s 2
+FLASH path 4 big flips 10 max in any 1 s 2
+FLASH path 5 big flips 10 max in any 1 s 2
+FLASH path 6 big flips 14 max in any 1 s 2
+FLASH path 7 big flips 11 max in any 1 s 2
+page errors 0 

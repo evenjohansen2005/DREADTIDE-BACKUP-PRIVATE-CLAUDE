@@ -1,0 +1,262 @@
+{
+ "wide1": {
+  "t": 1.903,
+  "seg": 0,
+  "brk": false,
+  "st": "idle",
+  "clip": null
+ },
+ "kneel1-0": {
+  "t": 14.09,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": null
+ },
+ "kneel1-100": {
+  "t": 14.332,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  }
+ },
+ "kneel1-300": {
+  "t": 14.541,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  }
+ },
+ "kneel1-600": {
+  "t": 14.858,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  }
+ },
+ "kneel1-1000": {
+  "t": 15.275,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  }
+ },
+ "kneel1-1600": {
+  "t": 15.858,
+  "seg": 1,
+  "brk": false,
+  "st": "roar",
+  "clip": null
+ },
+ "mid2": {
+  "t": 18.324,
+  "seg": 1,
+  "brk": false,
+  "st": "atk",
+  "clip": null
+ },
+ "kneel2-0": {
+  "t": 25.692,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": null
+ },
+ "kneel2-100": {
+  "t": 25.898,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 3
+  }
+ },
+ "kneel2-300": {
+  "t": 26.125,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 3
+  }
+ },
+ "kneel2-600": {
+  "t": 26.441,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 3
+  }
+ },
+ "kneel2-1000": {
+  "t": 26.874,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 3
+  }
+ },
+ "kneel2-1600": {
+  "t": 27.491,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 3
+  }
+ },
+ "fall-80": {
+  "t": 29.224,
+  "seg": null,
+  "brk": null,
+  "st": null,
+  "clip": null
+ },
+ "fall-250": {
+  "t": 29.391,
+  "seg": null,
+  "brk": null,
+  "st": null,
+  "clip": null
+ },
+ "fall-500": {
+  "t": 29.674,
+  "seg": null,
+  "brk": null,
+  "st": null,
+  "clip": null
+ },
+ "fall-900": {
+  "t": 30.108,
+  "seg": null,
+  "brk": null,
+  "st": null,
+  "clip": null
+ },
+ "fall-1500": {
+  "t": 30.741,
+  "seg": null,
+  "brk": null,
+  "st": null,
+  "clip": null
+ },
+ "fall-2500": {
+  "t": 31.758,
+  "seg": null,
+  "brk": null,
+  "st": null,
+  "clip": null
+ },
+ "b-wide": {
+  "t": 2.593,
+  "seg": 0,
+  "brk": false,
+  "st": "atk",
+  "clip": null,
+  "auto": true
+ },
+ "b-kneel1-0": {
+  "t": 14.048,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": null,
+  "auto": true
+ },
+ "b-kneel1-clip0": {
+  "t": 14.215,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 2
+  },
+  "auto": true
+ },
+ "b-kneel1-clip300": {
+  "t": 14.308,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 2
+  },
+  "auto": true
+ },
+ "b-kneel1-clip700": {
+  "t": 14.716,
+  "seg": 0,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 2
+  },
+  "auto": true
+ },
+ "b-kneel1-clip1200": {
+  "t": 15.199,
+  "seg": 1,
+  "brk": false,
+  "st": "roar",
+  "clip": null,
+  "auto": true
+ },
+ "b-kneel2-0": {
+  "t": 22.937,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": null,
+  "auto": true
+ },
+ "b-kneel2-clip0": {
+  "t": 23.103,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  },
+  "auto": true
+ },
+ "b-kneel2-clip300": {
+  "t": 23.196,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  },
+  "auto": true
+ },
+ "b-kneel2-clip700": {
+  "t": 23.604,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  },
+  "auto": true
+ },
+ "b-kneel2-clip1200": {
+  "t": 24.088,
+  "seg": 1,
+  "brk": true,
+  "st": "stagger",
+  "clip": {
+   "card": 0
+  },
+  "auto": true
+ }
+}

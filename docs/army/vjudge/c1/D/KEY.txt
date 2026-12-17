@@ -1,0 +1,9 @@
+D01 videos/loop/c1/E6/the-sea-has-a-neck.mp4
+D02 videos/loop/c1/E6/the-sea-has-a-neck-v2.mp4
+D03 videos/loop/c1/E6/nobody-has-seen-this-skill.mp4
+D04 videos/loop/c2/S4/ep3-chest-that-breathes-outro.mp4
+D05 videos/loop/c2/S4/ep3-chest-that-breathes-v2-outro.mp4
+D06 videos/loop/c2/S4/ep4-fish-that-looks-back-outro.mp4
+D07 videos/loop/c2/S4/ep5-black-hole-next-to-you-outro.mp4
+D08 videos/loop/sent3/38-i-can-see-your-thumb.mp4
+D09 videos/loop/c0/02-the-sea-gave-me.mp4

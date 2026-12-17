@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>scenery sheet</title><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script src="creatures.js"></script><script src="scenery.js"></script>
+<script>
+// every baked scenery piece on the water colour of its own depth, 1:1 (my check sheet; ?p=ledges | wreck | bones)
+var ZH = 340, WATER = [[0, [110, 232, 222]], [70, [52, 196, 208]], [ZH, [27, 158, 194]], [ZH * 2, [18, 120, 176]], [ZH * 3, [13, 87, 150]], [ZH * 4, [10, 60, 118]], [ZH * 5, [7, 40, 88]], [ZH * 6, [4, 24, 58]], [ZH * 7, [2, 10, 30]]];
+function water(y) { var i; for (i = 0; i < WATER.length - 2; i++) if (y < WATER[i + 1][0]) break; var a = WATER[i], b = WATER[i + 1], p = Math.max(0, Math.min(1, (y - a[0]) / (b[0] - a[0]))); return [0, 1, 2].map(function (k) { return a[1][k] + (b[1][k] - a[1][k]) * p; }); }
+var P = SCENERY.paint; P.setWater(water); var q = new URLSearchParams(location.search).get('p') || 'ledges', c = document.getElementById('c'), x;
+function bg(X, Y, w, h, y) { var g = x.createLinearGradient(0, Y, 0, Y + h), a = water(y), b = water(y + h); g.addColorStop(0, 'rgb(' + a.map(Math.round) + ')'); g.addColorStop(1, 'rgb(' + b.map(Math.round) + ')'); x.fillStyle = g; x.fillRect(X, Y, w, h); }
+if (q === 'ledges') { c.width = 1920; c.height = 1200; x = c.getContext('2d'); [[260, 430, 330, 11, { n: 6, inward: true, sand: true, bare: true }], [520, 470, 560, 23, { n: 8, inward: true, coral: 1.1 }], [1200, 460, 480, 67, { n: 8, inward: true, coral: .9, fog: .3 }], [1900, 440, 720, 83, { n: 9, inward: true, bare: true }], [2300, 700, 300, 97, { n: 9, bare: true }], [640, 440, 520, 31, { n: 8, inward: true, coral: 1 }]].forEach(function (L, i) { var X = (i % 3) * 640, Y = Math.floor(i / 3) * 600; bg(X, Y, 640, 600, L[0]); x.drawImage(P.ledge(L[1], L[2], L[3], P.pal(L[0]), L[4]).c, X, Y + 20); }); }
+if (q === 'wreck') { c.width = 1280; c.height = 720; x = c.getContext('2d'); bg(0, 0, 1280, 720, 1300); var w = P.wreck(P.pal(1700)); x.drawImage(w.c, -52, 120); var s = P.ledge(820, 300, 71, P.pal(1760), { n: 9, bare: true }); x.drawImage(s.c, -90, 490); w.lights.forEach(function (g) { x.fillStyle = 'rgba(255,220,120,.35)'; x.beginPath(); x.arc(-52 + g[0], 120 + g[1], g[2] / 3, 0, 7); x.fill(); }); }
+if (q === 'bones') { c.width = 1280; c.height = 720; x = c.getContext('2d'); bg(0, 0, 1280, 720, 2100); x.drawImage(P.bones(P.pal(2300)).c, 90, 60); var f = P.ledge(700, 300, 97, P.pal(2300), { n: 9, bare: true }); x.drawImage(f.c, -80, 480); x.save(); x.translate(1360, 0); x.scale(-1, 1); x.drawImage(f.c, 0, 490); x.restore(); }
+document.title = 'done';
+</script>

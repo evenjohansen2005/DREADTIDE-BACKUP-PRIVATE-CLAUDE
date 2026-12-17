@@ -1,0 +1,48 @@
+{
+ "paperdoll": {
+  "hero_h": 39,
+  "foe_grunt": 50,
+  "foe_brute": 49,
+  "foe_fish": 40,
+  "foe_beast": 62,
+  "foe_boss": 75,
+  "foe_boss2": 112,
+  "small_h": 26,
+  "small_src": "small"
+ },
+ "rig": {
+  "hero_h": 53,
+  "foe_grunt": 54,
+  "foe_brute": 65,
+  "foe_fish": 52,
+  "foe_beast": 33,
+  "foe_boss": 111,
+  "foe_boss2": 120,
+  "foe_bossB": 121,
+  "small_h": 53,
+  "small_src": "hero"
+ },
+ "maker": {
+  "hero_h": 58,
+  "foe_grunt": 59,
+  "foe_brute": 69,
+  "foe_fish": 83,
+  "foe_beast": 88,
+  "foe_boss": 115,
+  "foe_boss2": 125,
+  "foe_bossB": 165,
+  "small_h": 39,
+  "small_src": "small"
+ },
+ "threed": {
+  "hero_h": 57,
+  "foe_grunt": 54,
+  "foe_brute": 55,
+  "foe_fish": 66,
+  "foe_beast": 114,
+  "foe_boss": 120,
+  "foe_boss2": 142,
+  "small_h": 35,
+  "small_src": "small"
+ }
+}

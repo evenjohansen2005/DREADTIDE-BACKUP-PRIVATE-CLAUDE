@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUTTON LAB: one Robux offer, eight ways</title>
+<style>@font-face{font-family:"Jersey 25";src:url(../../shared/jersey25.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#05070F;overflow:hidden}
+#cv{position:absolute;left:50%;top:50%;width:1280px;height:720px;image-rendering:pixelated;cursor:pointer;transform-origin:50% 50%}</style></head><body>
+<canvas id="cv" width="1280" height="720"></canvas>
+<script src="buttons.js"></script>
+<script>
+/* BUTTON LAB (brief 010, seat toy-maker). A toy: no real money, no Roblox calls. Everything is drawn by buttons.js on one 1280x720 canvas.
+   Robots: window.BL (freeze, set, reset, rect), window.BL_READY. NOTES.md says what each of the eight is and how the judges ranked them. */
+function fit() { var c = document.getElementById('cv'), s = Math.min(innerWidth / 1280, innerHeight / 720); c.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+addEventListener('resize', fit); fit();
+var img = new Image(); img.src = 'backdrop-fishing.png';
+var fontP = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('24px "Jersey 25"'), new Promise(function (ok) { setTimeout(ok, 2500); })]) : Promise.resolve();
+var imgP = new Promise(function (ok) { if (img.complete) ok(); img.onload = ok; img.onerror = ok; });
+Promise.all([fontP, imgP]).then(function () { BL.start(document.getElementById('cv'), img); });
+</script></body></html>
