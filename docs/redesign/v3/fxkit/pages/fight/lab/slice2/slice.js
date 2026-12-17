@@ -101,6 +101,17 @@
   (function () { var P = window.PLAYER, pend = 0; if (!P || !window.SHELL || !SHELL.el) return;
     Object.defineProperty(S, 'coins', { enumerable: true, configurable: true, get: function () { return Math.floor(+P.beli || 0); },
       set: function (v) { v = +v || 0; if (v === P.beli) return; P.beli = v; if (!pend) { pend = 1; setTimeout(function () { pend = 0; try { P.changed('beli'); } catch (e) { } }, 0); } } }); })();
+  /* THE FIGHT'S PROGRESS IS SAVED (owner 307, new orchestrator 2026-12-17). Before this, every visit to another page reset LV, XP and the wave to 1 (P3-NOTES weak point 5).
+     Inside the game shell: PLAYER.fight = { lv, xp, xpMax, wave, best } and PLAYER.level = the captain's level. Kept fresh on every kill (no save call: the shell's own
+     pagehide/leave save picks it up) and saved at once on a new wave, a level-up, a clear, the boss's death and a hop back. The fight opens on the wave it was left on
+     (that wave starts fresh), with the saved level, XP and best. Not used with ?boss=1 or without the shell (?noshell=1). Backup: scratchpad slice.js.bak-307. */
+  var PROG = (function () { var P = window.PLAYER; if (!P || !window.SHELL || !SHELL.el || BOSSONLY) return null;
+    function snap() { var live = S.waveLive || S.phase === 'boss' || S.phase === 'defeat', w = live ? Math.max(1, S.wave) : Math.max(S.wave + 1, (S.sea - 1) * 5 + 1);   // a cleared wave (or a dead boss: reward, sail, sea already +1) saves the NEXT one
+      P.fight = { lv: S.lv, xp: S.xp, xpMax: S.xpMax, wave: w, best: S.best }; P.level = S.lv; }
+    function save() { setTimeout(function () { try { snap(); P.changed('fight'); } catch (e) { ERR.push('prog save: ' + e); } }, 0); }   // after the emitting code has finished (bossDie raises the sea after 'reward')
+    function load() { var f = P.fight; if (!f || !(f.lv >= 1)) return 0; S.lv = f.lv | 0; S.xp = +f.xp || 0; S.xpMax = +f.xpMax || KN.xpMax0; S.best = f.best | 0;
+      var m = KN.heroHp, i; for (i = 1; i < S.lv; i++) m = Math.round(m * (1 + KN.lvHp)); S.hero.max = S.hero.hp = S.hero.gh = m; return Math.max(1, f.wave | 0); }
+    return { snap: snap, save: save, load: load }; })();
   var cards = [mkCard('WEAPON', 'keel'), mkCard('STYLE', 'smoke'), mkCard('FRUIT', 'moon'), mkCard('ULTIMATE', 'sky')];
   var WP = window.WPN || null;   // brief 086: ?wpn=<m4 id> (wpn.js, loaded only then): the captain holds that m4 weapon; the WEAPON card is its own clip and death, with today's WEAPON numbers
   if (WP) { CARD.wpn = { range: 'MELEE', name: WP.name, word: WP.word, clip: WP.clipS, clipF: WP.clipF, spread: CARD.keel.spread, pct: CARD.keel.pct, power: CARD.keel.power, sec: CARD.keel.sec, fx: WP.fx, wpn: 1 }; cards[0] = mkCard('WEAPON', 'wpn'); }
@@ -1529,6 +1540,8 @@
   function start() {
     COL = E.COL; E.PAL.slicedawn = DAWN; cast2Install(); S.started = true; S.wave = 1; ['keel', 'smoke', 'moon', 'sky'].forEach(cardImg);   // the band's card pictures are loaded before the first band
     if (BOSSONLY) { S.wave = 5; addXp(KN.xpMax0); }   // ?boss=1: straight to the boss wave, with the level a normal run has there (2)
+    if (PROG) { var rw = PROG.load(); if (rw > 1) { S.wave = rw; S.sea = S.palSea = 1 + Math.floor((rw - 1) / 5); }   // owner 307: back on the wave it was left on, same level
+      ['wave', 'levelup', 'cleared', 'boss_dead', 'reward', 'sail', 'hopback'].forEach(function (n) { (LIS[n] = LIS[n] || []).push(PROG.save); }); (LIS.kill = LIS.kill || []).push(PROG.snap); }
     try { spawnWave(); } catch (e) { ERR.push('spawn: ' + (e && e.stack || e)); console.error(e); } SL.ready = true;
     if (document.fonts && document.fonts.load) { try { document.fonts.load("40px 'Jersey 25'"); } catch (e) { /* the fallback font draws */ } }
     plg(function (m) { m.init({ shake: shake, toS: toS, heroX: function () { return HX(); }, setWeapon: setWpn, held: function () { return WP; }, log: log, g: function () { return S.g; }, knobs: KN, phase: function () { return S.phase; } }); });   // brief 090

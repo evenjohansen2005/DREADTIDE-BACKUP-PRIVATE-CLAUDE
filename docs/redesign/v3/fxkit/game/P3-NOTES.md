@@ -68,3 +68,7 @@ Backups: every file below that existed before has `<file>.bak-281` beside it.
   opens the armory therefore has 2M doubloons. That breaks "NEW GAME = 0 doubloons" until the seed is behind a test switch.
 - Bundle: `python3 tools/game/ship.py prepare --no-crawl` at 05:10: READY, 336 files, 33.4 MiB, its robot 34 steps, 0 failed requests, 0 page errors. The armory changed
   after that (05:11-05:16), so prepare has to be run once more before anything ships.
+
+## 2026-12-17 06:23 UTC: weak point 5 FIXED (new orchestrator, owner 307)
+- slice.js (block PROG before `var cards`, and 2 lines in start()): PLAYER.fight = { lv, xp, xpMax, wave, best } + PLAYER.level, kept fresh on every kill and saved (deferred one tick) on wave, levelup, cleared, boss_dead, reward, sail, hopback. On start the fight resumes on the saved wave (that wave starts fresh; a cleared wave or a dead boss saves the NEXT wave, so a boss is never replayed), with the saved level, XP, best and the captain's max HP for that level. Not with ?boss=1 or without the shell.
+- Checked (scratchpad play/save.js): fight at FAST x6 -> ARMORY (strip shows the same LV) -> fight: LV, XP, wave, best and max HP the same at 3 points (mid sea 1, after the boss = wave 6 of sea 2); 0 page errors. p3-robot.js and p3-weapon.js: 0 fails, 0 errors.
