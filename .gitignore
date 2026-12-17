@@ -1,0 +1,4 @@
+
+# run output and backups (2026-12-17, orchestrator): never in git
+docs/redesign/v3/fxkit/**/shots/
+*.bak-*
