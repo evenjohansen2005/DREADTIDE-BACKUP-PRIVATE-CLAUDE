@@ -137,10 +137,21 @@ for src, lab, dst in json.load(open(sys.argv[1])):
       await set(['wren', 'sorrel'], { id: 'gulls', stars: 1 }, { lv: st.lv, xp: 0, xpMax: 100, wave: st.wave, best: st.wave });
       await p.evaluate(() => { SLICE.setAuto(true); SLICE.test.fast(4); });
       let r = null; for (let k = 0; k < 60; k++) { await p.waitForTimeout(1000); r = await p.evaluate(() => ({ afk: SLICE.test.afk(), s: SLICE.state() })); if (r.afk && r.afk.sums.t >= 120000) break; }
-      await p.evaluate(() => { SLICE.test.fast(1); window.__prog = 1; });
-      await p.waitForTimeout(400); const w = await p.evaluate(() => ({ afk: SLICE.test.afk(), saved: PLAYER.afkPerHour, fight: PLAYER.fight }));   /* PLAYER.afkPerHour is written with PROG's next save (a kill or a new wave) */
-      const row = { from: 'wave ' + st.wave, nowWave: r && r.s.wave, activeMin: +(w.afk.sums.t / 60000).toFixed(2), doubloons: Math.round(w.afk.sums.c), perHourActive: w.afk.rate, afkPerHour: w.saved, expected: Math.round(0.15 * w.afk.rate), errs: errs.slice(0, 3) };
-      out.push(row); console.log('afk', JSON.stringify(row)); if (errs.length) bad++;
+      // A boss can pause at a chest. Reapply AUTO to request a normal PROG save after sampling.
+      // Compare the stored rate against its own window. The live counter may have advanced.
+      const previous = await p.evaluate(() => {
+        SLICE.test.fast(1);
+        const saved = PLAYER.afkPerHour;
+        SLICE.setAuto(true);
+        return saved;
+      });
+      await p.waitForTimeout(400);
+      const w = await p.evaluate(() => ({ afk: SLICE.test.afk(), saved: PLAYER.afkPerHour, snap: PLAYER.fight.afk }));
+      const expected = w.snap && w.snap.t >= 60000 ? Math.round(.15 * 3600000 * w.snap.c / w.snap.t) : null;
+      // The snapshot rounds coins to two decimals and time to whole ms.
+      const ok = expected !== null && Number.isFinite(w.saved) && Math.abs(w.saved - expected) <= 1;
+      const row = { from: 'wave ' + st.wave, nowWave: r && r.s.wave, activeMin: +(w.afk.sums.t / 60000).toFixed(2), doubloons: Math.round(w.afk.sums.c), perHourActive: w.afk.rate, previous, snapshot: w.snap, afkPerHour: w.saved, expected, ok, errs: errs.slice(0, 3) };
+      out.push(row); console.log('afk', JSON.stringify(row)); if (!ok || errs.length) bad++;
     }
     fs.writeFileSync(path.join(OUT, 'crew-robot-afk.json'), JSON.stringify(out, null, 1));
   }

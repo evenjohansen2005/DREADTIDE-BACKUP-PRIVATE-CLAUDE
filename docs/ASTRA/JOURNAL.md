@@ -46,3 +46,8 @@
 
 - The full suite failed render, then both consumers of the missing MP4. Added a Windows byte lock for cache writes and retained flock on Unix. A second Python process was denied while locked and acquired it after release. Replaced the isolated 2018 FFmpeg binary with the locally available 7.1 build for the audio mixer. No voice requests.
 - Full selftest 35 passed / 0 failed / 0 skipped. GPU cost warns on the four-second warm-up. The one-second proof clip is short and dark. Two older video check commands return success while reporting absent inputs. These are tool checks only.
+
+## 17 December 2026 | 11:21 UTC | Measure AFK on one clock
+
+- The old robot sampled a live rate, set an unused window variable, then compared against the previous save. The new check requests a normal save through AUTO and computes 15% of that exact saved window. Allows one coin for rounded milliseconds and hundredths. It fails on a short or inconsistent sample.
+- Wave 1 start, previous 1778, snapshot 447.98 in 92776 ms, saved 2607 and expected 2607. Wave 6 start, previous 2122, snapshot 439.18 in 75864 ms, saved 3126 and expected 3126. No page errors. A player can still see an old rate until the next save. No change to the AFK formula.
