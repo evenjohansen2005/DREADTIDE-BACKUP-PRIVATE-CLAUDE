@@ -4542,3 +4542,7 @@ Done/told (335, 09:07 UTC): DECISIONS + CREATIVE CHARTER updated (invented conte
 Reading (mine): a status check.
 Told him in chat (336, 09:27 UTC): status (done tonight, running: 317-F1, 317-F2, 318-V, 319-R; next).
 Told him in chat (319-R result, 09:36 UTC): the wave-2 numbers with my n=11 caveat and the content plan.
+
+## 337 (2026-12-17 09:53 UTC)
+"Once you finish all tasks and have produced me a video or two prepare for a handover, I am going to test out a fresh mind, ASTRA 6.3, I am going to give it alot of creative freedom, basically in every aspect of the game and see how good it really is."
+Reading (mine): finish the running work (the two fight helpers, the clips) and deliver one or two videos; THEN prepare a HANDOVER for a different AI ("ASTRA 6.3") that he will give broad creative freedom over the whole game. So the handover must be model-neutral (no Claude-only tools like skills or helpers assumed), self-contained and honest.

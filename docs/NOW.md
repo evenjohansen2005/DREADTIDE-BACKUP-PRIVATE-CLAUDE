@@ -13,6 +13,8 @@ READ FIRST: docs/HANDOFF-2026-12-17.md, docs/CREATIVE-CHARTER.md (his 328-329: a
 - RUNNING (08:55): 317-F1 (fight: promise, tap matters, goal ladder, crew HP, rich level, red edge, load), 317-F2 (TRAIN lever, pops, iron, end card), 318-V (organic TikTok clips from the video study; private feed only).
 - Servers: 8765 = background task bx2gug6sv (started 08:55, stops ~10:55); a send_later reminder at 10:45 restarts it.
 
+## HIS 337: after the running work + 1-2 videos: a HANDOVER for a different AI (ASTRA 6.3) with broad creative freedom: model-neutral, self-contained (docs/HANDOFF-ASTRA.md planned).
+
 ## NEXT (my version; docs/research/2026-12-17-coreloop-fix.md)
 1. When 310-A reports: check in the real fight (strips enlarged), commit, then ONE fight helper for F3 goal ladder, F4 crew HP scaling, F5 LUCK panel only on rare+ / CLAIM by the chest / the duplicate card shows YOUR new total, B2 AUTO off until the first boss + BREAK "TAP NOW", B5 cold open.
 2. B1 THE LEVER: the forge's +1 (forge-data.js: +1 LEGENDARY = 2,400 doubloons + 16 iron, +6% power each) reachable from the fight HUD and the defeat panel; the fight pays IRON as REWARDS-286 plans (today it pays none, so the armory badge cannot fire); 1-2 s in-fight pops carry iron (the leave log: small chests only as pops that feed something you can spend). Make the +1 FELT (power count-up, the blade glows).
