@@ -1,0 +1,968 @@
+[
+{
+"sheet": "sheet-001.jpg",
+"from_ms": 2556,
+"to_ms": 13318,
+"frames": [
+"events/00002556-open.jpg",
+"frames/00004022-tick.jpg",
+"events/00004784-promise.jpg",
+"frames/00005608-tick.jpg",
+"events/00006434-wave1.jpg",
+"frames/00007284-tick.jpg",
+"frames/00008330-tick.jpg",
+"frames/00009470-tick.jpg",
+"events/00010360-cleared1.jpg",
+"frames/00012162-tick.jpg",
+"events/00012717-wave2.jpg",
+"frames/00013318-tick.jpg"
+]
+},
+{
+"sheet": "sheet-002.jpg",
+"from_ms": 14936,
+"to_ms": 26129,
+"frames": [
+"frames/00014936-tick.jpg",
+"frames/00015985-tick.jpg",
+"frames/00017264-tick.jpg",
+"frames/00018372-tick.jpg",
+"frames/00019388-tick.jpg",
+"frames/00020619-tick.jpg",
+"frames/00021756-tick.jpg",
+"frames/00023043-tick.jpg",
+"frames/00024727-tick.jpg",
+"events/00024904-cleared2.jpg",
+"frames/00025944-tick.jpg",
+"events/00026129-wave3.jpg"
+]
+},
+{
+"sheet": "sheet-003.jpg",
+"from_ms": 26979,
+"to_ms": 57635,
+"frames": [
+"frames/00026979-tick.jpg",
+"frames/00028069-tick.jpg",
+"frames/00029739-tick.jpg",
+"frames/00031526-tick.jpg",
+"events/00031686-levelup2.jpg",
+"events/00036282-cleared3.jpg",
+"frames/00036689-tick.jpg",
+"frames/00042100-tick.jpg",
+"events/00044449-cleared4.jpg",
+"frames/00047331-tick.jpg",
+"frames/00052462-tick.jpg",
+"frames/00057635-tick.jpg"
+]
+},
+{
+"sheet": "sheet-004.jpg",
+"from_ms": 62729,
+"to_ms": 96229,
+"frames": [
+"frames/00062729-tick.jpg",
+"frames/00067823-tick.jpg",
+"frames/00073658-tick.jpg",
+"events/00078128-boss_dead.jpg",
+"events/00079132-train-panel-hud.jpg",
+"events/00080144-train-buy.jpg",
+"frames/00081013-tick.jpg",
+"events/00081188-train_buy1.jpg",
+"events/00082199-claim.jpg",
+"frames/00086087-tick.jpg",
+"frames/00091185-tick.jpg",
+"frames/00096229-tick.jpg"
+]
+},
+{
+"sheet": "sheet-005.jpg",
+"from_ms": 101374,
+"to_ms": 130823,
+"frames": [
+"frames/00101374-tick.jpg",
+"events/00102654-chest-endcard.jpg",
+"frames/00107264-tick.jpg",
+"events/00107703-sail.jpg",
+"events/00110424-locked-card.jpg",
+"frames/00112907-tick.jpg",
+"events/00116923-cleared6.jpg",
+"frames/00117962-tick.jpg",
+"frames/00123186-tick.jpg",
+"frames/00128342-tick.jpg",
+"events/00129611-cleared7.jpg",
+"events/00130823-wave8.jpg"
+]
+},
+{
+"sheet": "sheet-006.jpg",
+"from_ms": 133463,
+"to_ms": 161079,
+"frames": [
+"frames/00133463-tick.jpg",
+"events/00138046-levelup4.jpg",
+"frames/00138710-tick.jpg",
+"events/00139116-wave9.jpg",
+"events/00143026-train_lit.jpg",
+"events/00143880-train-panel-hud.jpg",
+"events/00144861-train-buy.jpg",
+"frames/00145689-tick.jpg",
+"events/00145866-cleared9.jpg",
+"frames/00150962-tick.jpg",
+"frames/00156017-tick.jpg",
+"frames/00161079-tick.jpg"
+]
+},
+{
+"sheet": "sheet-007.jpg",
+"from_ms": 166082,
+"to_ms": 194464,
+"frames": [
+"frames/00166082-tick.jpg",
+"events/00171048-boss_dead.jpg",
+"frames/00172027-tick.jpg",
+"events/00173676-chest-start.jpg",
+"events/00175308-claim.jpg",
+"frames/00177201-tick.jpg",
+"frames/00182400-tick.jpg",
+"events/00182897-chest-endcard.jpg",
+"frames/00188581-tick.jpg",
+"events/00188917-sail.jpg",
+"events/00192357-wave11.jpg",
+"frames/00194464-tick.jpg"
+]
+},
+{
+"sheet": "sheet-008.jpg",
+"from_ms": 203939,
+"to_ms": 229493,
+"frames": [
+"events/00203939-page-armory.jpg",
+"events/00207262-armory-pressed.jpg",
+"frames/00208990-tick.jpg",
+"events/00212196-armory-follow1.jpg",
+"events/00216474-armory-follow2.jpg",
+"events/00217597-back-fight.jpg",
+"frames/00218223-tick.jpg",
+"events/00221726-cleared11.jpg",
+"events/00222635-train-panel-hud.jpg",
+"events/00223568-train-buy.jpg",
+"frames/00224382-tick.jpg",
+"frames/00229493-tick.jpg"
+]
+},
+{
+"sheet": "sheet-009.jpg",
+"from_ms": 229624,
+"to_ms": 260414,
+"frames": [
+"events/00229624-cleared12.jpg",
+"events/00231030-wave13.jpg",
+"frames/00234679-tick.jpg",
+"frames/00239820-tick.jpg",
+"events/00243876-levelup5.jpg",
+"frames/00244864-tick.jpg",
+"events/00245888-cleared13.jpg",
+"frames/00250094-tick.jpg",
+"frames/00255121-tick.jpg",
+"events/00255872-cleared14.jpg",
+"events/00257269-wave15.jpg",
+"frames/00260414-tick.jpg"
+]
+},
+{
+"sheet": "sheet-010.jpg",
+"from_ms": 265434,
+"to_ms": 297992,
+"frames": [
+"frames/00265434-tick.jpg",
+"frames/00270497-tick.jpg",
+"frames/00275760-tick.jpg",
+"events/00278943-boss_dead.jpg",
+"events/00280304-train-panel-hud.jpg",
+"events/00281929-train-buy.jpg",
+"frames/00283312-tick.jpg",
+"events/00283912-train_buy1.jpg",
+"events/00285850-claim.jpg",
+"frames/00288495-tick.jpg",
+"frames/00293511-tick.jpg",
+"events/00297992-chest-endcard.jpg"
+]
+},
+{
+"sheet": "sheet-011.jpg",
+"from_ms": 300474,
+"to_ms": 328592,
+"frames": [
+"frames/00300474-tick.jpg",
+"events/00303535-sail.jpg",
+"frames/00305859-tick.jpg",
+"events/00307204-wave16.jpg",
+"frames/00310862-tick.jpg",
+"events/00311589-cleared16.jpg",
+"events/00313393-wave17.jpg",
+"frames/00316126-tick.jpg",
+"events/00319123-cleared17.jpg",
+"frames/00321494-tick.jpg",
+"frames/00326577-tick.jpg",
+"events/00328592-cleared18.jpg"
+]
+},
+{
+"sheet": "sheet-012.jpg",
+"from_ms": 329965,
+"to_ms": 353538,
+"frames": [
+"events/00329965-wave19.jpg",
+"frames/00332158-tick.jpg",
+"events/00335594-cleared19.jpg",
+"events/00337009-wave20.jpg",
+"frames/00337398-tick.jpg",
+"frames/00342575-tick.jpg",
+"frames/00347676-tick.jpg",
+"events/00350624-train_lit.jpg",
+"events/00351620-train-panel-hud.jpg",
+"events/00352559-train-buy.jpg",
+"frames/00353438-tick.jpg",
+"events/00353538-train_buy2.jpg"
+]
+},
+{
+"sheet": "sheet-013.jpg",
+"from_ms": 358542,
+"to_ms": 385389,
+"frames": [
+"frames/00358542-tick.jpg",
+"events/00360101-boss_dead.jpg",
+"events/00362625-chest-start.jpg",
+"events/00363858-claim.jpg",
+"frames/00364329-tick.jpg",
+"frames/00369403-tick.jpg",
+"events/00371745-chest-endcard.jpg",
+"frames/00376215-tick.jpg",
+"events/00376637-sail.jpg",
+"events/00380084-wave21.jpg",
+"frames/00381666-tick.jpg",
+"events/00385389-page-rerolls.jpg"
+]
+},
+{
+"sheet": "sheet-014.jpg",
+"from_ms": 388869,
+"to_ms": 419258,
+"frames": [
+"events/00388869-rerolls-pressed.jpg",
+"frames/00390461-tick.jpg",
+"events/00395091-rerolls-follow2.jpg",
+"frames/00396696-tick.jpg",
+"events/00402958-back-fight.jpg",
+"frames/00403532-tick.jpg",
+"events/00406668-levelup6.jpg",
+"events/00407852-wave22.jpg",
+"frames/00408795-tick.jpg",
+"frames/00414153-tick.jpg",
+"events/00418092-cleared22.jpg",
+"frames/00419258-tick.jpg"
+]
+},
+{
+"sheet": "sheet-015.jpg",
+"from_ms": 419476,
+"to_ms": 450810,
+"frames": [
+"events/00419476-wave23.jpg",
+"frames/00424359-tick.jpg",
+"frames/00429597-tick.jpg",
+"events/00433799-cleared23.jpg",
+"frames/00434821-tick.jpg",
+"events/00437764-train_lit.jpg",
+"events/00438622-train-panel-hud.jpg",
+"events/00439662-train-buy.jpg",
+"frames/00440589-tick.jpg",
+"events/00440805-train_buy3.jpg",
+"frames/00445681-tick.jpg",
+"frames/00450810-tick.jpg"
+]
+},
+{
+"sheet": "sheet-016.jpg",
+"from_ms": 456023,
+"to_ms": 488586,
+"frames": [
+"frames/00456023-tick.jpg",
+"frames/00461269-tick.jpg",
+"events/00464976-boss_dead.jpg",
+"frames/00466483-tick.jpg",
+"events/00467377-chest-start.jpg",
+"events/00468831-claim.jpg",
+"frames/00471567-tick.jpg",
+"frames/00476668-tick.jpg",
+"events/00480823-chest-endcard.jpg",
+"frames/00483077-tick.jpg",
+"events/00485681-sail.jpg",
+"frames/00488586-tick.jpg"
+]
+},
+{
+"sheet": "sheet-017.jpg",
+"from_ms": 488689,
+"to_ms": 515201,
+"frames": [
+"events/00488689-wave26.jpg",
+"frames/00493879-tick.jpg",
+"events/00498021-cleared26.jpg",
+"frames/00499075-tick.jpg",
+"frames/00504202-tick.jpg",
+"events/00504869-cleared27.jpg",
+"events/00505663-train-panel-hud.jpg",
+"events/00506486-train-buy.jpg",
+"frames/00509263-tick.jpg",
+"events/00513546-cleared28.jpg",
+"frames/00515046-tick.jpg",
+"events/00515201-wave29.jpg"
+]
+},
+{
+"sheet": "sheet-018.jpg",
+"from_ms": 520350,
+"to_ms": 554563,
+"frames": [
+"frames/00520350-tick.jpg",
+"frames/00525359-tick.jpg",
+"events/00527013-cleared29.jpg",
+"frames/00530507-tick.jpg",
+"frames/00535626-tick.jpg",
+"frames/00540654-tick.jpg",
+"frames/00546294-tick.jpg",
+"events/00550669-boss_dead.jpg",
+"frames/00551296-tick.jpg",
+"events/00552157-train-panel-hud.jpg",
+"events/00553028-train-buy.jpg",
+"events/00554563-claim.jpg"
+]
+},
+{
+"sheet": "sheet-019.jpg",
+"from_ms": 556467,
+"to_ms": 589603,
+"frames": [
+"frames/00556467-tick.jpg",
+"frames/00561698-tick.jpg",
+"events/00564385-chest-endcard.jpg",
+"frames/00568681-tick.jpg",
+"events/00569026-sail.jpg",
+"events/00572494-wave31.jpg",
+"frames/00574328-tick.jpg",
+"frames/00579981-tick.jpg",
+"events/00580135-cleared31.jpg",
+"events/00582908-more-drawer.jpg",
+"events/00586291-page-more_DAILY_A_gift_every_day_1.jpg",
+"events/00589603-more_DAILY_A_gift_every_day_1-pressed.jpg"
+]
+},
+{
+"sheet": "sheet-020.jpg",
+"from_ms": 591157,
+"to_ms": 626255,
+"frames": [
+"frames/00591157-tick.jpg",
+"events/00593942-more_DAILY_A_gift_every_day_1-follow1.jpg",
+"events/00598186-more_DAILY_A_gift_every_day_1-follow2.jpg",
+"frames/00599733-tick.jpg",
+"events/00600783-back-fight.jpg",
+"frames/00604785-tick.jpg",
+"frames/00610194-tick.jpg",
+"frames/00615296-tick.jpg",
+"events/00617930-cleared32.jpg",
+"events/00619798-wave33.jpg",
+"frames/00620540-tick.jpg",
+"frames/00626255-tick.jpg"
+]
+},
+{
+"sheet": "sheet-021.jpg",
+"from_ms": 630310,
+"to_ms": 673147,
+"frames": [
+"events/00630310-cleared33.jpg",
+"frames/00631856-tick.jpg",
+"events/00636675-cleared34.jpg",
+"frames/00637405-tick.jpg",
+"events/00638293-wave35.jpg",
+"frames/00642421-tick.jpg",
+"frames/00648187-tick.jpg",
+"frames/00653389-tick.jpg",
+"frames/00658562-tick.jpg",
+"frames/00663664-tick.jpg",
+"frames/00668857-tick.jpg",
+"events/00673147-boss_dead.jpg"
+]
+},
+{
+"sheet": "sheet-022.jpg",
+"from_ms": 674429,
+"to_ms": 702019,
+"frames": [
+"events/00674429-train-panel-hud.jpg",
+"events/00675270-train-buy.jpg",
+"frames/00675941-tick.jpg",
+"events/00676825-claim.jpg",
+"frames/00680994-tick.jpg",
+"frames/00686177-tick.jpg",
+"events/00686268-chest-endcard.jpg",
+"events/00690881-sail.jpg",
+"frames/00691554-tick.jpg",
+"events/00694574-wave36.jpg",
+"frames/00696750-tick.jpg",
+"frames/00702019-tick.jpg"
+]
+},
+{
+"sheet": "sheet-023.jpg",
+"from_ms": 702092,
+"to_ms": 738625,
+"frames": [
+"events/00702092-cleared36.jpg",
+"frames/00707519-tick.jpg",
+"events/00709374-cleared37.jpg",
+"frames/00713063-tick.jpg",
+"frames/00718102-tick.jpg",
+"frames/00723111-tick.jpg",
+"frames/00728285-tick.jpg",
+"events/00728608-cleared38.jpg",
+"events/00729890-wave39.jpg",
+"frames/00733322-tick.jpg",
+"events/00734688-cleared39.jpg",
+"frames/00738625-tick.jpg"
+]
+},
+{
+"sheet": "sheet-024.jpg",
+"from_ms": 743656,
+"to_ms": 779463,
+"frames": [
+"frames/00743656-tick.jpg",
+"frames/00748841-tick.jpg",
+"frames/00753906-tick.jpg",
+"frames/00759036-tick.jpg",
+"frames/00764174-tick.jpg",
+"events/00766401-boss_dead.jpg",
+"events/00767188-train-panel-hud.jpg",
+"events/00768070-train-buy.jpg",
+"frames/00769345-tick.jpg",
+"events/00770186-claim.jpg",
+"frames/00774393-tick.jpg",
+"frames/00779463-tick.jpg"
+]
+},
+{
+"sheet": "sheet-025.jpg",
+"from_ms": 784674,
+"to_ms": 820214,
+"frames": [
+"frames/00784674-tick.jpg",
+"events/00787658-chest-endcard.jpg",
+"frames/00789938-tick.jpg",
+"events/00792439-sail.jpg",
+"frames/00795189-tick.jpg",
+"events/00796136-wave41.jpg",
+"frames/00800918-tick.jpg",
+"events/00808509-page-armory.jpg",
+"events/00811638-armory-pressed.jpg",
+"frames/00813207-tick.jpg",
+"events/00815983-armory-follow1.jpg",
+"events/00820214-armory-follow2.jpg"
+]
+},
+{
+"sheet": "sheet-026.jpg",
+"from_ms": 821773,
+"to_ms": 855374,
+"frames": [
+"frames/00821773-tick.jpg",
+"events/00826094-back-fight.jpg",
+"frames/00826938-tick.jpg",
+"frames/00831998-tick.jpg",
+"events/00833916-cleared41.jpg",
+"frames/00837204-tick.jpg",
+"frames/00842277-tick.jpg",
+"events/00842336-cleared42.jpg",
+"events/00843435-wave43.jpg",
+"frames/00847517-tick.jpg",
+"frames/00852686-tick.jpg",
+"events/00855374-cleared43.jpg"
+]
+},
+{
+"sheet": "sheet-027.jpg",
+"from_ms": 857739,
+"to_ms": 888335,
+"frames": [
+"frames/00857739-tick.jpg",
+"frames/00862910-tick.jpg",
+"events/00867604-cleared44.jpg",
+"frames/00867935-tick.jpg",
+"events/00868792-wave45.jpg",
+"frames/00873140-tick.jpg",
+"frames/00878236-tick.jpg",
+"frames/00883283-tick.jpg",
+"events/00885765-train_lit.jpg",
+"events/00886524-train-panel-hud.jpg",
+"events/00887379-train-buy.jpg",
+"frames/00888335-tick.jpg"
+]
+},
+{
+"sheet": "sheet-028.jpg",
+"from_ms": 892062,
+"to_ms": 919783,
+"frames": [
+"events/00892062-boss_dead.jpg",
+"frames/00894068-tick.jpg",
+"events/00894149-chest-start.jpg",
+"events/00895817-claim.jpg",
+"frames/00899136-tick.jpg",
+"frames/00904151-tick.jpg",
+"events/00906854-chest-endcard.jpg",
+"frames/00911234-tick.jpg",
+"events/00911566-sail.jpg",
+"events/00914920-wave46.jpg",
+"frames/00916579-tick.jpg",
+"events/00919783-cleared46.jpg"
+]
+},
+{
+"sheet": "sheet-029.jpg",
+"from_ms": 920763,
+"to_ms": 960697,
+"frames": [
+"events/00920763-wave47.jpg",
+"frames/00921600-tick.jpg",
+"frames/00926702-tick.jpg",
+"frames/00931764-tick.jpg",
+"events/00932870-cleared47.jpg",
+"frames/00936815-tick.jpg",
+"frames/00942277-tick.jpg",
+"frames/00948100-tick.jpg",
+"events/00948180-cleared48.jpg",
+"frames/00953283-tick.jpg",
+"frames/00958533-tick.jpg",
+"events/00960697-cleared49.jpg"
+]
+},
+{
+"sheet": "sheet-030.jpg",
+"from_ms": 961788,
+"to_ms": 996688,
+"frames": [
+"events/00961788-wave50.jpg",
+"frames/00963561-tick.jpg",
+"frames/00969053-tick.jpg",
+"frames/00974063-tick.jpg",
+"events/00978608-train_lit.jpg",
+"events/00979385-train-panel-hud.jpg",
+"events/00980238-train-buy.jpg",
+"frames/00980954-tick.jpg",
+"frames/00986033-tick.jpg",
+"frames/00991103-tick.jpg",
+"frames/00996299-tick.jpg",
+"events/00996688-boss_dead.jpg"
+]
+},
+{
+"sheet": "sheet-031.jpg",
+"from_ms": 998863,
+"to_ms": 1024210,
+"frames": [
+"events/00998863-chest-start.jpg",
+"events/01000478-claim.jpg",
+"frames/01001347-tick.jpg",
+"frames/01006382-tick.jpg",
+"events/01009924-chest-endcard.jpg",
+"frames/01012205-tick.jpg",
+"events/01014752-sail.jpg",
+"frames/01017421-tick.jpg",
+"events/01018277-wave51.jpg",
+"frames/01023182-tick.jpg",
+"events/01023271-cleared51.jpg",
+"events/01024210-wave52.jpg"
+]
+},
+{
+"sheet": "sheet-032.jpg",
+"from_ms": 1028811,
+"to_ms": 1068211,
+"frames": [
+"frames/01028811-tick.jpg",
+"events/01033493-page-armory.jpg",
+"events/01036630-armory-pressed.jpg",
+"frames/01038192-tick.jpg",
+"events/01041011-armory-follow1.jpg",
+"events/01045325-armory-follow2.jpg",
+"frames/01046864-tick.jpg",
+"events/01051012-back-fight.jpg",
+"frames/01051920-tick.jpg",
+"frames/01057444-tick.jpg",
+"frames/01062627-tick.jpg",
+"frames/01068211-tick.jpg"
+]
+},
+{
+"sheet": "sheet-033.jpg",
+"from_ms": 1068998,
+"to_ms": 1104739,
+"frames": [
+"events/01068998-cleared52.jpg",
+"events/01070680-wave53.jpg",
+"frames/01073242-tick.jpg",
+"frames/01078509-tick.jpg",
+"frames/01083567-tick.jpg",
+"events/01088448-cleared53.jpg",
+"frames/01089218-tick.jpg",
+"events/01090125-wave54.jpg",
+"frames/01094394-tick.jpg",
+"frames/01099595-tick.jpg",
+"events/01104396-cleared54.jpg",
+"frames/01104739-tick.jpg"
+]
+},
+{
+"sheet": "sheet-034.jpg",
+"from_ms": 1109779,
+"to_ms": 1140506,
+"frames": [
+"frames/01109779-tick.jpg",
+"frames/01114800-tick.jpg",
+"frames/01120039-tick.jpg",
+"events/01121168-train_lit.jpg",
+"events/01121977-train-panel-hud.jpg",
+"events/01122836-train-buy.jpg",
+"frames/01125241-tick.jpg",
+"events/01128520-defeat7.jpg",
+"frames/01130279-tick.jpg",
+"frames/01135350-tick.jpg",
+"events/01136966-wave51.jpg",
+"frames/01140506-tick.jpg"
+]
+},
+{
+"sheet": "sheet-035.jpg",
+"from_ms": 1140591,
+"to_ms": 1182327,
+"frames": [
+"events/01140591-cleared51.jpg",
+"events/01141876-wave52.jpg",
+"frames/01146172-tick.jpg",
+"frames/01151391-tick.jpg",
+"frames/01156572-tick.jpg",
+"frames/01161663-tick.jpg",
+"events/01161745-cleared52.jpg",
+"events/01163332-wave53.jpg",
+"frames/01166753-tick.jpg",
+"frames/01172059-tick.jpg",
+"frames/01177178-tick.jpg",
+"frames/01182327-tick.jpg"
+]
+},
+{
+"sheet": "sheet-036.jpg",
+"from_ms": 1184229,
+"to_ms": 1224529,
+"frames": [
+"events/01184229-cleared53.jpg",
+"frames/01187478-tick.jpg",
+"events/01192425-levelup8.jpg",
+"frames/01192828-tick.jpg",
+"frames/01197911-tick.jpg",
+"events/01198558-cleared54.jpg",
+"frames/01202963-tick.jpg",
+"frames/01208095-tick.jpg",
+"frames/01213628-tick.jpg",
+"frames/01218689-tick.jpg",
+"frames/01223807-tick.jpg",
+"events/01224529-boss_dead.jpg"
+]
+},
+{
+"sheet": "sheet-037.jpg",
+"from_ms": 1226140,
+"to_ms": 1258276,
+"frames": [
+"events/01226140-train-panel-hud.jpg",
+"events/01227035-train-buy.jpg",
+"events/01228537-claim.jpg",
+"frames/01228902-tick.jpg",
+"frames/01234051-tick.jpg",
+"frames/01239251-tick.jpg",
+"frames/01244479-tick.jpg",
+"frames/01249628-tick.jpg",
+"events/01250523-chest-endcard.jpg",
+"frames/01254937-tick.jpg",
+"events/01255280-sail.jpg",
+"events/01258276-wave56.jpg"
+]
+},
+{
+"sheet": "sheet-038.jpg",
+"from_ms": 1260600,
+"to_ms": 1294384,
+"frames": [
+"frames/01260600-tick.jpg",
+"events/01264894-cleared56.jpg",
+"frames/01265866-tick.jpg",
+"events/01265943-wave57.jpg",
+"frames/01271022-tick.jpg",
+"frames/01276111-tick.jpg",
+"events/01279333-cleared57.jpg",
+"events/01280435-wave58.jpg",
+"frames/01281288-tick.jpg",
+"frames/01286435-tick.jpg",
+"frames/01291696-tick.jpg",
+"events/01294384-cleared58.jpg"
+]
+},
+{
+"sheet": "sheet-039.jpg",
+"from_ms": 1296748,
+"to_ms": 1333420,
+"frames": [
+"frames/01296748-tick.jpg",
+"frames/01301868-tick.jpg",
+"frames/01307086-tick.jpg",
+"events/01307184-cleared59.jpg",
+"frames/01312247-tick.jpg",
+"frames/01317265-tick.jpg",
+"frames/01322284-tick.jpg",
+"frames/01327600-tick.jpg",
+"events/01329507-boss_dead.jpg",
+"events/01331950-chest-start.jpg",
+"events/01333036-claim.jpg",
+"frames/01333420-tick.jpg"
+]
+},
+{
+"sheet": "sheet-040.jpg",
+"from_ms": 1338656,
+"to_ms": 1368753,
+"frames": [
+"frames/01338656-tick.jpg",
+"frames/01343706-tick.jpg",
+"frames/01348842-tick.jpg",
+"events/01350771-chest-endcard.jpg",
+"frames/01355111-tick.jpg",
+"events/01355419-sail.jpg",
+"events/01358933-wave61.jpg",
+"frames/01360494-tick.jpg",
+"frames/01366174-tick.jpg",
+"events/01367166-cleared61.jpg",
+"events/01367900-train-panel-hud.jpg",
+"events/01368753-train-buy.jpg"
+]
+},
+{
+"sheet": "sheet-041.jpg",
+"from_ms": 1371877,
+"to_ms": 1413911,
+"frames": [
+"frames/01371877-tick.jpg",
+"frames/01377477-tick.jpg",
+"frames/01382581-tick.jpg",
+"events/01384936-cleared62.jpg",
+"events/01386057-wave63.jpg",
+"frames/01387934-tick.jpg",
+"frames/01392954-tick.jpg",
+"frames/01398526-tick.jpg",
+"frames/01403645-tick.jpg",
+"events/01404777-cleared63.jpg",
+"frames/01408891-tick.jpg",
+"frames/01413911-tick.jpg"
+]
+},
+{
+"sheet": "sheet-042.jpg",
+"from_ms": 1418496,
+"to_ms": 1450492,
+"frames": [
+"events/01418496-defeat8.jpg",
+"frames/01419556-tick.jpg",
+"events/01421824-wave61.jpg",
+"frames/01424785-tick.jpg",
+"events/01425627-cleared61.jpg",
+"frames/01429863-tick.jpg",
+"frames/01435042-tick.jpg",
+"frames/01440277-tick.jpg",
+"events/01440579-cleared62.jpg",
+"events/01441547-wave63.jpg",
+"frames/01445294-tick.jpg",
+"frames/01450492-tick.jpg"
+]
+},
+{
+"sheet": "sheet-043.jpg",
+"from_ms": 1455540,
+"to_ms": 1492241,
+"frames": [
+"frames/01455540-tick.jpg",
+"events/01456980-cleared63.jpg",
+"frames/01460610-tick.jpg",
+"frames/01465850-tick.jpg",
+"events/01466957-defeat8.jpg",
+"frames/01470888-tick.jpg",
+"events/01475408-wave61.jpg",
+"frames/01476026-tick.jpg",
+"frames/01481538-tick.jpg",
+"events/01483140-cleared61.jpg",
+"frames/01486603-tick.jpg",
+"frames/01492241-tick.jpg"
+]
+},
+{
+"sheet": "sheet-044.jpg",
+"from_ms": 1497327,
+"to_ms": 1533258,
+"frames": [
+"frames/01497327-tick.jpg",
+"events/01498679-cleared62.jpg",
+"frames/01502892-tick.jpg",
+"frames/01508491-tick.jpg",
+"frames/01513745-tick.jpg",
+"frames/01518843-tick.jpg",
+"events/01522726-defeat8.jpg",
+"frames/01524650-tick.jpg",
+"events/01526154-wave61.jpg",
+"frames/01529878-tick.jpg",
+"events/01531798-cleared61.jpg",
+"events/01533258-train-panel-hud.jpg"
+]
+},
+{
+"sheet": "sheet-045.jpg",
+"from_ms": 1534109,
+"to_ms": 1575716,
+"frames": [
+"events/01534109-train-buy.jpg",
+"frames/01535471-tick.jpg",
+"frames/01540700-tick.jpg",
+"frames/01546039-tick.jpg",
+"frames/01551336-tick.jpg",
+"events/01555290-cleared62.jpg",
+"frames/01556389-tick.jpg",
+"frames/01561592-tick.jpg",
+"frames/01566803-tick.jpg",
+"frames/01572563-tick.jpg",
+"events/01572668-defeat8.jpg",
+"events/01575716-wave61.jpg"
+]
+},
+{
+"sheet": "sheet-046.jpg",
+"from_ms": 1577698,
+"to_ms": 1619294,
+"frames": [
+"frames/01577698-tick.jpg",
+"events/01579527-cleared61.jpg",
+"events/01580429-wave62.jpg",
+"frames/01582817-tick.jpg",
+"frames/01587854-tick.jpg",
+"frames/01593033-tick.jpg",
+"frames/01598551-tick.jpg",
+"events/01602039-cleared62.jpg",
+"frames/01603652-tick.jpg",
+"frames/01608747-tick.jpg",
+"frames/01613991-tick.jpg",
+"frames/01619294-tick.jpg"
+]
+},
+{
+"sheet": "sheet-047.jpg",
+"from_ms": 1620941,
+"to_ms": 1659082,
+"frames": [
+"events/01620941-cleared63.jpg",
+"frames/01624487-tick.jpg",
+"frames/01630065-tick.jpg",
+"events/01630140-cleared64.jpg",
+"events/01631825-wave65.jpg",
+"frames/01635106-tick.jpg",
+"frames/01640269-tick.jpg",
+"frames/01645385-tick.jpg",
+"frames/01650620-tick.jpg",
+"frames/01655925-tick.jpg",
+"events/01656034-defeat8.jpg",
+"events/01659082-wave61.jpg"
+]
+},
+{
+"sheet": "sheet-048.jpg",
+"from_ms": 1661041,
+"to_ms": 1702895,
+"frames": [
+"frames/01661041-tick.jpg",
+"events/01662639-cleared61.jpg",
+"events/01663757-wave62.jpg",
+"frames/01666219-tick.jpg",
+"frames/01671465-tick.jpg",
+"frames/01677313-tick.jpg",
+"frames/01682347-tick.jpg",
+"frames/01687358-tick.jpg",
+"events/01687948-cleared62.jpg",
+"frames/01692598-tick.jpg",
+"frames/01697767-tick.jpg",
+"frames/01702895-tick.jpg"
+]
+},
+{
+"sheet": "sheet-049.jpg",
+"from_ms": 1703804,
+"to_ms": 1734974,
+"frames": [
+"events/01703804-defeat8.jpg",
+"events/01706893-wave61.jpg",
+"frames/01708046-tick.jpg",
+"events/01710722-cleared61.jpg",
+"events/01712265-train-panel-hud.jpg",
+"events/01713125-train-buy.jpg",
+"frames/01713823-tick.jpg",
+"frames/01718847-tick.jpg",
+"frames/01724249-tick.jpg",
+"events/01725737-cleared62.jpg",
+"frames/01729335-tick.jpg",
+"frames/01734974-tick.jpg"
+]
+},
+{
+"sheet": "sheet-050.jpg",
+"from_ms": 1740148,
+"to_ms": 1771951,
+"frames": [
+"frames/01740148-tick.jpg",
+"events/01744371-cleared63.jpg",
+"frames/01745342-tick.jpg",
+"events/01745428-wave64.jpg",
+"frames/01750382-tick.jpg",
+"frames/01755406-tick.jpg",
+"events/01758144-defeat8.jpg",
+"frames/01761313-tick.jpg",
+"events/01761418-wave61.jpg",
+"frames/01766847-tick.jpg",
+"events/01768783-cleared61.jpg",
+"frames/01771951-tick.jpg"
+]
+},
+{
+"sheet": "sheet-051.jpg",
+"from_ms": 1777198,
+"to_ms": 1799798,
+"frames": [
+"frames/01777198-tick.jpg",
+"events/01779782-cleared62.jpg",
+"events/01780700-wave63.jpg",
+"frames/01782326-tick.jpg",
+"frames/01787650-tick.jpg",
+"frames/01793248-tick.jpg",
+"events/01797911-cleared63.jpg",
+"frames/01798845-tick.jpg",
+"events/01799798-wave64.jpg"
+]
+}
+]

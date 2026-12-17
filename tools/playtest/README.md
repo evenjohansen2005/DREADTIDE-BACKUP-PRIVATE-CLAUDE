@@ -4,3 +4,5 @@
 2. Play 30 min: `node tools/playtest/leave.js $S/run 30` (writes events.ndjson, run.json, frames/, events/, video/ in $S/run).
 3. Numbers + sheets: `node tools/playtest/leave.js --metrics $S/run docs/playtest/<date>-leave/metrics.json && python3 tools/playtest/sheets.py $S/run docs/playtest/<date>-leave/sheets`, then judge every sheet (3 personas, LEAVE-LOG.md + timeline.json) and stop the server by its PID.
 Known robot limits: it always presses EQUIP NOW (even on a downgrade), never uses CLICK TO SKIP, and only leaves the fight on a dock badge or after 20 s with no lit card (which never happened in run 1).
+
+**Run 2 rules** (brief 320-L, `leave2.js`): BIG end-card button, TRAIN buys when lit (cheapest row, then DAMAGE), a curious badge visit every ~3 min (15-20 s, the page's one gold button; canvas pages via `goldbtn.py`). Serve the frozen copy on 8783, then `node tools/playtest/leave2.js $S/run 30` and `node tools/playtest/leave2.js --metrics $S/run <out>/metrics.json`; sheets as above. Result: `docs/playtest/2026-12-17-leave-run2/LEAVE-LOG.md`. Known limit: it presses GOLD only (missed the DAILY's green HAUL IT UP and the gem rolls).

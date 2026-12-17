@@ -1,0 +1,3737 @@
+{
+ "runMinutes": 30.01,
+ "firstTapS": 8.1,
+ "firstTapFromLoadS": 11.9,
+ "firstTapWhy": "card WEAPON CUTLASS TAP",
+ "newThings": [
+  {
+   "atS": 3.8,
+   "what": [
+    "page:fight",
+    "promise (opening shot)",
+    "card WEAPON:RUSTED CUTLASS",
+    "card CREW:FULL BROADSIDE",
+    "card FRUIT:ROLL(locked)",
+    "card ULTIMATE:SKYFIRE SALUTE",
+    "goal BEAT THE WARDEN"
+   ]
+  },
+  {
+   "atS": 7,
+   "what": [
+    "wave 1",
+    "currency doubloons"
+   ]
+  },
+  {
+   "atS": 11.9,
+   "what": [
+    "tapped a card",
+    "wave 2"
+   ]
+  },
+  {
+   "atS": 17.6,
+   "what": [
+    "rare death"
+   ]
+  },
+  {
+   "atS": 25.1,
+   "what": [
+    "crate",
+    "wave 3"
+   ]
+  },
+  {
+   "atS": 31.8,
+   "what": [
+    "level 2"
+   ]
+  },
+  {
+   "atS": 36.4,
+   "what": [
+    "wave 4"
+   ]
+  },
+  {
+   "atS": 44.9,
+   "what": [
+    "wave 5",
+    "boss THE HARBOUR WARDEN",
+    "boss stage 0",
+    "iron"
+   ]
+  },
+  {
+   "atS": 56.9,
+   "what": [
+    "TAP NOW tapped",
+    "boss stage 1"
+   ]
+  },
+  {
+   "atS": 69.9,
+   "what": [
+    "boss stage 2"
+   ]
+  },
+  {
+   "atS": 78.4,
+   "what": [
+    "level 3",
+    "TRAIN lit",
+    "sea 2",
+    "goal BEAT THE SEA 2 BOSS"
+   ]
+  },
+  {
+   "atS": 81.4,
+   "what": [
+    "train dmg LV 1",
+    "chest",
+    "claim prompt"
+   ]
+  },
+  {
+   "atS": 107.8,
+   "what": [
+    "card WEAPON:THE NOONBLADE"
+   ]
+  },
+  {
+   "atS": 110.9,
+   "what": [
+    "auto unlocked",
+    "wave 6",
+    "weapon c2_legendary:4:D:0"
+   ]
+  },
+  {
+   "atS": 117.7,
+   "what": [
+    "wave 7"
+   ]
+  },
+  {
+   "atS": 130.9,
+   "what": [
+    "wave 8"
+   ]
+  },
+  {
+   "atS": 138.2,
+   "what": [
+    "level 4",
+    "wave 9"
+   ]
+  },
+  {
+   "atS": 146,
+   "what": [
+    "wave 10",
+    "train crew LV 1"
+   ]
+  },
+  {
+   "atS": 171.8,
+   "what": [
+    "sea 3",
+    "goal REACH SEA 5"
+   ]
+  },
+  {
+   "atS": 192.6,
+   "what": [
+    "wave 11"
+   ]
+  },
+  {
+   "atS": 198.2,
+   "what": [
+    "badge armory"
+   ]
+  },
+  {
+   "atS": 201.4,
+   "what": [
+    "page:armory"
+   ]
+  },
+  {
+   "atS": 204.3,
+   "what": [
+    "pressed armory: FORGE"
+   ]
+  },
+  {
+   "atS": 218.5,
+   "what": [
+    "card WEAPON:KEEL BREAKER"
+   ]
+  },
+  {
+   "atS": 224.5,
+   "what": [
+    "wave 12",
+    "train dmg LV 2"
+   ]
+  },
+  {
+   "atS": 231.1,
+   "what": [
+    "wave 13"
+   ]
+  },
+  {
+   "atS": 244,
+   "what": [
+    "level 5"
+   ]
+  },
+  {
+   "atS": 246.3,
+   "what": [
+    "wave 14"
+   ]
+  },
+  {
+   "atS": 257.8,
+   "what": [
+    "wave 15"
+   ]
+  },
+  {
+   "atS": 279.2,
+   "what": [
+    "sea 4"
+   ]
+  },
+  {
+   "atS": 284.6,
+   "what": [
+    "train coins LV 1"
+   ]
+  },
+  {
+   "atS": 307.4,
+   "what": [
+    "wave 16"
+   ]
+  },
+  {
+   "atS": 313.5,
+   "what": [
+    "wave 17"
+   ]
+  },
+  {
+   "atS": 319.2,
+   "what": [
+    "wave 18"
+   ]
+  },
+  {
+   "atS": 330,
+   "what": [
+    "wave 19"
+   ]
+  },
+  {
+   "atS": 337.1,
+   "what": [
+    "wave 20"
+   ]
+  },
+  {
+   "atS": 353.7,
+   "what": [
+    "train crew LV 2"
+   ]
+  },
+  {
+   "atS": 360.3,
+   "what": [
+    "sea 5",
+    "goal BEAT THE SEA 5 BOSS"
+   ]
+  },
+  {
+   "atS": 380.3,
+   "what": [
+    "wave 21"
+   ]
+  },
+  {
+   "atS": 381.8,
+   "what": [
+    "badge rerolls",
+    "page:rerolls"
+   ]
+  },
+  {
+   "atS": 385.9,
+   "what": [
+    "pressed rerolls: gold block 248x88 @968,4"
+   ]
+  },
+  {
+   "atS": 403.9,
+   "what": [
+    "card FRUIT:GULLS"
+   ]
+  },
+  {
+   "atS": 406.8,
+   "what": [
+    "level 6",
+    "wave 22"
+   ]
+  },
+  {
+   "atS": 419.6,
+   "what": [
+    "wave 23"
+   ]
+  },
+  {
+   "atS": 433.9,
+   "what": [
+    "wave 24"
+   ]
+  },
+  {
+   "atS": 441,
+   "what": [
+    "train dmg LV 3",
+    "wave 25"
+   ]
+  },
+  {
+   "atS": 465.1,
+   "what": [
+    "sea 6",
+    "goal REACH SEA 10"
+   ]
+  },
+  {
+   "atS": 488.8,
+   "what": [
+    "wave 26"
+   ]
+  },
+  {
+   "atS": 498.4,
+   "what": [
+    "wave 27"
+   ]
+  },
+  {
+   "atS": 507.2,
+   "what": [
+    "train coins LV 2",
+    "wave 28"
+   ]
+  },
+  {
+   "atS": 515.3,
+   "what": [
+    "wave 29"
+   ]
+  },
+  {
+   "atS": 527.4,
+   "what": [
+    "wave 30"
+   ]
+  },
+  {
+   "atS": 550.8,
+   "what": [
+    "sea 7"
+   ]
+  },
+  {
+   "atS": 553.8,
+   "what": [
+    "train crew LV 3"
+   ]
+  },
+  {
+   "atS": 572.5,
+   "what": [
+    "wave 31"
+   ]
+  },
+  {
+   "atS": 581,
+   "what": [
+    "wave 32",
+    "badge more"
+   ]
+  },
+  {
+   "atS": 583.8,
+   "what": [
+    "page:more:DAILY A gift every day 1"
+   ]
+  },
+  {
+   "atS": 586.6,
+   "what": [
+    "pressed more:DAILY A gift every day 1: gold block 328x56 @980,2"
+   ]
+  },
+  {
+   "atS": 619.9,
+   "what": [
+    "wave 33"
+   ]
+  },
+  {
+   "atS": 630.6,
+   "what": [
+    "wave 34"
+   ]
+  },
+  {
+   "atS": 638.3,
+   "what": [
+    "wave 35"
+   ]
+  },
+  {
+   "atS": 673.2,
+   "what": [
+    "level 7",
+    "sea 8"
+   ]
+  },
+  {
+   "atS": 676,
+   "what": [
+    "train dmg LV 4"
+   ]
+  },
+  {
+   "atS": 694.6,
+   "what": [
+    "wave 36"
+   ]
+  },
+  {
+   "atS": 702.2,
+   "what": [
+    "wave 37"
+   ]
+  },
+  {
+   "atS": 710.1,
+   "what": [
+    "wave 38"
+   ]
+  },
+  {
+   "atS": 730,
+   "what": [
+    "wave 39"
+   ]
+  },
+  {
+   "atS": 735,
+   "what": [
+    "wave 40"
+   ]
+  },
+  {
+   "atS": 766.5,
+   "what": [
+    "sea 9"
+   ]
+  },
+  {
+   "atS": 768.8,
+   "what": [
+    "train crew LV 4"
+   ]
+  },
+  {
+   "atS": 796.2,
+   "what": [
+    "wave 41"
+   ]
+  },
+  {
+   "atS": 834.2,
+   "what": [
+    "wave 42"
+   ]
+  },
+  {
+   "atS": 843.5,
+   "what": [
+    "wave 43"
+   ]
+  },
+  {
+   "atS": 856.2,
+   "what": [
+    "wave 44"
+   ]
+  },
+  {
+   "atS": 868.9,
+   "what": [
+    "wave 45"
+   ]
+  },
+  {
+   "atS": 888.1,
+   "what": [
+    "train coins LV 3"
+   ]
+  },
+  {
+   "atS": 892.1,
+   "what": [
+    "sea 10",
+    "goal BEAT THE SEA 10 BOSS"
+   ]
+  },
+  {
+   "atS": 915,
+   "what": [
+    "wave 46"
+   ]
+  },
+  {
+   "atS": 920.9,
+   "what": [
+    "wave 47"
+   ]
+  },
+  {
+   "atS": 933.2,
+   "what": [
+    "wave 48"
+   ]
+  },
+  {
+   "atS": 948.9,
+   "what": [
+    "wave 49"
+   ]
+  },
+  {
+   "atS": 961.9,
+   "what": [
+    "wave 50"
+   ]
+  },
+  {
+   "atS": 981.1,
+   "what": [
+    "train dmg LV 5"
+   ]
+  },
+  {
+   "atS": 996.8,
+   "what": [
+    "sea 11",
+    "goal REACH SEA 15"
+   ]
+  },
+  {
+   "atS": 1018.4,
+   "what": [
+    "wave 51"
+   ]
+  },
+  {
+   "atS": 1024.3,
+   "what": [
+    "wave 52"
+   ]
+  },
+  {
+   "atS": 1070.7,
+   "what": [
+    "wave 53"
+   ]
+  },
+  {
+   "atS": 1090.2,
+   "what": [
+    "wave 54"
+   ]
+  },
+  {
+   "atS": 1104.9,
+   "what": [
+    "wave 55"
+   ]
+  },
+  {
+   "atS": 1123.6,
+   "what": [
+    "train crew LV 5"
+   ]
+  },
+  {
+   "atS": 1128.7,
+   "what": [
+    "defeat"
+   ]
+  },
+  {
+   "atS": 1192.6,
+   "what": [
+    "level 8"
+   ]
+  },
+  {
+   "atS": 1224.6,
+   "what": [
+    "sea 12"
+   ]
+  },
+  {
+   "atS": 1227.8,
+   "what": [
+    "train dmg LV 6"
+   ]
+  },
+  {
+   "atS": 1258.3,
+   "what": [
+    "wave 56"
+   ]
+  },
+  {
+   "atS": 1266,
+   "what": [
+    "wave 57"
+   ]
+  },
+  {
+   "atS": 1280.5,
+   "what": [
+    "wave 58"
+   ]
+  },
+  {
+   "atS": 1294.7,
+   "what": [
+    "wave 59"
+   ]
+  },
+  {
+   "atS": 1307.5,
+   "what": [
+    "wave 60"
+   ]
+  },
+  {
+   "atS": 1329.6,
+   "what": [
+    "sea 13"
+   ]
+  },
+  {
+   "atS": 1359,
+   "what": [
+    "wave 61"
+   ]
+  },
+  {
+   "atS": 1369.4,
+   "what": [
+    "wave 62",
+    "train coins LV 4"
+   ]
+  },
+  {
+   "atS": 1386.1,
+   "what": [
+    "wave 63"
+   ]
+  },
+  {
+   "atS": 1405.1,
+   "what": [
+    "wave 64"
+   ]
+  },
+  {
+   "atS": 1534.8,
+   "what": [
+    "train crew LV 6"
+   ]
+  },
+  {
+   "atS": 1631.9,
+   "what": [
+    "wave 65"
+   ]
+  },
+  {
+   "atS": 1713.9,
+   "what": [
+    "train dmg LV 7"
+   ]
+  }
+ ],
+ "gapsBetweenNewS": [
+  {
+   "atS": 3.8,
+   "s": 3.3,
+   "next": "wave 1 + currency doubloons"
+  },
+  {
+   "atS": 7,
+   "s": 4.9,
+   "next": "tapped a card + wave 2"
+  },
+  {
+   "atS": 11.9,
+   "s": 5.7,
+   "next": "rare death"
+  },
+  {
+   "atS": 17.6,
+   "s": 7.5,
+   "next": "crate + wave 3"
+  },
+  {
+   "atS": 25.1,
+   "s": 6.8,
+   "next": "level 2"
+  },
+  {
+   "atS": 31.8,
+   "s": 4.6,
+   "next": "wave 4"
+  },
+  {
+   "atS": 36.4,
+   "s": 8.4,
+   "next": "wave 5 + boss THE HARBOUR WARDEN + boss stage 0 + iron"
+  },
+  {
+   "atS": 44.9,
+   "s": 12,
+   "next": "TAP NOW tapped + boss stage 1"
+  },
+  {
+   "atS": 56.9,
+   "s": 13.1,
+   "next": "boss stage 2"
+  },
+  {
+   "atS": 69.9,
+   "s": 8.4,
+   "next": "level 3 + TRAIN lit + sea 2 + goal BEAT THE SEA 2 BOSS"
+  },
+  {
+   "atS": 78.4,
+   "s": 3,
+   "next": "train dmg LV 1 + chest + claim prompt"
+  },
+  {
+   "atS": 81.4,
+   "s": 26.5,
+   "next": "card WEAPON:THE NOONBLADE"
+  },
+  {
+   "atS": 107.8,
+   "s": 3,
+   "next": "auto unlocked + wave 6 + weapon c2_legendary:4:D:0"
+  },
+  {
+   "atS": 110.9,
+   "s": 6.8,
+   "next": "wave 7"
+  },
+  {
+   "atS": 117.7,
+   "s": 13.2,
+   "next": "wave 8"
+  },
+  {
+   "atS": 130.9,
+   "s": 7.2,
+   "next": "level 4 + wave 9"
+  },
+  {
+   "atS": 138.2,
+   "s": 7.9,
+   "next": "wave 10 + train crew LV 1"
+  },
+  {
+   "atS": 146,
+   "s": 25.7,
+   "next": "sea 3 + goal REACH SEA 5"
+  },
+  {
+   "atS": 171.8,
+   "s": 20.8,
+   "next": "wave 11"
+  },
+  {
+   "atS": 192.6,
+   "s": 5.6,
+   "next": "badge armory"
+  },
+  {
+   "atS": 198.2,
+   "s": 3.2,
+   "next": "page:armory"
+  },
+  {
+   "atS": 201.4,
+   "s": 2.8,
+   "next": "pressed armory: FORGE"
+  },
+  {
+   "atS": 204.3,
+   "s": 14.2,
+   "next": "card WEAPON:KEEL BREAKER"
+  },
+  {
+   "atS": 218.5,
+   "s": 6,
+   "next": "wave 12 + train dmg LV 2"
+  },
+  {
+   "atS": 224.5,
+   "s": 6.6,
+   "next": "wave 13"
+  },
+  {
+   "atS": 231.1,
+   "s": 12.9,
+   "next": "level 5"
+  },
+  {
+   "atS": 244,
+   "s": 2.3,
+   "next": "wave 14"
+  },
+  {
+   "atS": 246.3,
+   "s": 11.5,
+   "next": "wave 15"
+  },
+  {
+   "atS": 257.8,
+   "s": 21.3,
+   "next": "sea 4"
+  },
+  {
+   "atS": 279.2,
+   "s": 5.4,
+   "next": "train coins LV 1"
+  },
+  {
+   "atS": 284.6,
+   "s": 22.9,
+   "next": "wave 16"
+  },
+  {
+   "atS": 307.4,
+   "s": 6,
+   "next": "wave 17"
+  },
+  {
+   "atS": 313.5,
+   "s": 5.7,
+   "next": "wave 18"
+  },
+  {
+   "atS": 319.2,
+   "s": 10.8,
+   "next": "wave 19"
+  },
+  {
+   "atS": 330,
+   "s": 7.1,
+   "next": "wave 20"
+  },
+  {
+   "atS": 337.1,
+   "s": 16.5,
+   "next": "train crew LV 2"
+  },
+  {
+   "atS": 353.7,
+   "s": 6.6,
+   "next": "sea 5 + goal BEAT THE SEA 5 BOSS"
+  },
+  {
+   "atS": 360.3,
+   "s": 20,
+   "next": "wave 21"
+  },
+  {
+   "atS": 380.3,
+   "s": 1.5,
+   "next": "badge rerolls + page:rerolls"
+  },
+  {
+   "atS": 381.8,
+   "s": 4,
+   "next": "pressed rerolls: gold block 248x88 @968,4"
+  },
+  {
+   "atS": 385.9,
+   "s": 18,
+   "next": "card FRUIT:GULLS"
+  },
+  {
+   "atS": 403.9,
+   "s": 3,
+   "next": "level 6 + wave 22"
+  },
+  {
+   "atS": 406.8,
+   "s": 12.8,
+   "next": "wave 23"
+  },
+  {
+   "atS": 419.6,
+   "s": 14.3,
+   "next": "wave 24"
+  },
+  {
+   "atS": 433.9,
+   "s": 7.1,
+   "next": "train dmg LV 3 + wave 25"
+  },
+  {
+   "atS": 441,
+   "s": 24.2,
+   "next": "sea 6 + goal REACH SEA 10"
+  },
+  {
+   "atS": 465.1,
+   "s": 23.7,
+   "next": "wave 26"
+  },
+  {
+   "atS": 488.8,
+   "s": 9.6,
+   "next": "wave 27"
+  },
+  {
+   "atS": 498.4,
+   "s": 8.8,
+   "next": "train coins LV 2 + wave 28"
+  },
+  {
+   "atS": 507.2,
+   "s": 8.1,
+   "next": "wave 29"
+  },
+  {
+   "atS": 515.3,
+   "s": 12.1,
+   "next": "wave 30"
+  },
+  {
+   "atS": 527.4,
+   "s": 23.4,
+   "next": "sea 7"
+  },
+  {
+   "atS": 550.8,
+   "s": 3,
+   "next": "train crew LV 3"
+  },
+  {
+   "atS": 553.8,
+   "s": 18.8,
+   "next": "wave 31"
+  },
+  {
+   "atS": 572.5,
+   "s": 8.4,
+   "next": "wave 32 + badge more"
+  },
+  {
+   "atS": 581,
+   "s": 2.8,
+   "next": "page:more:DAILY A gift every day 1"
+  },
+  {
+   "atS": 583.8,
+   "s": 2.8,
+   "next": "pressed more:DAILY A gift every day 1: gold block 328x56 @980,2"
+  },
+  {
+   "atS": 586.6,
+   "s": 33.3,
+   "next": "wave 33"
+  },
+  {
+   "atS": 619.9,
+   "s": 10.8,
+   "next": "wave 34"
+  },
+  {
+   "atS": 630.6,
+   "s": 7.7,
+   "next": "wave 35"
+  },
+  {
+   "atS": 638.3,
+   "s": 34.9,
+   "next": "level 7 + sea 8"
+  },
+  {
+   "atS": 673.2,
+   "s": 2.8,
+   "next": "train dmg LV 4"
+  },
+  {
+   "atS": 676,
+   "s": 18.6,
+   "next": "wave 36"
+  },
+  {
+   "atS": 694.6,
+   "s": 7.5,
+   "next": "wave 37"
+  },
+  {
+   "atS": 702.2,
+   "s": 8,
+   "next": "wave 38"
+  },
+  {
+   "atS": 710.1,
+   "s": 19.8,
+   "next": "wave 39"
+  },
+  {
+   "atS": 730,
+   "s": 5.1,
+   "next": "wave 40"
+  },
+  {
+   "atS": 735,
+   "s": 31.5,
+   "next": "sea 9"
+  },
+  {
+   "atS": 766.5,
+   "s": 2.3,
+   "next": "train crew LV 4"
+  },
+  {
+   "atS": 768.8,
+   "s": 27.4,
+   "next": "wave 41"
+  },
+  {
+   "atS": 796.2,
+   "s": 38,
+   "next": "wave 42"
+  },
+  {
+   "atS": 834.2,
+   "s": 9.3,
+   "next": "wave 43"
+  },
+  {
+   "atS": 843.5,
+   "s": 12.6,
+   "next": "wave 44"
+  },
+  {
+   "atS": 856.2,
+   "s": 12.7,
+   "next": "wave 45"
+  },
+  {
+   "atS": 868.9,
+   "s": 19.2,
+   "next": "train coins LV 3"
+  },
+  {
+   "atS": 888.1,
+   "s": 4.1,
+   "next": "sea 10 + goal BEAT THE SEA 10 BOSS"
+  },
+  {
+   "atS": 892.1,
+   "s": 22.9,
+   "next": "wave 46"
+  },
+  {
+   "atS": 915,
+   "s": 5.9,
+   "next": "wave 47"
+  },
+  {
+   "atS": 920.9,
+   "s": 12.3,
+   "next": "wave 48"
+  },
+  {
+   "atS": 933.2,
+   "s": 15.7,
+   "next": "wave 49"
+  },
+  {
+   "atS": 948.9,
+   "s": 13,
+   "next": "wave 50"
+  },
+  {
+   "atS": 961.9,
+   "s": 19.2,
+   "next": "train dmg LV 5"
+  },
+  {
+   "atS": 981.1,
+   "s": 15.7,
+   "next": "sea 11 + goal REACH SEA 15"
+  },
+  {
+   "atS": 996.8,
+   "s": 21.6,
+   "next": "wave 51"
+  },
+  {
+   "atS": 1018.4,
+   "s": 5.9,
+   "next": "wave 52"
+  },
+  {
+   "atS": 1024.3,
+   "s": 46.4,
+   "next": "wave 53"
+  },
+  {
+   "atS": 1070.7,
+   "s": 19.4,
+   "next": "wave 54"
+  },
+  {
+   "atS": 1090.2,
+   "s": 14.7,
+   "next": "wave 55"
+  },
+  {
+   "atS": 1104.9,
+   "s": 18.7,
+   "next": "train crew LV 5"
+  },
+  {
+   "atS": 1123.6,
+   "s": 5.1,
+   "next": "defeat"
+  },
+  {
+   "atS": 1128.7,
+   "s": 63.9,
+   "next": "level 8"
+  },
+  {
+   "atS": 1192.6,
+   "s": 32,
+   "next": "sea 12"
+  },
+  {
+   "atS": 1224.6,
+   "s": 3.2,
+   "next": "train dmg LV 6"
+  },
+  {
+   "atS": 1227.8,
+   "s": 30.6,
+   "next": "wave 56"
+  },
+  {
+   "atS": 1258.3,
+   "s": 7.7,
+   "next": "wave 57"
+  },
+  {
+   "atS": 1266,
+   "s": 14.5,
+   "next": "wave 58"
+  },
+  {
+   "atS": 1280.5,
+   "s": 14.2,
+   "next": "wave 59"
+  },
+  {
+   "atS": 1294.7,
+   "s": 12.8,
+   "next": "wave 60"
+  },
+  {
+   "atS": 1307.5,
+   "s": 22.1,
+   "next": "sea 13"
+  },
+  {
+   "atS": 1329.6,
+   "s": 29.4,
+   "next": "wave 61"
+  },
+  {
+   "atS": 1359,
+   "s": 10.4,
+   "next": "wave 62 + train coins LV 4"
+  },
+  {
+   "atS": 1369.4,
+   "s": 16.7,
+   "next": "wave 63"
+  },
+  {
+   "atS": 1386.1,
+   "s": 19,
+   "next": "wave 64"
+  },
+  {
+   "atS": 1405.1,
+   "s": 129.7,
+   "next": "train crew LV 6"
+  },
+  {
+   "atS": 1534.8,
+   "s": 97.1,
+   "next": "wave 65"
+  },
+  {
+   "atS": 1631.9,
+   "s": 82,
+   "next": "train dmg LV 7"
+  },
+  {
+   "atS": 1713.9,
+   "s": 86.5,
+   "next": "(end of run, nothing new)"
+  }
+ ],
+ "longestNothingNew": {
+  "fromS": 1405.1,
+  "toS": 1534.8,
+  "s": 129.7,
+  "endedBy": "train crew LV 6"
+ },
+ "medianGapS": 12.1,
+ "rewardsPerMin": 9,
+ "fightCoinsPerMin": 217,
+ "doubloonsPerMinWallet": 3,
+ "tapsPerMin": 26.5,
+ "tapsByWhy": {
+  "card": 673,
+  "TAP NOW": 3,
+  "TRAIN (lit)": 17,
+  "train buy": 17,
+  "close TRAIN": 17,
+  "CLAIM": 12,
+  "BIG button (up)": 2,
+  "locked card FRUIT ROLL": 1,
+  "BIG button (down)": 20,
+  "dock": 10,
+  "armory: FORGE": 3,
+  "armory: follow-up gold block @102,590": 6,
+  "rerolls: gold block 248x88 @968,460": 1,
+  "rerolls: tap the screen (show)": 1,
+  "rerolls: follow-up gold block @1054,296": 1,
+  "tile DAILY A gift every day 1": 1,
+  "more:DAILY A gift every day 1: gold block 328x56 @980,236": 1,
+  "more:DAILY A gift every day 1: follow-up gold block @980,236": 2,
+  "BIG button (star)": 2,
+  "HOP BACK IN": 6
+ },
+ "pctTimeRealChoice": 6.6,
+ "choiceDefinition": "RUN 1 definition: time on the chest end card (2 buttons) + time on pages offering 2+ different actions; tapping lit cards is not counted",
+ "pctTimeTrainLit": 0.4,
+ "pctTimeChoiceWithTrain": 7.1,
+ "trainLitDefinition": "time with the TRAIN button lit outside a chest (spend now or save, and which row): added to the run 1 definition",
+ "waves": [
+  {
+   "sea": 1,
+   "n": 1,
+   "s": 4.1,
+   "cleared": true
+  },
+  {
+   "sea": 1,
+   "n": 2,
+   "s": 13.2,
+   "cleared": true
+  },
+  {
+   "sea": 1,
+   "n": 3,
+   "s": 11,
+   "cleared": true
+  },
+  {
+   "sea": 1,
+   "n": 4,
+   "s": 8,
+   "cleared": true
+  },
+  {
+   "sea": 1,
+   "n": 5,
+   "s": 33.4,
+   "cleared": true
+  },
+  {
+   "sea": 2,
+   "n": 6,
+   "s": 6.2,
+   "cleared": true
+  },
+  {
+   "sea": 2,
+   "n": 7,
+   "s": 11.8,
+   "cleared": true
+  },
+  {
+   "sea": 2,
+   "n": 8,
+   "s": 7.2,
+   "cleared": true
+  },
+  {
+   "sea": 2,
+   "n": 9,
+   "s": 4.7,
+   "cleared": true
+  },
+  {
+   "sea": 2,
+   "n": 10,
+   "s": 26.9,
+   "cleared": true
+  },
+  {
+   "sea": 3,
+   "n": 11,
+   "s": 29.7,
+   "cleared": true
+  },
+  {
+   "sea": 3,
+   "n": 12,
+   "s": 7.1,
+   "cleared": true
+  },
+  {
+   "sea": 3,
+   "n": 13,
+   "s": 15.1,
+   "cleared": true
+  },
+  {
+   "sea": 3,
+   "n": 14,
+   "s": 9.7,
+   "cleared": true
+  },
+  {
+   "sea": 3,
+   "n": 15,
+   "s": 21.7,
+   "cleared": true
+  },
+  {
+   "sea": 4,
+   "n": 16,
+   "s": 5.1,
+   "cleared": true
+  },
+  {
+   "sea": 4,
+   "n": 17,
+   "s": 6.3,
+   "cleared": true
+  },
+  {
+   "sea": 4,
+   "n": 18,
+   "s": 9.4,
+   "cleared": true
+  },
+  {
+   "sea": 4,
+   "n": 19,
+   "s": 5.8,
+   "cleared": true
+  },
+  {
+   "sea": 4,
+   "n": 20,
+   "s": 23.3,
+   "cleared": true
+  },
+  {
+   "sea": 5,
+   "n": 21,
+   "s": 27.1,
+   "cleared": true
+  },
+  {
+   "sea": 5,
+   "n": 22,
+   "s": 10.2,
+   "cleared": true
+  },
+  {
+   "sea": 5,
+   "n": 23,
+   "s": 14.4,
+   "cleared": true
+  },
+  {
+   "sea": 5,
+   "n": 24,
+   "s": 6.9,
+   "cleared": true
+  },
+  {
+   "sea": 5,
+   "n": 25,
+   "s": 24,
+   "cleared": true
+  },
+  {
+   "sea": 6,
+   "n": 26,
+   "s": 9.3,
+   "cleared": true
+  },
+  {
+   "sea": 6,
+   "n": 27,
+   "s": 6.5,
+   "cleared": true
+  },
+  {
+   "sea": 6,
+   "n": 28,
+   "s": 7.6,
+   "cleared": true
+  },
+  {
+   "sea": 6,
+   "n": 29,
+   "s": 12.3,
+   "cleared": true
+  },
+  {
+   "sea": 6,
+   "n": 30,
+   "s": 23.4,
+   "cleared": true
+  },
+  {
+   "sea": 7,
+   "n": 31,
+   "s": 8.1,
+   "cleared": true
+  },
+  {
+   "sea": 7,
+   "n": 32,
+   "s": 37.5,
+   "cleared": true
+  },
+  {
+   "sea": 7,
+   "n": 33,
+   "s": 11.2,
+   "cleared": true
+  },
+  {
+   "sea": 7,
+   "n": 34,
+   "s": 6.1,
+   "cleared": true
+  },
+  {
+   "sea": 7,
+   "n": 35,
+   "s": 35.5,
+   "cleared": true
+  },
+  {
+   "sea": 8,
+   "n": 36,
+   "s": 7.9,
+   "cleared": true
+  },
+  {
+   "sea": 8,
+   "n": 37,
+   "s": 6.5,
+   "cleared": true
+  },
+  {
+   "sea": 8,
+   "n": 38,
+   "s": 18.8,
+   "cleared": true
+  },
+  {
+   "sea": 8,
+   "n": 39,
+   "s": 4.9,
+   "cleared": true
+  },
+  {
+   "sea": 8,
+   "n": 40,
+   "s": 31.3,
+   "cleared": true
+  },
+  {
+   "sea": 9,
+   "n": 41,
+   "s": 38.4,
+   "cleared": true
+  },
+  {
+   "sea": 9,
+   "n": 42,
+   "s": 8.1,
+   "cleared": true
+  },
+  {
+   "sea": 9,
+   "n": 43,
+   "s": 12,
+   "cleared": true
+  },
+  {
+   "sea": 9,
+   "n": 44,
+   "s": 12.1,
+   "cleared": true
+  },
+  {
+   "sea": 9,
+   "n": 45,
+   "s": 23.1,
+   "cleared": true
+  },
+  {
+   "sea": 10,
+   "n": 46,
+   "s": 5.1,
+   "cleared": true
+  },
+  {
+   "sea": 10,
+   "n": 47,
+   "s": 12.1,
+   "cleared": true
+  },
+  {
+   "sea": 10,
+   "n": 48,
+   "s": 14.4,
+   "cleared": true
+  },
+  {
+   "sea": 10,
+   "n": 49,
+   "s": 12.1,
+   "cleared": true
+  },
+  {
+   "sea": 10,
+   "n": 50,
+   "s": 34.9,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 51,
+   "s": 4.9,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 52,
+   "s": 45.3,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 53,
+   "s": 18.3,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 54,
+   "s": 14.6,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 55,
+   "s": 32.4,
+   "cleared": false
+  },
+  {
+   "sea": 11,
+   "n": 51,
+   "s": 3.6,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 52,
+   "s": 20.1,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 53,
+   "s": 20.8,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 54,
+   "s": 13.7,
+   "cleared": true
+  },
+  {
+   "sea": 11,
+   "n": 55,
+   "s": 25.6,
+   "cleared": true
+  },
+  {
+   "sea": 12,
+   "n": 56,
+   "s": 6.1,
+   "cleared": true
+  },
+  {
+   "sea": 12,
+   "n": 57,
+   "s": 13.9,
+   "cleared": true
+  },
+  {
+   "sea": 12,
+   "n": 58,
+   "s": 13.9,
+   "cleared": true
+  },
+  {
+   "sea": 12,
+   "n": 59,
+   "s": 12.7,
+   "cleared": true
+  },
+  {
+   "sea": 12,
+   "n": 60,
+   "s": 21.9,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 8.6,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 16.8,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 18.7,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 64,
+   "s": 16.7,
+   "cleared": false
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 3.8,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 14,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 15.5,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 64,
+   "s": 17.6,
+   "cleared": false
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 7.7,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 15.3,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 27.2,
+   "cleared": false
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 5.3,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 23,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 20.1,
+   "cleared": false
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 3.9,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 20.9,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 19.2,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 64,
+   "s": 8.8,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 65,
+   "s": 27.8,
+   "cleared": false
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 3.7,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 24.1,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 18.8,
+   "cleared": false
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 3.8,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 13.6,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 17.4,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 64,
+   "s": 16.1,
+   "cleared": false
+  },
+  {
+   "sea": 13,
+   "n": 61,
+   "s": 7.6,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 62,
+   "s": 10.2,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 63,
+   "s": 17.6,
+   "cleared": true
+  },
+  {
+   "sea": 13,
+   "n": 64,
+   "s": 1.4,
+   "cleared": false
+  }
+ ],
+ "bosses": [
+  {
+   "sea": 1,
+   "s": 33.1,
+   "won": true
+  },
+  {
+   "sea": 2,
+   "s": 24.7,
+   "won": true
+  },
+  {
+   "sea": 3,
+   "s": 20.9,
+   "won": true
+  },
+  {
+   "sea": 4,
+   "s": 22.9,
+   "won": true
+  },
+  {
+   "sea": 5,
+   "s": 23.6,
+   "won": true
+  },
+  {
+   "sea": 6,
+   "s": 23.1,
+   "won": true
+  },
+  {
+   "sea": 7,
+   "s": 34.6,
+   "won": true
+  },
+  {
+   "sea": 8,
+   "s": 31.1,
+   "won": true
+  },
+  {
+   "sea": 9,
+   "s": 23,
+   "won": true
+  },
+  {
+   "sea": 10,
+   "s": 34.7,
+   "won": true
+  },
+  {
+   "sea": 11,
+   "s": 23.6,
+   "won": false
+  },
+  {
+   "sea": 11,
+   "s": 25.4,
+   "won": true
+  },
+  {
+   "sea": 12,
+   "s": 21.7,
+   "won": true
+  },
+  {
+   "sea": 13,
+   "s": 23.4,
+   "won": false
+  }
+ ],
+ "chests": [
+  {
+   "atS": 81.4,
+   "revealToEndCardS": 21.3,
+   "revealToBackInFightS": 26.5,
+   "plan": {
+    "type": 4,
+    "rarity": 4,
+    "grade": 2,
+    "luck": 23.758787847868,
+    "oneIn": 8,
+    "stage": 5,
+    "weapon": "legendary",
+    "name": "THE NOONBLADE"
+   },
+   "big": {
+    "mode": "up",
+    "map": {
+     "equip": "equip",
+     "collect": "collect"
+    },
+    "star": null,
+    "scrap": null
+   }
+  },
+  {
+   "atS": 173.7,
+   "revealToEndCardS": 9.2,
+   "revealToBackInFightS": 15.5,
+   "plan": {
+    "type": 0,
+    "rarity": 0,
+    "grade": 1,
+    "luck": 98.38699100999077,
+    "oneIn": 20,
+    "stage": 10,
+    "weapon": "common",
+    "name": "THE BILGE CUTLASS"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 1,
+     "have": 1,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 284.6,
+   "revealToEndCardS": 13.4,
+   "revealToBackInFightS": 19.2,
+   "plan": {
+    "type": 0,
+    "rarity": 1,
+    "grade": 5,
+    "luck": 290.9295447354909,
+    "oneIn": 40,
+    "stage": 15,
+    "weapon": "uncommon",
+    "name": "THE SEA-GLASS MACHETE"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 2,
+     "have": 3,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 362.6,
+   "revealToEndCardS": 9.1,
+   "revealToBackInFightS": 14.1,
+   "plan": {
+    "type": 0,
+    "rarity": 0,
+    "grade": 2,
+    "luck": 107.33126291998991,
+    "oneIn": 20,
+    "stage": 20,
+    "weapon": "common",
+    "name": "THE BILGE CUTLASS"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 1,
+     "have": 4,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 467.4,
+   "revealToEndCardS": 13.4,
+   "revealToBackInFightS": 18.4,
+   "plan": {
+    "type": 0,
+    "rarity": 2,
+    "grade": 2,
+    "luck": 950.9072178909137,
+    "oneIn": 83,
+    "stage": 25,
+    "weapon": "rare",
+    "name": "THE WHALER'S HARPOON"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 3,
+     "have": 7,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 553.8,
+   "revealToEndCardS": 10.6,
+   "revealToBackInFightS": 15.3,
+   "plan": {
+    "type": 0,
+    "rarity": 1,
+    "grade": 2,
+    "luck": 328.87687665751145,
+    "oneIn": 40,
+    "stage": 30,
+    "weapon": "uncommon",
+    "name": "THE SEA-GLASS MACHETE"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 2,
+     "have": 9,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 676,
+   "revealToEndCardS": 10.2,
+   "revealToBackInFightS": 14.9,
+   "plan": {
+    "type": 1,
+    "rarity": 1,
+    "grade": 2,
+    "luck": 400.00000000000006,
+    "oneIn": 44,
+    "stage": 35,
+    "weapon": "uncommon",
+    "name": "THE SEA-GLASS MACHETE"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 2,
+     "have": 11,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 768.8,
+   "revealToEndCardS": 18.9,
+   "revealToBackInFightS": 23.7,
+   "plan": {
+    "type": 1,
+    "rarity": 3,
+    "grade": 3,
+    "luck": 2524.179661953751,
+    "oneIn": 148,
+    "stage": 40,
+    "weapon": "epic",
+    "name": "THE DROWNED ANCHOR"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 5,
+     "have": 16,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 894.1,
+   "revealToEndCardS": 12.7,
+   "revealToBackInFightS": 17.5,
+   "plan": {
+    "type": 1,
+    "rarity": 2,
+    "grade": 1,
+    "luck": 703.2269085874443,
+    "oneIn": 62,
+    "stage": 45,
+    "weapon": "rare",
+    "name": "THE WHALER'S HARPOON"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 3,
+     "have": 19,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 998.9,
+   "revealToEndCardS": 11.1,
+   "revealToBackInFightS": 16,
+   "plan": {
+    "type": 1,
+    "rarity": 1,
+    "grade": 2,
+    "luck": 444.44444444444446,
+    "oneIn": 44,
+    "stage": 50,
+    "weapon": "uncommon",
+    "name": "THE SEA-GLASS MACHETE"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 2,
+     "have": 21,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  },
+  {
+   "atS": 1227.8,
+   "revealToEndCardS": 22.8,
+   "revealToBackInFightS": 27.6,
+   "plan": {
+    "type": 3,
+    "rarity": 4,
+    "grade": 2,
+    "luck": 21752.673005173925,
+    "oneIn": 582,
+    "stage": 55,
+    "weapon": "legendary",
+    "name": "THE NOONBLADE"
+   },
+   "big": {
+    "mode": "star",
+    "map": {
+     "equip": "collect",
+     "collect": null
+    },
+    "star": {
+     "from": 0,
+     "to": 1,
+     "p0": 1100,
+     "p1": 1210,
+     "base": 1100,
+     "name": "YOUR NOONBLADE"
+    },
+    "scrap": null
+   }
+  },
+  {
+   "atS": 1332,
+   "revealToEndCardS": 18.8,
+   "revealToBackInFightS": 23.5,
+   "plan": {
+    "type": 0,
+    "rarity": 3,
+    "grade": 3,
+    "luck": 4811.252243246881,
+    "oneIn": 208,
+    "stage": 60,
+    "weapon": "epic",
+    "name": "THE DROWNED ANCHOR"
+   },
+   "big": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 5,
+     "have": 26,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   }
+  }
+ ],
+ "pageVisits": [
+  {
+   "page": "armory",
+   "why": "badge 1 (curious, every ~3 min)",
+   "atS": 198.2,
+   "s": 18.3,
+   "offers": [
+    "FORGE",
+    "MY WEAPONS2",
+    "LEGENDARY",
+    "IN HAND",
+    "UPGRADE +0"
+   ],
+   "pressed": "FORGE"
+  },
+  {
+   "page": "rerolls",
+   "why": "badge 2 (curious, every ~3 min)",
+   "atS": 381.8,
+   "s": 19.4,
+   "offers": [],
+   "pressed": "gold block 248x88 @968,460"
+  },
+  {
+   "page": "more:DAILY A gift every day 1",
+   "why": "badge 1 (curious, every ~3 min)",
+   "atS": 581.9,
+   "s": 17.9,
+   "offers": [],
+   "pressed": "gold block 328x56 @980,236"
+  },
+  {
+   "page": "armory",
+   "why": "badge 1 (curious, every ~3 min)",
+   "atS": 805,
+   "s": 19.8,
+   "offers": [
+    "FORGE",
+    "MY WEAPONS2",
+    "LEGENDARY",
+    "IN HAND",
+    "UPGRADE +0"
+   ],
+   "pressed": "FORGE"
+  },
+  {
+   "page": "armory",
+   "why": "badge 1 (curious, every ~3 min)",
+   "atS": 1029.8,
+   "s": 20.1,
+   "offers": [
+    "FORGE",
+    "MY WEAPONS2",
+    "LEGENDARY",
+    "IN HAND",
+    "UPGRADE +0"
+   ],
+   "pressed": "FORGE"
+  }
+ ],
+ "walletPerMinute": [
+  {
+   "min": 0,
+   "doubloons": 0,
+   "beli": 0,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 0,
+   "lv": 1,
+   "sea": 1,
+   "wave": 1,
+   "training": {
+    "dmg": 0,
+    "crew": 0,
+    "coins": 0
+   },
+   "spent": 0
+  },
+  {
+   "min": 1,
+   "doubloons": 213,
+   "beli": 213,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 213,
+   "lv": 2,
+   "sea": 1,
+   "wave": 5,
+   "training": {
+    "dmg": 0,
+    "crew": 0,
+    "coins": 0
+   },
+   "spent": 0
+  },
+  {
+   "min": 2,
+   "doubloons": 188,
+   "beli": 188,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 188,
+   "lv": 3,
+   "sea": 2,
+   "wave": 7,
+   "training": {
+    "dmg": 1,
+    "crew": 0,
+    "coins": 0
+   },
+   "spent": 280
+  },
+  {
+   "min": 3,
+   "doubloons": 308,
+   "beli": 308,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 308,
+   "lv": 4,
+   "sea": 3,
+   "wave": 10,
+   "training": {
+    "dmg": 1,
+    "crew": 1,
+    "coins": 0
+   },
+   "spent": 580
+  },
+  {
+   "min": 4,
+   "doubloons": 82,
+   "beli": 82,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 82,
+   "lv": 4,
+   "sea": 3,
+   "wave": 13,
+   "training": {
+    "dmg": 2,
+    "crew": 1,
+    "coins": 0
+   },
+   "spent": 910
+  },
+  {
+   "min": 5,
+   "doubloons": 100,
+   "beli": 100,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 100,
+   "lv": 5,
+   "sea": 4,
+   "wave": 15,
+   "training": {
+    "dmg": 2,
+    "crew": 1,
+    "coins": 1
+   },
+   "spent": 1250
+  },
+  {
+   "min": 6,
+   "doubloons": 62,
+   "beli": 62,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 62,
+   "lv": 5,
+   "sea": 5,
+   "wave": 20,
+   "training": {
+    "dmg": 2,
+    "crew": 2,
+    "coins": 1
+   },
+   "spent": 1610
+  },
+  {
+   "min": 7,
+   "doubloons": 318,
+   "beli": 318,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 318,
+   "lv": 6,
+   "sea": 5,
+   "wave": 23,
+   "training": {
+    "dmg": 2,
+    "crew": 2,
+    "coins": 1
+   },
+   "spent": 1610
+  },
+  {
+   "min": 8,
+   "doubloons": 370,
+   "beli": 370,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 370,
+   "lv": 6,
+   "sea": 6,
+   "wave": 25,
+   "training": {
+    "dmg": 3,
+    "crew": 2,
+    "coins": 1
+   },
+   "spent": 2000
+  },
+  {
+   "min": 9,
+   "doubloons": 248,
+   "beli": 248,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 248,
+   "lv": 6,
+   "sea": 6,
+   "wave": 30,
+   "training": {
+    "dmg": 3,
+    "crew": 2,
+    "coins": 2
+   },
+   "spent": 2425
+  },
+  {
+   "min": 10,
+   "doubloons": 102,
+   "beli": 102,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 102,
+   "lv": 6,
+   "sea": 7,
+   "wave": 32,
+   "training": {
+    "dmg": 3,
+    "crew": 3,
+    "coins": 2
+   },
+   "spent": 2855
+  },
+  {
+   "min": 11,
+   "doubloons": 372,
+   "beli": 372,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 372,
+   "lv": 6,
+   "sea": 7,
+   "wave": 35,
+   "training": {
+    "dmg": 3,
+    "crew": 3,
+    "coins": 2
+   },
+   "spent": 2855
+  },
+  {
+   "min": 12,
+   "doubloons": 245,
+   "beli": 245,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 245,
+   "lv": 7,
+   "sea": 8,
+   "wave": 38,
+   "training": {
+    "dmg": 4,
+    "crew": 3,
+    "coins": 2
+   },
+   "spent": 3315
+  },
+  {
+   "min": 13,
+   "doubloons": 180,
+   "beli": 180,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 180,
+   "lv": 7,
+   "sea": 9,
+   "wave": 40,
+   "training": {
+    "dmg": 4,
+    "crew": 4,
+    "coins": 2
+   },
+   "spent": 3835
+  },
+  {
+   "min": 14,
+   "doubloons": 214,
+   "beli": 214,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 214,
+   "lv": 7,
+   "sea": 9,
+   "wave": 42,
+   "training": {
+    "dmg": 4,
+    "crew": 4,
+    "coins": 2
+   },
+   "spent": 3835
+  },
+  {
+   "min": 15,
+   "doubloons": 232,
+   "beli": 232,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 232,
+   "lv": 7,
+   "sea": 10,
+   "wave": 45,
+   "training": {
+    "dmg": 4,
+    "crew": 4,
+    "coins": 3
+   },
+   "spent": 4365
+  },
+  {
+   "min": 16,
+   "doubloons": 404,
+   "beli": 404,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 404,
+   "lv": 7,
+   "sea": 10,
+   "wave": 49,
+   "training": {
+    "dmg": 4,
+    "crew": 4,
+    "coins": 3
+   },
+   "spent": 4365
+  },
+  {
+   "min": 17,
+   "doubloons": 299,
+   "beli": 299,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 299,
+   "lv": 7,
+   "sea": 11,
+   "wave": 51,
+   "training": {
+    "dmg": 5,
+    "crew": 4,
+    "coins": 3
+   },
+   "spent": 4910
+  },
+  {
+   "min": 18,
+   "doubloons": 362,
+   "beli": 362,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 362,
+   "lv": 7,
+   "sea": 11,
+   "wave": 53,
+   "training": {
+    "dmg": 5,
+    "crew": 4,
+    "coins": 3
+   },
+   "spent": 4910
+  },
+  {
+   "min": 19,
+   "doubloons": 10,
+   "beli": 10,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 10,
+   "lv": 7,
+   "sea": 11,
+   "wave": 51,
+   "training": {
+    "dmg": 5,
+    "crew": 5,
+    "coins": 3
+   },
+   "spent": 5530
+  },
+  {
+   "min": 20,
+   "doubloons": 322,
+   "beli": 322,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 322,
+   "lv": 8,
+   "sea": 11,
+   "wave": 55,
+   "training": {
+    "dmg": 5,
+    "crew": 5,
+    "coins": 3
+   },
+   "spent": 5530
+  },
+  {
+   "min": 21,
+   "doubloons": 7,
+   "beli": 7,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 7,
+   "lv": 8,
+   "sea": 12,
+   "wave": 56,
+   "training": {
+    "dmg": 6,
+    "crew": 5,
+    "coins": 3
+   },
+   "spent": 6170
+  },
+  {
+   "min": 22,
+   "doubloons": 376,
+   "beli": 376,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 376,
+   "lv": 8,
+   "sea": 12,
+   "wave": 60,
+   "training": {
+    "dmg": 6,
+    "crew": 5,
+    "coins": 3
+   },
+   "spent": 6170
+  },
+  {
+   "min": 23,
+   "doubloons": 118,
+   "beli": 118,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 118,
+   "lv": 8,
+   "sea": 13,
+   "wave": 62,
+   "training": {
+    "dmg": 6,
+    "crew": 5,
+    "coins": 4
+   },
+   "spent": 6835
+  },
+  {
+   "min": 24,
+   "doubloons": 328,
+   "beli": 328,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 328,
+   "lv": 8,
+   "sea": 13,
+   "wave": 62,
+   "training": {
+    "dmg": 6,
+    "crew": 5,
+    "coins": 4
+   },
+   "spent": 6835
+  },
+  {
+   "min": 25,
+   "doubloons": 661,
+   "beli": 661,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 661,
+   "lv": 8,
+   "sea": 13,
+   "wave": 63,
+   "training": {
+    "dmg": 6,
+    "crew": 5,
+    "coins": 4
+   },
+   "spent": 6835
+  },
+  {
+   "min": 26,
+   "doubloons": 90,
+   "beli": 90,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 90,
+   "lv": 8,
+   "sea": 13,
+   "wave": 63,
+   "training": {
+    "dmg": 6,
+    "crew": 6,
+    "coins": 4
+   },
+   "spent": 7580
+  },
+  {
+   "min": 27,
+   "doubloons": 294,
+   "beli": 294,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 294,
+   "lv": 8,
+   "sea": 13,
+   "wave": 63,
+   "training": {
+    "dmg": 6,
+    "crew": 6,
+    "coins": 4
+   },
+   "spent": 7580
+  },
+  {
+   "min": 28,
+   "doubloons": 668,
+   "beli": 668,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 668,
+   "lv": 8,
+   "sea": 13,
+   "wave": 62,
+   "training": {
+    "dmg": 6,
+    "crew": 6,
+    "coins": 4
+   },
+   "spent": 7580
+  },
+  {
+   "min": 29,
+   "doubloons": 90,
+   "beli": 90,
+   "gems": 50,
+   "pearls": 0,
+   "fightCoins": 90,
+   "lv": 8,
+   "sea": 13,
+   "wave": 63,
+   "training": {
+    "dmg": 7,
+    "crew": 6,
+    "coins": 4
+   },
+   "spent": 8335
+  }
+ ],
+ "noPrompt": [
+  {
+   "atS": 1459.8,
+   "s": 20,
+   "then": ""
+  }
+ ],
+ "errors": 0,
+ "errorSamples": [],
+ "train": {
+  "buys": [
+   {
+    "t": 79439,
+    "k": "dmg",
+    "lv": 1,
+    "cost": 280,
+    "how": "tap"
+   },
+   {
+    "t": 144158,
+    "k": "crew",
+    "lv": 1,
+    "cost": 300,
+    "how": "tap"
+   },
+   {
+    "t": 222865,
+    "k": "dmg",
+    "lv": 2,
+    "cost": 330,
+    "how": "tap"
+   },
+   {
+    "t": 281208,
+    "k": "coins",
+    "lv": 1,
+    "cost": 340,
+    "how": "tap"
+   },
+   {
+    "t": 351848,
+    "k": "crew",
+    "lv": 2,
+    "cost": 360,
+    "how": "tap"
+   },
+   {
+    "t": 438956,
+    "k": "dmg",
+    "lv": 3,
+    "cost": 390,
+    "how": "tap"
+   },
+   {
+    "t": 505786,
+    "k": "coins",
+    "lv": 2,
+    "cost": 425,
+    "how": "tap"
+   },
+   {
+    "t": 552318,
+    "k": "crew",
+    "lv": 3,
+    "cost": 430,
+    "how": "tap"
+   },
+   {
+    "t": 674564,
+    "k": "dmg",
+    "lv": 4,
+    "cost": 460,
+    "how": "tap"
+   },
+   {
+    "t": 767368,
+    "k": "crew",
+    "lv": 4,
+    "cost": 520,
+    "how": "tap"
+   },
+   {
+    "t": 886676,
+    "k": "coins",
+    "lv": 3,
+    "cost": 530,
+    "how": "tap"
+   },
+   {
+    "t": 979537,
+    "k": "dmg",
+    "lv": 5,
+    "cost": 545,
+    "how": "tap"
+   },
+   {
+    "t": 1122133,
+    "k": "crew",
+    "lv": 5,
+    "cost": 620,
+    "how": "tap"
+   },
+   {
+    "t": 1226329,
+    "k": "dmg",
+    "lv": 6,
+    "cost": 640,
+    "how": "tap"
+   },
+   {
+    "t": 1368052,
+    "k": "coins",
+    "lv": 4,
+    "cost": 665,
+    "how": "tap"
+   },
+   {
+    "t": 1533408,
+    "k": "crew",
+    "lv": 6,
+    "cost": 745,
+    "how": "tap"
+   },
+   {
+    "t": 1712423,
+    "k": "dmg",
+    "lv": 7,
+    "cost": 755,
+    "how": "tap"
+   }
+  ],
+  "spent": 8335
+ },
+ "defeats": 8,
+ "crates": 35,
+ "iron": 7,
+ "strictNew": {
+  "rule": "wave N / sea N / boss stage are NOT new",
+  "count": 62,
+  "per5min": [
+   34,
+   14,
+   5,
+   5,
+   2,
+   2,
+   0
+  ],
+  "list": [
+   {
+    "atS": 3.8,
+    "what": "page:fight"
+   },
+   {
+    "atS": 4.8,
+    "what": "promise (opening shot)"
+   },
+   {
+    "atS": 5.3,
+    "what": "card WEAPON:RUSTED CUTLASS"
+   },
+   {
+    "atS": 5.3,
+    "what": "card CREW:FULL BROADSIDE"
+   },
+   {
+    "atS": 5.3,
+    "what": "card FRUIT:ROLL(locked)"
+   },
+   {
+    "atS": 5.3,
+    "what": "card ULTIMATE:SKYFIRE SALUTE"
+   },
+   {
+    "atS": 5.3,
+    "what": "goal BEAT THE WARDEN"
+   },
+   {
+    "atS": 8.1,
+    "what": "currency doubloons"
+   },
+   {
+    "atS": 11.9,
+    "what": "tapped a card"
+   },
+   {
+    "atS": 17.6,
+    "what": "rare death"
+   },
+   {
+    "atS": 25.1,
+    "what": "crate"
+   },
+   {
+    "atS": 31.8,
+    "what": "level 2"
+   },
+   {
+    "atS": 44.9,
+    "what": "boss THE HARBOUR WARDEN"
+   },
+   {
+    "atS": 44.9,
+    "what": "iron"
+   },
+   {
+    "atS": 56.9,
+    "what": "TAP NOW tapped"
+   },
+   {
+    "atS": 78.4,
+    "what": "level 3"
+   },
+   {
+    "atS": 78.4,
+    "what": "TRAIN lit"
+   },
+   {
+    "atS": 78.4,
+    "what": "goal BEAT THE SEA 2 BOSS"
+   },
+   {
+    "atS": 81.4,
+    "what": "train dmg LV 1"
+   },
+   {
+    "atS": 81.4,
+    "what": "chest"
+   },
+   {
+    "atS": 82.2,
+    "what": "claim prompt"
+   },
+   {
+    "atS": 107.8,
+    "what": "card WEAPON:THE NOONBLADE"
+   },
+   {
+    "atS": 110.9,
+    "what": "auto unlocked"
+   },
+   {
+    "atS": 110.9,
+    "what": "weapon c2_legendary:4:D:0"
+   },
+   {
+    "atS": 138.2,
+    "what": "level 4"
+   },
+   {
+    "atS": 146,
+    "what": "train crew LV 1"
+   },
+   {
+    "atS": 171.8,
+    "what": "goal REACH SEA 5"
+   },
+   {
+    "atS": 198.2,
+    "what": "badge armory"
+   },
+   {
+    "atS": 201.4,
+    "what": "page:armory"
+   },
+   {
+    "atS": 204.3,
+    "what": "pressed armory: FORGE"
+   },
+   {
+    "atS": 218.5,
+    "what": "card WEAPON:KEEL BREAKER"
+   },
+   {
+    "atS": 224.5,
+    "what": "train dmg LV 2"
+   },
+   {
+    "atS": 244,
+    "what": "level 5"
+   },
+   {
+    "atS": 284.6,
+    "what": "train coins LV 1"
+   },
+   {
+    "atS": 353.7,
+    "what": "train crew LV 2"
+   },
+   {
+    "atS": 360.6,
+    "what": "goal BEAT THE SEA 5 BOSS"
+   },
+   {
+    "atS": 381.8,
+    "what": "badge rerolls"
+   },
+   {
+    "atS": 382.9,
+    "what": "page:rerolls"
+   },
+   {
+    "atS": 385.9,
+    "what": "pressed rerolls: gold block 248x88 @968,4"
+   },
+   {
+    "atS": 403.9,
+    "what": "card FRUIT:GULLS"
+   },
+   {
+    "atS": 406.8,
+    "what": "level 6"
+   },
+   {
+    "atS": 441,
+    "what": "train dmg LV 3"
+   },
+   {
+    "atS": 465.1,
+    "what": "goal REACH SEA 10"
+   },
+   {
+    "atS": 507.2,
+    "what": "train coins LV 2"
+   },
+   {
+    "atS": 553.8,
+    "what": "train crew LV 3"
+   },
+   {
+    "atS": 581.9,
+    "what": "badge more"
+   },
+   {
+    "atS": 583.8,
+    "what": "page:more:DAILY A gift every day 1"
+   },
+   {
+    "atS": 586.6,
+    "what": "pressed more:DAILY A gift every day 1: gold block 328x56 @980,2"
+   },
+   {
+    "atS": 673.2,
+    "what": "level 7"
+   },
+   {
+    "atS": 676,
+    "what": "train dmg LV 4"
+   },
+   {
+    "atS": 768.8,
+    "what": "train crew LV 4"
+   },
+   {
+    "atS": 888.1,
+    "what": "train coins LV 3"
+   },
+   {
+    "atS": 892.1,
+    "what": "goal BEAT THE SEA 10 BOSS"
+   },
+   {
+    "atS": 981.1,
+    "what": "train dmg LV 5"
+   },
+   {
+    "atS": 996.8,
+    "what": "goal REACH SEA 15"
+   },
+   {
+    "atS": 1123.6,
+    "what": "train crew LV 5"
+   },
+   {
+    "atS": 1128.7,
+    "what": "defeat"
+   },
+   {
+    "atS": 1192.6,
+    "what": "level 8"
+   },
+   {
+    "atS": 1227.8,
+    "what": "train dmg LV 6"
+   },
+   {
+    "atS": 1369.4,
+    "what": "train coins LV 4"
+   },
+   {
+    "atS": 1534.8,
+    "what": "train crew LV 6"
+   },
+   {
+    "atS": 1713.9,
+    "what": "train dmg LV 7"
+   }
+  ],
+  "gaps": [
+   {
+    "atS": 3.8,
+    "s": 1,
+    "next": "promise (opening shot)"
+   },
+   {
+    "atS": 4.8,
+    "s": 0.5,
+    "next": "card WEAPON:RUSTED CUTLASS"
+   },
+   {
+    "atS": 5.3,
+    "s": 0,
+    "next": "card CREW:FULL BROADSIDE"
+   },
+   {
+    "atS": 5.3,
+    "s": 0,
+    "next": "card FRUIT:ROLL(locked)"
+   },
+   {
+    "atS": 5.3,
+    "s": 0,
+    "next": "card ULTIMATE:SKYFIRE SALUTE"
+   },
+   {
+    "atS": 5.3,
+    "s": 0,
+    "next": "goal BEAT THE WARDEN"
+   },
+   {
+    "atS": 5.3,
+    "s": 2.8,
+    "next": "currency doubloons"
+   },
+   {
+    "atS": 8.1,
+    "s": 3.8,
+    "next": "tapped a card"
+   },
+   {
+    "atS": 11.9,
+    "s": 5.7,
+    "next": "rare death"
+   },
+   {
+    "atS": 17.6,
+    "s": 7.5,
+    "next": "crate"
+   },
+   {
+    "atS": 25.1,
+    "s": 6.8,
+    "next": "level 2"
+   },
+   {
+    "atS": 31.8,
+    "s": 13,
+    "next": "boss THE HARBOUR WARDEN"
+   },
+   {
+    "atS": 44.9,
+    "s": 0,
+    "next": "iron"
+   },
+   {
+    "atS": 44.9,
+    "s": 12,
+    "next": "TAP NOW tapped"
+   },
+   {
+    "atS": 56.9,
+    "s": 21.5,
+    "next": "level 3"
+   },
+   {
+    "atS": 78.4,
+    "s": 0,
+    "next": "TRAIN lit"
+   },
+   {
+    "atS": 78.4,
+    "s": 0,
+    "next": "goal BEAT THE SEA 2 BOSS"
+   },
+   {
+    "atS": 78.4,
+    "s": 3,
+    "next": "train dmg LV 1"
+   },
+   {
+    "atS": 81.4,
+    "s": 0,
+    "next": "chest"
+   },
+   {
+    "atS": 81.4,
+    "s": 0.8,
+    "next": "claim prompt"
+   },
+   {
+    "atS": 82.2,
+    "s": 25.6,
+    "next": "card WEAPON:THE NOONBLADE"
+   },
+   {
+    "atS": 107.8,
+    "s": 3,
+    "next": "auto unlocked"
+   },
+   {
+    "atS": 110.9,
+    "s": 0,
+    "next": "weapon c2_legendary:4:D:0"
+   },
+   {
+    "atS": 110.9,
+    "s": 27.3,
+    "next": "level 4"
+   },
+   {
+    "atS": 138.2,
+    "s": 7.9,
+    "next": "train crew LV 1"
+   },
+   {
+    "atS": 146,
+    "s": 25.7,
+    "next": "goal REACH SEA 5"
+   },
+   {
+    "atS": 171.8,
+    "s": 26.4,
+    "next": "badge armory"
+   },
+   {
+    "atS": 198.2,
+    "s": 3.2,
+    "next": "page:armory"
+   },
+   {
+    "atS": 201.4,
+    "s": 2.8,
+    "next": "pressed armory: FORGE"
+   },
+   {
+    "atS": 204.3,
+    "s": 14.2,
+    "next": "card WEAPON:KEEL BREAKER"
+   },
+   {
+    "atS": 218.5,
+    "s": 6,
+    "next": "train dmg LV 2"
+   },
+   {
+    "atS": 224.5,
+    "s": 19.5,
+    "next": "level 5"
+   },
+   {
+    "atS": 244,
+    "s": 40.6,
+    "next": "train coins LV 1"
+   },
+   {
+    "atS": 284.6,
+    "s": 69.1,
+    "next": "train crew LV 2"
+   },
+   {
+    "atS": 353.7,
+    "s": 6.9,
+    "next": "goal BEAT THE SEA 5 BOSS"
+   },
+   {
+    "atS": 360.6,
+    "s": 21.3,
+    "next": "badge rerolls"
+   },
+   {
+    "atS": 381.8,
+    "s": 1.1,
+    "next": "page:rerolls"
+   },
+   {
+    "atS": 382.9,
+    "s": 3,
+    "next": "pressed rerolls: gold block 248x88 @968,4"
+   },
+   {
+    "atS": 385.9,
+    "s": 18,
+    "next": "card FRUIT:GULLS"
+   },
+   {
+    "atS": 403.9,
+    "s": 3,
+    "next": "level 6"
+   },
+   {
+    "atS": 406.8,
+    "s": 34.2,
+    "next": "train dmg LV 3"
+   },
+   {
+    "atS": 441,
+    "s": 24.2,
+    "next": "goal REACH SEA 10"
+   },
+   {
+    "atS": 465.1,
+    "s": 42.1,
+    "next": "train coins LV 2"
+   },
+   {
+    "atS": 507.2,
+    "s": 46.6,
+    "next": "train crew LV 3"
+   },
+   {
+    "atS": 553.8,
+    "s": 28.1,
+    "next": "badge more"
+   },
+   {
+    "atS": 581.9,
+    "s": 1.9,
+    "next": "page:more:DAILY A gift every day 1"
+   },
+   {
+    "atS": 583.8,
+    "s": 2.8,
+    "next": "pressed more:DAILY A gift every day 1: gold block 328x56 @980,2"
+   },
+   {
+    "atS": 586.6,
+    "s": 86.6,
+    "next": "level 7"
+   },
+   {
+    "atS": 673.2,
+    "s": 2.8,
+    "next": "train dmg LV 4"
+   },
+   {
+    "atS": 676,
+    "s": 92.8,
+    "next": "train crew LV 4"
+   },
+   {
+    "atS": 768.8,
+    "s": 119.3,
+    "next": "train coins LV 3"
+   },
+   {
+    "atS": 888.1,
+    "s": 4.1,
+    "next": "goal BEAT THE SEA 10 BOSS"
+   },
+   {
+    "atS": 892.1,
+    "s": 88.9,
+    "next": "train dmg LV 5"
+   },
+   {
+    "atS": 981.1,
+    "s": 15.7,
+    "next": "goal REACH SEA 15"
+   },
+   {
+    "atS": 996.8,
+    "s": 126.8,
+    "next": "train crew LV 5"
+   },
+   {
+    "atS": 1123.6,
+    "s": 5.1,
+    "next": "defeat"
+   },
+   {
+    "atS": 1128.7,
+    "s": 63.9,
+    "next": "level 8"
+   },
+   {
+    "atS": 1192.6,
+    "s": 35.2,
+    "next": "train dmg LV 6"
+   },
+   {
+    "atS": 1227.8,
+    "s": 141.7,
+    "next": "train coins LV 4"
+   },
+   {
+    "atS": 1369.4,
+    "s": 165.4,
+    "next": "train crew LV 6"
+   },
+   {
+    "atS": 1534.8,
+    "s": 179.1,
+    "next": "train dmg LV 7"
+   },
+   {
+    "atS": 1713.9,
+    "s": 86.5,
+    "next": "(end of run)"
+   }
+  ],
+  "longest": {
+   "atS": 1534.8,
+   "s": 179.1,
+   "next": "train dmg LV 7"
+  }
+ },
+ "strictLikeRun1": {
+  "rule": "strict, AND without the kinds run 1 could not log (goal text, TRAIN, crate, iron, promise, auto unlocked)",
+  "count": 33,
+  "per5min": [
+   22,
+   8,
+   1,
+   2,
+   0,
+   0,
+   0
+  ],
+  "gaps": [
+   {
+    "atS": 3.8,
+    "s": 1.5,
+    "next": "card WEAPON:RUSTED CUTLASS"
+   },
+   {
+    "atS": 5.3,
+    "s": 0,
+    "next": "card CREW:FULL BROADSIDE"
+   },
+   {
+    "atS": 5.3,
+    "s": 0,
+    "next": "card FRUIT:ROLL(locked)"
+   },
+   {
+    "atS": 5.3,
+    "s": 0,
+    "next": "card ULTIMATE:SKYFIRE SALUTE"
+   },
+   {
+    "atS": 5.3,
+    "s": 2.8,
+    "next": "currency doubloons"
+   },
+   {
+    "atS": 8.1,
+    "s": 3.8,
+    "next": "tapped a card"
+   },
+   {
+    "atS": 11.9,
+    "s": 5.7,
+    "next": "rare death"
+   },
+   {
+    "atS": 17.6,
+    "s": 14.3,
+    "next": "level 2"
+   },
+   {
+    "atS": 31.8,
+    "s": 13,
+    "next": "boss THE HARBOUR WARDEN"
+   },
+   {
+    "atS": 44.9,
+    "s": 12,
+    "next": "TAP NOW tapped"
+   },
+   {
+    "atS": 56.9,
+    "s": 21.5,
+    "next": "level 3"
+   },
+   {
+    "atS": 78.4,
+    "s": 3,
+    "next": "chest"
+   },
+   {
+    "atS": 81.4,
+    "s": 0.8,
+    "next": "claim prompt"
+   },
+   {
+    "atS": 82.2,
+    "s": 25.6,
+    "next": "card WEAPON:THE NOONBLADE"
+   },
+   {
+    "atS": 107.8,
+    "s": 3.1,
+    "next": "weapon c2_legendary:4:D:0"
+   },
+   {
+    "atS": 110.9,
+    "s": 27.3,
+    "next": "level 4"
+   },
+   {
+    "atS": 138.2,
+    "s": 60,
+    "next": "badge armory"
+   },
+   {
+    "atS": 198.2,
+    "s": 3.2,
+    "next": "page:armory"
+   },
+   {
+    "atS": 201.4,
+    "s": 2.8,
+    "next": "pressed armory: FORGE"
+   },
+   {
+    "atS": 204.3,
+    "s": 14.2,
+    "next": "card WEAPON:KEEL BREAKER"
+   },
+   {
+    "atS": 218.5,
+    "s": 25.5,
+    "next": "level 5"
+   },
+   {
+    "atS": 244,
+    "s": 137.8,
+    "next": "badge rerolls"
+   },
+   {
+    "atS": 381.8,
+    "s": 1.1,
+    "next": "page:rerolls"
+   },
+   {
+    "atS": 382.9,
+    "s": 3,
+    "next": "pressed rerolls: gold block 248x88 @968,4"
+   },
+   {
+    "atS": 385.9,
+    "s": 18,
+    "next": "card FRUIT:GULLS"
+   },
+   {
+    "atS": 403.9,
+    "s": 3,
+    "next": "level 6"
+   },
+   {
+    "atS": 406.8,
+    "s": 175.1,
+    "next": "badge more"
+   },
+   {
+    "atS": 581.9,
+    "s": 1.9,
+    "next": "page:more:DAILY A gift every day 1"
+   },
+   {
+    "atS": 583.8,
+    "s": 2.8,
+    "next": "pressed more:DAILY A gift every day 1: gold block 328x56 @980,2"
+   },
+   {
+    "atS": 586.6,
+    "s": 86.6,
+    "next": "level 7"
+   },
+   {
+    "atS": 673.2,
+    "s": 455.5,
+    "next": "defeat"
+   },
+   {
+    "atS": 1128.7,
+    "s": 63.9,
+    "next": "level 8"
+   },
+   {
+    "atS": 1192.6,
+    "s": 607.8,
+    "next": "(end of run)"
+   }
+  ],
+  "longest": {
+   "atS": 1192.6,
+   "s": 607.8,
+   "next": "(end of run)"
+  }
+ },
+ "chestEveryS": [
+  92.3,
+  110.9,
+  78.1,
+  104.8,
+  86.4,
+  122.2,
+  92.8,
+  125.3,
+  104.7,
+  228.9,
+  104.2
+ ]
+}
