@@ -93,6 +93,13 @@
   /* toggles */
   el.auto = btn('h-auto', 'auto'); el.autoT = mk('span', '', el.auto, 'AUTO');
   press(el.auto, function () { SL.setAuto(!SL.state().auto); });
+  /* [317-B2] AUTO is LOCKED for a new player until the first boss falls (a padlock; a tap says why); AUTO UNLOCKED is its own small reward moment */
+  el.autoLk = iconEl('lock', el.auto); el.autoLk.className = 'x-alk'; el.autoTip = mk('div', 'h-pl x-atip h-o2', root, 'BEAT THE WARDEN TO UNLOCK AUTO');
+  var tipT = 0; SL.on('autolocked', function () { again(el.autoTip, 'on'); clearTimeout(tipT); tipT = setTimeout(function () { el.autoTip.classList.remove('on'); }, 1800); again(el.auto, 'shake'); });
+  SL.on('autounlock', function () { var m = mk('div', 'x-aun', root), rays = mk('div', 'x-aun-r', m), pl = mk('div', 'h-pl x-aun-p', m); mk('div', 'x-aun-k h-o2', pl, 'NEW!'); mk('div', 'x-aun-t h-o', pl, 'AUTO UNLOCKED'); mk('div', 'x-aun-s h-o2', pl, 'YOUR CARDS FIRE BY THEMSELVES');
+    var a = rectOf(el.auto), dx = a.x + a.w / 2 - 640, dy = a.y + a.h / 2 - 300;
+    setTimeout(function () { m.classList.add('fly'); m.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px) scale(.12)'; }, 1900);
+    setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); again(el.auto, 'land'); }, 2350); });
   el.spd = btn('h-spd', 'speed'); iconEl('chev', el.spd); el.spdT = mk('span', '', el.spd, '1x');
   press(el.spd, function () { SL.setSpeed(SL.state().speed === 2 ? 1 : 2); });
 
@@ -108,7 +115,7 @@
 
   /* cards */
   el.cards = [0, 1, 2, 3].map(function (i) { var c = btn('h-card', 'card' + i); c.style.left = (306 + i * 242) + 'px';   /* four wide cards, centred between the HP block and the right edge */
-    var o = { el: c, pic: mk('div', 'pic', c), lit: mk('div', 'lit', c), slot: mk('div', 'slot', c, ''), nm: mk('div', 'nm h-o', c, ''), chg: mk('div', 'chg', c), tap: mk('div', 'tap', c, 'TAP'), nw: mk('div', 'new h-o2', c, 'NEW'), q: mk('div', 'q', c, 'QUEUED'), sec: mk('div', 'sec h-o', c, ''), key: null, last: 0, rate: 0, lastT: 0 };
+    var o = { el: c, pic: mk('div', 'pic', c), lit: mk('div', 'lit', c), slot: mk('div', 'slot', c, ''), nm: mk('div', 'nm h-o', c, ''), chg: mk('div', 'chg', c), tap: mk('div', 'tap', c, 'TAP'), tnow: mk('div', 'tnow h-o', c, 'TAP NOW!'), nw: mk('div', 'new h-o2', c, 'NEW'), q: mk('div', 'q', c, 'QUEUED'), sec: mk('div', 'sec h-o', c, ''), key: null, last: 0, rate: 0, lastT: 0 };
     o.chgU = mk('u', '', o.chg);
     press(c, function () { var r = SL.tap(i); if (r === 'notready') { var st = SL.state().cards[i], left = SL.secondsLeft ? SL.secondsLeft(i) : (o.rate > 0 ? (1 - st.charge) / o.rate : 0); o.sec.textContent = left > 0 ? Math.max(1, Math.ceil(left)) + 's' : '...'; again(c, 'shake'); setTimeout(function () { c.classList.remove('shake'); }, 620); } idleT = 0; el.hand.classList.remove('on'); });
     return o; });
@@ -154,6 +161,7 @@
       f.e.style.transform = 'translate(' + Math.round(x - 19) + 'px,' + Math.round(y - 19) + 'px)';
       var sq = Math.round((0.62 + 0.38 * Math.abs(Math.cos(f.t * 13 + f.f))) * 13) / 13; if (sq !== f.sq) { f.sq = sq; f.c.style.transform = 'scaleX(' + sq + ')'; }   /* the spin only squashes the one coin: it never turns into another shape */
       if (u >= 1) { root.removeChild(f.e); flies.splice(i, 1); shown += f.n; owed -= f.n; again(el.coins, 'pop'); if (f.big && bigT <= 0) { again(el.coins, 'big'); bigT = 0.8; } } } }
+  function xpc(n) { n = Math.round(n); if (n < 1e5) return String(n); var u = ['K', 'M', 'B', 'T', 'Q'], i = -1; while (n >= 1000 && i < 4) { n /= 1000; i++; } return (n >= 100 ? Math.round(n) : n.toFixed(1)) + u[i]; }
   function fmt(n) { n = Math.round(n); return n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
   /* ---------------------------------------------------------------- events */
@@ -187,9 +195,10 @@
     /* chip */
     set(0, 'lv', s.lv, function (x) { el.lvN.textContent = x; });
     set(0, 'xp', Math.round(100 * s.xp / Math.max(1, s.xpMax)), function (x) { el.xpU.style.width = x + '%'; });
-    set(0, 'xps', Math.round(s.xp) + '/' + s.xpMax, function (x) { el.xpS.textContent = x; });
-    if (goalHold > 0) { goalHold -= dt; if (goalHold <= 0) { el.goalI.textContent = 'NEXT:'; prev.goal = null; } }
-    if (goalHold <= 0) set(0, 'goal', s.goal || '', function (x) { el.goalT.textContent = x; if (goalWas !== null) again(el.goal, 'new'); goalWas = x; });
+    set(0, 'xps', xpc(s.xp) + '/' + xpc(s.xpMax), function (x) { el.xpS.textContent = x; });   /* [317-5a] a high level's XP in short form (4.3T, not 15 digits) */
+    /* [317-F3] the goal ladder: a met goal shows DONE! for 1.4 s, then the NEXT one slides in (never a met goal left on screen) */
+    if (goalHold > 0) { goalHold -= dt; if (goalHold <= 0) { el.goalI.textContent = 'NEXT:'; el.goal.classList.remove('met'); prev.goal = goalWas = s.goal || ''; el.goalT.textContent = goalWas; again(el.goal, 'new'); } }
+    if (goalHold <= 0 && !root.classList.contains('c2-out') && !root.classList.contains('c2-on')) set(0, 'goal', s.goal || '',   /* a goal met under the chest reveal is shown DONE! when the HUD is back */ function (x) { if (goalWas && x && x !== goalWas) { el.goalI.textContent = 'DONE!'; el.goalT.textContent = goalWas; el.goal.classList.remove('new'); again(el.goal, 'met'); goalHold = 1.4; goalWas = x; return; } el.goalT.textContent = x; if (goalWas) again(el.goal, 'new'); goalWas = x; });
     /* plate */
     var boss = s.boss;
     set(0, 'bossOn', !!boss, function (x) { el.plate.classList.toggle('boss', x); });
@@ -209,6 +218,8 @@
       set(0, 'bin', s.bossIn, function (x) { el.binT.innerHTML = x > 0 ? 'BOSS IN <b>' + x + '</b>' : 'BOSS NEXT!'; el.pips.forEach(function (p, i) { p.classList.toggle('on', i < 5 - x); p.style.display = i < 4 ? '' : 'none'; }); el.bin.classList.toggle('now', x <= 1); }); }
     /* toggles */
     set(0, 'auto', !!s.auto, function (x) { el.auto.classList.toggle('man', !x); el.autoT.textContent = x ? 'AUTO' : 'MANUAL'; });
+    set(0, 'alock', !!s.autoLocked, function (x) { el.auto.classList.toggle('lock', x); if (x) el.autoT.textContent = 'AUTO'; else el.autoT.textContent = s.auto ? 'AUTO' : 'MANUAL'; });   /* [317-B2] */
+    set(0, 'tapped', (s.taps | 0) >= ((SL.knobs && SL.knobs.tapHint) || 3), function (x) { root.classList.toggle('x-tapped', x); });   /* [317-B2] after 3 taps only the pulse stays */
     set(0, 'spd', s.speed, function (x) { el.spd.classList.toggle('x2', x === 2); el.spdT.textContent = x + 'x'; });
     set(0, 'gap', s.gap, function (x) { ['NEAR', 'MID', 'FAR'].forEach(function (n) { el.gb[n].classList.toggle('on', n === x); }); });
     /* coins */
@@ -234,7 +245,10 @@
       set(0, P + 'n', !!c.isNew, function (x) { o.el.classList.toggle('new', x); });
       set(0, P + 'L', !!c.locked, function (x) { o.el.classList.toggle('lock', x); });   /* brief 307-A: no fruit rolled yet: an empty socket that says ROLL (never charges, never fires) */
       set(0, P + 'm', !s.auto, function (x) { o.el.classList.toggle('man', x); });
-      if (c.ready && firstReady < 0) firstReady = i; });
+      if (c.ready && !c.locked && firstReady < 0) firstReady = i; });
+    /* [317-B2] TAP on the FIRST ready card only (MANUAL); in the Warden's BREAK, TAP NOW! on the card that ends it */
+    var brk = !!(boss && boss.breakOpen && !s.auto);
+    el.cards.forEach(function (o, i) { set(0, 'c' + i + 't1', i === firstReady && !s.auto, function (x) { o.el.classList.toggle('tp1', x); }); set(0, 'c' + i + 'tn', brk && i === firstReady, function (x) { o.el.classList.toggle('tn', x); }); });
     /* the pointing hand: MANUAL, a card ready, nothing tapped for 6 s */
     if (!s.auto && firstReady >= 0) { idleT += dt; if (s.clip) el.hand.classList.remove('on'); else if (idleT > 6) { var r = rectOf(el.cards[firstReady].el); el.hand.style.left = (r.x + r.w - 40) + 'px'; el.hand.style.top = (r.y + r.h - 46) + 'px'; el.hand.classList.add('on'); } } else { idleT = 0; el.hand.classList.remove('on'); }
     requestAnimationFrame(frameLoop); }

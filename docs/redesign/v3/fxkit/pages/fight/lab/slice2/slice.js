@@ -50,7 +50,13 @@
        a regular steps out (step art px), a 500 ms tell, then share x the captain's max HP (step 3 of our ladder), no dodge, no guard */
     foeMul: 1.4, fodMul: 1, heavy: { share: 0.15, tell: 500, step: 14, after: 700 }, gov: [0.5, 0.7, 0.3, 0.8, 2.4],   // gov: below 70% HP ordinary blows shrink (to 30% at 50% HP), above 80% they grow (to 2.4x at full HP): every wave hurts, none snowballs
     sp: { dy: -10, sc: 0.92, ease: 90, pad: 100, landMin: 480, maxWait: 600, allWait: 2500 },   // brief 083: depth row (art px up, scale); a new wave's first landing waits for the last death's end + pad (landMin = world.js jump landing 0.8 x 600 ms), at most maxWait ms extra [brief 087: pad/landMin/maxWait unused now: the wave starts after the last death's end, at most allWait ms extra]
-    sailMs: 3000, sailAt: 1900   // EXT.world.sail: a 3 s phase after the boss's chest has burst (only with a world module)
+    sailMs: 3000, sailAt: 1900,   // EXT.world.sail: a 3 s phase after the boss's chest has burst (only with a world module)
+    /* brief 317-F1 (MY VERSION). [317-B5] THE PROMISE: a new player's opening shot before wave 1 (ms from its start; zoom 2 on the Warden on the moored ship, focus fx/fy stage px);
+       [317-B2] THE TAP MATTERS: the TAP label leaves after tapHint taps, the first boss's BREAK window is breakMsNew long; [317-F4] crewLv: the crew's max HP grows with the level like the captain's (KN.lvHp);
+       [317-5b] edgeAt: the red damage edge only below this share of the captain's HP; [317-F3] goals: the goal ladder (then every 5 seas: REACH SEA n, BEAT THE SEA n BOSS) */
+    promise: { ms: 3300, fadeIn: 250, l1: 250, l2: 850, mark: 1500, pull: 2750, zoom: 2, fx: 990, fy: 236, wx: 1000, wy: 336, cx: 1112, cy: 336, cut: 320 },
+    tapHint: 3, breakMsNew: 3600, crewLv: true, edgeAt: 0.5,
+    goals: [['boss', 1], ['boss', 2], ['sea', 5], ['boss', 5], ['sea', 10], ['boss', 10]]
   };
   var CARD = {   // power = damage of the HIT form on the target; the KILL form is at least double and never less than the target's HP
     keel: { range: 'MELEE', name: 'KEEL BREAKER', word: 'KEEL', clip: 's1/keelS', spread: 'splash', pct: 0.5, power: 150, sec: 6, fx: 142 },
@@ -82,6 +88,7 @@
   function eback(u) { u = clamp(u, 0, 1); var c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); }   // overshoot then settle
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function emit(n, d) { (LIS[n] || []).forEach(function (f) { try { f(d || {}); } catch (e) { ERR.push('listener ' + n + ': ' + e); } }); if (window.EXT && window.EXT.world) xcall('world', function (m) { if (m.event) m.event(n, d || {}); }); }
+  function tm(k) { try { var T = window.TRAIN, v = T && T.mul ? +T.mul(k) : 1; return v > 0 && isFinite(v) ? v : 1; } catch (e) { return 1; } }   // [317-6] brief 317-F1 item 6: TRAIN (lever.js, brief 317-F2) multipliers 'dmg' | 'crew' | 'coins', read at the moment of use (no TRAIN = x1)
   /* ---- brief 080: THE PLUG-IN CONTRACT (window.EXT). A module that is absent does nothing; a module that throws is switched off for good (XERR) */
   var XOFF = {}, XERR = [];
   function xmod(name) { var X2 = window.EXT; return X2 && !XOFF[name] && X2[name] ? X2[name] : null; }
@@ -96,13 +103,14 @@
   function mkMate(id, i) { return { id: id, x: KN.crewX[i], bx: KN.crewX[i], y: KN.crewY, cd: i ? 1500 : 800, shot: -9999, hp: KN.crewHp, max: KN.crewHp, down: false, hopT: -9999, hurtT: -9999, num: null, ph: i ? 3.9 : 1.7, lob: KN.range[id] === 'LOB', healer: (CD ? CD.healer(id) : id === 'sorrel') && !(i && (CD ? CD.healer(DECK[0]) : DECK[0] === 'sorrel')) }; }   // two healers on deck: the front one keeps the +55 / 8 s tick (one HEAL clock on the plates)
   var S = {   /* brief 281 P2: with the game shell, S.coins is the shared player's Beli (see the accessor right after this object) */
     started: false, gap: null, gapName: KN.gap0, gapMoving: false, g: 0, stop: 0, speed: 1, auto: true, waveMode: 'together', held: false,
-    phase: 'fight', phaseEnd: 0, sea: 1, palSea: 1, wave: 0, best: 0, coins: 0, lv: 1, xp: 0, xpMax: KN.xpMax0, goal: 'BEAT THE BOSS',
+    phase: 'fight', phaseEnd: 0, sea: 1, palSea: 1, wave: 0, best: 0, coins: 0, lv: 1, xp: 0, xpMax: KN.xpMax0, goal: '' /* [317-F3] goalNow() fills it */,
     hero: { hp: KN.heroHp, max: KN.heroHp, gh: KN.heroHp, ghT: 0, lastStand: false, act: null, cd: 0, swingN: 0, hurtT: -9999, num: null, x: KN.heroX, bx: KN.heroX, dodgeT: -9999, healT: -9999, healFrom: 0, healTo: 0, healNext: KN.healEvery, hnum: null, word2: null },
     foes: [], fx: [], cracks: [], nums: [], tracers: [], waves: [], timers: [], shake: { amp: 0, t: 0, ms: 0 }, hword: null, flash: null,
     clip: null, boss: null, atk: null, atkFree: 0, nextAt: 0, waveLive: false, swUsed: false, pushT: 0,
     chest: null, run: null, defeat: null, slow: null, bestReached: 0, tok: null, tokAt: 0, tokN: 0, turn: 'us', eIdx: 0, crewI: 0, band: null, sband: null, lastFire: {}, paused: false, curBy: '', waveMin: 1, land: [], rage: 1, rageV: 1, nearNext: 0, warmT: -99999, stat: { minFight: 1, minBoss: 1 }, cnt: { heal: 0, dodge: 0, crit: 0, counter: 0, guard: 0, guardTry: 0, fincut: 0, feel: 0, feelStep: [0, 0, 0, 0], ladder: [0, 0, 0, 0], goldOut: 0, goldIn: 0, shatter: 0, intent: 0, numMax: 0, numMaxAt: 0, oCard: 0, oCardOpen: 0, oCardsFired: 0, oCardsFiredOpen: 0 }, group: null,
     crew: DECK.map(mkMate), mate: null,
-    shots: [], bolts: [], scorch: [], storm: 0, farBolt: -9999, farNext: 0, farX: 230, gust: -9999, brace: 0, edge: null, deathN: 0
+    shots: [], bolts: [], scorch: [], storm: 0, farBolt: -9999, farNext: 0, farX: 230, gust: -9999, brace: 0, edge: null, deathN: 0,
+    autoOK: true, autoPend: false, taps: 0, promise: null, cutT: -9999   // [317-B2] AUTO unlocked? / unlock due after the chest / card taps; [317-B5] the opening shot
   };
   /* brief 281 P2 (ONE GAME, ONE WALLET): inside the game shell the fight's coins ARE PLAYER.beli (pages/shared/state.js): every `S.coins += n` below pays the shared
      wallet, the shell saves it, and every other page's top strip shows it. Without the shell (?noshell=1) the fight counts for itself from 0, as before. */
@@ -123,12 +131,15 @@
     function tick(ms) { if (!(ms > 0)) return; var k = Math.exp(-ms / AFK.tau); A.c *= k; A.t = A.t * k + ms; }
     function rate() { return A.t > 0 ? A.c / A.t * 3600000 : 0; }
     function snap() { var live = S.waveLive || S.phase === 'boss' || S.phase === 'defeat', w = live ? Math.max(1, S.wave) : Math.max(S.wave + 1, (S.sea - 1) * 5 + 1);   // a cleared wave (or a dead boss: reward, sail, sea already +1) saves the NEXT one
-      P.fight = { lv: S.lv, xp: S.xp, xpMax: S.xpMax, wave: w, best: S.best, afk: { c: Math.round(A.c * 100) / 100, t: Math.round(A.t) } }; P.level = S.lv;
+      P.fight = { lv: S.lv, xp: S.xp, xpMax: S.xpMax, wave: w, best: S.best, au: !!S.autoOK, auto: !!S.auto, tp: S.taps | 0, afk: { c: Math.round(A.c * 100) / 100, t: Math.round(A.t) } };   /* [317-B2] au = AUTO unlocked, auto = his AUTO choice, tp = card taps */ P.level = S.lv;
       if (A.t >= AFK.minMs) P.afkPerHour = Math.round(AFK.share * rate()); }
     function save() { setTimeout(function () { try { snap(); P.changed('fight'); } catch (e) { ERR.push('prog save: ' + e); } }, 0); }   // after the emitting code has finished (bossDie raises the sea after 'reward')
-    function load() { var f = P.fight; if (f && f.afk && f.afk.t > 0) { A.c = +f.afk.c || 0; A.t = +f.afk.t || 0; } if (!f || !(f.lv >= 1)) return 0; S.lv = f.lv | 0; S.xp = +f.xp || 0; S.xpMax = +f.xpMax || KN.xpMax0; S.best = f.best | 0;
-      var m = KN.heroHp, i; for (i = 1; i < S.lv; i++) m = Math.round(m * (1 + KN.lvHp)); S.hero.max = S.hero.hp = S.hero.gh = m; return Math.max(1, f.wave | 0); }
-    return { snap: snap, save: save, load: load, tick: tick, rate: rate, sums: function () { return { c: A.c, t: A.t }; } }; })();
+    function load() { var f = P.fight; if (f && f.afk && f.afk.t > 0) { A.c = +f.afk.c || 0; A.t = +f.afk.t || 0; } if (!f || !(f.lv >= 1)) { var pl = P.level | 0; if (pl > 1) { S.lv = Math.min(999, pl); var xm = KN.xpMax0, j; for (j = 1; j < S.lv; j++) xm = Math.round(xm * KN.xpGrow); S.xpMax = xm; S.best = Math.max(0, (P.bossesBeaten | 0) * 5); hpFor(); } return 0; }   // [317-5a] a save with PLAYER.level and no PLAYER.fight (the RICH save) shows its real level (best = 5 x bosses beaten)
+      S.lv = f.lv | 0; S.xp = +f.xp || 0; S.xpMax = +f.xpMax || KN.xpMax0; S.best = f.best | 0;
+      S.autoOK = f.au !== false; S.auto = f.auto === undefined ? true : !!f.auto; if (!S.autoOK) S.auto = false; S.taps = f.tp | 0;   // [317-B2] a returning save keeps its own AUTO (a save from before 317 = unlocked)
+      hpFor(); return Math.max(1, f.wave | 0); }
+    function hpFor() { var m = KN.heroHp, i; for (i = 1; i < S.lv; i++) m = Math.round(m * (1 + KN.lvHp)); S.hero.max = S.hero.hp = S.hero.gh = m; }
+    return { had: function () { return !!(P.fight && P.fight.lv >= 1); }, snap: snap, save: save, load: load, tick: tick, rate: rate, sums: function () { return { c: A.c, t: A.t }; } }; })();
   var cards = [mkCard('WEAPON', 'keel'), mkCard('CREW', CD && CARD[CD.crewKey()] ? CD.crewKey() : 'smoke'), mkCard('FRUIT', CD && CD.fruitKey() && CARD[CD.fruitKey()] ? CD.fruitKey() : 'moon'), mkCard('ULTIMATE', 'sky')];
   var WP = window.WPN || null;   // brief 086: ?wpn=<m4 id> (wpn.js, loaded only then): the captain holds that m4 weapon; the WEAPON card is its own clip and death, with today's WEAPON numbers
   if (WP) { CARD.wpn = { range: 'MELEE', name: WP.name, word: WP.word, clip: WP.clipS, clipF: WP.clipF, spread: CARD.keel.spread, pct: CARD.keel.pct, power: CARD.keel.power, sec: CARD.keel.sec, fx: WP.fx, wpn: 1 }; cards[0] = mkCard('WEAPON', 'wpn'); }
@@ -139,7 +150,7 @@
      init(api), boss({delay, x, kind}) -> {x, coinAt}, busy() (true while the reveal owns the canvas), frame(V, realMs). A plug-in that throws is logged in ERR and the fight goes on */
   var C2 = window.CHEST2 || null, BOBQ = false;
   function c2g(fn) { if (!C2) return null; try { return fn(C2); } catch (e) { ERR.push('chest2: ' + (e && e.stack || e)); return null; } }
-  function c2resume() { if (!S.c2next) return false; S.c2next = false; if (S.phase === 'defeat') return false; if (!BOSSONLY && xmod('world') && xmod('world').sail) startSail(); else S.nextAt = S.g + 500; return true; }   // the reveal is over: the sail to the next sea (or, with ?boss=1, the next boss)
+  function c2resume() { if (!S.c2next) return false; S.c2next = false; if (S.autoPend) after(700, unlockAuto);   /* [317-B2] */ if (S.phase === 'defeat') return false; if (!BOSSONLY && xmod('world') && xmod('world').sail) startSail(); else S.nextAt = S.g + 500; return true; }   // the reveal is over: the sail to the next sea (or, with ?boss=1, the next boss)
   function c2back(ctx) { var V0 = V, s0 = so0; V = ctx; so0 = [0, 0]; BOBQ = true; try { S.ws = xmod('world') ? worldS() : null; drawBackdrop(true); } finally { V = V0; so0 = s0; BOBQ = false; } ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; return BD ? BD.bobNow || 0 : 0; }   // the fight's own living backdrop of this frame, drawn into the reveal's canvas (1280 x 720, no shake)
   function c2post(ctx) { var V0 = V; V = ctx; try { var bf = bossFoe(); if (bf && bf.dead) { drawWarden(bf, 'under'); drawWarden(bf, 'over'); } overheads(); weather(); var wa = S.g - S.warmT; if (wa >= 0 && wa < 2600) { V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = 'rgba(255,170,90,' + (0.16 * Math.sin(Math.PI * wa / 2600)).toFixed(3) + ')'; V.fillRect(0, 0, 1280, 500); } if (OPT('numbers')) numbers(); } finally { V = V0; } ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; }   // what the fight still has in the air when the reveal takes the canvas (what is left of the Warden, the bars over our three, the last rain, the warm light, the gold numbers)
   function setWpn(w) {   // brief 090: change the held m4 weapon at runtime (086's mechanics: the captain holds it, the WEAPON card plays its clip and shows its picture)
@@ -241,7 +252,7 @@
   function feel(amount, maxHp, o) {
     o = o || {}; var F = KN.feel, i = o.kill ? 3 : feelStep(amount, maxHp, !!o.ours && !o.crew); if (o.ours && S.feelMin) i = Math.max(i, S.feelMin);   // a boss move carries its minimum step
     S.cnt.feel++; S.cnt.feelStep[i]++;
-    var r = { step: i + 1, stop: F.stop[i], shake: OPT('shake') ? (o.ours ? F.shakeUs : F.shake)[i] : 0, kb: F.kb[i], flash: F.flash[i], edge: o.ours ? F.edge[i] : 0 };
+    var r = { step: i + 1, stop: F.stop[i], shake: OPT('shake') ? (o.ours ? F.shakeUs : F.shake)[i] : 0, kb: F.kb[i], flash: F.flash[i], edge: o.ours && !o.crew && S.hero.hp < S.hero.max * KN.edgeAt ? F.edge[i] : 0 };   // [317-5b] the red edge only when the captain is really in danger (under half HP), never for a mate's hit
     S.stop = Math.max(S.stop, r.stop); if (r.shake) shake(r.shake); if (r.edge) S.edge = { born: S.g, a: r.edge };   // hit-stop, screen shake, the red edge (our side, top two steps)
     return r;
   }
@@ -378,7 +389,7 @@
     f.hp = 0; f.dead = { t: S.g, vx: 200 + rnd(0, 120), vy: -280 - rnd(0, 80), inClip: !!o.inClip }; if (S.atk === f) S.atk = null;
     var xd = !o.wpn && !o.own && (!o.inClip || o.clipX !== undefined) && (f.tier === 'regular' || f.tier === 'elite') ? extDeath(f, o) : null; f.dead.ext = xd;   // brief 086: a kill by the m4 weapon card keeps that weapon's own death   // EXT.death: a rare death replaces the fall; a card's kill too when the slice draws that clip's figures (the clip's own death is then hidden)
     var p = toS(f.bx, 126 - 30); emit('kill', { id: f.id, x: Math.round(p.x), y: Math.round(p.y), finisher: !!o.fin, cause: xd ? xd.cause : undefined, rare: !!xd }); log('kill', f.id + (o.fin ? ' finisher' : ''));
-    if (f.T.coin) { var cn = f.T.coin * (o.fin ? 2 : 1); if (!goldNum(f, cn, xd ? xd.o.ms : 0)) { if (xd) after(xd.o.ms, function () { coin(cn, f.bx, 126 - 30); }); else coin(cn, f.bx, 126 - 30); } } addXp(f.T.xp);   // FINISH GOLD pays when the number reaches the counter (an EXT death: at its end)
+    if (f.T.coin) { var cn = Math.round(f.T.coin * (o.fin ? 2 : 1) * tm('coins'));   /* [317-6] */ if (!goldNum(f, cn, xd ? xd.o.ms : 0)) { if (xd) after(xd.o.ms, function () { coin(cn, f.bx, 126 - 30); }); else coin(cn, f.bx, 126 - 30); } } addXp(f.T.xp);   // FINISH GOLD pays when the number reaches the counter (an EXT death: at its end)
     if (!o.inClip) star(f.x - 4, 126 - 30, 12, COL.pale);
     if (f.tier !== 'boss') plg(function (m) { m.kill({ id: f.id, tier: f.tier, x: Math.round(p.x), y: Math.round(p.y) }); });   // brief 090: enemies sometimes drop what they hold
   }
@@ -421,7 +432,7 @@
   function schedule() {   // who takes the free token: a queued card first (it waits at most one main action), then the side whose turn it is, else the other side
     if (!tokFree() || S.clip || S.phase === 'pushed' || S.phase === 'defeat' || !S.started) return;
     for (var i = 0; i < 4; i++) if (cards[i].queued && cards[i].ready && canFire()) { fire(i); return; }
-    var b = S.boss; if (b && b.breakOpen) { if (S.auto) autoCards(); return; }   // a BREAK is answered by a card (or the captain's finisher, bossUpdate)
+    var b = S.boss; if (b && b.breakOpen) { autoCards(); return; }   /* [317-B2] a QUEUED tap fires in the BREAK in MANUAL too (autoCards fires queued cards first, the rest only on AUTO) */   // a BREAK is answered by a card (or the captain's finisher, bossUpdate)
     var us = function () { if (S.auto && autoCards()) return true; return heroStart(); }, them = function () { return enemyStart(); };
     if (S.turn === 'us') { if (!us()) them(); } else if (!them()) { if (b && b.next) heroStart(); else us(); }   // while the Warden counts down to his move only a basic fits in: cards wait for our turn
   }
@@ -700,7 +711,7 @@
     if (a < 140) return { anim: A[0], tick: A[1], x: x + 6, trail: tr };
     if (a < 240) return { anim: A[0], tick: A[2], x: x + 4.2, trail: tr };
     return { anim: A[0], tick: A[3], x: x + 1.8, trail: tr }; }
-  function lvMul() { return (1 + KN.lvDmg * (S.lv - 1)) * (S.hero.lastStand ? KN.lastStand : 1); }
+  function lvMul() { return (1 + KN.lvDmg * (S.lv - 1)) * (S.hero.lastStand ? KN.lastStand : 1) * tm('dmg'); }   // [317-6] x TRAIN 'dmg' (basic, counter, every card)
   function heroUpdate(dt) {
     var h = S.hero, a = h.act; h.cd -= dt;
     if (S.g - h.ghT > KN.ghostMs) h.gh += (h.hp - h.gh) * Math.min(1, dt / 140);
@@ -837,7 +848,7 @@
     var b = S.boss; if (!b) return; var f = b.foe; if (f.dead) return;
     var seg = f.max / KN.bossSegs, fl = segFloor();
     if (!b.breakOpen && f.landed && (b.seg < 2 || b.slammed) && f.hp <= fl + seg * KN.breakAt[Math.min(2, b.seg)] && f.st === 'idle') {
-      b.breakOpen = true; b.breakT = S.g + KN.breakMs; b.breakStart = S.g; f.st = 'stagger'; f.age = 0; f.hop = 0; W.play('kneel', S.g);   // he goes down on one knee for the window
+      b.breakOpen = true; b.breakT = S.g + (S.autoOK ? KN.breakMs : KN.breakMsNew); if (!S.autoOK) tapNowCard();   /* [317-B2] */ b.breakStart = S.g; f.st = 'stagger'; f.age = 0; f.hop = 0; W.play('kneel', S.g);   // he goes down on one knee for the window
       emit('boss_break', { seg: b.seg }); log('special', 'break'); S.stop = Math.max(S.stop, 100); shake(7, 300); crack(f.x - f.off - 4, 30);
       fx({ type: 'parts', x: f.x - f.off - 6, y: 126 - 60, n: 16, seed: 11, spd: [120, 300], ang: [-3.1, 0.1], grav: 300, life: 420, cols: ['#C8F4FF', COL.pale, '#7FD8FF'], streak: 0.03, size: 2 });
     }
@@ -847,18 +858,18 @@
     var b = S.boss; if (!b) return; var f = b.foe; f.hp = segFloor(); b.seg++; b.breakOpen = false; if (b.seg < KN.bossSegs) { f.st = 'roar'; f.age = 0; f.mt0 = S.g; f.roared = false; f.hop = 0; b.moveN = 0; W.play('stage', S.g); }   // stage 3 opens on the slam; it cannot break before the slam has landed
     if (b.seg < KN.bossSegs && S.holdEvery) { S.held = true; S.heldWhy = 'stage ' + (b.seg + 1); }
     if (b.seg < KN.bossSegs) S.sband = { t0: S.g, txt: b.seg === 1 ? 'THE WARDEN: ANGRY' : 'THE WARDEN: RAGE' };   // his own red band
-    log('payoff', 'segment'); coin(KN.segCoin, f.x - 6, 126 - 60); fx({ type: 'ring', x: f.x - 6, y: 126 - 50, r0: 6, r1: 54, th: 3, sq: 1, col: COL.gold, life: 360 });
+    log('payoff', 'segment'); coin(Math.round(KN.segCoin * tm('coins')), f.x - 6, 126 - 60);   /* [317-6] */ fx({ type: 'ring', x: f.x - 6, y: 126 - 50, r0: 6, r1: 54, th: 3, sq: 1, col: COL.gold, life: 360 });
     if (b.seg >= KN.bossSegs) bossDie(inClip);
   }
   function bossDie(inClip) {
     var b = S.boss, f = b.foe, wx = f.x - 4, kind = KN.wDeaths[S.deathN++ % KN.wDeaths.length], dl = KN.wChest[kind]; f.hp = 0; f.dead = { t: S.g, vx: 150, vy: -360, inClip: false, kind: kind }; if (S.atk === f) S.atk = null;
     W.play(kind, S.g); emit('boss_death', { kind: kind }); log('special', 'death_' + kind); if (holder(f)) relTok(f); log('bossmin', Math.round(S.stat.minBoss * 1000) / 1000); if (S.holdOn === 'B:death') { S.held = true; S.holdOn = null; }   // cut apart / over the rail, alternating
     var p = toS(wx, 126 - 60); emit('kill', { x: Math.round(p.x), y: Math.round(p.y), finisher: true }); log('kill', 'boss finisher'); emit('boss_dead', {}); log('boss_dead', b.name); log('bosslen', Math.round((S.g - b.t0) / 100) / 10);
-    S.hero.lastStand = false; S.boss = null; S.best = Math.max(S.best, S.wave); emit('cleared', { n: S.wave });
+    S.hero.lastStand = false; S.boss = null; S.best = Math.max(S.best, S.wave); emit('cleared', { n: S.wave }); emit('wavecleared', { n: S.wave, boss: true });   /* [317-6] */
     var cxA = wx - 18, coinAt = dl + 600 + 620, c2 = c2g(function (m) { return m.boss({ delay: dl, x: wx, kind: kind }); }), plc = c2 ? null : plg(function (m) { return m.boss({ delay: dl, x: wx }); }); if (plc) { cxA = plc.x; coinAt = plc.coinAt; } if (c2) { cxA = c2.x; coinAt = c2.coinAt; }   // brief 246: with ?chest=2 our reveal takes the reward   // brief 090: the plunder chest replaces the small chest; its coins burst when it opens
-    var each = Math.round(KN.bossCoin / 10); for (var i = 0; i < 10; i++) (function (i) { after(coinAt + i * 70, function () { coin(each, cxA + ((i * 7) % 9) - 4, 126 - 22); }); })(i);
-    addXp(KN.tier.boss.xp); emit('reward', { coins: KN.bossCoin, xp: KN.tier.boss.xp }); log('reward', KN.bossCoin);
-    S.chest = plc || c2 ? null : { x: wx - 18, born: S.g + dl }; if (S.goal === 'BEAT THE BOSS') S.goal = 'REACH WAVE 10';   // the reward: a chest drops, pops open, coins burst out, XP
+    var bc = Math.round(KN.bossCoin * tm('coins')), each = Math.round(bc / 10);   /* [317-6] */ for (var i = 0; i < 10; i++) (function (i) { after(coinAt + i * 70, function () { coin(each, cxA + ((i * 7) % 9) - 4, 126 - 22); }); })(i);
+    addXp(KN.tier.boss.xp); emit('reward', { coins: bc, xp: KN.tier.boss.xp }); log('reward', bc);
+    S.chest = plc || c2 ? null : { x: wx - 18, born: S.g + dl }; if (!S.autoOK && !BOSSONLY) { S.autoPend = true; if (!c2) after(dl + KN.chestMs, unlockAuto); }   // [317-B2] his first boss win unlocks AUTO after its chest (the goal chip: goalNow)   // the reward: a chest drops, pops open, coins burst out, XP
     after(1200, function () { if (S.phase !== 'defeat') reviveCrew(); });   // 2026-12-16 (mission 167, sweep fault): the crew get up after the boss instead of lying on deck through the reward and the sail
     S.phase = 'reward'; S.phaseEnd = S.g + KN.rewardMs; S.sea++; S.swUsed = false; S.waveLive = false; S.nextAt = S.g + 300;
     if (!BOSSONLY && xmod('world') && xmod('world').sail) { S.nextAt = 0; var stok = S.sailTok = (S.sailTok || 0) + 1; after(dl + KN.sailAt, function () { if (S.sailTok === stok) startSail(); }); }   // EXT.world.sail: the next sea comes after a 3 s sail
@@ -867,6 +878,51 @@
     shake(10, 500); S.flash = { col: '255,244,216', born: S.g, ms: 300 }; S.warmT = S.g + 600;   // the storm clears over 1.5 s, warm light returns
   }
 
+  function unlockAuto() { if (S.autoOK || !S.autoPend) return; S.autoOK = true; S.autoPend = false; S.auto = true; log('special', 'auto_unlocked'); emit('autounlock', {}); if (PROG) PROG.save(); }   // [317-B2] AUTO UNLOCKED: its own reward moment (hud.js), AUTO on; from now on the button is his
+  function tapNowCard() { if (cards.some(function (c) { return c.ready && !c.locked; })) return; for (var i = 0; i < cards.length; i++) { var c = cards[i]; if (!c.locked && !c.d.ult) { c.charge = 1; c.ready = true; c.readyAt = S.g; return; } } }   // [317-B2] before AUTO, the BREAK always has a card to TAP
+  /* [317-F3] THE GOAL LADDER: the next goal not yet met (KN.goals, then every 5 seas) */
+  function goalNow() { var G = KN.goals, b = S.best | 0, sr = Math.max(S.sea, Math.floor(b / 5) + 1), i, g, k;   // sr: the furthest sea reached (a save that starts back at wave 1 keeps its best)
+    for (i = 0; i < 400; i++) { k = (Math.floor((i - G.length) / 2) + 3) * 5; g = i < G.length ? G[i] : [(i - G.length) % 2 ? 'boss' : 'sea', k];
+      if (g[0] === 'boss' ? b < g[1] * 5 : sr < g[1]) return g[0] === 'boss' ? (g[1] === 1 ? 'BEAT THE WARDEN' : 'BEAT THE SEA ' + g[1] + ' BOSS') : 'REACH SEA ' + g[1]; }
+    return 'SAIL ON'; }
+  /* [317-F4] CREW HP SCALES: a mate's max HP = crewHp x (1 + lvHp)^(level - 1) x TRAIN 'crew', checked every step (a level-up or a purchase works at once, the HP share is kept) */
+  function crewMax() { return Math.round(KN.crewHp * (KN.crewLv ? Math.pow(1 + KN.lvHp, S.lv - 1) : 1) * tm('crew')); }
+  function syncCrew() { var m = crewMax(); S.crew.forEach(function (c) { if (c.max === m) return; var u = c.max > 0 ? c.hp / c.max : 1; c.max = m; if (!c.down) { c.hp = Math.max(1, Math.round(m * u)); c.gh = c.hp; } }); }
+  /* [317-B5] THE PROMISE: a new player's first 3.3 s. The camera on the Harbour Warden on the moored ship, his chest glowing beside him, "SINK HIM. HIS CHEST IS YOURS.",
+     BOSS IN 5 WAVES; a tap skips it; a white cut, then wave 1. Drawn with the Warden rig and CHEST4 (chest2/chest.js); no new art. ?promise=1 forces it, ?promise=0 turns it off */
+  function docCls(on) { try { var R = document.documentElement; R.classList.toggle('x-promise', !!on); if (!on && !R.classList.contains('x-promise-in')) { R.classList.add('x-promise-in'); setTimeout(function () { R.classList.remove('x-promise-in'); }, 700); } } catch (e) { } }   // the HUD and the dock leave for the shot and step back in after it
+  function startPromise() { S.phase = 'promise'; S.promise = { t0: S.g, wait: true }; setTimeout(function () { try { if (window.CHEST4) CHEST4.bake(); } catch (e) { } if (S.promise) { S.promise.wait = false; S.promise.t0 = S.g; } }, 0);   /* the chest art is baked (~0.3 s) under the black first frame, so the shot starts whole */ docCls(true); W.reset(); W.play('idle', S.g); log('special', 'promise'); emit('promise', { ms: KN.promise.ms }); }
+  function endPromise(skipped) { if (!S.promise) return; S.promise = null; S.phase = 'fight'; S.storm = 0; S.cutT = S.g; docCls(false); W.reset(); log('special', skipped ? 'promise_skip' : 'promise_end'); emit('promise_end', { skipped: !!skipped });
+    try { spawnWave(); } catch (e) { ERR.push('spawn: ' + (e && e.stack || e)); } }
+  function pdisc(cx, cy, R, st) { for (var y = -R; y <= R; y += st) { var hw = Math.round(Math.sqrt(Math.max(0, R * R - y * y)) / st) * st; if (hw > 0) V.fillRect(cx - hw, cy + y, hw * 2, st); } }   // a disc on a st-px grid (no smooth edge)
+  function promiseWorld() { var K = KN.promise, a = S.g - S.promise.t0, pu = 0.5 + 0.5 * Math.sin(a / 130), C4 = window.CHEST4, r;
+    V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = 'rgba(5,7,15,0.5)'; V.fillRect(0, 0, 1280, 720);   // the world goes dark: one light, the chest (the Maw's rule)
+    if (W && W.ready) { ['under', 'body', 'over'].forEach(function (L) { W.draw(V, K.wx, K.wy, S.g, { layer: L }); }); V.setTransform(1, 0, 0, 1, 0, 0); }
+    V.globalCompositeOperation = 'lighter';
+    for (r = 6; r >= 1; r--) { V.fillStyle = 'rgba(70,210,190,' + (0.06 + 0.035 * pu).toFixed(3) + ')'; pdisc(K.cx, K.cy - 26, r * 14 + Math.round(4 * pu / 2) * 2, 2); }   // the glow: five stepped discs
+    for (r = 0; r < 5; r++) { var ang = -1.5708 + (r - 2) * 0.32 + 0.05 * Math.sin(a / 400 + r), L2 = 90 + 20 * ((r * 7) % 3) + 12 * pu, x0 = K.cx, y0 = K.cy - 30;   // rays out of the lid
+      V.fillStyle = 'rgba(190,255,240,' + (0.16 + 0.1 * pu).toFixed(3) + ')'; for (var q = 0; q < L2; q += 4) { var w2 = 2 + Math.round(q / 18) * 2; V.fillRect(Math.round((x0 + Math.cos(ang) * q) / 2) * 2 - w2 / 2, Math.round((y0 + Math.sin(ang) * q) / 2) * 2, w2, 4); } }
+    V.globalCompositeOperation = 'source-over';
+    if (C4 && !S.promise.wait) { try { V.setTransform(1, 0, 0, 1, 0, 0); C4.draw(V, 'deepsea', K.cx, K.cy, { rar: 4, gap: 1 + Math.round(2 * pu), gapCol: '#C8FFF4' });   /* 1 art px = 1 stage px: the 2x camera shows it on the game's 2-px grid */ } catch (e) { ERR.push('promise chest: ' + e); } V.setTransform(1, 0, 0, 1, 0, 0); }
+  }
+  function promiseTop() { var K = KN.promise, a = S.g - S.promise.t0, z = K.zoom, u, al;
+    if (a >= K.pull) z = 1 + (K.zoom - 1) * (1 - eio((a - K.pull) / (K.ms - K.pull)));
+    if (z > 1.001) { var sw = 1280 / z, sh = 720 / z, sx0 = Math.round(clamp(K.fx - sw / 2, 0, 1280 - sw)), sy0 = Math.round(clamp(K.fy - sh / 2, 0, 720 - sh)); GREY.getContext('2d').drawImage(view, 0, 0); V.setTransform(1, 0, 0, 1, 0, 0); V.imageSmoothingEnabled = false; V.drawImage(GREY, sx0, sy0, sw, sh, 0, 0, 1280, 720); }   // the camera: a whole 2x on him, then the pull back
+    V.setTransform(1, 0, 0, 1, 0, 0); var bar = Math.round(64 * (a < K.pull ? eo(a / 220) : 1 - eio((a - K.pull) / (K.ms - K.pull))) / 2) * 2; V.fillStyle = '#05070F'; V.fillRect(0, 0, 1280, bar); V.fillRect(0, 720 - bar, 1280, bar);   // letterbox: a film
+    al = a < K.pull ? 1 : 1 - clamp((a - K.pull) / 260, 0, 1); V.globalAlpha = al;
+    if (a >= K.l1) { u = clamp((a - K.l1) / 160, 0, 1); txt('SINK HIM.', 300 + (u < 1 ? Math.round((1 - eo(u)) * -40) : 0), 236, Math.round(96 * (1 + 0.6 * (1 - eo(u)))), '#FFF4E8'); }
+    if (a >= K.l2) { u = clamp((a - K.l2) / 160, 0, 1); txt('HIS CHEST IS YOURS.', 300, 330, Math.round(56 * (1 + 0.5 * (1 - eo(u)))), '#FFD23C'); }
+    if (a >= K.mark) { u = eo(clamp((a - K.mark) / 220, 0, 1)); var my = Math.round(430 + 30 * (1 - u)), mx = 300;   // the marker: BOSS IN 5 WAVES and the road there (four waves, then his skull)
+      V.globalAlpha = al * u; V.fillStyle = 'rgba(20,12,28,0.92)'; V.fillRect(mx - 190, my - 30, 380, 92); V.fillStyle = '#FFD23C'; V.fillRect(mx - 190, my - 30, 380, 4); V.fillRect(mx - 190, my + 58, 380, 4); V.fillRect(mx - 190, my - 30, 4, 92); V.fillRect(mx + 186, my - 30, 4, 92);
+      txt('BOSS IN 5 WAVES', mx, my, 40, '#FFE8C0');
+      for (var i = 0; i < 5; i++) { var px = mx - 128 + i * 64, py = my + 34, lit = i === 4; V.setTransform(1, 0, 0, 1, 0, 0);
+        if (lit) { var bl = Math.sin(a / 90) > 0; V.fillStyle = bl ? '#FF3A2A' : '#B81A2A'; V.fillRect(px - 12, py - 10, 24, 20); V.fillStyle = '#F4F8FF'; V.fillRect(px - 8, py - 8, 16, 10); V.fillRect(px - 6, py + 2, 12, 4); V.fillStyle = '#05070F'; V.fillRect(px - 6, py - 5, 4, 4); V.fillRect(px + 2, py - 5, 4, 4); }
+        else { V.fillStyle = '#FFE8C0'; V.fillRect(px - 2, py - 8, 4, 16); V.fillRect(px - 6, py - 4, 12, 8); V.fillRect(px - 8, py - 2, 16, 4); }
+        if (i < 4) { V.fillStyle = 'rgba(255,232,192,0.5)'; V.fillRect(px + 16, py - 1, 32, 2); } } }
+    V.globalAlpha = 1; if (a < K.fadeIn) { V.fillStyle = 'rgba(5,7,15,' + (1 - a / K.fadeIn).toFixed(3) + ')'; V.fillRect(0, 0, 1280, 720); }   // out of black
+  }
+  function skipPromise() { if (!S.promise) return false; endPromise(true); return true; }
+  addEventListener('pointerdown', function () { if (S.promise && S.g - S.promise.t0 > 150) skipPromise(); }, true); addEventListener('keydown', function (e) { if (S.promise && (e.key === ' ' || e.key === 'Enter')) skipPromise(); });
   function startSail() { if (S.phase === 'defeat' || S.boss) return;
     S.sail = { t0: S.g, from: S.sea - 1, to: S.sea }; S.phase = 'sail'; S.nextAt = S.g + KN.sailMs; emit('sail', { from: S.sail.from, to: S.sail.to, ms: KN.sailMs }); log('special', 'sail'); holdAt('sail'); }
   /* ------------------------------------------------------------ crew: two small mates at the rail, a pot-shot every 1.5 s */
@@ -967,7 +1023,7 @@
   }
   function whyNot() { if (S.clip) return 'clip'; if (S.stop > 0) return 'stop'; if (S.phase === 'pushed') return 'pushed'; var h = S.hero; if (h.act) return 'act ' + h.act.k; if (h.ret) return 'ret'; if (S.g - h.dodgeT < KN.dodgeMs) return 'dodge'; if (!tokFree()) return 'tok ' + (S.tok ? S.tok.kind : S.held ? 'held' : 'gap'); return canFire() ? 'free' : 'settle/slot'; }   // test only
   function tap(i) {
-    var c = cards[i]; if (!c) return 'queued'; if (c.locked) { emit('locked', { i: i }); return 'locked'; }   // brief 307-A: the empty FRUIT socket (no fruit rolled yet)
+    var c = cards[i]; if (!c) return 'queued'; if (c.locked) { emit('locked', { i: i }); return 'locked'; } S.taps++; if (S.taps === KN.tapHint && PROG) PROG.save();   /* [317-B2] */   // brief 307-A: the empty FRUIT socket (no fruit rolled yet)
     if (c.ready && canFire()) { fire(i); return 'fired'; }   // in a gap it fires now; otherwise it is queued and takes the token at the next gap
     if (c.ready && yieldOpen()) { fire(i); S.hero.ret = S.yieldRet; S.yieldRet = null; return 'fired'; }   // brief 087: a tap into the Warden's open window always fires: the captain's own basic yields to it
     c.queued = true; emit('queued', { i: i, ready: c.ready }); return 'queued';   // no tap is refused: an uncharged card fires the moment it is full
@@ -1123,6 +1179,7 @@
     if (S.sband && S.g - S.sband.t0 > KN.band.stageMs) S.sband = null;
     if (S.stop > 0) { S.stop -= dt; return; }
     S.g += dt;
+    if (S.phase === 'promise') { if (!S.promise) S.phase = 'fight'; else { if (S.promise.wait) S.promise.t0 = S.g; S.storm = Math.min(0.6, S.storm + dt / 1500); if (S.g - S.promise.t0 >= KN.promise.ms) endPromise(false); } return; }   // [317-B5] nothing acts during the promise
     numStep(); guardStep();
     if (S.timers.length) { var due = S.timers.filter(function (t) { return t.at <= S.g; }); if (due.length) { S.timers = S.timers.filter(function (t) { return t.at > S.g; }); due.forEach(function (t) { t.fn(); }); } }
     if (S.clip && S.clip.pre > 0) { if (S.band && !S.clip.underBand) return; S.clip.pre -= dt; return; }   // he dashes into the gap first (the world holds its breath for 200 ms)
@@ -1151,12 +1208,12 @@
     heroUpdate(wdt); wavesUpdate(wdt); S.foes.forEach(function (f) { foeUpdate(f, wdt); }); crewUpdate(wdt); bossUpdate();
     S.foes = S.foes.filter(function (f) { return !f.dead || S.g - f.dead.t < (f.tier === 'boss' ? 2300 : f.dead.ext ? f.dead.ext.o.ms : 900); });
     a = alive();
-    if (!a.length && S.waveLive && S.phase !== 'boss') { S.waveLive = false; S.best = Math.max(S.best, S.wave); emit('cleared', { n: S.wave }); log('payoff', 'cleared'); log('wavemin', Math.round(S.waveMin * 1000) / 1000); coin(KN.clearCoin, KN.slots3[0], 126 - 30);
+    if (!a.length && S.waveLive && S.phase !== 'boss') { S.waveLive = false; S.best = Math.max(S.best, S.wave); emit('cleared', { n: S.wave }); emit('wavecleared', { n: S.wave, boss: false }); log('payoff', 'cleared'); log('wavemin', Math.round(S.waveMin * 1000) / 1000); coin(Math.round(KN.clearCoin * tm('coins')), KN.slots3[0], 126 - 30);   /* [317-6] wavecleared + TRAIN coins */
       var h = S.hero; h.hp = Math.min(h.max, h.hp + Math.round(h.max * KN.healWave)); S.nextAt = S.g + KN.calmMs;
       var dEnd = 0; S.foes.forEach(function (f) { if (f.dead && f.tier !== 'boss') dEnd = Math.max(dEnd, f.dead.t + (f.dead.ext ? f.dead.ext.o.ms : 900)); }); S.nextAt += clamp(dEnd - S.nextAt, 0, KN.sp.allWait); }   // brief 083: no landing into a body still dying; brief 087: the new wave starts only once the last body has finished dying (its whole arrival, not only the landing, is clear of it)
     if (S.nextAt && S.g >= S.nextAt) { S.nextAt = 0; S.wave++; spawnWave(); }
     xcall('crewsig', function (m) { if (m.tick) m.tick(wdt); });   // brief 118: crew signatures (crewsig.js, ?crew=a|b only) may take the free token before schedule()
-    computeFinish(); cardFlags(); schedule();
+    computeFinish(); cardFlags(); schedule(); S.goal = goalNow(); syncCrew();   // [317-F3] [317-F4]
   }
 
   /* ------------------------------------------------------------ drawing */
@@ -1482,7 +1539,7 @@
       S.waves.forEach(function (w) { atArt(w.x - 12, 126 - 30, function (X) { E.FXT.arc(X, { x: 0, y: 0, r: w.crit ? 18 : 14, a0: -1.15, a1: 1.15, th: w.crit ? 7 : 5, life: 400, col: w.crit ? '#FFD23C' : '#5FD4FF', edge: '#FFFFFF', deep: w.crit ? '#7A1622' : '#2A6FB0' }, 70, 0.2); }); });
       drawAims(); drawShots();
       S.fx = S.fx.filter(function (f) { return S.g - f.born < f.life; }); artT(); S.fx.forEach(function (f) { var a = S.g - f.born, fn = E.FXT[f.type]; if (fn) fn(V, f, a, a / f.life, S.g); }); V.setTransform(1, 0, 0, 1, 0, 0);
-      drawWarden(bf, 'over');   // his thrown anchor and chain, dust, slashes: over our fighters
+      if (S.promise) promiseWorld();   /* [317-B5] */ drawWarden(bf, 'over');   // his thrown anchor and chain, dust, slashes: over our fighters
     } else {
       S.fx = S.fx.filter(function (f) { return S.g - f.born < f.life; });
       if (bf) { drawWarden(bf, 'under'); drawFoe(bf); drawWarden(bf, 'over'); }   // the live Warden stands in the clip's enemy spot (the clip draws no boss); the clip's effects go over him
@@ -1505,7 +1562,8 @@
     if (S.defeat) { var sat = 1 - 0.65 * clamp((performance.now() - S.defeat.r0) / 500, 0, 1); GREY.getContext('2d').drawImage(view, 0, 0); V.setTransform(1, 0, 0, 1, 0, 0); V.filter = 'saturate(' + Math.round(sat * 100) + '%)'; V.drawImage(GREY, 0, 0); V.filter = 'none'; }
     if (bf && W && W.greyNow(S.g)) { GREY.getContext('2d').drawImage(view, 0, 0); V.setTransform(1, 0, 0, 1, 0, 0); V.filter = 'saturate(40%)'; V.drawImage(GREY, 0, 0); V.filter = 'none'; }   // DEATH: the freeze drains the world to 40%
     plg(function (m) { m.post(V, S.g); }); V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1; V.globalCompositeOperation = 'source-over';   // brief 090: CALAMITY's ink pass
-    overheads(); var U5 = window.ULTSHOW; if (U5) U5.post(V); if (OPT('numbers') && !(U5 && U5.zooming && U5.zooming())) numbers(); drawBand(); if (U5) U5.top(V); plg(function (m) { m.top(V, S.g); }); V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1;   // brief 090: the stamp, drops flying to the bag   // brief 082: push-in + ink frame (ultshow.js), then the numbers, the band, the face cut-in
+    if (!S.promise) overheads(); var U5 = window.ULTSHOW; if (U5) U5.post(V); if (OPT('numbers') && !(U5 && U5.zooming && U5.zooming())) numbers(); drawBand(); if (U5) U5.top(V); plg(function (m) { m.top(V, S.g); }); V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1;   // brief 090: the stamp, drops flying to the bag   // brief 082: push-in + ink frame (ultshow.js), then the numbers, the band, the face cut-in
+    if (S.promise) promiseTop(); else { var ct = S.g - S.cutT; if (ct >= 0 && ct < KN.promise.cut) { V.setTransform(1, 0, 0, 1, 0, 0); V.fillStyle = 'rgba(255,255,255,' + (0.85 * (1 - ct / KN.promise.cut)).toFixed(3) + ')'; V.fillRect(0, 0, 1280, 720); } }   // [317-B5] the shot, then the white cut
     xcall('crewsig', function (m) { if (m.top) { V.save(); m.top(V); V.restore(); } }); V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1;   // brief 118: the name plate and the reaction face, over the numbers
   }
   var BANDCOL = { keel: '#FFB43C', smoke: '#B8B0D8', moon: '#7FD8FF', sky: '#FF6A3C', snuff: '#FFD27A', wire: '#7CE8FF', beacon: '#FFF0A0', forge: '#FF7A3C',
@@ -1544,13 +1602,13 @@
       boss: b ? { name: b.name, hp: Math.round(b.foe.hp), max: b.foe.max, segs: KN.bossSegs, seg: b.seg, breakOpen: b.breakOpen,
         next: b.next && !b.breakOpen ? { move: ({ swing: 'SWING', throw: 'THROW', reach: 'REACH', slam: 'SLAM' })[b.next.mv], inMs: Math.max(0, Math.round(b.next.at - S.g)), total: Math.round(b.next.at - b.next.t0), target: b.next.mv === 'slam' ? 'all' : b.next.tg ? b.next.tg.id : 'captain' } : null } : null,
       crew: S.crew.map(function (c) { return { id: c.id, name: c.id.toUpperCase(), hp: Math.round(c.hp), max: c.max, down: !!c.down, role: KN.range[c.id], healer: !!c.healer, job: c.healer ? 'HEAL' : CD && CD.job(c.id) !== 'HEAL' ? CD.job(c.id) : c.lob ? 'BOMBS' : 'GUNNER' }; }),
-      goal: S.goal, clip: S.clip && S.clip.card >= 0 ? { card: S.clip.card } : null };
+      goal: S.goal, clip: S.clip && S.clip.card >= 0 ? { card: S.clip.card } : null, autoLocked: !S.autoOK, taps: S.taps, promise: S.promise ? Math.round(S.g - S.promise.t0) : null };   /* [317-B2] [317-B5] */
   }
   function setGap(n) { if (!KN.gaps[n]) return false; var cur = gapOff(); S.gap = { from: cur, to: gapOffOf(n), t: S.g }; S.gapName = n; S.gapMoving = true; log('special', 'gap_' + n); return true; }
   var SL = window.SLICE = {
     ready: false, insets: { top: 92, bottom: 204 }, knobs: KN,
     state: state, tap: tap, setGap: setGap,
-    setAuto: function (b) { S.auto = !!b; },
+    setAuto: function (b) { if (b && !S.autoOK) { emit('autolocked', {}); return false; } S.auto = !!b; if (PROG) PROG.save(); return S.auto; },   /* [317-B2] locked until the first boss is beaten; then his choice, saved */
     hopBackIn: function () { return hopBackIn(); },
     pause: function (b) { S.paused = !!b; emit('pause', { on: S.paused }); return S.paused; },   // truly freezes world time, timers and clips; resumes at the earlier speed
     addCoins: function (n, fromX, fromY) { n = Math.round(n) || 0; S.coins += n; emit('coin', { n: n, x: Math.round(fromX || 640), y: Math.round(fromY || 300) }); log('coins', n); return S.coins; }, setSpeed: function (n) { S.speed = n === 2 ? 2 : 1; }, setWaveMode: function (s) { S.waveMode = s === 'drip' ? 'drip' : 'together'; },
@@ -1567,7 +1625,8 @@
       pushed: function () { S.swUsed = true; S.hero.hp = 0; pushed(); },
       coins: function (n) { coin(n, KN.slots3[0], 126 - 40); }, fast: function (k) { FAST = Math.max(0.1, k); },
       boss: function () { var b = S.boss; return b ? { st: b.foe.st, move: b.foe.move, seg: b.seg, brk: b.breakOpen, hp: b.foe.hp } : null; }, crew: function () { return S.crew.map(function (c) { return { hp: c.hp, down: c.down }; }); }, clipInfo: function () { return S.clip ? { death: S.clip.death, t: S.clip.t, dieT: S.clip.dieT, end: S.clip.end } : null; },
-      jump: function (w) { if (S.clip) return false; S.foes = []; S.boss = null; S.atk = null; S.phase = 'fight'; S.wave = Math.max(0, w - 1); S.sea = 1 + Math.floor((w - 1) / 5); S.waveLive = false; S.nextAt = S.g + 1; return true; },
+      autoUnlock: function () { S.autoPend = true; unlockAuto(); return S.autoOK; }, promiseSkip: function () { return skipPromise(); },   /* [317-B2] [317-B5] tests */
+      jump: function (w) { if (S.clip) return false; if (S.promise) { S.promise = null; docCls(false); W.reset(); } S.foes = []; S.boss = null; S.atk = null; S.phase = 'fight'; S.wave = Math.max(0, w - 1); S.sea = 1 + Math.floor((w - 1) / 5); S.waveLive = false; S.nextAt = S.g + 1; return true; },
       effects: function () { var c = S.cnt; return { meleeCap: c.meleeCap || 0, counter: c.counter, guard: c.guard, guardGo: c.guardGo || 0, guardTry: c.guardTry, fincut: c.fincut, dodge: c.dodge, feel: c.feel, feelStep: c.feelStep.slice(), ladder: c.ladder.slice(), goldOut: c.goldOut, goldIn: c.goldIn, shatter: c.shatter, intent: c.intent, numMax: c.numMax, numMaxAt: c.numMaxAt / 1000, numNow: c.numNow || 0, group: S.group ? S.group.n : 0,
         live: S.nums.map(function (n) { return { step: n.gold ? 4 : n.step + 1, ours: n.ours, gold: !!n.gold, v: n.v }; }), intents: S.foes.filter(function (f) { return intentLive(f); }).map(function (f) { return { id: f.id, v: f.intent.v, st: f.st, shat: !!f.intent.shat }; }) }; },   // brief 078 counters
       death: function (n) { var X2 = xmod('death'); if (!X2 || !X2.list) return false; var d = X2.list[(n | 0) - 1]; if (!d) return false; var f = inReach().filter(function (q) { return q.tier !== 'boss'; })[0]; if (!f) return false; S.forceDeath = d.key; f.blocked = true; dmgFoe(f, f.hp + 1, { crit: true }); var ok = !!(f.dead && f.dead.ext); S.forceDeath = null; return ok ? d.key : false; },   // brief 080: kill the front enemy with rare death n (1-8)
@@ -1632,14 +1691,19 @@
     if (BOSSONLY) { S.wave = 5; addXp(KN.xpMax0); }   // ?boss=1: straight to the boss wave, with the level a normal run has there (2)
     if (PROG) { var rw = PROG.load(); if (rw > 1) { S.wave = rw; S.sea = S.palSea = 1 + Math.floor((rw - 1) / 5); }   // owner 307: back on the wave it was left on, same level
       ['wave', 'levelup', 'cleared', 'boss_dead', 'reward', 'sail', 'hopback'].forEach(function (n) { (LIS[n] = LIS[n] || []).push(PROG.save); }); (LIS.kill = LIS.kill || []).push(PROG.snap); }
-    try { spawnWave(); } catch (e) { ERR.push('spawn: ' + (e && e.stack || e)); console.error(e); } SL.ready = true;
+    var NEWP = !!(PROG && !PROG.had() && !(window.PLAYER.level > 1)), PQ = /[?&]promise=([01])(&|$)/.exec(location.search);   // [317-B2] a NEW player: AUTO is locked until the first boss falls
+    if (NEWP) { S.autoOK = false; S.auto = false; } S.goal = goalNow(); syncCrew();   // [317-F3] [317-F4]
+    if ((PQ ? PQ[1] === '1' : NEWP) && !BOSSONLY && W && W.ready) startPromise();   // [317-B5] the promise, once, before wave 1
+    else { try { spawnWave(); } catch (e) { ERR.push('spawn: ' + (e && e.stack || e)); console.error(e); } } SL.ready = true;
     if (document.fonts && document.fonts.load) { try { document.fonts.load("40px 'Jersey 25'"); } catch (e) { /* the fallback font draws */ } }
     plg(function (m) { m.init({ shake: shake, toS: toS, heroX: function () { return HX(); }, setWeapon: setWpn, held: function () { return WP; }, log: log, g: function () { return S.g; }, knobs: KN, phase: function () { return S.phase; } }); });   // brief 090
-    c2g(function (m) { m.init({ slow: function (ms, k) { S.slow = { t: 0, dur: ms, low: k, inn: 40, out: 120 }; }, shake: shake, toS: toS, heroX: function () { return HX(); }, setWeapon: setWpn, held: function () { return WP; }, log: log, g: function () { return S.g; }, knobs: KN, phase: function () { return S.phase; }, view: view, bossOnly: BOSSONLY,
+    var DFR = !/[?&]dfr=0(&|$)/.test(location.search);   // [317-5c] the first load: what only the boss's chest needs starts after the load event (?dfr=0 = as before)
+    function afterLoad(fn) { if (!DFR || document.readyState === 'complete') { if (DFR) setTimeout(fn, 0); else fn(); } else addEventListener('load', function () { setTimeout(fn, 0); }); }
+    afterLoad(function () { c2g(function (m) { m.init({ slow: function (ms, k) { S.slow = { t: 0, dur: ms, low: k, inn: 40, out: 120 }; }, shake: shake, toS: toS, heroX: function () { return HX(); }, setWeapon: setWpn, held: function () { return WP; }, log: log, g: function () { return S.g; }, knobs: KN, phase: function () { return S.phase; }, view: view, bossOnly: BOSSONLY,
       backdrop: c2back, layers: function () { if (!BD) buildBackdrop(); return BD; }, post: c2post, resume: c2resume, best: function () { return S.best; }, sea: function () { return S.sea; }, wave: function () { return S.wave; },
-      spots: function () { var h = toS(HX(), 126); return { hero: { x: h.x, y: h.y }, crew: S.crew.map(function (m) { var p = toS(m.x, m.y); return { id: m.id, x: p.x, y: p.y, down: !!m.down }; }) }; } }); });   // brief 246
+      spots: function () { var h = toS(HX(), 126); return { hero: { x: h.x, y: h.y }, crew: S.crew.map(function (m) { var p = toS(m.x, m.y); return { id: m.id, x: p.x, y: p.y, down: !!m.down }; }) }; } }); }); });   // brief 246 ([317-5c] after the load event)
     xcall('crewsig', function (m) { if (m.init) m.init({ S: S, KN: KN, E: E, P: P, COL: COL, cards: cards, takeTok: takeTok, relTok: relTok, tokFree: tokFree, dmgFoe: dmgFoe, sfig: sfig, shadow: shadow, txt: txt, sx: sx, sy: sy, atArt: atArt, fx: fx, HX: HX, alive: alive, atSlot: atSlot, tgtPos: tgtPos, shake: shake, log: log, emit: emit, on: SL.on }); });   // brief 118: crewsig.js gets the fight's internals (only with ?crew=a|b)
-    requestAnimationFrame(frame); setTimeout(warm, 300); if (WP) WP.warm();   // brief 086: grips, no-arc sprites, weapon rasters
+    requestAnimationFrame(frame); afterLoad(function () { setTimeout(warm, 300); if (WP) WP.warm(); });   // [317-5c] the sprite and weapon warm-ups after the load event   // brief 086: grips, no-arc sprites, weapon rasters
   }
   window.PEOPLE.ready(function () { P = window.PEOPLE; try { if (window.M1CAST) window.M1CAST.install(); } catch (e) { ERR.push('m1: ' + e); } E.boot(function () {}); start(); });
 })();

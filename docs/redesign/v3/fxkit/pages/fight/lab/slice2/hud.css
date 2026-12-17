@@ -155,3 +155,28 @@
 body:not(.test) .h-gap, body:not(.test) .d-hint { display: none }
 /* brief 307-A: the FRUIT card before any fruit is rolled: an empty socket, the word ROLL, no charge bar, never lit */
 .h-card.lock .pic{filter:none}.h-card.lock .chg,.h-card.lock .lit,.h-card.lock .tap{display:none}.h-card.lock .nm{color:#7E88A0;top:82px}.h-card.lock{animation:none}
+/* ---- brief 317-F1 (MY VERSION). [317-B5] THE PROMISE: during the opening shot only the canvas shows (HUD, dock, plug-ins hidden), then they step back in */
+html.x-promise #stage>:not(#fight){visibility:hidden!important}
+html.x-promise-in #stage>:not(#fight){animation:xpin .5s steps(5)}@keyframes xpin{0%{opacity:0}100%{opacity:1}}
+/* [317-B2] AUTO LOCKED: a dark plate with a padlock until the first boss falls; a tap shows why */
+.h-auto .x-alk{display:none;position:absolute;right:-8px;top:-10px;width:24px;height:27px}
+.h-auto.lock{border-image-source:var(--h-plate);color:#7E88A0}.h-auto.lock .x-alk{display:block}
+.h-auto.shake{animation:hshake .28s steps(4)}.h-auto.land{animation:hland .7s steps(8)}
+.x-atip{position:absolute;left:190px;top:104px;height:28px;padding:0 12px;display:none;align-items:center;border-image:var(--h-plate) 6 fill / 12px;font-size:22px;color:#FFE8C0;z-index:30;white-space:nowrap}
+.x-atip.on{display:flex;animation:hgoal .5s steps(5)}
+/* [317-B2] TAP only on the first ready card (MANUAL); gone after 3 taps (the pulse stays); TAP NOW! in the Warden's BREAK */
+.h-card.rdy.man .tap{display:none}.h-card.rdy.man.tp1 .tap{display:block}#hud.x-tapped .h-card .tap{display:none!important}
+.h-card .tnow{position:absolute;left:50%;top:-50px;width:200px;margin-left:-100px;height:42px;display:none;align-items:center;justify-content:center;border:3px solid transparent;border-image:var(--h-cast) 6 fill / 18px;font-size:36px;color:#FFF;z-index:4;animation:hbob .3s steps(2) infinite}
+.h-card.tn .tnow{display:flex}.h-card.tn{animation:htn .3s steps(2) infinite}@keyframes htn{0%,100%{filter:brightness(1.35);transform:translateY(-4px)}50%{filter:brightness(1.7);transform:translateY(-8px)}}
+/* [317-B2] AUTO UNLOCKED: a gold plate with rays in the middle of the deck, then it flies into the AUTO button */
+.x-aun{position:absolute;left:640px;top:300px;width:0;height:0;z-index:40;pointer-events:none}
+.x-aun.fly{transition:transform .45s steps(9)}
+.x-aun-r{position:absolute;left:-260px;top:-260px;width:520px;height:520px;background:repeating-conic-gradient(rgba(255,226,122,.34) 0 10deg,rgba(255,226,122,0) 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:xaunr 2s steps(24) forwards}
+@keyframes xaunr{0%{transform:scale(.2) rotate(0);opacity:0}15%{transform:scale(1.05) rotate(12deg);opacity:1}100%{transform:scale(1) rotate(60deg);opacity:1}}
+.x-aun-p{position:absolute;left:-230px;top:-62px;width:460px;height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-image:var(--h-cast) 6 fill / 18px;animation:xaunp .5s steps(8)}
+@keyframes xaunp{0%{transform:scale(2.2);filter:brightness(3)}40%{transform:scale(.94)}70%{transform:scale(1.04);filter:brightness(1.4)}100%{transform:none;filter:none}}
+.x-aun-k{position:absolute;left:-16px;top:-22px;padding:0 10px 2px;border:3px solid transparent;border-image:var(--h-buy) 6 fill / 12px;font-size:26px;line-height:24px;color:#06381A;transform:rotate(-8deg)}
+.x-aun-t{font-size:58px;line-height:52px;color:#FFFFFF}.x-aun-s{font-size:24px;line-height:24px;color:#4A2402;text-shadow:none}
+/* [317-F3] a met goal: DONE! in green for 1.4 s, then the next one */
+.h-goal.met{animation:hmet 1.4s steps(14)}.h-goal.met i{color:#7CFFB0}.h-goal.met span{color:#B6FFC8;text-decoration:line-through}
+@keyframes hmet{0%{transform:scale(1.15);filter:brightness(2.2)}15%{transform:none;filter:brightness(1.4)}100%{filter:none}}
