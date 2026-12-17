@@ -4506,3 +4506,7 @@ Reading (mine): make sure the next chat (and the ones after) gets real ARTISTIC 
 "Like clips for our tiktok sdverisement"
 Reading (mine): the "clips" in 328 are clips for our TikTok ADVERTISING: the next chat needs creative freedom to make ad clips.
 Told him in chat (328-329, ~08:48 UTC): docs/CREATIVE-CHARTER.md written: the freedom (invent, build our own take, break guidelines with a reason), the only hard limits, how freedom avoids slop (one WILD CARD helper per wave, make 3 keep 1, steal the principle not the thing, gates judge the result), worthy of Roblox, worthy of TikTok AD clips (frame 0 shows power, works sound-off and wordless for PH/BR/ID, 9:16 whole-pixel scaling, the ad results decide the next clips); the handoff and NOW point to it.
+
+## 330 (2026-12-17 08:52 UTC)
+"We should perhaps have a 2nd video that runs no ads since my last ads got me 10 profile viewsx maybe more from for u page but I cant see that"
+Reading (mine): his earlier ad brought only ~10 profile views; he wants a SECOND video posted organically (no ads), and he cannot see how many views came from the For You page.
