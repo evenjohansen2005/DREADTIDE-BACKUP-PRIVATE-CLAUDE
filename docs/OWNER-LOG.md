@@ -4610,3 +4610,4 @@ Told him in chat (348): yes, one last message when the leave test run 2 and the 
 ## 349 (2026-12-17 10:23 UTC)
 "Thats going to take too much time. I want to start on astra sooner or later. I gave it full permission. Give me a paste."
 Reading (mine): he starts ASTRA NOW; give the final paste now; the two running jobs must not disturb ASTRA (they go to a separate branch).
+Told him in chat (349, 10:23 UTC): the final paste; main = claude-final-2026-12-17 = b4438d9 on GitHub and in the backup (ids match); late jobs only to claude-late-2026-12-17.
