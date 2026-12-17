@@ -1,7 +1,7 @@
 # Brief 312-A: the chest never tricks the player, duplicates are worth something, and the game POINTS at what to do next (fixes from the LEAVE LOG run 1)
 GOAL (what he will SEE): after a LEGENDARY, a COMMON chest no longer offers to throw the LEGENDARY away with a big gold EQUIP NOW; the same weapon again visibly becomes a STAR on the one he holds; and when he has doubloons to spend, a free roll, or a new weapon, the dock tab lights up with a badge so he knows where to go.
 
-Written 2026-12-17 ~07:50 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything.
+Written 2026-12-17 ~07:48 UTC (machine time) by the orchestrator (Opus 5.5). Helper: Opus 5.5, medium effort. Repo root = /home/user/pirategame123. Server: http://127.0.0.1:8765/ serves docs/redesign/v3 (if down: `cd docs/redesign/v3 && python3 -m http.server 8765 --bind 127.0.0.1 &`). Do NOT run git. Do NOT publish anything.
 
 ## His words (verbatim, OWNER-LOG entry numbers)
 - "I want the HOOK of the game to be upgraded and thats the most dangerous one. I dont want it to feel like a chore." (308)

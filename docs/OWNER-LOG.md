@@ -4441,3 +4441,8 @@ Done (315, 07:36 UTC): fiddle-phonk-A.mp3 and whistle-phonk-B.mp3 sent (docs/vid
 "Its nothing near the samd, cant elevenlabs figure that out?"
 Reading (mine): both tracks sound nothing like the reference; he asks whether ElevenLabs can work it out (match the sound).
 Told him in chat (316, 07:47 UTC): ElevenLabs music takes words only and cannot listen to a reference; my words came from numbers, not ears, so the genre was a guess; Shazam finds no match (the account's own track); the intro is a spoken hook; the exact sound can be used in the TikTok app; 3-5 words from his ears would beat my numbers; the CLAP 'ears' attempt failed (my setup). GitHub scout finished (pixelfx etc.).
+
+## 317 (2026-12-17 07:49 UTC)
+"You still have aboit 70% context left, why are you so scarce right now?"
+Reading (mine): he sees ~70% of my context still free; I have been acting as if it were nearly full (pushing study work to helpers, saying "near my 2nd compaction"). He asks why I am so sparing.
+Told him in chat (317, ~07:51 UTC): he is right: I cannot see a context gauge and assumed I was near my 2nd compaction from the earlier summary; I over-rationed (pushed study work to helpers, kept answers thin). Delegating BUILD work stays (parallel); THINKING, JUDGING and taste checks are mine and now get my full context. First use: I read the whole leave log and wrote my own core-loop fix (docs/research/2026-12-17-coreloop-fix.md). The handoff waits until I am really near full.
