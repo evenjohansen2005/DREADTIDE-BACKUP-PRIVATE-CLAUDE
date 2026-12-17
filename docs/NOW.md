@@ -1,9 +1,8 @@
-# DREADTIDE · 17 December 2026 · 10:30 UTC
+# DREADTIDE ? 17 December 2026 ? 10:36 UTC
 
-Astra has the web prototype at main b4438d9. Work is on `codex/first-voyage`. See [the handoff](HANDOFF-ASTRA.md) and [owner entry 350](OWNER-LOG.md#350-2026-12-17-1028-utc).
+Astra is testing the unchanged web prototype on main b4438d9 in `codex/first-voyage`. See [handoff](HANDOFF-ASTRA.md), [log](OWNER-LOG.md) entries 350?353 and [journal](ASTRA/JOURNAL.md).
 
-## In progress
-Read the project record, set up the PC, verify the baseline and play a fresh save for at least twenty real minutes. Inspect each page, crew and fruit casts, chest reveals and the fight code. No game changes yet.
-
-## Next
-Publish the screenshots, honest first report and ranked plan under ASTRA. Check Claude's optional late branch separately. Measure the first change against this baseline and show the owner in a PR. No owner decision pending.
+## Current
+- Windows environment ready. Quick checks 27/27 with the robot fixture. Testing all six game robots. The move sheet uses a Linux-only font path, so a scratch run uses a local Windows font for captions.
+- Next is one uninterrupted fresh-save desktop session of at least 20 minutes and a separate review of the 13 move animations. Then the first report and ranked roadmap, before gameplay changes.
+- No owner decision pending. Watch the optional late branch for the next playtest. No public upload or merge.

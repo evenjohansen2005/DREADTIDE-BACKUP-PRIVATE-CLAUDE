@@ -4610,8 +4610,24 @@ Told him in chat (348): yes, one last message when the leave test run 2 and the 
 ## 349 (2026-12-17 10:23 UTC)
 "Thats going to take too much time. I want to start on astra sooner or later. I gave it full permission. Give me a paste."
 Reading (mine): he starts ASTRA NOW; give the final paste now; the two running jobs must not disturb ASTRA (they go to a separate branch).
+Told him in chat (349, 10:23 UTC): the final paste; main = claude-final-2026-12-17 = b4438d9 on GitHub and in the backup (ids match); late jobs only to claude-late-2026-12-17.
 
-## 350 (2026-12-17 10:28 UTC)
+## 350 (2026-12-17 10:24 UTC)
+"Be certain that it has true freedom, and if you are giving it like \"give me ideas\", that its not locked onto that, thats just a small task or something that I asked for, and otherwise you have full freedom or something, just update me on what they want to work on, like a little roadmap for me or something. I want it to REALLY digest information so it knows my game."
+Reading (mine): rewrite the prompt: TRUE freedom (the asks are small requests, not a fence); it decides what to work on and shows him a small roadmap; it must REALLY digest the material before acting.
+Told him in chat (350, 10:24 UTC): the rewritten prompt (true freedom, the asks are small requests, a ROADMAP for him, digest first: handoff + LEARNING + newest 150 OWNER-LOG entries + reports + 20 min play + read the fight code) and a short follow-up for the case he already sent the earlier one; the file lives on branch claude-late-2026-12-17 (main is ASTRA's).
+
+## 351 (2026-12-17 10:25 UTC)
+"also which repositories do i give it? im connecting to github right now before i even send the prompt"
+Reading (mine): which GitHub repos to give ASTRA while connecting.
+Told him in chat (351): ONLY pirategame123; NOT DREADTIDE-BACKUP-PRIVATE-CLAUDE; since he has not sent the prompt yet, the new full prompt (350 version) is the one to paste.
+
+## 352 (2026-12-17 10:27 UTC)
+"Dude, i didnt send the mssage yet, just make it one message, no need for ur \"paste this as a followup\" give me one paste dude.."
+Reading (mine): one clean paste only, no follow-up variant.
+Done (352): the follow-up section removed from FIRST-PROMPT.md (late branch); one paste given in chat.
+
+## 353 (2026-12-17 10:28 UTC)
 You are taking over DREADTIDE, my 2D pixel-art pirate game for Roblox, built first as a web prototype. The previous AI (Claude) handed it over today. You have TRUE freedom: you decide what to work on, how, and in what order, across every part of the game: the looks, the fight, the bosses, crew, weapons, pages, the economy, videos for TikTok, research, and our tools. Nothing in this message is a fence. The few things I ask for below are small requests from me, not your job description; after them, your plan is yours. Tell me what you are going to do and why, and then do it.
 
 1. GitHub: my repository is evenjohansen2005/pirategame123. The handover is on main (also saved as the branch claude-final-2026-12-17). Claude may push one late branch, claude-late-2026-12-17 (a fight polish round, a second 30-minute playtest report, a few video clips); merge it only if you want. Use branches and pull requests so I can see changes with pictures.
