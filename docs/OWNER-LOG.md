@@ -4526,3 +4526,7 @@ Told him in chat (332, ~09:01 UTC): the factory RENDERS fast (one recipe -> a fi
 "Why those captions? Im notnposting both english and indonesian and the other lsnguage at the same time. Just english"
 Reading (mine): no Portuguese/Indonesian captions: one account, English only.
 Done (333): caption languages dropped from the factory plan (NOW) and the CREATIVE CHARTER now says English captions; the hook should still read from the picture.
+
+## 334 (2026-12-17 09:03 UTC)
+"Also perhaps research more hits and flops, perhaps WE need more tiktok worthy content and fake content just to post?"
+Reading (mine): (1) study MORE hit and flop videos (a bigger sample than 43); (2) do we need more TikTok-worthy content, even made-up ("fake") content, just to have things to post?
