@@ -4510,3 +4510,4 @@ Told him in chat (328-329, ~08:48 UTC): docs/CREATIVE-CHARTER.md written: the fr
 ## 330 (2026-12-17 08:52 UTC)
 "We should perhaps have a 2nd video that runs no ads since my last ads got me 10 profile viewsx maybe more from for u page but I cant see that"
 Reading (mine): his earlier ad brought only ~10 profile views; he wants a SECOND video posted organically (no ads), and he cannot see how many views came from the For You page.
+Told him in chat (330, ~08:55 UTC): agree: a profile with one video converts few visitors; organic posts are free and test the format; where to see For You views: TikTok Studio -> the video -> Analytics -> traffic source (For You %) and the Promote results page for the paid part (organic = total - promoted). Helper 318-V launched: two organic clips from the REAL game (13 moves rarest last; the chest that climbs), judged, the passing ones to his private Discord feed.

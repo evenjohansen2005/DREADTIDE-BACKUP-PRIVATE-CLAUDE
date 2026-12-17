@@ -26,3 +26,4 @@
 - 08:44 briefs 317-F1 (the promise, AUTO off until the first boss, TAP NOW on BREAK, goal ladder, crew HP scaling, rich-save level, no red edge at start, load) and 317-F2 (TRAINING lever in the fight + on defeat, wave pops, 1 iron per boss, end-card cleanup) launched: MY VERSION's core. Economy note: TRAINING is a new doubloon sink (my version); the sim's tuned pace (PACE-292) assumed doubloons go to the forge only: re-sim later.
 - 08:45 316-P2 checked (stills) and committed 73c5da6: gate 10/15 on its pages (crew, store, armory pass; rolls 1/3; ranks 0/3). Armory stars fix kept.
 - 08:48 his 328-329 (artistic freedom for the next chat, clips for TikTok ads): docs/CREATIVE-CHARTER.md written and linked from NOW and the handoff design.
+- 08:54 his 330 (a second video without ads). Helper 318-V launched: two organic TikTok clips from the real game (frozen copy, port 8782), judged hard, passing ones to the private Discord feed (dry run first, only c318/ files).
