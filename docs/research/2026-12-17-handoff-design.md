@@ -6,7 +6,7 @@ A new chat knows only what it reads, and reading costs: every file it reads stay
 ## The mechanisms, strongest first
 1. SKILLS (.claude/skills/*): a new chat sees every project skill's NAME and one-line description automatically, and loads the full text only when the task matches. Knowledge that should be "known" without reading goes here. To write (short, each pointing to the real files):
    - brief-a-helper: the brief template (goal he will see, his verbatim words, read-first list, files owned, what to make, checks incl. a robot IN THE REAL PAGE, report weakest first), the gates (banned.py, quotes, anyq), the ledger row rule.
-   - make-a-video: the video pipeline and the playbook (from 311-V), the factory (tools/trailer: music, voices, squad judges), the rules (Jessica voice 235, music always 242, a long readable outro 213, private feed only, a dry run before any sender, pixel art scaled only by whole numbers).
+   - make-a-video: START from what exists (docs/research_notes/Roblox promo shorts scripts and editing/, docs/videos/HIS-VOTES.md = his votes outrank judges, LEADERBOARD.md, squad scripts; his 314 had to remind me), then the video pipeline and the playbook (from 311-V), the factory (tools/trailer: music, voices, squad judges), the rules (Jessica voice 235, music always 242, a long readable outro 213, private feed only, a dry run before any sender, pixel art scaled only by whole numbers).
    - leave-log: how to re-run the 30-minute tester and compare numbers (from 310-B).
    - scout: re-run the video study and the GitHub scout (from 311-V/G).
    - hand-off: THIS protocol, so every chat hands off the same way and the habit spreads by itself.
