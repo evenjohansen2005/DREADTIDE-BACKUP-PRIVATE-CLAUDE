@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CREW + FRUIT MOVES</title>
+<style>
+@font-face{font-family:'Jersey 25';src:url('../../../shared/jersey25.woff2') format('woff2')}
+html,body{margin:0;width:1280px;height:720px;background:#0B1026;overflow:hidden;font-family:'Jersey 25',monospace;color:#E8EEFF}
+#lab{position:absolute;left:16px;top:16px;width:896px;height:504px;image-rendering:pixelated;background:#1B2350;border:4px solid #05070F;box-shadow:0 0 0 2px #2A3A6A}
+#info{position:absolute;left:16px;top:536px;width:904px;height:168px;background:#131C40;border:4px solid #05070F;box-sizing:border-box;padding:8px 16px;box-shadow:inset 0 -5px #0A1024,inset 0 3px #24336A}
+#nm{font-size:44px;line-height:40px;text-shadow:0 4px #05070F}
+#tags{position:absolute;right:16px;top:12px;display:flex;gap:8px}
+.tag{font-size:22px;line-height:22px;padding:3px 10px 5px;border:3px solid #05070F;background:#0B1026}
+#see{font-size:22px;line-height:23px;color:#C9D6F0;margin-top:2px;height:48px}
+#stats{display:flex;gap:10px;margin-top:4px}
+.st{flex:1;white-space:nowrap;overflow:hidden;background:#0B1026;border:3px solid #05070F;padding:0 10px 2px;display:flex;flex-direction:column;line-height:24px}
+.st b{font-weight:normal;font-size:20px;line-height:20px;color:#8E9CBC}.st span{font-size:26px;color:#FFE8A8}
+#side{position:absolute;left:936px;top:16px;width:328px;height:688px;display:flex;flex-direction:column;gap:5px}
+#hd{font-size:28px;line-height:30px;color:#FFD23C;text-shadow:0 3px #05070F;display:flex;justify-content:space-between;align-items:center}
+#hd button,#modes button{font:inherit;font-size:22px;background:#FFC440;color:#3A1A02;border:3px solid #05070F;box-shadow:inset 0 -4px #E07A10,inset 0 3px #FFF0A8;cursor:pointer;padding:0 10px 4px}
+#modes{display:flex;gap:6px}#modes button{background:#24336A;color:#E8EEFF;box-shadow:inset 0 -4px #131C40,inset 0 3px #3A4E8A}#modes button.on{background:#FFC440;color:#3A1A02;box-shadow:inset 0 -4px #E07A10,inset 0 3px #FFF0A8}
+#list{display:flex;flex-direction:column;gap:4px}
+#list button{font:inherit;text-align:left;display:flex;align-items:center;gap:8px;height:38px;background:#131C40;color:#E8EEFF;border:3px solid #05070F;border-left:12px solid var(--r);cursor:pointer;padding:0 8px 3px;box-shadow:inset 0 -4px #0A1024,inset 0 3px #24336A}
+#list button .n{font-size:23px;flex:1;white-space:nowrap;overflow:hidden}
+#list button .s{font-size:20px;color:#8E9CBC}
+#list button.on{background:#24336A;outline:3px solid var(--r);outline-offset:-3px}
+#list .gap{font-size:20px;line-height:20px;color:#8E9CBC;margin:2px 0 0 2px}
+#loadw{position:absolute;left:30%;top:36%;width:40%;height:10px;border:3px solid #0A1226;background:#131C40}#load{height:100%;width:0;background:#FFD23C}
+</style></head><body>
+<canvas id="lab" width="1280" height="720"></canvas>
+<div id="info"><div id="nm">MOVES</div><div id="tags"><div class="tag" id="tR"></div><div class="tag" id="tS"></div><div class="tag" id="tW"></div></div>
+<div id="see"></div>
+<div id="stats"><div class="st"><b>DAMAGE</b><span id="sD"></span></div><div class="st"><b>HITS</b><span id="sH"></span></div><div class="st"><b>RECHARGE</b><span id="sR"></span></div><div class="st"><b>REACH</b><span id="sW"></span></div><div class="st"><b>LENGTH</b><span id="sL"></span></div></div></div>
+<div id="side"><div id="hd">CREW + FRUIT <button id="bAll">PLAY ALL</button></div>
+<div id="modes"><button data-m="clip" class="on">CLIP</button><button data-m="hit">AS HIT</button><button data-m="kill">AS KILL</button></div>
+<div id="list"></div></div>
+<div id="loadw"><div id="load"></div></div>
+<script src="../../../shared/state.js"></script><script src="../../../shared/people.js"></script>
+<script src="../dojo/engine.js"></script><script src="../dojo/clips.js"></script>
+<script src="../swarm/m1-enemies/m1_cast.js"></script>
+<script src="../parts/p6-splitter/kit.js"></script>
+<script src="crewfruit.js"></script><script src="crewfruit.js"></script>
+<script>
+/* CREW + FRUIT lab page: one canvas, the 13 moves on the right; a press plays that move on repeat; CLIP / AS HIT / AS KILL plays it raw or through SPLIT
+   (the fight's card player) against three regular enemies. PLAY ALL cycles. ?item=<id> opens one.
+   window.CFP = { ready, items(), play(id, mode), all(), seek(id, realMs), info(id), analyze(id), errors(), current() } */
+(function () {
+  'use strict';
+  var E = DJ, CF = window.CREWFRUIT, cur = { id: null, all: false, mode: 'clip' }, pageErr = [];
+  window.addEventListener('error', function (e) { pageErr.push(String(e.message)); });
+  function meta(id) { return CF.meta.filter(function (m) { return m.id === id; })[0]; }
+  function clip(id) { return E.get('cf', id); }
+  function show() { var m = meta(cur.id); if (!m) return; var r = CF.RAR[m.rarity];
+    var nm = document.getElementById('nm'); nm.textContent = m.name; nm.style.color = r.col;
+    var tR = document.getElementById('tR'); tR.textContent = r.word; tR.style.color = r.col; tR.style.borderColor = r.col;
+    document.getElementById('tS').textContent = m.slot; document.getElementById('tW').textContent = m.who;
+    document.getElementById('see').textContent = m.idea;
+    document.getElementById('sD').textContent = m.nums.dmg; document.getElementById('sH').textContent = m.nums.hits; document.getElementById('sR').textContent = m.nums.rech; document.getElementById('sW').textContent = m.nums.reach;
+    document.getElementById('sL').textContent = (Math.round(clip(cur.id).realDur()) / 1000).toFixed(2) + ' s';
+    [].forEach.call(document.querySelectorAll('#list button'), function (b) { b.className = b.getAttribute('data-id') === cur.id ? 'on' : ''; });
+    [].forEach.call(document.querySelectorAll('#modes button'), function (b) { b.className = b.getAttribute('data-m') === cur.mode ? 'on' : ''; });
+    document.getElementById('bAll').textContent = cur.all ? 'STOP' : 'PLAY ALL'; }
+  function splitKey(id, mode) { var c = clip(id), ids = c.foes.map(function (f) { return f.h.id; });
+    var plan = SPLIT.build('cf/' + id, { mode: mode, power: mode === 'kill' ? 400 : 90, spread: 'all', pct: 0.5, target: { id: ids[0], tier: 'regular', hp: 220, max: 220 }, crowd: ids.slice(1).map(function (q) { return { id: q, tier: 'regular', hp: 220, max: 220 }; }), bars: true });
+    return plan.key; }
+  function play(id, mode) { cur.id = id; cur.all = false; cur.mode = mode || cur.mode; var k = 'cf/' + id;
+    if (cur.mode !== 'clip') { try { k = splitKey(id, cur.mode); } catch (e) { pageErr.push('SPLIT ' + id + ': ' + e.message); k = 'cf/' + id; } }
+    E.S.list = [k]; E.S.idx = 0; E.S.paused = false; E.S.prev = null; E.setClip(k); show(); }
+  function playAll() { cur.all = true; cur.mode = 'clip'; var l = CF.meta.map(function (m) { return m.key; }); E.playList(l, Math.max(0, l.indexOf('cf/' + cur.id))); show(); }
+  E.onClip = function (c) { if (cur.all && c.clipName === 'cf') { cur.id = c.variant; show(); } };
+  window.CFP = { ready: false, items: function () { return CF.meta.map(function (m) { return { id: m.id, name: m.name, rarity: m.rarity, slot: m.slot, who: m.who, idea: m.idea, main: m.main, col: CF.RAR[m.rarity].col, t: CF.RAR[m.rarity].t }; }); },
+    play: function (id, mode) { play(id, mode); return true; }, all: playAll,
+    seek: function (id, ms) { return E.seek('cf/' + id, ms); },
+    best: function (id) { var c = clip(id); return Math.round(c.realOf(c.best)); },
+    info: function (id) { var c = clip(id); return { real: Math.round(c.realDur()), kills: c.kills.length }; },
+    analyze: function (id) { var a = SPLIT.analyze('cf/' + id); return { asHit: a.asHit, asKill: a.asKill, real: a.real, hits: a.hits, before: a.before, kills: a.kills, needs: a.needs }; },
+    paintColours: function (id, list) { var c = clip(id), op = c.paint, seen = {}; c.paint = function (X, g, t, layer, ox, oy) { if (layer !== 'back' && layer !== 'front') return op.apply(this, arguments);   // the colours the clip's own painters fill with (its objects; figures are sprites)
+        var d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'fillStyle'); Object.defineProperty(X, 'fillStyle', { configurable: true, get: function () { return d.get.call(X); }, set: function (v) { seen[String(v).toUpperCase()] = 1; d.set.call(X, v); } });
+        try { return op.apply(this, arguments); } finally { delete X.fillStyle; } };
+      try { list.forEach(function (ms) { E.seek('cf/' + id, ms); }); } finally { c.paint = op; } return Object.keys(seen).length; },
+    errors: function () { return (window.PEOPLE.errors || []).concat(pageErr); }, current: function () { return { id: cur.id, all: cur.all, mode: cur.mode, t: Math.round(E.S.t) }; } };
+  window.addEventListener('DOMContentLoaded', function () {
+    var ls = document.getElementById('list'), last = '';
+    CF.meta.forEach(function (m) { var grp = m.slot === 'FRUIT' ? 'FRUITS (THE CAPTAIN)' : 'CREW (THE MATE)'; if (grp !== last) { var d = document.createElement('div'); d.className = 'gap'; d.textContent = grp; ls.appendChild(d); last = grp; }
+      var b = document.createElement('button'); b.setAttribute('data-id', m.id); b.style.setProperty('--r', CF.RAR[m.rarity].col); b.innerHTML = '<span class="n"></span><span class="s"></span>'; b.querySelector('.n').textContent = m.name; b.querySelector('.s').textContent = CF.RAR[m.rarity].word; b.onclick = function () { play(m.id); }; ls.appendChild(b); });
+    [].forEach.call(document.querySelectorAll('#modes button'), function (b) { b.onclick = function () { play(cur.id, b.getAttribute('data-m')); }; });
+    document.getElementById('bAll').onclick = function () { if (cur.all) play(cur.id); else playAll(); };
+    window.PEOPLE.ready(function () { if (window.M1CAST) M1CAST.install(); E.boot(function () { var q = (location.search.match(/item=([a-z]+)/) || []); cur.id = q[1] && meta(q[1]) ? q[1] : CF.meta[0].id; play(cur.id); window.CFP.ready = true; }); });
+  });
+})();
+</script>
+</body></html>

@@ -28,8 +28,8 @@
    },
    "cards": [
     "wpn/RUSTED CUTLASS",
-    "smoke/SMOKE FAN",
-    "moon/MOONWELL",
+    "c-wren/FULL BROADSIDE",
+    "f-none/ROLL",
     "sky/SKYFIRE SALUTE"
    ],
    "plate": "19",
@@ -43,7 +43,7 @@
    "beli": 209,
    "gems": 50,
    "pearls": 0,
-   "level": 1,
+   "level": 2,
    "weapons": [
     "rustcut:0",
     "c2_legendary:0"
@@ -68,19 +68,19 @@
    },
    "cards": [
     "wpn/THE NOONBLADE",
-    "smoke/SMOKE FAN",
-    "moon/MOONWELL",
+    "c-wren/FULL BROADSIDE",
+    "f-none/ROLL",
     "sky/SKYFIRE SALUTE"
    ],
    "plate": "209",
    "sliceErr": 0,
-   "mul": 4.7871355387816905
+   "mul": 4.281744192888376
   },
   "script": {
    "hook": {
     "chest": 0,
     "boss": 1,
-    "bossMs": 7223
+    "bossMs": 8980
    },
    "first": [
     "DEEP-SEA CHEST",
@@ -95,7 +95,7 @@
    "beli": 209,
    "gems": 50,
    "pearls": 0,
-   "level": 1,
+   "level": 2,
    "weapons": [
     "rustcut:0",
     "c2_legendary:0"
@@ -103,7 +103,7 @@
    "eq": "c2_legendary",
    "lo": {
     "weapon": "keel",
-    "fruit": "gulls",
+    "fruit": null,
     "crew": "c-wren",
     "ultimate": "sky"
    },
@@ -123,21 +123,20 @@
    "weapon": "c2_legendary",
    "cards": {
     "weapon": "keel:true",
-    "fruit": "gulls:false",
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 1100
+   "power": 880
   },
   "cards": [
    "wpn/THE NOONBLADE",
-   "smoke/SMOKE FAN",
-   "moon/MOONWELL",
+   "c-wren/FULL BROADSIDE",
+   "f-none/ROLL",
    "sky/SKYFIRE SALUTE"
   ],
   "plate": "228",
   "sliceErr": 0,
-  "mul": 4.7871355387816905
+  "mul": 4.281744192888376
  },
  "loadout": {
   "wpn": "lighthouse",
@@ -150,7 +149,6 @@
    "weapon": "lighthouse",
    "cards": {
     "weapon": "snuff:false",
-    "fruit": "wire:true",
     "ultimate": "sky:true"
    },
    "got": 0,
@@ -158,11 +156,11 @@
   },
   "cards": [
    "wpn/LIGHTHOUSE LANCE",
-   "smoke/SMOKE FAN",
-   "wire/LIVE WIRE",
+   "c-wren/FULL BROADSIDE",
+   "f-none/ROLL",
    "sky/SKYFIRE SALUTE"
   ],
-  "plate": "253",
+  "plate": "240",
   "sliceErr": 0,
   "mul": 5.35218024111047
  },
@@ -177,18 +175,17 @@
    "weapon": null,
    "cards": {
     "weapon": "snuff:true",
-    "fruit": "gulls:false",
     "ultimate": "fleet:false"
    },
    "got": 0
   },
   "cards": [
    "snuff/LANTERN SNUFF",
-   "smoke/SMOKE FAN",
-   "moon/MOONWELL",
+   "c-wren/FULL BROADSIDE",
+   "f-gulls/GULLS",
    "sky/SKYFIRE SALUTE"
   ],
-  "plate": "272",
+  "plate": "240",
   "sliceErr": 0,
   "mul": 1
  },
@@ -221,8 +218,8 @@
    },
    "cards": [
     "wpn/RUSTED CUTLASS",
-    "smoke/SMOKE FAN",
-    "moon/MOONWELL",
+    "c-wren/FULL BROADSIDE",
+    "f-none/ROLL",
     "sky/SKYFIRE SALUTE"
    ],
    "plate": "19",
