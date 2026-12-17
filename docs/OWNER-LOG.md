@@ -4446,3 +4446,8 @@ Told him in chat (316, 07:47 UTC): ElevenLabs music takes words only and cannot 
 "You still have aboit 70% context left, why are you so scarce right now?"
 Reading (mine): he sees ~70% of my context still free; I have been acting as if it were nearly full (pushing study work to helpers, saying "near my 2nd compaction"). He asks why I am so sparing.
 Told him in chat (317, ~07:51 UTC): he is right: I cannot see a context gauge and assumed I was near my 2nd compaction from the earlier summary; I over-rationed (pushed study work to helpers, kept answers thin). Delegating BUILD work stays (parallel); THINKING, JUDGING and taste checks are mine and now get my full context. First use: I read the whole leave log and wrote my own core-loop fix (docs/research/2026-12-17-coreloop-fix.md). The handoff waits until I am really near full.
+
+## 318 (2026-12-17 07:58 UTC)
+"Skip music, focus on the game. You have a saved version right, why dont you make your own version as exact as you want it overnight? From stuff from my text too"
+Reading (mine): stop the music work; the GAME first. The old game is saved (the live DREADTIDE + git), so build MY OWN version of the game overnight, exactly as I want it (my core-loop fix in full, not hidden behind switches), shaped also by what he has asked for in his messages.
+Told him in chat (318): yes; main becomes my version built in full, one commit per feature; old saved twice (live DREADTIDE untouched + branch saved/dreadtide-1797485131); my version goes to a separate artifact so he can play both; music stopped; the video study already running finishes but no video work before the game work.

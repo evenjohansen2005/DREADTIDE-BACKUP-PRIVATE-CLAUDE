@@ -34,3 +34,9 @@ Re-run the leave robot (tools/playtest/leave.js) on ?hook=b and the default, wit
 
 ## Order (by value and by file owners)
 312-A (running) -> after 310-A releases slice2: F3 F4 F5 + B2 + B5 in one fight helper -> B1 (fight HUD + upgrades page) -> B3 (chests -> crew/fruit tickets) -> B4 (OLD LANCE wired with the full WARDEN API) -> leave robot re-run on both.
+
+## MY VERSION (his 318, 07:58 UTC: "make your own version as exact as you want it overnight ... From stuff from my text too")
+- The OLD game is saved twice: the live DREADTIDE artifact stays at v 1797485131-8b3e (not touched tonight), and git branch `saved/dreadtide-1797485131` (commit 39b504a) holds its exact files.
+- So no switches: main becomes MY version, built in full (F1-F5 and B1-B5 above), one commit per feature so any single feature can be taken out if he dislikes it. It is shown as a SEPARATE artifact ("DREADTIDE: night version") so he can play old and new side by side in the morning; DREADTIDE itself changes only on his word.
+- His texts that shape it (verbatim in OWNER-LOG): the hook must not be a chore (308); love it or want to continue instantly; models and animations that make you leave (309); EXTRAVAGANT, a movie, amaze instantly (NORTH-STAR); surprise and anticipation, not predictable payouts (DOPAMINE); bosses that look good with good animations, new enemies, crew, weapons, skills, fruits (308); "why will people want them?" for the crew (276); ROLL stays its own page (105): a chest gives a roll TICKET and points to ROLLS, the roll itself happens there.
+- Judged by: the leave robot on my version vs run 1 (the old game), then his play.
