@@ -4,4 +4,4 @@
 
 Branch codex/first-voyage against main b4438d9. Claude's late balance changes stay separate. No owner decision needed.
 
-11:08 UTC. First-voyage report complete. Windows checks and the Fight, Story and Crew corrections pass. Now verifying weapon ownership, then fishing prices.
+11:12 UTC. The live Collection counts the actual eight weapons. Old prize rows remain in Archive on older saves. Next test the fishing wallet and rod prices in the same game.

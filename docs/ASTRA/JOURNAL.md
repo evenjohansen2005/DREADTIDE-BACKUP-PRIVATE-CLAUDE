@@ -28,3 +28,10 @@
 - A tap on [EMPTY](changes/empty.png) explains the socket and leaves the battle running. [AUTO](changes/auto.png) drops the padlock after unlock. The HUD canvas rule had overridden the icon rule. Preserved the shared navigation. No timers or combat balance changed.
 - [Story](changes/story.png) no longer promises wave 10. Both unavailable [Crew](changes/crew.png) slots say CLOSED. Their tap explains the current two-mate limit.
 - New game/voyage-robot.js exercises real clicks and then a saved wave 6 fixture. The opening hides the whole HUD, so the check waits for the button itself. Passed with no page errors. Windows crew proof also rendered 12 deck cases with zero errors.
+
+## 17 December 2026 | 11:12 UTC | The blade I earned
+
+- [Before](first-voyage/collection.png) the left half shows my Mythical Fang, while the right counts 1/27 and 0 Mythicals. [After](changes/fang.png) the same loadout shows 2/8 and the Fang in hand at 2,900. [Harpoon](changes/harpoon.png) reads 3/8, B, +1, one star and 233. My Weapons sorts by power. Collection has fixed positions. The latter is for seeing what is missing.
+- Judged three rendered takes at full resolution. The [list](changes/ledger-crop.png) shrinks the blades too far. The [vertical rack](changes/vertical-crop.png) makes players turn their heads to read. Chose the four-by-two cabinet with the original sprites at 2x and [unowned silhouettes](changes/unknown.png).
+- Browser checks passed on fresh, Fang, upgraded Harpoon and legacy saves. Archive retains old claims without counting those rows toward the current eight. The standalone lab still has 27. Removed the fictitious weapon count from the reveal. The existing reveal score still uses historical pool sizes. Its meaning needs a separate review.
+- The save, weapon round trip, TRAIN and crew integration checks passed. No loot, grade, price or drop logic changed here.

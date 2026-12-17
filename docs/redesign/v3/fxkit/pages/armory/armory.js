@@ -96,10 +96,10 @@
      P(rarity) = sum over chest types of share x finalDist(climb)[rarity]; one named weapon = P / weapons of that rarity. No luck counted. And the chest where it is likeliest. */
   var DROPN = [], DROPBEST = []; (function () { try { for (var r = 0; r < 7; r++) { var p = 0, best = 0, bn = ''; M.TYPES.forEach(function (T) { var d = M.finalDist(T.haz)[r]; p += T.p * d; if (d > best + 1e-9) { best = d; bn = T.n; } });
       DROPN.push(Math.max(1, Math.round(POOL[r].length / p))); DROPBEST.push(bn); } } catch (e) { DROPN = []; } })();
-  function dropText(id) { var n = DROPN[rarOf(id)]; if (!n) return DROP; return '1 IN ' + (n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : n) + ' CHESTS'; }
+  function dropText(id) { if (isC2(id)) return 'BOSS CHEST'; var n = DROPN[rarOf(id)]; if (!n) return DROP; return '1 IN ' + (n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : n) + ' CHESTS'; }
   function list() { return Object.keys(A.own).sort(function (a, b) { return power(b, A.own[b]) - power(a, A.own[a]) || rarOf(b) - rarOf(a); }); }
   function found(r) { return POOL[r].filter(owned).length; }
-  function total() { var n = 0; POOL.forEach(function (row) { n += row.length; }); return n; }
+  function total() { if (liveGame()) return collection.length; var n = 0; POOL.forEach(function (row) { n += row.length; }); return n; }
 
   /* ---- the scene (art 270 x 160, shown at 2x) ---- */
   var SC, SG, lastKey = '';
@@ -113,7 +113,7 @@
     if (has) { var ws = wspr(id, 'big'), ox = R(wx - ws.w / 2), oy = R(wy + bob - ws.h / 2);
       if (ench) { if (!FXB) { FXB = new F.Spr(270, 160); FXF = new F.Spr(270, 160); } FXB.clear(); FXF.clear(); var jx = AR_FORGE.sceneFx(FXB, ws, ox, oy, ft, ench, 'behind'); FXB.blit(ws, ox + jx, oy); AR_FORGE.sceneFx(FXF, ws, ox + jx, oy, ft, ench, 'front'); g.drawImage(F.toCanvas(FXB, FXBC).canvas, 0, 0); }
       else g.drawImage(wcan(id, 'big'), ox, oy); }
-    else { var big = isC2(id) ? null : fit(id, 84, 116, 3.4, 22.5); if (big) put(g, sil(big, '#141C3C', '#3A4A86'), wx, wy + bob); ptc(g, '?', 44, '#9FB0DC', '#6E7CA8', wx, wy); }
+    else { var big = isC2(id) ? ghost(id, 'stand') : sil(fit(id, 84, 116, 3.4, 22.5), '#141C3C', '#3A4A86'); put(g, big, wx, wy + bob); ptc(g, '?', 44, '#9FB0DC', '#6E7CA8', wx, wy); }
     if (has && r >= 3) { var sp = [[-34, -40], [30, -22], [-26, 30], [38, 34], [6, -56]], ph = tick % 20; g.fillStyle = RR.hi; sp.forEach(function (p, i) { var q = (ph + i * 4) % 20; if (q < 6) { var s = q < 2 || q > 3 ? 1 : 2; g.fillRect(wx + p[0] - s, wy + p[1], 2 * s + 1, 1); g.fillRect(wx + p[0], wy + p[1] - s, 1, 2 * s + 1); } }); }
     /* the grade, as large as the weapon */
     var gx = 226, gy = 74; if (has) { var gi = A.own[id]; ptc(g, 'GRADE', 16, '#F4F8FF', null, gx, 14); ptc(g, GL[gi], 150, GCOL[gi], GDK[gi], gx, gy + 4); } else { ptc(g, 'GRADE', 16, '#9FB0DC', null, gx, 14); ptc(g, '?', 150, '#3A4A86', '#2A3870', gx, gy + 4); }
@@ -126,6 +126,44 @@
 
   /* ---- build ---- */
   var D = {};
+  /* Current saves hold one ID per boss weapon. Keep the old prize rows separate. */
+  var collection = ['rustcut'].concat(C2K.map(function (k) { return 'c2_' + k; }));
+  function liveGame() { return window.SHELL && SHELL.game; }
+  function isArchiveSave() {
+    return Object.keys(A.claimed).length || list().some(function (id) { return collection.indexOf(id) < 0; });
+  }
+  function ghost(id, pose) {
+    var src = wcan(id, pose), c = cv(src.width + 2, src.height + 2);
+    c.getContext('2d').drawImage(src, 1, 1);
+    return sil({ c: c, x0: 1, y0: 1, w: src.width, h: src.height, k: id + pose }, '#0B1020', RAR[rarOf(id)].c);
+  }
+  function cabinet() {
+    var wall = el('div', 'ar-cabinet', D.rows);
+    collection.forEach(function (id) {
+      var has = owned(id), r = RAR[rarOf(id)], grade = A.own[id], stars = starsOf(id);
+      var cell = el('div', 'ar-trophy b' + (has ? ' found' : '') + (V.sel === id ? ' sel' : ''), wall);
+      cell.dataset.id = 'collect_' + id;
+      cell.style.setProperty('--rarity', r.c);
+      el('div', 'ar-rank', cell, id === 'rustcut' ? 'STARTER' : r.n);
+      var mount = el('div', 'ar-mount', cell);
+      var pic = cv(78, 74), ctx = pic.getContext('2d');
+      if (!has) put(ctx, ghost(id, 'hand'), 39, 37);
+      else {
+        var w = wcan(id, isC2(id) ? 'hand' : 'rack');
+        ctx.drawImage(w, 39 - (w.width >> 1), 37 - (w.height >> 1));
+      }
+      mount.appendChild(pic);
+      if (A.eq === id) el('div', 'ar-held', mount, 'IN HAND');
+      if (stars) el('div', 'ar-stars', mount, '&#9733;' + stars);
+      var stats = el('div', 'ar-stats', cell);
+      if (has) {
+        el('b', '', stats, GL[grade]).style.color = GCOL[grade];
+        el('span', '', stats, fmt(power(id, grade)));
+        if (plusOf(id)) el('i', '', stats, '+' + plusOf(id));
+      } else stats.textContent = 'BOSS CHEST';
+      cell.onclick = function () { pick(id); };
+    });
+  }
   function build() { host.innerHTML = ''; var root = el('div', 'ar', host), L = el('div', 'ar-l', root), Rr = el('div', 'ar-r', root); D.root = root;
     var sc = el('div', 'ar-scene b', L); sc.dataset.id = 'scene'; SC = cv(270, 160); sc.appendChild(SC); SG = SC.getContext('2d'); D.rar = el('div', 'ar-rar', sc); D.inhand = el('div', 'ar-inhand', sc, 'IN YOUR HAND');
     sc.onclick = function () { if (owned(V.sel)) { V.anim = 'victory'; V.a0 = performance.now(); say(nameOf(V.sel) + ': GRADE ' + GL[A.own[V.sel]]); } else say('NOT FOUND YET: IT DROPS FROM CHESTS'); };
@@ -136,7 +174,13 @@
     D.fchip = {}; [['up', 'UPGRADE'], ['en', 'ENCHANT'], ['gr', 'GRADE']].forEach(function (q) { var c = el('div', 'ar-fchip b', D.fbox); c.dataset.id = 'fchip_' + q[0]; c.onclick = function () { openForge(q[0]); }; D.fchip[q[0]] = { el: c, w: q[1] }; }); D.odds = el('div', 'ar-odds b', D.rr); D.odds.dataset.id = 'odds'; D.odds.onclick = function () { say('THE CHANCE OF EACH GRADE ON EVERY REROLL'); };
     D.roll = el('div', 'ar-roll b', D.rr); D.roll.dataset.id = 'reroll'; D.roll.onclick = reroll; D.lock = el('div', 'ar-lock b', D.rr); D.lock.dataset.id = 'lock'; D.lock.onclick = lockTap;
     var tabs = el('div', 'ar-tabs', Rr); D.tabMine = el('div', 'ar-tab b', tabs); D.tabMine.dataset.id = 'tab_mine'; D.tabMine.onclick = function () { setTab('mine'); }; D.tabAll = el('div', 'ar-tab b', tabs); D.tabAll.dataset.id = 'tab_all'; D.tabAll.onclick = function () { setTab('all'); };
-    var sl = el('div', 'ar-slots', tabs); ['HAT', 'COAT', 'CHARM'].forEach(function (n) { var s = el('div', 'ar-slot b', sl, '<b>' + n + '</b>LATER'); s.insertBefore(icon('lock', 'lockg'), s.firstChild); s.dataset.id = 'slot_' + n.toLowerCase(); s.onclick = function () { say(n + ' SLOT: COMES LATER'); }; });
+    if (liveGame() && isArchiveSave()) {
+      D.archive = el('div', 'ar-tab b', tabs, 'ARCHIVE');
+      D.archive.dataset.id = 'archive';
+      D.archive.onclick = function () { setTab('archive'); };
+    } else {
+      var sl = el('div', 'ar-slots', tabs); ['HAT', 'COAT', 'CHARM'].forEach(function (n) { var s = el('div', 'ar-slot b', sl, '<b>' + n + '</b>LATER'); s.insertBefore(icon('lock', 'lockg'), s.firstChild); s.dataset.id = 'slot_' + n.toLowerCase(); s.onclick = function () { say(n + ' SLOT: COMES LATER'); }; });
+    }
     D.wall = el('div', 'ar-wall', Rr); D.fhost = el('div', 'ar-forge', Rr); D.fhost.style.display = 'none'; D.rows = el('div', 'ar-rows', D.wall);
     D.rail = el('div', 'ar-rail', D.wall); D.up = el('div', 'ar-arr b', D.rail, '&#9650;'); D.up.style.top = '0px'; D.up.dataset.id = 'up'; D.up.onclick = function () { scrollBy(-1); };
     D.dn = el('div', 'ar-arr b', D.rail, '&#9660;'); D.dn.style.bottom = '0px'; D.dn.dataset.id = 'down'; D.dn.onclick = function () { scrollBy(1); }; D.thumb = el('div', 'ar-thumb', D.rail);
@@ -144,6 +188,11 @@
     if (window.AR_FORGE) AR_FORGE.mount(D.fhost, API);
     render(); }
   function board(par, id, w, h, kmax, shown) { var r = rarOf(id), RR = RAR[r], b = el('div', 'ar-board', par); b.style.background = shown ? RR.f[1] : '#1A1410'; b.style.borderColor = shown ? RR.f[3] : '#0A1226';
+    if (isC2(id) && !shown) {
+      var mask = cv(w, h);
+      put(mask.getContext('2d'), ghost(id, 'rack'), w / 2, h / 2);
+      b.appendChild(mask); return b;
+    }
     if (isC2(id)) { var rs = wspr(id, 'rack'), rc = document.createElement('canvas'); F.toCanvas(rs, rc); rc.style.width = rs.w * 2 + 'px'; rc.style.height = rs.h * 2 + 'px'; rc.style.left = ((w - rs.w) >> 1) * 2 + 'px'; rc.style.top = ((h - rs.h) >> 1) * 2 + 'px'; rc.style.imageRendering = 'pixelated'; b.appendChild(rc); return b; }
     var c = cv(w, h), g = c.getContext('2d'), ic = fit(id, w - 6, h - 6, kmax, 45); if (shown) put(g, ic, w / 2, h / 2); else put(g, sil(ic, '#0C0A0C', RR.f[2]), w / 2, h / 2); c.style.left = '0px'; c.style.top = '0px'; b.appendChild(c); return b; }
   function render() { var id = V.sel, has = owned(id), r = rarOf(id), RR = RAR[r], gi = has ? A.own[id] : -1, isEq = id === A.eq;
@@ -163,16 +212,18 @@
     var poor = PLAYER.gems < COST; D.roll.className = 'ar-roll b' + (poor ? ' poor' : ''); D.roll.innerHTML = (poor ? 'NEED' : 'REROLL GRADE') + ' '; D.roll.appendChild(icon('gem')); D.roll.appendChild(document.createTextNode(COST)); if (!poor && has) el('div', 'sh', D.roll);
     D.lock.className = 'ar-lock b' + (A.locks < 1 ? ' none' : V.lockOn ? ' on' : ''); D.lock.innerHTML = 'LOCK CHARM x' + A.locks + '<b>' + (A.locks < 1 ? 'GET MORE' : V.lockOn ? 'KEEPS GRADE: ON' : 'KEEPS GRADE: OFF') + '</b>'; D.lock.insertBefore(icon('lock'), D.lock.firstChild);
     /* right */
-    D.tabMine.className = 'ar-tab b' + (V.tab === 'mine' ? ' on' : ''); D.tabMine.innerHTML = 'MY WEAPONS<u>' + list().length + '</u>'; D.tabAll.className = 'ar-tab b' + (V.tab === 'all' ? ' on' : ''); D.tabAll.innerHTML = 'COLLECTION<u>' + list().filter(function (q) { return RARITY[q] !== undefined; }).length + '/' + total() + '</u>';
+    D.tabMine.className = 'ar-tab b' + (V.tab === 'mine' ? ' on' : ''); D.tabMine.innerHTML = 'MY WEAPONS<u>' + list().length + '</u>'; D.tabAll.className = 'ar-tab b' + (V.tab === 'all' ? ' on' : ''); D.tabAll.innerHTML = 'COLLECTION<u>' + (liveGame() ? collection.filter(owned).length : list().filter(function (q) { return RARITY[q] !== undefined; }).length) + '/' + total() + '</u>';
+    if (D.archive) D.archive.classList.toggle('on', V.tab === 'archive');
     D.rows.innerHTML = ''; var nrows;
-    if (V.tab === 'mine') { var ls = list(), n = Math.max(15, Math.ceil(ls.length / 5) * 5), todo = [].concat.apply([], POOL).filter(function (q) { return !owned(q); }); nrows = n / 5;
+    if (V.tab === 'mine') { var ls = list(), n = Math.max(15, Math.ceil(ls.length / 5) * 5), todo = (liveGame() ? collection : [].concat.apply([], POOL)).filter(function (q) { return !owned(q); }); nrows = n / 5;
       for (var ri = 0; ri < nrows; ri++) { var row = el('div', 'ar-row', D.rows); el('div', 'ar-shelf', row);
         for (var ci = 0; ci < 5; ci++) { (function (wid, i) { var c = el('div', 'ar-cell b', row); c.style.left = (4 + ci * 140) + 'px'; c.style.width = '140px';
           if (!wid) { var tw = todo[i - ls.length];   /* 310-C: an empty slot shows the next weapon still to find, as its own dark shape with "?" and where it drops (low rarity first) */
-            if (tw) { c.className += ' ar-q ar-find'; board(c, tw, 66, 54, 2.0, false); el('div', 'ar-qm', c, '?'); el('div', 'ar-plate', c, '<b style="color:' + RAR[rarOf(tw)].c + '">?</b>' + dropText(tw)); c.dataset.id = 'find_' + tw; c.onclick = function () { pick(tw); say(RAR[rarOf(tw)].n + ': ABOUT ' + dropText(tw) + ' FROM BOSSES' + (DROPBEST[rarOf(tw)] && rarOf(tw) >= 2 ? '. LIKELIEST IN A ' + DROPBEST[rarOf(tw)] : '')); }; return; }
+            if (tw) { c.className += ' ar-q ar-find'; board(c, tw, 66, 54, 2.0, false); el('div', 'ar-qm', c, '?'); el('div', 'ar-plate', c, '<b style="color:' + RAR[rarOf(tw)].c + '">?</b>' + dropText(tw)); c.dataset.id = 'find_' + tw; c.onclick = function () { pick(tw); if (isC2(tw)) return; say(RAR[rarOf(tw)].n + ': ABOUT ' + dropText(tw) + ' FROM BOSSES' + (DROPBEST[rarOf(tw)] && rarOf(tw) >= 2 ? '. LIKELIEST IN A ' + DROPBEST[rarOf(tw)] : '')); }; return; }
             c.className += ' ar-empty'; el('div', 'ar-board', c); el('div', 'ar-plate', c, 'EMPTY'); c.dataset.id = 'empty' + i; c.onclick = function () { say('NEW WEAPONS COME FROM CHESTS'); }; return; }
           board(c, wid, 66, 54, 2.0, true); var g2 = A.own[wid]; el('div', 'ar-plate', c, '<b style="color:' + GCOL[g2] + '">' + GL[g2] + '</b>' + fmt(power(wid, g2))); if (wid === A.eq) el('div', 'ar-tag', c, 'IN HAND'); if (plusOf(wid)) el('div', 'ar-plus', c, '+' + plusOf(wid));
           if (wid === V.sel) c.className += ' sel'; c.dataset.id = 'w_' + wid; c.onclick = function () { pick(wid); }; })(ls[ri * 5 + ci], ri * 5 + ci); } } }
+    else if (liveGame() && V.tab === 'all') { cabinet(); nrows = 3; }
     else { nrows = 7; for (var k = 6; k >= 0; k--) { (function (rr) { var row = el('div', 'ar-row', D.rows), RQ = RAR[rr], f = found(rr), all = POOL[rr].length, done = f === all, got = !!A.claimed[rr]; el('div', 'ar-shelf', row);
         var lab = el('div', 'ar-lab', row, (RQ.n === 'LEGENDARY' ? 'LEGEND' : RQ.n === 'UNCOMMON' ? 'UNCOMM.' : RQ.n) + '<b>' + f + '/' + all + '</b>'); lab.style.background = RQ.c; lab.className += ' b'; lab.dataset.id = 'lab' + rr; lab.onclick = function () { say(done ? RQ.n + ' ROW: FINISHED' : 'FIND ' + (all - f) + ' MORE ' + RQ.n + ' TO OPEN THE CHEST'); };
         el('div', 'ar-labp', row, done ? 'FINISHED' : (all - f) + ' TO FIND');
@@ -215,7 +266,7 @@
 
   /* ---- actions ---- */
   function pick(id) { if (V.busy) return; V.sel = id; if (owned(id)) { V.anim = 'idle'; } render(); }
-  function setTab(t) { if (V.busy) return; V.tab = t; V.scroll = 0; if (t === 'all') { var r = rarOf(V.sel); V.scroll = Math.max(0, Math.min(4, 6 - r - 1)); } render(); }
+  function setTab(t) { if (V.busy) return; V.tab = t; V.scroll = 0; if (t === 'archive' || (t === 'all' && !liveGame())) { var r = rarOf(V.sel); V.scroll = Math.max(0, Math.min(4, 6 - r - 1)); } render(); }
   function scrollBy(d) { var s = Math.max(0, Math.min(V.max || 0, V.scroll + d)); if (s !== V.scroll) { V.scroll = s; D.rows.style.transform = 'translateY(' + (-s * 172) + 'px)'; rail(); } }
   function equip() { var id = V.sel; if (V.busy) return; if (!owned(id)) { say('IT DROPS FROM CHESTS: WIN FIGHTS'); return; } if (id === A.eq) { say('ALREADY IN YOUR HAND'); return; } A.eq = id; commit(); V.anim = 'victory'; V.a0 = performance.now(); say(nameOf(id) + ' EQUIPPED'); render(); }
   function lockTap() { if (V.busy) return; if (!owned(V.sel)) { say('FIND THIS WEAPON FIRST'); return; } if (A.locks < 1) { say('LOCK CHARMS: THE STORE, OR A RARE DROP'); return; } V.lockOn = !V.lockOn; say(V.lockOn ? 'LOCK ON: A WORSE ROLL KEEPS YOUR GRADE' : 'LOCK OFF: THE NEW GRADE ALWAYS REPLACES'); render(); }
