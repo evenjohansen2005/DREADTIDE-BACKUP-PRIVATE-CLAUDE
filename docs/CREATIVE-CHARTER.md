@@ -20,7 +20,7 @@ Roblox players come for spectacle they can show friends, collection, a power fan
 
 ## 5. Worthy of clips (the videos FOR OUR TIKTOK ADS: his 329 "Like clips for our tiktok sdverisement")
 - A clip is a real game MOMENT, staged: the first frame already shows power (a hit, a summon, a creature, a chest opening), a stake or a promise in the first second, the payoff on a beat, a readable end card (his 213). Measured in docs/research/2026-12-17-video-study/PLAYBOOK.md; his own votes (docs/videos/HIS-VOTES.md) outrank every judge.
-- An AD clip must also work with the sound off and no English words (the second promotion runs in the Philippines, Brazil and Indonesia), in 9:16 with the pixel art scaled only by whole numbers; the ad results (due 2026-12-19, docs/research/2026-12-19-tiktok-ad-results.md) decide the next clips.
+- Captions are ENGLISH only (his 333: one account, one language); an AD clip should still read from the picture with the sound off (the second promotion also runs in the Philippines, Brazil and Indonesia), in 9:16 with the pixel art scaled only by whole numbers; the ad results (due 2026-12-19, docs/research/2026-12-19-tiktok-ad-results.md) decide the next clips.
 - Freedom: new formats, new scenes made only for clips (pages/trailer/* is the clip studio), staged camera moves; no fixed rate, never filler (his 255, 309). Private feed only until he says otherwise.
 
 ## 6. What to tell him

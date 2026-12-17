@@ -4521,3 +4521,8 @@ Told him in chat (331, ~08:54 UTC): he is right; the helper now writes four scri
 "The video generator is very fast right? When can I expect videos? Do U want to uograde it?"
 Reading (mine): is the video factory fast, when will the clips arrive, and do I want to upgrade the factory.
 Told him in chat (332, ~09:01 UTC): the factory RENDERS fast (one recipe -> a finished 9:16 mp4 with outro, loudness, qc, speech check in one ffmpeg pass); the slow parts are filming new footage, writing scripts and judging; the 3 clips are expected around 10:00-10:30 UTC (an estimate). Yes to an upgrade AFTER this batch (not under the running helper): the study's rules built in (format lengths, hook check + frame-0 power check as a hard fail), two exports (with/without music), Portuguese/Indonesian captions for the BR/ID ad, the new real footage (13 moves, the promise, TRAIN, my version's chests) added to clips.json, the AI panel re-weighted (it prefers 8-9 s, the study says wrong), 2-3 hook variants per concept for split tests.
+
+## 333 (2026-12-17 09:02 UTC)
+"Why those captions? Im notnposting both english and indonesian and the other lsnguage at the same time. Just english"
+Reading (mine): no Portuguese/Indonesian captions: one account, English only.
+Done (333): caption languages dropped from the factory plan (NOW) and the CREATIVE CHARTER now says English captions; the hook should still read from the picture.
