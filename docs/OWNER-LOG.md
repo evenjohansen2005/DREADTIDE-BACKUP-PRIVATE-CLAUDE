@@ -4429,3 +4429,10 @@ Told him in chat (313): the sound measured and the plan (docs/research/2026-12-1
 "Remember we have elevenlabs. Also I remind you of all the research we did on hooks and our video generstor tool."
 Reading (mine): use ElevenLabs (voices, music) for the videos; and do NOT start from zero: the earlier research on hooks and our own video generator tool (the factory) must be the base.
 Done/told (314, 07:33 UTC): the video-study helper now builds on the earlier research (research_notes promo shorts x3, HIS-VOTES, LEADERBOARD, squad scripts, tools/trailer) and tests it against real videos; the video round uses ElevenLabs (Jessica voice, our own music) and our factory.
+
+## 315 (2026-12-17 07:34 UTC)
+"This tiktok page, has tons of videos and irs tje same music. It gets so many commenrs on the music every time @bizzarehistory.tv
+
+Can you try mske something for me to hear"
+Reading (mine): the account @bizzarehistory.tv uses that same sound on many videos and the comments keep praising it; make an original track of that sort NOW for him to hear.
+Done (315, 07:36 UTC): fiddle-phonk-A.mp3 and whistle-phonk-B.mp3 sent (docs/videos/music-315/); measured, not heard; his ear decides.
