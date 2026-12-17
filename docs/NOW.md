@@ -10,8 +10,8 @@ READ FIRST: docs/HANDOFF-2026-12-17.md, docs/CREATIVE-CHARTER.md (his 328-329: a
 
 ## STATE (all committed and pushed unless marked)
 - Done tonight: save between pages; one crew/fruit/loadout everywhere (307-A/B); 13 crew/fruit clips (307-C, lab); his 7 items on the pages (310-C); chest choice + duplicates as stars + dock badges (312-A); armory power keeps stars (me); LEAVE LOG run 1 (310-B: held ~2 min; tap meaningless with AUTO; no doubloon sink; same boss 10 seas); GitHub scout (311-G); handoff design; music analysis (stopped).
-- RUNNING: 310-A (the 13 moves in the REAL fight: own foes, mate drawn once, SALT/SNACK TIME redone, numbers, afkPerHour); 311-V (video study, building on the earlier research); 313-G (page gate + run 1); 314-T (tools upgrade: portable paths, tools/README index, vdiff, pixel snap, shot list, selftest.sh).
-- Servers: 8765 = background task bh9mulpwy (started 07:03, stops ~09:03); reminder trig_01CkcxbqfTWcuykKkgaw3GFP at 08:55 restarts it.
+- RUNNING (08:55): 317-F1 (fight: promise, tap matters, goal ladder, crew HP, rich level, red edge, load), 317-F2 (TRAIN lever, pops, iron, end card), 318-V (organic TikTok clips from the video study; private feed only).
+- Servers: 8765 = background task bx2gug6sv (started 08:55, stops ~10:55); a send_later reminder at 10:45 restarts it.
 
 ## NEXT (my version; docs/research/2026-12-17-coreloop-fix.md)
 1. When 310-A reports: check in the real fight (strips enlarged), commit, then ONE fight helper for F3 goal ladder, F4 crew HP scaling, F5 LUCK panel only on rare+ / CLAIM by the chest / the duplicate card shows YOUR new total, B2 AUTO off until the first boss + BREAK "TAP NOW", B5 cold open.
