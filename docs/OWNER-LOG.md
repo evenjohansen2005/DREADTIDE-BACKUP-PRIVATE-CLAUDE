@@ -4551,3 +4551,8 @@ Reading (mine): finish the running work (the two fight helpers, the clips) and d
 "I reckon you copy your repo somewhere so its saved, as astra will have freedom to change however much it wants, I want it to still have everything we have. I need to learn how to use astra 6.3, is it through codex or what is it?"
 Reading (mine): (1) make a SAVED COPY of the whole repo somewhere ASTRA cannot change, so everything we have survives whatever ASTRA does; (2) he asks what ASTRA 6.3 is and how to use it (through Codex or something else).
 Told him in chat (338, 09:55 UTC): ASTRA 6.3 = OpenAI's GPT-6.3 Astra; used through CODEX (the Codex app or the Codex CLI, signed in with ChatGPT; pick it with the model picker or /model; CLI 0.177.1+ per a guide) or the API (id gpt-6.3-astra); Codex reads AGENTS.md in the repo (its CLAUDE.md), so the handover adds an AGENTS.md pointing to docs/HANDOFF-ASTRA.md. BACKUP plan: at the end, a separate PRIVATE GitHub repo holding a full copy of everything (all history and branches) that ASTRA is never given + a frozen branch in the main repo; he gives Codex only the main repo.
+
+## 339 (2026-12-17 09:56 UTC)
+"I do want to see some random videos you are making right now, instead of just waiting for the nr 1 just to feed my dopamine a bit, can you send some to video feed?"
+Reading (mine): send some work-in-progress videos to his private Discord video feed now, not only the judged best.
+Done (339, 10:01 UTC): 3 DRAFT clips (first cuts by the 318-V helper, not yet judged) compressed under 9 MB, looked at by me as frame sheets, dry run listed exactly those 3, posted to his private Discord #video-feed: DRAFT-10-chests-one-is-calamity, DRAFT-devlog-day-1, DRAFT-before-after.
