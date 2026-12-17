@@ -125,7 +125,7 @@
     else if (n === 'wait') { phase = 'wait'; el.claim.style.setProperty('--c2auto', KB.auto + 'ms'); el.claim.classList.add('count'); }
     else if (n === 'claim') { phase = 'reveal'; cur.T.claim = now; if (!cur.claimed) { cur.claimed = 'auto'; lg('c2_claim', 'auto'); } claimOff(); hudOut(); setTimeout(plateOff, 400); var w = adapter(P); if (w) w.warm(); }
     else if (n === 'card') { phase = 'card'; cur.T.card = now; var en = RV._S().ui.end; cur.D = decide(P); en.map = cur.D.map; en.lab = cur.D.lab; en.star = cur.D.star; en.scrap = cur.D.scrap; if (held) { en.mine = { name: 'YOUR ' + held.name.split(' ').pop(), power: held.power };   /* short, so the line fits the card */ en.vs = Math.round((P.power / held.power - 1) * 100); } else en.noVs = true;   // the starting cutlass has no POWER number: nothing honest to compare with
-      if (cur.D.star) en.noVs = true;   // brief 312-A: a duplicate shows its star row there instead
+      if (cur.D.star) { en.noVs = true; cur.D.star.name = 'YOUR ' + String(P.name || '').split(' ').pop(); }   // brief 312-A: a duplicate shows its star row there instead; 317-F2: the big number is YOUR weapon's new power
       lg('c2_card', cur.D.mode + ' ' + M.RAR[P.rarity].n + ' ' + M.GRADES[P.grade] + ' x' + F.fmtL(P.luck) + ' 1 in ' + P.oneIn); }
     else if (n === 'return') { phase = 'return'; cur.T.choice = now; cur.choice = d; hudIn(); }
     else if (n === 'done') finish(d); };
@@ -173,7 +173,7 @@
       return { x: o.x - 18, coinAt: KB.coinAt }; },
     busy: function () { if (pend) { var a = api.g() - pend.t0; try {
           if (pend.said < 1 && a >= KB.defeated) { pend.said = 1; plate('BOSS DEFEATED', '', '#FFE27A', 'big'); }
-          if (pend.said < 2 && a >= KB.cleared) { pend.said = 2; plate('SEA ' + pend.sea + ' CLEARED', '', '#B6FFC8', 'big'); }
+          if (pend.said < 2 && a >= KB.cleared) { pend.said = 2; var LI = window.SHELL_FIGHT && SHELL_FIGHT.lastIron, ir = LI && performance.now() - LI.t < 6000 ? '+' + LI.n + ' IRON' : ''; plate('SEA ' + pend.sea + ' CLEARED', ir, '#B6FFC8', 'big'); }   /* brief 317-F2: the boss's iron (shellbridge.js) on the boss reward */
           if (api.g() >= pend.at) begin(); } catch (e) { bail(e); } }
       return active; },
     frame: function (V, dt) { try { RV.step(dt); if (!active) { return; } liveUpdate(); V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1; V.globalCompositeOperation = 'source-over'; V.filter = 'none'; RV.draw(V); if (phase === 'arrive' || phase === 'wait') api.post(V); V.setTransform(1, 0, 0, 1, 0, 0); V.globalAlpha = 1; } catch (e) { bail(e); } },

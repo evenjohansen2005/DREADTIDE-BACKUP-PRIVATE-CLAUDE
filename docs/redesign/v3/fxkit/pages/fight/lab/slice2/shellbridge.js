@@ -5,6 +5,14 @@
    3. the dock leaves and returns with the HUD during the chest reveal; the FIGHT tab hides while CLAIM stands on it;
    4. the old fishing layer is not opened any more: HUD.openFishing goes to the fishing PAGE.
    The wallet is not here: slice.js makes S.coins the shared PLAYER.beli. Reads SLICE, HUD, SHELL; changes no fight rule. */
+/* brief 317-F2: THE LEVER and THE POPS. index.html belongs to brief 317-F1, so lever.css, lever.js (TRAINING, window.TRAIN) and pops.js (the small crates) are loaded
+   from here, in order, after everything else. Until lever.js has run, window.TRAIN is a stub that multiplies by 1 (the fight reads TRAIN.mul at the moment of use). */
+(function () {
+  if (!window.TRAIN) window.TRAIN = { mul: function () { return 1; }, stub: true };
+  if (!window.SLICE || document.querySelector('script[data-317f2]')) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'lever.css'; document.head.appendChild(l);
+  ['lever.js', 'pops.js'].forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; s.setAttribute('data-317f2', f); document.body.appendChild(s); });
+})();
 (function () {
   'use strict';
   var SH = window.SHELL, SL = window.SLICE, H = window.HUD, B = window.SHELL_FIGHT, P = window.PLAYER;
@@ -25,11 +33,12 @@
   function sound() { var off = !!(P && P.settings && P.settings.sound === false); if (window.SLICE_MUTED === off) return; window.SLICE_MUTED = off; try { window.dispatchEvent(new CustomEvent('slice-mute', { detail: { muted: off } })); } catch (e) { } }
   sound(); if (P && P.on) P.on(function (w) { if (w === 'settings') sound(); });
   /* 3. the chest reveal moves the dock with the HUD */
-  function sync() { if (!hud) return; root.classList.toggle('sf-out', hud.classList.contains('c2-out')); root.classList.toggle('sf-claim', hud.classList.contains('c2-claimon')); }
+  /* brief 317-F2: CLAIM stands by the chest now (chest2.css), not on the FIGHT tab, so the tab is no longer hidden (sf-claim is not set) */
+  function sync() { if (!hud) return; root.classList.toggle('sf-out', hud.classList.contains('c2-out')); }
   if (hud && window.MutationObserver) { new MutationObserver(sync).observe(hud, { attributes: true, attributeFilter: ['class'] }); sync(); }
   /* 4. fishing is a page */
   if (H) H.openFishing = function () { SH.go('fishing'); };
-  B.state = function () { return { up: root.classList.contains('sf-up'), out: root.classList.contains('sf-out'), claim: root.classList.contains('sf-claim'), pausedByUs: pausedByUs, muted: !!window.SLICE_MUTED }; };
+  B.state = function () { return { up: root.classList.contains('sf-up'), out: root.classList.contains('sf-out'), claim: !!(hud && hud.classList.contains('c2-claimon')), pausedByUs: pausedByUs, muted: !!window.SLICE_MUTED }; };
   /* 5. brief 281 P3: THE DATA CONTRACT (fxkit/game/DATA-CONTRACT.md). The fight READS PLAYER.equipped.weapon and PLAYER.loadout, and WRITES the boss-chest weapon.
      - an m4 weapon id (the armory's) is held by wpn.js before the fight starts (index.html sets SHELL_WPN);
      - THE GAP: the chest reveal shows one of its OWN seven weapons (chest2/, e.g. THE BILGE CUTLASS), the armory knows only the 27 m4 weapons and drops any other id.
@@ -57,5 +66,13 @@
   function loadout() { var L = P && P.loadout; if (!L || !SL || !SL.setCard) return; [['weapon', 0], ['ultimate', 3]].forEach(function (a) { if (L[a[0]]) rep.cards[a[0]] = L[a[0]] + ':' + !!SL.setCard(a[1], L[a[0]]); }); }
   try { loadout(); holdOwned(); } catch (e) { rep.err = String(e && e.message || e); }
   B.state = (function (f) { return function () { var s = f(); s.weapon = rep.weapon; s.cards = rep.cards; s.got = rep.got; s.last = rep.last; s.power = rep.power; s.err = rep.err; return s; }; })(B.state);
+  /* 6. brief 317-F2 (ECONOMY-B 2, IRON: every boss kill 1): the boss pays 1 IRON into PLAYER.items.iron, shown at the kill (pops.js ingot + "+1 IRON") and on the
+     SEA CLEARED plate of the chest reveal (chest2.js reads B.lastIron). Saved at once. */
+  var IRON_PER_BOSS = 1, bossAt = null;
+  B.iron = { got: 0 };
+  if (SL && SL.on) { SL.on('kill', function (d) { if (d && !d.id && d.finisher) bossAt = { x: d.x, y: d.y }; });
+    SL.on('boss_dead', function () { try { P.items = P.items || {}; P.items.iron = (+P.items.iron || 0) + IRON_PER_BOSS; B.iron.got += IRON_PER_BOSS; B.lastIron = { n: IRON_PER_BOSS, t: performance.now() }; ch('items'); if (SH.save) SH.save();
+      var at = bossAt || { x: 900, y: 400 }; setTimeout(function () { if (window.POPS && POPS.showIron) POPS.showIron(IRON_PER_BOSS, at.x, Math.min(470, at.y + 40)); }, 300); } catch (e) { rep.err = String(e && e.message || e); } }); }
+  B.state = (function (f) { return function () { var s = f(); s.iron = P && P.items ? (+P.items.iron || 0) : 0; s.ironGot = B.iron.got; return s; }; })(B.state);
   B.ready = true;
 })();

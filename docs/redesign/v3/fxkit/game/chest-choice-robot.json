@@ -1,0 +1,488 @@
+{
+ "fails": [],
+ "errors": [],
+ "chests": [
+  {
+   "n": 1,
+   "rarity": 4,
+   "plan": "THE NOONBLADE",
+   "decide": {
+    "mode": "up",
+    "map": {
+     "equip": "equip",
+     "collect": "collect"
+    },
+    "star": null,
+    "scrap": null
+   },
+   "choice": "equip",
+   "before": {
+    "eq": "rustcut",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     }
+    ],
+    "scrap": 0,
+    "held": {
+     "id": "rustcut",
+     "name": "RUSTED CUTLASS",
+     "power": 48,
+     "rarity": 0,
+     "grade": 0
+    },
+    "mul": 1
+   },
+   "after": {
+    "eq": "c2_legendary",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     },
+     {
+      "id": "c2_legendary",
+      "stars": 0,
+      "power": 1870
+     }
+    ],
+    "scrap": 0,
+    "held": {
+     "id": "legendary",
+     "name": "THE NOONBLADE",
+     "power": 1870,
+     "rarity": 4,
+     "grade": 6
+    },
+    "mul": 6.241661103691335
+   }
+  },
+  {
+   "n": 2,
+   "rarity": 0,
+   "plan": "THE SEA-GLASS MACHETE",
+   "decide": {
+    "mode": "down",
+    "map": {
+     "equip": "collect",
+     "collect": "equip"
+    },
+    "star": null,
+    "scrap": {
+     "n": 2,
+     "have": 2,
+     "need": 10,
+     "word": "IT BECOMES"
+    }
+   },
+   "choice": "collect",
+   "before": {
+    "eq": "c2_legendary",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     },
+     {
+      "id": "c2_legendary",
+      "stars": 0,
+      "power": 1870
+     }
+    ],
+    "scrap": 0,
+    "held": {
+     "id": "legendary",
+     "name": "THE NOONBLADE",
+     "power": 1870,
+     "rarity": 4,
+     "grade": 6
+    },
+    "mul": 6.241661103691335
+   },
+   "after": {
+    "eq": "c2_legendary",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     },
+     {
+      "id": "c2_legendary",
+      "stars": 0,
+      "power": 1870
+     }
+    ],
+    "scrap": 2,
+    "held": {
+     "id": "legendary",
+     "name": "THE NOONBLADE",
+     "power": 1870,
+     "rarity": 4,
+     "grade": 6
+    },
+    "mul": 6.241661103691335
+   }
+  },
+  {
+   "n": 3,
+   "rarity": 4,
+   "plan": "THE NOONBLADE",
+   "decide": {
+    "mode": "star",
+    "map": {
+     "equip": "collect",
+     "collect": null
+    },
+    "star": {
+     "from": 0,
+     "to": 1,
+     "p0": 1870,
+     "p1": 2057,
+     "base": 1870,
+     "name": "YOUR NOONBLADE"
+    },
+    "scrap": null
+   },
+   "choice": "collect",
+   "before": {
+    "eq": "c2_legendary",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     },
+     {
+      "id": "c2_legendary",
+      "stars": 0,
+      "power": 1870
+     }
+    ],
+    "scrap": 2,
+    "held": {
+     "id": "legendary",
+     "name": "THE NOONBLADE",
+     "power": 1870,
+     "rarity": 4,
+     "grade": 6
+    },
+    "mul": 6.241661103691335
+   },
+   "after": {
+    "eq": "c2_legendary",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     },
+     {
+      "id": "c2_legendary",
+      "stars": 1,
+      "power": 2057
+     }
+    ],
+    "scrap": 2,
+    "held": {
+     "id": "legendary",
+     "name": "THE NOONBLADE",
+     "power": 2057,
+     "rarity": 4,
+     "grade": 6
+    },
+    "mul": 6.5463093928309455
+   }
+  },
+  {
+   "n": 4,
+   "rarity": 5,
+   "plan": "THE KRAKEN'S FANG",
+   "decide": {
+    "mode": "up",
+    "map": {
+     "equip": "equip",
+     "collect": "collect"
+    },
+    "star": null,
+    "scrap": null
+   },
+   "choice": "equip",
+   "before": {
+    "eq": "c2_legendary",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     },
+     {
+      "id": "c2_legendary",
+      "stars": 1,
+      "power": 2057
+     }
+    ],
+    "scrap": 2,
+    "held": {
+     "id": "legendary",
+     "name": "THE NOONBLADE",
+     "power": 2057,
+     "rarity": 4,
+     "grade": 6
+    },
+    "mul": 6.5463093928309455
+   },
+   "after": {
+    "eq": "c2_mythical",
+    "weapons": [
+     {
+      "id": "rustcut",
+      "stars": 0,
+      "power": 48
+     },
+     {
+      "id": "c2_legendary",
+      "stars": 1,
+      "power": 2057
+     },
+     {
+      "id": "c2_mythical",
+      "stars": 0,
+      "power": 2320
+     }
+    ],
+    "scrap": 2,
+    "held": {
+     "id": "mythical",
+     "name": "THE KRAKEN'S FANG",
+     "power": 2320,
+     "rarity": 5,
+     "grade": 0
+    },
+    "mul": 6.95221787153807
+   }
+  }
+ ],
+ "d": {
+  "fight0": {
+   "tabs": {
+    "fight": "",
+    "armory": "2",
+    "skills": "",
+    "rerolls": "2",
+    "fishing": "",
+    "more": "1"
+   },
+   "ptr": {
+    "keys": {
+     "armory": [
+      "w:c2_legendary",
+      "w:c2_mythical"
+     ],
+     "rerolls": [
+      "free_fruit",
+      "free_crew"
+     ],
+     "skills": [],
+     "daily": [
+      "claim:20804"
+     ]
+    },
+    "seen": {
+     "armory": [],
+     "skills": []
+    },
+    "badges": {
+     "armory": 2,
+     "rerolls": 2,
+     "skills": 0,
+     "daily": 1
+    },
+    "forge": true,
+    "runs": 89
+   }
+  },
+  "afterVisits": {
+   "tabs": {
+    "fight": "",
+    "armory": "",
+    "skills": "",
+    "rerolls": "",
+    "fishing": "",
+    "more": "1"
+   },
+   "ptr": {
+    "keys": {
+     "armory": [
+      "w:c2_legendary",
+      "w:c2_mythical"
+     ],
+     "rerolls": [
+      "free_fruit",
+      "free_crew"
+     ],
+     "skills": [],
+     "daily": [
+      "claim:20804"
+     ]
+    },
+    "seen": {
+     "armory": [
+      "w:c2_legendary",
+      "w:c2_mythical"
+     ],
+     "skills": [],
+     "rerolls": [
+      "free_fruit",
+      "free_crew"
+     ]
+    },
+    "badges": {
+     "armory": 0,
+     "rerolls": 0,
+     "skills": 0,
+     "daily": 1
+    },
+    "forge": true,
+    "runs": 8
+   }
+  },
+  "afterArmoryVisit": {
+   "eq": "c2_mythical",
+   "weapons": [
+    {
+     "id": "rustcut",
+     "stars": 0,
+     "power": 48
+    },
+    {
+     "id": "c2_legendary",
+     "stars": 1,
+     "power": 2057
+    },
+    {
+     "id": "c2_mythical",
+     "stars": 0,
+     "power": 2320
+    }
+   ],
+   "scrap": 2,
+   "held": {
+    "id": "mythical",
+    "name": "THE KRAKEN'S FANG",
+    "power": 2320,
+    "rarity": 5,
+    "grade": 0
+   },
+   "mul": 6.95221787153807
+  },
+  "cost": {
+   "doubloons": 4800,
+   "iron": 32,
+   "chance": 1,
+   "sure": 0,
+   "heart": 0
+  },
+  "rich": {
+   "tabs": {
+    "fight": "",
+    "armory": "1",
+    "skills": "",
+    "rerolls": "1",
+    "fishing": "",
+    "more": "1"
+   },
+   "ptr": {
+    "keys": {
+     "armory": [
+      "w:c2_legendary",
+      "w:c2_mythical",
+      "up:c2_mythical:1"
+     ],
+     "rerolls": [
+      "free_fruit",
+      "free_crew",
+      "item_fruit"
+     ],
+     "skills": [],
+     "daily": [
+      "claim:20804"
+     ]
+    },
+    "seen": {
+     "armory": [
+      "w:c2_legendary",
+      "w:c2_mythical"
+     ],
+     "skills": [],
+     "rerolls": [
+      "free_fruit",
+      "free_crew"
+     ]
+    },
+    "badges": {
+     "armory": 1,
+     "rerolls": 1,
+     "skills": 0,
+     "daily": 1
+    },
+    "forge": true,
+    "runs": 11
+   }
+  },
+  "cleared": {
+   "tabs": {
+    "fight": "",
+    "armory": "",
+    "skills": "",
+    "rerolls": "",
+    "fishing": "",
+    "more": "1"
+   },
+   "ptr": {
+    "keys": {
+     "armory": [
+      "w:c2_legendary",
+      "w:c2_mythical",
+      "up:c2_mythical:1"
+     ],
+     "rerolls": [
+      "free_fruit",
+      "free_crew",
+      "item_fruit"
+     ],
+     "skills": [],
+     "daily": [
+      "claim:20804"
+     ]
+    },
+    "seen": {
+     "armory": [
+      "w:c2_legendary",
+      "w:c2_mythical",
+      "up:c2_mythical:1"
+     ],
+     "skills": [],
+     "rerolls": [
+      "free_fruit",
+      "free_crew",
+      "item_fruit"
+     ]
+    },
+    "badges": {
+     "armory": 0,
+     "rerolls": 0,
+     "skills": 0,
+     "daily": 1
+    },
+    "forge": true,
+    "runs": 3
+   }
+  }
+ },
+ "chestErrors": []
+}

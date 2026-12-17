@@ -14,7 +14,9 @@
    "cards": {},
    "got": 1,
    "last": "c2_legendary",
-   "power": 48
+   "power": 48,
+   "iron": 1,
+   "ironGot": 1
   },
   "mul": 4.7871355387816905,
   "eq": "c2_legendary",
@@ -38,7 +40,9 @@
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 1100
+   "power": 1100,
+   "iron": 1,
+   "ironGot": 0
   },
   "mul": 4.7871355387816905,
   "eq": "c2_legendary",
@@ -70,7 +74,9 @@
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 1100
+   "power": 1100,
+   "iron": 1,
+   "ironGot": 0
   },
   "mul": 4.7871355387816905,
   "eq": "c2_legendary",

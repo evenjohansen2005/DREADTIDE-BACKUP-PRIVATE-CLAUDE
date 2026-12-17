@@ -1,8 +1,8 @@
 {
  "fresh": {
   "s": {
-   "d": 19,
-   "beli": 19,
+   "d": 16,
+   "beli": 16,
    "gems": 50,
    "pearls": 0,
    "level": 1,
@@ -24,7 +24,9 @@
     "weapon": "rustcut",
     "cards": {},
     "got": 0,
-    "power": 48
+    "power": 48,
+    "iron": 0,
+    "ironGot": 0
    },
    "cards": [
     "wpn/RUSTED CUTLASS",
@@ -32,7 +34,7 @@
     "f-none/ROLL",
     "sky/SKYFIRE SALUTE"
    ],
-   "plate": "19",
+   "plate": "6",
    "sliceErr": 0,
    "mul": 1
   }
@@ -46,9 +48,9 @@
    "level": 2,
    "weapons": [
     "rustcut:0",
-    "c2_legendary:0"
+    "c2_mythical:0"
    ],
-   "eq": "c2_legendary",
+   "eq": "c2_mythical",
    "lo": null,
    "from": ""
   },
@@ -63,29 +65,31 @@
     "weapon": "rustcut",
     "cards": {},
     "got": 1,
-    "last": "c2_legendary",
-    "power": 48
+    "last": "c2_mythical",
+    "power": 48,
+    "iron": 1,
+    "ironGot": 1
    },
    "cards": [
-    "wpn/THE NOONBLADE",
+    "wpn/THE KRAKEN'S FANG",
     "c-wren/FULL BROADSIDE",
     "f-none/ROLL",
     "sky/SKYFIRE SALUTE"
    ],
    "plate": "209",
    "sliceErr": 0,
-   "mul": 5.66421515598881
+   "mul": 7.772815877574012
   },
   "script": {
    "hook": {
     "chest": 0,
     "boss": 1,
-    "bossMs": 10350
+    "bossMs": 10033
    },
    "first": [
     "DEEP-SEA CHEST",
-    "LEGENDARY",
-    8
+    "MYTHICAL",
+    33
    ]
   }
  },
@@ -98,9 +102,9 @@
    "level": 2,
    "weapons": [
     "rustcut:0",
-    "c2_legendary:0"
+    "c2_mythical:0"
    ],
-   "eq": "c2_legendary",
+   "eq": "c2_mythical",
    "lo": {
     "weapon": "keel",
     "fruit": null,
@@ -120,23 +124,25 @@
    "claim": false,
    "pausedByUs": false,
    "muted": false,
-   "weapon": "c2_legendary",
+   "weapon": "c2_mythical",
    "cards": {
     "weapon": "keel:true",
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 1540
+   "power": 2900,
+   "iron": 1,
+   "ironGot": 0
   },
   "cards": [
-   "wpn/THE NOONBLADE",
+   "wpn/THE KRAKEN'S FANG",
    "c-wren/FULL BROADSIDE",
    "f-none/ROLL",
    "sky/SKYFIRE SALUTE"
   ],
   "plate": "228",
   "sliceErr": 0,
-  "mul": 5.66421515598881
+  "mul": 7.772815877574012
  },
  "loadout": {
   "wpn": "lighthouse",
@@ -152,7 +158,9 @@
     "ultimate": "sky:true"
    },
    "got": 0,
-   "power": 1375
+   "power": 1375,
+   "iron": 1,
+   "ironGot": 0
   },
   "cards": [
    "wpn/LIGHTHOUSE LANCE",
@@ -160,7 +168,7 @@
    "f-none/ROLL",
    "sky/SKYFIRE SALUTE"
   ],
-  "plate": "246",
+  "plate": "234",
   "sliceErr": 0,
   "mul": 5.35218024111047
  },
@@ -177,7 +185,9 @@
     "weapon": "snuff:true",
     "ultimate": "fleet:false"
    },
-   "got": 0
+   "got": 0,
+   "iron": 1,
+   "ironGot": 0
   },
   "cards": [
    "snuff/LANTERN SNUFF",
@@ -185,14 +195,14 @@
    "f-gulls/GULLS",
    "sky/SKYFIRE SALUTE"
   ],
-  "plate": "261",
+  "plate": "234",
   "sliceErr": 0,
   "mul": 1
  },
  "newGame": {
   "s": {
-   "d": 19,
-   "beli": 19,
+   "d": 6,
+   "beli": 6,
    "gems": 50,
    "pearls": 0,
    "level": 1,
@@ -214,7 +224,9 @@
     "weapon": "rustcut",
     "cards": {},
     "got": 0,
-    "power": 48
+    "power": 48,
+    "iron": 0,
+    "ironGot": 0
    },
    "cards": [
     "wpn/RUSTED CUTLASS",
@@ -222,7 +234,7 @@
     "f-none/ROLL",
     "sky/SKYFIRE SALUTE"
    ],
-   "plate": "19",
+   "plate": "6",
    "sliceErr": 0,
    "mul": 1
   },

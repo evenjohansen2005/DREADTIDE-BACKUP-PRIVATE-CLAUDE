@@ -22,7 +22,10 @@
 #c2-claim:active .c2-cf{transform:translateY(3px)}
 @keyframes c2claim{0%{transform:translateY(0)}50%{transform:translateY(-6px);filter:brightness(1.18)}100%{transform:translateY(0)}}
 @keyframes c2bar{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-#hud.c2-claimon .h-tab[data-k="nav-fight"]{visibility:hidden}
+/* brief 317-F2 (312-A left it open): CLAIM stands BY THE CHEST (right of it, on the deck), not over the FIGHT tab; the tab stays. Two ids beat shellbridge.css's '.has-shell #c2-claim' */
+html #hud #c2-claim{left:772px;top:392px;width:216px;height:102px}
+html #hud #c2-claim .c2-cf{height:88px}
+html #hud #c2-claim:before{content:'';position:absolute;left:-22px;top:38px;width:0;height:0;border:12px solid transparent;border-right:14px solid #06381A;animation:c2claim .7s steps(6) infinite}
 /* the HUD leaves on CLAIM and comes back on EQUIP NOW / KEEP; the WEAPON card leaves last and comes back first */
 #hud.c2-on>.c2-t,#hud.c2-on>.c2-b{transition:transform .32s steps(8),opacity .32s steps(8)}
 #hud.c2-out>.c2-t{transform:translateY(-170px)!important;opacity:0;pointer-events:none!important}

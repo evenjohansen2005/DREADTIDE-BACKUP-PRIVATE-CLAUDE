@@ -68,3 +68,12 @@ Rows `PLAYER.crew`, `fruit`, `fruitStore`, `rollsFree`, `rollsPity` above; defau
 - ROLLS now loads the crew page's own art (`pages/crew/art/*`, not `crew/lab/c276/*`), so a mate is the same drawing and the same numbers on CREW and ROLLS; WREN and SORREL are not in the roll pool.
 - Open: the STORE still writes `skills.own` + `loadout.fruit` for a shop fruit and does not touch `PLAYER.fruit`, so in the game a shop fruit does not show on SKILLS (STORE owner). The PASS's LIGHTHOUSE (a FRUIT-slot skill) is likewise hidden in the game's FRUIT tab.
 - Check: `node docs/redesign/v3/fxkit/pages/crew/onecrew-robot.js` -> `pages/crew/onecrew-robot.json`, `pages/crew/shots/onecrew-*.png`.
+
+## 5. TRAINING (brief 317-F2, 2026-12-17): the lever in the fight
+| field | shape | written by | read by |
+|---|---|---|---|
+| `PLAYER.training` | `{ dmg, crew, coins }`: whole levels 0-99, missing = 0 (an older save or a NEW GAME simply lacks it; lever.js fills it with zeros). Saved by the shell like every field (`PLAYER.changed('training')` + `SHELL.save()` at every buy) | FIGHT: the TRAIN panel (`pages/fight/lab/slice2/lever.js`), doubloons only | FIGHT through `window.TRAIN.mul(kind)` |
+| `PLAYER.items.iron` | count (section 2's `iron`) | FIGHT now pays it: 1 per boss kill (`slice2/shellbridge.js`, ECONOMY-B 2), 1 in 5 small crates (`slice2/pops.js`) | ARMORY forge (forge-data.js UP / ENCHANT) |
+- `window.TRAIN.mul(kind)`, kind `'dmg'` (the captain's damage), `'crew'` (the crew's max HP), `'coins'` (every doubloon the fight pays) = `1 + per x level` (1 at level 0). slice.js reads it at the moment of use (brief 317-F1). Until lever.js has loaded, shellbridge.js puts up a stub that returns 1.
+- The knobs (base cost, growth per level, `per`) are the table at the top of lever.js; the numbers are MINE, not decided by the owner (slice2/NOTES-lever.md says how they were chosen). Cost of level L+1 = round(base x grow^L / 5) x 5, paid from `PLAYER.doubloons`.
+- No other page writes `training` yet. A page that shows it (UPGRADES?) reads the same three levels and `TRAIN.knobs` if it is loaded, never a copy of the numbers.
