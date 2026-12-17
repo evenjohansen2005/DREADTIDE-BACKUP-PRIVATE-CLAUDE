@@ -1,0 +1,22 @@
+# 308 NIGHT PLAN: how the autonomous night runs (orchestrator, 2026-12-17 ~06:40 UTC). His words: OWNER-LOG 308. Read with docs/NOW.md.
+
+## What I think of his 308 (not a yes-man)
+- AGREE: work all night on the GAME (looks, bosses, enemies, crew, weapons, skills, fruits), the HOOK first among the hard things, creative rounds, generator upgrades, page variations he can pick from.
+- RISK 1, USAGE: the week was ~80% used at 05:11 UTC (296) and resets Wed 23 Dec 14:00 UTC. A night of 3 helpers non-stop plus hourly videos can burn the rest of the week in one night and leave 5 days with nothing. So the night runs in WAVES (max 3 helpers at once, his rule) with a CAP on helper runs, and stops launching at the cap even if work is left.
+- RISK 2, "1 VIDEO AN HOUR": a fixed rate is what made "the same videos over and over" (his 255). A video is only worth sending if it shows something NEW and passes a viewer panel + my frame-by-frame look. Tonight's new bosses, crew moves and fruit moves are the new material. Target: 3-5 videos by morning, never filler; posted ONLY to his private #video-feed (only he sees it).
+- RISK 3, THE HOOK IS DANGEROUS: changing the first minutes without him could break the one part that works (first boss at ~1.2 min with a sure LEGENDARY). So hook changes are built as SWITCHES (?hook=a|b|c) he plays in the morning; the current flow stays the default until he picks.
+- RISK 4, NEW CHAT AFTER 4-6 COMPACTIONS: too many. Each compaction drops detail and my context is the costly part. Rule: hand off to a FRESH session after 2 compactions, or earlier if I catch myself breaking a rule. The new session does NOT redo the whole learning loop: it reads HANDOFF + LEARNING-2026-12-17 + NOW + this plan (about 20 minutes) and goes on.
+- RISK 5, THE LIVE GAME: updating DREADTIDE while he sleeps can break what he plays. So: ONE update near morning, only after ship.py prepare + the robots pass + my look; the previous version id is written in NOW.md for a rollback.
+
+## The waves (each helper: Opus 5.5 MEDIUM, own files, a brief that passes banned.py + the quote check; I look at every picture/reel enlarged and re-measure two claims before anything passes)
+- WAVE 1 (running since 06:27): 307-A fight crew + CREW/FRUIT cards; 307-B one crew/fruit/loadout on the pages; 307-C 13 crew/fruit fight clips. Then I wire the clips, fix rounds of at most 3 points.
+- WAVE 2: (a) THE HOOK, research + measure: how top Roblox games pace minutes 1-15 (a new thing every 1-2 minutes, a visible next goal, the free first pull) + a robot that plays OUR first 15 minutes at real speed and logs every new event; then my brainstorm. (b) BOSS: OLD LANCE (the narwhal he liked, 268) wired into the real fight as the sea-2 boss with the WARDEN API (HANDOVER-TECH 4.6, bossdesign WIRING.md), horn thrust / charge / HORN BEAM. (c) WEAPON ART: the 7 reveal weapons redrawn at double resolution (one pixel size beside the 2-px scene) + the starter RUSTED CUTLASS at that quality (his 294 "sloppy").
+- WAVE 3: (a) HOOK VARIANTS as switches (2-3 really different first-15-minute flows, from wave 2's finds; elite chests and real numbers for a new player are candidate parts). (b) A SECOND BOSS (Bishop Undertow, "could be in the game" 239, or the Moray) wired the same way. (c) A SEA-2 ENEMY CREW from the m1 sheet (the strongest silhouettes, each with a threat you can see at rest).
+- WAVE 4: (a) PAGE VARIANTS for pages I find weak (armory for a new player: weapons to find as silhouettes; the pass's busy sails), as switches. (b) THE VIDEO FACTORY: paths made portable, Jessica voice, music always, hook in the first second; videos from tonight's new footage; viewer panel; private feed. Videos can start as soon as wave 1/2 footage passes.
+- MORNING: ship.py prepare + robots, ONE DREADTIDE update (rollback id in NOW), a morning report in chat: what to play, the reels, the hook variants to pick, the faults I know.
+
+## Caps and rules for the night
+- Helper runs: at most 12 tonight unless he says otherwise; never more than 3 at once.
+- Wakeups: helpers wake me when they finish; a fallback send_later only when nothing is running and work is queued (every ~20 min, never 1-minute polling while helpers run).
+- Commits: only my own files while helpers write (never `git add -A` mid-wave: on 17 Dec it swept their half-done files into a commit).
+- Nothing he rejected comes back (DISLIKES, banned.py); no phone, no Roblox, no new game sounds, no image-generation art, nothing that costs money.
